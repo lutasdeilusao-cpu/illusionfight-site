@@ -1,0 +1,206 @@
+import os
+
+star = '\u2B50'
+heart = '\u2764\uFE0F'
+bheart = '\U0001F5A4'
+
+jsx = """import { useEffect, useRef, useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { useTamagoshiStore } from '../store/useTamagoshiStore'
+import kronikIdle from '../../../assets/images/tamagoshi/kroniki-idle.png'
+
+const LANE_COUNT = 5, GAME_W = 360, GAME_H = 560
+const BASE_SPEED = 4, STAGE_COUNT = 10, LIVES = 3
+
+export default function Passear({ onConcluir }) {
+  const store = useTamagoshiStore()
+  const canvasRef = useRef(null)
+  const intervalRef = useRef(null)
+  const imgRef = useRef(null)
+  const g = useRef({ running: false, lane: 2, score: 0, lives: LIVES, stage: 1, frame: 0, roadOff: 0, speed: BASE_SPEED, lastObs: 0, lastCoin: 0, obstacles: [], coins: [] })
+  const [phase, setPhase] = useState('ready')
+  const [stage, setStage] = useState(1)
+  const [dispScore, setDisp] = useState(0)
+
+  useEffect(() => {
+    const img = new Image()
+    img.src = kronikIdle
+    img.onload = () => { imgRef.current = img }
+  }, [])
+
+  function draw() {
+    const ca = canvasRef.current; if (!ca) return
+    const ctx = ca.getContext('2d'); if (!ctx) return
+    const s = g.current
+    const W = GAME_W, H = GAME_H, lw = W / LANE_COUNT
+    ctx.clearRect(0, 0, W, H)
+    ctx.fillStyle = '#0a0a1a'; ctx.fillRect(0, 0, W, H)
+    ctx.fillStyle = '#1e1e4a'; ctx.fillRect(lw, 0, W - lw * 2, H)
+    ctx.strokeStyle = '#ffffff88'; ctx.lineWidth = 2; ctx.setLineDash([14, 10])
+    for (let i = 1; i < LANE_COUNT; i++) { ctx.beginPath(); ctx.moveTo(lw * i, 0); ctx.lineTo(lw * i, H); ctx.stroke() }
+    ctx.setLineDash([])
+    ctx.strokeStyle = '#ffffffcc'; ctx.lineWidth = 3
+    for (let y = -(48+24) + (s.roadOff % (48+24)); y < H + (48+24); y += 48+24) {
+      for (let lane = 1; lane < LANE_COUNT; lane++) { ctx.beginPath(); ctx.moveTo(lw * lane, y); ctx.lineTo(lw * lane, y + 48); ctx.stroke() }
+    }
+    ctx.font = '32px \"Segoe UI Emoji\",\"Apple Color Emoji\",sans-serif'
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
+    for (const ob of s.obstacles) { ctx.fillText(ob.e, ob.x + 21, ob.y + 21) }
+    for (const c of s.coins) { ctx.fillText(c.e, c.x + 15, c.y + 15) }
+    const cx = lw * s.lane + (lw - 50) / 2 + 25
+    const cy = H - 50 - 16 + 25
+    ctx.save()
+    ctx.beginPath()
+    ctx.arc(cx, cy, 25, 0, Math.PI * 2)
+    ctx.clip()
+    if (imgRef.current && imgRef.current.complete) {
+      ctx.drawImage(imgRef.current, cx - 25, cy - 25, 50, 50)
+    } else {
+      ctx.fillStyle = '#FF3366'; ctx.fill()
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 20px monospace'
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
+      ctx.fillText('K', cx, cy + 1)
+    }
+    ctx.restore()
+    ctx.fillStyle = 'rgba(0,0,0,0.8)'; ctx.fillRect(0, 0, W, 40)
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 14px monospace'; ctx.textBaseline = 'middle'
+    ctx.textAlign = 'left'; ctx.fillText('""" + star + """ ' + s.score, 12, 20)
+    ctx.textAlign = 'right'
+    let h = ''; for (let i = 0; i < LIVES; i++) h += i < s.lives ? '""" + heart + """' : '""" + bheart + """'
+    ctx.fillText(h, W - 12, 20)
+    ctx.fillStyle = '#aaa'; ctx.textAlign = 'center'; ctx.font = '12px monospace'
+    ctx.fillText('pista ' + s.stage + '/' + STAGE_COUNT, W / 2, 20)
+  }
+
+  function tick() {
+    const s = g.current; if (!s.running) return
+    try {
+      s.frame++; s.speed = BASE_SPEED + (s.stage - 1) * 0.6; s.roadOff += s.speed
+      s.score = Math.floor(s.frame * s.speed / 6) + s.stage * 200
+      const lw = GAME_W / LANE_COUNT
+      if (s.frame - (s.lastObs || 0) > Math.max(30, 70 - (s.stage - 1) * 5)) {
+        s.lastObs = s.frame
+        s.obstacles.push({ x: lw * Math.floor(Math.random() * LANE_COUNT), y: -42, e: ['\U0001F697','\U0001FAA8','\U0001F333','\U0001F699','\U0001F6FB'][Math.floor(Math.random() * 5)] })
+      }
+      if (s.frame - (s.lastCoin || 0) > 10) {
+        s.lastCoin = s.frame
+        s.coins.push({ x: lw * Math.floor(Math.random() * LANE_COUNT) + 7, y: -30, e: ['""" + star + """','\U0001F34E','\U0001F48E'][Math.floor(Math.random() * 3)] })
+      }
+      const cx = lw * s.lane + lw / 2
+      const cy = GAME_H - 50 - 16 + 25
+      s.obstacles = s.obstacles.filter(o => {
+        o.y += s.speed
+        if (o.y > GAME_H) return false
+        if (o.x < cx + 25 - 8 && o.x + 42 > cx - 25 + 8 && o.y < cy + 25 - 8 && o.y + 42 > cy - 25 + 8) {
+          s.lives--
+          if (s.lives <= 0) { endGame(); return false }
+          return false
+        }
+        return true
+      })
+      s.coins = s.coins.filter(c => {
+        c.y += s.speed
+        if (c.y > GAME_H) return false
+        if (c.x < cx + 25 - 4 && c.x + 30 > cx - 25 + 4 && c.y < cy + 25 - 4 && c.y + 30 > cy - 25 + 4) {
+          s.score += 50; return false
+        }
+        return true
+      })
+      if (s.score >= s.stage * 500 && s.stage < STAGE_COUNT) { s.stage++; setStage(s.stage) }
+      if (s.frame % 10 === 0) setDisp(s.score)
+      draw()
+    } catch (e) { console.error('[ENDURO]', e); s.running = false }
+  }
+
+  function endGame() {
+    g.current.running = false
+    if (intervalRef.current) clearInterval(intervalRef.current)
+    setDisp(g.current.score)
+    setPhase('gameover')
+    try { store.passear(); store.verificarBadge?.(store._userId, 'passeio') } catch (e) {}
+  }
+
+  function startGame() {
+    g.current = { running: true, lane: 2, score: 0, lives: LIVES, stage: 1, frame: 1, roadOff: 0, speed: BASE_SPEED, lastObs: 0, lastCoin: 0, obstacles: [], coins: [] }
+    setStage(1); setDisp(0); setPhase('playing')
+    if (intervalRef.current) clearInterval(intervalRef.current)
+    intervalRef.current = setInterval(tick, 30)
+  }
+
+  useEffect(() => {
+    if (phase !== 'playing') return
+    function h(e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); if (g.current.lane > 0) g.current.lane-- }
+      if (e.key === 'ArrowRight') { e.preventDefault(); if (g.current.lane < LANE_COUNT - 1) g.current.lane++ }
+    }
+    window.addEventListener('keydown', h)
+    return () => window.removeEventListener('keydown', h)
+  }, [phase])
+
+  useEffect(() => {
+    if (phase !== 'playing') return
+    function os(x) { g.current.dragStart = x }
+    function om(x) {
+      if (g.current.dragStart == null) return
+      const dx = x - g.current.dragStart, th = GAME_W / LANE_COUNT
+      if (Math.abs(dx) > th * 0.5) { if (dx < 0 && g.current.lane > 0) g.current.lane--; else if (dx > 0 && g.current.lane < LANE_COUNT - 1) g.current.lane++; g.current.dragStart = x }
+    }
+    function oe() { g.current.dragStart = null }
+    const ca = canvasRef.current; if (!ca) return
+    ca.addEventListener('touchstart', e => os(e.touches[0].clientX), { passive: true })
+    ca.addEventListener('touchmove', e => om(e.touches[0].clientX), { passive: true })
+    ca.addEventListener('touchend', oe)
+    ca.addEventListener('mousedown', e => os(e.clientX))
+    ca.addEventListener('mousemove', e => { if (e.buttons === 1) om(e.clientX) })
+    ca.addEventListener('mouseup', oe); ca.addEventListener('mouseleave', oe)
+  }, [phase])
+
+  useEffect(() => { return () => { if (intervalRef.current) clearInterval(intervalRef.current); g.current.running = false } }, [])
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '1.5rem 0', userSelect: 'none' }}>
+      <AnimatePresence mode="wait">
+        {phase === 'ready' && (
+          <motion.div key="ready" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }}
+            style={{ textAlign: 'center', maxWidth: 320, padding: '0 1rem' }}>
+            <div style={{ fontSize: 48, marginBottom: 8 }}>\U0001F3CE</div>
+            <p style={{ fontSize: 16, marginBottom: 4, fontWeight: 700, letterSpacing: '0.05em', color: '#F5A623' }}>ENDURO KRONIKI</p>
+            <p style={{ fontSize: 13, color: '#999', marginBottom: 6, lineHeight: 1.5 }}>{STAGE_COUNT} pistas desvie colete """ + star + """</p>
+            <p style={{ fontSize: 12, color: '#666', marginBottom: 20 }}>setas ou arraste</p>
+            <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={startGame} className="tama-btn">[ INICIAR ]</motion.button>
+          </motion.div>
+        )}
+        {phase === 'playing' && (
+          <motion.div key="playing" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} style={{ position: 'relative' }}>
+            <canvas ref={canvasRef} width={GAME_W} height={GAME_H}
+              style={{ display: 'block', borderRadius: 12, touchAction: 'none', cursor: 'grab', maxWidth: '100%', boxShadow: '0 0 30px rgba(0,0,0,0.5)' }} />
+            <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 6, fontSize: 11, color: '#888', fontFamily: 'monospace' }}>
+              <span>setas ou arraste</span>
+              <span>pista {stage}/{STAGE_COUNT}</span>
+            </div>
+          </motion.div>
+        )}
+        {phase === 'gameover' && (
+          <motion.div key="gameover" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }}
+            style={{ textAlign: 'center', maxWidth: 320, padding: '0 1rem' }}>
+            <div style={{ fontSize: 48, marginBottom: 8 }}>\U0001F4A5</div>
+            <p style={{ fontSize: 16, fontWeight: 700, marginBottom: 4, color: '#E02020' }}>FIM DE PASSEIO</p>
+            {stage >= STAGE_COUNT && <p style={{ fontSize: 13, color: '#22C55E', marginBottom: 4 }}>Todas as pistas concluidas!</p>}
+            <p style={{ fontSize: 32, fontWeight: 700, marginBottom: 8, color: '#F5A623' }}>""" + star + """ {dispScore}</p>
+            <p style={{ fontSize: 13, color: '#888', marginBottom: 16 }}>pista {stage}/{STAGE_COUNT}</p>
+            <div style={{ display: 'flex', gap: 10, justifyContent: 'center' }}>
+              <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={startGame} className="tama-btn">[ JOGAR DE NOVO ]</motion.button>
+              <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={() => onConcluir?.()} className="tama-btn" style={{ opacity: 0.6 }}>[ VOLTAR ]</motion.button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}
+"""
+
+path = 'src/pages/Tamagoshi/screens/Passear.jsx'
+with open(path, 'w', encoding='utf-8') as f:
+    f.write(jsx)
+print('Written', len(jsx), 'bytes to', path)
