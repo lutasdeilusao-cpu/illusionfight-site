@@ -7,6 +7,7 @@ import { TRIAL_ACTIVE } from '../../config/trial'
 import { estaDisponivel } from '../../config/site'
 import index from '../../data/livro-index.json'
 import './Livro.css'
+import './Contos.css'
 
 function formatarData(dataStr) {
   if (!dataStr) return ''
@@ -48,6 +49,10 @@ export default function Livro() {
             {t('pages.livro.continuar_lendo')}
           </Link>
         )}
+        <nav className="livro-linhas">
+          <span className="livro-linha livro-linha--ativa">{t('pages.contos.linha_principal')}</span>
+          <Link to="/livro/contos" className="livro-linha">{t('pages.contos.linha_contos')}</Link>
+        </nav>
         <h2 className="section-title">{t('pages.livro.titulo')}</h2>
         <div className="livro-page__list">
           {index.map(ch => {
