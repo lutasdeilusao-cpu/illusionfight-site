@@ -94,7 +94,7 @@ export default function PuzzleSlidingTiles({ onSolve, onFail, config = {} }) {
   }, [board, blankIdx, done])
 
   return (
-    <div className="puzzle-container">
+    <div className="puzzle-container" data-usa-setas>
       <div className="puzzle-title">{t('games.minigames.sliding.titulo_jogo')}</div>
       <p className="puzzle-desc">{t('games.minigames.sliding.instrucao')}</p>
       <p className="puzzle-moves">{t('games.minigames.sliding.movimentos', { n: moves })}</p>

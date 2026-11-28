@@ -223,7 +223,7 @@ export default function PuzzleLabirinto({ onSolve, onFail, config = {} }) {
   const timerColor = timeLeft <= 10 ? '#DC143C' : timeLeft <= 20 ? '#F5A623' : '#555'
 
   return (
-    <div ref={containerRef} className="puzzle-container" style={{ userSelect: 'none' }}>
+    <div ref={containerRef} className="puzzle-container" data-usa-setas style={{ userSelect: 'none' }}>
       <div className="puzzle-title">{t('games.minigames.labirinto.titulo_jogo')}</div>
       <p className="puzzle-desc">{t('games.minigames.labirinto.instrucao')}</p>
       <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0 0.5rem', marginBottom: '0.3rem' }}>

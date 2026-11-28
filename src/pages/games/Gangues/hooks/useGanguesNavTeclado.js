@@ -96,6 +96,8 @@ export default function useGanguesNavTeclado(ativo) {
       }
       const dir = DIRS[e.key.toLowerCase()]
       if (!dir) return
+      // minigame que anda com as setas (labirinto, infiltração, quebra-cabeça): as setas são dele
+      if (document.querySelector('[data-usa-setas]')) return
       const foco = document.activeElement
       // campos que usam as setas pra si: ←/→ no texto e no slider ficam com eles
       if (foco && (dir === 'left' || dir === 'right') && (foco.tagName === 'TEXTAREA' || (foco.tagName === 'INPUT' && foco.type !== 'checkbox' && foco.type !== 'radio' && foco.type !== 'button'))) return

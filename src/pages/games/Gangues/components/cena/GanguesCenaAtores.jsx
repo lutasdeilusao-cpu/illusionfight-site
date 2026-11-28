@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { npcDoPino, artePino, artePinoDoPonto } from '../../data/ganguesArte'
 import GanguesIcone from '../GanguesIcone'
 import { AnimatePresence, motion } from 'framer-motion'
-import { STEP_MS } from '../../engine/ganguesCenaMotor.js'
 import { getGanguesNpcPortrait } from '../../data/ganguesNpcPortraits.js'
 import { getGanguesEnemyPortraitById } from '../../data/ganguesEnemyPortraits.js'
 import { liderDaLuta } from '../../data/ganguesBandoFixo.js'
@@ -13,22 +12,16 @@ import { liderDaLuta } from '../../data/ganguesBandoFixo.js'
 // `retrato`: a cabecinha do líder (1º recrutado) flutuando no lugar do
 // escudo genérico, quando existe arte pra ele (pedido do Isaias, set/2026 —
 // "juice"/identidade visual) — sem retrato ainda, cai no escudo de sempre.
-export function GangMarker({ player, facing, gangName, retrato: retratoUrl }) {
+export function GangMarker({ marcadorRef, facing, gangName, retrato: retratoUrl }) {
   // Falha de carregamento (rede ruim — ver AGENTS.md 15/09/2026) cai pro
   // escudo genérico de sempre, igual quando não tem retrato nenhum.
   const [retratoFalhou, setRetratoFalhou] = useState(false)
   const retrato = retratoUrl && !retratoFalhou ? retratoUrl : null
-  // initial={false}: sem isso, toda REMONTAGEM (troca de `key` ao entrar/sair
-  // de um interior — ver GanguesCena.jsx) ainda animava a partir de um valor
-  // inicial medido do DOM (perto de 0,0), não do alvo — o jogador via o
-  // próprio marcador "voar" de um canto vazio até a posição certa mesmo com
-  // o `key` forçando remontagem. `initial={false}` diz pro Framer Motion
-  // renderizar JÁ no valor de `animate` na primeira pintura, sem transição;
-  // o passo a passo normal (mesma instância, só troca de `animate`) continua
-  // suave como sempre, porque `initial` só importa na montagem.
-  return <motion.div className={`gang-world-player is-gang facing-${facing}${retrato ? ' gang-world-player--retrato' : ''}`} initial={false} animate={{ left: player.x, top: player.y }} transition={{ duration: STEP_MS / 1000, ease: 'easeOut' }}>
+  // Posição desenhada quadro a quadro por useGanguesCenaSuave (via
+  // marcadorRef) — sem left/top no render, senão o React sobrescreve a cada passo.
+  return <div ref={marcadorRef} className={`gang-world-player is-gang facing-${facing}${retrato ? ' gang-world-player--retrato' : ''}`}>
     <span>{retrato ? <img src={retrato} alt="" onError={() => setRetratoFalhou(true)} /> : <><i /><i /><i /></>}</span><small>{gangName || 'GANGUE'}</small>
-  </motion.div>
+  </div>
 }
 
 // Farol universal de status (pedido do Isaias, 13/09/2026 — "vermelho = não
