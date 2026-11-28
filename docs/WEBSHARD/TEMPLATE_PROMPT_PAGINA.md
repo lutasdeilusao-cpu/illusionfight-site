@@ -6,6 +6,7 @@ Cada bloco atende a mandamentos de [MANDAMENTOS_WEBSHARD.md](MANDAMENTOS_WEBSHAR
 - As linhas que começam com `>>` são instrução para quem preenche. Elas saem antes de enviar, porque tudo que está escrito, a IA desenha [M17].
 - O que está entre `{chaves}` é preenchido.
 - O resto vai como está.
+- **Imagem primeiro, textos depois.** O painel é uma imagem parada: a descrição do painel traz tudo o que vai estar desenhado (lugar, posição, pose, ação, objetos, expressão e olhar de cada personagem). A lista TEXTOS traz só quem fala e o texto. Ação escondida no meio das falas obriga a refazer a imagem; se uma fala pede outra pose, ela vai para outro painel. O roteiro segue a mesma ordem.
 
 ---
 
@@ -28,7 +29,7 @@ Painel 3: {enquadramento}.   >> opcional
 Estilhaços: {quantos} — {funções}.
 
 REFERÊNCIAS
->> [M24] Uma linha por anexo, numerada na ordem em que foi anexado, com a função dele (rosto, roupa, cenário, fonte, arma). Os painéis citam a ref pelo número.
+>> [M24] Uma linha por anexo, numerada na ordem em que foi anexado, com a função dele (rosto, roupa, cenário, fonte, arma). Depois desta lista, nunca escrever "Ref N": personagem e lugar são citados pelo nome do arquivo anexado.
 Ref 1 = {arquivo.png}: {o que essa ficha governa nesta página}.
 Ref 2 = {arquivo.png}: {função}.
 
@@ -39,7 +40,8 @@ PERSONAGENS
 >> Só quem aparece. Aparência vem da ficha.
 >> [M19] Quem está de costas em TODOS os painéis: escrever só nuca, costas, roupa vista por trás. Nada de rosto, olho, boca, expressão ou detalhe da frente.
 >> [M18] Tudo em positivo: "rua seca", "três patas", nunca "sem chuva".
-{Nome}: {aparência curta}. {Regra fixa do personagem, ex.: boca reta.} Cor: {cor da voz e da borda dele}.
+{Nome}: EXATAMENTE o {rapaz/moça} da ficha {arquivo.png}. Cor da letra e da borda do balão: {cor}; o fundo do balão é branco.
+>> [M24] Só nome, arquivo e cor do balão. Roupa e cabelo vêm da ficha, nunca por escrito. Em todo painel e estilhaço: "{Nome} (ficha {arquivo.png}) ...".
 
 LUGAR E GEOGRAFIA
 >> [M20] Geografia fixa da cena, a mesma em toda página dela.
@@ -135,6 +137,6 @@ Leia o prompt pronto do começo ao fim, como se fosse a IA:
 - [ ] Todo olhar com lado [M21]
 - [ ] Câmera fecha com a imagem [M22]
 - [ ] Ninguém olhando para a lente [M23]
-- [ ] Toda ref numerada com função [M24]
+- [ ] Toda ref numerada com função, e personagem ligado à ficha pelo nome do arquivo, nunca por "Ref N" [M24]
 - [ ] Correção: "altere só" + lista do que fica, uma mudança só [M25] [M26]
 - [ ] Falas entre aspas, exatas; nome incomum soletrado; qualidade média/alta se tem muito texto [M27]

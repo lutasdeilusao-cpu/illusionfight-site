@@ -20,15 +20,16 @@ from pathlib import Path
 REPERTORIO = ['detalhe macro', 'close extremo', 'close grande-angular', 'contra-plongée extremo',
               'plongée alto', 'zenital', 'holandês', 'sobre o ombro', 'perfis frente a frente',
               'quadro dentro do quadro', 'grande-angular baixa', 'teleobjetiva', 'subjetiva',
-              'plano geral', 'plano inteiro', 'plano americano', 'contraluz', 'reflexo', 'plano em profundidade', 'rasante']
+              'plano geral', 'plano inteiro', 'plano americano', 'contraluz', 'reflexo', 'plano em profundidade', 'rasante',
+              'plano médio', 'close de frente', 'close de lado', 'plano de nuca']
 JANELA = 13  # painéis seguidos sem repetir enquadramento
 
-# Personagens e cores vêm do próprio prompt: cada linha de PERSONAGENS é "Nome: ... Cor: <cor>."
+# Personagens e cores vêm do próprio prompt: cada linha de PERSONAGENS é "Nome: ... Cor da letra e da borda do balão: <cor>."
 CORES = {}
 
 SECOES = ['PLANO DE CÂMERA', 'REFERÊNCIAS', 'ESTILO', 'PERSONAGENS', 'LUGAR E GEOGRAFIA', 'COMPOSIÇÃO',
           'PAINEL 1', 'ESTILHAÇOS', 'TEXTOS']
-ABERTURA = 'Criar UMA página de quadrinho vertical e alta, no tamanho 960×1637.'
+ABERTURA = 'Criar UMA página de quadrinho vertical, na resolução máxima que você conseguir, com a pintura ocupando a imagem inteira de ponta a ponta.'
 NEGACOES = r'\b(sem|não|nao|nunca|nenhum|nenhuma|nada|jamais)\b'
 BORDA_BRANCA = r'margem|margens|área livre|area livre|longe das bordas|moldura branca|borda branca'
 ROSTO = r'\b(rosto|olho|olhos|boca|sorri\w*|express\w*|sobrancelha\w*|nariz|barba|marca no olho)\b'
@@ -127,7 +128,7 @@ def testa(arq):
     b = secoes(corpo)
     pn = paineis(b)
     CORES.clear()
-    for nome, cor in re.findall(r'^(\w+):[^\n]*?\bCor:\s*([\w-]+)', b.get('PERSONAGENS', ''), re.M):
+    for nome, cor in re.findall(r'^(\w+):[^\n]*?\b(?:Cor da letra e da borda do balão|Cor do filete divisório):\s*([\w-]+)', b.get('PERSONAGENS', ''), re.M):
         CORES[nome.lower()] = cor.lower()
     res = []
 
@@ -138,11 +139,11 @@ def testa(arq):
     falta = [s for s in SECOES if not any(k.startswith(s) for k in b)]
     r('T', not falta, 'seções do template presentes' + (f' — faltam: {", ".join(falta)}' if falta else ''))
     r('T', txt.startswith('OUT:') and '\nREFS:' in txt, 'cabeçalho OUT e REFS')
-    r('T', bool(CORES), 'cada personagem com "Cor:" em PERSONAGENS' + ('' if CORES else ' — nenhuma cor declarada'))
+    r('T', bool(CORES), 'cada personagem com "Cor da letra e da borda do balão:" em PERSONAGENS' + ('' if CORES else ' — nenhuma cor declarada'))
 
     # M1
     pix = re.findall(r'\d{3,4}\s*[×x]\s*\d{3,4}', corpo)
-    r('M1', ABERTURA in corpo and pix == ['960×1637'], f'abertura fixa e um só número de pixels (achou {pix})')
+    r('M1', ABERTURA in corpo and not pix, f'abertura fixa, sem número de pixels (achou {pix})')
     # M2
     bb = re.findall(BORDA_BRANCA, instr, re.I)
     r('M2', 'quatro beiras' in corpo and not bb, 'arte até as quatro beiras' + (f' — palavras proibidas: {bb}' if bb else ''))
@@ -250,7 +251,7 @@ def testa(arq):
     tx = b.get('TEXTOS', '')
     r('M11', re.search(r'fonte oficial', tx, re.I) is not None, 'fonte oficial única nos balões')
     erros12 = []
-    if not re.search(r'fundo branco', tx, re.I):
+    if re.search(r'fala d', tx, re.I) and not re.search(r'fundo branco', tx, re.I):  # só página com balão de fala
         erros12.append('fundo branco')
     if not re.search(r'destaque', tx, re.I):
         erros12.append('palavras de destaque')
@@ -258,7 +259,7 @@ def testa(arq):
         if 'onomatopeia' in linha.lower():
             continue
         quem = [p for p in CORES if re.search(rf'\b{p}\b', sem_falas(linha), re.I)]
-        if quem and CORES[quem[0]] not in linha.lower() and CORES[quem[0]] not in tx.lower():
+        if quem and CORES[quem[0]][:-1] not in linha.lower() and CORES[quem[0]][:-1] not in tx.lower():  # dourado/dourada
             erros12.append(f'fala de {quem[0]} sem a cor {CORES[quem[0]]}')
     r('M12', not erros12, 'balão branco, cor de quem fala, destaque' + (f' — falta: {erros12}' if erros12 else ''))
     r('M13', re.search(r'grande', tx, re.I) is not None, 'balão grande para celular')
@@ -327,8 +328,8 @@ def testa(arq):
     r('M20', 'esquerda da imagem' in geo and 'direita da imagem' in geo, 'geografia fixa: esquerda e direita da imagem')
     # M20: lugar só pelo nome da ficha, dito uma vez no LUGAR; nada de cenário depois
     lug = re.findall(r'^Lugar:.*$', geo, re.M)
-    lug_ok = len(lug) == 1 and re.fullmatch(r'Lugar: [^.]+ da ficha \w+\.', lug[0].strip()) is not None
-    r('M20', lug_ok, 'uma linha "Lugar: <lugar> da ficha <Ficha>." e mais nada' + ('' if lug_ok else f' — achou {lug or "nenhuma"}'))
+    lug_ok = len(lug) == 1 and (re.fullmatch(r'Lugar: [^\n]+ da ficha [\w-]+\.png\.', lug[0].strip()) or re.fullmatch(r'Lugar: [^\n]+ mostrado só nesta página\.', lug[0].strip())) is not None
+    r('M20', lug_ok, 'uma linha "Lugar: <lugar> da ficha <arquivo>.png." e mais nada' + ('' if lug_ok else f' — achou {lug or "nenhuma"}'))
     cenario = r'\b(chão|piso|céu|horizonte|mureta|cenário|arena)\b|^Fundo:'
     depois = '\n'.join(v for k, v in b.items() if k.startswith('PAINEL') or k in ('ESTILHAÇOS', 'COMPOSIÇÃO'))
     # a linha "Câmera:" pode usar o piso como régua de altura ("rente ao piso", "de cima, apontada para o piso")
@@ -360,6 +361,58 @@ def testa(arq):
     r('M22', not erros22, 'câmera fecha com a imagem' + (f' — {erros22}' if erros22 else ''))
     # M23
     r('M23', not re.search(LEITOR, instr, re.I), 'ninguém olha para o leitor ou para a lente')
+    # M24: personagem com ficha é ligado à ficha pelo NOME DO ARQUIVO, nunca por "Ref N"
+    anexos = re.findall(r'^Ref \d+ = ([\w.-]+\.png)', b.get('REFERÊNCIAS', ''), re.M)
+    fora_ref = '\n'.join(v for k, v in b.items() if k != 'REFERÊNCIAS')
+    por_numero = sorted({m.group(0) for m in re.finditer(r'\bRefs? \d+(?:,? (?:e )?\d+)*', fora_ref)})
+    r('M24', not por_numero, 'ficha citada pelo nome do arquivo, nunca por "Ref N"' + (f' — achou: {por_numero}' if por_numero else ''))
+    erros24 = []
+    for m in re.finditer(r'^(\w+):([^\n]*)$', b.get('PERSONAGENS', ''), re.M):
+        nome, resto = m.group(1), m.group(2)
+        if not re.search(r'EXATAMENTE|\bo mesmo\b|\ba mesma\b|\bigual à\b|\bchibi da\b', resto):
+            continue  # personagem sem ficha (figurante de uma página), descrito só em texto
+        citados = re.findall(r'[\w.-]+\.png', resto)
+        if not citados:
+            erros24.append(f'{nome} sem o nome do arquivo da ficha')
+        erros24 += [f'{nome} cita {c}, que não está anexado' for c in citados if c not in anexos]
+    r('M24', not erros24, 'cada personagem com ficha aponta o arquivo anexado' + (f' — {erros24}' if erros24 else ''))
+    # M24: em cada painel e em cada estilhaço, quem tem ficha aparece com o arquivo junto do nome
+    fichas = {}
+    for m in re.finditer(r'^(\w+):([^\n]*)$', b.get('PERSONAGENS', ''), re.M):
+        c = re.findall(r'[\w.-]+\.png', m.group(2))
+        if c:
+            fichas[m.group(1)] = c[0]
+    erros24b = []
+    for k, v in list(pn) + [(f'estilhaço {i + 1}', e) for i, e in enumerate(est)]:
+        corpo_k = re.sub(r'^Câmera:.*$', '', sem_falas(v), flags=re.M)
+        # quem é citado só como alvo de olhar fora do quadro não é desenhado
+        corpo_k = re.sub(r'olh(a|am)\s+para\s+(o|a)\s+\w+,?\s+fora do quadro', '', corpo_k)
+        for nome, arq_f in fichas.items():
+            if re.search(rf'\b{nome}\b', corpo_k) and arq_f not in v:
+                erros24b.append(f'{k}: {nome} sem "{arq_f}"')
+    # M12: cada fala diz por extenso a cor da LETRA e da BORDA (só "(vermelho)" sai letra preta)
+    erros_cor = []
+    for linha in re.findall(r'^- .*$', b.get('TEXTOS', ''), re.M):
+        if re.search(r'onomatopeia|narração|escrit[oa] (na|no|à mão)|tecid', linha, re.I):
+            continue
+        cor_l = re.search(r'\bLETRA ([A-ZÇÃÁÉÍÓÚÂÊÔ-]+)', linha)
+        cor_b = re.search(r'\bborda ([\wçãáéíóúâêô-]+)', linha)
+        if not (cor_l and cor_b):
+            erros_cor.append(linha[:60])
+    r('M12', not erros_cor, 'cada fala com "LETRA <cor>" e "borda <cor>" por extenso' + (f' — {erros_cor}' if erros_cor else ''))
+    # M20: painel com personagem diz para que lado da ficha de cenário a câmera está virada
+    # (senão a IA usa a mesma vista da ficha em todo painel e dois personagens parecem estar no mesmo lugar)
+    erros_dir = []
+    for k, v in pn:
+        cam_l = re.search(r'^Câmera:.*$', v, re.M)
+        tem_pers = any(re.search(rf'\b{nome}\b', re.sub(r'^Câmera:.*$', '', sem_falas(v), flags=re.M)) for nome in fichas)
+        # painel de fundo livre: a câmera diz "fundo livre" e o que fica atrás (cor chapada + linhas de mangá)
+        # (fundo livre = cor chapada com linhas de mangá, ou só uma pista do lugar já apresentado, tipo um pedaço de parede)
+        sem_cen = cam_l and re.search(r'fundo (livre|expressivo)', cam_l.group(0))
+        if tem_pers and cam_l and 'virada para' not in cam_l.group(0) and not sem_cen:
+            erros_dir.append(k)
+    r('M20', not erros_dir, 'câmera diz para que lado da ficha de cenário está virada' + (f' — {erros_dir}' if erros_dir else ''))
+    r('M24', not erros24b, 'em cada painel e estilhaço, o personagem vem com o nome do arquivo da ficha' + (f' — {erros24b}' if erros24b else ''))
     return res
 
 
