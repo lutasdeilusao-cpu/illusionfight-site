@@ -1,0 +1,838 @@
+// Bot de QA + gameplay do LDI Gangues — joga a Pista do começo até o chefe Carvão.
+// Uso: node bot-gangues/bot.mjs        (dev server em :5173)
+// Assistir: abrir http://localhost:5199 no Simple Browser do VS Code.
+// Env: HEADLESS=1 (Chrome invisível; padrão é janela visível) · ESPERA=ms antes de começar · FIM=ms antes de fechar · NOVO=1 (apaga o save e começa do zero)
+import { chromium } from 'playwright'
+import fs from 'node:fs'
+import path from 'node:path'
+import http from 'node:http'
+import { spawn, execSync } from 'node:child_process'
+
+const env = Object.fromEntries(fs.readFileSync(new URL('../.env.local', import.meta.url), 'utf8')
+  .split('\n').filter(l => l.includes('=') && !l.startsWith('#')).map(l => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1).trim()]))
+const BASE = process.env.BASE || 'http://localhost:5173'
+const OUT = path.resolve('bot-gangues/out/' + new Date().toISOString().replace(/[:.]/g, '-'))
+fs.mkdirSync(OUT, { recursive: true })
+const T0 = Date.now()
+const LIMITE_MS = Number(process.env.LIMITE || 4 * 3600e3)
+
+const log = [], bugs = [], marcos = []
+// MUNDO=feira joga o território 2 (precisa do save com o Carvão vencido).
+const MUNDO = process.env.MUNDO || 'pista'
+const MUNDOS = {
+  pista: {
+    label: /pista/i, tunel: 'tunel', tunelAberto: 'tunel_m2', fimLojas: 'galpao_m2', inicio: 'sinal',
+    descanso: 'descanso', descanso2: 'descanso_2', posMuro: 'posmuro_1', agiota: 'agiota',
+    lojaAntes: 'loja_pocoes', lojaDepois: 'loja', ferreiro: 'oficina',
+    ORDEM: ['sinal', 'ferro', 'achado', 'oficina', 'beco', 'beco_2', 'beco_3', 'sinaleiro', 'rasteira_velha', 'tunel_m1', 'tunel_m2', 'tunel_m3', 'posmuro_1', 'posmuro_2', 'galpao_m1', 'galpao_m2', '__chefe'],
+    NIVEL: { beco: 8, beco_2: 11, beco_3: 14, sinaleiro: 17, rasteira_velha: 20, tunel_m2: 8, galpao_m1: 12, galpao_m2: 14, posmuro_1: 23, posmuro_2: 26, __chefe: 20 },
+    REP: { posmuro_2: 25, galpao_m2: 25 },
+    FARM: ['galpao_m1', 'posmuro_2', 'posmuro_1', 'rasteira_velha', 'sinaleiro', 'beco_3', 'beco_2', 'beco'],
+  },
+  // Feira (data/cenas/feira/*.js, 28/11/2026). O "túnel" é a Galeria dos Gato.
+  feira: {
+    label: /feira/i, tunel: 'galeria', tunelAberto: 'galeria_m2', fimLojas: 'barraca_6', inicio: 'catraca',
+    descanso: 'pensao', descanso2: 'pensao_2', posMuro: 'deposito_1', agiota: 'juro_alto',
+    lojaAntes: 'camelo', lojaDepois: 'mercearia', ferreiro: 'serralheria',
+    ORDEM: ['catraca', 'banca_turco', 'cobranca', 'quadro_luz', 'pagina_1', 'beco_gato', 'muamba', 'balanca', 'caderneta_viva', 'pagina_2', 'radio', 'mao_turco', 'caixa_forte', 'favor_marmita', 'favor_devedor', 'favor_cobrador', 'radio_pirata', 'galeria_m1', 'galeria_porta', 'galeria_m2', 'pagina_3', 'galeria_m3', 'deposito_1', 'deposito_2', 'barraca_1', 'barraca_2', 'mercadao_achado', 'barraca_3', 'barraca_4', 'barraca_5', 'barraca_6', 'rinha_apostas', '__chefe'],
+    NIVEL: { catraca: 22, cobranca: 23, beco_gato: 25, balanca: 26, caderneta_viva: 26, mao_turco: 27, caixa_forte: 28, galeria_m1: 21, galeria_m2: 22, galeria_m3: 23, deposito_1: 30, deposito_2: 31, barraca_1: 30, barraca_2: 30, barraca_3: 31, barraca_4: 31, barraca_5: 31, barraca_6: 32, __chefe: 33 },
+    REP: {},
+    FARM: ['barraca_2', 'barraca_1', 'deposito_2', 'deposito_1', 'galeria_m3', 'galeria_m2', 'galeria_m1', 'caixa_forte', 'mao_turco', 'caderneta_viva', 'balanca', 'beco_gato', 'cobranca', 'catraca'],
+  },
+}
+const CFG = MUNDOS[MUNDO]
+const hora = () => new Date().toISOString().slice(11, 19)
+const note = (m) => { const l = `[${hora()}] ${m}`; console.log(l); log.push(l) }
+const marco = (m) => { marcos.push({ t: Math.round((Date.now() - T0) / 1000), m, v: typeof tempoVideo === 'function' ? tempoVideo() : '' }); note('★ ' + m); try { fs.writeFileSync(OUT + '/CAPITULOS.txt', marcos.map(x => `${x.v} ${x.m}`).join('\n')) } catch {} }
+let nShot = 0
+const shot = async (nome) => { const f = `${String(++nShot).padStart(3, '0')}_${nome}.png`; await page.screenshot({ path: `${OUT}/${f}` }).catch(() => {}); return f }
+const bug = async (tipo, msg) => { const print = await shot('BUG_' + tipo); bugs.push({ t: Math.round((Date.now() - T0) / 1000), tipo, msg, print }); note(`⚠ BUG ${tipo}: ${msg}`) }
+const sleep = ms => new Promise(r => setTimeout(r, ms))
+
+// GRAVAR=1: MP4 1080×1920 nítido. Placa de vídeo LIGADA (Vulkan): sem ela o
+// Chrome invisível desenhava 20–40 quadros/s e o boneco teleportava no vídeo. Escala real do Chrome (2,5×) + tela de
+// 432×768 por CDP — o deviceScaleFactor do Playwright não chega no screencast.
+const GRAVAR = Boolean(process.env.GRAVAR)
+const MULTIDAO = MUNDO !== 'pista' || Boolean(process.env.MULTIDAO)
+// Fecha Chrome de execução anterior do bot que tenha sobrado (Isaias, 27/11/2026:
+// "feche os Chromes anteriores antes de abrir um novo"). Só o Chrome do
+// Playwright (perfil temporário playwright_chromiumdev_profile); o Chrome da
+// porta 9222 das outras automações não é tocado.
+try { execSync("pkill -f 'playwright_chromiumdev_profile'", { stdio: 'ignore' }) } catch {}
+const browser = GRAVAR
+  ? await chromium.launch({ channel: 'chrome', headless: true, args: ['--window-size=432,768', '--force-device-scale-factor=2.5', '--autoplay-policy=no-user-gesture-required', '--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=gl', ...(process.env.CHROME_ARGS || '').split(' ').filter(Boolean)] })
+  : await chromium.launch({ channel: 'chrome', headless: Boolean(process.env.HEADLESS), args: ['--window-size=460,900', '--autoplay-policy=no-user-gesture-required'] })
+const ctx = GRAVAR ? await browser.newContext({ viewport: null }) : await browser.newContext({ viewport: { width: 432, height: 768 }, deviceScaleFactor: 2.5 })
+const page = await ctx.newPage()
+// Rastro das últimas ações (tecla/clique) — vai junto no bug quando algo inesperado acontece.
+const rastro = []; const rastrear = m => { rastro.push(new Date().toISOString().slice(14, 22) + ' ' + m); if (rastro.length > 25) rastro.shift() }
+for (const f of ['press', 'down']) { const o = page.keyboard[f].bind(page.keyboard); page.keyboard[f] = (k, ...r) => { if (!/^Arrow/.test(k) || f === 'press') rastrear(f + ' ' + k); return o(k, ...r) } }
+// Tela muda no meio da ação (ex.: recrutamento → modos): sem isso o Playwright
+// esperava 30 s um elemento que já sumiu. Com 8 s a exceção cai e a tela é relida.
+page.setDefaultTimeout(8000)
+const ignorar = /favicon|ResizeObserver|Failed to load resource.*(ipwho|analytics|gtag)/i
+page.on('console', m => { if (m.type() === 'error' && !ignorar.test(m.text())) { bugs.push({ t: Math.round((Date.now() - T0) / 1000), tipo: 'console', msg: m.text().slice(0, 500) }); console.log('⚠ BUG console: ' + m.text().slice(0, 200)) } })
+page.on('pageerror', e => { bugs.push({ t: Math.round((Date.now() - T0) / 1000), tipo: 'pageerror', msg: e.message.slice(0, 500) }); note('⚠ pageerror: ' + e.message.slice(0, 160)) })
+
+// ---------- transmissão ao vivo (Simple Browser do VS Code) ----------
+const clientes = new Set()
+let ultimoFrame = null
+const enviar = (r, buf) => { r.write(`--f\r\nContent-Type: image/jpeg\r\nContent-Length: ${buf.length}\r\n\r\n`); r.write(buf); r.write('\r\n') }
+const srv = http.createServer((req, res) => {
+  if (req.url === '/stream') {
+    res.writeHead(200, { 'Content-Type': 'multipart/x-mixed-replace; boundary=f', 'Cache-Control': 'no-cache', Connection: 'close' })
+    clientes.add(res); req.on('close', () => clientes.delete(res))
+    if (ultimoFrame) enviar(res, ultimoFrame)
+    return
+  }
+  res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' })
+  res.end('<!doctype html><title>Gangues ao vivo</title><body style="margin:0;background:#111;display:flex;justify-content:center;align-items:center;height:100vh"><img src="/stream" style="height:100vh;max-width:100vw;object-fit:contain">')
+}).listen(5199)
+const cdp = await ctx.newCDPSession(page)
+if (GRAVAR) await cdp.send('Emulation.setDeviceMetricsOverride', { width: 432, height: 768, deviceScaleFactor: 0, mobile: false })
+cdp.on('Page.screencastFrame', f => {
+  cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }).catch(() => {})
+  ultimoFrame = Buffer.from(f.data, 'base64'); for (const r of clientes) enviar(r, ultimoFrame)
+})
+await cdp.send('Page.startScreencast', GRAVAR ? { format: 'jpeg', quality: 92 } : { format: 'jpeg', quality: 90, maxWidth: 1080, maxHeight: 1920 })
+// Gravador: 30 fps fixos pelo relógio (repete o último quadro quando a tela
+// não muda), direto pro ffmpeg.
+let ffmpeg = null, gravT0 = 0, quadros = 0, gravTimer = null
+if (GRAVAR) {
+  ffmpeg = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', '30', '-c:v', 'mjpeg', '-i', '-', '-vf', 'scale=1080:1920:flags=lanczos', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', OUT + '/gameplay.mp4'], { stdio: ['pipe', 'inherit', 'inherit'] })
+  ffmpeg.stdin.on('error', () => {})
+  gravT0 = Date.now()
+  gravTimer = setInterval(() => {
+    if (!ultimoFrame) return
+    const devia = Math.floor((Date.now() - gravT0) / (1000 / 30))
+    while (quadros < devia) { ffmpeg.stdin.write(ultimoFrame); quadros++ }
+  }, 15)
+  note('GRAVANDO → ' + OUT + '/gameplay.mp4')
+}
+const tempoVideo = () => { const t = Math.round((Date.now() - (gravT0 || T0)) / 1000); return `${Math.floor(t / 3600)}:${String(Math.floor(t / 60) % 60).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}` }
+note('AO VIVO: http://localhost:5199')
+
+// ---------- helpers de DOM ----------
+const vis = async (sel) => (await page.locator(sel).filter({ visible: true }).count()) > 0
+const click = async (sel, opt = {}) => { rastrear('click ' + sel + (opt.hasText ? ' ' + opt.hasText : '')); const l = page.locator(sel, opt).filter({ visible: true }).first(); if (!(await l.count())) return false; await l.click({ timeout: 3000 }).catch(() => {}); return true }
+
+// Simon: observador no próprio navegador grava a sequência que acende
+await ctx.addInitScript(() => {
+  const S = window.__botSimon = { seq: [], prev: -1, fresh: true }
+  setInterval(() => {
+    const bs = [...document.querySelectorAll('.gang-cena-puzzle-wrap button')].filter(b => b.style.aspectRatio)
+    if (bs.length !== 4) { S.seq = []; S.prev = -1; S.fresh = true; return }
+    const dis = bs[0].disabled, lit = bs.findIndex(b => (b.style.transform || '').includes('1.05'))
+    if (dis) { if (lit >= 0 && S.prev < 0) { if (S.fresh) { S.seq = []; S.fresh = false } S.seq.push(lit) } S.prev = lit } else { S.fresh = true; S.prev = -1 }
+  }, 30)
+})
+
+// ---------- planejador (usa o motor de colisão do jogo) ----------
+async function instalarPlanejador() {
+  await page.evaluate(async (mundo) => {
+    const M = await import('/src/pages/games/Gangues/engine/ganguesCenaMotor.js')
+    const C = await import(`/src/pages/games/Gangues/data/cenas/${mundo}/index.js`)
+    const H = await import('/src/pages/games/Gangues/data/cenas/cenaHelpers.js')
+    const X = await import('/src/pages/games/Gangues/data/ganguesCharacters.js')
+    const L = await import('/src/pages/games/Gangues/data/ganguesLoadout.js')
+    const E = await import('/src/pages/games/Gangues/data/ganguesEquip.js')
+    const CENA = C['CENA_' + mundo.toUpperCase()]
+    window.__botAmb = () => {
+      const st = window.__ganguesStore.getState()
+      const prog = { resolvidos: {}, revelados: {}, boss: false, ...(st.cenaProgresso?.[mundo] || {}) }
+      const local = prog.posicao?.local || null
+      const baseFeita = H.portaoAberto(CENA, prog.resolvidos)
+      const amb = M.montarAmbiente(CENA, local, prog, baseFeita, Boolean(prog.boss), st.storyProgress?.__flags || {})
+      return { amb, prog, local, baseFeita, st }
+    }
+    window.__botPos = () => { const el = document.querySelector('.gang-world-player'); return el && { x: Math.round(parseFloat(el.style.left)), y: Math.round(parseFloat(el.style.top)) } }
+    const achar = (amb, id) => amb?.alvos.find(a => id === '__chefe' ? a.ehChefe : a.id === id)
+    window.__botEstado = () => {
+      const { amb, prog, local, baseFeita, st } = window.__botAmb()
+      const time = st.activeParty.length ? st.activeParty : st.roster
+      const membros = time.map(m => {
+        // PV máximo COM equipamento (peça dá PV fixo) — sem isso a vida passava de 100%.
+        const eff = E.getGanguesAttributesWithEquip(m.attributes)
+        const r = L.getGanguesResources(m.combat_path, eff?.PV ?? m.attributes?.PV, eff?.PM ?? m.attributes?.PM)
+        const pv = Math.min(r.pvMax, m.attributes?.pv_atual ?? r.pvMax)
+        const bonus = ['A', 'H', 'D'].reduce((s, k) => s + Math.max(0, (Number(eff?.[k]) || 0) - (Number(m.attributes?.[k]) || 0)), 0)
+        return { nome: m.sheet_name, nivel: (X.getGanguesLevelFromXp ? X.getGanguesLevelFromXp(m.xp_total ?? 0) : m.level) + bonus, bonusEquip: bonus, pv, pvMax: r.pvMax }
+      })
+      return {
+        local, baseFeita, boss: Boolean(prog.boss), resolvidos: Object.keys(prog.resolvidos || {}), revelados: Object.keys(prog.revelados || {}),
+        grana: st.grana, rep: st.rep, divida: st.storyProgress?.__birosca?.divida || 0,
+        membros, nivel: Math.round(membros.reduce((s, m) => s + m.nivel, 0) / Math.max(1, membros.length)),
+        pvFrac: Math.min(...membros.map(m => m.pvMax ? m.pv / m.pvMax : 1)),
+        alvos: (amb?.alvos || []).map(a => ({ id: a.ehChefe ? '__chefe' : a.id, estado: a.estado, porta: a.ehPorta ? a.interId : null })),
+      }
+    }
+    // onde mora um POI: rua (null) ou {inter, comodo}
+    window.__botLocalizar = (id) => {
+      let achou = null
+      for (const [inter, def] of Object.entries(CENA.interiores || {})) (def.comodos || []).forEach((c, i) => { (c.pois || []).forEach(pd => { if (!achou && (pd.ref || pd.poi?.id) === id) achou = { inter, comodo: i } }) })
+      return achou
+    }
+    window.__botPlano = (alvoId) => {
+      const { amb } = window.__botAmb(); const alvo = achar(amb, alvoId)
+      if (!alvo) return { erro: 'alvo não visível: ' + alvoId }
+      if (alvo.estado === 'trancado' && !alvo.ehPassagem) return { erro: 'trancado: ' + alvoId }
+      const W = amb.world || M.WORLD, ini = window.__botPos()
+      if (!ini) return { erro: 'sem jogador' }
+      const outros = amb.alvos.filter(a => a !== alvo && a.zona && (a.estado === 'disponivel' || a.repetivel))
+      const livre = p => !outros.some(a => M.insideZone(p, a.zona))
+      const meta = p => M.insideZone(p, alvo.zona) && (window.__botExclusivo === false || livre(p))
+      if (meta(ini)) return { moves: [] }
+      const key = p => p.x + ',' + p.y, prev = new Map([[key(ini), null]]), fila = [ini]
+      const D = [[1, 0, 'ArrowRight'], [-1, 0, 'ArrowLeft'], [0, 1, 'ArrowDown'], [0, -1, 'ArrowUp']]
+      while (fila.length) {
+        const p = fila.shift()
+        if (meta(p)) { const moves = []; let k = key(p); while (prev.get(k)) { const [pk, m] = prev.get(k); moves.unshift(m); k = pk } return { moves } }
+        for (const [dx, dy, m] of D) {
+          const q = M.stepPlayer(p, dx, dy, amb.gateAtivo, amb.colliders, W)
+          if (q === p || prev.has(key(q))) continue
+          prev.set(key(q), [key(p), m]); fila.push(q)
+        }
+        if (prev.size > 60000) break
+      }
+      if (window.__botExclusivo !== false) { window.__botExclusivo = false; const r = window.__botPlano(alvoId); window.__botExclusivo = true; return r }
+      return { erro: 'sem caminho: ' + alvoId, semCaminho: true }
+    }
+    // Caminho livre até o ponto alcançável mais perto de (x,y) — pra encostar
+    // num NPC que está do outro lado de um obstáculo (BFS pela colisão do jogo).
+    window.__botPlanoPerto = (x, y) => {
+      const { amb } = window.__botAmb(); const W = amb.world || M.WORLD, ini = window.__botPos()
+      const key = p => p.x + ',' + p.y, prev = new Map([[key(ini), null]]), fila = [ini]
+      const D = [[1, 0, 'ArrowRight'], [-1, 0, 'ArrowLeft'], [0, 1, 'ArrowDown'], [0, -1, 'ArrowUp']]
+      let melhor = ini, dMelhor = Math.hypot(ini.x - x, ini.y - y)
+      while (fila.length && prev.size < 20000) {
+        const p = fila.shift(); const d = Math.hypot(p.x - x, p.y - y)
+        if (d < dMelhor) { melhor = p; dMelhor = d }
+        for (const [dx, dy, m] of D) { const q = M.stepPlayer(p, dx, dy, amb.gateAtivo, amb.colliders, W); if (q === p || prev.has(key(q))) continue; prev.set(key(q), [key(p), m]); fila.push(q) }
+      }
+      const moves = []; let k = key(melhor); while (prev.get(k)) { const [pk, m] = prev.get(k); moves.unshift(m); k = pk }
+      return { moves, dist: Math.round(dMelhor) }
+    }
+  }, MUNDO)
+}
+const estado = () => page.evaluate(() => window.__botEstado())
+
+// ---------- modais / telas por cima da cena ----------
+let objetivo = null, escolheu = false
+// [padrão principal, ...padrões intermediários] — só o principal conta como "escolheu"
+const ESCOLHA = {
+  sinal: [/Aperta/i], oficina: [/sucata|peça/i],
+  descanso: [[/Recuperar com o caído/i, /Descansar/i], /Só quer|informa/i], descanso_2: [[/Recuperar com o caído/i, /Descansar/i], /Só quer|informa/i],
+  agiota: [/paga/i], juro_alto: [/paga/i],
+  pensao: [[/Recuperar com o caído/i, /Descansar/i], /Só quer|informa/i], pensao_2: [[/Recuperar com o caído/i, /Descansar/i], /Só quer|informa/i],
+  banca_turco: [/n[ãa]o paga|nem/i], favor_devedor: [/convenc|papo|conversa/i], radio: [/entrega|consert/i], radio_pirata: [/escut|ouv/i],
+}
+async function tratarModal() {
+  // Caiu no mapa da cidade no meio do jogo (saída do bairro): volta pro mundo certo.
+  if (objetivo && await vis('.gang-world__pergunta-acoes')) { await click('.gang-world__pergunta-acoes button:not(.is-nao)'); return 'mapa' }
+  if (objetivo && await vis('.gang-world__map')) { await bug('saiu_bairro', 'foi parar no mapa da cidade andando até ' + objetivo + ' | rastro: ' + rastro.join(' · ')); await click('button.gang-world__region-label', { hasText: CFG.label }); return 'mapa' }
+  if (await vis('.gang-tip-overlay')) { if (!(await click('.gang-tip-overlay .gang-dlg-skip'))) await click('.gang-tip-next'); return 'tutorial' }
+  if (await vis('.gang-dlg-skip')) { await click('.gang-dlg-skip'); return 'dialogo' }
+  if (await vis('.gang-multidao-prompt-btn')) { await click(MULTIDAO ? '.gang-multidao-prompt-btn--sim' : '.gang-multidao-prompt-btn:not(.gang-multidao-prompt-btn--sim)'); if (MULTIDAO) marco('briga em multidão: aceitou'); return 'multidao' }
+  if (await vis('.gang-match-result-btn')) { await click('.gang-match-result-btn'); return 'resultado' }
+  if (await vis('.gang-progression-prompt__confirm')) { await click('.gang-progression-prompt__confirm'); return 'levelup' }
+  if (await vis('.gang-report-primary')) {
+    const s = await estado().catch(() => null)
+    if (s?.boss) return 'fim'
+    await click('.gang-report-primary'); return 'relatorio'
+  }
+  if (await vis('.gloja')) { await comprar(); return 'loja' }
+  if (await vis('.gang-combat')) { await lutar(); return 'combate' }
+  if (await vis('.gang-cena-puzzle-wrap .puzzle-decoder-range')) { await decoder(); return 'puzzle' }
+  if (await vis('.gang-cena-puzzle-wrap .puzzle-stealth-grid')) { await infiltracao(); return 'puzzle' }
+  if (await vis('.gang-cena-puzzle-wrap .puzzle-dpad')) { await labirinto(); return 'puzzle' }
+  if (await vis('.gang-cena-puzzle-wrap')) { await simon(); return 'puzzle' }
+  if (await vis('.gang-cena-modal .gdlg-btn')) { await escolherPapo(); return 'papo' }
+  if (await vis('.gang-cena-modal .gang-cena-btn--go')) { await click('.gang-cena-modal .gang-cena-btn--go'); return 'modal-go' }
+  if (await vis('.gang-cena-modal')) { if (!(await click('.gang-cena-modal .gdlg-close')) && !(await click('.gang-cena-modal .gang-cena-enc-x'))) await page.keyboard.press('Escape'); return 'modal-fechar' }
+  return null
+}
+async function escolherPapo() {
+  const btns = page.locator('.gang-cena-modal .gdlg-btn:not([disabled])').filter({ visible: true })
+  const n = await btns.count(); if (!n) { await click('.gang-cena-modal .gdlg-close'); return }
+  const textos = await btns.allInnerTexts()
+  const pads = ESCOLHA[objetivo] || []
+  let i = -1, principal = false
+  if (!escolheu) {
+    const prim = pads.length ? [].concat(pads[0]) : []
+    if (!prim.length) i = 0
+    for (const re of prim) { if (i < 0) i = textos.findIndex(t => re.test(t)) }
+    principal = i >= 0
+    for (let k = 1; i < 0 && k < pads.length; k++) i = textos.findIndex(t => pads[k].test(t))
+  }
+  if (i < 0) {
+    i = textos.findIndex(t => /continua|segue|fechar|valeu|sair|bora|ok/i.test(t))
+    if (i < 0) { await click('.gang-cena-modal .gdlg-close'); return }
+  }
+  note(`papo [${objetivo}] → "${textos[i].trim().slice(0, 50)}"`)
+  if (principal) escolheu = true
+  await btns.nth(i).click().catch(() => {})
+}
+let ultimoAtaque = 0, autoTentado = false
+async function lutar() {
+  if (await vis('.gang-mdao__avancar')) {
+    if (Math.random() < 0.3) { const ini = page.locator('.gang-combat [class*=enemy] button, .gang-combat [class*=inimigo] button').first(); if (await ini.count()) await ini.click({ timeout: 1500 }).catch(() => {}) }
+    if (await page.locator('.gang-mdao__avancar:not([disabled])').count()) await click('.gang-mdao__avancar')
+    return
+  }
+  if (!autoTentado && await vis('button.gang-orb')) {
+    autoTentado = true
+    const orb = page.locator('button.gang-orb').first()
+    const bb = await orb.boundingBox().catch(() => null)
+    if (bb) { await page.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2); await page.mouse.down(); await sleep(80); await page.mouse.up() }
+    await sleep(400)
+    if (await click('.gang-orb-auto')) { await sleep(400); await click('.gang-tip-overlay .gang-dlg-skip'); note('combate no automático') }
+    await page.keyboard.press('Escape').catch(() => {})
+  }
+  if (Date.now() - ultimoAtaque > 700) { ultimoAtaque = Date.now(); await page.keyboard.press('a').catch(() => {}) }
+}
+let lojaFeita = false
+// Loja (as duas: a do Zé da Lojinha, antes do muro, e a de equipamento, depois).
+// Testa o máximo da loja como um jogador que quer ver tudo: 2 de cada
+// consumível e toda peça que ainda não tem, equipando cada uma num membro
+// diferente — sempre guardando RESERVA de grana pro descanso.
+const RESERVA = 120
+const grana = () => page.evaluate(() => window.__ganguesStore.getState().grana)
+let equipVez = 0
+async function comprar() {
+  if (lojaFeita) { await click('.gang-loja-det__x'); await click('.gloja__sair'); return }
+  lojaFeita = true
+  const comprados = []
+  const abas = await page.locator('.gloja__cats [role=tab]').count() || 1
+  for (let a = 0; a < abas; a++) {
+    if (abas > 1) { await page.locator('.gloja__cats [role=tab]').nth(a).click().catch(() => {}); await sleep(400) }
+    const n = await page.locator('.gloja-item').count()
+    for (let i = 0; i < n; i++) {
+      const it = page.locator('.gloja-item').nth(i)
+      const meta = await it.locator('.gloja-item__meta').innerText().catch(() => '')
+      const nome = (await it.locator('strong').first().innerText().catch(() => '?')).trim()
+      const ehEquip = /nív|nivel|nível/i.test(meta)
+      const precoTxt = await it.locator('.gloja-preco').first().innerText().catch(() => '')
+      const preco = Number((precoTxt.match(/\d[\d.]*/) || ['0'])[0].replace(/\./g, '')) || 0
+      if (!ehEquip) {
+        const tem = Number((meta.match(/(?:tens|tem)\s*(\d+)/i) || [0, 0])[1])
+        for (let k = tem; k < (/V[ÁA]LVULA/i.test(nome) ? 3 : 2); k++) {
+          if ((await grana()) - preco < RESERVA) break
+          if (!(await it.locator('.gloja-preco:not([disabled])').count())) break
+          await it.locator('.gloja-preco').first().click().catch(() => {}); comprados.push(nome); await sleep(300)
+        }
+        continue
+      }
+      if (/tens \d|você tem|tem \d/i.test(meta) && !/não tens|nao tens/i.test(meta)) continue
+      if ((await grana()) - preco < RESERVA) continue
+      await it.locator('.gloja-item__info').click().catch(() => {}); await sleep(500)
+      const cand = page.locator('.gloja-ficha__quem .gang-bagq-cand__btn:not([disabled])')
+      const nc = await cand.count()
+      if (nc) { await cand.nth(equipVez++ % nc).click().catch(() => {}); comprados.push(nome + ' (equipado)'); await sleep(500) }
+      if (await vis('.gang-loja-det__x')) await click('.gang-loja-det__x')
+      await sleep(250)
+    }
+  }
+  marco('loja: ' + (comprados.length ? comprados.join(', ') : 'nada comprado'))
+  await vender()
+  await click('.gloja__sair')
+}
+
+// Vende o que sobra (sucata, drop repetido): 1 de cada item com 3 ou mais, conferindo se a grana entrou.
+async function vender() {
+  const modos = page.locator('.gloja__modo'); if ((await modos.count()) < 2) return
+  await modos.nth(1).click().catch(() => {}); await sleep(500)
+  const vendidos = []
+  const abas = await page.locator('.gloja__cats [role=tab]').count() || 1
+  for (let a = 0; a < abas; a++) {
+    if (abas > 1) { await page.locator('.gloja__cats [role=tab]').nth(a).click().catch(() => {}); await sleep(400) }
+    const linhas = page.locator('.gloja-item--venda')
+    for (let i = 0; i < await linhas.count(); i++) {
+      const l = linhas.nth(i)
+      const meta = await l.locator('.gloja-item__meta').innerText().catch(() => '')
+      const qtd = Number((meta.match(/(\d+)/) || [])[1] || 0); if (qtd < 3) continue
+      const nome = (await l.locator('strong').innerText().catch(() => '?')).trim()
+      if (/V[ÁA]LVULA|COBRE|P[ÁA]GINA|PO[ÇC][ÃA]O DE HP/i.test(nome)) continue // item de missão / cura: jogador guarda
+      const antes = await grana()
+      await l.locator('.gloja-preco--venda').first().click().catch(() => {}); await sleep(400)
+      const depois = await grana()
+      if (depois > antes) vendidos.push(`${nome} (+${depois - antes})`)
+      else await bug('venda', `vendeu ${nome} e a grana não subiu (${antes} → ${depois})`)
+    }
+  }
+  marco('vendeu: ' + (vendidos.length ? vendidos.join(', ') : 'nada'))
+  await modos.nth(0).click().catch(() => {}); await sleep(300)
+}
+// Usa poção pela mochila (fora da luta) — testa o uso de item.
+async function usarBolsa() {
+  if (!(await cenaLivre())) return false
+  await page.keyboard.press('i'); await sleep(700)
+  let usou = false
+  const usar = page.locator('.gang-bag-usar').first()
+  if (await usar.count()) {
+    const nome = (await page.locator('.gang-bag-row').filter({ has: usar }).first().innerText().catch(() => '')).split('\n')[0]
+    await usar.click().catch(() => {}); await sleep(400)
+    const alvos = page.locator('.gang-bag-alvo:not([disabled])')
+    let alvo = alvos.first(), pior = 2
+    for (const a of await alvos.all()) { const m = (await a.innerText().catch(() => '')).match(/(\d+)\/(\d+)/); const f = m ? +m[1] / +m[2] : 1; if (f < pior) { pior = f; alvo = a } }
+    if (await alvo.count()) { await alvo.click().catch(() => {}); await sleep(500); usou = true; marco('usou item fora da luta: ' + nome) }
+  }
+  if (await vis('.gang-cena-enc-x')) await click('.gang-cena-enc-x'); else await page.keyboard.press('Escape')
+  await sleep(400)
+  return usou
+}
+// Decodificador: o alvo de cada canal fica à mostra — põe o slider nele e decodifica.
+async function decoder() {
+  const canais = page.locator('.gang-cena-puzzle-wrap .puzzle-decoder-canal')
+  const n = await canais.count(); const alvos = []
+  for (let i = 0; i < n; i++) {
+    const alvo = Number((await canais.nth(i).locator('.puzzle-decoder-alvo b').innerText().catch(() => '50')).trim())
+    alvos.push(alvo)
+    await canais.nth(i).locator('.puzzle-decoder-range').evaluate((el, v) => {
+      const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set
+      set.call(el, String(v)); el.dispatchEvent(new Event('input', { bubbles: true }))
+    }, alvo).catch(() => {})
+    await sleep(500)
+  }
+  note('decoder: ' + alvos.join(','))
+  await click('.gang-cena-puzzle-wrap .puzzle-btn--amber'); await sleep(1500)
+}
+// Infiltração: a cada passo lê câmeras e cones de visão e anda pela menor rota livre até a bandeira.
+async function infiltracao() {
+  let passos = 0, parado = 0
+  for (let i = 0; i < 80 && await vis('.gang-cena-puzzle-wrap .puzzle-stealth-grid'); i++) {
+    const k = await page.evaluate(() => {
+      const g = document.querySelector('.gang-cena-puzzle-wrap .puzzle-stealth-grid'); if (!g) return null
+      const cells = [...g.children], n = Math.round(Math.sqrt(cells.length))
+      let p = null, goal = [n - 1, n - 1]; const bloq = new Set()
+      cells.forEach((el, i) => { const r = Math.floor(i / n), c = i % n; if (/--player|--caught/.test(el.className)) p = [r, c]; if (/--goal/.test(el.className)) goal = [r, c]; if (/--camera|--vision/.test(el.className)) bloq.add(r + ',' + c) })
+      if (!p) return null
+      const D = [[-1, 0, 'ArrowUp'], [1, 0, 'ArrowDown'], [0, 1, 'ArrowRight'], [0, -1, 'ArrowLeft']]
+      const prev = new Map([[p.join(), null]]), q = [p]
+      while (q.length) { const [r, c] = q.shift(); if (r === goal[0] && c === goal[1]) break; for (const [dr, dc, key] of D) { const nr = r + dr, nc = c + dc, nk = nr + ',' + nc; if (nr < 0 || nc < 0 || nr >= n || nc >= n || prev.has(nk) || bloq.has(nk)) continue; prev.set(nk, [r + ',' + c, key]); q.push([nr, nc]) } }
+      let kk = goal.join(), first = null; if (!prev.has(kk)) return 'esperar'
+      while (prev.get(kk)) { const [pk, key] = prev.get(kk); first = key; kk = pk }
+      return first
+    }).catch(() => null)
+    if (!k) break
+    if (k === 'esperar') { if (++parado > 10) break; await sleep(400); continue }
+    await page.keyboard.press(k); passos++; await sleep(250)
+  }
+  note('infiltração: ' + passos + ' passos')
+  await sleep(1200)
+}
+// Labirinto: lê as paredes pelas bordas das casas e anda pelo caminho mais curto.
+async function labirinto() {
+  const r = await page.evaluate(() => {
+    const vp = document.querySelector('.gang-cena-puzzle-wrap .puzzle-stealth-viewport')
+    const cells = [...vp.firstElementChild.children]
+    const w = parseFloat(cells[0].style.width)
+    const g = new Map(); let player = null, max = 0
+    for (const el of cells) {
+      const r = Math.round(parseFloat(el.style.top) / w), c = Math.round(parseFloat(el.style.left) / w)
+      const par = b => !/transparent/.test(b)
+      g.set(r + ',' + c, { n: par(el.style.borderTop), s: par(el.style.borderBottom), e: par(el.style.borderRight), w: par(el.style.borderLeft) })
+      if (el.textContent.includes('🕵')) player = [r, c]
+      max = Math.max(max, r, c)
+    }
+    const goal = [max, max], prev = new Map([[player.join(), null]]), q = [player]
+    const D = [[-1, 0, 'n', 'ArrowUp'], [1, 0, 's', 'ArrowDown'], [0, 1, 'e', 'ArrowRight'], [0, -1, 'w', 'ArrowLeft']]
+    while (q.length) {
+      const [r, c] = q.shift(); if (r === goal[0] && c === goal[1]) break
+      for (const [dr, dc, wall, k] of D) { const nk = (r + dr) + ',' + (c + dc); if (!g.get(r + ',' + c)[wall] && g.has(nk) && !prev.has(nk)) { prev.set(nk, [r + ',' + c, k]); q.push([r + dr, c + dc]) } }
+    }
+    const keys = []; let k = goal.join(); while (prev.get(k)) { const [pk, key] = prev.get(k); keys.unshift(key); k = pk }
+    return keys
+  }).catch(() => [])
+  const BTN = { ArrowUp: '--up', ArrowDown: '--down', ArrowLeft: '--left', ArrowRight: '--right' }
+  const pos = () => page.evaluate(() => { const el = [...document.querySelectorAll('.gang-cena-puzzle-wrap .puzzle-stealth-viewport > div > div')].find(e => e.textContent.includes('🕵')); return el ? el.style.top + ',' + el.style.left : null })
+  let falhou = 0
+  for (const k of r) {
+    const antes = await pos()
+    // Joga com as setas do teclado, como no PC; se a seta não andar é bug do jogo (e usa o botão da tela pra seguir).
+    await page.keyboard.press(k); await sleep(60)
+    if (await pos() === antes) { falhou++; await page.locator('.gang-cena-puzzle-wrap .puzzle-dpad-btn' + BTN[k]).click({ timeout: 1000 }).catch(() => {}); await sleep(60) }
+  }
+  note(`labirinto: ${r.length} passos, ${falhou} não andaram`)
+  if (falhou) await bug('teclado', `labirinto: ${falhou} de ${r.length} setas do teclado não andaram`)
+  await sleep(1200)
+}
+async function simon() {
+  if (!(await vis('.gang-cena-puzzle-wrap button:not([disabled])'))) return
+  const seq = await page.evaluate(() => window.__botSimon.seq.slice())
+  if (!seq.length) return
+  note('simon: ' + seq.join(''))
+  const cores = []
+  for (const b of await page.locator('.gang-cena-puzzle-wrap button').all()) if (await b.evaluate(e => Boolean(e.style.aspectRatio))) cores.push(b)
+  for (const c of seq) { await cores[c].click().catch(() => {}); await sleep(260) }
+  await page.evaluate(() => { window.__botSimon.seq = [] })
+  await sleep(500)
+}
+const cenaLivre = async () => (await vis('.gang-world-player')) && !(await vis('.gang-cena-modal')) && !(await vis('.gang-dlg-skip')) && !(await vis('.gang-tip-overlay')) && !(await vis('.gang-progression-prompt'))
+
+async function resolverModais(maxMs = 15 * 60e3) {
+  const ini = Date.now(); let parado = 0, ultimo = ''
+  while (Date.now() - ini < maxMs) {
+    if (await cenaLivre()) return true
+    if (process.env.SHOTS) await shot('modal_' + objetivo)
+    const r = await tratarModal()
+    if (process.env.SHOTS) note('modal → ' + r)
+    if (r === 'fim') return 'fim'
+    if (r === 'combate' && ultimo !== 'combate') { autoTentado = false; marco('luta: ' + objetivo) }
+    if (!r) { parado++; if (parado === 40) await bug('travou', 'tela sem saída reconhecida (objetivo ' + objetivo + ')'); if (parado > 60) return false } else parado = 0
+    ultimo = r || ultimo
+    await sleep(r === 'combate' ? 300 : 450)
+  }
+  await bug('timeout', 'modal não fechou em ' + maxMs / 1000 + 's (objetivo ' + objetivo + ')')
+  return false
+}
+
+// ---------- andar ----------
+async function andarCaminho(moves) {
+  let atual = null
+  for (let j = 0; j < moves.length;) {
+    const t = moves[j]; let run = 1; while (j + run < moves.length && moves[j + run] === t) run++
+    if (atual && atual !== t) await page.keyboard.up(atual)
+    if (atual !== t) await page.keyboard.down(t)
+    atual = t
+    await sleep(run * 110 - (j + run >= moves.length ? 40 : 0))
+    j += run
+  }
+  if (atual) await page.keyboard.up(atual)
+}
+async function irAte(alvoId) {
+  let semProgresso = 0, ultimaPos = null
+  for (let tent = 0; tent < 150; tent++) {
+    if (!(await cenaLivre())) { const r = await resolverModais(); if (r === 'fim') return { fim: true }; continue }
+    const r = await page.evaluate(id => window.__botPlano(id), alvoId)
+    if (r.erro) return r
+    if (process.env.DEBUGMOV) note(`irAte ${alvoId}: ${r.moves.length} passos, pos ${JSON.stringify(await page.evaluate(() => window.__botPos()))}`)
+    if (!r.moves.length) return { ok: true }
+    // Caminho inteiro de uma vez, trocando de seta sem soltar no meio — andar
+    // contínuo como um jogador (antes: segmento, solta, espera, replaneja).
+    await andarCaminho(r.moves.slice(0, 40))
+    await sleep(60)
+    const pos = await page.evaluate(() => window.__botPos())
+    if (pos && ultimaPos && pos.x === ultimaPos.x && pos.y === ultimaPos.y) { if (++semProgresso > 15) { await shot('preso_' + alvoId); return { erro: 'preso andando até ' + alvoId } } } else semProgresso = 0
+    ultimaPos = pos
+  }
+  return { erro: 'desistiu de ' + alvoId }
+}
+async function encostar() {
+  for (let i = 0; i < 40; i++) {
+    if (await page.locator('.gang-world-interagir:not([disabled])').count()) return true
+    const d = await page.evaluate(() => {
+      const pl = document.querySelector('.gang-world-player>span')?.getBoundingClientRect(); if (!pl) return null
+      let best = null
+      for (const el of document.querySelectorAll('.gang-world-npc')) { const r = el.getBoundingClientRect(); const dx = r.left + r.width / 2 - (pl.left + pl.width / 2), dy = r.top + r.height / 2 - (pl.top + pl.height / 2); const dist = Math.hypot(dx, dy); if (!best || dist < best.dist) best = { dx, dy, dist } }
+      return best
+    })
+    if (process.env.DEBUGMOV) note('encostar ' + JSON.stringify(d))
+    if (!d) return false
+    // Reto não chega (parede no meio): dá a volta pelo caminho livre até o NPC.
+    if (i % 4 === 3) {
+      const r = await page.evaluate(({ dx, dy }) => { const p = window.__botPos(); return window.__botPlanoPerto(p.x + dx, p.y + dy) }, d)
+      if (r.moves.length) {
+        for (let j = 0; j < r.moves.length;) { const t = r.moves[j]; let run = 1; while (j + run < r.moves.length && r.moves[j + run] === t && run < 12) run++; await page.keyboard.down(t); await sleep(run * 110 - 40); await page.keyboard.up(t); await sleep(120); j += run; if (await page.locator('.gang-world-interagir:not([disabled])').count()) return true }
+        continue
+      }
+    }
+    const tecla = Math.abs(d.dx) > Math.abs(d.dy) ? (d.dx > 0 ? 'ArrowRight' : 'ArrowLeft') : (d.dy > 0 ? 'ArrowDown' : 'ArrowUp')
+    await page.keyboard.down(tecla); await sleep(90); await page.keyboard.up(tecla); await sleep(200)
+  }
+  return false
+}
+async function apertarE() {
+  if (!(await page.locator('.gang-world-interagir:not([disabled])').count())) await encostar()
+  rastrear('E em ' + JSON.stringify(await page.evaluate(() => window.__botPos()).catch(() => null)) + ' botão: ' + (await page.locator('.gang-world-interagir').first().innerText().catch(() => '?')).replace(/\s+/g, ' ').slice(0, 40))
+  if (/SAIR DO BAIRRO/i.test(await page.locator('.gang-world-interagir').first().innerText().catch(() => ''))) { note('E ia sair do bairro (objetivo ' + objetivo + ') — não aperta | rastro: ' + rastro.slice(-6).join(' · ')); saidaEvitada++; return }
+  await page.keyboard.press('e'); await sleep(600)
+}
+let saidaEvitada = 0
+async function esperarFade() { await sleep(2600); for (let i = 0; i < 20 && !(await cenaLivre()); i++) { const r = await tratarModal(); if (!r) await sleep(300) } }
+
+// Atravessa pelo túnel (lado de baixo ↔ lado de cima do muro)
+async function cruzarMuro() { for (let t = 0; t < 2; t++) if (await cruzarMuro1()) return true; return false }
+async function cruzarMuro1() {
+  const s = await estado()
+  if (!s.baseFeita) return false
+  const portas = s.alvos.filter(a => a.porta === CFG.tunel).map(a => a.id)
+  note('cruzarMuro: portas ' + portas.join(','))
+  for (const p of portas) {
+    const r = await irAte(p); if (!r.ok) { note('cruzarMuro ' + p + ': ' + r.erro); continue }
+    await apertarE(); await esperarFade()
+    const s2 = await estado(); if (!s2.local) { note('cruzarMuro: não entrou em ' + p); continue }
+    const subir = s2.local.comodo === 0
+    for (let k = 0; k < 3; k++) {
+      const atual = (await estado()).local; if (!atual) break
+      const alvo = subir ? (atual.comodo === 2 ? '__saida' : '__passagem') : (atual.comodo === 0 ? '__saida' : '__volta')
+      const rr = await irAte(alvo); if (!rr.ok) { note('túnel: ' + (rr.erro || '')); return false }
+      await apertarE(); await esperarFade()
+    }
+    // Confere de verdade: fora do túnel e do outro lado do muro. As passagens
+    // do túnel ficam trancadas até vencer tunel_m1/tunel_m2 — antes disso o
+    // bot "cruzava" sem sair do lugar e repetia pra sempre.
+    const fim = await estado(), pos = await page.evaluate(() => window.__botPos())
+    if (fim.local || !pos || (subir ? pos.y > 1340 : pos.y < 1340)) {
+      note('túnel: não atravessou (passagem trancada?) — saindo')
+      for (let k = 0; k < 4 && (await estado()).local; k++) { const l = (await estado()).local; if (!(await irAte(l.comodo === 0 ? '__saida' : '__volta')).ok) break; await apertarE(); await esperarFade() }
+      return false
+    }
+    note('cruzou o muro pelo túnel (' + (subir ? 'subindo' : 'descendo') + ')')
+    return true
+  }
+  return false
+}
+
+// Vai até o POI (rua ou interior) e fica dentro da zona dele
+const vistos = new Set()
+async function irPara(id) {
+  const destino = await page.evaluate(i => window.__botLocalizar(i), id)
+  for (let passo = 0; passo < 14; passo++) {
+    const s = await estado()
+    if (!s.local) {
+      if (!destino) {
+        const r = await irAte(id); if (r.fim) return 'fim'
+        if (r.ok) return true
+        if (r.semCaminho && await cruzarMuro()) continue
+        note('irPara ' + id + ': ' + r.erro); return false
+      }
+      const portas = s.alvos.filter(a => a.porta === destino.inter && a.estado === 'disponivel').map(a => a.id)
+      let entrou = false
+      for (const p of portas) { const r = await irAte(p); if (r.ok) { await apertarE(); await esperarFade(); entrou = Boolean((await estado()).local); if (entrou) break } }
+      if (entrou && !vistos.has(destino.inter)) { vistos.add(destino.inter); await shot('interior_' + destino.inter) }
+      if (!entrou) { if (await cruzarMuro()) continue; note('irPara ' + id + ': não achou porta de ' + destino.inter); return false }
+      continue
+    }
+    if (destino && destino.inter === s.local.id) {
+      if (s.local.comodo === destino.comodo) { const r = await irAte(id); if (r.ok) return true; note('irPara ' + id + ': ' + r.erro); return false }
+      const via = s.local.comodo < destino.comodo ? '__passagem' : '__volta'
+      const r = await irAte(via); if (!r.ok) { note('irPara ' + id + ' via ' + via + ': ' + r.erro); return false }
+      await apertarE(); await esperarFade(); continue
+    }
+    const temSaida = s.alvos.some(a => a.id === '__saida')
+    const r = await irAte(temSaida ? '__saida' : '__volta'); if (!r.ok) { note('saindo do interior: ' + r.erro); return false }
+    await apertarE(); await esperarFade()
+  }
+  return false
+}
+
+async function fazer(...a) { let t; const r = await Promise.race([fazer0(...a), new Promise(ok => { t = setTimeout(() => ok("timeout"), 360000) })]); clearTimeout(t); if (r === 'timeout') { await bug('travou', 'fazer ' + a[0] + ' passou de 6 min sem terminar'); await page.keyboard.press('Escape').catch(() => {}) } return r === 'timeout' ? false : r }
+async function fazer0(id, rotulo) {
+  objetivo = id; escolheu = false
+  note(`→ ${rotulo || id}`)
+  const r = await irPara(id); if (r === 'fim') return 'fim'
+  if (!r) return false
+  await apertarE()
+  if (await cenaLivre()) {
+    await sleep(800)
+    if (await cenaLivre()) { await encostar(); await apertarE(); await sleep(600) }
+    if (await cenaLivre()) { const st = await estado(); if (st.resolvidos.includes(id)) return true; await bug('nao_abriu', `apertou E em ${id} e nada abriu (local ${JSON.stringify(st.local)}, alvos ${st.alvos.map(a => a.id + ':' + a.estado).join(',')})`); return false }
+  }
+  const m = await resolverModais(); if (m === 'fim') return 'fim'
+  // Depois da luta: onde o boneco aparece (tela) × onde o jogo guardou a posição
+  await sleep(1500)
+  const p = await page.evaluate(m => { const el = document.querySelector('.gang-world-player'); const pos = window.__ganguesStore.getState().cenaProgresso?.[m]?.posicao; return { tela: el && [Math.round(parseFloat(el.style.left)), Math.round(parseFloat(el.style.top))], salvo: pos && [pos.x, pos.y], botao: document.querySelector('.gang-world-interagir')?.innerText.replace(/\s+/g, ' ').slice(0, 30) } }, MUNDO).catch(() => null)
+  rastrear('pós-' + id + ' ' + JSON.stringify(p)); note('pós-' + id + ' ' + JSON.stringify(p))
+  return true
+}
+
+// ---------- estratégia ----------
+const { ORDEM, NIVEL, REP, FARM } = CFG
+const feitoLocal = new Set()
+// nivelRec de cada ponto, igual ao dado do jogo (data/cenas/pista/*.js, 27/11/2026).
+// Tenta a partir de nivelRec − 4; cada derrota a mais exige +2 níveis (teto: nivelRec).
+const derrotas = {}
+
+async function farmar(s, motivo) {
+  const alvo = FARM.find(f => s.resolvidos.includes(f) && (NIVEL[f] || 0) <= s.nivel + 2) || FARM.find(f => s.resolvidos.includes(f)) || CFG.inicio
+  marco(`farm em ${alvo} (${motivo}) — nível ${s.nivel}, rep ${s.rep}, grana ${s.grana}`)
+  const r = await fazer(alvo, 'farm ' + alvo)
+  farmFalhas = r ? 0 : farmFalhas + 1
+  if (farmFalhas === 8) await bug('progresso', 'farm em ' + alvo + ' falhou 8 vezes seguidas')
+  if (!r) await sleep(2000)
+  return r
+}
+let farmFalhas = 0
+
+let curaBloqueadaAte = 0, proxLoja = 0, proxLojinha = 0, bolsaEm = -99
+async function jogar() {
+  for (let ciclo = 0; ciclo < 3000 && Date.now() - T0 < LIMITE_MS; ciclo++) {
+    const s = await estado()
+    if (s.boss) { marco('CHEFE CARVÃO DERROTADO'); return true }
+    if (ciclo % 5 === 0) note(`⏱ ${tempoVideo()} · estado: nível ${s.nivel} · pv ${Math.round(s.pvFrac * 100)}% · grana ${s.grana} · rep ${s.rep} · dívida ${s.divida} · feitos ${s.resolvidos.length}`)
+    if (s.divida > 0 && s.grana >= s.divida) { await fazer(CFG.agiota, 'pagar dívida'); continue }
+    const temCaido = s.membros.some(m => m.pv <= 0)
+    if (s.pvFrac < 0.55 && s.grana >= (temCaido ? 30 : 10) && ciclo >= curaBloqueadaAte) {
+      const pvAntes = s.pvFrac
+      if (!temCaido && ciclo - bolsaEm > 12) { bolsaEm = ciclo; if (await usarBolsa()) { const dep = await estado(); if (dep.pvFrac > pvAntes) { marco(`poção: pv ${Math.round(pvAntes * 100)}% → ${Math.round(dep.pvFrac * 100)}%`); continue } await bug('item', `usou poção e a vida não subiu (${Math.round(pvAntes * 100)}% → ${Math.round(dep.pvFrac * 100)}%)`) } }
+      const foi = await fazer(s.resolvidos.includes(CFG.posMuro) && !s.local ? CFG.descanso2 : CFG.descanso, 'descansar')
+      const dep = await estado()
+      if (!foi) { curaBloqueadaAte = ciclo + 4; note('não chegou no descanso') }
+      else if (dep.pvFrac <= pvAntes) { curaBloqueadaAte = ciclo + 4; await bug('cura', `descanso não curou (pv ${Math.round(pvAntes * 100)}% → ${Math.round(dep.pvFrac * 100)}%, grana ${s.grana} → ${dep.grana})`) }
+      else marco(`curou: pv ${Math.round(pvAntes * 100)}% → ${Math.round(dep.pvFrac * 100)}%`)
+      continue
+    }
+    if (s.resolvidos.includes(CFG.inicio) && !s.local && s.grana >= RESERVA + 60 && ciclo >= proxLojinha && !s.resolvidos.includes(CFG.fimLojas)) { proxLojinha = ciclo + 30; lojaFeita = false; await fazer(CFG.lojaAntes, 'loja antes do muro'); continue }
+    if (s.baseFeita && s.grana >= 300 && ciclo >= proxLoja && s.resolvidos.includes(CFG.tunelAberto) && !s.resolvidos.includes(CFG.fimLojas)) { proxLoja = ciclo + 40; lojaFeita = false; await fazer(CFG.lojaDepois, 'loja depois do muro'); continue }
+    const visivel = async id => {
+      if (id === '__chefe' || s.alvos.some(a => a.id === id)) return true
+      const d = await page.evaluate(i => window.__botLocalizar(i), id).catch(() => null)
+      // ponto de interior: só se a porta do interior já abre (ou já está lá dentro)
+      return Boolean(d) && (s.local?.id === d.inter || s.alvos.some(a => a.porta === d.inter && a.estado !== 'trancado'))
+    }
+    let prox = null
+    for (const id of ORDEM) { if (id === '__chefe' ? s.boss : (s.resolvidos.includes(id) || feitoLocal.has(id))) continue; if (await visivel(id)) { prox = id; break } }
+    if (!prox) { await farmar(s, 'nada novo visível'); continue }
+    if (s.divida > 0 && prox === '__chefe') { await farmar(s, 'pagar dívida'); continue }
+    if (REP[prox] && s.rep < REP[prox]) { await farmar(s, 'rep para ' + prox); continue }
+    if (NIVEL[prox] && s.nivel < NIVEL[prox] - 4) { await farmar(s, 'nível para ' + prox); continue }
+    if ((derrotas[prox] || 0) >= 2 && s.nivel < Math.min(NIVEL[prox] || 0, (NIVEL[prox] || 0) - 4 + 2 * (derrotas[prox] - 1))) { await farmar(s, `perdeu ${derrotas[prox]}x ` + prox); continue }
+    const antes = s.resolvidos.length
+    const r = await fazer(prox)
+    if (r === 'fim') continue
+    const depois = await estado()
+    // papo repetível (informante) o jogo nunca marca como resolvido: vale ter feito a escolha
+    if (escolheu && !depois.resolvidos.includes(prox) && prox !== '__chefe') { feitoLocal.add(prox); marco('feito (papo repetível): ' + prox); continue }
+    if (prox === '__chefe' ? depois.boss : depois.resolvidos.includes(prox)) { marco('feito: ' + prox); derrotas[prox] = 0; await shot('feito_' + prox.replace(/_/g, '-')) }
+    else {
+      derrotas[prox] = (derrotas[prox] || 0) + 1
+      note(`não concluiu ${prox} (tentativa ${derrotas[prox]})`)
+      if (derrotas[prox] >= 6) { await bug('progresso', `não consegue concluir ${prox} depois de 6 tentativas`); return false }
+    }
+    if (depois.resolvidos.length < antes) await bug('regressao', 'POIs resolvidos diminuíram')
+  }
+  return false
+}
+
+// ---------- entrada no jogo ----------
+let foiLobby = MUNDO === 'pista'
+const TELAS = [
+  ['controle', '.gang-controle-pergunta', async () => { await page.keyboard.press('t') }],
+  ['saves', '.gang-saves__card', async () => { await click('.gang-saves__card') }],
+  ['fundar', '.gang-saves__spray--primary', async () => { await click('.gang-saves__spray--primary') }],
+  ['naming', '#gang-nome-input', async () => { await page.fill('#gang-nome-input', 'Bonde do Bot'); await click('.gang-naming-spray') }],
+  ['lobby-vazio', '.gang-onboarding-spray', async () => { await click('.gang-onboarding-spray') }],
+  ['ficha-modal', '.gang-sheet-modal', async () => {
+    const sel = page.locator('.gang-sheet-modal__select').first()
+    const c = await sel.getAttribute('class', { timeout: 2000 }).catch(() => null); if (c !== null && !c.includes('is-selected')) { await sel.click({ timeout: 3000 }).catch(() => {}); note('recrutou') }
+    await sleep(500); if (await vis('.gang-sheet-modal')) await click('.gang-sheet-modal__close')
+    await click('.gang-recruit__arrow--right')
+  }],
+  ['recrutamento', '.gang-recruit', async () => {
+    if (await page.locator('.gang-recruit__confirm:not([disabled])').count()) { await click('.gang-recruit__confirm'); return }
+    const atual = page.locator('.gang-fighter-card--current').first()
+    const cls = await atual.getAttribute('class', { timeout: 2000 }).catch(() => null); if (cls === null) return
+    if (cls.includes('--selected')) await click('.gang-recruit__arrow--right'); else await atual.click({ timeout: 3000 }).catch(() => {})
+  }],
+  ['recrutar-vaga', '.gang-new-sheet', async () => { marco('recrutando membro novo (vaga livre)'); await click('.gang-new-sheet') }],
+  ['lobby', '.gang-home-actions__play', async () => { await click('.gang-home-actions__play') }],
+  ['modos', '.gang-modes-card--historia', async () => { await click('.gang-modes-dif-btn--facil'); await sleep(300); await click('.gang-modes-card--historia') }],
+  ['mapa-confirma', '.gang-world__pergunta-acoes', async () => { await click('.gang-world__pergunta-acoes button:not(.is-nao)') }],
+  ['mapa', '.gang-world__map', async () => {
+    // 1ª vez no mapa: passa no lobby pra ver se tem vaga de recruta (o chefe derrotado libera uma).
+    if (!foiLobby) { foiLobby = true; note('mapa → lobby (conferir vaga de recruta)'); await click('.gang-world__top-gang'); return }
+    await click('button.gang-world__region-label', { hasText: CFG.label })
+  }],
+]
+async function entrarNaPista() {
+  let ultima = '', parado = 0
+  for (let passo = 0; passo < 300; passo++) {
+    await sleep(600)
+    if (await vis('.gang-world-player')) {
+      if (await cenaLivre()) {
+        // O save abre na última cena jogada: se não é o mundo pedido, sai pelo "← voltar" até o mapa.
+        const terr = await page.evaluate(() => window.__ganguesStore.getState().storyTarget?.territorioId)
+        if (terr === MUNDO) return true
+        note(`cena aberta é ${terr}, quero ${MUNDO} — voltando pro mapa`)
+        await click('.gang-cena-worldhud > button:first-child'); await sleep(1500); continue
+      }
+      await tratarModal(); continue
+    }
+    if (await tratarModal()) continue
+    let t = null; for (const x of TELAS) if (await vis(x[1])) { t = x; break }
+    const nome = t?.[0] || '?'
+    if (nome !== ultima) { note('tela: ' + nome); ultima = nome; parado = 0 } else if (++parado > 30) { await bug('travou', 'entrada presa em ' + nome); return false }
+    if (t) await t[2]().catch(e => note(`tela ${nome}: ${e.message.split("\n")[0]} (relendo)`))
+  }
+  return false
+}
+
+async function apagarSaves() {
+  for (let i = 0; i < 5 && await vis('.gang-saves__card-delete'); i++) {
+    page.once('dialog', d => d.accept())
+    await click('.gang-saves__card-delete'); await sleep(800)
+    await click('button', { hasText: /apagar|sim|confirm/i }); await sleep(1500)
+  }
+  note('saves apagados')
+}
+
+let resultado = false
+try {
+  await sleep(Number(process.env.ESPERA ?? 12000))
+  await page.goto(BASE + '/login')
+  await page.evaluate(() => { localStorage.setItem('ldi-gangues-controle', 'teclado'); localStorage.setItem('ldi-gangues-velocidade-auto', '3') })
+  await page.fill('input[type="email"]', env.BOT_QA_EMAIL)
+  await page.fill('input[type="password"]', env.BOT_QA_PASSWORD)
+  await page.click('button[type="submit"]')
+  await page.waitForURL(u => !u.pathname.startsWith('/login'), { timeout: 20000 })
+  marco('logado')
+  await page.goto(BASE + '/games/ldi-gangues')
+  await sleep(4000)
+  if (process.env.NOVO && await vis('.gang-saves__card')) await apagarSaves()
+  if (!(await entrarNaPista())) throw new Error('não entrou na Pista')
+  marco('entrou na Pista')
+  if (process.env.MEDIR) {
+    const r = await page.evaluate(async () => {
+      const el = () => document.querySelector('.gang-world-player'), w = () => document.querySelector('.gang-cena-world')
+      const res = {}
+      for (const k of ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']) {
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: k }))
+        const xs = [], cs = []; const t0 = performance.now()
+        await new Promise(ok => { const f = () => { const st = el().style; xs.push(parseFloat(st.left) + parseFloat(st.top)); const m = new DOMMatrix(getComputedStyle(w()).transform); cs.push(m.m41 + m.m42); performance.now() - t0 < 1500 ? requestAnimationFrame(f) : ok() }; requestAnimationFrame(f) })
+        window.dispatchEvent(new KeyboardEvent('keyup', { key: k }))
+        await new Promise(ok => setTimeout(ok, 400))
+        const an = a => { const d = a.slice(1).map((v, i) => Math.abs(v - a[i])).slice(8, -8); return { q: d.length, parados: d.filter(v => v < 0.05).length, min: +Math.min(...d).toFixed(2), max: +Math.max(...d).toFixed(2), anda: +(a.at(-1) - a[0]).toFixed(0) } }
+        res[k] = { fps: Math.round(xs.length / 1.5), boneco: an(xs), camera: an(cs) }
+      }
+      return res
+    })
+    note('MEDIDA ' + JSON.stringify(r))
+    const pos0 = await page.evaluate((() => { const el = document.querySelector('.gang-world-player'); return { x: el.style.left, y: el.style.top } }))
+    await page.keyboard.down('ArrowUp'); await sleep(800); await page.keyboard.up('ArrowUp'); await sleep(300)
+    const pos1 = await page.evaluate((() => { const el = document.querySelector('.gang-world-player'); return { x: el.style.left, y: el.style.top } }))
+    note('TECLADO REAL ' + JSON.stringify({ pos0, pos1, overlays: await page.evaluate(() => [...document.querySelectorAll('.gang-tip-overlay,.gang-dlg-skip,.gang-cena-modal,[class*=dialog],[class*=Dialog],[class*=overlay]')].filter(e => e.offsetParent || getComputedStyle(e).position === 'fixed').map(e => e.className).slice(0, 8)), foco: await page.evaluate(() => document.hasFocus() + ' ' + document.activeElement?.tagName) }))
+    await browser.close(); process.exit(0)
+  }
+  await instalarPlanejador()
+  if (process.env.DUMP) { note('DUMP ' + await page.evaluate(() => { const s = window.__ganguesStore.getState(); return JSON.stringify({ party: s.activeParty.map(m => ({ n: m.sheet_name, a: m.attributes, xp: m.xp_total, lv: m.level, cp: m.combat_path })), est: window.__botEstado().membros }) })); throw new Error('dump') }
+  // Exceção no meio do jogo (elemento sumiu, tela inesperada) vira bug no
+  // relatório e o bot segue de onde está, em vez de encerrar a partida.
+  for (let vida = 0; vida < 20; vida++) {
+    try { resultado = await jogar(); break }
+    catch (e) {
+      if (/closed|Target page/i.test(e.message)) throw e
+      await bug('excecao', e.message.split('\n')[0]); await page.keyboard.press('Escape').catch(() => {}); await sleep(1500)
+    }
+  }
+} catch (e) {
+  await bug('excecao', e.message.split('\n')[0])
+} finally {
+  const s = await estado().catch(() => null)
+  const min = Math.round((Date.now() - T0) / 60000)
+  const rel = [
+    `# Relatório do bot — LDI Gangues, Pista`, ``,
+    `- Data: ${new Date().toISOString()}`, `- Duração: ${min} min`, `- Resultado: ${resultado ? '✅ chefe Carvão derrotado' : '❌ não chegou ao fim'}`,
+    s ? `- Estado final: nível ${s.nivel}, grana ${s.grana}, rep ${s.rep}, dívida ${s.divida}, POIs feitos: ${s.resolvidos.join(', ')}` : '',
+    ``, `## Bugs / problemas (${bugs.length})`, ...bugs.map(b => `- [${b.t}s] **${b.tipo}** — ${b.msg}${b.print ? ` (print: ${b.print})` : ''}`),
+    ``, `## Linha do tempo`, ...marcos.map(m => `- ${Math.floor(m.t / 60)}:${String(m.t % 60).padStart(2, '0')} — ${m.m}`),
+  ].join('\n')
+  fs.writeFileSync(OUT + '/RELATORIO.md', rel)
+  fs.writeFileSync(OUT + '/log.txt', log.join('\n'))
+  fs.writeFileSync(OUT + '/bugs.json', JSON.stringify(bugs, null, 2))
+  console.log('\n' + rel + '\n\nsaída em ' + OUT)
+  await sleep(Number(process.env.FIM ?? 30000))
+  if (ffmpeg) { clearInterval(gravTimer); await new Promise(ok => { ffmpeg.on('close', ok); ffmpeg.stdin.end() }); console.log('vídeo: ' + OUT + '/gameplay.mp4 (' + tempoVideo() + ')') }
+  for (const r of clientes) r.end(); srv.close()
+  await browser.close()
+  process.exit(0)
+}

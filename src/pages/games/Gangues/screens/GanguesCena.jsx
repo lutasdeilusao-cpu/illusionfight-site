@@ -39,6 +39,7 @@ import { WORLD, SPAWN, montarAmbiente, insideZone, validPosition, validPos, posN
 import { ALEATORIO_TIPOS } from '../engine/ganguesEncontroAleatorio.js'
 import GanguesPerseguidor from '../components/cena/GanguesPerseguidor.jsx'
 import useGanguesCenaMovimento from '../hooks/useGanguesCenaMovimento.js'
+import useGanguesCenaSuave from '../hooks/useGanguesCenaSuave.js'
 import useGanguesEncontroAleatorio from '../hooks/useGanguesEncontroAleatorio.js'
 import useGanguesTrem from '../hooks/useGanguesTrem.js'
 import useGanguesTeclado, { clicarOpcao } from '../hooks/useGanguesTeclado.js'
@@ -120,6 +121,10 @@ export default function GanguesCena({ onNavigate, onVoltar }) {
   const { player, setPlayer, facing, andou, inputRef } = useGanguesCenaMovimento({
     intro, encontro, fade, gateRef, collidersRef, worldRef, initialPlayer: posInicial, congeladoRef,
   })
+  // Boneco e câmera desenhados quadro a quadro (ver useGanguesCenaSuave). A
+  // conta da câmera mora lá embaixo (depende de W/viewport) e chega por ref.
+  const marcadorRef = useRef(null), mundoDivRef = useRef(null), camDeRef = useRef(p => ({ x: p.x, y: p.y }))
+  useGanguesCenaSuave({ player, camDe: p => camDeRef.current(p), marcadorRef, mundoRef: mundoDivRef, resetKey: local ? `${local.id}-${local.comodo}` : 'rua' })
 
   // Linha do trem (Baixada): enquanto passa, os trilhos viram muro; quem tava neles leva dano.
   const trem = useGanguesTrem({ trem: cena?.trem, rodando: Boolean(cena?.trem) && !local && !intro && !encontro && !fade, player, setPlayer, onAtropelo: () => { store.choqueTropa(cena.trem.dano); setAviso(t('games.gangues.cena.baixada.trem_atropelo')); setTimeout(() => setAviso(null), 3000) } })
@@ -160,10 +165,19 @@ export default function GanguesCena({ onNavigate, onVoltar }) {
     setColisoes(prev => (Boolean(prev[id]) === colide ? prev : { ...prev, [id]: colide }))
   }, [])
   const colidindo = useCallback(a => ehPersonagem(a) ? Boolean(colisoes[a.id]) : insideZone(player, a.zona), [colisoes, player])
-  const perto = useMemo(() => (amb?.alvos || []).find(a => {
-    if (a.estado !== 'disponivel' && !a.repetivel) return false
-    return colidindo(a)
-  }) || null, [amb, colidindo])
+  // Zonas podem se sobrepor (ex.: porta do túnel colada na treta da Rasteira
+  // Velha) — vale o alvo mais PERTO do jogador, não o 1º da lista.
+  const perto = useMemo(() => {
+    const centro = a => a.world || (a.zona ? { x: a.zona.x + a.zona.w / 2, y: a.zona.y + a.zona.h / 2 } : player)
+    const dist = a => { const c = centro(a); return (c.x - player.x) ** 2 + (c.y - player.y) ** 2 }
+    let melhor = null
+    for (const a of amb?.alvos || []) {
+      if (a.estado !== 'disponivel' && !a.repetivel) continue
+      if (!colidindo(a)) continue
+      if (!melhor || dist(a) < dist(melhor)) melhor = a
+    }
+    return melhor
+  }, [amb, colidindo, player])
   const { feitos, total } = cena ? contarCena(cena, prog.resolvidos, prog.boss) : { feitos: 0, total: 0 }
   // local aponta pra um interior/cômodo que não existe (save antigo, cena
   // diferente) → volta pra rua.
@@ -473,6 +487,10 @@ export default function GanguesCena({ onNavigate, onVoltar }) {
   // pode descer o mapa até essa folga, senão o que mora na beirada de cima
   // (passagem, porta, ponto) fica escondido atrás dela.
   const camY = W.h <= vh - CAM_TOPO_LIVRE ? (W.h - vh - CAM_TOPO_LIVRE) / 2 : Math.max(-CAM_TOPO_LIVRE, Math.min(W.h - vh, player.y - vh / 2 + lookY))
+  camDeRef.current = p => ({
+    x: W.w <= vw ? (W.w - vw) / 2 : Math.max(0, Math.min(W.w - vw, p.x - vw / 2 + lookX)),
+    y: W.h <= vh - CAM_TOPO_LIVRE ? (W.h - vh - CAM_TOPO_LIVRE) / 2 : Math.max(-CAM_TOPO_LIVRE, Math.min(W.h - vh, p.y - vh / 2 + lookY)),
+  })
   const breadcrumb = local
     ? `${t(amb.nomeLugar)}${amb.nomeComodo ? ` · ${t(amb.nomeComodo)}` : amb.andares ? ` · ${amb.comodoIdx ? t('games.gangues.cena.andar', { n: amb.comodoIdx }) : t('games.gangues.cena.andar_terreo')}` : amb.comodoTotal > 1 ? ` · ${t('games.gangues.cena.comodo', { n: amb.comodoIdx + 1, de: amb.comodoTotal })}` : ''}`
     : `${t(`games.gangues.story.territorios.${terr.id}.nome`)} `
@@ -529,7 +547,7 @@ export default function GanguesCena({ onNavigate, onVoltar }) {
         marcador. Forçar remontagem via key evita o navegador ter um valor
         anterior pra transicionar (elemento novo já nasce no transform
         final), sem tocar a suavização do passo a passo normal. */}
-    <div key={local ? `${local.id}-${local.comodo}` : 'rua'} className="gang-cena-world" style={{ width: W.w, height: W.h, transform: `translate3d(${-camX}px,${-camY}px,0)` }}>
+    <div key={local ? `${local.id}-${local.comodo}` : 'rua'} ref={mundoDivRef} className="gang-cena-world" style={{ width: W.w, height: W.h }}>
       {local ? <CenaInterior amb={amb} /> : <CenaCenario cena={cena} bossAberto={baseFeita || muroAberto} muroAberto={muroAberto} focoY={player.y} />}
       {!local && cena.trem && <TremFaixa trem={cena.trem} fase={trem.fase} t={t} />}
       {!local && (amb?.barreiras || []).map(b => <BarreiraFaixa key={b.id} b={b} t={t} />)}
@@ -543,7 +561,7 @@ export default function GanguesCena({ onNavigate, onVoltar }) {
           lugar vazio" antes de assentar no lugar certo. key força remontar
           (sem animação) toda vez que entra/sai de um interior. */}
       {!local && aleatorio.perseguidor && <GanguesPerseguidor perseguidor={aleatorio.perseguidor} t={t} />}
-      <GangMarker key={local ? `${local.id}-${local.comodo}` : 'rua'} player={player} facing={facing} gangName={store.gangName} retrato={getGanguesPortraitByTemplateId(store.getLider()?.character_template_id)} />
+      <GangMarker key={local ? `${local.id}-${local.comodo}` : 'rua'} marcadorRef={marcadorRef} facing={facing} gangName={store.gangName} retrato={getGanguesPortraitByTemplateId(store.getLider()?.character_template_id)} />
     </div><div className="gang-cena-vignette" />{noEscuro && <div className="gang-cena-apagao" style={{ '--px': `${player.x - camX}px`, '--py': `${player.y - camY}px` }} aria-hidden="true" />}{!local && (aleatorio.perseguidor?.tipo === 'policia' || aleatorio.onomatopeia === 'policia') && <div className="gang-cena-sirene" aria-hidden="true" />}{!local && cena.respeito && !prog.boss && <BarraRespeito cena={cena} prog={prog} t={t} />}{!local && cena.linhas && !prog.boss && <BarraLinhas cena={cena} cenaProgresso={store.cenaProgresso} t={t} />}{!local && cena.caderno && !prog.boss && <BarraCaderno cena={cena} prog={prog} flags={store.storyProgress.__flags || {}} t={t} />}{cena.alerta && !prog.boss && <BarraAlerta cena={cena} n={alertaDaCena(cena, store.storyProgress)} t={t} />}{hint && <div className="gang-cena-tutorial">{hint}</div>}{!local && !muroAberto && cena.muro && player.y < cena.muro.aviso && <div className="gang-cena-gatelock">🔒 {t(baseFeita ? cena.textos.muroPassagem : cena.textos.bossTrancado)}</div>}<AnimatePresence>{aleatorio.onomatopeia && <motion.div key="onomatopeia" className={`gang-cena-onomatopeia is-${ALEATORIO_TIPOS[aleatorio.onomatopeia]?.cor}`} initial={{ scale: .3, opacity: 0, rotate: -12 }} animate={{ scale: 1, opacity: 1, rotate: -6 }} exit={{ opacity: 0 }} transition={{ type: 'spring', stiffness: 520, damping: 14 }}><b>{t(`games.gangues.cena.aleatorio.${aleatorio.onomatopeia}.onomatopeia`)}</b></motion.div>}</AnimatePresence><AnimatePresence>{fade && <GanguesCarregando duracao={CARREGANDO_MS} />}</AnimatePresence></div>
     {!local && !intro && <GanguesMiniMapa player={player} alvos={minimapaAlvos} />}
     {!local && !intro && !encontro && !fade && <GanguesAlvoTutorial alvos={amb?.alvos} />}

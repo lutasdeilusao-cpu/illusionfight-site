@@ -249,7 +249,7 @@ export default function PuzzleStealthGrid({ onSolve, onFail, config = {} }) {
   const zoomScale = zoom === 3 ? viewportPx / (size * cellSize) : zoom === 2 ? 0.65 : 1
 
   return (
-    <div ref={containerRef} className="puzzle-container" style={{ userSelect: 'none' }}>
+    <div ref={containerRef} className="puzzle-container" data-usa-setas style={{ userSelect: 'none' }}>
       <div className="puzzle-title">{t('games.minigames.stealth.titulo_jogo')}</div>
       <p className="puzzle-desc">{t('games.minigames.stealth.instrucao')}</p>
       {hasTimer && <p className="puzzle-timer">⏱️ {timeLeft}s</p>}
