@@ -111,6 +111,10 @@ export default function GanguesCena({ onNavigate, onVoltar }) {
   // Checklist: o que ainda falta fechar na cena (toca no "X/10" do topo).
   const [menuAberto, setMenuAberto] = useState(false)
   const [opcoesAbertas, setOpcoesAbertas] = useState(false)
+  // Bolsa/escalação/ficha/opções abertas PELO menu: ao fechar (Esc), volta pro menu
+  const [doMenu, setDoMenu] = useState(false)
+  const subAberta = bagAberta || escalacao || opcoesAbertas || fichaIndex !== null
+  useEffect(() => { if (doMenu && !subAberta) { setDoMenu(false); setMenuAberto(true) } }, [doMenu, subAberta])
   const viewportRef = useRef(null)
   // baseFeita = fechou os ponto (portao.precisa) → destranca o TÚNEL e libera o
   // lado de lá. muroAberto = bateu o Carvão → aí sim o muro abre de vez (pra
@@ -484,15 +488,17 @@ export default function GanguesCena({ onNavigate, onVoltar }) {
   // que revisitar. Agora só mostra um selo no cabeçalho.
   // Teclado (Steam) — mapa completo em hooks/useGanguesTeclado.js.
   const confirmarTecla = () => { if (encontro?.vs) { iniciarTreta(encontro.poi); return } if (encontro) return false; if (fichaIndex !== null || bagAberta) return false; if (perto) abrir(perto); else return false }
+  // atalho (I/Tab/F) com o menu aberto troca o menu pela tela, e o Esc volta pro menu
+  const doMenuAberto = () => { if (menuAberto) { setMenuAberto(false); setDoMenu(true) } }
   teclasRef.current = {
     e: confirmarTecla, enter: confirmarTecla, espaco: confirmarTecla,
     escape: () => { if (encontro) setEncontro(null); else if (fichaIndex !== null) setFichaIndex(null); else if (bagAberta) setBagAberta(false); else setMenuAberto(true) },
     m: () => { if (encontro || fichaIndex !== null || bagAberta) return false; setMenuAberto(true) },
     numero: (_, n) => (encontro ? clicarOpcao(document.querySelector('.gang-cena-modal-card'), '.gdlg-btn, .gang-cena-btn', Number(n)) || false : false),
     b: () => { if (encontro || local) return false; brigaAuto.alternar() },
-    i: () => { if (encontro) return false; setBagAberta(v => !v) },
-    tab: () => { if (encontro) return false; setBagAberta(v => !v) },
-    f: () => { if (encontro || !store.activeParty.length) return false; setFichaIndex(i => (i === null ? 0 : null)) },
+    i: () => { if (encontro) return false; doMenuAberto(); setBagAberta(v => !v) },
+    tab: () => { if (encontro) return false; doMenuAberto(); setBagAberta(v => !v) },
+    f: () => { if (encontro || !store.activeParty.length) return false; doMenuAberto(); setFichaIndex(i => (i === null ? 0 : null)) },
   }
   const W = amb?.world || WORLD
   const vw = viewportRef.current?.clientWidth || 390, vh = viewportRef.current?.clientHeight || 620, lookX = facing === 'right' ? 52 : facing === 'left' ? -52 : 0, lookY = facing === 'down' ? 60 : facing === 'up' ? -60 : 0
@@ -549,11 +555,11 @@ export default function GanguesCena({ onNavigate, onVoltar }) {
       metas={metas} dominada={Boolean(prog.boss)} rodapeMetas={local ? null : t(baseFeita ? (prog.boss ? 'games.gangues.cena.checklist_dominada' : cena.textos.checklistPassagem) : cena.textos.checklistDica)}
       aviso={podeRecrutarAgora} brigaAuto={local ? null : brigaAuto} caderno={dicas.lidas.map(id => t(`games.gangues.dicas_mundo.${id}`))}
       itens={[
-        { id: 'bolsa', icone: 'bolsa', rotulo: t('games.gangues.bag.titulo'), onClick: () => setBagAberta(true) },
-        { id: 'gangue', icone: 'gangue', rotulo: t('games.gangues.escalacao.titulo'), onClick: () => setEscalacao(true) },
-        ...(store.activeParty.length > 0 ? [{ id: 'ficha', icone: 'ficha', rotulo: t('games.gangues.cena.menu.ficha'), aviso: podeRecrutarAgora, onClick: () => setFichaIndex(0) }] : []),
+        { id: 'bolsa', icone: 'bolsa', rotulo: t('games.gangues.bag.titulo'), onClick: () => { setDoMenu(true); setBagAberta(true) } },
+        { id: 'gangue', icone: 'gangue', rotulo: t('games.gangues.escalacao.titulo'), onClick: () => { setDoMenu(true); setEscalacao(true) } },
+        ...(store.activeParty.length > 0 ? [{ id: 'ficha', icone: 'ficha', rotulo: t('games.gangues.cena.menu.ficha'), aviso: podeRecrutarAgora, onClick: () => { setDoMenu(true); setFichaIndex(0) } }] : []),
         { id: 'album', icone: 'caderno', rotulo: t('games.gangues.album.titulo'), onClick: () => { guardarPosicao(); onNavigate('album') } },
-        { id: 'opcoes', icone: 'opcoes', rotulo: t('games.gangues.opcoes.titulo'), onClick: () => setOpcoesAbertas(true) },
+        { id: 'opcoes', icone: 'opcoes', rotulo: t('games.gangues.opcoes.titulo'), onClick: () => { setDoMenu(true); setOpcoesAbertas(true) } },
         { id: 'voltar', fim: true, icone: 'sair', rotulo: local ? t('games.gangues.cena.acao.voltar') : t('games.gangues.cena.menu.sair_bairro'), onClick: () => { local ? sair() : (guardarPosicao(), (onVoltar || (() => onNavigate('story')))()) } },
       ]} />
     <AnimatePresence>{dicas.atual && <motion.button key={dicas.atual} type="button" className="gang-dica-mundo gk-painel" initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} onClick={dicas.fechar}><img src={getGanguesNpcPortrait('nego_veio')} alt="" /><span>{t(`games.gangues.dicas_mundo.${dicas.atual}`)}</span></motion.button>}</AnimatePresence>
@@ -601,7 +607,7 @@ export default function GanguesCena({ onNavigate, onVoltar }) {
         toast: só fecha ao clicar (pedido do Isaias, 2026-09-14). */}
     <GanguesRepRecompensaModal t={t} marco={repModalMarco} onClose={() => setRepModalMarco(null)} />
     <AnimatePresence>{encontro && <motion.div className="gang-cena-modal" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}><div className="gang-cena-modal-bg" onClick={() => setEncontro(null)} /><motion.div className="gang-cena-modal-card" initial={{ y: 25 }} animate={{ y: 0 }}>{encontro.vs ? <TretaVS bando={encontro.poi.ehChefe || encontro.poi.rinhaInfinita ? null : bandoFixoDoPoi(encontro.poi, terr.id, { ptsLider: ptsCarta(encontro.poi) })} poi={encontro.poi} fala={encontro.fala} nivelTropa={nivelTropa} avisoOff={avisoNivelOff} onOcultarAviso={() => setAvisoNivelOff(true)} onSim={() => iniciarTreta(encontro.poi)} onNao={() => setEncontro(null)} t={t} territorioId={terr.id} contadoresDrop={store.storyProgress.__drops} /> : encontro.poi.tipo === 'papo' ? <GanguesPapo poi={encontro.poi} cena={cena} onResolve={resolver} onClose={() => setEncontro(null)} /> : encontro.poi.tipo === 'descanso' ? <GanguesDescanso poi={encontro.poi} cena={cena} onClose={() => setEncontro(null)} /> : encontro.poi.tipo === 'agiota' ? <GanguesAgiota poi={encontro.poi} territorioId={terr.id} onClose={() => setEncontro(null)} onClube={iniciarClube} /> : encontro.poi.tipo === 'banca' ? <GanguesBanca poi={encontro.poi} onClose={() => setEncontro(null)} /> : encontro.poi.tipo === 'loja' ? <GanguesLoja poi={encontro.poi} onClose={() => setEncontro(null)} /> : encontro.poi.tipo === 'ferreiro' ? <GanguesFerreiro poi={encontro.poi} onClose={() => setEncontro(null)} /> : encontro.poi.tipo === 'jogo' ? <GanguesJogoContador poi={encontro.poi} onResolve={resolver} onClose={() => setEncontro(null)} /> : <GanguesParada poi={encontro.poi} cena={cena} onResolve={resolver} onClose={() => setEncontro(null)} />}</motion.div></motion.div>}</AnimatePresence>
-    <AnimatePresence>{fichaIndex !== null && store.activeParty[fichaIndex] && <motion.div className="gang-cena-modal" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}><div className="gang-cena-modal-bg" onClick={() => setFichaIndex(null)} /><motion.div className="gang-cena-modal-card gang-cena-ficha-scroll" initial={{ y: 25 }} animate={{ y: 0 }}><div className="gang-cena-enc-acoes gang-cena-ficha-nav">{store.activeParty.length > 1 && <button className="gang-cena-btn" onClick={() => setFichaIndex(i => (i + store.activeParty.length - 1) % store.activeParty.length)}>◀ {t('games.gangues.cena.ficha_anterior')}</button>}<button className="gang-cena-btn gang-cena-btn--go" onClick={() => setFichaIndex(null)}>{t('games.gangues.cena.fechar')}</button>{store.activeParty.length > 1 && <button className="gang-cena-btn" onClick={() => setFichaIndex(i => (i + 1) % store.activeParty.length)}>{t('games.gangues.cena.ficha_proximo')} ▶</button>}</div>
+    <AnimatePresence>{fichaIndex !== null && store.activeParty[fichaIndex] && <motion.div className="gang-cena-modal" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}><div className="gang-cena-modal-bg" onClick={() => setFichaIndex(null)} /><motion.div className="gang-cena-modal-card gang-cena-ficha-scroll" initial={{ y: 25 }} animate={{ y: 0 }}><div className="gang-cena-enc-acoes gang-cena-ficha-nav">{store.activeParty.length > 1 && <button className="gang-cena-btn" onClick={() => setFichaIndex(i => (i + store.activeParty.length - 1) % store.activeParty.length)}>◀ {t('games.gangues.cena.ficha_anterior')}</button>}<button className="gang-cena-btn gang-cena-btn--go" data-nav-inicio="" onClick={() => setFichaIndex(null)}>{t('games.gangues.cena.fechar')}</button>{store.activeParty.length > 1 && <button className="gang-cena-btn" onClick={() => setFichaIndex(i => (i + 1) % store.activeParty.length)}>{t('games.gangues.cena.ficha_proximo')} ▶</button>}</div>
       {/* Vaga de recrutamento liberada — nunca silencioso (mesmo motivo do
           marco de reputação): quem abre a ficha vê na hora que dá pra chamar
           mais alguém, com o botão pra ir direto lá. */}

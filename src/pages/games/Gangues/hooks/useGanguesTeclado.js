@@ -16,6 +16,20 @@
 // contorno ciano — ver styles/teclado.css).
 import { useEffect, useRef } from 'react'
 
+// Camadas que ficam por cima da tela (a de cima recebe o teclado). As que são
+// só o fundo escuro (irmão do cartão) contam pelo pai.
+export const MODAIS = '[role="dialog"], [aria-modal="true"], .gang-cena-modal, .gang-modes-party-modal, .gang-world__pergunta-bg, .gang-aviso-conta, .gang-dlg-stage, .gang-tip-card, .gang-dados-rodada, .gang-orb-panel, .gang-opcoes'
+export const FUNDOS = '.gang-story-vs-bg, .gang-esc-bg'
+const aberta = el => { const r = el.getBoundingClientRect(); return r.width > 4 && r.height > 4 && (!el.checkVisibility || el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) }
+/** A camada aberta mais de cima (a última na ordem do documento), ou null. */
+export function camadaDoTopo() {
+  const camadas = [...document.querySelectorAll(MODAIS), ...[...document.querySelectorAll(FUNDOS)].map(f => f.parentElement)].filter(Boolean).filter(aberta)
+  if (!camadas.length) return null
+  camadas.sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
+  return camadas[camadas.length - 1]
+}
+const BOTAO = 'button, a[href], [role="button"], [role="switch"], [role="tab"], [role="option"]'
+
 const digitando = el => el && ((el.tagName === 'INPUT' && !['range', 'checkbox', 'radio', 'button'].includes(el.type)) || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable)
 
 /** Normaliza a tecla: 'enter', 'escape', ' ' → 'espaco', 'e', '1'… */
@@ -34,10 +48,13 @@ export default function useGanguesTeclado(mapa, ativo = true, prioridade = 0) {
       if (e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || e.repeat) return
       if (digitando(e.target)) return
       const tecla = teclaDe(e)
-      // Modo teclado (ganguesControle.js): com um botão em foco, Enter/Espaço
-      // apertam ESSE botão — o seletor visível manda. Só os atalhos de tela
-      // (prioridade 0); diálogos/modais com prioridade seguem donos do Enter.
-      if (prioridade === 0 && (tecla === 'enter' || tecla === 'espaco') && document.documentElement.classList.contains('gang-teclado') && e.target?.matches?.('button, a[href], [role="button"], [role="switch"], [role="tab"], [role="option"]')) return
+      // Enter/Espaço com um botão selecionado aperta ESSE botão, desde que ele
+      // esteja na camada da frente (diálogo, aviso, modal) — o seletor manda.
+      // Botão de uma tela de TRÁS não: aí quem está na frente recebe a tecla.
+      if ((tecla === 'enter' || tecla === 'espaco') && document.documentElement.classList.contains('gang-teclado') && e.target?.matches?.(BOTAO)) {
+        const topo = camadaDoTopo()
+        if (!topo || topo.contains(e.target)) return
+      }
       const fn = mapaRef.current[tecla] || (/^[1-9]$/.test(tecla) && mapaRef.current.numero)
       if (!fn) return
       const r = fn(e, tecla)

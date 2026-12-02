@@ -90,6 +90,7 @@ export default function GanguesStoryMap({ onNavigate, onVoltar }) {
                 type="button"
                 className={`gang-world__region-label gang-world__region-label--${state}${territorio.id === active.id ? ' is-selected' : ''}`}
                 style={{ top: `${territorio.pos.top}%`, left: `${territorio.pos.left}%`, '--regiao-cor': territorio.cor }}
+                data-nav-inicio={territorio.id === active.id ? '' : undefined}
                 onClick={() => selecionar(territorio)}
               >
                 <b>{String(territorio.ordem).padStart(2, '0')}</b>

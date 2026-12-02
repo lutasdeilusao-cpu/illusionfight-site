@@ -35,16 +35,17 @@ export default function GanguesAvisoConta({ ativo }) {
   }
   const criar = () => { fechar(); navigate('/cadastro') }
 
-  useGanguesTeclado({ enter: criar, e: criar, escape: fechar }, aberto, 1)
+  // Enter aperta o botão selecionado (useGanguesTeclado deixa o seletor mandar); Esc é "agora não".
+  useGanguesTeclado({ escape: fechar }, aberto, 1)
 
   if (!aberto) return null
   return createPortal(
     <div className="gang-aviso-conta" onClick={fechar}>
-      <motion.div className="gang-aviso-conta__card if-panel" initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} onClick={e => e.stopPropagation()}>
-        <p className="if-eyebrow">{t('games.gangues.aviso_conta.titulo')}</p>
+      <motion.div className="gang-aviso-conta__card gk-painel" initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} onClick={e => e.stopPropagation()}>
+        <p className="gang-aviso-conta__titulo">{t('games.gangues.aviso_conta.titulo')}</p>
         <p className="gang-aviso-conta__texto">{t('games.gangues.aviso_conta.texto')}</p>
-        <button className="if-btn if-btn--primary gang-aviso-conta__btn" onClick={criar}>{t('games.gangues.aviso_conta.criar')}</button>
-        <button className="gang-aviso-conta__depois" onClick={fechar}>{t('games.gangues.aviso_conta.depois')}</button>
+        <button className="gk-botao is-principal gang-aviso-conta__btn" onClick={criar}>{t('games.gangues.aviso_conta.criar')}</button>
+        <button className="gk-botao gang-aviso-conta__depois" onClick={fechar}>{t('games.gangues.aviso_conta.depois')}</button>
       </motion.div>
     </div>,
     document.body,

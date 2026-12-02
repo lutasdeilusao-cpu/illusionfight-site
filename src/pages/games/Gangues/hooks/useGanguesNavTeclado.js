@@ -7,13 +7,12 @@
 // (o último aberto). Na rua/clube sem modal as setas ANDAM com o boneco — aí
 // os botões do HUD seguem no Tab e nos atalhos (I, F, B, Esc).
 import { useEffect } from 'react'
+import { camadaDoTopo } from './useGanguesTeclado'
 
 const FOCAVEIS = 'button:not([disabled]), a[href], input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [role="button"], [role="switch"], [role="tab"], [role="option"], [tabindex]:not([tabindex="-1"])'
-// Camadas que ficam por cima da tela. As que são só o fundo escuro (irmão do
-// cartão) contam pelo pai.
-const MODAIS = '[role="dialog"], [aria-modal="true"], .gang-cena-modal, .gang-modes-party-modal, .gang-world__pergunta-bg, .gang-aviso-conta, .gang-dlg-stage, .gang-tip-card, .gang-dados-rodada, .gang-orb-panel, .gang-opcoes'
-const FUNDOS = '.gang-story-vs-bg, .gang-esc-bg'
 const MUNDO = '.gang-cena-worldpage, .gang-clube'
+// o "Voltar" de cada tela (o Esc aperta ele)
+const VOLTAR = '.gang-tela__voltar, .gang-album__voltar, [data-nav-voltar]'
 
 const visivel = el => {
   const r = el.getBoundingClientRect()
@@ -25,47 +24,61 @@ const visivel = el => {
   return true
 }
 
-const aberta = el => { const r = el.getBoundingClientRect(); return r.width > 4 && r.height > 4 && (!el.checkVisibility || el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) }
 
-function escopo() {
-  const camadas = [...document.querySelectorAll(MODAIS), ...[...document.querySelectorAll(FUNDOS)].map(f => f.parentElement)].filter(Boolean).filter(aberta)
-  if (!camadas.length) return null
-  // a mais "de cima": a última na ordem do documento
-  camadas.sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
-  return camadas[camadas.length - 1]
-}
+const escopo = camadaDoTopo
 
-const candidatos = raiz => [...raiz.querySelectorAll(FOCAVEIS)].filter(el => !el.closest('[aria-hidden="true"], [inert]') && visivel(el))
+const candidatos = raiz => [...raiz.querySelectorAll(FOCAVEIS)].filter(el => el.getAttribute('tabindex') !== '-1' && !el.closest('[aria-hidden="true"], [inert]') && visivel(el))
 
 const centro = el => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, r } }
 
+// Próximo botão na direção: mede pelas BORDAS, não pelo centro — um botão
+// largo logo abaixo (alinhado com o atual) vence um estreito mais longe pro lado.
 function proximo(atual, lista, dir) {
-  const a = centro(atual)
+  const a = centro(atual).r
+  const vert = dir === 'up' || dir === 'down'
   let melhor = null, nota = Infinity
   for (const el of lista) {
     if (el === atual || atual.contains(el)) continue
-    const c = centro(el)
-    const dx = c.x - a.x, dy = c.y - a.y
-    let frente, lado
-    if (dir === 'right') { frente = dx; lado = dy } else if (dir === 'left') { frente = -dx; lado = dy }
-    else if (dir === 'down') { frente = dy; lado = dx } else { frente = -dy; lado = dx }
-    if (frente <= 2) continue
-    const n = frente + Math.abs(lado) * 2.2
+    const c = centro(el), r = c.r
+    // distância na direção (borda a borda) e desalinhamento no outro eixo (0 se sobrepõe)
+    const frente = dir === 'down' ? r.top - a.bottom : dir === 'up' ? a.top - r.bottom : dir === 'right' ? r.left - a.right : a.left - r.right
+    if (frente < -4) continue
+    const lado = vert ? Math.max(0, Math.max(a.left, r.left) - Math.min(a.right, r.right)) : Math.max(0, Math.max(a.top, r.top) - Math.min(a.bottom, r.bottom))
+    const desvio = vert ? Math.abs(c.x - (a.left + a.width / 2)) : Math.abs(c.y - (a.top + a.height / 2))
+    const n = Math.max(0, frente) + lado * 3 + desvio * 0.05
     if (n < nota) { nota = n; melhor = el }
   }
   return melhor
 }
 
-// Onde o seletor nasce: campo de texto (tela de nome) > conteúdo da tela >
+// ↑/↓ num painel: o próximo/anterior na ordem do menu, pulando os que estão na
+// MESMA linha (abas lado a lado, ▲ ▼ Tirar) — esses ficam com ←/→.
+const mesmaLinha = (a, b) => { const A = a.getBoundingClientRect(), B = b.getBoundingClientRect(); return Math.min(A.bottom, B.bottom) - Math.max(A.top, B.top) > Math.min(A.height, B.height) / 2 }
+function naOrdem(atual, lista, dir) {
+  const passo = dir === 'down' ? 1 : -1
+  for (let i = lista.indexOf(atual) + passo; i >= 0 && i < lista.length; i += passo) if (!mesmaLinha(atual, lista[i])) return lista[i]
+  return null
+}
+
+// Onde o seletor nasce: marcado > campo de texto > principal > conteúdo da tela >
 // faixas de topo (aviso de conta sem login, Opções) só se não tiver mais nada.
+// botão principal: o do kit (is-principal) ou a escolha de destaque das conversas (variante 'go')
+const PRINCIPAL = '.is-principal, .gdlg-btn--go, .gang-cena-btn--go'
+const ehPrincipal = el => el.matches(PRINCIPAL) && !el.disabled
 const SECUNDARIOS = '.guest-notice, .gang-opcoes-abrir, .gang-voltar-btn'
-const primeiro = lista => {
+// o lugar marcado pela tela, o campo de texto ou o botão principal (ou null)
+const preferido = lista =>
   // a tela pode marcar onde o seletor começa (ex.: o card do meio do recrutamento)
-  const marcado = lista.find(el => el.hasAttribute('data-nav-inicio'))
-  if (marcado) return marcado
-  const campo = lista.find(el => el.tagName === 'INPUT' && (el.type === 'text' || el.type === 'search' || !el.type))
-  if (campo) return campo
-  const miolo = lista.filter(el => !el.closest(SECUNDARIOS) && !/voltar|back|sair|close|fechar|__x/i.test(String(el.className)) && el.textContent.trim() !== '✕' && el.textContent.trim() !== '×')
+  lista.find(el => el.hasAttribute('data-nav-inicio'))
+  // tela de nome: o campo de texto (Enter nele já confirma)
+  || lista.find(el => el.tagName === 'INPUT' && (el.type === 'text' || el.type === 'search' || !el.type))
+  // senão, o botão principal da tela (o que a pessoa ia apertar)
+  || lista.find(ehPrincipal)
+  || null
+const primeiro = lista => {
+  const melhor = preferido(lista)
+  if (melhor) return melhor
+  const miolo = lista.filter(el => !el.closest(SECUNDARIOS) && !/voltar|back|sair|close|fechar|__x/i.test(String(el.className)) && el.textContent.trim() !== '✕' && el.textContent.trim() !== '×')
   return ordenar(miolo.length ? miolo : lista)
 }
 const ordenar = lista => [...lista].sort((a, b) => { const A = centro(a), B = centro(b); return Math.abs(A.y - B.y) > 8 ? A.y - B.y : A.x - B.x })[0]
@@ -104,7 +117,7 @@ export default function useGanguesNavTeclado(ativo) {
       // ORDEM do menu (Atacar → Talento → Item → Automático → Ajustar — Isaias,
       // 10/11/2026); ←/→ vão pro vizinho do lado. Na tela solta, tudo espacial.
       const emOrdem = camada && (dir === 'up' || dir === 'down')
-      const alvo = !dentro ? primeiro(lista) : emOrdem ? lista[lista.indexOf(foco) + (dir === 'down' ? 1 : -1)] : proximo(foco, lista, dir)
+      const alvo = !dentro ? primeiro(lista) : emOrdem ? naOrdem(foco, lista, dir) : proximo(foco, lista, dir)
       if (!alvo) return
       escolhaDoVigia = null
       alvo.focus({ focusVisible: true })
@@ -113,37 +126,74 @@ export default function useGanguesNavTeclado(ativo) {
     // Seletor sempre visível: tela nova ou modal novo sem nada em foco (o
     // botão focado sumiu, abriu um diálogo por cima) → foca o primeiro botão.
     // Na rua sem modal não mexe (o foco num botão do HUD roubaria o Enter).
-    let escolhaDoVigia = null
+    let escolhaDoVigia = null, ultimaCamada = null, chamaram = new Set()
     const vigia = setInterval(() => {
       const foco = document.activeElement
       const camada = escopo()
+      const fechou = ultimaCamada && ultimaCamada !== camada
+      ultimaCamada = camada
       if (!camada && document.querySelector(MUNDO)) return
       const raiz = camada || document.body
       const lista = candidatos(raiz)
+      // botão que chama o seletor quando aparece (a bolinha da luta na vez do
+      // jogador, o "sair do automático"): sem camada por cima, vai pra ele
+      const chamando = lista.filter(el => el.hasAttribute('data-nav-chama'))
+      const novo = chamando.find(el => !chamaram.has(el))
+      chamaram = new Set(chamando)
+      if (novo && !camada) { escolhaDoVigia = novo; focando = true; novo.focus({ focusVisible: true, preventScroll: true }); focando = false; return }
       if (foco && foco !== document.body && raiz.contains(foco)) {
         // o vigia escolheu algo de passagem (o botão principal estava sumido
         // numa animação) e ele voltou: devolve o seletor pro principal
-        const inicio = lista.find(el => el.hasAttribute('data-nav-inicio'))
-        if (foco === escolhaDoVigia && inicio && inicio !== foco) { escolhaDoVigia = inicio; inicio.focus({ focusVisible: true, preventScroll: true }) }
+        const inicio = preferido(lista)
+        if (foco === escolhaDoVigia && inicio && inicio !== foco) { escolhaDoVigia = inicio; focando = true; inicio.focus({ focusVisible: true, preventScroll: true }); focando = false }
         return
       }
-      if (lista.length) { escolhaDoVigia = primeiro(lista); escolhaDoVigia.focus({ focusVisible: true, preventScroll: true }) }
+      if (!lista.length) return
+      // fechou um diálogo/menu: o seletor volta pro botão que o abriu
+      const volta = fechou && vistos.findLast(el => el.isConnected && lista.includes(el))
+      const alvo = volta || primeiro(lista)
+      escolhaDoVigia = volta ? null : alvo
+      focando = true
+      alvo.focus({ focusVisible: true, preventScroll: true })
+      focando = false
     }, 350)
+    // últimos botões que o JOGADOR selecionou (não os que o vigia escolheu de
+    // passagem), pra devolver o seletor quando a camada de cima fecha
+    const vistos = []
+    let focando = false
+    const lembrar = e => { if (!focando && e.target?.matches?.(FOCAVEIS)) { vistos.push(e.target); if (vistos.length > 12) vistos.shift() } }
     // Marca visual própria (classe), além do :focus — o contorno aparece mesmo
     // quando o navegador não pinta o foco (janela sem foco, foco programático).
     let marcado = null
     const marcar = () => {
       const f = document.activeElement
       const alvo = f && f !== document.body && f.matches?.(FOCAVEIS) ? f : null
-      if (alvo === marcado) return
-      marcado?.classList.remove('gang-nav-sel')
+      // (o React reescreve o className ao re-renderizar: confere se a marca ainda está lá)
+      if (alvo === marcado && (!alvo || alvo.classList.contains('gang-nav-sel'))) return
+      marcado?.classList.remove('gang-nav-sel', 'gang-nav-rel')
       marcado = alvo
       marcado?.classList.add('gang-nav-sel')
+      // o ícone do Enter (kit.css) se ancora no botão: precisa dele posicionado
+      if (marcado && getComputedStyle(marcado).position === 'static') marcado.classList.add('gang-nav-rel')
     }
     const tique = setInterval(marcar, 120)
     document.addEventListener('focusin', marcar)
+    document.addEventListener('focusin', lembrar)
     document.addEventListener('focusout', marcar)
+    // Esc que nenhuma tela usou (sem diálogo por cima, fora da rua): aperta o
+    // "Voltar" da tela — Esc volta um nível em todo lugar.
+    const onEsc = e => {
+      if (e.key !== 'Escape' || e.repeat || e.ctrlKey || e.altKey || e.metaKey) return
+      setTimeout(() => {
+        if (e.defaultPrevented || escopo() || document.querySelector(MUNDO)) return
+        const voltar = [...document.querySelectorAll(VOLTAR)].find(visivel)
+        voltar?.click()
+      })
+    }
+    window.addEventListener('keydown', onEsc)
     window.addEventListener('keydown', onKey, { capture: true })
-    return () => { clearInterval(vigia); clearInterval(tique); document.removeEventListener('focusin', marcar); document.removeEventListener('focusout', marcar); marcado?.classList.remove('gang-nav-sel'); window.removeEventListener('keydown', onKey, { capture: true }) }
+    return () => {
+      window.removeEventListener('keydown', onEsc)
+      clearInterval(vigia); clearInterval(tique); document.removeEventListener('focusin', marcar); document.removeEventListener('focusin', lembrar); document.removeEventListener('focusout', marcar); marcado?.classList.remove('gang-nav-sel', 'gang-nav-rel'); window.removeEventListener('keydown', onKey, { capture: true }) }
   }, [ativo])
 }

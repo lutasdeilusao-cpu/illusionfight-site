@@ -194,7 +194,7 @@ export default function GanguesCreate({ onNavigate, onCreated }) {
         <button className="gk-botao gang-recruit__arrow gang-recruit__arrow--right" onClick={() => move(1)} aria-label={t('games.gangues.recruitment.next')}>›</button>
       </section>
 
-      <div className="gang-recruit__dots">{candidates.map((character, index) => <button key={character.id} className={index === activeIndex ? 'is-active' : ''} onClick={() => setActiveIndex(index)} aria-label={character.name} />)}</div>
+      <div className="gang-recruit__dots">{candidates.map((character, index) => <button key={character.id} tabIndex={-1} className={index === activeIndex ? 'is-active' : ''} onClick={() => setActiveIndex(index)} aria-label={character.name} />)}</div>
 
       <section className="gang-recruit__picks gk-painel">
         <div className="gang-recruit__picks-topo"><span>{t('games.gangues.recruitment.your_picks')}</span><strong>{selectedIds.length}/{required}</strong></div>

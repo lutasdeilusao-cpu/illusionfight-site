@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { sfx } from '../../../../lib/sfx'
-import useGanguesTeclado from '../hooks/useGanguesTeclado'
 import { useModoControle } from '../hooks/ganguesControle'
 import GanguesOpcoes from '../components/GanguesOpcoes'
 import fundo from '../assets/ui/titulo-fundo.webp'
@@ -19,14 +18,19 @@ export default function GanguesTitulo({ t, lang, onJogar }) {
   const [opcoes, setOpcoes] = useState(false)
   const modo = useModoControle()
   const jogar = () => { sfx.select?.(); try { sessionStorage.setItem(CHAVE, '1') } catch { /* sem storage: aparece de novo no próximo carregamento */ } onJogar() }
-  const abrirMenu = () => { if (!menu) { sfx.select?.(); setMenu(true) } }
-  useGanguesTeclado({ enter: abrirMenu, espaco: abrirMenu, e: abrirMenu }, !menu && !opcoes, 2)
-  // Primeiro toque/clique/botão em qualquer lugar abre o menu.
+  // Primeiro toque/clique/tecla/botão do controle em qualquer lugar abre o menu.
   useEffect(() => {
     if (menu) return
     const abrir = () => setMenu(true)
+    const tecla = e => {
+      if (e.ctrlKey || e.altKey || e.metaKey || e.repeat) return
+      e.preventDefault()
+      sfx.select?.()
+      setMenu(true)
+    }
     window.addEventListener('pointerdown', abrir)
-    return () => window.removeEventListener('pointerdown', abrir)
+    window.addEventListener('keydown', tecla)
+    return () => { window.removeEventListener('pointerdown', abrir); window.removeEventListener('keydown', tecla) }
   }, [menu])
   // No menu, o "Jogar" já nasce com o foco (teclado e controle).
   useEffect(() => { if (menu) document.querySelector('.gang-titulo__jogar')?.focus() }, [menu])

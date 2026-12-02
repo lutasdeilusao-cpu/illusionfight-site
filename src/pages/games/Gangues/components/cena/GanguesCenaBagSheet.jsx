@@ -63,6 +63,8 @@ export default function GanguesCenaBagSheet({ store, t, onClose }) {
     else { sfx.cancel(); setFeito(t('games.gangues.bag.ja_cheio', { nome: r.nome })) }
     setUsando(null); setTimeout(() => setFeito(null), 2200)
   }
+  // o seletor do teclado nasce no "Usar" do primeiro item que dá pra usar
+  const primeiroUsavel = time.length > 0 ? listaConsumiveis.find(podeUsar)?.id : null
   return <div className="rua gang-bag">
     <button className="gk-botao rua-x" onClick={onClose} aria-label={t('games.gangues.cena.fechar')}>✕</button>
     <header className="rua__topo">
@@ -84,7 +86,7 @@ export default function GanguesCenaBagSheet({ store, t, onClose }) {
           <span className="rua-linha__icone"><GanguesIcone arte={arteDoId(it.id)} emoji={it.icone} /></span>
           <span className="rua-linha__texto"><strong>{t(it.nome)}</strong><small>{textoEfeitoItem(t, it)}</small></span>
           <b className="rua-linha__qtd">×{it.qtd}</b>
-          {podeUsar(it) && time.length > 0 && <button className={`gk-botao rua-mini gang-bag-usar${usando?.id === it.id ? ' is-ativo' : ''}`} onClick={() => setUsando(u => u?.id === it.id ? null : it)}>{t('games.gangues.bag.usar')}</button>}
+          {podeUsar(it) && time.length > 0 && <button data-nav-inicio={it.id === primeiroUsavel ? '' : undefined} className={`gk-botao rua-mini gang-bag-usar${usando?.id === it.id ? ' is-ativo' : ''}`} onClick={() => setUsando(u => u?.id === it.id ? null : it)}>{t('games.gangues.bag.usar')}</button>}
         </div>
         {usando?.id === it.id && <div className="rua-poco gang-bag-alvos">
         <small className="rua__rotulo">{t('games.gangues.bag.usar_em', { item: t(usando.nome) })}</small>
