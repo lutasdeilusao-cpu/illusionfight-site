@@ -360,7 +360,9 @@
           "derrota": "Mas se liga: perdeu a briga, TODO automático desliga. Aí é contigo de novo."
         },
         "auto_pocao_pm": "Poção de PM sozinho",
-        "auto_pocao_pm_desc": "Quem tem talento no automático e ficou sem PM pra soltar ele toma poção de PM na própria vez."
+        "auto_pocao_pm_desc": "Quem tem talento no automático e ficou sem PM pra soltar ele toma poção de PM na própria vez.",
+        "abrir_acoes": "Abrir ações da luta",
+        "fechar_acoes": "Fechar ações da luta"
       },
       "itens": {
         "18": "Chave do Elevador",
@@ -776,7 +778,8 @@
         "rodando": "Rolando...",
         "rodada_titulo": "Rodada · {n} golpes",
         "rodada_continuar": "Continuar",
-        "rodada_errou": "errou"
+        "rodada_errou": "errou",
+        "foco_dica_teclado": "Seleciona um inimigo com as setas e Enter pra todo mundo cair em cima dele"
       },
       "recrutar_banner": {
         "titulo": "Recrutamento liberado!",
@@ -787,7 +790,8 @@
         "interruptor": "Briga em Multidão: em vez de golpe a golpe, cada rodada mostra todo mundo brigando, um golpe atrás do outro. Esse interruptor desliga se tu quiser.",
         "foco": "Toca num inimigo pra marcar o FOCO: o bonde inteiro cai em cima dele até ele apagar. Sem foco, a tropa vai no que tá mais perto de cair.",
         "tatica": "Na BOLINHA tu configura o automático: o talento de cada um e as poções de PV e PM. É o mesmo automático da briga comum.",
-        "avancar": "Toca em AVANÇAR RODADA quando tiver pronto. Com o automático ligado, as rodadas vão saindo sozinhas."
+        "avancar": "Toca em AVANÇAR RODADA quando tiver pronto. Com o automático ligado, as rodadas vão saindo sozinhas.",
+        "foco_teclado": "Seleciona um inimigo (setas e Enter, ou clique) pra marcar o FOCO: o bonde inteiro cai em cima dele até ele apagar. Sem foco, a tropa vai no que tá mais perto de cair."
       },
       "attr_labels": {
         "H": "Pique",

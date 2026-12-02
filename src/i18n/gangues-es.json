@@ -360,7 +360,9 @@
           "derrota": "Pero ojo: perdiste la pelea y se apaga TODO lo automático. Ahí te toca a ti de nuevo."
         },
         "auto_pocao_pm": "Poción de PM sola",
-        "auto_pocao_pm_desc": "El que tiene talento en automático y se quedó sin PM para largarlo toma poción de PM en su propio turno."
+        "auto_pocao_pm_desc": "El que tiene talento en automático y se quedó sin PM para largarlo toma poción de PM en su propio turno.",
+        "abrir_acoes": "Abrir acciones de la pelea",
+        "fechar_acoes": "Cerrar acciones de la pelea"
       },
       "itens": {
         "18": "Llave del Ascensor",
@@ -776,7 +778,8 @@
         "rodando": "Tirando...",
         "rodada_titulo": "Ronda · {n} golpes",
         "rodada_continuar": "Continuar",
-        "rodada_errou": "falló"
+        "rodada_errou": "falló",
+        "foco_dica_teclado": "Elige un enemigo con las flechas y Enter para que todos le caigan encima"
       },
       "recrutar_banner": {
         "titulo": "¡Reclutamiento liberado!",
@@ -787,7 +790,8 @@
         "interruptor": "Pelea Multitudinaria: en vez de golpe a golpe, cada ronda muestra a todos peleando, un golpe tras otro. Este interruptor la apaga si quieres.",
         "foco": "Toca a un enemigo para marcar el FOCO: toda la banda le cae encima hasta que caiga. Sin foco, la banda va por el que está más cerca de caer.",
         "tatica": "En la BOLITA configuras el automático: el talento de cada uno y las pociones de PV y PM. Es el mismo automático de la pelea común.",
-        "avancar": "Toca SIGUIENTE RONDA cuando estés listo. Con el automático encendido, las rondas salen solas."
+        "avancar": "Toca SIGUIENTE RONDA cuando estés listo. Con el automático encendido, las rondas salen solas.",
+        "foco_teclado": "Elige un enemigo (flechas y Enter, o clic) para marcar el FOCO: toda la banda le cae encima hasta que caiga. Sin foco, la banda va por el que está más cerca de caer."
       },
       "attr_labels": {
         "H": "Pique",

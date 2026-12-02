@@ -1,11 +1,13 @@
 import './GanguesMultidaoActionBar.css'
 import GanguesIcone from './GanguesIcone'
+import { useModoControle } from '../hooks/ganguesControle'
 import iconeBriga from '../assets/ui/icone-briga.webp'
 
 // Barra de ação da Briga em Multidão, embaixo, no dedão: o foco (inimigo
 // marcado tocando nele) em cima; AVANÇAR RODADA e o automático
 // embaixo. Sair fica no "Mete o pé" da barra do topo.
 export default function GanguesMultidaoActionBar({ t, focoNome, onLimparFoco, avancarRodada, revelandoRodada, prontoPraAvancar, autoOn, onToggleAuto }) {
+  const modo = useModoControle()
   return (
     <div className="gk-painel gang-mdao">
       <div className="gang-mdao__linha">
@@ -15,7 +17,7 @@ export default function GanguesMultidaoActionBar({ t, focoNome, onLimparFoco, av
               <span className="gang-mdao__foco-texto"><small>{t('games.gangues.multidao.foco')}</small><strong>{focoNome}</strong></span>
               <b aria-hidden="true">✕</b>
             </button>
-          : <p className="gang-mdao__foco"><span aria-hidden="true">🎯</span>{t('games.gangues.multidao.foco_dica')}</p>}
+          : <p className="gang-mdao__foco"><span aria-hidden="true">🎯</span>{t(modo === 'toque' ? 'games.gangues.multidao.foco_dica' : 'games.gangues.multidao.foco_dica_teclado')}</p>}
       </div>
       <div className="gang-mdao__linha">
         <button type="button" className="gk-botao gang-mdao__avancar" disabled={revelandoRodada || !prontoPraAvancar} onClick={avancarRodada}>
