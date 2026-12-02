@@ -1,7 +1,6 @@
 /* Modo Batalha — A Torre, no kit novo (base em styles/tela-kit.css).
    Escolhas e o botão de subir ficam na metade de baixo. */
 .gang-torre__bloco { display: flex; flex-direction: column; gap: 6px; }
-.gang-torre__bloco:first-of-type { margin-top: auto; }
 .gang-torre__temas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
 .gang-torre__tema, .gang-torre__folga { min-height: 52px; padding: 0 4px; display: grid; align-content: center; gap: 2px; text-align: left; }
 .gang-torre__tema strong, .gang-torre__folga strong { font: 800 .8rem var(--font-display); letter-spacing: .04em; text-transform: uppercase; }
@@ -12,7 +11,7 @@
 .gang-torre__go, .gang-torre__quit { min-height: 58px; font: 800 .86rem var(--font-mono); letter-spacing: .12em; text-transform: uppercase; }
 .gang-torre__go { margin-top: 4px; }
 
-.gang-torre__andar-hero { margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 4px; text-align: center; }
+.gang-torre__andar-hero { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 4px; text-align: center; }
 .gang-torre__andar-num { font: 800 2.4rem/1 var(--font-display); text-transform: uppercase; color: var(--if-amber); }
 .gang-torre__andar-hero small { font: 800 .7rem var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--gang-creme); }
 .gang-torre__acoes { display: flex; flex-direction: column; gap: 8px; }

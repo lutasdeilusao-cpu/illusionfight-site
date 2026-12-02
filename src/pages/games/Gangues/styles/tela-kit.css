@@ -1,6 +1,6 @@
-/* Base das telas de menu no kit novo (Modos, Mapa, Território, Torre):
-   fundo da Pista à noite escurecido, topo com Voltar à esquerda e ação
-   secundária à direita, e o estado "escolhido" dos botões do kit. */
+/* Base das telas de menu no kit novo: fundo da Pista à noite escurecido, topo
+   com Voltar à esquerda e ação secundária à direita, e o conteúdo no CENTRO da
+   tela (as duas margens automáticas dividem o espaço que sobra). */
 .gang-tela {
   position: relative; align-self: stretch; width: 100%; min-height: 100%;
   display: flex; flex-direction: column; gap: 12px;
@@ -12,7 +12,7 @@
   color: var(--gang-branco);
 }
 .gang-tela::-webkit-scrollbar { display: none; }
-.gang-tela__topo { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; }
+.gang-tela__topo { margin-bottom: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; }
 .gang-tela__voltar, .gang-tela__chip {
   min-height: 48px; padding: 0 6px;
   display: inline-flex; align-items: center; gap: 6px;
@@ -23,3 +23,4 @@
 .gang-tela__sub { margin: 4px 0 0; text-align: center; font: 700 .68rem var(--font-mono); letter-spacing: .08em; color: var(--gang-creme); text-shadow: 0 1px 4px rgba(0, 0, 0, .9); }
 .gang-tela__rotulo { margin: 0; font: 800 .62rem var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--if-amber); }
 .gang-tela .gk-botao.is-ativo, .gang-tela .gk-botao.is-principal { border-image-source: url('../assets/ui/botao-foco.webp'); color: var(--if-amber); }
+.gang-tela > :last-child { margin-bottom: auto; }

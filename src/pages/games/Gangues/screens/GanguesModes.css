@@ -6,7 +6,7 @@
 .gang-modes-gang-button > span { display: grid; min-width: 0; text-align: left; }
 .gang-modes-gang-button b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 800 .82rem var(--font-display); letter-spacing: .04em; color: var(--gang-branco); }
 .gang-modes-gang-button small { font: 700 .54rem var(--font-mono); letter-spacing: .08em; color: var(--if-amber); }
-.gang-modes-acoes { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
+.gang-modes-acoes { display: flex; flex-direction: column; gap: 10px; }
 
 .gang-modes-dif { display: grid; gap: 8px; padding: 0 2px 2px; }
 .gang-modes-dif-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }

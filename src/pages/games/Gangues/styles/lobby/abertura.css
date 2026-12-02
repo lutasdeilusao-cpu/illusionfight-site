@@ -12,7 +12,7 @@
 }
 
 /* Convite: chapa do kit com o logo, a chamada e a ação na metade de baixo. */
-.gang-lobby-convite { margin-top: auto; padding: 6px 4px 4px; text-align: center; }
+.gang-lobby-convite { padding: 6px 4px 4px; text-align: center; }
 .gang-lobby-convite__logo { display: block; width: min(56%, 200px); height: auto; margin: 0 auto 12px; filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .6)); }
 .gang-lobby-convite h2 { margin: 0 0 8px; font: 800 1.35rem/1.1 var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--gang-branco); }
 .gang-lobby-convite p { max-width: 330px; margin: 0 auto; font: 600 .74rem/1.5 var(--font-body); color: var(--gang-creme); }

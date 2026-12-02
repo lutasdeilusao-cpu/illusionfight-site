@@ -1,69 +1,60 @@
-/* Opções do LDI Gangues — painel por cima de tudo (portal pro <body>),
-   preso à coluna do portal (inset com --app-gutter), linguagem da navbar. */
-.gang-opcoes { position: fixed; inset: 0 var(--gang-gutter); z-index: 1100; display: flex; align-items: center; overscroll-behavior: none; }
-.gang-opcoes__fundo { position: absolute; inset: 0; border: 0; background: rgba(0, 0, 0, 0.72); cursor: pointer; }
-.gang-opcoes__card {
-  position: relative; display: flex; flex-direction: column; gap: 14px; width: 100%; max-height: 88vh; overflow-y: auto;
-  overscroll-behavior: contain; padding: 18px 18px calc(18px + env(safe-area-inset-bottom, 0px));
-  border-top: 1px solid var(--if-edge); background: var(--if-glow-corner), var(--if-panel); color: var(--if-ink);
-  clip-path: polygon(0 0, calc(100% - var(--if-cut)) 0, 100% var(--if-cut), 100% 100%, 0 100%);
-  animation: gang-opcoes-sobe 0.22s ease-out;
-}
-@keyframes gang-opcoes-sobe { from { transform: translateY(24px); opacity: 0; } }
+/* Opções do LDI Gangues — painel do kit no centro da tela, por cima de tudo
+   (portal pro <body>), preso à coluna do jogo (--gang-gutter). Só o miolo
+   rola; o título e o Fechar ficam parados. */
+.gang-opcoes { position: fixed; inset: 0 var(--gang-gutter); z-index: 1100; display: grid; place-items: center; padding: max(12px, env(safe-area-inset-top, 0px)) 8px max(12px, env(safe-area-inset-bottom, 0px)); overflow: hidden; overscroll-behavior: none; }
+.gang-opcoes__fundo { position: absolute; inset: 0; border: 0; background: rgba(2, 5, 7, .72); cursor: pointer; }
+.gang-opcoes__card { position: relative; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 440px; max-height: 100%; min-height: 0; color: var(--gang-branco); animation: gang-opcoes-entra .2s ease-out; }
+@keyframes gang-opcoes-entra { from { transform: scale(.96); opacity: 0; } }
 
-.gang-opcoes__cabeca { position: relative; display: grid; gap: 2px; padding-right: 44px; }
-.gang-opcoes__eyebrow { color: var(--if-cyan-58); font: 700 0.55rem var(--font-mono); letter-spacing: 0.18em; }
-.gang-opcoes__cabeca h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; letter-spacing: 0.04em; text-transform: uppercase; }
-.gang-opcoes__x { position: absolute; top: 0; right: 0; width: 44px; height: 44px; border: 1px solid var(--if-hair-strong); background: none; color: var(--if-ink); font-size: 1rem; cursor: pointer; }
+.gang-opcoes__titulo { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0; font: 800 1.35rem var(--font-display); letter-spacing: .06em; text-transform: uppercase; }
+.gang-opcoes__titulo img { width: 30px; height: 30px; object-fit: contain; }
 
-.gang-opcoes__secao { display: grid; gap: 8px; }
-.gang-opcoes__secao h3 { margin: 0; padding-bottom: 6px; border-bottom: 1px solid var(--if-hair); color: var(--if-cyan); font: 700 0.62rem var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase; }
-.gang-opcoes__linha { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; font-size: 0.9rem; }
-.gang-opcoes__linha > span { min-width: 0; overflow-wrap: anywhere; }
-.gang-opcoes__linha.is-off { opacity: 0.45; }
-.gang-opcoes__linha input[type='range'] { width: 46%; accent-color: var(--if-amber); }
+.gang-opcoes__corpo { display: flex; flex-direction: column; gap: 16px; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; padding: 4px 6px 4px 2px; }
+.gang-opcoes__secao { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.gang-opcoes__secao h3 { margin: 0; font: 800 .62rem var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--if-amber); }
+.gang-opcoes__rotulo { font: 700 .74rem var(--font-body); color: var(--gang-cinza-400); }
+.gang-opcoes__nota { margin: 0; font: 600 .72rem var(--font-body); line-height: 1.4; color: var(--gang-cinza-400); }
 
-.gang-opcoes__switch, .gang-opcoes__btn {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; flex: none;
-  border: 1px solid var(--if-hair-strong); background: rgba(0, 0, 0, 0.3); color: var(--text-secondary);
-  font: 700 0.7rem var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
-  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
-}
-.gang-opcoes__switch i { width: 10px; height: 10px; border-radius: 50%; background: var(--text-muted); }
-.gang-opcoes__switch.is-on { border-color: var(--if-amber-72); color: var(--if-amber-soft); }
-.gang-opcoes__switch.is-on i { background: var(--if-amber); box-shadow: 0 0 8px var(--if-amber); }
-.gang-opcoes__btn { border-color: var(--if-amber-72); color: var(--if-amber-soft); }
+/* liga/desliga: o mesmo switch do menu da rua */
+.gang-opcoes__switch { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 0 8px; font: 700 .8rem var(--font-body); text-align: left; }
+.gang-opcoes__switch > small { margin-left: auto; font: 800 .58rem var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--gang-cinza-400); white-space: nowrap; }
+.gang-opcoes__switch.is-on > small { color: var(--if-amber); }
+.gang-opcoes__switch i { position: relative; flex: none; width: 36px; height: 18px; border: 1px solid var(--gang-cinza-600); background: var(--gang-noite-950); }
+.gang-opcoes__switch i b { position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; background: var(--gang-cinza-600); transition: transform .18s, background .18s; }
+.gang-opcoes__switch.is-on i { border-color: var(--if-amber); }
+.gang-opcoes__switch.is-on i b { transform: translateX(18px); background: var(--if-amber); }
+.gang-opcoes__radio { display: grid; min-width: 0; }
+.gang-opcoes__radio small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 .66rem var(--font-body); color: var(--gang-cinza-400); }
 
-.gang-opcoes__radio { display: grid; gap: 4px; padding: 10px 12px; border-left: 2px solid var(--if-amber); background: rgba(255, 174, 50, 0.05); }
-.gang-opcoes__radio p { margin: 0; font-size: 0.78rem; line-height: 1.45; color: var(--text-secondary); }
+/* volume: trilho escuro, preenchimento âmbar até --cheio */
+.gang-opcoes__faixa { display: grid; gap: 6px; padding: 2px 4px; }
+.gang-opcoes__faixa > span { display: flex; justify-content: space-between; font: 700 .74rem var(--font-body); }
+.gang-opcoes__faixa b { font: 800 .7rem var(--font-mono); color: var(--if-amber); }
+.gang-opcoes__faixa.is-off { opacity: .4; }
+.gang-opcoes__faixa input { width: 100%; height: 28px; margin: 0; background: none; cursor: pointer; appearance: none; -webkit-appearance: none; }
+.gang-opcoes__faixa input::-webkit-slider-runnable-track { height: 8px; border: 1px solid var(--gang-cinza-600); background: linear-gradient(90deg, var(--if-amber) var(--cheio), var(--gang-noite-950) var(--cheio)); }
+.gang-opcoes__faixa input::-moz-range-track { height: 8px; border: 1px solid var(--gang-cinza-600); background: linear-gradient(90deg, var(--if-amber) var(--cheio), var(--gang-noite-950) var(--cheio)); }
+.gang-opcoes__faixa input::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 22px; margin-top: -8px; border: 2px solid var(--gang-noite-950); background: var(--gang-branco); }
+.gang-opcoes__faixa input::-moz-range-thumb { width: 12px; height: 20px; border: 2px solid var(--gang-noite-950); border-radius: 0; background: var(--gang-branco); }
+.gang-opcoes__faixa input:focus { outline: none; }
+.gang-opcoes__faixa input:focus-visible::-webkit-slider-thumb { background: var(--if-amber); box-shadow: 0 0 0 3px var(--gang-noite-950), 0 0 10px var(--if-amber); }
+.gang-opcoes__faixa input:focus-visible::-moz-range-thumb { background: var(--if-amber); box-shadow: 0 0 10px var(--if-amber); }
+.gang-opcoes__faixa:has(input:focus-visible) > span { color: var(--if-amber); }
 
-.gang-opcoes__aviso { margin: 0; padding: 8px 10px; border: 1px solid var(--if-hair-strong); font-size: 0.78rem; line-height: 1.45; color: var(--text-secondary); }
-.gang-opcoes__aviso.is-pc { border-color: var(--if-cyan-45); background: var(--if-cyan-08); color: var(--if-ink); }
-.gang-opcoes__teclas { display: grid; margin: 0; padding: 0; list-style: none; }
-.gang-opcoes__teclas li { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 40px; border-bottom: 1px solid var(--if-hair); }
-.gang-opcoes__acao { font-size: 0.86rem; }
-.gang-opcoes__keys { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 4px; }
-.gang-opcoes__keys kbd {
-  min-width: 26px; padding: 3px 6px; border: 1px solid var(--if-cyan-45); border-bottom-width: 2px; background: rgba(24, 218, 251, 0.06);
-  color: var(--if-ink); font: 700 0.62rem var(--font-mono); text-align: center;
-}
-.gang-opcoes__keys em { font-style: normal; font-size: 0.66rem; color: var(--text-muted); }
+.gang-opcoes__idiomas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.gang-opcoes__idiomas .gk-botao { min-height: 48px; padding: 0; font: 800 .8rem var(--font-mono); letter-spacing: .1em; }
+.gang-opcoes__idiomas .gk-botao.is-ativo { color: var(--if-amber); }
 
-.gang-opcoes__fechar {
-  min-height: 46px; border: 1px solid var(--if-cyan-45); background: linear-gradient(90deg, rgba(24, 218, 251, 0.07), transparent);
-  color: var(--if-cyan); font: 700 0.85rem var(--font-display); letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
-  clip-path: polygon(0 0, calc(100% - var(--if-cut)) 0, 100% var(--if-cut), 100% 100%, 0 100%);
-}
+.gang-opcoes__detectado { display: flex; justify-content: space-between; gap: 10px; margin: 0; font: 700 .76rem var(--font-body); }
+.gang-opcoes__detectado b { font: 800 .7rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--if-amber); }
+.gang-opcoes__teclas { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.gang-opcoes__teclas li { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; border-bottom: 1px solid rgba(255, 255, 255, .06); font: 600 .76rem var(--font-body); }
+.gang-opcoes__teclas li > span:first-child { flex: 1; min-width: 0; }
+.gang-opcoes__keys { flex: none; display: flex; flex-wrap: nowrap; justify-content: flex-end; align-items: center; gap: 0; min-width: 0; }
+.gang-opcoes__keys img { width: 25px; height: 25px; }
+.gang-opcoes__keys em { padding: 0 2px; font: 800 .8rem var(--font-mono); font-style: normal; }
+.gang-opcoes__keys small { padding: 0 4px; font: 700 .6rem var(--font-mono); text-transform: uppercase; color: var(--gang-cinza-400); }
 
-/* botão de abrir as opções (tela de fundar gangue e lobby) */
-.gang-opcoes-abrir {
-  position: absolute; top: 12px; right: 12px; z-index: 5; display: inline-flex; align-items: center; gap: 6px;
-  min-height: 40px; padding: 0 12px; border: 1px solid var(--if-hair-strong); background: rgba(0, 0, 0, 0.55);
-  color: var(--if-ink); font: 700 0.62rem var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer;
-  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
-}
+.gang-opcoes__fechar { flex: none; min-height: 52px; font: 800 .74rem var(--font-mono); letter-spacing: .12em; text-transform: uppercase; }
 
 @media (prefers-reduced-motion: reduce) { .gang-opcoes__card { animation: none; } }
-
-.gang-opcoes__detectado { color: var(--if-amber); font-size: 0.85rem; text-transform: uppercase; letter-spacing: .06em; }
-.gang-opcoes__idiomas { display: inline-flex; gap: 6px; flex: none; }

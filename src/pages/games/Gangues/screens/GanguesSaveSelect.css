@@ -1,6 +1,5 @@
 /* SUAS GANGUES — base em styles/tela-kit.css (.gang-tela): Opções no
    topo, logo, painel de chapa com as gangues e as ações embaixo. */
-.gang-saves__barra { justify-content: flex-end; }
 
 /* ══ FLASH + TREMOR do impacto — disparam no momento em que a LOGO bate
    na parede (IMPACT_MS no JSX, hoje 1400ms), não na montagem. ══ */
@@ -118,7 +117,7 @@
 .gang-saves__vagas small { display: block; margin-top: 4px; font: 600 .74rem/1.4 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--if-amber); }
 
 /* ══ AÇÕES (metade de baixo, alcance do polegar) ══ */
-.gang-saves__acoes { margin-top: auto; display: grid; gap: 10px; padding: 0 8px; width: 100%; }
+.gang-saves__acoes { display: grid; gap: 10px; padding: 0 8px; width: 100%; }
 .gang-saves__acoes .gk-botao { width: 100%; min-height: 60px; display: flex; align-items: center; justify-content: center; gap: 10px; font: 800 .95rem var(--font-display); letter-spacing: .12em; text-transform: uppercase; }
 .gang-saves__acoes .gang-saves__sair { min-height: 52px; font-size: .82rem; color: var(--gang-papel-400); }
 .gang-saves__sair .gang-icone { width: 26px; height: 26px; object-fit: contain; }

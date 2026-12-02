@@ -1,6 +1,6 @@
 .gang-titulo {
   position: fixed; inset: 0 var(--app-gutter); z-index: 60;
-  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 48px;
   padding: max(48px, calc(env(safe-area-inset-top, 0px) + 36px)) 20px max(40px, calc(env(safe-area-inset-bottom, 0px) + 28px));
   background: #05080a var(--titulo-fundo) center / cover no-repeat;
   overflow: hidden;

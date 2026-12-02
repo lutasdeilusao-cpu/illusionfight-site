@@ -99,5 +99,14 @@ if (typeof window !== 'undefined') {
   // com teclado bluetooth também vira teclado, e volta pro toque no 1º toque.
   window.addEventListener('keydown', e => { if (e.isTrusted && !e.ctrlKey && !e.metaKey) definir('teclado') }, true)
   window.addEventListener('pointerdown', e => { if (e.isTrusted) definir(e.pointerType === 'mouse' ? 'mouse' : 'toque') }, true)
+  // Mouse e teclado dividem UMA seleção: mexer o mouse vira modo mouse (some a
+  // marca do teclado) e o botão sob o mouse ganha o foco — ao voltar pro
+  // teclado, a navegação continua dali.
+  window.addEventListener('pointermove', e => {
+    if (!e.isTrusted || e.pointerType !== 'mouse' || (!e.movementX && !e.movementY)) return
+    definir('mouse')
+    const alvo = e.target?.closest?.('button:not([disabled]), a[href], [role="button"], [role="switch"], [role="tab"], [role="option"]')
+    if (alvo && alvo !== document.activeElement && alvo.closest('.gang-page, .gang-tela, .gang-titulo, [role="dialog"], .gang-tip-overlay, .gang-dlg-stage')) alvo.focus({ preventScroll: true, focusVisible: false })
+  }, true)
   window.addEventListener('gamepadconnected', () => { if (!laco) laco = requestAnimationFrame(lerControles) })
 }

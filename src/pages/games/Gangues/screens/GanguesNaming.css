@@ -1,7 +1,6 @@
 /* ══ BATIZAR A GANGUE — base em styles/tela-kit.css (.gang-tela): logo,
    painel de chapa com o campo e o botão de fundar embaixo, no alcance do
    polegar. ══ */
-.gang-naming__opcoes { margin-left: auto; }
 
 .gang-naming__logo { align-self: center; width: min(240px, 66%); height: auto; filter: drop-shadow(0 8px 20px rgba(0, 0, 0, .8)); }
 
@@ -21,7 +20,7 @@
 .gang-naming .gang-naming-contador { font-size: .74rem; }
 
 .gang-naming__cta {
-  margin-top: auto; width: 100%; min-height: 62px; display: flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 62px; display: flex; align-items: center; justify-content: center;
   font: 800 1rem var(--font-display); letter-spacing: .12em; text-transform: uppercase;
 }
 .gang-tela .gang-naming__cta:disabled { border-image-source: url('../assets/ui/botao.webp'); color: var(--gang-branco); }

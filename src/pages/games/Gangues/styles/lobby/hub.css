@@ -39,7 +39,7 @@
 .gang-roster-carousel__recrutar b { color: var(--if-amber); font: 800 1.1rem/1 var(--font-display); }
 
 /* Ações: escalação e álbum lado a lado, brigar grande embaixo. */
-.gang-lobby-acoes { margin-top: auto; display: grid; gap: 8px; }
+.gang-lobby-acoes { display: grid; gap: 8px; }
 .gang-lobby-acoes .gang-err { margin: 0; text-align: center; }
 .gang-lobby-acoes__par { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .gang-lobby-tela .gang-lobby-acao {
