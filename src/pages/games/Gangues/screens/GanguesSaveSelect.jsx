@@ -215,7 +215,7 @@ export default function GanguesSaveSelect({ onNavigate }) {
                     initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: .94 }}
                     transition={{ delay: s(150) + index * 0.08, type: 'spring', stiffness: 230, damping: 22 }}
                   >
-                    <button className="gk-botao gang-saves__card" disabled={Boolean(abrindo)} onClick={() => abrir(save.id)}>
+                    <button className="gk-botao gang-saves__card" data-nav-inicio={index === 0 ? "" : undefined} disabled={Boolean(abrindo)} onClick={() => abrir(save.id)}>
                       <span className="gang-saves__card-index">{t('games.gangues.saves.slot', { n: index + 1 })}</span>
                       <strong className="gang-saves__card-nome">{save.gang_name || t('games.gangues.saves.sem_nome')}</strong>
                       <span className="gang-saves__card-meta">

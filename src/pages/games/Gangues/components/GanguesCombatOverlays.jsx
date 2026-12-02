@@ -126,7 +126,7 @@ export default function GanguesCombatOverlays({
       </AnimatePresence>
       <AnimatePresence>
         {fichaAberta && (
-          <motion.div className="gang-ficha-modal" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setFichaAberta(null)}>
+          <motion.div className="gang-ficha-modal" role="dialog" aria-modal="true" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setFichaAberta(null)}>
             <motion.div
               className="gang-ficha-modal-card"
               initial={{ opacity: 0, y: 16, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 8 }}
@@ -146,7 +146,7 @@ export default function GanguesCombatOverlays({
                   return { atual: progression.ap, max: ganguesXpMaxForSheet(fichaAberta), disponivel: progression.xp_unspent }
                 })() : null}
               />
-              <button type="button" className="gk-botao gang-ficha-modal__fechar" onClick={() => setFichaAberta(null)}>{t('games.gangues.ficha_fechar')}</button>
+              <button type="button" className="gk-botao is-principal gang-ficha-modal__fechar" onClick={() => setFichaAberta(null)}>{t('games.gangues.ficha_fechar')}</button>
             </motion.div>
           </motion.div>
         )}

@@ -262,6 +262,7 @@ export default function GanguesActionOrb({
         // teclado (Enter/Espaço com o 👊 selecionado): clique sem ponteiro
         onClick={e => { if (e.detail !== 0) return; if (open) fechar(); else { setOpen(true); if (soAuto) abrirAuto() } }}
         data-nav-inicio=""
+        data-nav-chama=""
       >
         {/* O anel/glow de .gang-orb--auto já avisa que o automático tá ligado. */}
         {open ? '✕' : <GanguesIcone arte={iconeBriga} />}

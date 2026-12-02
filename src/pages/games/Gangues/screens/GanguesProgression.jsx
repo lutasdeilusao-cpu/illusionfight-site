@@ -22,7 +22,7 @@ export default function GanguesProgression({ onNavigate }) {
   }
 
   // Voltar fica sempre embaixo, no alcance do polegar.
-  const rodape = <footer className="gang-progression-rodape"><button type="button" className="gk-botao" onClick={voltar}>{t('games.gangues.btn_voltar')}</button></footer>
+  const rodape = <footer className="gang-progression-rodape"><button type="button" className="gk-botao" data-nav-voltar="" onClick={voltar}>{t('games.gangues.btn_voltar')}</button></footer>
   if (!member || member.character_type !== 'template') return <main className="gang-progression-screen"><p className="gang-progression-vazio gk-painel">{t('games.gangues.progression.no_member')}</p>{rodape}</main>
 
   const character = getGanguesCharacter(member.character_template_id)

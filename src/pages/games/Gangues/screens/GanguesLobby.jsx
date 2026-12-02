@@ -345,7 +345,8 @@ function RosterCarousel({ roster, party, partyLimit, rosterLimit, rosterIndex, s
       </div>
 
       {roster.length > 1 && <div className="gang-recruit__dots">
-        {roster.map((member, index) => <button key={member.id} className={index === rosterIndex ? 'is-active' : ''} onClick={() => setRosterIndex(index)} />)}
+        {/* tabIndex -1: no teclado/controle o carrossel anda pelas setas ‹ › */}
+        {roster.map((member, index) => <button key={member.id} tabIndex={-1} className={index === rosterIndex ? 'is-active' : ''} onClick={() => setRosterIndex(index)} />)}
       </div>}
 
       {roster.length < rosterLimit && <button type="button" className="gk-botao gang-roster-carousel__recrutar" onClick={startRecruitment}><b>+</b>{t('games.gangues.recruitment.title')}</button>}

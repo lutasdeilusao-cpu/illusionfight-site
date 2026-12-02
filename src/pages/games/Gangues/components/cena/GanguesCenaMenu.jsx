@@ -1,5 +1,6 @@
 // Menu da rua: uma bolinha no canto que abre tudo (objetivos, mochila, gangue,
 // ficha, catálogo, briga automática, opções, voltar). Na tela fica só o mapa.
+import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import useGanguesTeclado from '../../hooks/useGanguesTeclado'
 import GanguesIcone from '../GanguesIcone'
@@ -11,6 +12,8 @@ const icone = nome => ICONES[`../../assets/ui/icone-${nome}.webp`]
 
 export default function GanguesCenaMenu({ aberto, setAberto, escondida, t, lugar, grana, rep, metas, rodapeMetas, dominada, aviso, itens, brigaAuto, caderno = [] }) {
   useGanguesTeclado({ escape: () => setAberto(false), m: () => setAberto(false) }, aberto, 1)
+  // o menu reabre com o seletor no último item escolhido (volta da bolsa/ficha no mesmo lugar)
+  const [ultimo, setUltimo] = useState(null)
   return <>
     <AnimatePresence>{!aberto && !escondida && <motion.button key="bola" type="button" className={`gang-menu-bola${aviso ? ' tem-aviso' : ''}`} initial={{ scale: .6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: .6, opacity: 0 }} onClick={() => setAberto(true)} aria-label={t('games.gangues.cena.menu.abrir')}>
       <span aria-hidden="true"><i /><i /><i /></span><GanguesTecla acao="menu" />
@@ -31,9 +34,9 @@ export default function GanguesCenaMenu({ aberto, setAberto, escondida, t, lugar
           <ul>{caderno.map((d, i) => <li key={i}>{d}</li>)}</ul>
         </details>}
         <ul className="gang-menu__lista">
-          {itens.filter(it => !it.fim).map(it => <ItemMenu key={it.id} it={it} setAberto={setAberto} />)}
+          {itens.filter(it => !it.fim).map(it => <ItemMenu key={it.id} it={it} setAberto={setAberto} ultimo={ultimo} setUltimo={setUltimo} />)}
           {brigaAuto && <li><button type="button" role="switch" aria-checked={brigaAuto.ligado} disabled={brigaAuto.bloqueado} className={`gk-botao gang-menu__switch${brigaAuto.ligado ? ' is-on' : ''}`} onClick={brigaAuto.alternar}><span aria-hidden="true"><GanguesIcone arte={icone('briga')} emoji="⚔" /></span>{t('games.gangues.cena.briga_auto')}<GanguesTecla acao="briga" className="gang-menu__tecla" /><i aria-hidden="true"><b /></i></button></li>}
-          {itens.filter(it => it.fim).map(it => <ItemMenu key={it.id} it={it} setAberto={setAberto} />)}
+          {itens.filter(it => it.fim).map(it => <ItemMenu key={it.id} it={it} setAberto={setAberto} ultimo={ultimo} setUltimo={setUltimo} />)}
         </ul>
         <button type="button" className="gk-botao gang-menu__fechar" onClick={() => setAberto(false)}><GanguesTecla acao="voltar" />{t('games.gangues.cena.menu.continuar')}</button>
       </motion.nav>
@@ -41,6 +44,6 @@ export default function GanguesCenaMenu({ aberto, setAberto, escondida, t, lugar
   </>
 }
 
-function ItemMenu({ it, setAberto }) {
-  return <li><button type="button" className={`gk-botao${it.aviso ? ' tem-aviso' : ''}`} onClick={() => { setAberto(false); it.onClick() }}><span aria-hidden="true"><GanguesIcone arte={icone(it.icone)} emoji={it.icone} /></span>{it.rotulo}<GanguesTecla acao={TECLA_DO_ITEM[it.id]} className="gang-menu__tecla" /></button></li>
+function ItemMenu({ it, setAberto, ultimo, setUltimo }) {
+  return <li><button type="button" data-nav-inicio={ultimo === it.id ? '' : undefined} className={`gk-botao${it.aviso ? ' tem-aviso' : ''}`} onClick={() => { setUltimo(it.id); setAberto(false); it.onClick() }}><span aria-hidden="true"><GanguesIcone arte={icone(it.icone)} emoji={it.icone} /></span>{it.rotulo}<GanguesTecla acao={TECLA_DO_ITEM[it.id]} className="gang-menu__tecla" /></button></li>
 }

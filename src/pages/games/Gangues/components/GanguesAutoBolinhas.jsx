@@ -4,7 +4,7 @@ import { useRef, useState } from 'react'
 
 const SEGURAR_MS = 450
 
-function Bolinha({ variante, rotulo, dica, onAcionar, children }) {
+function Bolinha({ variante, rotulo, dica, onAcionar, chama = false, children }) {
   const [dicaAberta, setDicaAberta] = useState(false)
   const timer = useRef(null)
   const segurou = useRef(false)
@@ -17,6 +17,8 @@ function Bolinha({ variante, rotulo, dica, onAcionar, children }) {
         type="button"
         className={`gk-botao gang-auto-bola is-${variante}`}
         aria-label={rotulo}
+        data-nav-chama={chama ? '' : undefined}
+        data-nav-inicio={chama ? '' : undefined}
         onPointerDown={() => {
           segurou.current = false
           clearTimeout(timer.current)
@@ -38,7 +40,7 @@ export default function GanguesAutoBolinhas({ t, autoLigado, brigaRuaAqui, veloc
   return (
     <div className="gang-auto-barra" style={top != null ? { top: `${top}px` } : undefined}>
       {autoLigado && (
-        <Bolinha variante="sair" rotulo={t('games.gangues.auto.sair')} dica={t('games.gangues.auto.sair_dica')} onAcionar={onSairAuto}>
+        <Bolinha variante="sair" chama rotulo={t('games.gangues.auto.sair')} dica={t('games.gangues.auto.sair_dica')} onAcionar={onSairAuto}>
           {/* robô com o "pare": sai do automático */}
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" /></svg>
         </Bolinha>
