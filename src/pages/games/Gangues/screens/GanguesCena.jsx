@@ -13,7 +13,9 @@ import GanguesAgiota from '../components/cena/GanguesAgiota'
 import GanguesBanca from '../components/cena/GanguesBanca'
 import GanguesLoja from '../components/cena/GanguesLoja'
 import GanguesFerreiro from '../components/cena/GanguesFerreiro'
-import GanguesMiniMapa from '../components/cena/GanguesMiniMapa'
+import GanguesGuia from '../components/cena/GanguesGuia'
+import GanguesCenaMenu from '../components/cena/GanguesCenaMenu'
+import GanguesOpcoes from '../components/GanguesOpcoes'
 import GanguesAlvoTutorial from '../components/cena/GanguesAlvoTutorial'
 import GanguesAvisoConta, { ehBirosca } from '../components/cena/GanguesAvisoConta'
 import { useTutorialProgress } from '../../../../context/TutorialProgressContext'
@@ -40,6 +42,8 @@ import { ALEATORIO_TIPOS } from '../engine/ganguesEncontroAleatorio.js'
 import GanguesPerseguidor from '../components/cena/GanguesPerseguidor.jsx'
 import useGanguesCenaMovimento from '../hooks/useGanguesCenaMovimento.js'
 import useGanguesCenaSuave from '../hooks/useGanguesCenaSuave.js'
+import useGanguesGuiaObjetivo from '../hooks/useGanguesGuiaObjetivo.js'
+import useGanguesDicasMundo from '../hooks/useGanguesDicasMundo.js'
 import useGanguesEncontroAleatorio from '../hooks/useGanguesEncontroAleatorio.js'
 import useGanguesTrem from '../hooks/useGanguesTrem.js'
 import useGanguesTeclado, { clicarOpcao } from '../hooks/useGanguesTeclado.js'
@@ -103,8 +107,10 @@ export default function GanguesCena({ onNavigate, onVoltar }) {
   const irRecrutar = () => { store.newSheet(); setFichaIndex(null); onNavigate('create') }
   // Aviso: a tropa inteira caiu — não entra em luta até se recuperar na birosca.
   const [aviso, setAviso] = useState(null)
+  const saidaArmadaRef = useRef(0)
   // Checklist: o que ainda falta fechar na cena (toca no "X/10" do topo).
-  const [checklist, setChecklist] = useState(false)
+  const [menuAberto, setMenuAberto] = useState(false)
+  const [opcoesAbertas, setOpcoesAbertas] = useState(false)
   const viewportRef = useRef(null)
   // baseFeita = fechou os ponto (portao.precisa) → destranca o TÚNEL e libera o
   // lado de lá. muroAberto = bateu o Carvão → aí sim o muro abre de vez (pra
@@ -118,13 +124,30 @@ export default function GanguesCena({ onNavigate, onVoltar }) {
   const gateRef = useRef(null)
 
   const congeladoRef = useRef(false)
+  // Orientação: câmera mostra cada objetivo novo uma vez; dica com seta só quando empaca.
+  const guiaAlvoRef = useRef(null)
+  const guia = useGanguesGuiaObjetivo({
+    cenaId: cena ? `${cena.id}:${store._saveId || 'guest'}` : null, alvoRef: guiaAlvoRef,
+    progresso: Object.keys(prog.resolvidos).length + (prog.boss ? 1 : 0),
+    ativo: Boolean(cena) && !intro && !encontro && !fade && !local && !prog.boss,
+  })
+  const dicas = useGanguesDicasMundo({
+    saveId: store._saveId,
+    ativo: Boolean(cena) && !intro && !encontro && !fade && !menuAberto && !guia.mostrando,
+    gatilhos: {
+      recruta: podeRecrutarAgora && store.roster.length >= 2,
+      equipar: (store.equipamentos?.length || 0) > 0,
+      loja: store.grana >= 150,
+      rinha: guia.empacou && Boolean(cena?.pois?.some(p => p.rinhaInfinita)),
+    },
+  })
   const { player, setPlayer, facing, andou, inputRef } = useGanguesCenaMovimento({
     intro, encontro, fade, gateRef, collidersRef, worldRef, initialPlayer: posInicial, congeladoRef,
   })
   // Boneco e câmera desenhados quadro a quadro (ver useGanguesCenaSuave). A
   // conta da câmera mora lá embaixo (depende de W/viewport) e chega por ref.
   const marcadorRef = useRef(null), mundoDivRef = useRef(null), camDeRef = useRef(p => ({ x: p.x, y: p.y }))
-  useGanguesCenaSuave({ player, camDe: p => camDeRef.current(p), marcadorRef, mundoRef: mundoDivRef, resetKey: local ? `${local.id}-${local.comodo}` : 'rua' })
+  useGanguesCenaSuave({ player, camDe: p => camDeRef.current(p), marcadorRef, mundoRef: mundoDivRef, focoRef: guia.focoRef, resetKey: local ? `${local.id}-${local.comodo}` : 'rua' })
 
   // Linha do trem (Baixada): enquanto passa, os trilhos viram muro; quem tava neles leva dano.
   const trem = useGanguesTrem({ trem: cena?.trem, rodando: Boolean(cena?.trem) && !local && !intro && !encontro && !fade, player, setPlayer, onAtropelo: () => { store.choqueTropa(cena.trem.dano); setAviso(t('games.gangues.cena.baixada.trem_atropelo')); setTimeout(() => setAviso(null), 3000) } })
@@ -213,10 +236,10 @@ export default function GanguesCena({ onNavigate, onVoltar }) {
     onAlcancou: tipo => iniciarAleatorioRef.current?.(tipo),
   })
   // Encostou (briga automática ou encontro aleatório): trava o boneco até a luta abrir.
-  congeladoRef.current = Boolean(brigaAuto.anuncio || aleatorio.onomatopeia || aleatorio.aviso)
+  congeladoRef.current = Boolean(menuAberto || guia.mostrando || brigaAuto.anuncio || aleatorio.onomatopeia || aleatorio.aviso)
   useEffect(() => {
     if (intro || encontro) return
-    if (!andou) { setHint(t(`games.gangues.cena.hint_andar${document.documentElement.classList.contains('gang-teclado') ? '_teclado' : ''}`)); return }
+    if (!andou && Object.keys(prog.resolvidos).length === 0) { setHint(t(`games.gangues.cena.hint_andar${document.documentElement.classList.contains('gang-teclado') ? '_teclado' : ''}`)); return }
     if (local) { setHint(null); return }
     if (perto && Object.keys(prog.resolvidos).length === 0) { setHint(t(`games.gangues.cena.hint_interagir${document.documentElement.classList.contains('gang-teclado') ? '_teclado' : ''}`)); return }
     // Dica da quest de coleta do território (cada cena decide a sua — ver
@@ -228,7 +251,7 @@ export default function GanguesCena({ onNavigate, onVoltar }) {
   // ações são preenchidas mais abaixo em teclasRef, quando já existem.
   const teclasRef = useRef({})
   const viaTecla = k => (...a) => (teclasRef.current[k] ? teclasRef.current[k](...a) : false)
-  useGanguesTeclado({ e: viaTecla('e'), enter: viaTecla('enter'), espaco: viaTecla('espaco'), escape: viaTecla('escape'), numero: viaTecla('numero'), b: viaTecla('b'), i: viaTecla('i'), f: viaTecla('f') }, Boolean(cena) && !intro)
+  useGanguesTeclado({ e: viaTecla('e'), enter: viaTecla('enter'), espaco: viaTecla('espaco'), escape: viaTecla('escape'), numero: viaTecla('numero'), b: viaTecla('b'), i: viaTecla('i'), f: viaTecla('f'), m: viaTecla('m'), tab: viaTecla('tab') }, Boolean(cena) && !intro)
   if (!cena || !terr) return <main className="gang-lobby"><button className="gang-new-sheet" onClick={onVoltar || (() => onNavigate('story'))}>{t('games.gangues.btn_voltar')}</button></main>
   // `local` aponta pra um interior inválido — o efeito acima já vai zerar; só
   // não renderiza esse frame pra não quebrar em amb null.
@@ -270,7 +293,11 @@ export default function GanguesCena({ onNavigate, onVoltar }) {
   }
   const abrir = poi => {
     if (!poi || poi.estado === 'trancado') return
-    if (poi.ehSaidaBairro) { guardarPosicao({ ...(cena.mundo?.spawn || SPAWN), local: null }); (onVoltar || (() => onNavigate('story')))(); return }
+    // Sair do bairro pede confirmação: o 1º toque avisa, o 2º (em até 4 s) sai.
+    if (poi.ehSaidaBairro) {
+      if (Date.now() - saidaArmadaRef.current > 4000) { saidaArmadaRef.current = Date.now(); setAviso(t('games.gangues.cena.confirma_sair_bairro')); setTimeout(() => setAviso(null), 4000); return }
+      saidaArmadaRef.current = 0; guardarPosicao({ ...(cena.mundo?.spawn || SPAWN), local: null }); (onVoltar || (() => onNavigate('story')))(); return
+    }
     if (poi.ehPorta) { entrar(poi.interId, poi.comodo || 0, poi.spawn); return }
     if (poi.ehSaida) { sair(poi.paraPredio); return }
     if (poi.ehVolta) { irComodo(poi.para); return }
@@ -372,7 +399,7 @@ export default function GanguesCena({ onNavigate, onVoltar }) {
     if (chefe && terr.precisaInformante && !store.storyProgress.__flags?.[terr.id]) {
       setEncontro(null); sfx.cancel?.()
       setAviso(t(`games.gangues.cena.${cena.id}.aviso_informante`))
-      setTimeout(() => setAviso(null), 3600)
+      setTimeout(() => setAviso(null), 8000)
       return
     }
     const dividaAgiota = store.storyProgress.__birosca?.divida || 0
@@ -474,10 +501,12 @@ export default function GanguesCena({ onNavigate, onVoltar }) {
   const confirmarTecla = () => { if (encontro?.vs) { iniciarTreta(encontro.poi); return } if (encontro) return false; if (fichaIndex !== null || bagAberta) return false; if (perto) abrir(perto); else return false }
   teclasRef.current = {
     e: confirmarTecla, enter: confirmarTecla, espaco: confirmarTecla,
-    escape: () => { if (encontro) setEncontro(null); else if (fichaIndex !== null) setFichaIndex(null); else if (bagAberta) setBagAberta(false); else if (checklist) setChecklist(false); else return false },
+    escape: () => { if (encontro) setEncontro(null); else if (fichaIndex !== null) setFichaIndex(null); else if (bagAberta) setBagAberta(false); else setMenuAberto(true) },
+    m: () => { if (encontro || fichaIndex !== null || bagAberta) return false; setMenuAberto(true) },
     numero: (_, n) => (encontro ? clicarOpcao(document.querySelector('.gang-cena-modal-card'), '.gdlg-btn, .gang-cena-btn', Number(n)) || false : false),
     b: () => { if (encontro || local) return false; brigaAuto.alternar() },
     i: () => { if (encontro) return false; setBagAberta(v => !v) },
+    tab: () => { if (encontro) return false; setBagAberta(v => !v) },
     f: () => { if (encontro || !store.activeParty.length) return false; setFichaIndex(i => (i === null ? 0 : null)) },
   }
   const W = amb?.world || WORLD
@@ -496,26 +525,30 @@ export default function GanguesCena({ onNavigate, onVoltar }) {
     : `${t(`games.gangues.story.territorios.${terr.id}.nome`)} `
   // Metas obrigatórias da cena (portao.precisa + o chefe) — o que abre o
   // caminho por baixo do muro. Vira a lista do checklist do topo.
+  // ponto da rua ou de dentro de um interior (ex.: a briga que tranca o cofre do chefe)
+  const defPoi = id => cena.pois.find(x => x.id === id) || Object.values(cena.interiores || {}).flatMap(i => (i.comodos || []).flatMap(c => (c.pois || []).map(pd => pd.poi))).find(p => p?.id === id)
   const metaDe = id => {
-    const p = cena.pois.find(x => x.id === id)
+    const p = defPoi(id)
     return { id, nome: p?.i18n ? t(`${p.i18n}.nome`) : id, feito: Boolean(prog.resolvidos[id]) }
   }
   const metas = local ? [] : [
     ...(cena.portao?.precisa || []).map(metaDe),
     // depois que a passagem abre, as metas do outro lado do muro entram na lista
     ...(baseFeita ? (cena.posMuro?.metas || []).map(metaDe) : []),
+    // o chefe daqui só aceita depois do informante do bairro anterior (ex.: o Duda, na Pista)
+    ...(terr.precisaInformante ? [{ id: '__informante', nome: t(`games.gangues.cena.${cena.id}.meta_informante`), feito: Boolean(store.storyProgress.__flags?.[terr.id]) }] : []),
     { id: '__boss', nome: t(`games.gangues.story.bosses.${cena.chefe.boss}.nome`), feito: Boolean(prog.boss) },
   ]
   // Setinhas do mini-mapa: só os objetivos PENDENTES E JÁ REVELADOS (não
   // spoila o que o jogador ainda nem descobriu), com a posição no mundo. Se
   // tudo fechou mas o muro ainda não abriu, o alvo vira a boca do túnel.
-  const minimapaAlvos = local ? [] : metas.filter(m => !m.feito).map(m => {
+  const alvosGuia = local ? [] : metas.filter(m => !m.feito).map(m => {
     if (m.id === '__boss' && baseFeita && !muroAberto && cena.posMuro) {
       // Antes do muro: aponta pra passagem (túnel/galeria).
       if (player.y >= (cena.muro?.y1 ?? 0)) return { id: '__passagem', nome: t(cena.posMuro.passagem.nome), pos: cena.posMuro.passagem.pos }
       // Já do outro lado: as metas pós-muro em ordem, depois a dungeon final.
       const proxima = (cena.posMuro.metas || []).find(id => !prog.resolvidos[id])
-      if (proxima) return { id: proxima, nome: t(`${cena.pois.find(x => x.id === proxima)?.i18n}.nome`), pos: posNoMapa(cena, proxima) }
+      if (proxima) return { id: proxima, nome: t(`${defPoi(proxima)?.i18n}.nome`), pos: posNoMapa(cena, proxima) }
       return { id: '__final', nome: t(cena.posMuro.final.nome), pos: cena.posMuro.final.pos }
     }
     if (m.id === '__boss') return { ...m, pos: posNoMapa(cena, 'boss') }
@@ -523,15 +556,23 @@ export default function GanguesCena({ onNavigate, onVoltar }) {
     if (!pd || !(pd.visivel || prog.revelados[m.id])) return null
     return { ...m, pos: posNoMapa(cena, m.id) }
   }).filter(m => m?.pos)
+  guiaAlvoRef.current = alvosGuia[0] || null
   return <main className={`gang-cena-worldpage${local ? ' is-interior' : ''}`} style={{ '--terr-cor': cena.cor }}>
     <AnimatePresence>{intro && <GangDialog lines={t(cena.chegada)} speaker={t(cena.falante)} sub={t(cena.falanteSub)} retrato={getGanguesNpcPortrait(cena.falanteSlug)} onFinish={fecharIntro} onSkip={fecharIntro} />}</AnimatePresence>
     <AnimatePresence>{aleatorio.aviso && <GangDialog key="aleatorio" lines={t(`games.gangues.cena.aleatorio.${aleatorio.aviso}.aviso`)} speaker={t(cena.falante)} sub={t(cena.falanteSub)} retrato={getGanguesNpcPortrait(cena.falanteSlug)} onFinish={aleatorio.confirmarAviso} onSkip={aleatorio.confirmarAviso} />}</AnimatePresence>
-    <header className="gang-cena-worldhud"><button onClick={() => { local ? sair() : (guardarPosicao(), (onVoltar || (() => onNavigate('story')))()) }}>← {local ? t('games.gangues.cena.acao.sair') : t('games.gangues.cena.acao.voltar')}</button><strong>{breadcrumb}{!local && (prog.boss ? <i className="gang-cena-dominado-selo">⚑ {t('games.gangues.cena.dominada')}</i> : <button className="gang-cena-meta-btn" onClick={() => setChecklist(v => !v)}>{feitos}/{total} ▾</button>)}</strong><button type="button" role="switch" aria-checked={brigaAuto.ligado} disabled={brigaAuto.bloqueado} className={`gang-cena-hud-auto${brigaAuto.ligado ? ' is-on' : ''}`} onClick={brigaAuto.alternar}><i aria-hidden="true"><b /></i>{t('games.gangues.cena.briga_auto')}</button><span>💵 {store.grana}　⚑ {store.rep}</span><button className="gang-cena-ficha-btn" onClick={() => setBagAberta(true)} aria-label={t('games.gangues.bag.titulo')}>🎒</button><button className="gang-cena-ficha-btn" onClick={() => setEscalacao(true)} aria-label={t('games.gangues.escalacao.titulo')}>👥</button>{store.activeParty.length > 0 && <button className="gang-cena-ficha-btn" onClick={() => setFichaIndex(0)}>👤</button>}<button className="gang-cena-ficha-btn" onClick={() => { guardarPosicao(); onNavigate('album') }} aria-label={t('games.gangues.album.titulo')}>📕</button></header>
-    <AnimatePresence>{checklist && !local && <motion.div className="gang-cena-checklist" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}>
-      <b>{t('games.gangues.cena.checklist_titulo')}</b>
-      <ul>{metas.map(m => <li key={m.id} className={m.feito ? 'is-feito' : ''}><span>{m.feito ? '✓' : '○'}</span>{m.nome}</li>)}</ul>
-      <p>{t(baseFeita ? (prog.boss ? 'games.gangues.cena.checklist_dominada' : cena.textos.checklistPassagem) : cena.textos.checklistDica)}</p>
-    </motion.div>}</AnimatePresence>
+    <GanguesCenaMenu aberto={menuAberto} setAberto={setMenuAberto} escondida={Boolean(perto) || Boolean(encontro) || intro || fade} t={t} lugar={breadcrumb} grana={store.grana} rep={store.rep}
+      metas={metas} dominada={Boolean(prog.boss)} rodapeMetas={local ? null : t(baseFeita ? (prog.boss ? 'games.gangues.cena.checklist_dominada' : cena.textos.checklistPassagem) : cena.textos.checklistDica)}
+      aviso={podeRecrutarAgora} brigaAuto={local ? null : brigaAuto} caderno={dicas.lidas.map(id => t(`games.gangues.dicas_mundo.${id}`))}
+      itens={[
+        { id: 'bolsa', icone: 'bolsa', rotulo: t('games.gangues.bag.titulo'), onClick: () => setBagAberta(true) },
+        { id: 'gangue', icone: 'gangue', rotulo: t('games.gangues.escalacao.titulo'), onClick: () => setEscalacao(true) },
+        ...(store.activeParty.length > 0 ? [{ id: 'ficha', icone: 'ficha', rotulo: t('games.gangues.cena.menu.ficha'), aviso: podeRecrutarAgora, onClick: () => setFichaIndex(0) }] : []),
+        { id: 'album', icone: 'caderno', rotulo: t('games.gangues.album.titulo'), onClick: () => { guardarPosicao(); onNavigate('album') } },
+        { id: 'opcoes', icone: 'opcoes', rotulo: t('games.gangues.opcoes.titulo'), onClick: () => setOpcoesAbertas(true) },
+        { id: 'voltar', fim: true, icone: 'sair', rotulo: local ? t('games.gangues.cena.acao.voltar') : t('games.gangues.cena.menu.sair_bairro'), onClick: () => { local ? sair() : (guardarPosicao(), (onVoltar || (() => onNavigate('story')))()) } },
+      ]} />
+    <AnimatePresence>{dicas.atual && <motion.button key={dicas.atual} type="button" className="gang-dica-mundo gk-painel" initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} onClick={dicas.fechar}><img src={getGanguesNpcPortrait('nego_veio')} alt="" /><span>{t(`games.gangues.dicas_mundo.${dicas.atual}`)}</span></motion.button>}</AnimatePresence>
+    {opcoesAbertas && <GanguesOpcoes t={t} onFechar={() => setOpcoesAbertas(false)} />}
     <div className="gang-cena-viewport" ref={viewportRef}>
     {/* key=local, igual o GangMarker logo abaixo: `.gang-cena-world` tem
         `transition:transform .11s` (CSS, pra suavizar a câmera acompanhando
@@ -563,10 +604,10 @@ export default function GanguesCena({ onNavigate, onVoltar }) {
       {!local && aleatorio.perseguidor && <GanguesPerseguidor perseguidor={aleatorio.perseguidor} t={t} />}
       <GangMarker key={local ? `${local.id}-${local.comodo}` : 'rua'} marcadorRef={marcadorRef} facing={facing} gangName={store.gangName} retrato={getGanguesPortraitByTemplateId(store.getLider()?.character_template_id)} />
     </div><div className="gang-cena-vignette" />{noEscuro && <div className="gang-cena-apagao" style={{ '--px': `${player.x - camX}px`, '--py': `${player.y - camY}px` }} aria-hidden="true" />}{!local && (aleatorio.perseguidor?.tipo === 'policia' || aleatorio.onomatopeia === 'policia') && <div className="gang-cena-sirene" aria-hidden="true" />}{!local && cena.respeito && !prog.boss && <BarraRespeito cena={cena} prog={prog} t={t} />}{!local && cena.linhas && !prog.boss && <BarraLinhas cena={cena} cenaProgresso={store.cenaProgresso} t={t} />}{!local && cena.caderno && !prog.boss && <BarraCaderno cena={cena} prog={prog} flags={store.storyProgress.__flags || {}} t={t} />}{cena.alerta && !prog.boss && <BarraAlerta cena={cena} n={alertaDaCena(cena, store.storyProgress)} t={t} />}{hint && <div className="gang-cena-tutorial">{hint}</div>}{!local && !muroAberto && cena.muro && player.y < cena.muro.aviso && <div className="gang-cena-gatelock">🔒 {t(baseFeita ? cena.textos.muroPassagem : cena.textos.bossTrancado)}</div>}<AnimatePresence>{aleatorio.onomatopeia && <motion.div key="onomatopeia" className={`gang-cena-onomatopeia is-${ALEATORIO_TIPOS[aleatorio.onomatopeia]?.cor}`} initial={{ scale: .3, opacity: 0, rotate: -12 }} animate={{ scale: 1, opacity: 1, rotate: -6 }} exit={{ opacity: 0 }} transition={{ type: 'spring', stiffness: 520, damping: 14 }}><b>{t(`games.gangues.cena.aleatorio.${aleatorio.onomatopeia}.onomatopeia`)}</b></motion.div>}</AnimatePresence><AnimatePresence>{fade && <GanguesCarregando duracao={CARREGANDO_MS} />}</AnimatePresence></div>
-    {!local && !intro && <GanguesMiniMapa player={player} alvos={minimapaAlvos} />}
+    {!local && !intro && <GanguesGuia guia={guia} player={player} alvo={guiaAlvoRef.current} t={t} />}
     {!local && !intro && !encontro && !fade && <GanguesAlvoTutorial alvos={amb?.alvos} />}
     <GanguesAvisoConta ativo={Boolean(local) && !intro && !encontro && !fade && ehBirosca(cena, local?.id)} />
-    <WorldControls onInput={v => { inputRef.current = v }} onInteract={() => abrir(perto)} action={perto ? interactionLabel(perto, t) : null} rotulo={t('games.gangues.cena.acao.interagir')} brigaAuto={brigaAuto.ligado} brigaAutoBloqueada={brigaAuto.bloqueado} onBrigaAuto={brigaAuto.alternar} rotuloBrigaAuto={t('games.gangues.cena.briga_auto')} />
+    <WorldControls onInput={v => { inputRef.current = v }} onInteract={() => abrir(perto)} action={perto ? interactionLabel(perto, t) : null} rotulo={t('games.gangues.cena.acao.interagir')} />
     <AnimatePresence>{toast && <motion.div className="gang-cena-toast" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}><b>{t('games.gangues.cena.recompensa')}</b>{toast.grana ? <span>💵 +{toast.grana}</span> : null}{toast.rep ? <span>⚑ +{toast.rep}</span> : null}{toast.xp ? <span>⚡ +{toast.xp} XP</span> : null}{toast.equip ? <span>{getGanguesEquip(toast.equip)?.icone} {t(getGanguesEquip(toast.equip)?.nome || '')}</span> : null}
     </motion.div>}</AnimatePresence>
     <BrigaAutoAviso anuncio={brigaAuto.anuncio} t={t} />

@@ -31,8 +31,8 @@ import { ajustarPontosFixo, GANGUES_FRUSTRACAO_LIMIAR } from './data/ganguesDifi
 import GuestNotice from '../../../components/GuestNotice/GuestNotice'
 import enemiesData from './data/gangues-enemies.json'
 import { montarBandoFixo } from './data/ganguesBandoFixo.js'
-import GanguesControlePergunta from './components/GanguesControlePergunta'
-import { useModoControle, noComputador } from './hooks/ganguesControle'
+import { useModoControle } from './hooks/ganguesControle'
+import GanguesTitulo, { tituloJaVisto } from './screens/GanguesTitulo'
 import useGanguesNavTeclado from './hooks/useGanguesNavTeclado'
 import { useLanguage } from '../../../context/LanguageContext'
 import './Gangues.css'
@@ -62,11 +62,11 @@ export default function GanguesRoute() {
   // App no fundo com automático ligado: o jogo segue rodando (ver o hook).
   useGanguesManterVivo()
   const [fase, setFase] = useState('lobby')
-  // Mouse ou teclado (só no computador) — ver hooks/ganguesControle.js.
-  const { t } = useLanguage()
+  // Dispositivo detectado sozinho (toque/teclado/mouse/controle) — ver hooks/ganguesControle.js.
+  const { t, locale } = useLanguage()
+  const [titulo, setTitulo] = useState(() => !tituloJaVisto())
   const modoControle = useModoControle()
-  const pc = noComputador()
-  useGanguesNavTeclado(pc && modoControle === 'teclado')
+  useGanguesNavTeclado(modoControle === 'teclado' || modoControle === 'controle')
   // Conta admin: loga tudo do jogo (store/ganguesDebugLog.js). Conta comum: nada.
   useGanguesDebugLog(fase)
   // De onde a Coleção foi aberta (lobby OU território) — pra o "← Voltar" dela
@@ -351,11 +351,12 @@ export default function GanguesRoute() {
     </div>
   )
 
+  if (titulo) return <div className="gang-page"><GanguesTitulo t={t} lang={locale} onJogar={() => setTitulo(false)} /></div>
+
   return (
     <div className={`gang-page ${fase === 'lobby' ? 'gang-page--lobby' : ''}`}>
       <GuestNotice />
       {i18nReady && <GanguesTrofeus />}
-      {pc && !modoControle && <GanguesControlePergunta t={t} />}
       {fase === 'save-select' && <GanguesSaveSelect onNavigate={setFase} />}
       {fase === 'lobby' && <GanguesLobby onNavigate={navegar} />}
       {fase === 'create' && (

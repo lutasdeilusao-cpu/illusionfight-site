@@ -7,7 +7,7 @@
 // entrada aqui — o motor tira ele da rua sozinho (refsInternos).
 export const POS_FEIRA = {
   catraca: { x: 550, y: 2570 },
-  banca_turco: { x: 380, y: 2380 },
+  banca_turco: { x: 340, y: 2380 },
   cobranca: { x: 315, y: 2190 },
   quadro_luz: { x: 582, y: 2197 },
   pagina_1: { x: 650, y: 2245 },
@@ -23,7 +23,7 @@ export const POS_FEIRA = {
   caixa_forte: { x: 400, y: 1440 },
   // lado apagado
   pagina_2: { x: 380, y: 1000 },
-  rinha_apostas: { x: 380, y: 780 },
+  rinha_apostas: { x: 380, y: 1600 },
   deposito_1: { x: 460, y: 860 },
   deposito_2: { x: 330, y: 600 },
   boss: { x: 190, y: 175 },
@@ -31,7 +31,7 @@ export const POS_FEIRA = {
 
 export const ENTRY_ZONES_FEIRA = {
   catraca: { x: 447, y: 2532, w: 70, h: 76 },
-  banca_turco: { x: 350, y: 2352, w: 60, h: 56 },
+  banca_turco: { x: 310, y: 2352, w: 60, h: 56 },
   cobranca: { x: 329, y: 2155, w: 76, h: 70 },
   quadro_luz: { x: 552, y: 2166, w: 60, h: 62 },
   pagina_1: { x: 613, y: 2212, w: 72, h: 72 },
@@ -46,7 +46,7 @@ export const ENTRY_ZONES_FEIRA = {
   mao_turco: { x: 290, y: 1731, w: 60, h: 52 },
   caixa_forte: { x: 370, y: 1416, w: 60, h: 52 },
   pagina_2: { x: 350, y: 972, w: 60, h: 56 },
-  rinha_apostas: { x: 350, y: 752, w: 60, h: 56 },
+  rinha_apostas: { x: 350, y: 1572, w: 60, h: 56 },
   deposito_1: { x: 426, y: 834, w: 64, h: 56 },
   deposito_2: { x: 296, y: 574, w: 64, h: 56 },
   boss: { x: 150, y: 300, w: 80, h: 45 },

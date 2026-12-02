@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { getGanguesNpcPortrait } from '../../data/ganguesNpcPortraits.js'
 import { getGanguesEnemyPortraitById } from '../../data/ganguesEnemyPortraits.js'
 import { liderDaLuta } from '../../data/ganguesBandoFixo.js'
+import GanguesTecla from '../GanguesTecla'
 
 // Marcador do jogador (a gangue) no mundo — anda com transição suave entre
 // passos. Extraído de GanguesCena.jsx
@@ -327,26 +328,37 @@ export function BrigaAutoAviso({ anuncio, t }) {
   )
 }
 
-export function WorldControls({ onInput, onInteract, action, rotulo, brigaAuto, brigaAutoBloqueada, onBrigaAuto, rotuloBrigaAuto }) {
-  const base = useRef(null), active = useRef(null)
+// Controles de toque da rua: analógico FLUTUANTE (nasce onde o polegar toca,
+// na metade esquerda de baixo) e os botões à direita, por cima do mapa.
+export function WorldControls({ onInput, onInteract, action, rotulo }) {
+  const base = useRef(null), active = useRef(null), origem = useRef(null)
   const update = useCallback((x, y) => {
-    const r = base.current?.getBoundingClientRect(); if (!r) return
-    let dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height / 2)
+    const o = origem.current; if (!o || !base.current) return
+    let dx = x - o.x, dy = y - o.y
     const d = Math.hypot(dx, dy), max = 42
     if (d > max) { dx = dx / d * max; dy = dy / d * max }
     base.current.style.setProperty('--jx', `${dx}px`); base.current.style.setProperty('--jy', `${dy}px`)
-    onInput({ x: dx / max, y: dy / max })
+    const n = Math.hypot(dx, dy) / max
+    onInput(n < 0.15 ? { x: 0, y: 0 } : { x: dx / max, y: dy / max })
   }, [onInput])
   const stop = useCallback(() => {
-    active.current = null
-    if (base.current) { base.current.style.setProperty('--jx', '0px'); base.current.style.setProperty('--jy', '0px') }
+    active.current = null; origem.current = null
+    if (base.current) { base.current.style.setProperty('--jx', '0px'); base.current.style.setProperty('--jy', '0px'); base.current.classList.remove('is-ativo') }
     onInput({ x: 0, y: 0 })
   }, [onInput])
+  const start = e => {
+    active.current = e.pointerId; e.currentTarget.setPointerCapture(e.pointerId)
+    const r = e.currentTarget.getBoundingClientRect()
+    origem.current = { x: e.clientX, y: e.clientY }
+    base.current.style.left = `${e.clientX - r.left}px`; base.current.style.top = `${e.clientY - r.top}px`
+    base.current.classList.add('is-ativo'); update(e.clientX, e.clientY)
+  }
   return <div className="gang-world-controls">
-    <div ref={base} className="gang-world-stick" onPointerDown={e => { active.current = e.pointerId; e.currentTarget.setPointerCapture(e.pointerId); update(e.clientX, e.clientY) }} onPointerMove={e => { if (active.current === e.pointerId) update(e.clientX, e.clientY) }} onPointerUp={stop} onPointerCancel={stop}><i /></div>
-    <button type="button" role="switch" aria-checked={brigaAuto} disabled={brigaAutoBloqueada} className={`gang-world-auto${brigaAuto ? ' is-on' : ''}${brigaAutoBloqueada ? ' is-bloqueado' : ''}`} onClick={onBrigaAuto}>
-      <i aria-hidden="true"><b /></i><span>{rotuloBrigaAuto}</span>
-    </button>
-    <button className="gang-world-interagir" disabled={!action} onClick={onInteract}><b>{action || '...'}</b><span>{rotulo}</span></button>
+    <div className="gang-world-stick-zona" onPointerDown={start} onPointerMove={e => { if (active.current === e.pointerId) update(e.clientX, e.clientY) }} onPointerUp={stop} onPointerCancel={stop}>
+      <div ref={base} className="gang-world-stick"><i /></div>
+    </div>
+    <div className="gang-world-botoes">
+      {action && <button className="gang-world-interagir" onClick={onInteract}><GanguesTecla acao="confirmar" /><b>{action}</b><span>{rotulo}</span></button>}
+    </div>
   </div>
 }

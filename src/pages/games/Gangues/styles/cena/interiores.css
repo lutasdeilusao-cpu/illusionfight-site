@@ -4,6 +4,12 @@
 
 /* ══ Interiores navegáveis (fase 2) ══════════════════════════════════ */
 .gang-cena-worldpage.is-interior .gang-cena-world{background:#0c0f12;background-image:none;}
+/* Em volta da sala (a tela vertical sobra em cima e embaixo): a parede oficial
+   bem escura com vinheta, em vez de preto liso — a sala fica "dentro do prédio". */
+.gang-cena-worldpage.is-interior .gang-cena-viewport{
+  background-color:var(--gang-madeira-900);
+  background-image:radial-gradient(ellipse at center, rgba(0,0,0,.62) 0%, rgba(0,0,0,.93) 70%), url('../../assets/backgrounds/parede-oficial.jpg');
+  background-size:cover, cover; background-position:center, center; background-repeat:no-repeat, no-repeat;}
 
 .gang-int-chao{position:absolute;left:0;top:0;z-index:1;
   background:repeating-linear-gradient(90deg,#3a352d 0 46px,#332e27 46px 48px),repeating-linear-gradient(#3a352d 0 46px,#332e27 46px 48px),#37322b;

@@ -3,7 +3,7 @@
 const fs = require('fs'); const path = require('path')
 const { Client } = require(path.resolve(__dirname, '../node_modules/pg'))
 const env = fs.readFileSync(path.resolve(__dirname, '../.env.local'), 'utf8')
-const url = env.match(/^SUPABASE_DB_URL=(.*)$/m)[1].trim()
+const url = env.match(/^SUPABASE_DB_URL\s*=\s*(.*)$/m)[1].trim()
 const BOT = '38d10bc8-1a71-44c3-8f27-f6b5c85bdbf9'
 const TABELAS = ['gangues_saves', 'gangues_fichas', 'gangues_tutoriais_vistos']
 const [acao, nome] = process.argv.slice(2)

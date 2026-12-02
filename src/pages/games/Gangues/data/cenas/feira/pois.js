@@ -290,7 +290,7 @@ export const POIS_FEIRA = [
     tipo: 'treta',
     opcional: true,
     repetivel: true,
-    pos_portao: true,
+    visivel: true,
     i18n: 'games.gangues.cena.feira.rinha_apostas',
     // RINHA INFINITA (igual a Rinha da Pista): luta atrás de luta com
     // adversário sorteado.

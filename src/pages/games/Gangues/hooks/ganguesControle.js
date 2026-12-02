@@ -1,45 +1,101 @@
-// Modo de controle do LDI Gangues (Isaias, 10/11/2026: "no começo a gente vai
-// perguntar se ele quer jogar com mouse ou com o teclado... se quiser jogar
-// com o teclado o jogo inteiro tem que ser navegável via teclado... e o
-// analógico e o botão de interação têm que sumir"). Só no computador — no
-// celular a pergunta não aparece e o modo é sempre toque.
+// Dispositivo de controle do LDI Gangues — detectado sozinho, sem perguntar.
+// • Celular: sempre 'toque'.
+// • Computador: começa no 'teclado'; vira 'mouse' quando o mouse clica,
+//   'controle' quando um botão/analógico do controle é usado, e volta pro
+//   'teclado' na próxima tecla. Vale o último que o jogador mexeu.
 //
-// Modo 'teclado' liga a classe `gang-teclado` no <html>: some o analógico e o
-// botão de interagir da rua (styles/teclado.css) e as setas passam a andar
-// pelos botões (useGanguesNavTeclado). A escolha fica no navegador e troca nas
-// Opções.
+// Teclado e controle ligam a classe `gang-teclado` no <html> (some o toque,
+// setas andam pelos botões, foco visível); controle liga também `gang-controle`.
+// O controle não tem lógica própria: vira teclas (setas, Enter, Esc, B, I, F),
+// então tudo que funciona no teclado funciona no controle.
 import { useSyncExternalStore } from 'react'
 
-const CHAVE = 'ldi-gangues-controle'
 const ouvintes = new Set()
 
 export const noComputador = () => typeof window !== 'undefined' && Boolean(window.matchMedia?.('(hover: hover) and (pointer: fine)').matches)
 
-function ler() {
-  try { const v = localStorage.getItem(CHAVE); return v === 'teclado' || v === 'mouse' ? v : null } catch { return null }
-}
-
-let atual = typeof window === 'undefined' ? null : ler()
+let atual = typeof window === 'undefined' ? 'toque' : (noComputador() ? 'teclado' : 'toque')
 
 function aplicarClasse() {
   if (typeof document === 'undefined') return
-  document.documentElement.classList.toggle('gang-teclado', noComputador() && atual === 'teclado')
+  const h = document.documentElement
+  h.classList.toggle('gang-teclado', atual === 'teclado' || atual === 'controle')
+  h.classList.toggle('gang-controle', atual === 'controle')
 }
-aplicarClasse()
 
-/** 'teclado' | 'mouse' | null (ainda não escolheu). */
+/** 'toque' | 'teclado' | 'mouse' | 'controle'. */
 export const modoControle = () => atual
 
-export function definirModoControle(modo) {
+function definir(modo) {
+  if (modo === atual) return
   atual = modo
-  try { localStorage.setItem(CHAVE, modo) } catch { /* modo anônimo: vale só nesta aba */ }
   aplicarClasse()
+  ouvintes.forEach(fn => fn())
+}
+
+// Família do controle pros ícones de botão: 'xbox' (padrão, cobre Steam/
+// genéricos) ou 'ps' (Sony, pelo id do Gamepad API).
+let marca = 'xbox'
+export const marcaControle = () => marca
+function definirMarca(m) {
+  if (m === marca) return
+  marca = m
   ouvintes.forEach(fn => fn())
 }
 
 const assinar = fn => { ouvintes.add(fn); return () => ouvintes.delete(fn) }
 
-/** Hook: devolve o modo atual e re-renderiza quando ele muda. */
+/** Hook: família do controle ('xbox' | 'ps'). */
+export function useMarcaControle() {
+  return useSyncExternalStore(assinar, marcaControle, () => 'xbox')
+}
+
+/** Hook: devolve o dispositivo atual e re-renderiza quando ele muda. */
 export function useModoControle() {
-  return useSyncExternalStore(assinar, modoControle, () => null)
+  return useSyncExternalStore(assinar, modoControle, () => 'toque')
+}
+
+// ── Controle (Gamepad API, mapping "standard") ────────────────────────────
+// Botões: 0 A/✕ confirmar · 1 B/○ voltar · 2 X/□ briga automática ·
+// 3 Y/△ mochila · 8 View/Create ficha · 9 Menu/Options abre o menu (padrão
+// de mercado: Start = pause) · 12–15 direcional.
+const BOTAO_TECLA = { 0: 'Enter', 1: 'Escape', 2: 'b', 3: 'i', 8: 'f', 9: 'm', 12: 'ArrowUp', 13: 'ArrowDown', 14: 'ArrowLeft', 15: 'ArrowRight' }
+const ZONA_MORTA = 0.45
+const segurando = new Set()
+
+function enviar(tipo, key) {
+  window.dispatchEvent(new KeyboardEvent(tipo, { key, bubbles: true, cancelable: true }))
+}
+function apertar(key) {
+  // "A" num botão em foco aperta o botão (Enter sintético não clica sozinho).
+  const el = document.activeElement
+  if (key === 'Enter' && el && el !== document.body && el.matches?.('button, a[href], [role="button"], [role="switch"], [role="tab"], [role="option"], [role="radio"]')) { el.click(); return }
+  const alvo = el && el !== document.body ? el : window
+  alvo.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }))
+}
+
+let laco = null
+function lerControles() {
+  const pads = navigator.getGamepads?.() || []
+  const agora = new Set()
+  for (const gp of pads) {
+    if (!gp) continue
+    if (gp.buttons.some(b => b.pressed)) definirMarca(/054c|playstation|dualsense|dualshock|wireless controller/i.test(gp.id) ? 'ps' : 'xbox')
+    gp.buttons.forEach((b, i) => { if (b.pressed && BOTAO_TECLA[i]) agora.add(BOTAO_TECLA[i]) })
+    const [x = 0, y = 0] = gp.axes
+    if (x < -ZONA_MORTA) agora.add('ArrowLeft'); if (x > ZONA_MORTA) agora.add('ArrowRight')
+    if (y < -ZONA_MORTA) agora.add('ArrowUp'); if (y > ZONA_MORTA) agora.add('ArrowDown')
+  }
+  for (const k of agora) if (!segurando.has(k)) { definir('controle'); segurando.add(k); apertar(k) }
+  for (const k of [...segurando]) if (!agora.has(k)) { segurando.delete(k); enviar('keyup', k) }
+  laco = pads.some(Boolean) ? requestAnimationFrame(lerControles) : null
+}
+
+if (typeof window !== 'undefined') {
+  aplicarClasse()
+  // só evento de verdade conta (o controle gera teclas sintéticas); celular
+  // com teclado bluetooth também vira teclado, e volta pro toque no 1º toque.
+  window.addEventListener('keydown', e => { if (e.isTrusted && !e.ctrlKey && !e.metaKey) definir('teclado') }, true)
+  window.addEventListener('pointerdown', e => { if (e.isTrusted) definir(e.pointerType === 'mouse' ? 'mouse' : 'toque') }, true)
+  window.addEventListener('gamepadconnected', () => { if (!laco) laco = requestAnimationFrame(lerControles) })
 }

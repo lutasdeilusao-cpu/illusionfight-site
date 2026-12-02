@@ -65,5 +65,5 @@
 
 @media (prefers-reduced-motion: reduce) { .gang-opcoes__card { animation: none; } }
 
-/* par Teclado | Mouse (modo de controle, só no computador) */
-.gang-opcoes__par { display: inline-flex; gap: 6px; flex: none; }
+.gang-opcoes__detectado { color: var(--if-amber); font-size: 0.85rem; text-transform: uppercase; letter-spacing: .06em; }
+.gang-opcoes__idiomas { display: inline-flex; gap: 6px; flex: none; }

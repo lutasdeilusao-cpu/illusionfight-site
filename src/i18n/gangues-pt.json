@@ -31,7 +31,10 @@
           "ficha": "Ficha da tropa",
           "navegar": "Andar pelos botões",
           "menu": "Menu do topo na rua (setas andam nele, Esc volta)"
-        }
+        },
+        "jogo": "Jogo",
+        "idioma": "Idioma",
+        "dicas": "Dicas do Nego Véio"
       },
       "jogo": {
         "tag": "O JOGO DO CONTADOR",
@@ -82,13 +85,8 @@
         "rounds": "RODADAS",
         "damage_dealt": "DANO CAUSADO",
         "damage_taken": "DANO RECEBIDO",
-        "final_state": "ESTADO FINAL DAS GANGUES",
         "your_gang": "SUA GANGUE",
         "enemy_gang": "A OUTRA PATOTA",
-        "initiative_order": "PISTA — PIQUE + BASE",
-        "complete_log": "LOG COMPLETO DA BATALHA",
-        "round_number": "RODADA {n}",
-        "no_log": "Nenhum ataque registrado.",
         "back_to_gang": "VOLTAR À GANGUE",
         "recrutar": "RECRUTAR NOVO MEMBRO",
         "socorro_titulo": "Arrastaram vocês pra birosca",
@@ -1779,7 +1777,8 @@
                 }
               }
             }
-          }
+          },
+          "meta_informante": "Ouvir o recado na birosca do Alto"
         },
         "alto": {
           "informante_laje": {
@@ -2008,7 +2007,8 @@
             "regra": "Arrasta o dedo pra trás da bola branca pra mirar e dar força, e solta. Encaçapa as 3 bolas em até 6 tacadas. A branca na caçapa volta pro lugar e gasta a tacada.",
             "ganhou": "Ele bate palma devagar. \"Bonito. Agora sim.\" Tira o paletó, dobra em cima da mesa. \"Agora a gente faz do jeito que tu gosta.\"",
             "perdeu": "\"Faltou bola, cria.\" Ele arruma as bolas de novo no triângulo. \"Arruma o taco e tenta outra.\""
-          }
+          },
+          "meta_informante": "Ouvir o recado na birosca do Pé do Morro"
         },
         "morro": {
           "informante_alto": {
@@ -2189,7 +2189,8 @@
             "nome": "A caixa de doação",
             "sub": "pra quem precisa",
             "linha": "Na caixa de doação, alguém deixou uns trocado e um vidro de xarope. A tia da creche diz que é pra tu: \"quem ajuda a creche, a creche ajuda.\""
-          }
+          },
+          "meta_informante": "Ouvir o recado na birosca da Vila"
         },
         "aval": {
           "aval_morro_pista": {
@@ -2499,7 +2500,8 @@
             "nome": "A caixa d'água",
             "sub": "o registro da cobertura",
             "intro": "O registro da caixa d'água do Ferrugem fica num emaranhado de cano. Acha o caminho sem abrir o errado — um erro e a tropa toma um choque, e o barulho chama o zelador."
-          }
+          },
+          "meta_informante": "Falar com a Dona Lurdes (na Baixada)"
         },
         "boss_trancado": "Fecha os ponto antes de subir o nível, cria.",
         "treta_nao": "Agora não, sussa",
@@ -2938,15 +2940,6 @@
         "checklist_dica": "Fecha tudo isso e abre a brecha por baixo do muro — é por ali que se chega no Carvão.",
         "checklist_tunel_aberto": "A brecha abriu. Vai pro barraco encostado no muro e desce. O Carvão tá pau a pau no nível 15 — se tua tropa tá abaixo, farma umas tretas antes.",
         "checklist_dominada": "Pista dominada. O muro tá aberto agora, vai e volta à vontade.",
-        "minimapa": {
-          "titulo": "Radar",
-          "abrir": "Abrir o radar",
-          "fechar": "Recolher o radar",
-          "passos": "{n} passos",
-          "tunel": "A boca do túnel",
-          "galpao": "O galpão do Carvão",
-          "limpo": "Área limpa, cria."
-        },
         "descanso_completo": "Cura completa: vida, caído e status (−{grana})",
         "agiota_socorro": "Pedir socorro ao {agiota}",
         "agiota_socorro_tag": "O {agiota} perde a paciência",
@@ -3327,7 +3320,8 @@
                 "E tu não vai ver nenhum dos dois."
               ]
             }
-          }
+          },
+          "meta_informante": "Falar com o Duda (na Pista)"
         },
         "briga_auto": "Briga auto",
         "briga_auto_aviso": {
@@ -3522,13 +3516,28 @@
           },
           "deposito": {
             "nome": "Depósito do Seu Nono"
-          }
+          },
+          "meta_informante": "Ouvir o rádio pirata (na Feira)"
         },
         "carregando": "Carregando",
         "bando_titulo": "Você enfrenta ({n})",
         "bando_nivel": "NV {n}",
         "hint_andar_teclado": "Anda nas setas (ou WASD) e desce pra rua.",
-        "hint_interagir_teclado": "Chegou num ponto quente — aperta E."
+        "hint_interagir_teclado": "Chegou num ponto quente — aperta E.",
+        "confirma_sair_bairro": "Vazar do bairro? Aperta de novo pra sair.",
+        "guia": {
+          "mostrando": "Próximo:",
+          "dica": "Dica",
+          "dica_aria": "Mostrar pra que lado ir",
+          "pular": "qualquer botão pula"
+        },
+        "menu": {
+          "abrir": "Abrir menu",
+          "titulo": "Menu",
+          "ficha": "Ficha da tropa",
+          "sair_bairro": "Sair do bairro",
+          "continuar": "Continuar"
+        }
       },
       "enemy_album": {
         "1701": "Pilota a moto do assalto. Não desce, só acelera — quem desce é a garupa.",
@@ -4376,11 +4385,6 @@
         "escudo": "Guarda segurou {v} de dano"
       },
       "resultado": {
-        "destaques": "Destaques",
-        "mais_dano": "mais dano",
-        "mais_abates": "mais derrubadas",
-        "maior_golpe": "Maior golpe · {nome}",
-        "criticos": "críticos",
         "vitoria": "Vitória",
         "derrota": "Derrota"
       },
@@ -4410,14 +4414,23 @@
         "depois": "Agora não"
       },
       "controle": {
-        "titulo": "Como você quer jogar?",
-        "texto": "Você está no computador. Escolha se vai jogar no teclado ou no mouse — dá pra trocar depois nas Opções.",
+        "opcao": "Jogando com",
+        "toque": "Toque",
         "teclado": "Teclado",
-        "teclado_dica": "Setas pra escolher, Enter pra confirmar, Esc pra voltar",
         "mouse": "Mouse",
-        "mouse_dica": "Clique nos botões e use o analógico na tela",
-        "rodape": "Atalho: T = teclado · M = mouse",
-        "opcao": "Jogar com"
+        "controle": "Controle"
+      },
+      "titulo": {
+        "aperte": "Aperte qualquer botão",
+        "toque": "Toque pra começar",
+        "jogar": "Jogar"
+      },
+      "dicas_mundo": {
+        "titulo": "Caderno do Nego Véio",
+        "recruta": "Tem lugar na gangue, cria. Abre a ficha da tropa e chama mais um.",
+        "equipar": "Peça na bolsa não briga sozinha — veste ela na ficha da tropa.",
+        "loja": "Com essa grana já dá pra ver a loja da birosca. Tem peça boa lá.",
+        "rinha": "Tá apanhando? A rinha sobe a gangue rapidinho. Liga o automático e deixa rolar."
       }
     }
   }

@@ -3,11 +3,11 @@
 // (PLANO_REFATORACAO_ARQUIVOS_GRANDES_GANGUES_2026-09-11.md §3).
 import { ST_TODOS, normalizarStatus } from '../../engine/ganguesStatus.js'
 import { supabase } from '../../../../../lib/supabase'
-import { addGanguesAp, normalizeGanguesLoadout, getGanguesResources } from '../../data/ganguesLoadout.js'
+import { addGanguesAp, normalizeGanguesLoadout, getGanguesResources, GANGUES_AP_BANCO, GANGUES_ALCANCE_FOLGA, GANGUES_ALCANCE_POR_NIVEL, GANGUES_ALCANCE_TETO } from '../../data/ganguesLoadout.js'
 import { hydrateGanguesTemplateSheet, getGanguesLevelFromXp } from '../../data/ganguesCharacters.js'
 import { getGanguesAttributesWithEquip, applyGanguesEquipResources } from '../../data/ganguesEquip.js'
-import { GANGUES_STORY_BATTLE_PARTY_MAX } from '../../data/ganguesLoadout.js'
-import { tetoDaRinha } from '../../data/ganguesTerritorios.js'
+import { GANGUES_STORY_BATTLE_PARTY_MAX, GANGUES_INITIAL_PARTY_SIZE } from '../../data/ganguesLoadout.js'
+import { tetoDaRinha, nivelDeRecruta } from '../../data/ganguesTerritorios.js'
 import { GANGUES_LEVEL_CAP } from '../../data/ganguesCharacters.js'
 
 export default function createGanguesProgressionSlice(set, get) {
@@ -81,11 +81,24 @@ export default function createGanguesProgressionSlice(set, get) {
         (resto(b) - resto(a)))
       for (let i = 0; i < sobra && ordemSobra.length; i++) apPorMembro[ordemSobra[i % ordemSobra.length]] += 1
 
+      // Banco: quem não lutou recebe metade da média de quem lutou.
+      const mediaLuta = ids.length ? ids.reduce((s, id) => s + apPorMembro[id], 0) / ids.length : 0
+      const banco = get().roster.filter(m => !(m.id in pesosPorId) && nivelDe(m.id) < tetoNivel)
+      banco.forEach(m => { apPorMembro[m.id] = Math.floor(mediaLuta * GANGUES_AP_BANCO) })
+      // Alcance: quem está mais de GANGUES_ALCANCE_FOLGA níveis abaixo do mais
+      // forte da gangue inteira ganha +GANGUES_ALCANCE_POR_NIVEL por nível de
+      // diferença; dentro da folga, sobe no ritmo normal.
+      const maisForte = Math.max(1, ...get().roster.map(m => nivelDe(m.id)))
+      Object.keys(apPorMembro).forEach(id => {
+        const gap = maisForte - nivelDe(id)
+        if (gap > GANGUES_ALCANCE_FOLGA && apPorMembro[id] > 0) apPorMembro[id] = Math.round(apPorMembro[id] * Math.min(GANGUES_ALCANCE_TETO, 1 + GANGUES_ALCANCE_POR_NIVEL * gap))
+      })
+
       const levelUps = []
       let totalXp = 0
       set(state => {
         const advance = member => {
-          if (!(member.id in pesosPorId)) return member
+          if (!apPorMembro[member.id]) return member
           const resultado = addGanguesAp(member, apPorMembro[member.id], tetoNivel)
           totalXp += resultado.earnedXp
           const novoXpTotal = (member.xp_total || 0) + resultado.earnedXp
@@ -236,7 +249,12 @@ export default function createGanguesProgressionSlice(set, get) {
     saveToCloud: async (userId) => {
       const uid = userId || get()._userId
       if (!uid) return null
-      const s = get().sheet
+      let s = get().sheet
+      // Recruta (gangue já formada): entra na metade do nível do bairro atual, não no 1.
+      if (!s.id && s.character_type === 'template' && get().roster.length >= GANGUES_INITIAL_PARTY_SIZE) {
+        const xpRecruta = nivelDeRecruta(get().storyProgress, get().cenaProgresso) - 1
+        if ((Number(s.xp_total) || 0) < xpRecruta) { s = hydrateGanguesTemplateSheet({ ...s, xp_total: xpRecruta }); set({ sheet: s }) }
+      }
       const payload = { user_id: uid, save_id: get()._saveId, sheet_name: s.sheet_name, attributes: s.attributes, elemental: s.elemental, combat_path: s.combat_path, loadout_version: s.loadout_version, xp_total: s.xp_total, character_template_id: s.character_template_id || null }
       const request = s.id
         ? supabase.from('gangues_fichas').update(payload).eq('id', s.id).select('id').maybeSingle()

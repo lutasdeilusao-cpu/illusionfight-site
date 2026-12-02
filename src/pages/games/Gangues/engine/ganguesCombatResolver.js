@@ -39,7 +39,11 @@ export const CRITICAL_BONUS = 2
 // null pra ataque normal). Efeitos passivos equipados de ambos os lados aplicam sempre. Ver
 // engine/ganguesSpecialEffects.js pros valores e docs/Games/Gangues/LDI_GANGUES_GDD.md §17.3
 // pro design original (com as simplificações feitas pra caber no modelo de 1 ação por turno).
-export function resolveGanguesAction({ attacker, defender, action, rolls, activeSpecialId = null, forcedSpecial = null }) {
+// Cansaço: a partir desta rodada, golpe que não passaria nada passa 1 (luta entre dois
+// tanques — Casca Dura contra Escudo Humano — não fica empacada pra sempre).
+export const RODADA_CANSACO = 12
+
+export function resolveGanguesAction({ attacker, defender, action, rolls, activeSpecialId = null, forcedSpecial = null, rodada = 1 }) {
   // `rolls.arma`/`rolls.armadura` podem vir prontos (teste); senão rola aqui
   // a partir das faixas guardadas no combatente pelo `prepare`.
   const arma = rolls.arma !== undefined ? rolls.arma : rolarDadosEquip(attacker.equipDados?.A)
@@ -95,6 +99,8 @@ export function resolveGanguesAction({ attacker, defender, action, rolls, active
   // Cartas de quem apanha: bloqueio e redução de dano.
   const defesaCarta = defesaDasCartas(defender, damage)
   damage = defesaCarta.damage
+  const cansaco = damage === 0 && rodada >= RODADA_CANSACO
+  if (cansaco) damage = 1
   // Carta de status ao bater (se o talento não pôs nenhum); imunidade da carta do alvo.
   if (!ctx.statusAplicar) ctx.statusAplicar = sortearStatusAoBater(attacker)
   if (ctx.statusAplicar && imuneAoStatus(defender, ctx.statusAplicar.id)) ctx.statusAplicar = null
@@ -119,7 +125,7 @@ export function resolveGanguesAction({ attacker, defender, action, rolls, active
   }
 
   return {
-    action, mode: 'attack', fa, fd, malandragem, damage, pmCost: ctx.pmCost, pvCost,
+    action, mode: 'attack', fa, fd, malandragem, damage, cansaco, pmCost: ctx.pmCost, pvCost,
     // As parcelas da conta, pra tela do golpe mostrar de onde veio cada número.
     conta: {
       porrada: attack - (arma || 0), dado: rolls.fa, critico: critical ? CRITICAL_BONUS : 0, arma: arma || 0, malandragem, bonus: ctx.faMod,

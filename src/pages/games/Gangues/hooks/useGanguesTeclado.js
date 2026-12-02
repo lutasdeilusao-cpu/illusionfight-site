@@ -4,11 +4,14 @@
 //
 // MAPA DE TECLAS (o mesmo em todo o jogo):
 //   E · Enter · Espaço — interagir / confirmar / avançar a fala
-//   Esc                — fechar / voltar / pular a fala
+//   Esc                — fechar / voltar / pular a fala; na rua, abre o menu
+//   M                  — menu (na rua)
 //   1–9                — escolher a opção N (conversa, menu da luta, talento)
 //   A                  — atacar (na luta)
 //   B                  — liga/desliga a briga automática (na rua)
-//   I                  — mochila · F — ficha da tropa (na rua)
+//   Tab · I            — mochila · F — ficha da tropa (na rua)
+// Padrão de mercado (WASD, E interage, Esc pausa, Tab inventário); o controle
+// segue Xbox/PS: A/✕ confirma, B/○ volta, Y/△ mochila, Start/Options menu.
 // Tab + Enter continuam valendo em qualquer botão (o foco aparece com o
 // contorno ciano — ver styles/teclado.css).
 import { useEffect, useRef } from 'react'

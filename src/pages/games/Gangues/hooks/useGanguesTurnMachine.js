@@ -64,14 +64,14 @@ export default function useGanguesTurnMachine({ playerTeam = [], enemyTeam = [],
     const result = resolveGanguesAction({
       attacker: actor, defender: target, action: { type: 'attack', mode: 'attack' },
       rolls: { fa: attackRoll(), fd: defenseRoll() },
-      activeSpecialId, forcedSpecial,
+      activeSpecialId, forcedSpecial, rodada: round,
     })
     // `id` único por ação: com a linha do tempo o MESMO lutador pode agir 2x
     // na mesma rodada — a key do painel do golpe não pode ser actorKey+round.
     acaoSeq.current += 1
     setPending({ id: acaoSeq.current, actorKey: actor.key, targetKey: target.key, side: actor.side, result, confuso })
     return true
-  }, [attackRoll, defenseRoll, pending, combatants, targetRoll])
+  }, [attackRoll, defenseRoll, pending, combatants, targetRoll, round])
 
   const playerAction = useCallback((actorKey, targetKey, activeSpecialId = null, forcedSpecial = null) => {
     if (phase !== 'player' || currentActor?.key !== actorKey) return false

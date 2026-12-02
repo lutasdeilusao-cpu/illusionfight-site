@@ -151,6 +151,17 @@ export function ganguesXpMaxForSheet(sheet = {}) {
 // `levelCap`: teto de nível da Rinha do bairro (tetoDaRinha em
 // ganguesTerritorios.js). No teto o personagem para de subir e o AP não
 // acumula — senão o grind guardava um banco de níveis pra despejar depois.
+// Divisão da experiência (gainApForParticipants):
+// quem ficou no banco recebe esta fração da média de quem lutou;
+export const GANGUES_AP_BANCO = 0.5
+// quem está mais que GANGUES_ALCANCE_FOLGA níveis abaixo do mais forte da
+// gangue ganha +GANGUES_ALCANCE_POR_NIVEL por nível de diferença (até o teto).
+export const GANGUES_ALCANCE_FOLGA = 5
+export const GANGUES_ALCANCE_POR_NIVEL = 0.15
+export const GANGUES_ALCANCE_TETO = 3
+// 1ª vitória numa treta da história rende este múltiplo da experiência.
+export const GANGUES_AP_PRIMEIRA_VITORIA = 3
+
 export function addGanguesAp(sheet, amount, levelCap = Infinity) {
   const progression = getGanguesProgression(sheet)
   let ap = progression.ap + Math.max(0, Number(amount) || 0)

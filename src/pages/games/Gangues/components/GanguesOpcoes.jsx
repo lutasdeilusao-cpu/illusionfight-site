@@ -11,7 +11,9 @@ import { createPortal } from 'react-dom'
 import { sfx } from '../../../../lib/sfx'
 import { useRadio } from '../../../../components/RadioNina/RadioNinaContext'
 import useGanguesTeclado from '../hooks/useGanguesTeclado'
-import { useModoControle, definirModoControle } from '../hooks/ganguesControle'
+import { useModoControle } from '../hooks/ganguesControle'
+import { useLanguage } from '../../../../context/LanguageContext'
+import { dicasDesligadas, desligarDicas } from '../hooks/useGanguesDicasMundo'
 import './GanguesOpcoes.css'
 
 const TECLAS = [
@@ -35,6 +37,8 @@ export default function GanguesOpcoes({ t, onFechar }) {
   const [volume, setVolume] = useState(sfx.volume)
   const pc = noComputador()
   const modo = useModoControle()
+  const { locale, changeLocale } = useLanguage()
+  const [dicasOff, setDicasOff] = useState(dicasDesligadas)
 
   useGanguesTeclado({ escape: () => onFechar() }, true, 1)
 
@@ -81,21 +85,30 @@ export default function GanguesOpcoes({ t, onFechar }) {
           </div>
         </section>
 
+        {/* ── JOGO ── */}
+        <section className="gang-opcoes__secao">
+          <h3>{t('games.gangues.opcoes.jogo')}</h3>
+          <div className="gang-opcoes__linha">
+            <span>{t('games.gangues.opcoes.idioma')}</span>
+            <span className="gang-opcoes__idiomas">
+              {['pt', 'en', 'es'].map(l => <button key={l} type="button" aria-pressed={locale === l} className={`gang-opcoes__switch${locale === l ? ' is-on' : ''}`} onClick={() => changeLocale(l)}>{l.toUpperCase()}</button>)}
+            </span>
+          </div>
+          <div className="gang-opcoes__linha">
+            <span>{t('games.gangues.opcoes.dicas')}</span>
+            <button type="button" role="switch" aria-checked={!dicasOff} className={`gang-opcoes__switch${!dicasOff ? ' is-on' : ''}`} onClick={() => { desligarDicas(!dicasOff); setDicasOff(!dicasOff) }}>
+              <i aria-hidden="true" />{t(!dicasOff ? 'games.gangues.opcoes.ligado' : 'games.gangues.opcoes.desligado')}
+            </button>
+          </div>
+        </section>
+
         {/* ── CONTROLES ── */}
         <section className="gang-opcoes__secao">
           <h3>{t('games.gangues.opcoes.controles')}</h3>
-          {pc && (
-            <div className="gang-opcoes__linha">
-              <span>{t('games.gangues.controle.opcao')}</span>
-              <span className="gang-opcoes__par" role="radiogroup" aria-label={t('games.gangues.controle.opcao')}>
-                {['teclado', 'mouse'].map(m => (
-                  <button key={m} type="button" role="radio" aria-checked={modo === m} className={`gang-opcoes__switch${modo === m ? ' is-on' : ''}`} onClick={() => definirModoControle(m)}>
-                    <i aria-hidden="true" />{t(`games.gangues.controle.${m}`)}
-                  </button>
-                ))}
-              </span>
-            </div>
-          )}
+          <div className="gang-opcoes__linha">
+            <span>{t('games.gangues.controle.opcao')}</span>
+            <b className="gang-opcoes__detectado">{t(`games.gangues.controle.${modo}`)}</b>
+          </div>
           <p className={`gang-opcoes__aviso${pc ? ' is-pc' : ''}`}>{t(pc ? 'games.gangues.opcoes.aviso_pc' : 'games.gangues.opcoes.aviso_toque')}</p>
           <ul className="gang-opcoes__teclas">
             {TECLAS.map(([acao, teclas, liga, outras]) => (

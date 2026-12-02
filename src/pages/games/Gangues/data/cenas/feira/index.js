@@ -73,7 +73,7 @@ export const CENA_FEIRA = {
   },
 
   posMuro: {
-    metas: ['deposito_1', 'deposito_2'],
+    metas: ['deposito_1', 'deposito_2', 'mercadao_m2'],
     passagem: { nome: 'games.gangues.cena.feira.minimapa_galeria', pos: { x: 308, y: 1404 } },
     final: { nome: 'games.gangues.cena.feira.minimapa_mercadao', pos: { x: 164, y: 262 } },
   },

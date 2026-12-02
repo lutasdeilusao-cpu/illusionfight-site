@@ -47,6 +47,7 @@ const proximoDegrauLadder = () => (ladderCursor += GANGUES_LADDER_PASSO)
 export const GANGUES_TERRITORIOS = [
   {
     id: 'pista',
+    tetoRinha: 26,
     dificuldade: 'rato',
     ordem: 1,
     cor: '#3ddc97',
@@ -68,6 +69,7 @@ export const GANGUES_TERRITORIOS = [
   },
   {
     id: 'feira',
+    tetoRinha: 31,
     dificuldade: 'muvuca',
     ordem: 2,
     cor: '#7ee787',
@@ -89,6 +91,7 @@ export const GANGUES_TERRITORIOS = [
   },
   {
     id: 'baixada',
+    tetoRinha: 43,
     dificuldade: 'correria',
     ordem: 3,
     cor: '#18dafb',
@@ -105,6 +108,7 @@ export const GANGUES_TERRITORIOS = [
   },
   {
     id: 'vila',
+    tetoRinha: 58,
     dificuldade: 'disputa',
     ordem: 4,
     cor: '#ffae32',
@@ -121,6 +125,7 @@ export const GANGUES_TERRITORIOS = [
   },
   {
     id: 'morro',
+    tetoRinha: 70,
     dificuldade: 'guerra',
     ordem: 5,
     cor: '#ff8f3c',
@@ -137,6 +142,7 @@ export const GANGUES_TERRITORIOS = [
   },
   {
     id: 'alto',
+    tetoRinha: 83,
     dificuldade: 'sangue',
     ordem: 6,
     cor: '#ff6b6b',
@@ -153,6 +159,7 @@ export const GANGUES_TERRITORIOS = [
   },
   {
     id: 'laje',
+    tetoRinha: 99,
     dificuldade: 'coroa',
     ordem: 7,
     cor: '#a855f7',
@@ -228,11 +235,19 @@ export function precisaVoltarNoInformante(territorio, storyProgress = {}) {
 }
 
 
-/** A Rinha te sobe até 9 níveis abaixo do chefe do bairro (Carvão 29 → 20). */
+/** Nível com que um recruta entra na gangue: metade do teto da Rinha do
+ *  bairro atual (o primeiro cujo chefe ainda não caiu). */
+export function nivelDeRecruta(storyProgress = {}, cenaProgresso = {}) {
+  const atual = GANGUES_TERRITORIOS.find(t => !(cenaProgresso[t.id]?.boss || storyProgress[t.id]?.chefe)) || GANGUES_TERRITORIOS[GANGUES_TERRITORIOS.length - 1]
+  return Math.max(1, Math.floor((atual?.tetoRinha || 2) / 2))
+}
+
+/** Teto da Rinha: `tetoRinha` do bairro = nível da treta obrigatória mais forte dele (a Rinha leva até o conteúdo; o chefe pede um pouco mais). Sem `tetoRinha`: nível do chefe − GANGUES_RINHA_FOLGA_CHEFE. */
 export const GANGUES_RINHA_FOLGA_CHEFE = 9
 /** Teto de nível da Rinha de um bairro: nível do chefe − GANGUES_RINHA_FOLGA_CHEFE. */
 export function tetoDaRinha(territorioId, tetoJogo = 99) {
   const terr = GANGUES_TERRITORIOS.find(t => t.id === territorioId)
+  if (terr?.tetoRinha) return Math.min(terr.tetoRinha, tetoJogo)
   const chefe = Number(enemiesData.find(e => e.id === terr?.chefe?.enemy)?.nivel)
   return chefe ? Math.min(Math.max(1, chefe - GANGUES_RINHA_FOLGA_CHEFE), tetoJogo) : tetoJogo
 }
