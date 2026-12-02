@@ -62,15 +62,16 @@ html.gang-teclado .gang-cena-btn:focus, html.gang-teclado .gdlg-btn:focus, html.
    qualquer botão do jogo); sem seleção, o botão principal da tela. Uma marca só. */
 html.gang-teclado .gang-nav-sel:not(input, select, textarea, .tem-aviso)::after,
 html.gang-teclado body:not(:has(.gang-nav-sel)) .gk-botao.is-principal::after {
-  content: ''; position: absolute; top: -16px; right: 8px; width: 32px; height: 32px; pointer-events: none; z-index: 2;
-  background: url('../assets/ui/prompts/kb-enter.svg') center / contain no-repeat; filter: drop-shadow(0 1px 2px #000);
+  content: 'ENTER'; position: absolute; top: -14px; right: 8px; z-index: 2; pointer-events: none;
+  padding: 4px 8px 3px; border-radius: 4px; background: var(--gang-branco); color: var(--gang-tinta);
+  font: 900 .78rem/1 var(--font-mono); letter-spacing: .08em; box-shadow: 0 2px 0 var(--if-amber), 0 3px 8px rgba(0, 0, 0, .7);
 }
 html.gang-controle .gang-nav-sel:not(input, select, textarea, .tem-aviso)::after,
-html.gang-controle body:not(:has(.gang-nav-sel)) .gk-botao.is-principal::after { background-image: url('../assets/ui/prompts/xbox-a.svg'); }
+html.gang-controle body:not(:has(.gang-nav-sel)) .gk-botao.is-principal::after { content: ''; width: 34px; height: 34px; padding: 0; box-shadow: none; filter: drop-shadow(0 1px 2px #000); background: url('../assets/ui/prompts/xbox-a.svg') center / contain no-repeat; }
 html.gang-controle.gang-ps .gang-nav-sel:not(input, select, textarea, .tem-aviso)::after,
 html.gang-controle.gang-ps body:not(:has(.gang-nav-sel)) .gk-botao.is-principal::after { background-image: url('../assets/ui/prompts/ps-cross.svg'); }
 .gang-tip-next, .gang-dlg-next, .gdlg-btn, .gang-cena-btn, .gang-nav-rel { position: relative; }
-html.gang-teclado .gang-nav-sel.gang-nav-topo:not(input, select, textarea, .tem-aviso)::after { top: auto; bottom: -16px; }
+html.gang-teclado .gang-nav-sel.gang-nav-topo:not(input, select, textarea, .tem-aviso)::after { top: auto; bottom: -14px; }
 
 /* Teclado/controle: só o selecionado acende. Botão principal, hover e opção
    ligada voltam pra arte normal (ficam só com o texto âmbar) — senão a tela
