@@ -5,9 +5,10 @@ import { useEffect, useState } from 'react'
 
 const chave = saveId => `ldi-gangues-dicas:${saveId || 'guest'}`
 const DESLIGA = 'ldi-gangues-dicas-desligadas'
-// Sem conta (sem saveId) nada é gravado: o progresso do convidado também some ao recarregar.
-const ler = saveId => { if (!saveId) return []; try { return JSON.parse(localStorage.getItem(chave(saveId)) || '[]') } catch { return [] } }
-const gravar = (saveId, l) => { if (!saveId) return; try { localStorage.setItem(chave(saveId), JSON.stringify(l)) } catch { /* sem storage: vale só agora */ } }
+// Sem conta (sem saveId): só na memória da página — o progresso do convidado também some ao recarregar.
+let lidasConvidado = []
+const ler = saveId => { if (!saveId) return lidasConvidado; try { return JSON.parse(localStorage.getItem(chave(saveId)) || '[]') } catch { return [] } }
+const gravar = (saveId, l) => { if (!saveId) { lidasConvidado = l; return } try { localStorage.setItem(chave(saveId), JSON.stringify(l)) } catch { /* sem storage: vale só agora */ } }
 export const dicasDesligadas = () => { try { return localStorage.getItem(DESLIGA) === '1' } catch { return false } }
 export const desligarDicas = v => { try { localStorage.setItem(DESLIGA, v ? '1' : '0') } catch { /* sem storage */ } }
 

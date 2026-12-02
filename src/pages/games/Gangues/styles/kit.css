@@ -62,7 +62,7 @@ html.gang-teclado .gang-cena-btn:focus, html.gang-teclado .gdlg-btn:focus, html.
    qualquer botão do jogo); sem seleção, o botão principal da tela. Uma marca só. */
 html.gang-teclado .gang-nav-sel:not(input, select, textarea, .tem-aviso)::after,
 html.gang-teclado body:not(:has(.gang-nav-sel)) .gk-botao.is-principal::after {
-  content: ''; position: absolute; top: -12px; right: -12px; width: 24px; height: 24px; pointer-events: none;
+  content: ''; position: absolute; top: -16px; right: 8px; width: 32px; height: 32px; pointer-events: none; z-index: 2;
   background: url('../assets/ui/prompts/kb-enter.svg') center / contain no-repeat; filter: drop-shadow(0 1px 2px #000);
 }
 html.gang-controle .gang-nav-sel:not(input, select, textarea, .tem-aviso)::after,
@@ -70,7 +70,7 @@ html.gang-controle body:not(:has(.gang-nav-sel)) .gk-botao.is-principal::after {
 html.gang-controle.gang-ps .gang-nav-sel:not(input, select, textarea, .tem-aviso)::after,
 html.gang-controle.gang-ps body:not(:has(.gang-nav-sel)) .gk-botao.is-principal::after { background-image: url('../assets/ui/prompts/ps-cross.svg'); }
 .gang-tip-next, .gang-dlg-next, .gdlg-btn, .gang-cena-btn, .gang-nav-rel { position: relative; }
-html.gang-teclado .gang-nav-sel.gang-nav-topo:not(input, select, textarea, .tem-aviso)::after { top: auto; bottom: -12px; }
+html.gang-teclado .gang-nav-sel.gang-nav-topo:not(input, select, textarea, .tem-aviso)::after { top: auto; bottom: -16px; }
 
 /* Teclado/controle: só o selecionado acende. Botão principal, hover e opção
    ligada voltam pra arte normal (ficam só com o texto âmbar) — senão a tela
