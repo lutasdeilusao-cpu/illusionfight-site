@@ -5,14 +5,16 @@
    Tocar numa região abre a pergunta "entrar?" no painel do kit, embaixo.
    ══════════════════════════════════════════════════════════════ */
 .gang-world { gap: 8px; }
+/* o mapa ocupa toda a altura que sobra embaixo do título (não centraliza como as outras telas) */
+.gang-world .gang-tela__topo, .gang-world > :last-child { margin-bottom: 0; }
 .gang-world__top .gang-tela__voltar, .gang-world__top .gang-tela__chip { font-size: .62rem; letter-spacing: .06em; }
 .gang-world__top .gang-tela__chip .gang-icone { width: 22px; height: 22px; }
 .gang-world__dominio { display: grid; text-align: center; font: 700 .5rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gang-creme); text-shadow: 0 1px 3px rgba(0, 0, 0, .9); }
 .gang-world__dominio b { font: 900 1.2rem var(--font-display); color: var(--if-amber); }
 .gang-world .gang-tela__titulo { font-size: 1.35rem; }
 
-.gang-world__city { position: relative; flex: 1 1 auto; display: flex; align-items: flex-end; justify-content: center; }
-.gang-world__map { position: relative; aspect-ratio: 100 / 150; width: min(100%, 440px); border-radius: 6px; overflow: hidden; box-shadow: 0 10px 30px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 255, 255, .08); }
+.gang-world__city { position: relative; flex: 1 1 0; min-height: 0; display: flex; align-items: flex-start; justify-content: center; }
+.gang-world__map { position: relative; aspect-ratio: 100 / 150; height: min(100%, calc((var(--app-vw) - 28px) * 1.5)); border-radius: 6px; overflow: hidden; box-shadow: 0 10px 30px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 255, 255, .08); }
 .gang-world__arte { position: absolute; inset: 0; width: 100%; height: 100%; display: block; image-rendering: pixelated; pointer-events: none; user-select: none; }
 .gang-world__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .gang-world__region { fill: transparent; stroke: color-mix(in srgb, var(--regiao-cor) 55%, transparent); stroke-width: .6; cursor: pointer; transition: fill .2s, stroke-width .2s; }
