@@ -58,3 +58,26 @@
 .projeto-prioridades li.is-parcial { border-left-color: var(--if-amber); }
 .projeto-prioridades li.is-atrasado { background: color-mix(in srgb, var(--if-danger) 12%, transparent); }
 .projeto-prioridades__data { font: 700 .66rem var(--font-mono); color: var(--text-secondary); }
+
+/* Resumo pronto / em andamento / falta */
+.projeto-resumo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+.projeto-resumo div { display: grid; gap: 2px; padding: 10px; background: var(--bg-elevated); border: 1px solid var(--if-hair-strong); border-left: 3px solid var(--if-cyan); }
+.projeto-resumo .is-parcial { border-left-color: var(--if-amber); }
+.projeto-resumo .is-falta { border-left-color: var(--if-danger); }
+.projeto-resumo b { font: 700 1.4rem/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.projeto-resumo span { font: 700 .52rem var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text-secondary); }
+
+/* O que entrou: agrupado por dia */
+.projeto-dia { display: grid; gap: 4px; padding: 8px 0; border-bottom: 1px solid var(--if-hair); }
+.projeto-dia:last-of-type { border-bottom: 0; }
+.projeto-dia__data { font: 700 .58rem var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--if-cyan); }
+.projeto-dia ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.projeto-dia li { font-size: .76rem; line-height: 1.4; }
+.projeto-dia li b { margin-right: 6px; padding: 1px 5px; font: 700 .54rem var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--bg-primary); background: var(--if-cyan-72); }
+.projeto-dia li small { margin-left: 6px; font: 600 .56rem var(--font-mono); color: var(--text-secondary); }
+.projeto-mais { margin-top: 8px; padding: 8px 12px; font: 700 .58rem var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--if-cyan); background: transparent; border: 1px solid var(--if-cyan-45); cursor: pointer; }
+
+/* Dentro de cada grupo: o que não está pronto primeiro; os prontos ficam recolhidos */
+.projeto-sub { margin: 12px 0 0; font: 700 .56rem var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--if-danger); cursor: default; }
+.projeto-sub.is-pronto { color: var(--if-cyan); cursor: pointer; }
+.projeto-prontos summary { list-style-position: inside; }

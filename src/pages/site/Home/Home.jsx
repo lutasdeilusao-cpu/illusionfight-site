@@ -6,7 +6,7 @@ import { useScrollReveal } from '../../../hooks/useScrollReveal'
 import HeroSlideshow from './components/HeroSlideshow'
 import { PraVoce } from '../../../components/Recomendacoes/Recomendacoes'
 import LatestEpisodes from './components/LatestEpisodes'
-import EscolhaCaminho from './components/EscolhaCaminho'
+import HomeStreaming from './components/HomeStreaming'
 import DeferredSection from '../../../components/DeferredSection'
 import './Home.css'
 
@@ -47,12 +47,12 @@ export default function Home() {
     </Helmet>
   )
 
-  // Celular: a inicial é só a escolha de caminho (4 cards).
+  // Celular: inicial no jeito de app de streaming.
   if (!desktop) {
     return (
-      <div className="home-page home-page--caminho">
+      <div className="home-page home-page--stream">
         {meta}
-        <EscolhaCaminho />
+        <HomeStreaming />
       </div>
     )
   }

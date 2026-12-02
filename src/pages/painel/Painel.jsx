@@ -1,8 +1,8 @@
 // Área do Administrador — rota escondida (ROTA_PAINEL), sem link em lugar
 // nenhum, fora do sitemap e do prerender. Quem não é admin vê a página de
 // "não encontrada", sem saber que existe um painel aqui.
-// Quatro seções (Tarefas, Projeto, Números, Dinheiro) + "Mais" (Creators, Logs) numa barra fixa
-// na base da tela; Números e Mais têm sub-abas logo abaixo do título.
+// Seções na ordem do que se olha primeiro: Números (abre na visitação), Projeto, Dinheiro,
+// Tarefas e "Mais" (Creators, Logs); Números e Mais têm sub-abas logo abaixo do título.
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { useAuth } from '../../context/AuthContext'
@@ -21,10 +21,10 @@ import './Painel.css'
 
 const NotFound = lazy(() => import('../site/NotFound/NotFound'))
 const SECOES = {
-  tarefas: ['tarefas'],
-  projeto: ['projeto'],
   numeros: ['visao', 'agora', 'sessoes', 'steam'],
+  projeto: ['projeto'],
   dinheiro: ['financeiro'],
+  tarefas: ['tarefas'],
   mais: ['creators', 'logs'],
 }
 const ICONE = { tarefas: '☑', projeto: '◔', numeros: '▤', dinheiro: '$', mais: '⋯' }
@@ -37,8 +37,8 @@ export default function Painel() {
   const lc = localeDe(locale)
   const admin = perfil?.is_admin === true || ADMIN_EMAILS.includes(user?.email || '')
 
-  const [secao, setSecao] = useState('tarefas')
-  const [aba, setAba] = useState('tarefas')
+  const [secao, setSecao] = useState('numeros')
+  const [aba, setAba] = useState('visao')
   const [periodo, setPeriodo] = useState('7d')
   const [de, setDe] = useState('')
   const [ate, setAte] = useState('')

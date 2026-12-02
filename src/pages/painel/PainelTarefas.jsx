@@ -1,39 +1,139 @@
-// Seção "Tarefas": quadro kanban no jeito do Jira.
-// No celular, uma coluna por vez; de 900px pra cima, todas lado a lado.
-// Fluxo a fazer → em progresso → em teste → feito → arquivo (regras em tarefas/tarefasFluxo.js).
-// Dados só pelas RPCs admin_* (migrations 058–062); a tabela não tem policy.
+// Seção "Tarefas": quadro simples pra apontar problemas em série sem ficar esperando a correção.
+// Cada tarefa é um texto + prints. Fluxo: a fazer → em progresso → em teste → feito.
+// Em teste, quem testa diz "corrigido" (vai pra feito) ou "não corrigiu" (volta pra a fazer com o porquê e print).
+// Feito há mais de 7 dias sai do quadro sozinho (o banco não devolve mais). Dados pelas RPCs admin_* (migration 064).
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useAuth } from '../../context/AuthContext'
+import { createPortal } from 'react-dom'
 import { rpc } from './painelUtil'
-import TarefaCartao from './tarefas/TarefaCartao'
-import TarefaDetalhe from './tarefas/TarefaDetalhe'
-import { COLUNAS, FILTROS, VAZIA, colunaDe, ordenar, primeiroNome, revisorDe, revisorSugerido } from './tarefas/tarefasFluxo'
+import TarefaForm from './tarefas/TarefaForm'
+import { apagarPrints, urlsDosPrints } from './tarefas/prints'
 import './PainelTarefas.css'
 
-const SEMANA = 7 * 86400000
+const COLUNAS = ['fazer', 'progresso', 'teste', 'feito']
 const LARGO = '(min-width: 900px)'
 
-export default function PainelTarefas({ t, locale }) {
-  const { user } = useAuth()
-  const eu = user?.id
-  const [tarefas, setTarefas] = useState(null)
-  const [pessoas, setPessoas] = useState([])
-  const [coluna, setColuna] = useState('fazer')
-  const [filtro, setFiltro] = useState('tudo')
-  const [busca, setBusca] = useState('')
-  const [aberta, setAberta] = useState(null)
-  const [erro, setErro] = useState(null)
-  const [criada, setCriada] = useState(null)
-  const barra = useRef(null)
-  const toque = useRef(null)
-  const [largo, setLargo] = useState(() => window.matchMedia(LARGO).matches)
+// Tarefas antigas têm título e descrição separados; as novas, só o texto (o título é a 1ª linha).
+const textoDe = x => {
+  const d = (x.descricao || '').trim()
+  return !d ? x.titulo : d.startsWith(x.titulo) ? d : `${x.titulo}\n${d}`
+}
+const todosPrints = (ts, evs = []) => [...ts.flatMap(x => x.prints || []), ...evs.flatMap(e => e.prints || [])]
 
-  const carregar = () => rpc('admin_tarefas_listar').then(setTarefas).catch(e => setErro(e.faltaMigration ? t('painel.falta_migration') : e.message))
+function Prints({ lista, urls, grande }) {
+  if (!lista?.length) return null
+  return (
+    <span className={`tq-prints${grande ? ' is-grande' : ''}`}>
+      {lista.map(p => (grande
+        ? <a key={p} href={urls[p]} target="_blank" rel="noreferrer">{urls[p] && <img src={urls[p]} alt="" loading="lazy" />}</a>
+        : <span key={p}>{urls[p] && <img src={urls[p]} alt="" loading="lazy" />}</span>))}
+    </span>
+  )
+}
+
+function Cartao({ x, urls, t, onAbrir, onMover, onNaoCorrigiu }) {
+  return (
+    <li className={`tq-cartao is-${x.status}`}>
+      <button type="button" className="tq-cartao__corpo" onClick={() => onAbrir(x)}>
+        <span className="tq-chave">LDI-{x.id}{x.comentarios > 0 && <i> · 💬 {x.comentarios}</i>}</span>
+        <span className="tq-cartao__texto">{textoDe(x)}</span>
+        <Prints lista={x.prints} urls={urls} />
+      </button>
+      <div className="tq-cartao__acoes">
+        {x.status === 'fazer' && <button type="button" className="tq-acao" onClick={() => onMover(x, 'progresso')}>{t('painel.tarefas.acao.comecar')}</button>}
+        {x.status === 'progresso' && <button type="button" className="tq-acao is-primaria" onClick={() => onMover(x, 'teste')}>{t('painel.tarefas.acao.pra_teste')}</button>}
+        {x.status === 'teste' && <>
+          <button type="button" className="tq-acao is-perigo" onClick={() => onNaoCorrigiu(x)}>✕ {t('painel.tarefas.acao.nao_corrigiu')}</button>
+          <button type="button" className="tq-acao is-ok" onClick={() => onMover(x, 'feito')}>✓ {t('painel.tarefas.acao.corrigido')}</button>
+        </>}
+        {x.status === 'feito' && <button type="button" className="tq-acao" onClick={() => onNaoCorrigiu(x)}>{t('painel.tarefas.acao.reabrir')}</button>}
+      </div>
+    </li>
+  )
+}
+
+function Folha({ x, t, locale, urls, setUrls, onFechar, onMover, onSalvar, onApagar, modoInicial }) {
+  const [modo, setModo] = useState(modoInicial || 'ver') // ver | editar | nao
+  const [eventos, setEventos] = useState([])
   useEffect(() => {
-    carregar()
-    rpc('admin_pessoas').then(ps => setPessoas(ps.map((p, i) => ({ ...p, curto: primeiroNome(p.nome), cor: i % 4 })))).catch(() => {})
+    if (!x?.id) return
+    rpc('admin_tarefa_eventos', { p_id: x.id }).then(evs => {
+      setEventos(evs)
+      urlsDosPrints(todosPrints([], evs)).then(u => setUrls(a => ({ ...a, ...u })))
+    }).catch(() => {})
+  }, [x?.id, x?.status, x?.atualizado_em])
+  useEffect(() => {
+    const antes = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => { document.body.style.overflow = antes }
   }, [])
+  const quando = d => new Date(d).toLocaleString(locale, { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
 
+  let corpo
+  if (!x.id) {
+    corpo = <TarefaForm t={t} rotulo={t('painel.salvar')} placeholder={t('painel.tarefas.placeholder')} outro
+      onCancelar={onFechar} onSalvar={async (v, outro) => { await onSalvar(null, v); if (!outro) onFechar() }} />
+  } else if (modo === 'editar') {
+    corpo = <TarefaForm t={t} inicial={textoDe(x)} printsIniciais={x.prints || []} rotulo={t('painel.salvar')} placeholder={t('painel.tarefas.placeholder')}
+      onCancelar={() => setModo('ver')} onSalvar={async v => { await onSalvar(x, v); setModo('ver') }} />
+  } else if (modo === 'nao') {
+    corpo = <TarefaForm t={t} rotulo={t('painel.tarefas.voltar_fazer')} placeholder={t('painel.tarefas.placeholder_nao')}
+      onCancelar={() => (modoInicial === 'nao' ? onFechar() : setModo('ver'))}
+      onSalvar={async v => { await onMover(x, 'fazer', v); onFechar() }} />
+  } else {
+    corpo = (
+      <>
+        <p className="tq-folha__texto">{textoDe(x)}</p>
+        <Prints lista={x.prints} urls={urls} grande />
+        {eventos.some(e => e.texto || e.prints?.length || e.de) && <>
+          <h3 className="tq-folha__secao">{t('painel.tarefas.historico')}</h3>
+          <ol className="tq-historico">
+            {eventos.filter(e => e.texto || e.prints?.length || e.de).map(e => (
+              <li key={e.id} className={e.para === 'fazer' && e.de ? 'is-voltou' : ''}>
+                <span className="tq-historico__quando">{quando(e.criado_em)}{e.de && <> · {t(`painel.tarefas.col.${e.de}`)} → <b>{t(`painel.tarefas.col.${e.para}`)}</b></>}</span>
+                {e.texto && <p>{e.texto}</p>}
+                <Prints lista={e.prints} urls={urls} grande />
+              </li>
+            ))}
+          </ol>
+        </>}
+        <div className="tf-botoes is-ver">
+          <button type="button" className="tq-acao is-fraca" onClick={async () => { if (window.confirm(t('painel.tarefas.confirmar_apagar'))) { await onApagar(x); onFechar() } }}>{t('painel.tarefas.apagar')}</button>
+          <button type="button" className="tq-acao" onClick={() => setModo('editar')}>✎ {t('painel.tarefas.editar')}</button>
+          {(x.status === 'teste' || x.status === 'feito') && <button type="button" className="tq-acao is-perigo" onClick={() => setModo('nao')}>✕ {t('painel.tarefas.acao.nao_corrigiu')}</button>}
+          {x.status === 'teste' && <button type="button" className="tq-acao is-ok" onClick={() => { onMover(x, 'feito'); onFechar() }}>✓ {t('painel.tarefas.acao.corrigido')}</button>}
+        </div>
+      </>
+    )
+  }
+
+  return createPortal(
+    <div className="tq-folha" role="dialog" aria-modal="true">
+      <header className="tq-folha__topo">
+        <button type="button" className="tq-folha__fechar" onClick={onFechar} aria-label={t('painel.tarefas.fechar')}>←</button>
+        <span className="tq-chave">{x.id ? `LDI-${x.id}` : t('painel.tarefas.nova')}</span>
+        {x.id && <span className={`tq-status is-${x.status}`}>{t(`painel.tarefas.col.${x.status}`)}</span>}
+      </header>
+      <div className="tq-folha__corpo">{corpo}</div>
+    </div>,
+    document.body,
+  )
+}
+
+export default function PainelTarefas({ t, locale }) {
+  const [tarefas, setTarefas] = useState(null)
+  const [coluna, setColuna] = useState('fazer')
+  const [aberta, setAberta] = useState(null) // { x, modo }
+  const [urls, setUrls] = useState({})
+  const [erro, setErro] = useState(null)
+  const [largo, setLargo] = useState(() => window.matchMedia(LARGO).matches)
+  const toque = useRef(null)
+
+  const carregar = () => rpc('admin_tarefas_listar').then(ts => {
+    setTarefas(ts)
+    urlsDosPrints(todosPrints(ts)).then(u => setUrls(a => ({ ...a, ...u })))
+    setAberta(a => (a?.x?.id ? { ...a, x: ts.find(y => y.id === a.x.id) || a.x } : a))
+  }).catch(e => setErro(e.faltaMigration ? t('painel.falta_migration') : e.message))
+  useEffect(() => { carregar() }, [])
   useEffect(() => {
     const m = window.matchMedia(LARGO)
     const mudar = () => setLargo(m.matches)
@@ -41,47 +141,24 @@ export default function PainelTarefas({ t, locale }) {
     return () => m.removeEventListener('change', mudar)
   }, [])
 
-  // A coluna ativa fica sempre à vista na barra que rola de lado.
-  useEffect(() => {
-    barra.current?.querySelector('.is-ativa')?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })
-  }, [coluna])
+  const daColuna = useMemo(() => Object.fromEntries(COLUNAS.map(c => [c, (tarefas || []).filter(x => x.status === c)])), [tarefas])
 
-  const pessoa = id => pessoas.find(p => p.id === id) || null
-  const termo = busca.trim().toLowerCase()
-  const visiveis = useMemo(() => (tarefas || []).filter(x => FILTROS[filtro](x, eu)
-    && (!termo || `${x.titulo} ${x.descricao || ''} ldi-${x.id}`.toLowerCase().includes(termo))), [tarefas, filtro, termo, eu])
-  const daColuna = c => visiveis.filter(x => colunaDe(x) === c).sort((a, b) => (b.id === criada) - (a.id === criada) || ordenar(a, b))
-
-  const todas = tarefas || []
-  const foco = {
-    fazer: todas.filter(x => ['fazer', 'progresso'].includes(colunaDe(x)) && x.para === eu).length,
-    revisar: todas.filter(x => colunaDe(x) === 'teste' && revisorDe(x) === eu).length,
-    entregues: todas.filter(x => x.para === eu && x.feito_em && Date.now() - new Date(x.feito_em) < SEMANA).length,
-  }
-
-  const atualizarLocal = (id, mudanca) => {
-    setTarefas(ts => ts.map(y => (y.id === id ? { ...y, ...mudanca } : y)))
-    setAberta(a => (a && a.id === id ? { ...a, ...mudanca } : a))
-  }
-  const agir = async (x, acao) => {
-    if (acao.comentario && !acao.texto) { setAberta(x); return }
-    if (acao.para === 'arquivo') {
-      atualizarLocal(x.id, { arquivada: true })
-      await rpc('admin_tarefa_arquivar', { p_id: x.id, p_arquivar: true }).catch(() => {})
-    } else {
-      atualizarLocal(x.id, { status: acao.para, arquivada: false })
-      await rpc('admin_tarefa_mover', { p_id: x.id, p_status: acao.para, p_texto: acao.texto || null }).catch(() => {})
-    }
+  const mover = async (x, para, extra) => {
+    setTarefas(ts => ts.map(y => (y.id === x.id ? { ...y, status: para } : y)))
+    await rpc('admin_tarefa_mover2', { p_id: x.id, p_status: para, p_texto: extra?.texto || null, p_prints: extra?.prints || [] }).catch(e => setErro(e.message))
     carregar()
   }
-  // Tarefa nova vai pro topo da coluna dela, com aviso, pra quem criou ver que foi.
-  const salvar = async f => {
-    const id = await rpc('admin_tarefa_salvar', { p: f })
+  const salvar = async (x, v) => {
+    await rpc('admin_tarefa_salvar', { p: { id: x?.id ?? null, titulo: '', descricao: v.texto, prints: v.prints, status: x?.status || 'fazer' } })
+    if (x) apagarPrints((x.prints || []).filter(p => !v.prints.includes(p))).catch(() => {})
+    if (!x) setColuna('fazer')
     await carregar()
-    if (!f.id) { setCriada(Number(id)); setFiltro('tudo'); setBusca(''); setColuna(f.status || 'fazer'); window.scrollTo({ top: 0 }) }
   }
-  const apagar = async id => { await rpc('admin_tarefa_apagar', { p_id: id }); carregar() }
-  const nova = () => setAberta({ ...VAZIA, para: revisorSugerido(eu, pessoas, eu), revisor: eu || '', status: coluna === 'arquivo' ? 'fazer' : coluna })
+  const apagar = async x => {
+    await rpc('admin_tarefa_apagar', { p_id: x.id })
+    apagarPrints(x.prints || []).catch(() => {})
+    carregar()
+  }
 
   // Deslizar o dedo na lista troca de coluna.
   const inicioToque = e => { toque.current = { x: e.touches[0].clientX, y: e.touches[0].clientY } }
@@ -95,79 +172,48 @@ export default function PainelTarefas({ t, locale }) {
     if (COLUNAS[i]) setColuna(COLUNAS[i])
   }
 
-  const data = d => new Date(`${d}T12:00:00`).toLocaleDateString(locale, { day: '2-digit', month: 'short' })
-
-  const lista = c => {
-    const itens = daColuna(c)
-    if (!itens.length) return <p className="tq-vazio">{t(`painel.tarefas.vazio_col.${c}`)}</p>
-    return (
-      <ul className="tq-lista">
-        {itens.map(x => (
-          <TarefaCartao key={x.id} x={x} nova={x.id === criada} eu={eu} pessoa={pessoa} t={t} data={data} onAbrir={setAberta} onAcao={agir} />
-        ))}
-      </ul>
-    )
-  }
-
   if (erro) return <p className="painel-erro">{erro}</p>
   if (!tarefas) return <p className="painel-vazio">{t('painel.carregando')}</p>
 
+  const lista = c => (!daColuna[c].length ? <p className="tq-vazio">{t(`painel.tarefas.vazio_col.${c}`)}</p> : (
+    <ul className="tq-lista">
+      {daColuna[c].map(x => <Cartao key={x.id} x={x} urls={urls} t={t}
+        onAbrir={y => setAberta({ x: y })} onMover={mover} onNaoCorrigiu={y => setAberta({ x: y, modo: 'nao' })} />)}
+    </ul>
+  ))
+
   return (
     <div className="tq">
-      <section className="tq-foco" aria-label={t('painel.tarefas.meu_foco')}>
-        <button type="button" className={`tq-foco__item${filtro === 'comigo' ? ' is-ativo' : ''}`} onClick={() => { setFiltro('comigo'); setColuna('fazer') }}>
-          <b>{foco.fazer}</b><span>{t('painel.tarefas.foco.fazer')}</span>
-        </button>
-        <button type="button" className={`tq-foco__item is-teste${filtro === 'revisar' ? ' is-ativo' : ''}`} onClick={() => { setFiltro('revisar'); setColuna('teste') }}>
-          <b>{foco.revisar}</b><span>{t('painel.tarefas.foco.revisar')}</span>
-        </button>
-        <div className="tq-foco__item is-feito">
-          <b>{foco.entregues}</b><span>{t('painel.tarefas.foco.entregues')}</span>
-        </div>
-      </section>
-
-      <div className="tq-busca">
-        <input type="search" value={busca} onChange={e => setBusca(e.target.value)} placeholder={t('painel.tarefas.buscar')} aria-label={t('painel.tarefas.buscar')} />
-      </div>
-      <div className="tq-filtros" role="group">
-        {Object.keys(FILTROS).map(f => (
-          <button key={f} type="button" className={`tq-chip${filtro === f ? ' is-ativo' : ''}`} onClick={() => setFiltro(f)}>{t(`painel.tarefas.filtro.${f}`)}</button>
-        ))}
-      </div>
+      <button type="button" className="tq-novo" onClick={() => setAberta({ x: { status: 'fazer' } })}>
+        <b>＋</b> {t('painel.tarefas.nova')}
+      </button>
 
       {largo ? (
         <div className="tq-quadro">
           {COLUNAS.map(c => (
             <section key={c} className={`tq-quadro__col is-${c}`}>
-              <h3><span>{t(`painel.tarefas.col.${c}`)}</span><b>{daColuna(c).length}</b></h3>
+              <h3><span>{t(`painel.tarefas.col.${c}`)}</span><b>{daColuna[c].length}</b></h3>
               {lista(c)}
             </section>
           ))}
         </div>
       ) : (
         <>
-          <nav className="tq-colunas" role="tablist" ref={barra}>
+          <nav className="tq-colunas" role="tablist">
             {COLUNAS.map(c => (
               <button key={c} type="button" role="tab" aria-selected={coluna === c} className={`is-${c}${coluna === c ? ' is-ativa' : ''}`} onClick={() => setColuna(c)}>
-                <span>{t(`painel.tarefas.col.${c}`)}</span>
-                <b>{daColuna(c).length}</b>
+                <span>{t(`painel.tarefas.col.${c}`)}</span><b>{daColuna[c].length}</b>
               </button>
             ))}
           </nav>
-
-          <div className="tq-lista-area" onTouchStart={inicioToque} onTouchEnd={fimToque}>
-            {lista(coluna)}
-          </div>
+          <div className="tq-lista-area" onTouchStart={inicioToque} onTouchEnd={fimToque}>{lista(coluna)}</div>
         </>
       )}
-
-      {criada && <p className="tq-aviso-criada" role="status">{t('painel.tarefas.criada', { n: `LDI-${criada}` })}</p>}
-
-      <button type="button" className="tq-nova" onClick={nova} aria-label={t('painel.tarefas.nova')}>+</button>
+      <p className="painel-nota">{t('painel.tarefas.nota_arquivo')}</p>
 
       {aberta && (
-        <TarefaDetalhe key={aberta.id || 'nova'} tarefa={aberta} pessoas={pessoas} pessoa={pessoa} eu={eu} t={t} locale={locale}
-          onFechar={() => setAberta(null)} onSalvar={salvar} onApagar={apagar} onAcao={agir} />
+        <Folha key={`${aberta.x.id || 'nova'}-${aberta.modo || ''}`} x={aberta.x} modoInicial={aberta.modo} t={t} locale={locale} urls={urls} setUrls={setUrls}
+          onFechar={() => setAberta(null)} onMover={mover} onSalvar={salvar} onApagar={apagar} />
       )}
     </div>
   )
