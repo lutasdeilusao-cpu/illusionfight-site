@@ -1394,28 +1394,55 @@
       "livro_titulo": "Illusion Fight — main story",
       "historias_todas": "All stories"
     },
-    "caminho": {
-      "eyebrow": "Illusion Fight",
-      "titulo": "Choose your destiny",
-      "entrar": "Enter",
-      "quadrinhos": {
-        "nome": "Comics",
-        "desc": "Read free, chapter by chapter, made for your phone screen."
+    "stream": {
+      "chips": {
+        "quadrinhos": "Comics",
+        "jogos": "Games",
+        "historias": "Stories",
+        "musicas": "Music"
       },
-      "jogos": {
-        "nome": "Games",
-        "desc": "Play free in your browser: gang fights, cards and more."
-      },
-      "historias": {
-        "nome": "Stories",
-        "desc": "The book and short stories of the universe, wherever you are."
-      },
-      "musicas": {
-        "nome": "Music",
-        "desc": "Songs by Kim, Jack and Nina's band on Radio Nina."
-      },
-      "anterior": "Previous",
-      "proximo": "Next"
+      "info": "Info",
+      "novo": "New",
+      "gratis": "Free",
+      "em_breve": "Coming soon",
+      "ep": "Ep.",
+      "cap": "Ch.",
+      "row_webshard": "New episodes · WEB SHARD",
+      "row_jogos": "Play now",
+      "row_historias": "Stories to read",
+      "row_musicas": "On Radio Nina",
+      "row_top": "Top 10 on the portal",
+      "ver_tudo": "See all",
+      "hero": {
+        "livro": {
+          "selo": "Book 1",
+          "genero": "Action · Fiction",
+          "titulo": "Illusion Fight",
+          "sub": "Kim is 17 and just stepped into an arena where the pain is real.",
+          "cta": "Read now"
+        },
+        "webshard": {
+          "selo": "New chapter",
+          "genero": "Comics",
+          "titulo": "WEB SHARD",
+          "sub": "Vertical comics made for your phone. A new chapter every month.",
+          "cta": "Read now"
+        },
+        "gangues": {
+          "selo": "Free game",
+          "genero": "Street brawler",
+          "titulo": "LDI Gangs",
+          "sub": "Build your gang and take over Marélia's neighborhoods.",
+          "cta": "Play now"
+        },
+        "musicas": {
+          "selo": "Radio Nina",
+          "genero": "Music",
+          "titulo": "Kim's band",
+          "sub": "The songs of the universe, playing right on the portal.",
+          "cta": "Listen now"
+        }
+      }
     }
   },
   "hero": {
@@ -1910,7 +1937,12 @@
         "pronto": "ready",
         "parcial": "in progress",
         "falta": "missing"
-      }
+      },
+      "entrou": "What shipped in the last 30 days ({n})",
+      "ver_tudo": "See all",
+      "menos": "Show less",
+      "nao_pronto": "Not ready ({n})",
+      "pronto_n": "Ready ({n})"
     },
     "secao": {
       "tarefas": "Tasks",
@@ -1920,83 +1952,38 @@
       "mais": "More"
     },
     "tarefas": {
-      "nova": "New task",
-      "editar": "Edit task",
-      "titulo": "Title",
-      "descricao": "Description",
-      "prazo": "Due",
-      "prioridade": "Priority",
+      "nova": "Report a problem",
+      "editar": "Edit",
       "apagar": "Delete",
-      "pedido_por": "Requested by",
+      "fechar": "Close",
+      "confirmar_apagar": "Delete this task and its screenshots?",
+      "placeholder": "What's wrong? Where it happens, what you did and what you expected.",
+      "placeholder_nao": "Why isn't it fixed? What still happens (you can attach a new screenshot).",
+      "add_print": "Screenshot",
+      "tirar_print": "Remove screenshot",
+      "dica_colar": "You can paste a screenshot right here (Ctrl+V) or take a photo on your phone.",
+      "salvar_outro": "Save and report another",
+      "voltar_fazer": "Back to to-do",
+      "historico": "History",
+      "nota_arquivo": "Items in Done leave the board on their own after 7 days.",
       "col": {
         "fazer": "To do",
         "progresso": "In progress",
-        "feito": "Done",
-        "arquivo": "Archive",
-        "teste": "Testing"
-      },
-      "prio": {
-        "alta": "High",
-        "normal": "Normal",
-        "baixa": "Low"
-      },
-      "filtro": {
-        "tudo": "All",
-        "comigo": "Mine",
-        "revisar": "To review",
-        "pedi": "I requested",
-        "alta": "High"
-      },
-      "link": "Link (where to do the task)",
-      "arquivar": "Archive",
-      "fim": {
-        "concluida": "Sent to review",
-        "pergunta": "Want to leave a comment now? It goes to the task activity.",
-        "placeholder": "What you thought, what needs fixing...",
-        "enviar": "Comment",
-        "depois": "Later"
-      },
-      "fechar": "Close",
-      "descartar": "Discard your changes to this task?",
-      "confirmar_apagar": "Delete this task for good?",
-      "sem_descricao": "No description.",
-      "rascunho_recuperado": "We recovered what you were writing. Check it and save.",
-      "responsavel": "Assignee",
-      "revisor": "Reviewer",
-      "equipe": "Team",
-      "sem_revisor": "No reviewer",
-      "onde": "Where",
-      "atividade": "Activity",
-      "criou": "Created",
-      "comentar": "Write a comment…",
-      "enviar": "Send",
-      "abrir_link": "Open",
-      "motivo_reprovar": "What needs to change?",
-      "motivo_placeholder": "Explain what has to be fixed…",
-      "criada": "Task {n} created.",
-      "erro_salvar": "Could not save. Your text is still here.",
-      "meu_foco": "My focus",
-      "buscar": "Search by title or LDI-32",
-      "foco": {
-        "fazer": "Mine",
-        "revisar": "To review",
-        "entregues": "Done 7d"
+        "teste": "Testing",
+        "feito": "Done"
       },
       "acao": {
         "comecar": "Start",
-        "pra_teste": "Send to testing",
-        "aprovar": "Approve",
-        "reprovar": "Reject",
-        "aguardando": "Review: {n}",
-        "arquivar": "Archive",
+        "pra_teste": "To testing",
+        "corrigido": "Fixed",
+        "nao_corrigiu": "Not fixed",
         "reabrir": "Reopen"
       },
       "vazio_col": {
-        "fazer": "Nothing waiting. Tap + to create a task.",
-        "progresso": "Nobody is working on anything right now.",
-        "teste": "Nothing waiting for review.",
-        "feito": "Nothing delivered in the last 60 days.",
-        "arquivo": "Archive is empty."
+        "fazer": "Nothing to do. Found a problem? Tap Report a problem.",
+        "progresso": "Nothing being fixed right now.",
+        "teste": "Nothing waiting for testing.",
+        "feito": "Nothing done in the last 7 days."
       }
     }
   },

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/prerender-routes.js && node scripts/gerar-presskit.cjs && node scripts/tirar-webtoon-dist.cjs",
+    "build": "node scripts/gerar-novidades.cjs && vite build && node scripts/prerender-routes.js && node scripts/gerar-presskit.cjs && node scripts/tirar-webtoon-dist.cjs",
     "preview": "vite preview",
     "audit:gangues-css": "node scripts/gangues-css-audit.cjs",
     "migration": "node scripts/run-migration.js",

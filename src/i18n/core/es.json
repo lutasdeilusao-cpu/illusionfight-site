@@ -1394,28 +1394,55 @@
       "livro_titulo": "Lucha de Ilusión — historia principal",
       "historias_todas": "Todas las historias"
     },
-    "caminho": {
-      "eyebrow": "Lutas de Ilusão",
-      "titulo": "Elige tu destino",
-      "entrar": "Entrar",
-      "quadrinhos": {
-        "nome": "Cómics",
-        "desc": "Lee gratis, capítulo por capítulo, hecho para la pantalla del celular."
+    "stream": {
+      "chips": {
+        "quadrinhos": "Cómics",
+        "jogos": "Juegos",
+        "historias": "Historias",
+        "musicas": "Música"
       },
-      "jogos": {
-        "nome": "Juegos",
-        "desc": "Juega gratis en el navegador: peleas de pandillas, cartas y más."
-      },
-      "historias": {
-        "nome": "Historias",
-        "desc": "El libro y los cuentos del universo, para leer donde estés."
-      },
-      "musicas": {
-        "nome": "Música",
-        "desc": "Las canciones de la banda de Kim, Jack y Nina en Radio Nina."
-      },
-      "anterior": "Anterior",
-      "proximo": "Siguiente"
+      "info": "Info",
+      "novo": "Nuevo",
+      "gratis": "Gratis",
+      "em_breve": "Próximamente",
+      "ep": "Ep.",
+      "cap": "Cap.",
+      "row_webshard": "Nuevos episodios · WEB SHARD",
+      "row_jogos": "Juega ahora",
+      "row_historias": "Historias para leer",
+      "row_musicas": "En Radio Nina",
+      "row_top": "Top 10 del portal",
+      "ver_tudo": "Ver todo",
+      "hero": {
+        "livro": {
+          "selo": "Libro 1",
+          "genero": "Acción · Ficción",
+          "titulo": "Luchas de Ilusión",
+          "sub": "Kim tiene 17 años y acaba de entrar en una arena donde el dolor es real.",
+          "cta": "Leer ahora"
+        },
+        "webshard": {
+          "selo": "Nuevo capítulo",
+          "genero": "Cómics",
+          "titulo": "WEB SHARD",
+          "sub": "Cómic vertical hecho para el móvil. Capítulo nuevo cada mes.",
+          "cta": "Leer ahora"
+        },
+        "gangues": {
+          "selo": "Juego gratis",
+          "genero": "Peleas callejeras",
+          "titulo": "LDI Pandillas",
+          "sub": "Arma tu pandilla y domina los barrios de Marélia.",
+          "cta": "Jugar ahora"
+        },
+        "musicas": {
+          "selo": "Radio Nina",
+          "genero": "Música",
+          "titulo": "La banda de Kim",
+          "sub": "Las canciones del universo sonando en el portal.",
+          "cta": "Escuchar ahora"
+        }
+      }
     }
   },
   "hero": {
@@ -1910,7 +1937,12 @@
         "pronto": "listo",
         "parcial": "en curso",
         "falta": "falta"
-      }
+      },
+      "entrou": "Lo que entró en los últimos 30 días ({n})",
+      "ver_tudo": "Ver todo",
+      "menos": "Ver menos",
+      "nao_pronto": "No está listo ({n})",
+      "pronto_n": "Listo ({n})"
     },
     "secao": {
       "tarefas": "Tareas",
@@ -1920,83 +1952,38 @@
       "mais": "Más"
     },
     "tarefas": {
-      "nova": "Nueva tarea",
-      "editar": "Editar tarea",
-      "titulo": "Título",
-      "descricao": "Descripción",
-      "prazo": "Plazo",
-      "prioridade": "Prioridad",
+      "nova": "Reportar problema",
+      "editar": "Editar",
       "apagar": "Borrar",
-      "pedido_por": "Pedido por",
+      "fechar": "Cerrar",
+      "confirmar_apagar": "¿Borrar esta tarea y sus capturas?",
+      "placeholder": "¿Qué está mal? Dónde pasa, qué hiciste y qué esperabas ver.",
+      "placeholder_nao": "¿Por qué no se corrigió? Qué sigue pasando (puedes enviar una captura nueva).",
+      "add_print": "Captura",
+      "tirar_print": "Quitar captura",
+      "dica_colar": "Puedes pegar la captura aquí (Ctrl+V) o sacar una foto con el móvil.",
+      "salvar_outro": "Guardar y reportar otro",
+      "voltar_fazer": "Volver a por hacer",
+      "historico": "Historial",
+      "nota_arquivo": "Lo que está en Hecho sale del tablero solo después de 7 días.",
       "col": {
         "fazer": "Por hacer",
         "progresso": "En progreso",
-        "feito": "Hecho",
-        "arquivo": "Archivo",
-        "teste": "En prueba"
-      },
-      "prio": {
-        "alta": "Alta",
-        "normal": "Normal",
-        "baixa": "Baja"
-      },
-      "filtro": {
-        "tudo": "Todo",
-        "comigo": "Conmigo",
-        "revisar": "Por revisar",
-        "pedi": "Que pedí",
-        "alta": "Alta"
-      },
-      "link": "Enlace (dónde hacer la tarea)",
-      "arquivar": "Archivar",
-      "fim": {
-        "concluida": "Pasó a revisión",
-        "pergunta": "¿Quieres dejar un comentario ahora? Queda en la actividad de la tarea.",
-        "placeholder": "Qué te pareció, qué hay que corregir...",
-        "enviar": "Comentar",
-        "depois": "Después"
-      },
-      "fechar": "Cerrar",
-      "descartar": "¿Descartar lo que cambiaste en esta tarea?",
-      "confirmar_apagar": "¿Borrar esta tarea definitivamente?",
-      "sem_descricao": "Sin descripción.",
-      "rascunho_recuperado": "Recuperamos lo que estabas escribiendo. Revísalo y guarda.",
-      "responsavel": "Responsable",
-      "revisor": "Revisor",
-      "equipe": "Equipo",
-      "sem_revisor": "Sin revisor",
-      "onde": "Dónde",
-      "atividade": "Actividad",
-      "criou": "Creó",
-      "comentar": "Escribe un comentario…",
-      "enviar": "Enviar",
-      "abrir_link": "Abrir",
-      "motivo_reprovar": "¿Qué hay que cambiar?",
-      "motivo_placeholder": "Explica qué hay que corregir…",
-      "criada": "Tarea {n} creada.",
-      "erro_salvar": "No se pudo guardar. Tu texto sigue aquí.",
-      "meu_foco": "Mi foco",
-      "buscar": "Buscar por título o LDI-32",
-      "foco": {
-        "fazer": "Conmigo",
-        "revisar": "Por revisar",
-        "entregues": "Entregadas 7d"
+        "teste": "En prueba",
+        "feito": "Hecho"
       },
       "acao": {
         "comecar": "Empezar",
-        "pra_teste": "Mandar a prueba",
-        "aprovar": "Aprobar",
-        "reprovar": "Rechazar",
-        "aguardando": "Revisión: {n}",
-        "arquivar": "Archivar",
+        "pra_teste": "A prueba",
+        "corrigido": "Corregido",
+        "nao_corrigiu": "No se corrigió",
         "reabrir": "Reabrir"
       },
       "vazio_col": {
-        "fazer": "Nada esperando. Toca + para crear una tarea.",
-        "progresso": "Nadie está trabajando en nada ahora.",
-        "teste": "Nada esperando revisión.",
-        "feito": "Nada entregado en los últimos 60 días.",
-        "arquivo": "Archivo vacío."
+        "fazer": "Nada por hacer. ¿Encontraste un problema? Toca Reportar problema.",
+        "progresso": "Nada en corrección ahora.",
+        "teste": "Nada esperando prueba.",
+        "feito": "Nada hecho en los últimos 7 días."
       }
     }
   },

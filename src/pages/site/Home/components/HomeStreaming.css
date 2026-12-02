@@ -1,0 +1,226 @@
+/* Inicial do celular, estilo app de streaming. */
+.home-page--stream { background: var(--bg-primary); overflow-x: hidden; }
+
+.hs {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  padding-bottom: calc(32px + var(--radio-nina-h, 0px));
+  overflow-x: hidden;
+}
+
+/* Chips de categoria: flutuam sobre o destaque. */
+.hs-chips {
+  position: absolute;
+  z-index: 3;
+  left: 0; right: 0;
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.hs-chips::-webkit-scrollbar { display: none; }
+.hs-chips a {
+  flex: none;
+  padding: 7px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(6px);
+}
+.hs-chips a:active { background: rgba(255, 255, 255, 0.2); }
+
+/* Destaque */
+.hs-hero {
+  position: relative;
+  height: min(78svh, 680px);
+  min-height: 460px;
+  overflow: hidden;
+  background: var(--bg-primary);
+}
+.hs-hero__arte {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 0.9s ease, transform 7s linear;
+}
+.hs-hero__arte.is-ativa { opacity: 1; transform: scale(1); }
+.hs-hero__sombra {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, transparent 18%),
+    linear-gradient(to top, var(--bg-primary) 0%, rgba(0, 0, 0, 0.85) 22%, rgba(0, 0, 0, 0.2) 55%, transparent 70%);
+}
+.hs-hero__info {
+  position: absolute;
+  left: 16px; right: 16px;
+  bottom: 40px;
+  text-align: center;
+  animation: hs-sobe 0.6s ease both;
+}
+@keyframes hs-sobe { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.hs-hero__selo {
+  display: inline-block;
+  padding: 3px 9px;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  background: var(--if-danger);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.hs-hero__titulo {
+  margin: 10px 0 4px;
+  font-family: var(--font-display, 'Barlow Condensed', sans-serif);
+  font-size: clamp(2.3rem, calc(11 * var(--app-vw) / 100), 3.2rem);
+  font-weight: 900;
+  line-height: 0.95;
+  text-transform: uppercase;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.8);
+}
+.hs-hero__genero { margin: 0; color: rgba(255, 255, 255, 0.75); font-size: 0.82rem; font-weight: 600; }
+.hs-hero__sub {
+  margin: 8px auto 16px;
+  max-width: 340px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+.hs-hero__botoes { display: flex; gap: 10px; justify-content: center; }
+.hs-btn {
+  flex: 1;
+  max-width: 170px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  font-weight: 800;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+.hs-btn--play { background: var(--text-primary); color: var(--bg-primary); }
+.hs-btn--info { background: rgba(110, 110, 110, 0.55); color: var(--text-primary); backdrop-filter: blur(6px); }
+.hs-btn:active { transform: scale(0.97); }
+.hs-hero__pontos {
+  position: absolute;
+  left: 0; right: 0;
+  bottom: 14px;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+.hs-hero__pontos button {
+  position: relative;
+  width: 18px;
+  height: 4px;
+  padding: 0;
+  border: 0;
+  background: rgba(255, 255, 255, 0.35);
+  overflow: hidden;
+  transition: width 0.3s;
+}
+.hs-hero__pontos button.is-ativo { width: 34px; }
+.hs-hero__barra {
+  position: absolute;
+  inset: 0;
+  background: var(--text-primary);
+  transform-origin: left;
+  animation: hs-barra 7s linear both;
+}
+@keyframes hs-barra { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* "Pra você" / continuar, reaproveitado das recomendações */
+.hs-pravoce .rec-pra-voce { padding-top: 8px; background: transparent; }
+
+/* Fileiras */
+.hs-fileira { margin-top: 22px; }
+.hs-fileira__topo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 16px;
+  margin-bottom: 10px;
+}
+.hs-fileira__topo h2 { margin: 0; font-size: 1.08rem; font-weight: 800; color: var(--text-primary); }
+.hs-fileira__topo a { color: rgba(255, 255, 255, 0.65); font-size: 0.8rem; font-weight: 600; text-decoration: none; }
+.hs-fileira__trilho {
+  display: flex;
+  gap: 8px;
+  padding: 0 16px 4px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 16px;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  align-items: flex-start;
+}
+.hs-fileira__trilho::-webkit-scrollbar { display: none; }
+
+.hs-cartaz {
+  flex: none;
+  width: calc(31 * var(--app-vw) / 100);
+  max-width: 150px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-primary);
+  text-align: left;
+  text-decoration: none;
+  scroll-snap-align: start;
+  font: inherit;
+  display: block;
+  cursor: pointer;
+}
+.hs-cartaz__img {
+  position: relative;
+  display: block;
+  aspect-ratio: 2 / 3;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  overflow: hidden;
+  background: var(--if-panel);
+}
+.hs-cartaz--quadrado .hs-cartaz__img { aspect-ratio: 1; }
+.hs-cartaz__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hs-cartaz__img i {
+  display: grid; place-items: center; height: 100%;
+  font-style: normal; font-weight: 900; color: rgba(255, 255, 255, 0.3);
+}
+.hs-cartaz__selo {
+  position: absolute;
+  top: 6px; left: 6px;
+  padding: 2px 6px;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  background: var(--if-danger);
+  font-size: 0.62rem;
+  font-style: normal;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.hs-cartaz strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.hs-cartaz small { display: block; color: rgba(255, 255, 255, 0.55); font-size: 0.7rem; margin-top: 2px; }
+.hs-cartaz.is-travado .hs-cartaz__img img { filter: grayscale(1) brightness(0.55); }
+.hs-cartaz.is-travado .hs-cartaz__selo { background: rgba(0, 0, 0, 0.7); }
+.hs-cartaz:active .hs-cartaz__img { transform: scale(0.96); }

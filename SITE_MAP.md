@@ -1,7 +1,7 @@
 # ILLUSIONFIGHT.COM — MAPA DO SITE E DO PROJETO
 
 > Referência do estado atual do projeto para navegação humana e contexto de IA.
-> `SITE_VERSION` **10.482.2**.
+> `SITE_VERSION` **10.483.0**.
 > Última atualização: 23/10/2026.
 > Este documento descreve só o que existe hoje. Histórico de mudanças não pertence aqui.
 > Regras de trabalho, arquivos proibidos e decisões arquiteturais: `AGENTS.md`.
@@ -116,7 +116,7 @@ Componentes montados globalmente por `App.jsx`: `AnalyticsPageView`, `AfinidadeT
 | `/creators` | Área Creator: porta com login, termos, NeoGuide servindo livros, webtoon, jogos, artes, press kit (`/presskit/illusion-fight-presskit.zip`, montado no build por `scripts/gerar-presskit.cjs` com as artes, as artes de divulgação geradas por `scripts/presskit/gerar-artes.cjs` e os textos de imprensa `scripts/presskit/<idioma>.txt`), ficha técnica e dúvidas. Acesso pela tag `is_creator` (migration 052), concedida na aba Creators do painel ou por link de convite (`/creators?convite=CODIGO`, migrations 053/055) | `src/pages/creators/Creators.jsx` |
 | `/creators/destaques` | Destaques dos creators: o creator envia o link do conteúdo que fez (YouTube, TikTok, Instagram, X, Twitch, Kwai) e embaixo fica a vitrine pública do que o admin aprovou (migration 054) | `src/pages/creators/CreatorsDestaques.jsx` |
 | `/creator` | Redirect para `/creators` | `Navigate` em `src/App.jsx` |
-| `/admin` (`ROTA_PAINEL`) | Área do Administrador, em 5 seções: **Tarefas** (kanban a fazer / em progresso / feito entre Isaias e Rafael, com placar de andamento de cada um; tarefa com link tem botão Iniciar, que abre o link e põe Em progresso, e chegar ao fim do capítulo do link conclui a tarefa e pede o feedback, `TarefaFeedback` no leitor do WEB SHARD; `PainelTarefas`, migrations 058 e 059), **Projeto** (andamento da Temporada 1 lido dos dados do site, `PainelProjeto`), **Números** (Visão, Agora, Sessões, Steam), **Dinheiro** (gasto total do projeto, gastos por mês e categoria, receita, assinantes) e **Mais** (Creators e Logs). Escondido, só `is_admin`, `noindex` | `src/pages/painel/Painel.jsx` |
+| `/admin` (`ROTA_PAINEL`) | Área do Administrador, abre em **Números**. Seções em ordem: **Números** (Visão, Agora, Sessões, Steam), **Projeto** (resumo pronto/em andamento/falta, "o que entrou nos últimos 30 dias" gerado do git log a cada build em `src/data/painel-novidades.json` por `scripts/gerar-novidades.cjs`, e cada grupo da Temporada 1 com o que não está pronto primeiro; `PainelProjeto`), **Dinheiro**, **Tarefas** (quadro simples a fazer / em progresso / em teste / feito: cada tarefa é texto + prints no bucket privado `tarefas`; em teste: Corrigido → feito, Não corrigiu → volta pra a fazer com o porquê e print novo; feito some depois de 7 dias; sem prioridade, prazo, responsável ou revisor; `PainelTarefas`, migration 064; pelo terminal: `node scripts/tarefas.cjs`) e **Mais** (Creators e Logs). Escondido, só `is_admin`, `noindex` | `src/pages/painel/Painel.jsx` |
 
 ### 3.3 Catálogo e jogos
 
@@ -251,7 +251,7 @@ Cada jogo mantém componentes, dados, hooks/engine e store próprios dentro de s
 - Acesso: `LoginGate`, `GameSessionRoute` (mede a sessão de cada jogo), `SoAdmin` (rota só de admin, em `App.jsx`), `GuestNotice`. Não existe ficha no produto: todo jogo abre direto; sem conta, o progresso some ao recarregar ou fechar.
 - Loja: `/loja` mostra os produtos físicos de `produtos.json` (todos "Em breve"). `ShopSection` + `ProdutoDigitalCard` (starter pack de DIX, skin, de `loja-digital.json`) existem, mas não estão montados em nenhuma página.
 - Notificações: `AchievementToast`, `LDINotification`, `UnifiedNotification`.
-- Home/conteúdo: no celular a inicial é só `EscolhaCaminho` (4 cards em carrossel com setas laterais: Quadrinhos, Jogos, Histórias, Músicas); de 900px pra cima, `src/pages/site/Home/` em ordem: `HeroSlideshow` (banner rotativo de 5 artes, obrigatório), `PraVoce` (recomendados), `HomeGames`, `HomeHistorias`, `LatestEpisodes` (WEB SHARD), `MusicSection`, apoio, `NowLive`. A Home só mostra o que já dá para ler ou jogar; as vitrines consomem os catálogos oficiais.
+- Home/conteúdo: no celular a inicial é `HomeStreaming` (estilo app de streaming: chips de categoria, destaque rotativo de tela quase cheia com Ler/Jogar agora e Info, Pra você/Continuar, fileiras de cartazes do WEB SHARD, Jogos, Histórias e Músicas); de 900px pra cima, `src/pages/site/Home/` em ordem: `HeroSlideshow` (banner rotativo de 5 artes, obrigatório), `PraVoce` (recomendados), `HomeGames`, `HomeHistorias`, `LatestEpisodes` (WEB SHARD), `MusicSection`, apoio, `NowLive`. A Home só mostra o que já dá para ler ou jogar; as vitrines consomem os catálogos oficiais.
 - Histórias: `HistoriaCapLinha` (`src/pages/content/historias/`) — linha de capítulo em texto sobre o `.ws-cap` do WEB SHARD.
 - Farol (`src/components/Farol/`) — badge de peso (leve/média/pesada), canonicidade e tags de temática. Dados em `historias/contos.json` / `historias/obras.json` (`peso`, `canon`, `temas[]`, `selo`); labels em `pages.contos.peso_*` / `tema_*` (temas incluem `sobrenatural`, `opressao`, `horror_cosmico`, `resistencia`). Usado em `historias/HistoriasHub.jsx` (estante + filtro por peso) e `historias/HistoriaTitulo.jsx`.
 - Universo: `src/lib/mdComponents.jsx` (`readerMdComponents`) transforma links `/...` do markdown em `<Link>` do React Router — usado por todos os leitores (livro, conto, obra) para as citações cruzadas.
@@ -421,7 +421,7 @@ Fonte única: `src/config/version.js`. Versão atual de cada módulo.
 
 | Constante | Módulo | Versão |
 |---|---|---:|
-| `SITE_VERSION` | Site global | **10.482.2** |
+| `SITE_VERSION` | Site global | **10.483.0** |
 | `PP_VERSION` | Pesadelo Particular | 2.3.2 |
 | `LDI_VERSION` | Lendas do LDI | 3.33.1 |
 | `JACK_VERSION` | Jack Dream Beer | 5.3.3 |

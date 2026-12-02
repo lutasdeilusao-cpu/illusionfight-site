@@ -1,0 +1,404 @@
+[
+ {
+  "data": "2026-12-02",
+  "area": "Gangues",
+  "texto": "dica do Nego Véio — seta alcança o Pular diálogo e WASD não anda com o boneco por trás",
+  "versao": "10.482.2"
+ },
+ {
+  "data": "2026-12-02",
+  "area": "Gangues",
+  "texto": "dica de tecla legível — selo com o nome da tecla (ENTER, ESC, TAB, F, B) no teclado",
+  "versao": "10.482.1"
+ },
+ {
+  "data": "2026-12-02",
+  "area": "Gangues",
+  "texto": "mapa de Marélia novo (arte de tela inteira com os 7 bairros), boneco não trava mais no 'Próximo' (convidado/troca de idioma), atalho do menu só no item selecionado e maior",
+  "versao": "10.482.0"
+ },
+ {
+  "data": "2026-12-02",
+  "area": "Gangues",
+  "texto": "mapa de Marélia na proporção certa, com o céu da cidade cobrindo a tela inteira atrás",
+  "versao": "10.481.9"
+ },
+ {
+  "data": "2026-12-02",
+  "area": "Gangues",
+  "texto": "mapa de Marélia sobe e ocupa o espaço logo abaixo do título",
+  "versao": "10.481.8"
+ },
+ {
+  "data": "2026-12-02",
+  "area": "Gangues",
+  "texto": "todas as telas com o conteúdo no centro, Opções refeita no kit e só no título, mouse e teclado com uma seleção só, Voltar nunca sai do jogo (vai pro título)",
+  "versao": "10.481.7"
+ },
+ {
+  "data": "2026-12-02",
+  "area": "Gangues",
+  "texto": "no teclado/controle uma marca só — o selecionado acende com a arte nova e o ícone do Enter; sai o contorno ciano antigo e o principal/hover acesos",
+  "versao": "10.481.6"
+ },
+ {
+  "data": "2026-12-02",
+  "area": "Gangues",
+  "texto": "tela de título em todo carregamento + convidado não grava tutorial/dica/guia (recomeça com o Nego Véio explicando, igual o progresso)",
+  "versao": "10.481.5"
+ },
+ {
+  "data": "2026-12-02",
+  "area": "Gangues",
+  "texto": "caixas de diálogo e painéis no centro da tela + bot não farma Rinha pra pagar dívida",
+  "versao": "10.481.4"
+ },
+ {
+  "data": "2026-12-02",
+  "area": "Gangues",
+  "texto": "QA de teclado rodada 2 (loja, descanso, ferreiro, papo, diálogo de abertura, voltar de tela, rolagem da ficha) + dica do Nego Véio de convidado não travava mais o jogo + texto da fuga",
+  "versao": "10.481.3"
+ },
+ {
+  "data": "2026-12-02",
+  "area": "Gangues",
+  "texto": "navegação por teclado revisada (seletor nasce no botão certo em toda tela, setas pelas bordas, Enter aperta o selecionado da camada da frente, Esc volta um nível e devolve o seletor, aviso de conta no kit)",
+  "versao": "10.481.2"
+ },
+ {
+  "data": "2026-12-02",
+  "area": "Gangues",
+  "texto": "tudo confirma no Enter com o ícone do Enter (ou A/✕ no controle) no botão que ele aperta + dica do Nego Véio recebe o Enter antes da tela de trás + bot reconhece o lobby novo",
+  "versao": "10.481.1"
+ },
+ {
+  "data": "2026-12-02",
+  "area": "Gangues",
+  "texto": "nada antigo no jogo — luta (KO e fala final num cartão só, menu de ação, dado, roster, sair), fim da luta (relatório, nível, troféu, drops), encontro em 1 tela só antes da luta, lojas/descanso/banca/ferreiro/agiota/bolsa/ficha/minijogos no kit",
+  "versao": "10.481.0"
+ },
+ {
+  "data": "2026-12-02",
+  "area": "Gangues",
+  "texto": "geral nas telas (saves, fundação, recrutar, lobby, modos, mapa, território, torre, coleção, progressão, clube) no kit novo + analógico só onde o dedo toca + luta sem conversa (só o resultado, carinhas na pista) + direto pro relatório + dica do Nego Véio por cima do golpe e pausa a luta + balança da Feira dá válvula",
+  "versao": "10.480.0"
+ },
+ {
+  "data": "2026-12-02",
+  "area": "Shorts",
+  "texto": "guia de produção atualizado",
+  "versao": null
+ },
+ {
+  "data": "2026-12-02",
+  "area": "Gangues",
+  "texto": "redesenho de UI/UX (título, menu-bolinha, analógico flutuante, botão de ação contextual, controles detectados sozinhos, ícones de tecla Kenney, teclas padrão de mercado, guia de objetivo, dicas do Nego Véio, palco da luta, relatório enxuto, kit de arte) + correções da Feira + site-r2 lê .env.local com espaço",
+  "versao": "10.479.0"
+ },
+ {
+  "data": "2026-11-28",
+  "area": "WEB SHARD",
+  "texto": "personagem ligado à ficha pelo nome do arquivo (nunca Ref N), cor do balão por extenso, novos planos de câmera (médio, close de frente/lado, nuca) e testa_prompt atualizado",
+  "versao": null
+ },
+ {
+  "data": "2026-11-28",
+  "area": "Gangues",
+  "texto": "movimento suave do boneco, E pega o alvo mais perto (porta do túnel x Rasteira), setas do teclado nos minijogos (labirinto/infiltração/quebra-cabeça), policy de update dos tutoriais e bot de QA/gravação",
+  "versao": "10.478.26"
+ },
+ {
+  "data": "2026-11-28",
+  "area": "Webtoon",
+  "texto": "pagina de glitch no meio dos caps 04 e 05 + cap 06 p37 com rabinhos dos baloes corrigidos (PT/EN/ES)",
+  "versao": "10.478.25"
+ },
+ {
+  "data": "2026-11-25",
+  "area": "Deploy só na mão",
+  "texto": "apaga scripts/deploy-gh-pages.cjs e scripts/deploy.py, tira deploy/predeploy do package.json e reescreve o workflow (AGENTS, Bíblia, agente LDI, SITE_MAP) com o passo a passo manual em git e a conferência no ar antes de dar como pronto",
+  "versao": "10.478.22"
+ },
+ {
+  "data": "2026-11-25",
+  "area": "Faixa Open Beta",
+  "texto": "remove .trial-banner do bloco de overlays fixos (left/right deslocava a faixa)",
+  "versao": "10.478.21"
+ },
+ {
+  "data": "2026-11-13",
+  "area": "WEB SHARD 09 pág. 24",
+  "texto": "bandeiras inventadas no lugar das reais",
+  "versao": "10.478.20"
+ },
+ {
+  "data": "2026-11-13",
+  "area": "WEB SHARD 09 pág. 10",
+  "texto": "data 2XXX no lugar de 2022; 08 em PT revisado",
+  "versao": "10.478.19"
+ },
+ {
+  "data": "2026-11-13",
+  "area": "WEB SHARD 07",
+  "texto": "idiomas en/es ligados",
+  "versao": "10.478.18"
+ },
+ {
+  "data": "2026-11-13",
+  "area": null,
+  "texto": "WEB SHARD 07 em inglês e espanhol (59 páginas cada, capas por idioma)",
+  "versao": "10.478.17"
+ },
+ {
+  "data": "2026-11-12",
+  "area": "WEB SHARD 07",
+  "texto": "páginas revisadas pelo Isaias, nova página 02 (59 páginas)",
+  "versao": "10.478.16"
+ },
+ {
+  "data": "2026-11-12",
+  "area": null,
+  "texto": "WEB SHARD 06 em inglês e espanhol (59 páginas cada, capas por idioma) e título no padrão de Ilusão",
+  "versao": "10.478.15"
+ },
+ {
+  "data": "2026-11-12",
+  "area": null,
+  "texto": "Registro do R2 com as páginas do WEB SHARD 05 em inglês e espanhol",
+  "versao": "10.478.14"
+ },
+ {
+  "data": "2026-11-12",
+  "area": null,
+  "texto": "WEB SHARD 05 em inglês e espanhol (65 páginas cada, capas por idioma)",
+  "versao": "10.478.14"
+ },
+ {
+  "data": "2026-11-11",
+  "area": "Contos",
+  "texto": "Inocentes em inglês e espanhol (131 páginas cada, capas por idioma)",
+  "versao": "10.478.13"
+ },
+ {
+  "data": "2026-11-10",
+  "area": "Contos",
+  "texto": "Sonata de uma Briga em inglês e espanhol (85 páginas cada, capas por idioma)",
+  "versao": "10.478.12"
+ },
+ {
+  "data": "2026-11-10",
+  "area": "Deploy mais leve",
+  "texto": "presskit, preview privado e músicas de luta do LDI servidos pelo R2 (356→215 MB)",
+  "versao": "10.478.11"
+ },
+ {
+  "data": "2026-11-10",
+  "area": "LDI Gangues teclado",
+  "texto": "setas ↑↓ seguem a ordem do menu nos painéis (Atacar→Talento→Item→Automático)",
+  "versao": "10.478.10"
+ },
+ {
+  "data": "2026-11-10",
+  "area": "LDI Gangues teclado",
+  "texto": "luta navegável (👊 abre no Enter e é o ponto de partida, provocações navegáveis, seletor volta pro 👊)",
+  "versao": "10.478.9"
+ },
+ {
+  "data": "2026-11-10",
+  "area": "LDI Gangues teclado",
+  "texto": "seletor sempre visível (classe própria), começa na opção e não no X, dicas da rua pro teclado",
+  "versao": "10.478.8"
+ },
+ {
+  "data": "2026-11-10",
+  "area": "LDI Gangues teclado",
+  "texto": "some o bloco de controles da rua, briga auto no HUD, menu do topo navegável (M/Esc)",
+  "versao": "10.478.7"
+ },
+ {
+  "data": "2026-11-10",
+  "area": "LDI Gangues",
+  "texto": "modo teclado (pergunta mouse/teclado no PC, navegação por setas com seletor, some analógico/interagir)",
+  "versao": "10.478.6"
+ },
+ {
+  "data": "2026-11-09",
+  "area": "Webtoon",
+  "texto": "capa própria do cap 12 (10.478.5)",
+  "versao": null
+ },
+ {
+  "data": "2026-11-09",
+  "area": "Webtoon",
+  "texto": "miniaturas dos caps 10-13 e capa com largura fixa no desktop (10.478.4)",
+  "versao": null
+ },
+ {
+  "data": "2026-11-09",
+  "area": "Home desktop",
+  "texto": "hero desce abaixo do menu fixo",
+  "versao": "10.478.3"
+ },
+ {
+  "data": "2026-11-09",
+  "area": "Gangues",
+  "texto": "mapa de Marelia refeito no ChatGPT, cada bairro com a cara dele + v10.478.2/",
+  "versao": "3.121.2"
+ },
+ {
+  "data": "2026-11-09",
+  "area": "Gangues",
+  "texto": "jogo e telas por cima presos na coluna de 480px no desktop + v10.478.1/",
+  "versao": "3.121.1"
+ },
+ {
+  "data": "2026-11-09",
+  "area": "Gangues",
+  "texto": "arte oficial nos icones (itens, equipamento, talentos, trofeus, status, pinos, cartas) e cara dos 55 NPCs + v10.478.0/",
+  "versao": "3.121.0"
+ },
+ {
+  "data": "2026-11-09",
+  "area": "Gangues",
+  "texto": "chao da rua com a cara de cada bairro (pedra portuguesa no Alto, terracos no Morro, concreto na Vila e na Laje) + v10.477.1/",
+  "versao": "3.120.1"
+ },
+ {
+  "data": "2026-11-08",
+  "area": "Gangues",
+  "texto": "rua dos 7 bairros refeita no ChatGPT (chao novo + 217 telhados no lugar exato do mapa) + v10.477.0/",
+  "versao": "3.120.0"
+ },
+ {
+  "data": "2026-11-08",
+  "area": "Jogos",
+  "texto": "overlay de dado preso na coluna de 480px no desktop",
+  "versao": "10.476.2"
+ },
+ {
+  "data": "2026-11-08",
+  "area": "Gangues",
+  "texto": "Mercadao salas 1 e 2 com arte nova e colisao/brigas medidas na arte + v10.476.1/",
+  "versao": "3.119.1"
+ },
+ {
+  "data": "2026-11-08",
+  "area": "Gangues",
+  "texto": "os 73 comodos dos 7 bairros refeitos no ChatGPT com mais detalhe + v10.476.0/",
+  "versao": "3.119.0"
+ },
+ {
+  "data": "2026-11-08",
+  "area": "Painel",
+  "texto": "localhost e admin fora da contagem de visitas",
+  "versao": "10.475.2"
+ },
+ {
+  "data": "2026-11-08",
+  "area": "Gangues",
+  "texto": "animacao de ataque e dano dos 25 personagens que faltavam, sons genericos pra quem nao tem voz",
+  "versao": "10.475.0"
+ },
+ {
+  "data": "2026-11-08",
+  "area": "Gangues",
+  "texto": "cabeca e corpo dos 18 personagens que faltavam (ids 13-30), pixel art no ChatGPT",
+  "versao": "10.474.0"
+ },
+ {
+  "data": "2026-11-08",
+  "area": "Lendas",
+  "texto": "as 161 artes do Lendas refeitas no ChatGPT com fichas novas do elenco",
+  "versao": "10.473.0"
+ },
+ {
+  "data": "2026-11-07",
+  "area": "Imagens",
+  "texto": "Super Trunfo da Home com arte nova, Radio Nina no estudio em /musicas, personagens refeitos no ChatGPT, capa propria do Autor, tudo em card vertical",
+  "versao": "10.472.0"
+ },
+ {
+  "data": "2026-11-07",
+  "area": "Recomendados",
+  "texto": "Radio Nina e Super Trunfo com arte vertical de card",
+  "versao": "10.471.1"
+ },
+ {
+  "data": "2026-11-07",
+  "area": "Imagens",
+  "texto": "banners da inicial, Radio Nina, 59 capas de musica em card, artes do Lendas, Super Trunfo e proximos jogos (ChatGPT)",
+  "versao": "10.471.0"
+ },
+ {
+  "data": "2026-11-07",
+  "area": null,
+  "texto": "planos do /assinar lado a lado no desktop, perfil desce abaixo da navbar no desktop, roda do carrossel sem erro de listener passivo",
+  "versao": "10.470.3"
+ },
+ {
+  "data": "2026-11-07",
+  "area": "Home",
+  "texto": "Escolha seu destino + setas laterais no carrossel",
+  "versao": "10.470.1"
+ },
+ {
+  "data": "2026-11-07",
+  "area": "Home",
+  "texto": "inicial do celular vira Escolha seu caminho (Quadrinhos, Jogos, Historias, Musicas) + WEB SHARD vira Quadrinhos/Comics/Comics no menu",
+  "versao": "10.470.0"
+ },
+ {
+  "data": "2026-11-07",
+  "area": null,
+  "texto": "desliga tradutor automatico do navegador (lingua misturada) + botao Sair no fim do perfil",
+  "versao": "10.469.3"
+ },
+ {
+  "data": "2026-11-05",
+  "area": "WEB SHARD cap. 13",
+  "texto": "paginas 63-79 refeitas, 65 removida (81 pags)",
+  "versao": "10.469.2"
+ },
+ {
+  "data": "2026-11-05",
+  "area": null,
+  "texto": "Mandamentos 24-27 (refs numeradas, correcao, texto entre aspas) + template alinhado + calendario/lancamento",
+  "versao": "10.469.1"
+ },
+ {
+  "data": "2026-11-03",
+  "area": null,
+  "texto": "WEB SHARD cap. 13 (81 paginas, so admin) para revisao",
+  "versao": "10.468.28"
+ },
+ {
+  "data": "2026-11-02",
+  "area": null,
+  "texto": "Plano de camera por pagina no mandamento 8, template e teste",
+  "versao": "10.468.27"
+ },
+ {
+  "data": "2026-11-02",
+  "area": null,
+  "texto": "Teste de prompt do WEB SHARD contra mandamentos e template",
+  "versao": "10.468.26"
+ },
+ {
+  "data": "2026-11-02",
+  "area": null,
+  "texto": "Template de prompt de pagina do WEB SHARD",
+  "versao": "10.468.25"
+ },
+ {
+  "data": "2026-11-02",
+  "area": null,
+  "texto": "Regras criticas renomeadas para MANDAMENTOS_WEBSHARD",
+  "versao": "10.468.24"
+ },
+ {
+  "data": "2026-11-02",
+  "area": null,
+  "texto": "Mandamentos do WEB SHARD nas regras criticas",
+  "versao": "10.468.23"
+ }
+]
