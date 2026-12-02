@@ -1,6 +1,12 @@
 [
  {
   "data": "2026-12-02",
+  "area": "Home celular",
+  "texto": "redes sociais no destaque, entre os botões e as barrinhas, com o bloco de texto mais alto (LDI-38)",
+  "versao": "10.483.1"
+ },
+ {
+  "data": "2026-12-02",
   "area": "Gangues",
   "texto": "QA exploratório (boneco não anda atrás de modal, tecla presa, atalhos por trás de Opções, idioma sem remontar, Enter na rua sem foco de hover, A atrás do Mete o pé, Esc na pergunta da Multidão, Tab não sai do jogo, analógico preso) + Clube medido pela tropa com teto no chefe + bot usa o Clube pra quitar dívida",
   "versao": "10.483.1"

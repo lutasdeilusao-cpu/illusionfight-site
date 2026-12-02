@@ -1,7 +1,7 @@
 # ILLUSIONFIGHT.COM — MAPA DO SITE E DO PROJETO
 
 > Referência do estado atual do projeto para navegação humana e contexto de IA.
-> `SITE_VERSION` **10.483.1**.
+> `SITE_VERSION` **10.484.0**.
 > Última atualização: 23/10/2026.
 > Este documento descreve só o que existe hoje. Histórico de mudanças não pertence aqui.
 > Regras de trabalho, arquivos proibidos e decisões arquiteturais: `AGENTS.md`.
@@ -117,6 +117,8 @@ Componentes montados globalmente por `App.jsx`: `AnalyticsPageView`, `AfinidadeT
 | `/creators/destaques` | Destaques dos creators: o creator envia o link do conteúdo que fez (YouTube, TikTok, Instagram, X, Twitch, Kwai) e embaixo fica a vitrine pública do que o admin aprovou (migration 054) | `src/pages/creators/CreatorsDestaques.jsx` |
 | `/creator` | Redirect para `/creators` | `Navigate` em `src/App.jsx` |
 | `/admin` (`ROTA_PAINEL`) | Área do Administrador, abre em **Números**. Seções em ordem: **Números** (Visão, Agora, Sessões, Steam), **Projeto** (resumo pronto/em andamento/falta, "o que entrou nos últimos 30 dias" gerado do git log a cada build em `src/data/painel-novidades.json` por `scripts/gerar-novidades.cjs`, e cada grupo da Temporada 1 com o que não está pronto primeiro; `PainelProjeto`), **Dinheiro**, **Tarefas** (quadro simples a fazer / em progresso / em teste / feito: cada tarefa é texto + prints no bucket privado `tarefas`; em teste: Corrigido → feito, Não corrigiu → volta pra a fazer com o porquê e print novo; feito some depois de 7 dias; sem prioridade, prazo, responsável ou revisor; `PainelTarefas`, migration 064; pelo terminal: `node scripts/tarefas.cjs`) e **Mais** (Creators e Logs). Escondido, só `is_admin`, `noindex` | `src/pages/painel/Painel.jsx` |
+
+**Ver como (só conta admin):** botão "Ver como Admin / Usuário" no menu (hambúrguer) e na navbar do desktop. No modo Usuário a conta admin vê o site como conta grátis comum: `AuthContext` entrega o perfil sem admin, creator e assinatura, e `ADMIN_EMAILS` (`config/launch.js`) não reconhece ninguém. O painel `/admin`, o botão de troca e o analytics usam o admin real (`adminReal`, `ADMIN_EMAILS_REAIS`). Escolha em `localStorage['ldi-ver-como']`; trocar recarrega a página.
 
 ### 3.3 Catálogo e jogos
 
@@ -421,7 +423,7 @@ Fonte única: `src/config/version.js`. Versão atual de cada módulo.
 
 | Constante | Módulo | Versão |
 |---|---|---:|
-| `SITE_VERSION` | Site global | **10.483.1** |
+| `SITE_VERSION` | Site global | **10.484.0** |
 | `PP_VERSION` | Pesadelo Particular | 2.3.2 |
 | `LDI_VERSION` | Lendas do LDI | 3.33.1 |
 | `JACK_VERSION` | Jack Dream Beer | 5.3.3 |

@@ -10,13 +10,13 @@ import { emBeta, miniaturaCapitulo, tituloLegado } from '../../../../lib/webshar
 import HomeSectionHeading from './HomeSectionHeading'
 import CarrosselLento from '../../../../components/CarrosselLento/CarrosselLento'
 import './LatestEpisodes.css'
+import { ADMIN_EMAILS } from '../../../../config/launch'
 
 export default function LatestEpisodes() {
   const { t, locale } = useLanguage()
   const { user, perfil } = useAuth()
   const navigate = useNavigate()
   const ref = useScrollReveal()
-  const ADMIN_EMAILS = ['isaiasgamedev@gmail.com', 'gramikgames@gmail.com']
   const isAdmin = perfil?.is_admin === true || ADMIN_EMAILS.includes(user?.email || '')
 
   const thumbnailFor = ep => miniaturaCapitulo(tituloLegado(), ep, locale)

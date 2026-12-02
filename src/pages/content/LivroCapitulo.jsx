@@ -11,9 +11,9 @@ import { useTrackedSession } from '../../lib/sessionAnalytics'
 import index from '../../data/historias/lutas-de-ilusao.json'
 import { historiaPorSlug, linhaPrincipal } from '../../lib/historias/catalogo'
 import LeitorCapitulo from '../../components/Leitor/LeitorCapitulo'
+import { ADMIN_EMAILS } from '../../config/launch'
 
 const chapterLoaders = import.meta.glob('../../data/historias/lutas-de-ilusao/**/*.md', { query: '?raw', import: 'default' })
-const ADMIN_EMAILS = ['isaiasgamedev@gmail.com', 'gramikgames@gmail.com']
 
 /** Capítulo da linha principal (o livro Lutas de Ilusão) — só resolve o dado
  *  e o que é do livro (conquista do capítulo 1, evento de leitura, posição

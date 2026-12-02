@@ -3,8 +3,8 @@ import { useAuth } from '../context/AuthContext'
 import { TRIAL_ACTIVE } from '../config/trial'
 import { contoLiberado, estaDisponivel } from '../config/site'
 import { releaseDateFor, resolveAccessLevel } from '../lib/releaseAccess'
+import { ADMIN_EMAILS } from '../config/launch'
 
-const ADMIN_EMAILS = ['isaiasgamedev@gmail.com', 'gramikgames@gmail.com']
 
 /** Quem pode ler o quê em Histórias — espelho do useWebshardAcesso.
  *  Admin lê tudo; o Cap. 01 da linha principal é sempre aberto; contos

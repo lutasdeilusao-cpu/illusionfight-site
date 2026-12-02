@@ -5,11 +5,11 @@ import { useLanguage } from '../../../context/LanguageContext'
 import { useReader } from '../../../context/ReaderContext'
 import { SRGRM_VERSION, ARENATESTBED_VERSION } from '../../../config/version'
 import './Prototype.css'
+import { ADMIN_EMAILS } from '../../../config/launch'
 
 console.log(`[SRGRM] versão carregada: ${SRGRM_VERSION}`)
 console.log(`[ARENATESTBED] versão carregada: ${ARENATESTBED_VERSION}`)
 
-const ADMIN_EMAILS = ['isaiasgamedev@gmail.com', 'gramikgames@gmail.com']
 
 const PROTOTYPES = [
   {
