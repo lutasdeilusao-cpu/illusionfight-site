@@ -360,7 +360,9 @@
           "derrota": "But listen: lose the brawl and EVERY auto mode switches off. Then it's on you again."
         },
         "auto_pocao_pm": "Auto MP potion",
-        "auto_pocao_pm_desc": "Anyone set to use a talent on auto who's out of MP for it drinks an MP potion on their own turn."
+        "auto_pocao_pm_desc": "Anyone set to use a talent on auto who's out of MP for it drinks an MP potion on their own turn.",
+        "abrir_acoes": "Open fight actions",
+        "fechar_acoes": "Close fight actions"
       },
       "itens": {
         "18": "Elevator Key",
@@ -776,7 +778,8 @@
         "rodando": "Rolling...",
         "rodada_titulo": "Round · {n} hits",
         "rodada_continuar": "Continue",
-        "rodada_errou": "miss"
+        "rodada_errou": "miss",
+        "foco_dica_teclado": "Pick an enemy with the arrows and Enter so the whole crew piles on them"
       },
       "recrutar_banner": {
         "titulo": "Recruitment unlocked!",
@@ -787,7 +790,8 @@
         "interruptor": "Mob Brawl: instead of blow by blow, each round shows everyone fighting, one hit after another. This switch turns it off if you want.",
         "foco": "Tap an enemy to set the FOCUS: the whole crew piles on them until they drop. With no focus, the crew goes for whoever is closest to falling.",
         "tatica": "Tap the ORB to set the auto mode: each fighter's talent and the HP and MP potions. Same auto as a regular fight.",
-        "avancar": "Tap NEXT ROUND when you're ready. With auto on, rounds keep rolling on their own."
+        "avancar": "Tap NEXT ROUND when you're ready. With auto on, rounds keep rolling on their own.",
+        "foco_teclado": "Pick an enemy (arrows and Enter, or click) to set the FOCUS: the whole crew piles on them until they drop. With no focus, the crew goes for whoever is closest to falling."
       },
       "attr_labels": {
         "H": "Pace",

@@ -264,6 +264,8 @@ export default function GanguesActionOrb({
         onPointerCancel={onPointerUp}
         // teclado (Enter/Espaço com o 👊 selecionado): clique sem ponteiro
         onClick={e => { if (e.detail !== 0) return; if (open) fechar(); else { setOpen(true); if (soAuto) abrirAuto() } }}
+        aria-label={t(open ? 'games.gangues.orb.fechar_acoes' : 'games.gangues.orb.abrir_acoes')}
+        aria-expanded={open}
         data-nav-inicio=""
         data-nav-chama=""
       >
