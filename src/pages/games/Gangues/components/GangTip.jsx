@@ -4,6 +4,7 @@ import { useLanguage } from '../../../../context/LanguageContext'
 import { sfx } from '../../../../lib/sfx'
 import { getGanguesNpcPortrait } from '../data/ganguesNpcPortraits.js'
 import GanguesRetratoImg from './GanguesRetratoImg'
+import useGanguesTeclado from '../hooks/useGanguesTeclado'
 
 /* Dica do Nego Véio: o componente único de todo tutorial contextual.
    Overlay que pausa (o scrim bloqueia o toque no que está atrás), cartão no
@@ -14,6 +15,8 @@ export default function GangTip({ text, isLast, nextLabel, onNext, onSkip }) {
   const advance = () => { sfx.click(); onNext?.() }
   const skip = (event) => { event.stopPropagation(); sfx.click(); onSkip?.() }
 
+  // Fica na frente de tudo: Enter/Espaço/E avançam ela antes de qualquer tela de trás; Esc pula.
+  useGanguesTeclado({ enter: () => advance(), espaco: () => advance(), e: () => advance(), escape: () => { sfx.click(); onSkip?.() } }, true, 2)
   return createPortal(
     <motion.div
       className="gang-tip-overlay"

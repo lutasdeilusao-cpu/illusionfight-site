@@ -3489,7 +3489,7 @@
         "bando_titulo": "Você enfrenta ({n})",
         "bando_nivel": "NV {n}",
         "hint_andar_teclado": "Anda nas setas (ou WASD) e desce pra rua.",
-        "hint_interagir_teclado": "Chegou num ponto quente — aperta E.",
+        "hint_interagir_teclado": "Chegou num ponto quente — aperta Enter.",
         "confirma_sair_bairro": "Vazar do bairro? Aperta de novo pra sair.",
         "guia": {
           "mostrando": "Próximo:",

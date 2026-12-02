@@ -815,7 +815,7 @@ const TELAS = [
     if (cls.includes('--selected')) await click('.gang-recruit__arrow--right'); else await atual.click({ timeout: 3000 }).catch(() => {})
   }],
   ['recrutar-vaga', '.gang-new-sheet', async () => { marco('recrutando membro novo (vaga livre)'); await click('.gang-new-sheet') }],
-  ['lobby', '.gang-home-actions__play', async () => { await click('.gang-home-actions__play') }],
+  ['lobby', '.gang-lobby-brigar', async () => { await click('.gang-lobby-brigar') }],
   ['modos', '.gang-modes-card--historia', async () => { await click('.gang-modes-dif-btn--facil'); await sleep(300); await click('.gang-modes-card--historia') }],
   ['mapa-confirma', '.gang-world__pergunta-acoes', async () => { await click('.gang-world__pergunta-acoes button:not(.is-nao)') }],
   ['mapa', '.gang-world__map', async () => {

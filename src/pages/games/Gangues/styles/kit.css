@@ -56,3 +56,19 @@ html.gang-teclado .gang-cena-btn:focus, html.gang-teclado .gdlg-btn:focus, html.
 /* botão de fugir da luta: o do kit, menor e com o texto em vermelho */
 .gang-vs-bar-back { border-width: 9px !important; border-image-width: 9px !important; padding: 2px 6px !important; color: var(--gang-vermelho-550) !important; font: 800 10px var(--font-mono) !important; letter-spacing: .08em; }
 .gdlg-bubble { padding: 30px 6px 6px !important; }
+
+/* Teclado/controle: o botão que o Enter (ou o A/✕) aperta mostra o ícone num
+   cantinho — o que está em foco; sem foco, o botão principal da tela. */
+html.gang-teclado .gk-botao:focus::after, html.gang-teclado .gdlg-btn:focus::after, html.gang-teclado .gang-cena-btn:focus::after,
+html.gang-teclado body:not(:has(:focus-visible, .gk-botao:focus)) .gk-botao.is-principal::after,
+html.gang-teclado .gang-tip-next::after, html.gang-teclado .gang-dlg-next::after {
+  content: ''; position: absolute; top: -12px; right: -12px; width: 24px; height: 24px; pointer-events: none;
+  background: url('../assets/ui/prompts/kb-enter.svg') center / contain no-repeat; filter: drop-shadow(0 1px 2px #000);
+}
+html.gang-controle .gk-botao:focus::after, html.gang-controle .gdlg-btn:focus::after, html.gang-controle .gang-cena-btn:focus::after,
+html.gang-controle body:not(:has(:focus-visible, .gk-botao:focus)) .gk-botao.is-principal::after,
+html.gang-controle .gang-tip-next::after, html.gang-controle .gang-dlg-next::after { background-image: url('../assets/ui/prompts/xbox-a.svg'); }
+html.gang-controle.gang-ps .gk-botao:focus::after, html.gang-controle.gang-ps .gdlg-btn:focus::after, html.gang-controle.gang-ps .gang-cena-btn:focus::after,
+html.gang-controle.gang-ps body:not(:has(:focus-visible, .gk-botao:focus)) .gk-botao.is-principal::after,
+html.gang-controle.gang-ps .gang-tip-next::after, html.gang-controle.gang-ps .gang-dlg-next::after { background-image: url('../assets/ui/prompts/ps-cross.svg'); }
+.gang-tip-next, .gang-dlg-next, .gdlg-btn, .gang-cena-btn { position: relative; }

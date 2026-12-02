@@ -40,7 +40,7 @@ export default function GangDialog({ lines = [], speaker, sub, retrato, onFinish
     onSkip?.()
   }, [onSkip])
 
-  useGanguesTeclado({ enter: () => advance(), espaco: () => advance(), e: () => advance(), escape: () => { sfx.click(); onSkip ? onSkip() : onFinish?.() } }, lines.length > 0, 1)
+  useGanguesTeclado({ enter: () => advance(), espaco: () => advance(), e: () => advance(), escape: () => { sfx.click(); onSkip ? onSkip() : onFinish?.() } }, lines.length > 0, 2)
 
   if (!lines.length) return null
 
