@@ -1,119 +1,60 @@
 /* ══════════════════════════════════════════════════════════════
-   MAPA DE MARÉLIA — redesign completo (pedido do Isaias, 15/09/2026,
-   com print ainda 100% no visual tecnico cyan/teal antigo: "faça tudo
-   que tem que ser feito"). Parede oficial no lugar do painel flat cyan,
-   Permanent Marker no titulo/nome do territorio/CTA, corte irregular
-   (--corte) no lugar do chanfro de canto unico em toda caixa. A cor por
-   território (--regiao-cor, dado de ganguesTerritorios.js) continua
-   viva — não é resíduo, é o sistema de identificação visual de cada
-   bairro — só o MATERIAL por trás dela (fundo/forma) que virou o mesmo
-   da identidade nova.
+   MAPA DE MARÉLIA — base em styles/tela-kit.css (fundo, topo, título).
+   A ilustração fica por baixo e as regiões do SVG por cima, cada uma na
+   cor do território (--regiao-cor, dado de ganguesTerritorios.js).
+   Tocar numa região abre a pergunta "entrar?" no painel do kit, embaixo.
    ══════════════════════════════════════════════════════════════ */
-.gang-world { align-self:stretch; min-height:100%; overflow-y:auto; padding:14px 0 34px; color:var(--text-primary); }
-.gang-world__top { display:flex; align-items:center; justify-content:space-between; padding:0 14px 12px; }
-.gang-world__top>button {
-  min-height:34px; padding:0 11px; border:1px solid color-mix(in srgb, var(--if-amber) 40%, transparent);
-  background:var(--gang-madeira-900); color:var(--gang-creme); font:800 .6rem var(--font-mono); letter-spacing:.08em; text-transform:uppercase;
-}
-.gang-world__top>span { display:grid; text-align:right; color:var(--text-secondary); font:700 .5rem var(--font-mono); letter-spacing:.08em; text-transform:uppercase; text-shadow:0 1px 3px rgba(0,0,0,.9); }
-.gang-world__top b { color:var(--if-amber); font:900 1.1rem var(--font-display); text-shadow:0 1px 3px rgba(0,0,0,.9); }
+.gang-world { gap: 8px; }
+.gang-world__top .gang-tela__voltar, .gang-world__top .gang-tela__chip { font-size: .62rem; letter-spacing: .06em; }
+.gang-world__top .gang-tela__chip .gang-icone { width: 22px; height: 22px; }
+.gang-world__dominio { display: grid; text-align: center; font: 700 .5rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gang-creme); text-shadow: 0 1px 3px rgba(0, 0, 0, .9); }
+.gang-world__dominio b { font: 900 1.2rem var(--font-display); color: var(--if-amber); }
+.gang-world .gang-tela__titulo { font-size: 1.35rem; }
 
-/* "Céu + skyline" por trás do mapa — cenário próprio (não é resíduo:
-   representa a cidade à noite), só retintado da paleta cyan/violeta
-   técnica pra o mesmo âmbar/vermelho-tijolo do resto do jogo. */
-.gang-world__city {
-  position:relative; min-height:500px; display:flex; align-items:center; justify-content:center; overflow:hidden;
-  border-block:1px solid color-mix(in srgb, var(--if-amber) 20%, transparent);
-  background:
-    linear-gradient(180deg, rgba(10,5,2,.7), transparent 34%),
-    radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--if-amber) 12%, transparent), transparent 55%),
-    var(--gang-madeira-925);
-}
-.gang-world__city::after { content:''; position:absolute; inset:0; pointer-events:none; background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.04) 4px); opacity:.3; }
-.gang-world__sky { position:absolute; inset:20px 0 auto; height:120px; display:flex; align-items:flex-end; gap:4px; opacity:.28; }
-.gang-world__sky i { flex:1; height:45%; border:1px solid color-mix(in srgb, var(--if-amber) 45%, transparent); border-bottom:0; background:repeating-linear-gradient(90deg,transparent 0 12px,rgba(255,174,50,.08) 13px 15px); transform:skewY(-7deg); }
-.gang-world__sky i:nth-child(2){height:78%}.gang-world__sky i:nth-child(3){height:100%}.gang-world__sky i:nth-child(4){height:66%}.gang-world__sky i:nth-child(5){height:86%}
-/* Compacto de propósito: cabe título + painel + mapa numa tela só, sem
-   scroll, num celular comum — antes eram 3 blocos generosos que só cabiam
-   com rolagem. */
-.gang-world__title { position:relative; z-index:2; padding:6px 18px 4px; text-align:center; }
-.gang-world__title h1 { margin:0 0 2px; color:var(--gang-creme); font:400 clamp(1.8rem, calc(11 * var(--app-vw) / 100), 2.6rem)/1 'Permanent Marker', cursive; text-shadow:0 3px 0 rgba(0,0,0,.6), 0 0 30px color-mix(in srgb, var(--if-amber) 40%, transparent); }
-.gang-world__title p { margin:0; color:var(--gang-papel-200); font:600 .6rem var(--font-mono); text-shadow:0 1px 3px rgba(0,0,0,.9); }
-/* Mapa político — regiões desenhadas no SVG (poly/cor de cada território),
-   rótulos numerados sobrepostos via posição percentual (pos.top/left). Cada
-   território é um bairro de Marelia, tipo zona de uma cidade de verdade. */
-.gang-world__map { position:relative; z-index:3; aspect-ratio:100/150; width:min(100% - 16px, 440px); max-height:100%; }
-.gang-world__arte { position:absolute; inset:0; width:100%; height:100%; display:block; image-rendering:pixelated; pointer-events:none; user-select:none; }
-.gang-world__svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
-.gang-world__region {
-  fill:transparent;
-  stroke:color-mix(in srgb, var(--regiao-cor) 55%, transparent);
-  stroke-width:0.6; cursor:pointer; transition:fill .2s, stroke-width .2s, filter .2s;
-}
-.gang-world__region--aberto { fill:color-mix(in srgb, var(--regiao-cor) 10%, transparent); stroke-dasharray:2 1.4; animation:gang-region-pulse 1.6s ease-in-out infinite; }
-.gang-world__region--dominado { fill:color-mix(in srgb, var(--regiao-cor) 18%, transparent); stroke-width:0.9; }
-/* Trancado: só opacidade/dessaturação via color-mix — nada de
-   filter:grayscale (apagava a identidade nova e voltava a ficar
-   indistinguível do visual técnico de antes, mesmo bug já corrigido
-   nos cards de modo). */
-.gang-world__region--trancado { fill:color-mix(in srgb, var(--gang-madeira-950) 62%, transparent); stroke:color-mix(in srgb, var(--if-amber) 15%, transparent); }
-.gang-world__region.is-selected { stroke-width:1.4; }
-@keyframes gang-region-pulse { 50% { fill:color-mix(in srgb, var(--regiao-cor) 28%, transparent); } }
+.gang-world__city { position: relative; flex: 1 1 auto; display: flex; align-items: flex-end; justify-content: center; }
+.gang-world__map { position: relative; aspect-ratio: 100 / 150; width: min(100%, 440px); border-radius: 6px; overflow: hidden; box-shadow: 0 10px 30px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 255, 255, .08); }
+.gang-world__arte { position: absolute; inset: 0; width: 100%; height: 100%; display: block; image-rendering: pixelated; pointer-events: none; user-select: none; }
+.gang-world__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.gang-world__region { fill: transparent; stroke: color-mix(in srgb, var(--regiao-cor) 55%, transparent); stroke-width: .6; cursor: pointer; transition: fill .2s, stroke-width .2s; }
+.gang-world__region--aberto { fill: color-mix(in srgb, var(--regiao-cor) 10%, transparent); stroke-dasharray: 2 1.4; animation: gang-region-pulse 1.6s ease-in-out infinite; }
+.gang-world__region--dominado { fill: color-mix(in srgb, var(--regiao-cor) 18%, transparent); stroke-width: .9; }
+.gang-world__region--trancado { fill: rgba(2, 5, 7, .55); stroke: rgba(255, 255, 255, .12); }
+.gang-world__region.is-selected { stroke-width: 1.4; }
+@keyframes gang-region-pulse { 50% { fill: color-mix(in srgb, var(--regiao-cor) 28%, transparent); } }
+
+/* Rótulo do bairro: plaquinha escura com a cor do território na borda. */
 .gang-world__region-label {
-  --corte: polygon(0 4%, 10% 0, 90% 1%, 100% 5%, 98% 92%, 90% 100%, 10% 99%, 0 90%);
-  position:absolute; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center;
-  gap:2px; padding:6px 8px; min-width:64px;
-  border:1px solid color-mix(in srgb, var(--regiao-cor) 55%, var(--if-amber) 15%);
-  background:linear-gradient(155deg, color-mix(in srgb, var(--regiao-cor) 22%, var(--gang-madeira-900)), var(--gang-madeira-950));
-  color:var(--text-primary);
-  clip-path:var(--corte); pointer-events:auto;
+  position: absolute; transform: translate(-50%, -50%); min-width: 66px; min-height: 44px; padding: 5px 8px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  border: 1px solid color-mix(in srgb, var(--regiao-cor) 70%, transparent); border-radius: 6px;
+  background: rgba(2, 5, 7, .78); color: var(--gang-branco); box-shadow: 0 4px 12px rgba(0, 0, 0, .6); cursor: pointer;
 }
-.gang-world__region-label b { font:900 .68rem var(--font-mono); color:color-mix(in srgb, var(--regiao-cor) 85%, var(--gang-branco)); letter-spacing:.08em; }
-.gang-world__region-label span { font:700 .6rem var(--font-display); letter-spacing:.02em; text-transform:uppercase; text-align:center; line-height:1.2; text-shadow:0 1px 2px rgba(0,0,0,.7); }
-.gang-world__region-label--trancado { opacity:.55; }
-.gang-world__region-label--dominado { border-color:color-mix(in srgb, var(--regiao-cor) 80%, var(--gang-branco)); }
-.gang-world__region-label.is-selected { box-shadow:0 0 0 1px color-mix(in srgb, var(--regiao-cor) 70%, var(--gang-branco)), 0 6px 18px -8px var(--regiao-cor); }
-.gang-world__region-label-flag { color:color-mix(in srgb, var(--regiao-cor) 85%, var(--gang-branco)); font-size:.62rem; }
-.gang-world__region-label-lock { font-size:.6rem; }
-.gang-world__intel-progress { display:flex; align-items:center; gap:8px; margin-bottom:10px; color:var(--text-secondary); font:700 .52rem var(--font-mono); }
-.gang-world__intel-progress progress { flex:1; height:3px; appearance:none; border:0; background:rgba(0,0,0,.4); }
-.gang-world__intel-progress progress::-webkit-progress-bar{background:rgba(0,0,0,.4)}.gang-world__intel-progress progress::-webkit-progress-value{background:var(--if-amber)}.gang-world__intel-progress progress::-moz-progress-bar{background:var(--if-amber)}
-@media (prefers-reduced-motion:reduce){.gang-world__region--aberto{animation:none}}
-.gang-world__intel {
-  --corte: polygon(0 3%, 6% 0, 94% 1%, 100% 5%, 99% 90%, 95% 100%, 5% 99%, 0 93%);
-  margin:4px 14px 0; padding:10px 12px;
-  border:1px solid color-mix(in srgb, var(--if-amber) 25%, transparent); border-left:4px solid var(--if-amber);
-  background:linear-gradient(155deg, var(--gang-madeira-800), var(--gang-madeira-925) 55%, var(--gang-madeira-950));
-  clip-path:var(--corte);
-}
-.gang-world__intel>span { color:var(--if-amber); font:800 .5rem var(--font-mono); letter-spacing:.12em; text-transform:uppercase; }
-.gang-world__intel h2 { margin:4px 0; color:var(--gang-papel); font:400 1.5rem/1 'Permanent Marker', cursive; text-shadow:0 2px 0 rgba(0,0,0,.6); }
-.gang-world__intel p { margin:0 0 8px; color:var(--text-secondary); font-size:.68rem; line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-.gang-world__intel button { width:100%; min-height:38px; border:1px solid var(--if-amber); background:var(--if-amber); color:var(--gang-madeira-900); font:400 .95rem/1 'Permanent Marker', cursive; }
-.gang-world__intel button:disabled { border-color:color-mix(in srgb, var(--if-amber) 25%, transparent); background:transparent; color:var(--text-secondary); }
-.gang-world__intel button b { margin-left:8px; }
-/* zuera do modo fácil no último bairro — texto inteiro, vermelho */
-.gang-world__intel--facil { border-left-color:var(--gang-vermelho-450); }
-.gang-world__intel--facil>span { color:var(--gang-vermelho-300); }
-.gang-world__intel--facil p { -webkit-line-clamp:unset; display:block; color:#e7cfcf; font-size:.72rem; line-height:1.5; }
-.gang-world__intel--facil button { border-color:var(--gang-vermelho-450); background:var(--gang-vermelho-450); color:var(--gang-madeira-900); }
+.gang-world__region-label b { font: 900 .66rem var(--font-mono); letter-spacing: .08em; color: color-mix(in srgb, var(--regiao-cor) 85%, var(--gang-branco)); }
+.gang-world__region-label span { font: 800 .6rem/1.15 var(--font-display); letter-spacing: .03em; text-transform: uppercase; text-align: center; }
+.gang-world__region-label--trancado { opacity: .6; }
+.gang-world__region-label.is-selected { border-color: var(--if-amber); box-shadow: 0 0 0 2px color-mix(in srgb, var(--if-amber) 45%, transparent), 0 4px 12px rgba(0, 0, 0, .6); }
+.gang-world__region-label-flag { font-size: .62rem; font-style: normal; color: color-mix(in srgb, var(--regiao-cor) 85%, var(--gang-branco)); }
+.gang-world__region-label-lock { font-size: .6rem; font-style: normal; }
+@media (prefers-reduced-motion: reduce) { .gang-world__region--aberto { animation: none; } }
 
-/* botão "Gangue" no topo do mapa — leva ao lobby (elenco + time de batalha) */
-.gang-world__top > button.gang-world__top-gang {
-  min-height: 30px; padding: 0 10px; border: 1px solid color-mix(in srgb, var(--if-amber) 45%, transparent);
-  background: var(--gang-madeira-900); color: var(--if-amber);
-  font: 800 .55rem var(--font-mono); letter-spacing: .06em; text-transform: uppercase;
-}
-
-/* Pergunta "entrar no território?" — cartão no meio da coluna; tocar fora cancela. */
+/* Pergunta "entrar no território?" — painel do kit na metade de baixo; tocar fora cancela. */
 .gang-world__pergunta-bg {
-  position:fixed; inset:0 var(--gang-gutter); z-index:210; display:flex; align-items:center; justify-content:center;
-  padding:16px; background:rgba(0,0,0,.55); overscroll-behavior:none; touch-action:none;
+  position: fixed; inset: 0 var(--gang-gutter); z-index: 210; display: flex; align-items: flex-end; justify-content: center;
+  padding: 12px 10px max(16px, calc(env(safe-area-inset-bottom, 0px) + 12px)); background: rgba(2, 5, 7, .55); overscroll-behavior: none; touch-action: none;
 }
-.gang-world__pergunta { box-sizing:border-box; width:100%; max-width:420px; margin:0; animation:gang-pergunta-sobe .18s ease-out; }
-.gang-world__pergunta p { -webkit-line-clamp:4; }
-.gang-world__pergunta-txt { display:block; margin:2px 0 10px; color:var(--gang-creme); font:400 1.05rem/1.1 'Permanent Marker', cursive; text-align:center; }
-.gang-world__pergunta-acoes { display:flex; gap:8px; }
-.gang-world__pergunta-acoes button { flex:1; min-height:48px; }
-.gang-world__pergunta-acoes button.is-nao { border-color:color-mix(in srgb, var(--if-amber) 40%, transparent); background:transparent; color:var(--gang-creme); }
-@keyframes gang-pergunta-sobe { from { transform:scale(.94); opacity:0; } }
+.gang-world__pergunta { box-sizing: border-box; width: 100%; max-width: 460px; margin: 0; padding: 2px 2px 0; animation: gang-pergunta-sobe .18s ease-out; }
+.gang-world__pergunta h2 { margin: 4px 0 6px; font: 800 1.5rem/1.05 var(--font-display); letter-spacing: .05em; text-transform: uppercase; color: var(--gang-branco); }
+.gang-world__pergunta p { margin: 0 0 10px; font: 500 .76rem/1.45 var(--font-body); color: var(--gang-creme); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.gang-world__progresso { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font: 700 .6rem var(--font-mono); color: var(--gang-creme); }
+.gang-world__progresso progress { flex: 1; height: 6px; appearance: none; border: 0; border-radius: 3px; overflow: hidden; background: rgba(0, 0, 0, .5); }
+.gang-world__progresso progress::-webkit-progress-bar { background: rgba(0, 0, 0, .5); }
+.gang-world__progresso progress::-webkit-progress-value { background: var(--if-amber); }
+.gang-world__progresso progress::-moz-progress-bar { background: var(--if-amber); }
+.gang-world__pergunta-txt { display: block; margin: 0 0 8px; text-align: center; font: 800 .95rem var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--gang-branco); }
+.gang-world__pergunta-acoes { display: flex; gap: 8px; }
+.gang-world__pergunta-acoes button { flex: 1; min-height: 56px; font: 800 .78rem var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+.gang-world__pergunta .gk-botao.is-principal { border-image-source: url('../assets/ui/botao-foco.webp'); color: var(--if-amber); }
+/* zuera do modo fácil no último bairro — texto inteiro, rótulo em vermelho */
+.gang-world__pergunta--facil .gang-tela__rotulo { color: var(--gang-vermelho-300); }
+.gang-world__pergunta--facil p { -webkit-line-clamp: unset; display: block; }
+@keyframes gang-pergunta-sobe { from { transform: translateY(16px); opacity: 0; } }

@@ -70,10 +70,6 @@
       },
       "party_size_atual": "Pandilla actual: {n}/{max}",
       "critico": "CRÍTICO",
-      "derrota": "SE PUDRIÓ",
-      "derrota_sub": "El que cae y se levanta es el que manda de verdad después.",
-      "vitoria": "SOMOS BANDA",
-      "vitoria_sub": "Le entraste a las trompadas a <strong>{name}</strong> y demostraste que tienes aguante.",
       "report": {
         "enemy_thinking": "EL GIL ESTÁ TRAMANDO ALGO",
         "enemy_strategy": "Mirando ese último golpe y armando la próxima jugada...",
@@ -320,7 +316,6 @@
         "beta_liberado": "Beta: 3 espacios liberados para todos. Después del beta: Free 1 · Ancestral 2 · Primordial 3."
       },
       "carregando": "cargando...",
-      "btn_proximo": "siguiente →",
       "btn_voltar": "← volver",
       "btn_fugir": "RAJAR",
       "btn_sair": "SALIR",
@@ -328,8 +323,6 @@
       "ficha_dossie": "Expediente del miembro",
       "ficha_xp_disponivel": "{n} XP disponible para evolución",
       "ficha_ap_label": "PA",
-      "card_dano": "daño",
-      "card_escudo": "la guardia aguantó",
       "combat_specials": {
         "normal_attack": "Ataque normal",
         "cost_pm": "{n} PM",
@@ -342,7 +335,6 @@
         "sair_confirm_texto": "¿Quieres salir de esta pelea y volver al menú? No recibes ninguna recompensa por huir.",
         "sair_confirm_cancelar": "Seguir peleando",
         "sair_confirm_confirmar": "Salir al menú",
-        "provocar": "Provocar",
         "sem_custo": "sin costo",
         "sem_poderes": "Este luchador no tiene talentos activos equipados. Equípalos en la progresión de la ficha."
       },
@@ -4349,32 +4341,6 @@
           ]
         }
       },
-      "trash_talk_player": [
-        "¿a eso le llamas pelea? mi abuelo pega más fuerte dormido",
-        "vuelve a tu calle, chico",
-        "adiós y buen viaje",
-        "vuelve cuando tengas nivel, novato",
-        "tu banda entera junta no me toca",
-        "ese punto no es tuyo. nunca lo fue",
-        "pelear contigo es perder tiempo que podría estar tomando barrios",
-        "¿estoy en modo fácil o tú eres así?",
-        "deja de temblar y pelea bien",
-        "ese golpe fue gratis. el próximo te cuesta",
-        "¿con quién entrenas, con un poste?",
-        "escupe el diente y levántate",
-        "eso fue solo el aviso",
-        "¿tu banda te mandó solo hasta aquí? valiente",
-        "deja de correr y encara",
-        "¿ya está? pensé que darías trabajo",
-        "¿fue el lag o tu reflejo es así de malo?",
-        "tu HP cae más rápido que tu fama en el barrio",
-        "hasta la rata de pista pega mejor",
-        "siéntate. el vuelto ya viene",
-        "¿viniste por mi punto con ESA mano?",
-        "anota ese golpe. va a caer de nuevo",
-        "todo el barrio va a saber que te pegaron hoy",
-        "cae con estilo al menos"
-      ],
       "beat": {
         "derrotado": "DERROTADO"
       },

@@ -9,54 +9,38 @@ import { GANGUES_TERRITORIOS } from '../data/ganguesTerritorios.js'
 import { contarTerritoriosDominados, getGanguesSaveSlotLimit, GANGUES_SAVE_SLOTS_BETA_LIBERADO } from '../data/ganguesLoadout.js'
 import { sfx } from '../../../../lib/sfx'
 import GanguesOpcoes from '../components/GanguesOpcoes'
+import GanguesIcone from '../components/GanguesIcone'
 import useGanguesTeclado from '../hooks/useGanguesTeclado'
 import logoPt from '../assets/logos/logo-pt.png'
 import logoEn from '../assets/logos/logo-en.png'
 import logoEs from '../assets/logos/logo-es.png'
 import somImpacto from '../assets/sons/saves-impact.mp3'
 import somTijolo from '../assets/sons/saves-tijolo.mp3'
-import './GanguesStory.css' // .gang-lobby-quit (botão de sair) mora lá
+import iconeGangue from '../assets/ui/icone-gangue.webp'
+import iconeMapa from '../assets/ui/icone-mapa.webp'
+import iconeSair from '../assets/ui/icone-sair.webp'
+import iconeOpcoes from '../assets/ui/icone-opcoes.webp'
+import '../styles/tela-kit.css'
 import './GanguesSaveSelect.css'
 
 /* ══════════════════════════════════════════════════════════════
-   SUAS GANGUES — a PRIMEIRA tela que uma conta logada vê ao entrar
-   no jogo (antes do lobby). Uma conta pode ter várias gangues (saves)
-   em paralelo, cada uma com seu próprio nome, elenco e progresso no
-   mapa. Também é daqui que se apaga uma gangue.
+   SUAS GANGUES — primeira tela de uma conta logada (antes do lobby). Uma
+   conta pode ter várias gangues (saves), cada uma com nome, elenco e
+   progresso próprios; também é daqui que se apaga uma gangue.
 
-   5ª reconstrução (pedido do Isaias, 14/09/2026, ajuste fino depois de
-   aprovar a 4ª): "parabéns, tá muito melhor" — só pediu mais fôlego:
-   mais tijolo caindo, animação mais longa, SOM de cada batida ("tu tu
-   tu") e um "buraco" de estado vazio que não parecesse mais uma bolha
-   preta solta sem nada a ver com a parede. Sequência final, 100%
-   CSS-timed (constantes abaixo espelham os keyframes do CSS — mudar um
-   lado sem o outro desincroniza):
+   Entrada com impacto, 100% no CSS (as constantes abaixo espelham os
+   keyframes de GanguesSaveSelect.css — mudar um lado sem o outro
+   desincroniza):
+     t=0-1020ms → tijolos caem e se encaixam, com batidas de som (TIJOLO_KNOCK_MS)
+     t=1400ms   → a logo bate: flash + tremor + estilhaços + som de impacto
+     depois     → painel de chapa (kit) com a lista de gangues
 
-     t=0-1020ms  → ~18 tijolos caem de cima em posições/atrasos variados
-                   e se encaixam na parede (nth-child, sem inline style),
-                   com uma cadência de batidas sonoras (TIJOLO_KNOCK_MS)
-     t=980-1400  → a logo cai de cima (já visível, não escondida) e
-                   acelera até bater na posição final
-     t=1400ms    → IMPACTO: flash + tremor de tela + estilhaços de
-                   tijolo voando pra todo lado a partir do centro + SOM
-                   de verdade (mp3 baixado de banco de efeitos royalty-
-                   free via curl — nunca os bips sintetizados do
-                   sfx.js), tudo disparado no mesmo instante
-     t~1600ms    → tagline + corpo da tela entram (Framer Motion, delay
-                   deslocado por IMPACT_MS pra nunca competir com o
-                   impacto)
-
-   Fonte de rua: 'Permanent Marker' (Google Fonts, já carregada no
-   index.html) na tagline e no CTA — nenhuma fonte nova de peso pro
-   bundle (só CSS, carregamento único do documento). O "boxing glove"
-   genérico já tinha saído; o CTA de fundar a 1ª gangue tem um desenho
-   próprio "spray-paint" (halo de neblina de tinta + respingos), e o
-   "buraco" do estado vazio agora tem borda quebrada/irregular (tijolo
-   estilhaçado de verdade), não mais uma bolha preta lisa.
+   Layout no kit novo (styles/kit.css): fundo da tela de título, logo no
+   alto, painel `.gk-painel` com as gangues e os botões `.gk-botao` de
+   ação na metade de baixo.
    ══════════════════════════════════════════════════════════════ */
 
 const LOGOS = { pt: logoPt, en: logoEn, es: logoEs }
-const CORES_CARD = ['amber', 'teal', 'violet']
 // Retimado (pedido do Isaias, 14/09/2026, ajuste fino: "mais tijolo caindo
 // no começo e pra durar mais tempo essa animação") — precisa bater com a
 // duração da animação da logo em GanguesSaveSelect.css (gang-saves-queda)
@@ -190,98 +174,93 @@ export default function GanguesSaveSelect({ onNavigate }) {
   // tocaria depois do round-trip de rede, tarde demais pra sentir o
   // impacto. Só o CORPO (cards/CTA) espera o carregamento de verdade.
   return (
-    <main className="gang-lobby gang-saves">
-      <button type="button" className="gang-opcoes-abrir" onClick={() => { sfx.select?.(); setOpcoes(true) }}>⚙ {t('games.gangues.opcoes.titulo')}</button>
+    <main className="gang-tela gang-saves">
+      <header className="gang-tela__topo gang-saves__barra">
+        <button type="button" className="gk-botao gang-tela__chip" onClick={() => { sfx.select?.(); setOpcoes(true) }}>
+          <GanguesIcone arte={iconeOpcoes} emoji="⚙" />{t('games.gangues.opcoes.titulo')}
+        </button>
+      </header>
       {opcoes && <GanguesOpcoes t={t} onFechar={() => setOpcoes(false)} />}
       <span className="gang-saves__flash" aria-hidden="true" />
-      {/* Parede se montando — ~18 tijolos caindo, espalhados, ANTES da
-          logo cair (pedido do Isaias: "mais tijolo caindo, e pra durar
-          mais tempo essa animação"). */}
       <span className="gang-saves__tijolos" aria-hidden="true">
         <i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i />
       </span>
-      {/* Estilhaços do impacto — a logo bate na parede e os pedaços voam
-          pra todo lado (dispara junto com o flash/tremor, ver IMPACT_MS). */}
       <span className="gang-saves__estilhacos" aria-hidden="true">
         <i /><i /><i /><i /><i /><i /><i /><i />
       </span>
 
       <section className="gang-saves__hero gang-saves__hero--treme">
-        <span className="gang-saves__embers" aria-hidden="true"><i /><i /><i /><i /><i /><i /></span>
         <img className="gang-saves__logo gang-saves__logo--porrada" src={LOGOS[locale] || logoPt} alt="LDI Gangues" />
-        <motion.p className="gang-saves__tagline" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: s(80), duration: .35 }}>
-          {t('games.gangues.saves.subtitulo')}
-        </motion.p>
       </section>
 
-      <div className="gang-saves__body">
+      {/* Painel de chapa do kit: título + lista (ou vazio) + vagas. A ação
+          principal (fundar) e o Sair ficam embaixo, no alcance do polegar. */}
+      <motion.section className="gk-painel gang-saves__painel" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: s(80), duration: .35 }}>
+        <header className="gang-saves__topo">
+          <h1><GanguesIcone arte={iconeGangue} emoji="👊" />{t('games.gangues.saves.titulo')}</h1>
+          <p>{t('games.gangues.saves.subtitulo')}</p>
+        </header>
         {loading ? (
-          <motion.p className="gang-saves__loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: s(150) }}>
-            {t('games.gangues.saves.carregando')}
-          </motion.p>
+          <p className="gang-saves__aviso">{t('games.gangues.saves.carregando')}</p>
         ) : savesNomeados.length === 0 ? (
-          <motion.div className="gang-saves__buraco" initial={{ opacity: 0, scale: .85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: s(150), type: 'spring', stiffness: 210, damping: 20 }}>
-            <span className="gang-saves__buraco-estilhaco" aria-hidden="true"><i /><i /><i /><i /><i /><i /><i /><i /></span>
-            <p>{t('games.gangues.saves.sem_saves')}</p>
-            <motion.button className="gang-saves__spray gang-saves__spray--primary" disabled={Boolean(abrindo)} onClick={criar} whileTap={{ scale: .96 }}>
-              <span className="gang-saves__spray-halo" aria-hidden="true" />
-              <strong>{abrindo === 'novo' ? t('games.gangues.carregando') : t('games.gangues.saves.nova_gangue')}</strong>
-            </motion.button>
-          </motion.div>
+          <p className="gang-saves__aviso">{t('games.gangues.saves.sem_saves')}</p>
         ) : (
-          <>
-            <div className="gang-saves__lista">
-              <AnimatePresence>
-                {savesNomeados.map((save, index) => {
-                  const dominados = contarTerritoriosDominados(save.story_progress)
-                  const cor = CORES_CARD[index % CORES_CARD.length]
-                  return (
-                    <motion.div
-                      key={save.id} className={`gang-saves__card-shell gang-saves__card-shell--${cor}`}
-                      initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: .94 }}
-                      transition={{ delay: s(150) + index * 0.08, type: 'spring', stiffness: 230, damping: 22 }}
+          <ul className="gang-saves__lista">
+            <AnimatePresence>
+              {savesNomeados.map((save, index) => {
+                const dominados = contarTerritoriosDominados(save.story_progress)
+                return (
+                  <motion.li
+                    key={save.id} className="gang-saves__item"
+                    initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: .94 }}
+                    transition={{ delay: s(150) + index * 0.08, type: 'spring', stiffness: 230, damping: 22 }}
+                  >
+                    <button className="gk-botao gang-saves__card" disabled={Boolean(abrindo)} onClick={() => abrir(save.id)}>
+                      <span className="gang-saves__card-index">{t('games.gangues.saves.slot', { n: index + 1 })}</span>
+                      <strong className="gang-saves__card-nome">{save.gang_name || t('games.gangues.saves.sem_nome')}</strong>
+                      <span className="gang-saves__card-meta">
+                        <span><GanguesIcone arte={iconeMapa} emoji="🗺" />{t('games.gangues.saves.territorios', { n: dominados })}</span>
+                        <span>{formatarData(save.atualizada_em)}</span>
+                      </span>
+                      <span className="gang-saves__card-cta">{abrindo === save.id ? t('games.gangues.carregando') : t('games.gangues.saves.abrir')} <b aria-hidden="true">›</b></span>
+                    </button>
+                    <button
+                      className="gk-botao gang-saves__card-delete" disabled={Boolean(abrindo)} onClick={(event) => excluir(event, save)}
+                      aria-label={t('games.gangues.saves.excluir')}
                     >
-                      <button
-                        className="gang-saves__card-delete" disabled={Boolean(abrindo)} onClick={(event) => excluir(event, save)}
-                        aria-label={t('games.gangues.saves.excluir')}
-                      >
-                        {excluindo === save.id ? '…' : '🗑'}
-                      </button>
-                      <button className="gang-saves__card" disabled={Boolean(abrindo)} onClick={() => abrir(save.id)}>
-                        <span className="gang-saves__card-index">{t('games.gangues.saves.slot', { n: index + 1 })}</span>
-                        <strong className="gang-saves__card-nome">{save.gang_name || t('games.gangues.saves.sem_nome')}</strong>
-                        <span className="gang-saves__card-meta">
-                          <span>🗺 {t('games.gangues.saves.territorios', { n: dominados })}</span>
-                          <span>🕓 {formatarData(save.atualizada_em)}</span>
-                        </span>
-                        <span className="gang-saves__card-cta">{abrindo === save.id ? t('games.gangues.carregando') : t('games.gangues.saves.abrir')} <b>→</b></span>
-                      </button>
-                    </motion.div>
-                  )
-                })}
-              </AnimatePresence>
-            </div>
-
-            {podeCriar ? (
-              <motion.button
-                className="gang-saves__spray gang-saves__spray--ghost" disabled={Boolean(abrindo)} onClick={criar} whileTap={{ scale: .96 }}
-                initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: s(150) + savesNomeados.length * 0.08 + .08 }}
-              >
-                <span className="gang-saves__spray-halo" aria-hidden="true" />
-                <strong>{abrindo === 'novo' ? t('games.gangues.carregando') : t('games.gangues.saves.nova_gangue')}</strong>
-              </motion.button>
-            ) : (
-              <p className="gang-saves__limite">{t('games.gangues.saves.limite_atingido', { n: limite })}</p>
-            )}
-            <p className="gang-saves__vagas">
-              {t('games.gangues.saves.vagas', { usadas: savesNomeados.length, total: limite })}
-              {GANGUES_SAVE_SLOTS_BETA_LIBERADO && <small>{t('games.gangues.saves.beta_liberado')}</small>}
-            </p>
-          </>
+                      {excluindo === save.id ? '…' : '🗑'}
+                    </button>
+                  </motion.li>
+                )
+              })}
+            </AnimatePresence>
+          </ul>
         )}
-      </div>
+        {!loading && (
+          <p className="gang-saves__vagas">
+            {t('games.gangues.saves.vagas', { usadas: savesNomeados.length, total: limite })}
+            {GANGUES_SAVE_SLOTS_BETA_LIBERADO && <small>{t('games.gangues.saves.beta_liberado')}</small>}
+          </p>
+        )}
+      </motion.section>
 
-      <button className="gang-lobby-quit" onClick={() => navigate('/games')}>{t('games.gangues.sair_do_jogo')}</button>
+      {/* `gang-saves__spray--primary` no estado vazio: é o seletor que o bot
+          de QA (docs/Games/Gangues/BOT_QA_PISTA.md) usa pra fundar. */}
+      <footer className="gang-saves__acoes">
+        {!loading && (podeCriar ? (
+          <button
+            className={`gk-botao is-principal gang-saves__nova${savesNomeados.length === 0 ? ' gang-saves__spray--primary' : ''}`}
+            disabled={Boolean(abrindo)} onClick={criar}
+          >
+            {abrindo === 'novo' ? t('games.gangues.carregando') : t('games.gangues.saves.nova_gangue')}
+          </button>
+        ) : (
+          <p className="gang-saves__limite">{t('games.gangues.saves.limite_atingido', { n: limite })}</p>
+        ))}
+        <button className="gk-botao gang-saves__sair" onClick={() => navigate('/games')}>
+          <GanguesIcone arte={iconeSair} emoji="←" />{t('games.gangues.sair_do_jogo')}
+        </button>
+      </footer>
     </main>
   )
 }

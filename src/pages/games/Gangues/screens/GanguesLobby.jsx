@@ -15,7 +15,12 @@ import logoPt from '../assets/logos/logo-pt.png'
 import logoEn from '../assets/logos/logo-en.png'
 import logoEs from '../assets/logos/logo-es.png'
 import GanguesRetratoImg from '../components/GanguesRetratoImg'
-import GanguesVoltarBtn from '../components/GanguesVoltarBtn'
+import GanguesIcone from '../components/GanguesIcone'
+import iconeOpcoes from '../assets/ui/icone-opcoes.webp'
+import iconeMapa from '../assets/ui/icone-mapa.webp'
+import iconeGangue from '../assets/ui/icone-gangue.webp'
+import iconeCaderno from '../assets/ui/icone-caderno.webp'
+import iconeBriga from '../assets/ui/icone-briga.webp'
 import GanguesEscalacao, { GanguesEscalacaoTutorial } from '../components/GanguesEscalacao'
 
 const LOGOS = { pt: logoPt, en: logoEn, es: logoEs }
@@ -34,8 +39,8 @@ function lutadoresComPoderPraEquipar(party) {
     })
     .map(member => member.sheet_name)
 }
+import '../styles/tela-kit.css'
 import './GanguesLobby.css'
-import './GanguesStory.css' // .gang-lobby-mapa mora lá
 import GanguesOpcoes from '../components/GanguesOpcoes'
 import useGanguesTeclado from '../hooks/useGanguesTeclado'
 import './GanguesProgressionFlow.css'
@@ -146,59 +151,43 @@ export default function GanguesLobby({ onNavigate }) {
 
   if (loading) return <main className="gang-lobby"><div className="gang-lobby-empty">{t('games.gangues.carregando')}</div></main>
 
-  // Primeira coisa ao entrar: batizar a gangue. É o nome que reverbera.
-  // `onSair` — o mesmo destino do botão de sair do onboarding logo depois
-  // (save-select se tiver save, catálogo se for guest); sem isso essa tela
-  // não tinha NENHUMA saída visível (pedido do Isaias, 14/09/2026).
+  // Primeira coisa ao entrar: batizar a gangue. `onSair` leva pro mesmo
+  // destino do Voltar do lobby (seletor de saves ou catálogo, se convidado).
   if (!store.gangName) return <GanguesNaming onDone={() => {}} onSair={() => store._saveId ? onNavigate('save-select') : navigate('/games')} />
   if (renomeando) return <GanguesNaming modoEdicao onDone={() => setRenomeando(false)} />
 
-  return (
-    <main className={`gang-lobby gang-brickwall-bg${roster.length === 0 ? ' gang-lobby--vazio' : ''}`}>
-      {/* Voltar SEMPRE no topo, sempre com a mesma cara — pedido do Isaias,
-          19/09/2026 (prints com o botão ora embaixo do painel, ora "Sair"
-          num lugar e "Voltar" noutro): "o UI UX deve sempre comunicar a
-          mesma coisa, se ficar essa bagunça ninguém entende nada". Sem
-          "Sair" separado aqui — pra quem tem conta, volta pro seletor de
-          gangues; guest (sem seletor, o lobby É o começo dele) sai direto
-          pro catálogo do site. Mesmo botão, mesmo lugar, os dois casos. */}
-      <GanguesVoltarBtn
-        onClick={() => store._saveId ? onNavigate('save-select') : navigate('/games')}
-        className="gang-lobby-voltar"
-      />
-      <button type="button" className="gang-opcoes-abrir" onClick={() => { sfx.select?.(); setOpcoes(true) }}>⚙ {t('games.gangues.opcoes.titulo')}</button>
-      {opcoes && <GanguesOpcoes t={t} onFechar={() => setOpcoes(false)} />}
-      {roster.length > 0 && <header className="gang-lobby-hero gang-lobby-hero--compact">
-        {store._saveId && <button className="gang-lobby-mapa" onClick={() => { sfx.select?.(); onNavigate('story') }}>← {t('games.gangues.story.voltar_mapa')}</button>}
-        <h1 className="gang-lobby-nome">{store.gangName}</h1>
-        <button className="gang-lobby-rename" onClick={() => setRenomeando(true)}>✎ {t('games.gangues.naming.renomear')}</button>
-      </header>
-      }
+  const sair = () => store._saveId ? onNavigate('save-select') : navigate('/games')
 
-      {/* Onboarding só quando o elenco está VAZIO. Com 1 ficha, o jogador
-          continua vendo a lista pra poder excluir também a última — nunca
-          é empurrado pra criação por ter deletado alguém. */}
+  return (
+    <main className={`gang-tela gang-lobby-tela${roster.length === 0 ? ' gang-lobby-tela--vazio' : ''}`}>
+      {/* Voltar sempre no topo: com conta volta pro seletor de gangues, convidado sai pro catálogo. */}
+      <header className="gang-tela__topo">
+        <button type="button" className="gk-botao gang-tela__voltar" onClick={sair}>{t('games.gangues.btn_voltar')}</button>
+        <button type="button" className="gk-botao gang-tela__chip" onClick={() => { sfx.select?.(); setOpcoes(true) }}>
+          <GanguesIcone arte={iconeOpcoes} emoji="⚙" />{t('games.gangues.opcoes.titulo')}
+        </button>
+      </header>
+      {opcoes && <GanguesOpcoes t={t} onFechar={() => setOpcoes(false)} />}
+
+      {/* Convite só com o elenco VAZIO. Com 1 ficha o jogador continua na
+          lista (pode excluir até a última sem ser empurrado pra criação). */}
       {roster.length === 0 ? (
-        <section className="gang-onboarding-panel gang-onboarding-panel--solo">
-          <div className="gang-onboarding-panel__cartaz">
-            <span className="gang-onboarding-panel__fita gang-onboarding-panel__fita--esq" aria-hidden="true" />
-            <span className="gang-onboarding-panel__fita gang-onboarding-panel__fita--dir" aria-hidden="true" />
-            <img className="gang-onboarding-panel__logo" src={LOGOS[locale] || logoPt} alt="LDI Gangues" />
-            <h2>{t('games.gangues.recruitment.assemble')}</h2>
-            <p>{t('games.gangues.recruitment.lobby_pitch')}</p>
-            <div className="gang-onboarding-panel__slots" aria-hidden="true"><i>?</i><span>+</span><i>?</i></div>
-            <button className="gang-onboarding-spray" onClick={startRecruitment}>
-              <span className="gang-onboarding-spray-halo" aria-hidden="true" />
-              <strong>{t('games.gangues.recruitment.enter')}</strong>
-            </button>
-          </div>
+        <section className="gang-lobby-convite gk-painel">
+          <img className="gang-lobby-convite__logo" src={LOGOS[locale] || logoPt} alt="LDI Gangues" />
+          <h2>{t('games.gangues.recruitment.assemble')}</h2>
+          <p>{t('games.gangues.recruitment.lobby_pitch')}</p>
+          <div className="gang-lobby-convite__slots" aria-hidden="true"><i>?</i><span>+</span><i>?</i></div>
+          <button type="button" className="gk-botao is-principal gang-lobby-convite__entrar" onClick={startRecruitment}>{t('games.gangues.recruitment.enter')}</button>
         </section>
       ) : (
         <>
-          <button className="gang-home-actions__play gang-home-actions__play--top" onClick={tentarBatalha}>{t('games.gangues.modes.abrir')} <b>→</b></button>
-          <button className="gang-lobby-album" onClick={() => { sfx.select?.(); onNavigate('album') }}>
-            {t('games.gangues.album.titulo')} <b>{(store.storyProgress.__album || []).length}/{GANGUES_ALBUM_TOTAL}</b>
-          </button>
+          <div className="gang-lobby-cabeca">
+            <h1 className="gang-lobby-cabeca__nome">{store.gangName}</h1>
+            <div className="gang-lobby-cabeca__links">
+              {store._saveId && <button type="button" className="gk-botao gang-lobby-link" onClick={() => { sfx.select?.(); onNavigate('story') }}><GanguesIcone arte={iconeMapa} emoji="🗺" />{t('games.gangues.story.voltar_mapa')}</button>}
+              <button type="button" className="gk-botao gang-lobby-link" onClick={() => setRenomeando(true)}>✎ {t('games.gangues.naming.renomear')}</button>
+            </div>
+          </div>
 
           <RosterCarousel
             roster={roster}
@@ -215,11 +204,25 @@ export default function GanguesLobby({ onNavigate }) {
             t={t}
           />
 
-          <button type="button" className="gang-escalacao-abrir" onClick={() => { sfx.click(); setEscalacao(true) }}>
-            <span>{t('games.gangues.escalacao.botao')}</span>
-            <b>{party.length}/{partyLimit}</b>
-          </button>
-          {avisoParty && <p className="gang-err">{avisoParty}</p>}
+          {/* Ações na metade de baixo, ao alcance do dedão. */}
+          <div className="gang-lobby-acoes">
+            {avisoParty && <p className="gang-err">{avisoParty}</p>}
+            <div className="gang-lobby-acoes__par">
+              <button type="button" className="gk-botao gang-escalacao-abrir gang-lobby-acao" onClick={() => { sfx.click(); setEscalacao(true) }}>
+                <GanguesIcone arte={iconeGangue} emoji="👥" />
+                <span>{t('games.gangues.escalacao.botao')}</span>
+                <b>{party.length}/{partyLimit}</b>
+              </button>
+              <button type="button" className="gk-botao gang-lobby-acao" onClick={() => { sfx.select?.(); onNavigate('album') }}>
+                <GanguesIcone arte={iconeCaderno} emoji="📓" />
+                <span>{t('games.gangues.album.titulo')}</span>
+                <b>{(store.storyProgress.__album || []).length}/{GANGUES_ALBUM_TOTAL}</b>
+              </button>
+            </div>
+            <button type="button" className="gk-botao is-principal gang-lobby-brigar" onClick={tentarBatalha}>
+              <GanguesIcone arte={iconeBriga} emoji="⚔" />{t('games.gangues.modes.abrir')}
+            </button>
+          </div>
         </>
       )}
       {escalacao && <GanguesEscalacao t={t} onFechar={() => setEscalacao(false)} />}
@@ -259,10 +262,10 @@ function RosterCarousel({ roster, party, partyLimit, rosterLimit, rosterIndex, s
 
   return (
     <section className="gang-roster-carousel">
-      <div className="gang-lobby-section-label gang-lobby-section-label--row"><span>{t('games.gangues.party.roster')}</span><span>{roster.length}/{rosterLimit}</span></div>
+      <div className="gang-roster-carousel__rotulo"><span className="gang-tela__rotulo">{t('games.gangues.party.roster')}</span><span>{roster.length}/{rosterLimit}</span></div>
 
       <div className="gang-recruit__stage">
-        {roster.length > 1 && <button className="gang-recruit__arrow gang-recruit__arrow--left" onClick={() => move(-1)}>‹</button>}
+        {roster.length > 1 && <button className="gk-botao gang-recruit__arrow gang-recruit__arrow--left" onClick={() => move(-1)}>‹</button>}
         <div className="gang-recruit__slides">
           {slides.map(({ member, position }) => {
             const selected = party.some(item => item.id === member.id)
@@ -338,14 +341,14 @@ function RosterCarousel({ roster, party, partyLimit, rosterLimit, rosterIndex, s
             )
           })}
         </div>
-        {roster.length > 1 && <button className="gang-recruit__arrow gang-recruit__arrow--right" onClick={() => move(1)}>›</button>}
+        {roster.length > 1 && <button className="gk-botao gang-recruit__arrow gang-recruit__arrow--right" onClick={() => move(1)}>›</button>}
       </div>
 
       {roster.length > 1 && <div className="gang-recruit__dots">
         {roster.map((member, index) => <button key={member.id} className={index === rosterIndex ? 'is-active' : ''} onClick={() => setRosterIndex(index)} />)}
       </div>}
 
-      {roster.length < rosterLimit && <button className="gang-new-sheet" onClick={startRecruitment}><span className="gang-new-sheet-icon">+</span>{t('games.gangues.recruitment.title')}</button>}
+      {roster.length < rosterLimit && <button type="button" className="gk-botao gang-roster-carousel__recrutar" onClick={startRecruitment}><b>+</b>{t('games.gangues.recruitment.title')}</button>}
     </section>
   )
 }

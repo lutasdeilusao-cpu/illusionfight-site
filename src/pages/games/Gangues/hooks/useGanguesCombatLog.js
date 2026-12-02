@@ -8,7 +8,7 @@
 // Extraído de GanguesCombat.jsx (PLANO_REFATORACAO_ARQUIVOS_GRANDES_GANGUES_2026-09-11.md §6).
 import { useEffect, useRef } from 'react'
 import { sfx } from '../../../../lib/sfx'
-import { fighterName, pickTrash, transformarEvento } from '../engine/ganguesCombatPresentation.js'
+import { fighterName, transformarEvento } from '../engine/ganguesCombatPresentation.js'
 
 export default function useGanguesCombatLog({
   modoMultidaoAtivo, machine, t, eventosBrutosRef, setLog,
@@ -17,7 +17,6 @@ export default function useGanguesCombatLog({
   const processedEvents = useRef(0)
   // Inimigos que já soltaram a fala de "tô caindo" (enemy_near_death) — uma
   // vez por corpo, quando cruza ~1/3 do PV.
-  const nearDeathFalou = useRef(new Set())
 
   useEffect(() => {
     if (modoMultidaoAtivo) return
@@ -81,16 +80,6 @@ export default function useGanguesCombatLog({
     setLog(prev => {
       let next = prev
       for (const event of newEvents) next = [...next, ...transformarEvento(t, event, machine.combatants)]
-      // Fala de "tô caindo": inimigo abaixo de ~1/3 do PV, ainda vivo, que
-      // ainda não falou. Segue o mesmo contexto do trash-talk do encontro.
-      for (const c of machine.combatants) {
-        if (c.side !== 'enemy' || c.pv <= 0 || nearDeathFalou.current.has(c.key)) continue
-        if (c.pv / (c.pvMax || 1) > 0.34) continue
-        nearDeathFalou.current.add(c.key)
-        if (Math.random() > 0.8) continue
-        const line = pickTrash(t, c, 'enemy_near_death')
-        if (line) next = [...next, { id: `nd-${c.key}-${Date.now()}`, kind: 'trash', sender: fighterName(t, c), text: line }]
-      }
       return next
     })
   }, [machine.events, machine.combatants, t, modoMultidaoAtivo])

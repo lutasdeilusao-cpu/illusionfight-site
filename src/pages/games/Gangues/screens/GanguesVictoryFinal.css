@@ -1,0 +1,22 @@
+/* Fim da campanha: título sobre a Pista à noite, o texto numa chapa
+   rebitada que rola e os botões do kit presos embaixo. */
+.gang-fim {
+  position: fixed; inset: 0 var(--app-gutter); z-index: 30;
+  display: flex; flex-direction: column; gap: 10px;
+  padding: calc(var(--guest-notice-h, 0px) + var(--radio-nina-top-h, 0px) + 20px) 12px max(14px, calc(env(safe-area-inset-bottom, 0px) + 10px));
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, .45), rgba(0, 0, 0, .85) 45%, rgba(0, 0, 0, .92)),
+    var(--gang-breu) url('../assets/ui/titulo-fundo.webp') center / cover no-repeat;
+  color: var(--gang-branco);
+  overflow: hidden;
+}
+.gang-fim__topo { flex: 0 0 auto; display: grid; justify-items: center; gap: 6px; text-align: center; }
+.gang-fim__topo .gang-report-code { color: var(--if-violet); }
+.gang-fim__topo h1 { margin: 0; font: 800 1.9rem/1.05 var(--font-display); letter-spacing: .04em; text-transform: uppercase; text-shadow: 0 4px 14px var(--gang-preto); }
+.gang-fim__texto { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 12px; padding: 4px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.gang-fim__texto::-webkit-scrollbar { display: none; }
+.gang-fim__texto p { margin: 0; font: 500 .9rem/1.55 var(--font-body); color: var(--text-secondary); }
+.gang-fim__texto p:last-child { font-weight: 700; color: var(--gang-branco); }
+.gang-fim__acoes { flex: 0 0 auto; display: flex; flex-direction: column; gap: 8px; }
+.gang-fim__acoes button { min-height: 54px; font: 800 .86rem var(--font-display); letter-spacing: .12em; text-transform: uppercase; }
+.gang-fim__principal.gk-botao { border-image-source: url('../assets/ui/botao-foco.webp'); color: var(--if-amber); }

@@ -167,10 +167,11 @@
 .gang-cena-tutorial,.gang-cena-gatelock { position:absolute;z-index:26;left:50%;transform:translateX(-50%);width:max-content;max-width:86%;padding:8px 12px;text-align:center;background:#071014e8;border:1px solid var(--terr-cor);font:700 .62rem var(--font-mono); }.gang-cena-tutorial{bottom:14px}.gang-cena-gatelock{top:calc(max(12px, env(safe-area-inset-top, 0px) + 8px) + 74px);border-color:#87434a;color:#ffc1c1}
 /* Controles de toque POR CIMA do mapa (sem faixa embaixo): analógico flutuante
    na metade esquerda de baixo (nasce onde o polegar toca), botões à direita. */
-.gang-world-controls { position:absolute;z-index:27;left:0;right:0;bottom:0;height:42%;pointer-events:none; }
-.gang-world-stick-zona { position:absolute;left:0;bottom:0;width:55%;height:100%;pointer-events:auto;touch-action:none; }
+/* o analógico nasce onde o dedo toca, em qualquer ponto da tela, e some ao soltar */
+.gang-world-controls { position:absolute;z-index:27;inset:0;pointer-events:none; }
+.gang-world-stick-zona { position:absolute;inset:0;pointer-events:auto;touch-action:none; }
 .gang-world-botoes { position:absolute;right:16px;bottom:max(18px,env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:14px; }
-.gang-world-stick { --jx:0px;--jy:0px;position:absolute;left:30%;top:62%;transform:translate(-50%,-50%);width:112px;height:112px;border-radius:50%;border:2px solid #59707788;background:radial-gradient(circle,#18262b66 0 34%,#09111555 36% 100%);opacity:.35;transition:opacity .15s;pointer-events:none; }.gang-world-stick.is-ativo{opacity:1}.gang-world-stick i{position:absolute;z-index:2;left:50%;top:50%;width:48px;height:48px;border-radius:50%;transform:translate(calc(-50% + var(--jx)),calc(-50% + var(--jy)));background:linear-gradient(145deg,#2d464e,#101b1f);border:2px solid var(--terr-cor);box-shadow:0 5px 14px var(--gang-preto);transition:transform .04s}
+.gang-world-stick { --jx:0px;--jy:0px;position:absolute;left:30%;top:62%;transform:translate(-50%,-50%);width:112px;height:112px;border-radius:50%;border:2px solid #59707788;background:radial-gradient(circle,#18262b66 0 34%,#09111555 36% 100%);opacity:0;transition:opacity .1s;pointer-events:none; }.gang-world-stick.is-ativo{opacity:1}.gang-world-stick i{position:absolute;z-index:2;left:50%;top:50%;width:48px;height:48px;border-radius:50%;transform:translate(calc(-50% + var(--jx)),calc(-50% + var(--jy)));background:linear-gradient(145deg,#2d464e,#101b1f);border:2px solid var(--terr-cor);box-shadow:0 5px 14px var(--gang-preto);transition:transform .04s}
 .gang-world-interagir { pointer-events:auto;width:98px;height:98px;border-radius:50%;border:2px solid var(--terr-cor);background:radial-gradient(circle,#12363a,#071114);color:var(--gang-branco);box-shadow:0 0 22px rgba(0,220,255,.16),inset 0 0 18px var(--gang-preto);display:grid;place-content:center;gap:3px; }.gang-world-interagir b{font:900 .72rem var(--font-display)}.gang-world-interagir span{font:700 .45rem var(--font-mono);color:var(--terr-cor)}.gang-world-interagir:disabled{opacity:.2;filter:grayscale(1)}
 @media(max-height:700px){.gang-cena-worldpage{min-height:540px}.gang-world-stick{width:92px;height:92px}.gang-world-interagir{width:82px;height:82px}.gang-cena-tutorial{bottom:14px}}
 @media(prefers-reduced-motion:reduce){.gang-cena-world{transition:none}.gang-world-player>span,.gang-world-npc>span,.gang-world-npc-farm-tag,.gang-world-npc.is-perto>span,.gang-world-npc.is-nav.is-perto>span,.gang-world-npc.mov-anda>span,.gang-world-npc-passo img,.gang-world-npc-passo{animation:none}}
@@ -243,7 +244,7 @@
 .gang-guia-nome b { font-size: 18px; }
 .gang-guia-nome i { font-size: 10px; font-style: normal; opacity: .55; }
 .gang-guia-dica {
-  position: absolute; right: 12px; top: calc(env(safe-area-inset-top, 0px) + 140px); z-index: 25;
+  position: absolute; right: 12px; top: calc(env(safe-area-inset-top, 0px) + 140px); z-index: 29;
   padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .35);
   background: rgba(10, 8, 6, .6); color: rgba(255, 255, 255, .85); font-size: 12px; cursor: pointer;
 }

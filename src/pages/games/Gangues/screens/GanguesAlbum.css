@@ -1,193 +1,135 @@
-/* Álbum de Marélia — colecionável de inimigos. Mobile-only, herda a coluna
-   #root; nada de max-width nem media query de viewport aqui. */
-
-/* .gang-page (pai) é height:100dvh + overflow:hidden — a Coleção rola POR DENTRO
-   dela, senão a lista de inimigos estoura pra fora e o jogador não consegue
-   descer nem voltar pro topo (o botão VOLTAR some junto). */
+/* Coleção — mesmo kit da tela de título: fundo da Pista escurecido, a lista
+   dentro de uma chapa rebitada (.gk-painel) e as seções + Voltar embaixo.
+   A tela ocupa a altura do .gang-page e só a chapa rola. */
 .gang-album {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 0 14px 40px;
-  color: var(--text-primary);
-  background: var(--bg-primary);
+  gap: 8px;
   height: 100%;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
+  padding: 14px 10px max(12px, calc(env(safe-area-inset-bottom, 0px) + 8px));
+  color: var(--gang-branco);
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, .55), rgba(0, 0, 0, .78) 40%, rgba(0, 0, 0, .9)),
+    var(--gang-breu) url('../assets/ui/titulo-fundo.webp') center / cover no-repeat;
+  overflow: hidden;
 }
 
 .gang-album__top {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 0 8px;
-  margin-bottom: 2px;
-  background: linear-gradient(var(--bg-primary) 78%, transparent);
-}
-
-.gang-album__count {
-  font: 800 0.9rem var(--font-mono);
-  letter-spacing: 0.05em;
-  color: var(--text-secondary);
-}
-.gang-album__count b { color: var(--if-amber); font-size: 1.15rem; }
-
-.gang-album__title { display: flex; flex-direction: column; gap: 4px; }
-.gang-album__title h1 {
-  margin: 0;
-  font: 800 1.4rem/1.05 var(--font-title);
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-}
-.gang-album__title p {
-  margin: 0;
-  font-size: 0.82rem;
-  color: var(--text-secondary);
-}
-
-/* Abas por cargo — quebram em linha pra as 6 aparecerem de uma vez no mobile. */
-.gang-album__tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding-bottom: 4px;
-}
-
-.gang-album__tab {
   flex: 0 0 auto;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--text-primary, #e9e9ec);
-  font: 800 0.68rem var(--font-mono);
-  letter-spacing: 0.06em;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 2px 12px;
+  padding: 0 6px;
+}
+.gang-album__top h1 {
+  margin: 0;
+  font: 800 1.6rem/1 var(--font-display);
+  letter-spacing: .06em;
   text-transform: uppercase;
-  padding: 8px 13px;
-  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%);
+  text-shadow: 0 3px 10px var(--gang-preto);
 }
-.gang-album__tab.is-active {
-  border-color: var(--if-amber);
-  background: var(--if-amber);
-  color: var(--bg-primary);
+.gang-album__top p {
+  grid-column: 1 / -1;
+  margin: 0;
+  font: 600 .74rem/1.35 var(--font-body);
+  color: var(--text-secondary);
 }
+.gang-album__count {
+  font: 800 .8rem var(--font-mono);
+  color: var(--text-secondary);
+}
+.gang-album__count b { font-size: 1.15rem; color: var(--if-amber); }
+
+/* A chapa que rola: a borda 9-slice fica parada, o conteúdo desliza dentro. */
+.gang-album__rolagem {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 2px 4px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.gang-album__rolagem::-webkit-scrollbar { display: none; }
+
+/* Cargos da Banca: fichas pequenas em linha, a ativa acende em âmbar. */
+.gang-album__tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.gang-album__tab {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--if-hair-strong);
+  background: rgba(0, 0, 0, .35);
+  color: var(--text-secondary);
+  font: 800 .64rem var(--font-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.gang-album__tab.is-active { border-color: var(--if-amber); color: var(--if-amber); background: var(--if-amber-16); }
 
 .gang-album__aba-count {
-  margin: 0;
-  font: 800 0.68rem var(--font-mono);
-  letter-spacing: 0.08em;
-  color: var(--text-muted, var(--text-secondary));
+  margin: 4px 0 0;
+  font: 800 .62rem var(--font-mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--if-teal);
 }
 
-.gang-album__grid {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
+/* Lista: linhas separadas por um fio, sem caixa em volta de cada uma. */
+.gang-album__grid { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .gang-album__card {
   display: flex;
-  gap: 10px;
-  padding: 10px;
-  border: 1px solid var(--if-hair);
-  background: var(--if-panel-flat);
-  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+  gap: 12px;
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--if-hair);
 }
-
-.gang-album__card--locked { opacity: 0.55; }
+.gang-album__card:last-child { border-bottom: 0; }
+.gang-album__card--locked { opacity: .5; }
 
 .gang-album__portrait {
-  flex: 0 0 40px;
-  width: 40px;
-  height: 40px;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
   display: grid;
   place-items: center;
-  border: 1px solid var(--border-color);
-  font: 800 1.1rem var(--font-title);
+  border: 2px solid var(--if-hair-strong);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .45);
+  font: 800 1.1rem var(--font-display);
   text-transform: uppercase;
   color: var(--if-amber);
-  background: var(--bg-primary);
-}
-.gang-album__card--locked .gang-album__portrait { color: var(--text-muted, var(--text-secondary)); }
-.gang-album__portrait--foto {
-  padding: 0;
   overflow: hidden;
-  border-radius: 50%;
 }
-.gang-album__portrait--foto img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
+.gang-album__card--locked .gang-album__portrait { color: var(--text-secondary); border-style: dashed; }
+.gang-album__portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gang-album__portrait--foto { border-color: var(--if-amber); }
+.gang-album__card--carta .gang-album__portrait--foto { border-color: var(--if-violet); }
 
-.gang-album__body {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
-}
-.gang-album__body strong {
-  font: 800 0.92rem var(--font-title);
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-}
-.gang-album__body small {
-  font: 700 0.66rem var(--font-mono);
-  letter-spacing: 0.04em;
-  color: var(--text-secondary);
-  text-transform: uppercase;
-}
-.gang-album__body em {
-  font-style: normal;
-  font-size: 0.78rem;
-  color: var(--text-secondary);
-  line-height: 1.25;
-}
-
-.gang-album__stats {
-  display: flex;
-  gap: 8px;
-  margin: 2px 0 1px;
-}
-.gang-album__stats span {
-  font: 800 0.78rem var(--font-mono);
-  color: var(--text-primary);
-}
-.gang-album__stats i {
-  font-style: normal;
-  color: var(--text-secondary);
-  margin-right: 3px;
-  font-size: 0.66rem;
-}
-
-/* Abas de seção da Coleção (Inimigos / Itens / Cartas) — acima das abas de cargo. */
-.gang-album__secoes {
-  display: flex;
-  gap: 6px;
-}
-.gang-album__secao {
-  flex: 1 1 0;
-  border: 1px solid var(--border-color);
-  background: transparent;
-  color: var(--text-secondary);
-  font: 800 0.7rem var(--font-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 9px 6px;
-  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
-}
-.gang-album__secao.is-active {
-  border-color: var(--if-teal);
-  background: var(--if-teal);
-  color: var(--bg-primary);
-}
-
-.gang-album__card--carta { border-color: color-mix(in srgb, var(--if-violet) 55%, transparent); }
+.gang-album__body { flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.gang-album__body strong { font: 800 .9rem var(--font-display); letter-spacing: .04em; text-transform: uppercase; }
+.gang-album__body small { font: 700 .6rem var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-secondary); }
+.gang-album__body em { font: 500 .76rem/1.35 var(--font-body); font-style: normal; color: var(--text-secondary); }
 .gang-album__card--carta .gang-album__body strong { color: var(--if-violet); }
+
+.gang-album__stats { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 2px 0; }
+.gang-album__stats span { font: 800 .76rem var(--font-mono); }
+.gang-album__stats i { margin-right: 3px; font-size: .6rem; font-style: normal; color: var(--if-teal); }
+
+/* Rodapé fixo: as 4 seções numa fileira e o Voltar logo abaixo. */
+.gang-album__rodape { flex: 0 0 auto; display: flex; flex-direction: column; gap: 6px; }
+.gang-album__secoes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.gang-album__secao.gk-botao {
+  min-height: 48px;
+  padding: 0;
+  border-width: 10px;
+  border-image-width: 10px;
+  font: 800 .6rem var(--font-mono);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.gang-album__secao.is-active { border-image-source: url('../assets/ui/botao-foco.webp'); color: var(--if-amber); }
+.gang-album__voltar { min-height: 54px; font: 800 .86rem var(--font-display); letter-spacing: .12em; text-transform: uppercase; }

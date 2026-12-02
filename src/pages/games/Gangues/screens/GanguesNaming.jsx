@@ -4,30 +4,25 @@ import { useLanguage } from '../../../../context/LanguageContext'
 import { useGanguesStore } from '../store/useGanguesStore'
 import { sfx } from '../../../../lib/sfx'
 import GangDialog from '../components/GangDialog'
-import GanguesVoltarBtn from '../components/GanguesVoltarBtn'
 import GanguesOpcoes from '../components/GanguesOpcoes'
 import useGanguesTeclado from '../hooks/useGanguesTeclado'
 import { getGanguesNpcPortrait } from '../data/ganguesNpcPortraits.js'
 import logoPt from '../assets/logos/logo-pt.png'
 import logoEn from '../assets/logos/logo-en.png'
 import logoEs from '../assets/logos/logo-es.png'
-import './GanguesModes.css'
-import './GanguesStory.css' // .gang-story-head (moldura do header do Voltar) mora lá
+import GanguesIcone from '../components/GanguesIcone'
+import iconeGangue from '../assets/ui/icone-gangue.webp'
+import iconeOpcoes from '../assets/ui/icone-opcoes.webp'
+import './GanguesModes.css' // base do .gang-naming-campo
+import '../styles/tela-kit.css'
 import './GanguesNaming.css'
 
 /* ══════════════════════════════════════════════════════════════
-   BATIZAR A GANGUE — primeira coisa ao entrar no jogo.
-   Os personagens importam, mas é o nome da gangue que reverbera:
-   é ele que os inimigos vão falar, é ele que domina Marelia.
-
-   Reconstruída de verdade (pedido do Isaias, 14/09/2026 — a 1ª tentativa
-   só trocou o fundo da página e deixou o painel inteiro intocado: caixa
-   de logo em texto, moldura âmbar genérica, botão padrão — "reaproveitando
-   tudo de antes", rejeitada com razão). Agora usa a MESMA identidade das
-   outras telas novas: logo oficial (PNG por idioma, como em
-   GanguesSaveSelect), painel de cartaz rasgado/colado na parede (cantos
-   de fita, borda irregular), título em fonte de pichação, e o CTA no
-   mesmo desenho "spray-paint" (halo de neblina de tinta) do resto do jogo.
+   BATIZAR A GANGUE — primeira coisa ao entrar no jogo. É o nome da
+   gangue que os inimigos vão falar e que domina Marélia.
+   Kit novo (styles/kit.css): fundo da tela de título, Voltar no alto,
+   logo, painel `.gk-painel` com o campo e o botão `.gk-botao` de fundar
+   na metade de baixo.
    ══════════════════════════════════════════════════════════════ */
 
 const LOGOS = { pt: logoPt, en: logoEn, es: logoEs }
@@ -52,7 +47,7 @@ export default function GanguesNaming({ onDone, modoEdicao = false, onSair }) {
   }
 
   return (
-    <main className="gang-lobby gang-modes gang-naming gang-brickwall-bg">
+    <main className="gang-tela gang-naming">
       <AnimatePresence>
         {intro && (
           <GangDialog
@@ -66,45 +61,29 @@ export default function GanguesNaming({ onDone, modoEdicao = false, onSair }) {
         )}
       </AnimatePresence>
 
-      {/* `intro` esconde o pôster de propósito, não só visualmente por trás
-          do diálogo — o GangDialog é um overlay que depende do CSS (fixed +
-          z-index) já ter carregado pra "tapar" o que tá embaixo. Numa
-          conexão ruim (reportado pelo Isaias, 15/09/2026, num evento com
-          wifi ruim) o CSS pode demorar mais que o React pra chegar, e aí o
-          pôster (com o input/botão de fundar já clicável) aparecia
-          empilhado junto do diálogo — bug estrutural, não só de rede: não
-          tem porquê o formulário existir no DOM enquanto o diálogo não
-          fechou. */}
+      {/* O formulário só existe depois do diálogo: se o CSS do overlay
+          chegar atrasado, o campo/botão não ficam clicáveis por trás dele. */}
       {!intro && (<>
-        {!modoEdicao && <button type="button" className="gang-opcoes-abrir" onClick={() => { sfx.select?.(); setOpcoes(true) }}>⚙ {t('games.gangues.opcoes.titulo')}</button>}
+        <header className="gang-tela__topo">
+          {(modoEdicao || onSair) && <button type="button" className="gk-botao gang-tela__voltar" onClick={modoEdicao ? onDone : onSair}>{t('games.gangues.btn_voltar')}</button>}
+          {!modoEdicao && (
+            <button type="button" className="gk-botao gang-tela__chip gang-naming__opcoes" onClick={() => { sfx.select?.(); setOpcoes(true) }}>
+              <GanguesIcone arte={iconeOpcoes} emoji="⚙" />{t('games.gangues.opcoes.titulo')}
+            </button>
+          )}
+        </header>
         {opcoes && <GanguesOpcoes t={t} onFechar={() => setOpcoes(false)} />}
-        {modoEdicao && (
-          <header className="gang-story-head">
-            <GanguesVoltarBtn onClick={onDone} />
-          </header>
-        )}
-        {/* Voltar SEMPRE acima do painel, sempre a mesma cara (pedido do
-            Isaias, 19/09/2026: "tira esse sair, e coloca o voltar mas
-            coloca acima do painel... o UI UX deve sempre comunicar a
-            mesma coisa"). Antes era um "SAIR" vermelho, embaixo do
-            cartaz — trocado pelo Voltar padrão, mesmo destino de antes
-            (onSair: save-select pra quem tem conta, catálogo pra guest). */}
-        {!modoEdicao && onSair && (
-          <header className="gang-story-head">
-            <GanguesVoltarBtn onClick={onSair} />
-          </header>
-        )}
 
-        <motion.div className="gang-naming-poster" initial={{ opacity: 0, y: 22, rotate: -1.5 }} animate={{ opacity: 1, y: 0, rotate: -1.5 }} transition={{ type: 'spring', stiffness: 200, damping: 20 }}>
-          <span className="gang-naming-poster__fita gang-naming-poster__fita--esq" aria-hidden="true" />
-          <span className="gang-naming-poster__fita gang-naming-poster__fita--dir" aria-hidden="true" />
-          <img className="gang-naming-poster__logo" src={LOGOS[locale] || logoPt} alt="LDI Gangues" />
-          <h1 className="gang-naming-poster__titulo">
+        <img className="gang-naming__logo" src={LOGOS[locale] || logoPt} alt="LDI Gangues" />
+
+        <motion.section className="gk-painel gang-naming__painel" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ type: 'spring', stiffness: 200, damping: 22 }}>
+          <h1 className="gang-naming__titulo">
+            <GanguesIcone arte={iconeGangue} emoji="👊" />
             {modoEdicao ? t('games.gangues.naming.titulo_editar') : t('games.gangues.naming.titulo')}
           </h1>
-          <p className="gang-naming-poster__pitch">{t('games.gangues.naming.poster_pitch')}</p>
+          <p className="gang-naming__pitch">{t('games.gangues.naming.poster_pitch')}</p>
 
-          <motion.div className="gang-naming-campo" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
+          <div className="gang-naming-campo">
             <label htmlFor="gang-nome-input">{t('games.gangues.naming.label')}</label>
             <input
               id="gang-nome-input"
@@ -117,13 +96,13 @@ export default function GanguesNaming({ onDone, modoEdicao = false, onSair }) {
               onKeyDown={e => { if (e.key === 'Enter') confirmar() }}
             />
             <span className="gang-naming-contador">{limpo.length}/28</span>
-          </motion.div>
+          </div>
+        </motion.section>
 
-          <button className="gang-naming-spray" disabled={!valido} onClick={confirmar}>
-            <span className="gang-naming-spray-halo" aria-hidden="true" />
-            <strong>{modoEdicao ? t('games.gangues.naming.salvar') : t('games.gangues.naming.fundar')}</strong>
-          </button>
-        </motion.div>
+        {/* `gang-naming-spray` é o seletor do bot de QA (BOT_QA_PISTA.md). */}
+        <button className="gk-botao is-principal gang-naming__cta gang-naming-spray" disabled={!valido} onClick={confirmar}>
+          {modoEdicao ? t('games.gangues.naming.salvar') : t('games.gangues.naming.fundar')}
+        </button>
       </>)}
     </main>
   )

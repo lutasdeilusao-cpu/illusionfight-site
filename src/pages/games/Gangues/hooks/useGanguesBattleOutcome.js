@@ -40,7 +40,7 @@ export default function useGanguesBattleOutcome({ store, t, registrarEvento, onN
 
   useEffect(() => {
     if (!result || falaFinal) { setShowResultBtn(false); return }
-    const timer = setTimeout(() => setShowResultBtn(true), 1400)
+    const timer = setTimeout(() => setShowResultBtn(true), 700)
     return () => clearTimeout(timer)
   }, [result, falaFinal])
 

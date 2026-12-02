@@ -6,7 +6,7 @@ import { sfx } from '../../../../lib/sfx'
 import enemiesData from '../data/gangues-enemies.json'
 import { GANGUES_TERRITORIO_POR_ID, estadoNo, estadoTerritorio, precisaVoltarNoInformante } from '../data/ganguesTerritorios.js'
 import { getGanguesEnemyPortraitById } from '../data/ganguesEnemyPortraits.js'
-import GanguesVoltarBtn from '../components/GanguesVoltarBtn'
+import '../styles/tela-kit.css'
 import './GanguesStory.css'
 
 /* ══════════════════════════════════════════════════════════════
@@ -42,9 +42,9 @@ export default function GanguesTerritorio({ onNavigate, onVoltar }) {
 
   if (!terr) {
     return (
-      <main className="gang-lobby gang-story">
-        <p className="gang-lobby-empty">{t('games.gangues.story.sem_territorio')}</p>
-        <GanguesVoltarBtn onClick={onVoltar || (() => onNavigate('story'))} />
+      <main className="gang-tela">
+        <p className="gang-tela__sub">{t('games.gangues.story.sem_territorio')}</p>
+        <button type="button" className="gk-botao gang-tela__voltar" onClick={onVoltar || (() => onNavigate('story'))}>{t('games.gangues.btn_voltar')}</button>
       </main>
     )
   }
@@ -82,13 +82,13 @@ export default function GanguesTerritorio({ onNavigate, onVoltar }) {
   }
 
   return (
-    <main className="gang-lobby gang-story gang-story-terr-view" style={{ '--terr-cor': terr.cor }}>
-      <header className="gang-story-head">
-        <GanguesVoltarBtn onClick={onVoltar || (() => onNavigate('story'))} />
+    <main className="gang-tela gang-story-terr-view" style={{ '--terr-cor': terr.cor }}>
+      <header className="gang-tela__topo">
+        <button type="button" className="gk-botao gang-tela__voltar" onClick={onVoltar || (() => onNavigate('story'))}>{t('games.gangues.btn_voltar')}</button>
       </header>
 
-      <div className="gang-story-terr-hero">
-        <span className="if-eyebrow">{t(`games.gangues.story.dificuldades.${terr.dificuldade}`)}</span>
+      <div className="gang-story-terr-hero gk-painel">
+        <span className="gang-tela__rotulo">{t(`games.gangues.story.dificuldades.${terr.dificuldade}`)}</span>
         <h1 className="gang-story-terr-titulo">{t(`games.gangues.story.territorios.${terr.id}.nome`)}</h1>
         <p className="gang-story-terr-desc">{t(`games.gangues.story.territorios.${terr.id}.desc`)}</p>
         {estadoTerr === 'dominado' && <span className="gang-story-terr-dominado">⚑ {t('games.gangues.story.dominado')}</span>}
@@ -107,7 +107,7 @@ export default function GanguesTerritorio({ onNavigate, onVoltar }) {
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.06 * i }}
             >
-              <button className="gang-story-no-btn" onClick={() => abrirConfronto(no)} disabled={estado === 'trancado'}>
+              <button type="button" className="gk-botao gang-story-no-btn" onClick={() => abrirConfronto(no)} disabled={estado === 'trancado'}>
                 <span className="gang-story-no-marca">
                   {estado === 'dominado' ? '✓' : no.isChefe ? '★' : i + 1}
                 </span>
@@ -140,7 +140,7 @@ export default function GanguesTerritorio({ onNavigate, onVoltar }) {
           <motion.div className="gang-story-vs" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <div className="gang-story-vs-bg" onClick={() => setConfronto(null)} />
             <motion.div
-              className={`gang-story-vs-card ${confronto.isChefe ? 'gang-story-vs-card--chefe' : ''}`}
+              className={`gk-painel gang-story-vs-card ${confronto.isChefe ? 'gang-story-vs-card--chefe' : ''}`}
               initial={{ opacity: 0, y: 30, scale: 0.94 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ type: 'spring', stiffness: 210, damping: 20 }}
@@ -182,8 +182,8 @@ export default function GanguesTerritorio({ onNavigate, onVoltar }) {
                 </span>
               )}
               <div className="gang-story-vs-acoes">
-                <button className="gang-story-vs-no" onClick={() => setConfronto(null)}>{t('games.gangues.story.agora_nao')}</button>
-                <button className="gang-story-vs-yes" onClick={iniciarLuta}>{t('games.gangues.story.brigar')}</button>
+                <button type="button" className="gk-botao gang-story-vs-no" onClick={() => setConfronto(null)}>{t('games.gangues.story.agora_nao')}</button>
+                <button type="button" className="gk-botao gang-story-vs-yes" onClick={iniciarLuta}>{t('games.gangues.story.brigar')}</button>
               </div>
             </motion.div>
           </motion.div>

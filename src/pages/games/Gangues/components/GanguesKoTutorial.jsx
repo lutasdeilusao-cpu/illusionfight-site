@@ -13,8 +13,8 @@ const TUTORIAL_ID = 'ko'
 /** `koSide`: o `side` do koCena atual (fx.koCena?.side) — só reage a
  *  'player' (aliado de verdade caindo), nunca a inimigo. Uma vez que aparece
  *  fica na tela até o jogador fechar, mesmo que o cartão de KO (que some
- *  sozinho em ~3s) já tenha sumido — não trava o combate, só a dica. */
-export default function GanguesKoTutorial({ koSide }) {
+ *  sozinho em ~3s) já tenha sumido; a luta espera enquanto ela está aberta. */
+export default function GanguesKoTutorial({ koSide, onAberta }) {
   const { t } = useLanguage()
   const { jaViu, marcarVisto, carregado } = useTutorialProgress()
   const [mostrando, setMostrando] = useState(false)
@@ -23,10 +23,11 @@ export default function GanguesKoTutorial({ koSide }) {
     if (carregado && !jaViu(TUTORIAL_ID) && !mostrando && koSide === 'player') {
       marcarVisto(TUTORIAL_ID)
       setMostrando(true)
+      onAberta?.(true)
     }
   }, [carregado, jaViu, marcarVisto, mostrando, koSide])
 
   if (!mostrando) return null
-  const fechar = () => setMostrando(false)
+  const fechar = () => { setMostrando(false); onAberta?.(false) }
   return <GangTip text={t('games.gangues.ko_tutorial.aliado')} side="left" isLast onNext={fechar} onSkip={fechar} />
 }

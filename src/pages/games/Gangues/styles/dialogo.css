@@ -29,7 +29,7 @@
      em vez de ficar confinada na coluna). Corrigido com left/right:
      var(--gang-gutter), o mesmo bloco pronto que todo overlay fixed do
      site usa (ver index.css e outros exemplos aqui em Gangues.css). */
-  position: fixed; top: 0; bottom: 0; left: var(--gang-gutter); right: var(--gang-gutter); z-index: 9999; cursor: pointer;
+  position: fixed; top: 0; bottom: 0; left: var(--gang-gutter); right: var(--gang-gutter); z-index: 10000; cursor: pointer;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   padding: 24px 18px calc(24px + env(safe-area-inset-bottom));
   overscroll-behavior: none;

@@ -14,7 +14,6 @@ import GanguesDropLista from '../components/GanguesDropLista'
 import { GANGUES_CARTAS_LISTA, nomeCarta, textoCarta } from '../data/ganguesCartas.js'
 import { GANGUES_TROFEUS, estadoDosTrofeus } from '../data/ganguesTrofeus.js'
 import GanguesTrofeusLista from '../components/GanguesTrofeusLista'
-import GanguesVoltarBtn from '../components/GanguesVoltarBtn'
 import './GanguesAlbum.css'
 import GanguesIcone from '../components/GanguesIcone'
 import { arteDoId } from '../data/ganguesArte'
@@ -36,11 +35,10 @@ function AlbumPortrait({ retrato, nome }) {
   )
 }
 
-/* Coleção — o "grande catálogo" do jogador (driver de replay). Três abas:
-   INIMIGOS (o Álbum de Marélia, por cargo da Banca — GDD §5), ITENS (consumível
-   + equipamento, descoberto vs "???") e CARTAS (sistema de socket, GDD §9.4,
-   ainda em breve). Acessível do lobby E do 3º botão da HUD da cena — o back
-   volta pro lugar certo. Mobile-only, tokens --if-*. */
+/* Coleção — o catálogo do jogador. Quatro seções: INIMIGOS (o Álbum de
+   Marélia, por cargo da Banca), ITENS (consumível + equipamento, descoberto
+   vs "???"), CARTAS e TROFÉUS. Abre do lobby e do menu da rua; o Voltar
+   devolve pro lugar de onde veio. */
 export default function GanguesAlbum({ onNavigate, voltar: voltarProp }) {
   const { t } = useLanguage()
   const store = useGanguesStore()
@@ -90,44 +88,33 @@ export default function GanguesAlbum({ onNavigate, voltar: voltarProp }) {
   const lista = inimigosDoAlbumPorCargo(aba)
   const feitosNaAba = lista.filter(i => desbloqueados.has(i.id)).length
 
+  const contagem = secao === 'itens'
+    ? [feitosItens, totalItens]
+    : secao === 'trofeus'
+      ? [(store.storyProgress.__trofeus || []).length, GANGUES_TROFEUS.length]
+      : secao === 'cartas'
+        ? [GANGUES_CARTAS_LISTA.filter(c => itensVistos.has(c.id)).length, GANGUES_CARTAS_LISTA.length]
+        : [totalFeito, GANGUES_ALBUM_TOTAL]
+
+  // Título e contagem em cima, a lista no meio (rola sozinha) e as abas de
+  // seção + o Voltar embaixo, no alcance do polegar.
   return (
     <main className="gang-album">
       <header className="gang-album__top">
-        <GanguesVoltarBtn onClick={voltar} />
-        <span className="gang-album__count">
-          {secao === 'itens'
-            ? <><b>{feitosItens}</b>/{totalItens}</>
-            : secao === 'trofeus'
-              ? <><b>{(store.storyProgress.__trofeus || []).length}</b>/{GANGUES_TROFEUS.length}</>
-              : secao === 'cartas'
-              ? <><b>{GANGUES_CARTAS_LISTA.filter(c => itensVistos.has(c.id)).length}</b>/{GANGUES_CARTAS_LISTA.length}</>
-              : <><b>{totalFeito}</b>/{GANGUES_ALBUM_TOTAL}</>}
-        </span>
+        <h1>{t('games.gangues.album.titulo')}</h1>
+        <span className="gang-album__count"><b>{contagem[0]}</b>/{contagem[1]}</span>
+        <p>{t('games.gangues.album.sub')}</p>
       </header>
 
-      <div className="gang-album__title">
-        <h1>{t('games.gangues.album.titulo')}</h1>
-        <p>{t('games.gangues.album.sub')}</p>
-      </div>
-
-      <nav className="gang-album__secoes" aria-label={t('games.gangues.album.titulo')}>
-        {SECOES.map(s => (
-          <button
-            key={s}
-            className={`gang-album__secao${secao === s ? ' is-active' : ''}`}
-            onClick={() => { sfx.select?.(); setSecao(s) }}
-          >
-            {t(`games.gangues.album.secoes.${s}`)}
-          </button>
-        ))}
-      </nav>
-
+      <div className="gang-album__rolagem gk-painel">
       {secao === 'inimigos' && (
         <>
           <nav className="gang-album__tabs" aria-label={t('games.gangues.album.titulo')}>
             {GANGUES_ALBUM_CARGOS.map(({ slug }) => (
               <button
                 key={slug}
+                type="button"
+                aria-pressed={aba === slug}
                 className={`gang-album__tab${aba === slug ? ' is-active' : ''}`}
                 onClick={() => { sfx.select?.(); setAba(slug) }}
               >
@@ -263,6 +250,24 @@ export default function GanguesAlbum({ onNavigate, voltar: voltarProp }) {
       {secao === 'trofeus' && (
         <GanguesTrofeusLista t={t} estado={estadoDosTrofeus({ storyProgress: store.storyProgress, roster: store.roster, grana: store.grana, rep: store.rep, campaignClears: store.campaignClears, inventario: store.inventario, equipamentos: store.equipamentos })} />
       )}
+      </div>
+
+      <footer className="gang-album__rodape">
+        <nav className="gang-album__secoes" aria-label={t('games.gangues.album.titulo')}>
+          {SECOES.map(s => (
+            <button
+              key={s}
+              type="button"
+              aria-pressed={secao === s}
+              className={`gk-botao gang-album__secao${secao === s ? ' is-active' : ''}`}
+              onClick={() => { sfx.select?.(); setSecao(s) }}
+            >
+              {t(`games.gangues.album.secoes.${s}`)}
+            </button>
+          ))}
+        </nav>
+        <button type="button" className="gk-botao gang-album__voltar" onClick={voltar}>{t('games.gangues.album.voltar')}</button>
+      </footer>
     </main>
   )
 }
