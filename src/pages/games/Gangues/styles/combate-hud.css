@@ -181,3 +181,24 @@
   padding: 6px 12px; background: rgba(0,0,0,0.3); flex-shrink: 0;
 }
 .gang-vs-bar-line { flex: 0 1 24px; height: 1px; background: rgba(255,255,255,0.04); }
+
+/* Palco (components/GanguesCombatPalco.jsx): o meio da tela com o bairro e os dois no lance. */
+.gang-palco {
+  position: relative; flex: 0 0 auto; height: clamp(170px, 30dvh, 260px); margin: 6px 8px 0;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 6px; padding: 10px 10px 12px;
+  background: linear-gradient(180deg, rgba(4, 8, 10, .35), rgba(4, 8, 10, .85)), var(--palco-fundo, none) center 70% / cover no-repeat, #0a1114;
+  border: 1px solid #223338; overflow: hidden; image-rendering: pixelated;
+}
+.gang-palco__vs { align-self: center; font: 900 1.3rem var(--font-title); color: var(--if-amber); text-shadow: 0 2px 0 #000, 0 0 12px rgba(255, 150, 40, .6); }
+.gang-palco__lutador { display: grid; justify-items: center; gap: 4px; min-width: 0; opacity: .85; }
+.gang-palco__lutador.is-vez { opacity: 1; }
+.gang-palco__foto { width: clamp(84px, 15dvh, 128px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; display: grid; place-items: center; font: 900 2rem var(--font-title); color: var(--gang-branco); background: #0c171b; border: 3px solid #2c393d; box-shadow: 0 8px 18px #000c; }
+.gang-palco__lutador.is-player .gang-palco__foto { border-color: var(--if-teal); }
+.gang-palco__lutador.is-enemy .gang-palco__foto { border-color: #dc3b45; }
+.gang-palco__lutador.is-vez .gang-palco__foto { box-shadow: 0 0 0 3px rgba(255, 180, 60, .55), 0 8px 18px #000c; }
+.gang-palco__foto img { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+.gang-palco__lutador b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 800 .78rem var(--font-display); color: var(--gang-branco); text-shadow: 0 1px 3px #000; }
+.gang-palco__pv { display: block; width: 86%; height: 7px; background: #1b0d0f; border: 1px solid #000; }
+.gang-palco__pv span { display: block; height: 100%; background: linear-gradient(90deg, #dc3b45, #ff7a45); transition: width .3s; }
+.gang-palco__lutador.is-player .gang-palco__pv span { background: linear-gradient(90deg, #12a37c, #4ee0a6); }
+.gang-palco__lutador small { font: 700 .6rem var(--font-mono); color: #b8c2c7; }

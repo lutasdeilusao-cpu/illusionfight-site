@@ -28,7 +28,7 @@ def cliente():
     for linha in open(os.path.join(RAIZ, '.env.local'), encoding='utf-8'):
         if linha.startswith('R2_') and '=' in linha:
             k, v = linha.strip().split('=', 1)
-            env[k] = v
+            env[k.strip()] = v.strip()
     s3 = boto3.client('s3', endpoint_url=f"https://{env['R2_ACCOUNT_ID']}.r2.cloudflarestorage.com",
                       aws_access_key_id=env['R2_ACCESS_KEY_ID'], aws_secret_access_key=env['R2_SECRET_ACCESS_KEY'],
                       region_name='auto')

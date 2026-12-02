@@ -105,7 +105,8 @@ export default function GanguesCombatOverlays({
           </motion.div>
         )}
       </AnimatePresence>
-      <AnimatePresence>
+      {/* mode="wait": o golpe novo só entra depois que o anterior saiu — sem dois painéis de dano sobrepostos */}
+      <AnimatePresence mode="wait">
         {machine.pending && !modoMultidaoAtivo && (
           <GanguesGolpe
             key={machine.pending.id}
@@ -117,6 +118,8 @@ export default function GanguesCombatOverlays({
             onComplete={machine.completePending}
           />
         )}
+      </AnimatePresence>
+      <AnimatePresence>
         {fichaAberta && (
           <motion.div className="gang-ficha-modal" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setFichaAberta(null)}>
             <motion.div

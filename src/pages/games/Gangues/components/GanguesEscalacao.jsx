@@ -8,11 +8,13 @@ import { getGanguesLevelFromXp } from '../data/ganguesCharacters.js'
 import { getGanguesPortraitByTemplateId } from '../data/ganguesPortraits.js'
 import GanguesRetratoImg from './GanguesRetratoImg'
 import GangTip from './GangTip'
+import useGanguesTeclado from '../hooks/useGanguesTeclado'
 import './GanguesEscalacao.css'
 
 // Escalação: quem vai pra briga e em que ordem. Quem está no time luta e
 // ganha XP; quem fica no banco não. Abre no lobby e na rua (mochila do topo).
 export default function GanguesEscalacao({ t, onFechar }) {
+  useGanguesTeclado({ escape: () => onFechar() }, true, 1)
   const roster = useGanguesStore(s => s.roster)
   const time = useGanguesStore(s => s.activeParty)
   const setActiveParty = useGanguesStore(s => s.setActiveParty)

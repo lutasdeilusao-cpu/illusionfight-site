@@ -8,6 +8,7 @@ import { sfx } from '../../../../lib/sfx'
 import { calcularApTotal, calcularPesosEParticipantes, calcularRecompensaCena } from '../engine/ganguesVictoryResolver.js'
 import { tetoDaRinha } from '../data/ganguesTerritorios.js'
 import { GANGUES_LEVEL_CAP } from '../data/ganguesCharacters.js'
+import { GANGUES_AP_PRIMEIRA_VITORIA } from '../data/ganguesLoadout.js'
 import { CENAS_POR_ID, destinoSocorroDerrota, custoRecuperacaoRinha } from '../data/cenas/cenaHelpers.js'
 import { GANGUES_ITENS_LISTA } from '../data/ganguesItens.js'
 import { ALEATORIO_TIPOS } from '../engine/ganguesEncontroAleatorio.js'
@@ -68,7 +69,10 @@ export default function useGanguesVictoryResolution({ store, user, report, victo
     // personagem da gangue e acabou" — mesmo depois de descontar tudo (farm
     // de inimigo muito mais fraco), a luta nunca rende menos que 1 AP por
     // integrante da gangue escalada.
-    const ap = victory ? Math.max(match.playerTeam.length, apBruto) : apBruto
+    // 1ª vitória numa treta da história (ainda não resolvida, fora da rinha e do encontro aleatório) vale mais.
+    const primeiraVitoria = victory && storyAlvo?.cenaId && storyAlvo.cenaPoiId && storyAlvo.cenaPoiId !== '__aleatorio' && !storyAlvo.rinha
+      && !store.cenaProgresso?.[storyAlvo.cenaId]?.resolvidos?.[storyAlvo.cenaPoiId]
+    const ap = victory ? Math.max(match.playerTeam.length, apBruto) * (primeiraVitoria ? GANGUES_AP_PRIMEIRA_VITORIA : 1) : apBruto
     const { koIds, escaladosIds, participantIds, pesosPorId, nivelPorId } = calcularPesosEParticipantes({ victory, report, match })
 
     // Dano persiste entre lutas repetíveis dentro da mesma cena — TEM que

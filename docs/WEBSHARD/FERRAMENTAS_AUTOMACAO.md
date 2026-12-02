@@ -185,3 +185,93 @@ Tudo em `C:\webshard_refs\shorts\`:
 **Requisitos:** o perfil `perfil_cdp` precisa estar logado no TikTok, no YouTube, no X e no LinkedIn, e o PC ligado com o usuário logado (o Chrome precisa de tela).
 
 **Conferir:** `agendador.log`, os status em `fila.json`, ou o painel de cada rede. Pra pausar: desative a tarefa `ShortsLDI_Postagem` no Agendador de Tarefas.
+
+## 5. Agendamento no Linux (29/11/2026)
+- Calendário: `PRODUCAO_CONTEUDO/agenda/AGENDA_POSTAGENS.csv` gerado por `gerar_agenda.py` (01–106, com/sem fala 3 dias depois, 20:10). Títulos 13–106 = gancho do short; frase = pergunta da Nina. Site sem link: `illusionfight[.]com`.
+- Rodar: `cd PRODUCAO_CONTEUDO/scripts/postagem; python agendar_dia.py proximo` (YouTube e confere, depois TikTok e confere; retoma de onde parou).
+- Chrome da automação roda no monitor virtual **Xvfb :99** (`lib/cdp.py`), nunca aparece na tela. Uma aba/janela fixa por site.
+- Armadilhas resolvidas: Enter completo no campo de data do Studio; campo de data escolhido pelo valor (o 1º visível é a hora); aviso "Sair do site?" aceito automaticamente; legenda igual entre versões com/sem fala no TikTok (confere todas as ocorrências); miniatura da lista demora a atualizar (espera e reconfere).
+- Upload que falha no YouTube deixa um **Rascunho** no Studio: apagar à mão.
+- **Login de uma rede nova:** o Chrome da automação fica no Xvfb :99, invisível. Para logar, fechar ele e abrir o mesmo perfil na tela (`DISPLAY=:1 google-chrome --remote-debugging-port=9222 --user-data-dir=$HOME/webshard_refs/perfil_cdp <url>`). Depois de logar, fechar de novo: o próximo script reabre no :99 sozinho. Só fazer isso com nenhum lote rodando (os lotes retomam do primeiro pendente).
+
+## 6. LinkedIn: agendar na Page (Linux)
+
+Page "Illusion Fight | LDI" (`linkedin.com/company/134514160`), logada no perfil da automação com a conta de admin.
+
+- **Datas próprias:** colunas `linkedin_data` e `linkedin` na `AGENDA_POSTAGENS.csv`. O LinkedIn começou depois das outras redes, então segue a mesma ordem a partir do 01 em 30/11/2026, um por dia às 20:10. As redes novas (Instagram) usam essas mesmas datas.
+- **Um post:** `scripts/linkedin/agendar_linkedin.py <video> <texto.txt> AAAA-MM-DD HH:MM [--sem-confirmar] [--seco]`.
+- **Lote:** `scripts/linkedin/agendar_lote_linkedin.py [ATE_AAAA-MM-DD] [--intervalo=600]`. Agenda um por vez, espera 10 min entre posts (detecção de robô do LinkedIn), marca `programado` só depois de conferir, para no primeiro erro.
+- **Apagar um agendado:** `scripts/linkedin/excluir_agendado_linkedin.py AAAA-MM-DD HH:MM`.
+- **Texto:** título sem `#shorts` + linha em branco + descrição do YouTube (no LinkedIn o link é clicável).
+
+| Passo | O que o script faz | Como confirma |
+|---|---|---|
+| 1 | Painel da Page → **Create** → **Start a post** | Compositor abre como "Illusion Fight \| LDI · Post to Anyone" |
+| 2 | **Add media** e anexa em `input#media-editor-file-selector__file-input` → **Next** | `<video>` no compositor |
+| 3 | Texto no `.ql-editor` **de dentro do diálogo** | Lê de volta e compara |
+| 4 | Relógio **Schedule post** → data `#share-post__scheduled-date` (formato `12/1/2026`, sem zero à esquerda) e hora `#share-post__scheduled-time` (`8:10 PM`) → **Next** | Linha "Posting Tue, Dec 1 at 8:10 PM" no compositor |
+| 5 | **Schedule** e espera a barra "Uploading… Please remain on this page" sumir | Sem erro de upload na página |
+| 6 | Create → Start a post → relógio → **View all scheduled posts** | Item "Posting … at …" + título na lista |
+
+**Armadilhas:**
+- **Não sair da página durante o "Uploading…"**: o agendamento fica salvo, mas sem vídeo (a prévia dá "Something went wrong"). Foi o que aconteceu no primeiro teste: apagado e refeito.
+- O LinkedIn reescreve a data sem zero à esquerda (`12/1/2026`); comparar nesse formato.
+- **A lista de agendados carrega aos poucos conforme rola** (mostra só os primeiros ~10). A conferência rola o diálogo até achar o item ou a lista parar de crescer; sem isso o 11º post deu "não achei" mesmo agendado. Conferir um só, sem agendar: `agendar_linkedin.py x <texto.txt> AAAA-MM-DD HH:MM --so-conferir`.
+- A lista de agendados não tem endereço próprio: só abre pelo diálogo do relógio. A prévia de cada item ("click to see detail view") mostra o `<video>`; serve para conferir a duração.
+- Fuso: Brasília, pela localização ("Brasilia Standard Time, based on your location").
+
+## 7. Instagram: agendar reel e story pelo Meta Business Suite (Linux)
+
+Conta `@illusionfightif`. **O instagram.com não agenda**: o botão "+" do site abre só "Criar novo post" (vídeo vira reel, sem opção de agendar) e não tem story. O agendamento pelo computador é no **Meta Business Suite** (`business.facebook.com`, portfólio `business_id=1087603287618252`, ativo `asset_id=1463350390196085`), logado no perfil da automação.
+
+- **Script:** `scripts/instagram/agendar_instagram.py reel|story <video> <legenda.txt> AAAA-MM-DD HH:MM [--seco]`. Mesmas datas e hora do LinkedIn (`linkedin_data`, 20:10). Legenda do reel = `legenda_tiktok` (fala em "link no perfil", porque link na legenda do Instagram não é clicável). Story não tem legenda.
+- **Compositores:** reel em `/latest/reels_composer/?<ativo>` (etapas Create → Edit → Share); story em `/latest/story_composer/?<ativo>` (uma tela só).
+- **Conferir:** reel em Content → Posts & reels → **Scheduled** (`/latest/posts/scheduled_posts?<ativo>`), linha "Reel · Mon Nov 30, 8:10pm". Story em Content → Stories → **Scheduled** (`/latest/posts/scheduled_stories?<ativo>`). O reel pode demorar ~1 min para aparecer na lista (processando).
+
+**Armadilhas (todas resolvidas no script):**
+- **Botão "Add Video" só abre o seletor de arquivo com clique "de verdade".** Clique por JS não abre. O script dá clique de mouse pelo CDP (`Input.dispatchMouseEvent`) com `Page.setInterceptFileChooserDialog` ligado e manda o arquivo pelo `backendNodeId` do evento `Page.fileChooserOpened`. Nenhuma janela abre.
+- **Data: digitar não pega.** O campo abre um calendário: os dias são botões com `aria-label` "Tuesday, 1 December 2026"; a seta "<" tem `aria-label` "Previous month" (nem sempre); a ">" não é botão no HTML, fica na linha do título (`H2` "November 2026") em cima da coluna "Sat". O script avança o mês clicando ali até o dia aparecer.
+- **Hora:** três `input role=spinbutton` (`aria-label` hours / minutes / meridiem) com o valor em `aria-valuenow`. Só aceitam tecla: clique de mouse no campo + uma tecla por caractere (`08`, `10`, `P`).
+- **Dois botões "Schedule":** o de cima é o seletor Share now / Schedule; o do rodapé é o que agenda. Clicar sempre no ÚLTIMO, e se ele estiver desabilitado, parar (no teste, com o rodapé desabilitado, o script clicou no seletor e não agendou nada).
+- **Story aceita vídeo de até 1 minuto por mídia, e até 10 mídias por story.** Acima de 1 min aparece "Video is too long" e o botão final fica desabilitado (188 dos 211 vídeos da agenda passam de 60 s). **Regra (Isaias, 30/11/2026):** vídeo longo é dividido em partes iguais de até 59 s (`partes_story()`, ffmpeg recodificando para o corte cair no tempo exato), e **todas as partes de um vídeo vão no mesmo story, no mesmo dia e horário, uma depois da outra, na ordem**. Ex.: o 01 (63 s) vira 2 × 31 s; o 03 (70,7 s) vira 2 × 35 s. Na lista Stories → Scheduled cada parte aparece numa linha ("Video · 31 seconds", mesmo horário). As partes são enviadas na ordem; a ordem de publicação a conferir no primeiro story que sair (30/11/2026 20:10).
+- **Reel agendado pelo Business Suite tem que ter menos de 90 s** ("To share your video as a reel, trim the video to be less than 90 seconds"; o Next da etapa Edit fica desabilitado). 72 dos 211 vídeos têm 90 s ou mais (o maior, 2:21). **Pelo instagram.com o reel longo passa inteiro** (teste real em 30/11/2026: o 08, de 97 s, saiu completo), mas o site só posta na hora, não agenda. Por isso o lote marca esses reels como `site_no_dia` em `instagram_reel` e segue com o story; no dia, `scripts/instagram/postar_reel_site.py <video> <legenda.txt> [--seco]` posta pelo site ("+" → menu **Postar** → anexa → **Cortar: ícone "Selecionar corte" → Original** → Avançar → Avançar → legenda → Compartilhar → "Seu reel foi compartilhado"). ⚠ O corte padrão do site é **1:1**: sem escolher Original o reel sai quadrado e cortado (aconteceu no teste de 30/11/2026; o post foi apagado).
+**Legenda do Instagram (30/11/2026):**
+- Coluna `legenda_instagram` na agenda, personalizada por vídeo: 1ª linha = título + "| webtoon brasileiro de luta" (a busca do Instagram lê o começo da legenda); 2ª = frase do short; "👉 Capítulo N completo e grátis: link na bio (illusionfight[.]com)" (link na legenda não é clicável; o site sempre escrito `illusionfight[.]com`); "Livro, músicas e games também, tudo grátis."; **5 hashtags** (`#webtoon #webtoonbrasileiro #manhwa #anime #lutasdeilusao`), que é o limite do Instagram desde dez/2025 ([Business Today](https://www.businesstoday.in/technology/news/story/no-more-hashtag-stuffing-instagram-limits-hashtag-usage-to-just-5-per-reel-and-post-507444-2025-12-19)).
+- **Business Suite:** colar (`Input.insertText`) no compositor novo funciona; quebra de linha vem do `\n`. O **"Edit reel" de um agendado NÃO salva** legenda trocada por automação: para trocar, excluir (`excluir_reel_agendado.py <data>`: linha → painel Post details → **Actions** → Delete reel) e agendar de novo (`trocar_legendas_reels.py DE ATE`).
+- **instagram.com:** colar a legenda aparece na caixa e no contador "N/2.200", mas o post sai SEM descrição. Tem que **digitar tecla por tecla** (`Input.dispatchKeyEvent` com `text`, Shift+Enter nas quebras) e clicar Compartilhar com o mouse. `postar_reel_site.py` confere a descrição e o formato no post publicado e **apaga o post sozinho** se algo faltar.
+- **Story** não tem descrição no Business Suite. Depois de postar um reel pelo site, o story do mesmo vídeo vai agendado para ≥ 20 min depois (limite mínimo do agendador).
+- **Uma aba fixa por site** (`lib/cdp.py`): dois scripts no mesmo site ao mesmo tempo (ex.: lote do Business Suite + story avulso) brigam pela aba. Rodar um de cada vez por site.
+- **Som:** o Chrome da automação abre com `--mute-audio` e toda aba da automação força vídeo/áudio mudo (`BLINDAGEM` em `lib/cdp.py`). Antes, o som dos vídeos tocava no PC do Isaias durante o upload.
+- **Antecedência: só entre 20 min e 29 dias** ("A scheduled reel needs to be shared between 20 mins and 29 days from when you create it"). O lote nunca passa de hoje + 28 dias: tem que rodar todo dia para ir entrando o próximo.
+- **"Add Video" às vezes não abre o seletor no 1º clique** (botão ainda carregando): o script tenta até 3 vezes, 15 s cada.
+- **Capa do reel = quadro de 1,5 s** (título do gancho + "veja como tudo começou"; Isaias, 02/12/2026). Sem escolher, o Business Suite pega um quadro qualquer (o 02 saiu com "MISS" na grade). `enviar_capa()` em `agendar_instagram.py`: tira o quadro com `ffmpeg`, Thumbnail → aba **Upload image** (só troca a aba) → link **Upload image** (esse abre o seletor; clique de mouse + interceptação) → confere no print `reel_capa.jpg`. O "Edit reel" de agendado não salva por automação, então reel já agendado sem capa = `excluir_reel_agendado.py <data>` + agendar de novo. Reel já publicado: a capa só troca pelo app do Instagram.
+- **Lote:** `scripts/instagram/agendar_lote_instagram.py [ATE] [--intervalo=60]`, reel e depois story de cada linha, 1 min entre programações (Isaias, 30/11/2026), para no primeiro erro, retoma do primeiro pendente. Datas = `linkedin_data`.
+- **Limite de antecedência:** a documentação do Business Suite não diz. No app, sem assinatura Meta One, reel/post vai até 30 dias e story pelo app exige Meta One ([Meta: reels com antecedência](https://www.meta.com/help/subscriptions/1931535524918664/), [Meta: story no app](https://www.meta.com/help/subscriptions/1066097999375427/)). Pelo Business Suite no computador o story agenda sem assinatura ([Meta: stories no Business Suite](https://www.facebook.com/business/help/972600925713914)).
+- Se um agendado falhar na hora de publicar, ele aparece com erro em Content → Scheduled, e dá pra publicar na hora por ali ([Meta: erros no Business Suite](https://www.facebook.com/business/help/816464273497113)).
+
+## 8. X (Twitter): agendar post com vídeo (Linux, 30/11/2026)
+
+Conta **@IllusionFightIF**, logada no perfil da automação (`perfil_cdp`) em 30/11/2026. Agenda pelo agendador do próprio x.com. **Sem link e sem fio** (Isaias, 30/11/2026); o X também não agenda fio nativamente.
+
+- **Colunas na agenda:** `tweet` (texto), `x_data` (data) e `x` (status). Gerar/completar: `scripts/x/gerar_tweets.py` (não mexe no que já existe; `--refazer` regera os textos).
+- **Tweet:** título sem `#shorts` + linha em branco + frase do short (2ª linha da `legenda_instagram`) + linha em branco + `#webtoon #webtoonbrasileiro #lutasdeilusao`. Maior = 172 de 280.
+- **Datas:** mesma ordem do LinkedIn, **um dia depois** (`x_data` = `linkedin_data` + 1; o 01 vai em 01/12/2026, porque o horário de 30/11 já tinha passado), às 20:10.
+- **Um post:** `scripts/x/agendar_x.py <video> <tweet.txt> AAAA-MM-DD HH:MM [--seco] [--so-conferir]`.
+- **Lote:** `scripts/x/agendar_lote_x.py [ATE_AAAA-MM-DD] [--intervalo=120]`. Marca `programado` só depois de achar na lista de agendados e para no primeiro erro.
+
+| Passo | O que o script faz | Como confirma |
+|---|---|---|
+| 1 | Abre `x.com/home` | `tweetTextarea_0` e `input[data-testid=fileInput]` existem e o compositor está vazio |
+| 2 | Anexa o vídeo (`DOM.setFileInputFiles`) | Some a barra de progresso / "Uploading" / "Processing" do `[data-testid=attachments]` |
+| 3 | `focus()` + `Input.insertText` | Lê o texto de volta, igual ao da agenda |
+| 4 | Ícone **Schedule post** (`scheduleOption`) → 5 `<select>` (`SELECTOR_1` mês, `_2` dia, `_3` ano, `_4` hora 0–23, `_5` minuto) pelo setter nativo + evento `change` → **Confirm** | Diálogo mostra "Will send on Tue, Dec 1, 2026 at 8:10 PM" e "Brasilia Standard Time" |
+| 5 | Botão `tweetButtonInline` vira **Schedule** → `element.click()` | Compositor esvazia |
+| 6 | Abre `x.com/compose/post/unsent/scheduled` | Linha "Will send on …" + começo do texto + duração do vídeo |
+
+**Armadilhas:**
+- Na lista de agendados os **emojis viram imagem** e somem do `innerText`. A conferência compara sem emoji.
+- `esperar()` com `querySelector` devolve objeto vazio (falso em Python): usar `!!`.
+- **Limite de vídeo do X: 140 s** sem Premium. O `96_Bem_Vindo_De_Volta_COM_FALA` tem 141 s.
+- **O X guarda no máximo 200 posts agendados** (medido em 01/12/2026; a ajuda do X não fala disso). O 201º (101_Move_COM_FALA, 20/06/2027) foi aceito no clique, o compositor esvaziou, mas ele **não entrou na lista**: o X descarta calado. A conferência pela lista é o que pega isso. Os que faltam entram conforme os agendados forem saindo (1 por dia): rodar `agendar_lote_x.py` de tempos em tempos.
+
+**YouTube: limite diário de miniaturas (01/12/2026).** Depois de ~100 miniaturas personalizadas no mesmo dia, o Studio mostra "O limite diário de envio de miniaturas personalizadas foi alcançado. Você precisa aguardar até 24 horas" e a troca não pega (o `garantir_miniatura` falha com diferença estável ~35). O vídeo fica Programado com a miniatura automática. Na agenda ele fica `programado_sem_miniatura`: trocar a miniatura depois (Detalhes → Enviar arquivo com o 1º quadro → Salvar).

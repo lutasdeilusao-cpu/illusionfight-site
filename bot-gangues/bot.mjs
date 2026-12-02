@@ -9,7 +9,7 @@ import http from 'node:http'
 import { spawn, execSync } from 'node:child_process'
 
 const env = Object.fromEntries(fs.readFileSync(new URL('../.env.local', import.meta.url), 'utf8')
-  .split('\n').filter(l => l.includes('=') && !l.startsWith('#')).map(l => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1).trim()]))
+  .split('\n').filter(l => l.includes('=') && !l.startsWith('#')).map(l => [l.slice(0, l.indexOf('=')).trim(), l.slice(l.indexOf('=') + 1).trim()]))
 const BASE = process.env.BASE || 'http://localhost:5173'
 const OUT = path.resolve('bot-gangues/out/' + new Date().toISOString().replace(/[:.]/g, '-'))
 fs.mkdirSync(OUT, { recursive: true })
@@ -19,25 +19,36 @@ const LIMITE_MS = Number(process.env.LIMITE || 4 * 3600e3)
 const log = [], bugs = [], marcos = []
 // MUNDO=feira joga o território 2 (precisa do save com o Carvão vencido).
 const MUNDO = process.env.MUNDO || 'pista'
+const SLOT = process.env.SLOT || ''
 const MUNDOS = {
   pista: {
     label: /pista/i, tunel: 'tunel', tunelAberto: 'tunel_m2', fimLojas: 'galpao_m2', inicio: 'sinal',
     descanso: 'descanso', descanso2: 'descanso_2', posMuro: 'posmuro_1', agiota: 'agiota',
     lojaAntes: 'loja_pocoes', lojaDepois: 'loja', ferreiro: 'oficina',
-    ORDEM: ['sinal', 'ferro', 'achado', 'oficina', 'beco', 'beco_2', 'beco_3', 'sinaleiro', 'rasteira_velha', 'tunel_m1', 'tunel_m2', 'tunel_m3', 'posmuro_1', 'posmuro_2', 'galpao_m1', 'galpao_m2', '__chefe'],
+    ORDEM: ['sinal', 'ferro', 'achado', 'oficina', 'informante', 'beco', 'beco_2', 'beco_3', 'sinaleiro', 'rasteira_velha', 'tunel_m1', 'tunel_m2', 'tunel_m3', 'posmuro_1', 'posmuro_2', 'galpao_m1', 'galpao_m2', '__chefe'],
     NIVEL: { beco: 8, beco_2: 11, beco_3: 14, sinaleiro: 17, rasteira_velha: 20, tunel_m2: 8, galpao_m1: 12, galpao_m2: 14, posmuro_1: 23, posmuro_2: 26, __chefe: 20 },
     REP: { posmuro_2: 25, galpao_m2: 25 },
-    FARM: ['galpao_m1', 'posmuro_2', 'posmuro_1', 'rasteira_velha', 'sinaleiro', 'beco_3', 'beco_2', 'beco'],
+    FARM: ['rinha', 'galpao_m1', 'posmuro_2', 'posmuro_1', 'rasteira_velha', 'sinaleiro', 'beco_3', 'beco_2', 'beco'],
   },
   // Feira (data/cenas/feira/*.js, 28/11/2026). O "túnel" é a Galeria dos Gato.
   feira: {
     label: /feira/i, tunel: 'galeria', tunelAberto: 'galeria_m2', fimLojas: 'barraca_6', inicio: 'catraca',
     descanso: 'pensao', descanso2: 'pensao_2', posMuro: 'deposito_1', agiota: 'juro_alto',
     lojaAntes: 'camelo', lojaDepois: 'mercearia', ferreiro: 'serralheria',
-    ORDEM: ['catraca', 'banca_turco', 'cobranca', 'quadro_luz', 'pagina_1', 'beco_gato', 'muamba', 'balanca', 'caderneta_viva', 'pagina_2', 'radio', 'mao_turco', 'caixa_forte', 'favor_marmita', 'favor_devedor', 'favor_cobrador', 'radio_pirata', 'galeria_m1', 'galeria_porta', 'galeria_m2', 'pagina_3', 'galeria_m3', 'deposito_1', 'deposito_2', 'barraca_1', 'barraca_2', 'mercadao_achado', 'barraca_3', 'barraca_4', 'barraca_5', 'barraca_6', 'rinha_apostas', '__chefe'],
-    NIVEL: { catraca: 22, cobranca: 23, beco_gato: 25, balanca: 26, caderneta_viva: 26, mao_turco: 27, caixa_forte: 28, galeria_m1: 21, galeria_m2: 22, galeria_m3: 23, deposito_1: 30, deposito_2: 31, barraca_1: 30, barraca_2: 30, barraca_3: 31, barraca_4: 31, barraca_5: 31, barraca_6: 32, __chefe: 33 },
+    ORDEM: ['catraca', 'banca_turco', 'cobranca', 'quadro_luz', 'pagina_1', 'beco_gato', 'muamba', 'balanca', 'caderneta_viva', 'radio', 'mao_turco', 'caixa_forte', 'favor_marmita', 'favor_devedor', 'favor_cobrador', 'radio_pirata', 'galeria_m1', 'galeria_porta', 'galeria_m2', 'pagina_3', 'galeria_m3', 'pagina_2', 'deposito_1', 'deposito_2', 'barraca_1', 'barraca_2', 'mercadao_achado', 'barraca_3', 'barraca_4', 'barraca_5', 'barraca_6', 'mercadao_m2', 'livro_caixa', 'rinha_apostas', '__chefe'],
+    NIVEL: { catraca: 22, cobranca: 23, beco_gato: 25, balanca: 26, caderneta_viva: 26, mao_turco: 27, caixa_forte: 28, galeria_m1: 21, galeria_m2: 22, galeria_m3: 23, deposito_1: 30, deposito_2: 31, barraca_1: 30, barraca_2: 30, barraca_3: 31, barraca_4: 31, barraca_5: 31, barraca_6: 32, mercadao_m2: 31, __chefe: 33 },
     REP: {},
-    FARM: ['barraca_2', 'barraca_1', 'deposito_2', 'deposito_1', 'galeria_m3', 'galeria_m2', 'galeria_m1', 'caixa_forte', 'mao_turco', 'caderneta_viva', 'balanca', 'beco_gato', 'cobranca', 'catraca'],
+    FARM: ['rinha_apostas', 'barraca_2', 'barraca_1', 'deposito_2', 'deposito_1', 'galeria_m3', 'galeria_m2', 'galeria_m1', 'caixa_forte', 'mao_turco', 'caderneta_viva', 'balanca', 'beco_gato', 'cobranca', 'catraca'],
+  },
+  // Baixada (data/cenas/baixada/*.js, 30/11/2026): sem muro; o chefe abre pela história (folgados → café → velho).
+  baixada: {
+    label: /baixada/i, tunel: '__sem_tunel', tunelAberto: '__nunca', fimLojas: '__nunca', inicio: 'veio',
+    descanso: 'birosca', descanso2: 'birosca_2', posMuro: '__nunca', agiota: 'taxa_fixa',
+    lojaAntes: 'deposito', lojaDepois: 'deposito', ferreiro: null,
+    ORDEM: ['veio', 'folgado_1', 'folgado_2', 'caixa_trilho', 'folgado_3', 'folgado_4', 'folgado_5', 'folgado_final', 'dona_cida', 'veio_cafe', 'informante_vila', 'rinha_trilho', '__chefe'],
+    NIVEL: { folgado_1: 34, folgado_2: 36, folgado_3: 38, folgado_4: 41, folgado_5: 43, folgado_final: 34, __chefe: 46 },
+    REP: {},
+    FARM: ['rinha_trilho', 'folgado_5', 'folgado_4', 'folgado_3', 'folgado_2', 'folgado_1'],
   },
 }
 const CFG = MUNDOS[MUNDO]
@@ -71,6 +82,9 @@ for (const f of ['press', 'down']) { const o = page.keyboard[f].bind(page.keyboa
 // esperava 30 s um elemento que já sumiu. Com 8 s a exceção cai e a tela é relida.
 page.setDefaultTimeout(8000)
 const ignorar = /favicon|ResizeObserver|Failed to load resource.*(ipwho|analytics|gtag)/i
+page.on('response', r => { const st = r.status(); if (st >= 400 && st < 500) note(`resposta ${st}: ${r.request().method()} ${r.url().replace(/apikey=[^&]+/, '').slice(0, 160)}`) })
+page.on('console', async m => { if (/same key/.test(m.text()) && !globalThis.__pilhaKey) { globalThis.__pilhaKey = 1; const args = await Promise.all(m.args().map(x => x.jsonValue().catch(() => '?'))); note('pilha chave repetida: ' + JSON.stringify(args).slice(0, 1500)) }
+});
 page.on('console', m => { if (m.type() === 'error' && !ignorar.test(m.text())) { bugs.push({ t: Math.round((Date.now() - T0) / 1000), tipo: 'console', msg: m.text().slice(0, 500) }); console.log('⚠ BUG console: ' + m.text().slice(0, 200)) } })
 page.on('pageerror', e => { bugs.push({ t: Math.round((Date.now() - T0) / 1000), tipo: 'pageerror', msg: e.message.slice(0, 500) }); note('⚠ pageerror: ' + e.message.slice(0, 160)) })
 
@@ -223,10 +237,28 @@ const ESCOLHA = {
   sinal: [/Aperta/i], oficina: [/sucata|peça/i],
   descanso: [[/Recuperar com o caído/i, /Descansar/i], /Só quer|informa/i], descanso_2: [[/Recuperar com o caído/i, /Descansar/i], /Só quer|informa/i],
   agiota: [/paga/i], juro_alto: [/paga/i],
+  livro_caixa: [/l[eê]/i],
+  veio: [/ouve/i], veio_cafe: [/entrega/i], dona_cida: [/pega/i], informante_vila: [/ouve/i],
+  birosca: [[/Recuperar com o caído/i, /Descansar/i], /Só quer|informa/i], birosca_2: [[/Recuperar com o caído/i, /Descansar/i], /Só quer|informa/i],
+  informante: [/pergunt/i],
+  __chefe: [/encar|briga|bora|cola|parte/i],
   pensao: [[/Recuperar com o caído/i, /Descansar/i], /Só quer|informa/i], pensao_2: [[/Recuperar com o caído/i, /Descansar/i], /Só quer|informa/i],
   banca_turco: [/n[ãa]o paga|nem/i], favor_devedor: [/convenc|papo|conversa/i], radio: [/entrega|consert/i], radio_pirata: [/escut|ouv/i],
 }
 async function tratarModal() {
+  if (await vis('.gang-dados-rodada__ok')) { await click('.gang-dados-rodada__ok'); return 'combate' }
+  // Rinha: a luta segue sozinha no automático; de 10 em 10 s confere o nível e, batida a meta, sai pelo "Sair da rinha".
+  if (rinhaMeta && /^rinha/.test(objetivo || '')) {
+    if (Date.now() - rinhaCheck > 10000) {
+      rinhaCheck = Date.now(); const s = await estado().catch(() => null)
+      if (s && s.nivel !== rinhaNivelVisto) { rinhaNivelVisto = s.nivel; rinhaNivelDesde = Date.now() }
+      const noTeto = Date.now() - rinhaNivelDesde > 20 * 60e3
+      if (noTeto && !rinhaSair) { rinhaTeto = s?.nivel || 0; note(`rinha: nível parado em ${s?.nivel} há 20 min — teto da rinha, vai farmar em outro lugar`) }
+      if (s && (s.nivel >= rinhaMeta || noTeto || Date.now() - rinhaDesde > 40 * 60e3) && !rinhaSair) { rinhaSair = true; note(`rinha: meta batida (nível ${s.nivel}/${rinhaMeta}) — saindo na próxima tela`) }
+    }
+    const sair = page.locator('button', { hasText: /Sair da rinha/i }).filter({ visible: true }).first()
+    if (rinhaSair && await sair.count()) { await sair.click().catch(() => {}); const s = await estado().catch(() => null); marco(`saiu da rinha: nível ${s?.nivel} em ${Math.round((Date.now() - rinhaDesde) / 60000)} min`); rinhaMeta = 0; rinhaSair = false; return 'relatorio' }
+  }
   // Caiu no mapa da cidade no meio do jogo (saída do bairro): volta pro mundo certo.
   if (objetivo && await vis('.gang-world__pergunta-acoes')) { await click('.gang-world__pergunta-acoes button:not(.is-nao)'); return 'mapa' }
   if (objetivo && await vis('.gang-world__map')) { await bug('saiu_bairro', 'foi parar no mapa da cidade andando até ' + objetivo + ' | rastro: ' + rastro.join(' · ')); await click('button.gang-world__region-label', { hasText: CFG.label }); return 'mapa' }
@@ -238,6 +270,17 @@ async function tratarModal() {
   if (await vis('.gang-report-primary')) {
     const s = await estado().catch(() => null)
     if (s?.boss) return 'fim'
+    // Rinha: luta atrás de luta até o nível pedido (ou 60 lutas, teto da rinha) — aí "sair".
+    if (rinhaMeta && /^rinha/.test(objetivo || '')) {
+      rinhaLutas++
+      if ((s && s.nivel >= rinhaMeta) || rinhaLutas >= 60) {
+        marco(`saiu da rinha: nível ${s?.nivel} depois de ${rinhaLutas} lutas`); rinhaMeta = 0
+        const sair = page.locator('.gang-report-secondary', { hasText: /sai|vaza|fora|segue/i }).last()
+        if (await sair.count()) { await sair.click().catch(() => {}); return 'relatorio' }
+      } else { if (rinhaLutas % 10 === 0) note(`rinha: ${rinhaLutas} lutas, nível ${s?.nivel}/${rinhaMeta}`); const prox = page.locator('button', { hasText: /pr[óo]xima/i }).first(); if (await prox.count()) { await prox.click().catch(() => {}); return 'relatorio' } }
+    }
+    // Relatório da rinha sem meta ativa: o botão principal é "Próxima luta" — sai.
+    if (!rinhaMeta) { const sair = page.locator('button', { hasText: /Sair da rinha/i }).filter({ visible: true }).first(); if (await sair.count()) { await sair.click().catch(() => {}); note('rinha: saiu (sem meta ativa)'); return 'relatorio' } }
     await click('.gang-report-primary'); return 'relatorio'
   }
   if (await vis('.gloja')) { await comprar(); return 'loja' }
@@ -247,6 +290,7 @@ async function tratarModal() {
   if (await vis('.gang-cena-puzzle-wrap .puzzle-dpad')) { await labirinto(); return 'puzzle' }
   if (await vis('.gang-cena-puzzle-wrap')) { await simon(); return 'puzzle' }
   if (await vis('.gang-cena-modal .gdlg-btn')) { await escolherPapo(); return 'papo' }
+  { const go = page.locator('.gang-cena-modal button', { hasText: /partiu porrada|encarar|encara\b/i }).filter({ visible: true }).first(); if (await go.count()) { await go.click().catch(() => {}); return 'modal-go' } }
   if (await vis('.gang-cena-modal .gang-cena-btn--go')) { await click('.gang-cena-modal .gang-cena-btn--go'); return 'modal-go' }
   if (await vis('.gang-cena-modal')) { if (!(await click('.gang-cena-modal .gdlg-close')) && !(await click('.gang-cena-modal .gang-cena-enc-x'))) await page.keyboard.press('Escape'); return 'modal-fechar' }
   return null
@@ -272,10 +316,17 @@ async function escolherPapo() {
   if (principal) escolheu = true
   await btns.nth(i).click().catch(() => {})
 }
-let ultimoAtaque = 0, autoTentado = false
+let ultimoAtaque = 0, autoTentado = false, lutaDesde = 0
 async function lutar() {
+  // Ficha de lutador aberta por cima da luta: fecha.
+  if (await vis('.gang-ficha-modal')) { await page.locator('.gang-ficha-modal').first().click({ position: { x: 5, y: 5 } }).catch(() => {}); await page.keyboard.press('Escape').catch(() => {}); await sleep(300); return }
+  // Luta empacada (ninguém tira dano) passou de 5 min: o jogador mete o pé.
+  if (!lutaDesde) lutaDesde = Date.now()
+  if (Date.now() - lutaDesde > 5 * 60e3) { const pe = page.locator('button', { hasText: /mete o p[ée]/i }).filter({ visible: true }).first(); if (await pe.count()) { await pe.click().catch(() => {}); await sleep(600); await click('button', { hasText: /sair pro menu|sim|confirm/i }); marco('luta empacada há 5 min: meteu o pé'); lutaDesde = 0; return } }
+  // Resumo da rodada da multidão ("RODADA · N GOLPES" → Continuar)
+  const cont = page.locator('.gang-dados-rodada__ok').filter({ visible: true }).first()
+  if (await cont.count()) { await cont.click().catch(() => {}); await sleep(300); return }
   if (await vis('.gang-mdao__avancar')) {
-    if (Math.random() < 0.3) { const ini = page.locator('.gang-combat [class*=enemy] button, .gang-combat [class*=inimigo] button').first(); if (await ini.count()) await ini.click({ timeout: 1500 }).catch(() => {}) }
     if (await page.locator('.gang-mdao__avancar:not([disabled])').count()) await click('.gang-mdao__avancar')
     return
   }
@@ -285,7 +336,13 @@ async function lutar() {
     const bb = await orb.boundingBox().catch(() => null)
     if (bb) { await page.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2); await page.mouse.down(); await sleep(80); await page.mouse.up() }
     await sleep(400)
+    // Ajustar primeiro (liga "usar poção" de vida e de PM), depois liga o automático — o jogador faz assim pra deixar upando na rinha.
+    if (await click('.gang-orb-ajustar')) {
+      await sleep(600); await click('.gang-tip-overlay .gang-dlg-skip'); await sleep(300)
+      for (const sel of ['.gang-orb-pocao:not(.gang-orb-pocao--pm)', '.gang-orb-pocao--pm']) { const b = page.locator(sel + ':not(.is-on)').first(); if (await b.count()) { await b.click().catch(() => {}); marco('automático: ligou ' + (sel.endsWith('pm') ? 'poção de PM' : 'poção de vida')) } }
+    } else note('automático: botão Ajustar não apareceu')
     if (await click('.gang-orb-auto')) { await sleep(400); await click('.gang-tip-overlay .gang-dlg-skip'); note('combate no automático') }
+
     await page.keyboard.press('Escape').catch(() => {})
   }
   if (Date.now() - ultimoAtaque > 700) { ultimoAtaque = Date.now(); await page.keyboard.press('a').catch(() => {}) }
@@ -315,7 +372,7 @@ async function comprar() {
       const preco = Number((precoTxt.match(/\d[\d.]*/) || ['0'])[0].replace(/\./g, '')) || 0
       if (!ehEquip) {
         const tem = Number((meta.match(/(?:tens|tem)\s*(\d+)/i) || [0, 0])[1])
-        for (let k = tem; k < (/V[ÁA]LVULA/i.test(nome) ? 3 : 2); k++) {
+        for (let k = tem; k < (/V[ÁA]LVULA/i.test(nome) ? 3 : 8); k++) {
           if ((await grana()) - preco < RESERVA) break
           if (!(await it.locator('.gloja-preco:not([disabled])').count())) break
           await it.locator('.gloja-preco').first().click().catch(() => {}); comprados.push(nome); await sleep(300)
@@ -477,7 +534,7 @@ async function resolverModais(maxMs = 15 * 60e3) {
     const r = await tratarModal()
     if (process.env.SHOTS) note('modal → ' + r)
     if (r === 'fim') return 'fim'
-    if (r === 'combate' && ultimo !== 'combate') { autoTentado = false; marco('luta: ' + objetivo) }
+    if (r === 'combate' && ultimo !== 'combate') { autoTentado = false; lutaDesde = 0; marco('luta: ' + objetivo) }
     if (!r) { parado++; if (parado === 40) await bug('travou', 'tela sem saída reconhecida (objetivo ' + objetivo + ')'); if (parado > 60) return false } else parado = 0
     ultimo = r || ultimo
     await sleep(r === 'combate' ? 300 : 450)
@@ -616,7 +673,7 @@ async function irPara(id) {
   return false
 }
 
-async function fazer(...a) { let t; const r = await Promise.race([fazer0(...a), new Promise(ok => { t = setTimeout(() => ok("timeout"), 360000) })]); clearTimeout(t); if (r === 'timeout') { await bug('travou', 'fazer ' + a[0] + ' passou de 6 min sem terminar'); await page.keyboard.press('Escape').catch(() => {}) } return r === 'timeout' ? false : r }
+async function fazer(...a) { let t; const r = await Promise.race([fazer0(...a), new Promise(ok => { t = setTimeout(() => ok("timeout"), /^rinha/.test(a[0]) ? 50 * 60e3 : 360000) })]); clearTimeout(t); if (r === 'timeout') { await bug('travou', 'fazer ' + a[0] + ' passou de 6 min sem terminar'); await page.keyboard.press('Escape').catch(() => {}) } return r === 'timeout' ? false : r }
 async function fazer0(id, rotulo) {
   objetivo = id; escolheu = false
   note(`→ ${rotulo || id}`)
@@ -626,9 +683,9 @@ async function fazer0(id, rotulo) {
   if (await cenaLivre()) {
     await sleep(800)
     if (await cenaLivre()) { await encostar(); await apertarE(); await sleep(600) }
-    if (await cenaLivre()) { const st = await estado(); if (st.resolvidos.includes(id)) return true; await bug('nao_abriu', `apertou E em ${id} e nada abriu (local ${JSON.stringify(st.local)}, alvos ${st.alvos.map(a => a.id + ':' + a.estado).join(',')})`); return false }
+    if (await cenaLivre()) { const st = await estado(); if (st.resolvidos.includes(id)) return true; await bug('nao_abriu', `apertou E em ${id} e nada abriu [${rastro.slice(-3).join(' · ')}] (local ${JSON.stringify(st.local)}, alvos ${st.alvos.map(a => a.id + ':' + a.estado).join(',')})`); return false }
   }
-  const m = await resolverModais(); if (m === 'fim') return 'fim'
+  const m = await resolverModais(/^rinha/.test(id) ? 50 * 60e3 : undefined); if (m === 'fim') return 'fim'
   // Depois da luta: onde o boneco aparece (tela) × onde o jogo guardou a posição
   await sleep(1500)
   const p = await page.evaluate(m => { const el = document.querySelector('.gang-world-player'); const pos = window.__ganguesStore.getState().cenaProgresso?.[m]?.posicao; return { tela: el && [Math.round(parseFloat(el.style.left)), Math.round(parseFloat(el.style.top))], salvo: pos && [pos.x, pos.y], botao: document.querySelector('.gang-world-interagir')?.innerText.replace(/\s+/g, ' ').slice(0, 30) } }, MUNDO).catch(() => null)
@@ -643,8 +700,18 @@ const feitoLocal = new Set()
 // Tenta a partir de nivelRec − 4; cada derrota a mais exige +2 níveis (teto: nivelRec).
 const derrotas = {}
 
+let rinhaMeta = 0, rinhaLutas = 0, rinhaCheck = 0, rinhaDesde = 0, rinhaSair = false, rinhaTeto = 0, rinhaNivelVisto = 0, rinhaNivelDesde = 0
 async function farmar(s, motivo) {
-  const alvo = FARM.find(f => s.resolvidos.includes(f) && (NIVEL[f] || 0) <= s.nivel + 2) || FARM.find(f => s.resolvidos.includes(f)) || CFG.inicio
+  // A rinha é o lugar de upar: luta no automático até o nível que falta.
+  const rinha = FARM.find(f => /^rinha/.test(f) && (s.alvos.some(a => a.id === f) || s.resolvidos.includes(f)))
+  if (rinha && !rinhaTeto) {
+    const prox = ORDEM.find(id => id === '__chefe' ? !s.boss : !s.resolvidos.includes(id) && !feitoLocal.has(id))
+    rinhaDesde = Date.now(); rinhaNivelDesde = Date.now(); rinhaNivelVisto = s.nivel; rinhaSair = false; rinhaMeta = Math.max(s.nivel + 1, (NIVEL[prox] || s.nivel + 2) - 2 + 2 * Math.max(0, (derrotas[prox] || 0) - 1)); rinhaLutas = 0
+    marco(`rinha (${motivo}) — nível ${s.nivel} → meta ${rinhaMeta}`)
+    const r = await fazer(rinha, 'rinha'); rinhaMeta = 0; if (!r) await sleep(4000); return r
+  }
+  const pode = f => !(/^rinha/.test(f) && rinhaTeto)
+  const alvo = FARM.find(f => pode(f) && s.resolvidos.includes(f) && (NIVEL[f] || 0) <= s.nivel - 1) || FARM.find(f => pode(f) && s.resolvidos.includes(f)) || CFG.inicio
   marco(`farm em ${alvo} (${motivo}) — nível ${s.nivel}, rep ${s.rep}, grana ${s.grana}`)
   const r = await fazer(alvo, 'farm ' + alvo)
   farmFalhas = r ? 0 : farmFalhas + 1
@@ -656,15 +723,18 @@ let farmFalhas = 0
 
 let curaBloqueadaAte = 0, proxLoja = 0, proxLojinha = 0, bolsaEm = -99
 async function jogar() {
-  for (let ciclo = 0; ciclo < 3000 && Date.now() - T0 < LIMITE_MS; ciclo++) {
+  // SO=<ponto>: faz só esse ponto e encerra (ex.: MUNDO=pista SO=informante — o Duda libera o chefe da Feira)
+  if (process.env.CHECKLIST) { await page.keyboard.press('m'); await sleep(800); await shot('checklist'); await page.keyboard.press('Escape'); await sleep(300) }
+  if (process.env.SO) { const r = await fazer(process.env.SO); marco('SO ' + process.env.SO + ': ' + r); if (process.env.FOTO) { await sleep(1500); await shot('rua') } if (process.env.CHECKLIST) { await sleep(1500); await click('.gang-cena-meta-btn'); await sleep(900); await shot('checklist_rua') } return true }
+  for (let ciclo = 0; ciclo < 100000 && Date.now() - T0 < LIMITE_MS; ciclo++) {
     const s = await estado()
-    if (s.boss) { marco('CHEFE CARVÃO DERROTADO'); return true }
+    if (s.boss) { marco({ pista: 'CHEFE CARVÃO DERROTADO', feira: 'CHEFE COBRADOR DERROTADO', baixada: 'CHEFE FURA-BUCHO DERROTADO' }[MUNDO] || 'CHEFE DERROTADO'); return true }
     if (ciclo % 5 === 0) note(`⏱ ${tempoVideo()} · estado: nível ${s.nivel} · pv ${Math.round(s.pvFrac * 100)}% · grana ${s.grana} · rep ${s.rep} · dívida ${s.divida} · feitos ${s.resolvidos.length}`)
     if (s.divida > 0 && s.grana >= s.divida) { await fazer(CFG.agiota, 'pagar dívida'); continue }
     const temCaido = s.membros.some(m => m.pv <= 0)
     if (s.pvFrac < 0.55 && s.grana >= (temCaido ? 30 : 10) && ciclo >= curaBloqueadaAte) {
       const pvAntes = s.pvFrac
-      if (!temCaido && ciclo - bolsaEm > 12) { bolsaEm = ciclo; if (await usarBolsa()) { const dep = await estado(); if (dep.pvFrac > pvAntes) { marco(`poção: pv ${Math.round(pvAntes * 100)}% → ${Math.round(dep.pvFrac * 100)}%`); continue } await bug('item', `usou poção e a vida não subiu (${Math.round(pvAntes * 100)}% → ${Math.round(dep.pvFrac * 100)}%)`) } }
+      if (!temCaido && ciclo - bolsaEm > 12) { bolsaEm = ciclo; if (await usarBolsa()) { const dep = await estado(); const soma = x => x.membros.reduce((t, m) => t + m.pv, 0); if (dep.pvFrac > pvAntes || soma(dep) > soma(s)) { marco(`poção: pv ${Math.round(pvAntes * 100)}% → ${Math.round(dep.pvFrac * 100)}%`); continue } await bug('item', `usou poção e a vida não subiu (${Math.round(pvAntes * 100)}% → ${Math.round(dep.pvFrac * 100)}%)`) } }
       const foi = await fazer(s.resolvidos.includes(CFG.posMuro) && !s.local ? CFG.descanso2 : CFG.descanso, 'descansar')
       const dep = await estado()
       if (!foi) { curaBloqueadaAte = ciclo + 4; note('não chegou no descanso') }
@@ -678,7 +748,9 @@ async function jogar() {
       if (id === '__chefe' || s.alvos.some(a => a.id === id)) return true
       const d = await page.evaluate(i => window.__botLocalizar(i), id).catch(() => null)
       // ponto de interior: só se a porta do interior já abre (ou já está lá dentro)
-      return Boolean(d) && (s.local?.id === d.inter || s.alvos.some(a => a.porta === d.inter && a.estado !== 'trancado'))
+      // dentro de um interior a lista só tem os alvos de lá: ponto de rua conta como visível (o irPara sai e procura)
+      if (!d) return Boolean(s.local)
+      return s.local?.id === d.inter || s.alvos.some(a => a.porta === d.inter && a.estado !== 'trancado')
     }
     let prox = null
     for (const id of ORDEM) { if (id === '__chefe' ? s.boss : (s.resolvidos.includes(id) || feitoLocal.has(id))) continue; if (await visivel(id)) { prox = id; break } }
@@ -707,10 +779,16 @@ async function jogar() {
 // ---------- entrada no jogo ----------
 let foiLobby = MUNDO === 'pista'
 const TELAS = [
-  ['controle', '.gang-controle-pergunta', async () => { await page.keyboard.press('t') }],
-  ['saves', '.gang-saves__card', async () => { await click('.gang-saves__card') }],
+  ['titulo', '.gang-titulo', async () => { await page.keyboard.press('Enter'); await sleep(500); await click('.gang-titulo__jogar') }],
+  // SLOT=<nome da gangue>: entra nesse save; se não existir, funda uma gangue nova com esse nome (sem apagar as outras).
+  ['saves', '.gang-saves__card', async () => {
+    if (!SLOT) { await click('.gang-saves__card'); return }
+    const card = page.locator('.gang-saves__card', { hasText: SLOT }).first()
+    if (await card.count()) { await card.click().catch(() => {}); return }
+    note('save ' + SLOT + ' não existe — fundando gangue nova'); await click('.gang-saves__spray--ghost, .gang-saves__spray--primary')
+  }],
   ['fundar', '.gang-saves__spray--primary', async () => { await click('.gang-saves__spray--primary') }],
-  ['naming', '#gang-nome-input', async () => { await page.fill('#gang-nome-input', 'Bonde do Bot'); await click('.gang-naming-spray') }],
+  ['naming', '#gang-nome-input', async () => { await page.fill('#gang-nome-input', SLOT || 'Bonde do Bot'); await click('.gang-naming-spray') }],
   ['lobby-vazio', '.gang-onboarding-spray', async () => { await click('.gang-onboarding-spray') }],
   ['ficha-modal', '.gang-sheet-modal', async () => {
     const sel = page.locator('.gang-sheet-modal__select').first()
@@ -744,7 +822,7 @@ async function entrarNaPista() {
         const terr = await page.evaluate(() => window.__ganguesStore.getState().storyTarget?.territorioId)
         if (terr === MUNDO) return true
         note(`cena aberta é ${terr}, quero ${MUNDO} — voltando pro mapa`)
-        await click('.gang-cena-worldhud > button:first-child'); await sleep(1500); continue
+        await page.keyboard.press('m'); await sleep(600); await click('.gang-menu__lista li:last-child button'); await sleep(1500); continue
       }
       await tratarModal(); continue
     }
@@ -811,6 +889,8 @@ try {
     try { resultado = await jogar(); break }
     catch (e) {
       if (/closed|Target page/i.test(e.message)) throw e
+      // Página recarregou (servidor de dev, versão nova): reinstala o planejador e volta pra cena.
+      if (/__bot\w* is not a function/.test(e.message)) { note('página recarregou — reinstalando o bot'); await sleep(4000); await entrarNaPista().catch(() => {}); await instalarPlanejador().catch(() => {}); continue }
       await bug('excecao', e.message.split('\n')[0]); await page.keyboard.press('Escape').catch(() => {}); await sleep(1500)
     }
   }

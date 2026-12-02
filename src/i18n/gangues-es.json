@@ -31,7 +31,10 @@
           "ficha": "Ficha de la banda",
           "navegar": "Moverse entre los botones",
           "menu": "Menú de arriba en la calle (flechas para moverte, Esc para volver)"
-        }
+        },
+        "jogo": "Juego",
+        "idioma": "Idioma",
+        "dicas": "Consejos del Viejo Nego"
       },
       "jogo": {
         "tag": "EL JUEGO DEL CONTADOR",
@@ -82,13 +85,8 @@
         "rounds": "RONDAS",
         "damage_dealt": "DAÑO CAUSADO",
         "damage_taken": "DAÑO RECIBIDO",
-        "final_state": "ESTADO FINAL DE LAS PANDILLAS",
         "your_gang": "TU PANDILLA",
         "enemy_gang": "LA OTRA BANDA",
-        "initiative_order": "PISTA — PIQUE + BASE",
-        "complete_log": "REGISTRO COMPLETO DEL COMBATE",
-        "round_number": "RONDA {n}",
-        "no_log": "No hay ataques registrados.",
         "back_to_gang": "VOLVER A LA PANDILLA",
         "recrutar": "RECLUTAR NUEVO MIEMBRO",
         "socorro_titulo": "Los arrastraron al bar",
@@ -4882,7 +4880,8 @@
                 }
               }
             }
-          }
+          },
+          "meta_informante": "Escuchar el recado en el Bar del Alto"
         },
         "alto": {
           "informante_laje": {
@@ -5111,7 +5110,8 @@
             "regra": "Arrastra el dedo hacia atrás de la bola blanca para apuntar y dar fuerza, y suelta. Mete las 3 bolas en 6 tiros o menos. Si la blanca cae, vuelve a su lugar y cuenta el tiro.",
             "ganhou": "Aplaude despacio. \"Bonito. Ahora sí.\" Se quita el saco y lo dobla sobre la mesa. \"Ahora lo hacemos como a ti te gusta.\"",
             "perdeu": "\"Te faltaron bolas, hermano.\" Vuelve a acomodar las bolas en el triángulo. \"Ponle tiza al taco y prueba otra vez.\""
-          }
+          },
+          "meta_informante": "Escuchar el recado en el Bar del Pie del Cerro"
         },
         "morro": {
           "informante_alto": {
@@ -5292,7 +5292,8 @@
             "nome": "La caja de donaciones",
             "sub": "para quien lo necesite",
             "linha": "En la caja de donaciones alguien dejó algo de dinero y un frasco de jarabe. La señora de la guardería dice que es para ti: \"quien ayuda a la guardería, la guardería lo ayuda.\""
-          }
+          },
+          "meta_informante": "Escuchar el recado del bar (en el Conjunto)"
         },
         "aval": {
           "aval_morro_pista": {
@@ -5602,7 +5603,8 @@
             "nome": "El tanque de agua",
             "sub": "la llave de paso de la azotea",
             "intro": "La llave de paso del tanque del Óxido está en una maraña de tubos. Encuentra el camino sin abrir el equivocado — un error y la tropa recibe una descarga, y el ruido atrae al conserje."
-          }
+          },
+          "meta_informante": "Hablar con Doña Lurdes (en la Bajada)"
         },
         "boss_trancado": "Cierra los puntos antes de subir de nivel, chico.",
         "treta_nao": "Ahora no, tranqui",
@@ -6041,15 +6043,6 @@
         "checklist_dica": "Cierra todo esto y se abre la brecha por debajo del muro — por ahí se llega al Carvão.",
         "checklist_tunel_aberto": "La brecha se abrió. Ve al rancho pegado al muro y baja. El Carvão está mano a mano en nivel 15 — si tu tropa está abajo, farmea unas peleas antes.",
         "checklist_dominada": "La Pista es tuya. El muro está abierto ahora, entra y sal cuando quieras.",
-        "minimapa": {
-          "titulo": "Radar",
-          "abrir": "Abrir el radar",
-          "fechar": "Recoger el radar",
-          "passos": "{n} pasos",
-          "tunel": "La boca del túnel",
-          "galpao": "El galpón del Carvão",
-          "limpo": "Zona limpia, chico."
-        },
         "descanso_completo": "Cura completa: vida, caídos y estados (−{grana})",
         "agiota_socorro": "Pedirle socorro al {agiota}",
         "agiota_socorro_tag": "El {agiota} pierde la paciencia",
@@ -6430,7 +6423,8 @@
                 "Y no vas a ver a ninguno de los dos."
               ]
             }
-          }
+          },
+          "meta_informante": "Hablar con Duda (en la Pista)"
         },
         "briga_auto": "Pelea auto",
         "briga_auto_aviso": {
@@ -6625,13 +6619,28 @@
           },
           "deposito": {
             "nome": "Depósito de Don Nono"
-          }
+          },
+          "meta_informante": "Escuchar la radio pirata (en la Feria)"
         },
         "carregando": "Cargando",
         "bando_titulo": "Te enfrentas a ({n})",
         "bando_nivel": "NV {n}",
         "hint_andar_teclado": "Camina con las flechas (o WASD) y baja a la calle.",
-        "hint_interagir_teclado": "Llegaste a un punto caliente — aprieta E."
+        "hint_interagir_teclado": "Llegaste a un punto caliente — aprieta E.",
+        "confirma_sair_bairro": "¿Salir del barrio? Presiona de nuevo para irte.",
+        "guia": {
+          "mostrando": "Siguiente:",
+          "dica": "Pista",
+          "dica_aria": "Mostrar hacia dónde ir",
+          "pular": "cualquier botón salta"
+        },
+        "menu": {
+          "abrir": "Abrir menú",
+          "titulo": "Menú",
+          "ficha": "Ficha del grupo",
+          "sair_bairro": "Salir del barrio",
+          "continuar": "Continuar"
+        }
       },
       "enemy_album": {
         "1701": "Maneja la moto del asalto. No se baja, solo acelera — el que se baja es el de atrás.",
@@ -7479,11 +7488,6 @@
         "escudo": "La guardia aguantó {v} de daño"
       },
       "resultado": {
-        "destaques": "Destacados",
-        "mais_dano": "más daño",
-        "mais_abates": "más derribos",
-        "maior_golpe": "Golpe más fuerte · {nome}",
-        "criticos": "críticos",
         "vitoria": "Victoria",
         "derrota": "Derrota"
       },
@@ -7513,14 +7517,23 @@
         "depois": "Ahora no"
       },
       "controle": {
-        "titulo": "¿Cómo quieres jugar?",
-        "texto": "Estás en la computadora. Elige teclado o mouse — puedes cambiarlo después en Opciones.",
+        "opcao": "Jugando con",
+        "toque": "Táctil",
         "teclado": "Teclado",
-        "teclado_dica": "Flechas para elegir, Enter para confirmar, Esc para volver",
-        "mouse": "Mouse",
-        "mouse_dica": "Haz clic en los botones y usa el joystick en pantalla",
-        "rodape": "Atajo: T = teclado · M = mouse",
-        "opcao": "Jugar con"
+        "mouse": "Ratón",
+        "controle": "Mando"
+      },
+      "titulo": {
+        "aperte": "Pulsa cualquier botón",
+        "toque": "Toca para empezar",
+        "jogar": "Jugar"
+      },
+      "dicas_mundo": {
+        "titulo": "Libreta del Viejo Nego",
+        "recruta": "Hay lugar en la pandilla. Abre la ficha del grupo y suma a alguien.",
+        "equipar": "Lo que está en la mochila no pelea solo — póntelo en la ficha del grupo.",
+        "loja": "Con esa plata ya puedes ver la tienda del bar. Hay buenas piezas.",
+        "rinha": "¿Te están pegando? La riña sube a la pandilla rápido. Prende el automático y deja que ruede."
       }
     }
   }

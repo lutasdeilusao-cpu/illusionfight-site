@@ -1,8 +1,8 @@
-/* O momento do golpe: painel embaixo, a luta visível atrás. */
+/* O momento do golpe: painel embaixo; o placar do topo continua visível, o log do meio fica escondido atrás do véu. */
 .golpe {
   position: fixed; inset: 0 var(--gang-gutter); z-index: 9999;
   display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
-  background: linear-gradient(to bottom, rgba(2, 5, 8, 0.15), rgba(2, 5, 8, 0.7) 55%);
+  background: linear-gradient(to bottom, rgba(2, 5, 8, 0.3) 0%, rgba(2, 5, 8, 0.86) 24%, rgba(2, 5, 8, 0.92) 100%);
   overscroll-behavior: none; touch-action: none;
 }
 .golpe-sprite { display: block; width: 227px; margin-bottom: -6px; background-repeat: no-repeat; image-rendering: pixelated; filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.6)); }

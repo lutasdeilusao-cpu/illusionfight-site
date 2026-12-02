@@ -22,6 +22,7 @@ import GanguesKoTutorial from '../components/GanguesKoTutorial'
 import GanguesCombatRoster from '../components/GanguesCombatRoster'
 import GanguesCombatTopBar from '../components/GanguesCombatTopBar'
 import GanguesPistaTempo from '../components/GanguesPistaTempo'
+import GanguesCombatPalco from '../components/GanguesCombatPalco'
 import GanguesCombatLogList from '../components/GanguesCombatLogList'
 import GanguesAutoBolinhas from '../components/GanguesAutoBolinhas'
 import GanguesCombatOverlays from '../components/GanguesCombatOverlays'
@@ -373,6 +374,7 @@ export default function GanguesCombat({ onNavigate, onSairConfirmado }) {
         onAbrirFicha={setFichaAberta} dmgPops={fx.dmgPops} t={t}
       />
 
+      {!modoMultidaoAtivo && <GanguesCombatPalco t={t} players={players} enemies={enemies} actingKey={machine.currentActor?.key} alvoKey={selectedTarget} territorioId={store.storyTarget?.territorioId} />}
       <GanguesCombatLogList log={log} t={t} ref={logEndRef} />
 
       <GanguesCombatRoster

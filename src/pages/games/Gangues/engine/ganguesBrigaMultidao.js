@@ -118,7 +118,7 @@ export function avancarRodadaMultidao(estado, tatica = {}) {
     const result = resolveGanguesAction({
       attacker: actor, defender: target, action: { type: 'attack', mode: 'attack' },
       rolls: { fa: d3(), fd: d3() },
-      activeSpecialId, forcedSpecial,
+      activeSpecialId, forcedSpecial, rodada: round,
     })
     lista = aplicarAtaque(lista, actor.key, target.key, result)
     registrar({ type: 'attack', side: actor.side, actorKey: actor.key, targetKey: target.key, result, confuso: target.key !== original.key })

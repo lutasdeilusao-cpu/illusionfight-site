@@ -8,8 +8,6 @@ import GanguesRepRecompensaModal from '../components/GanguesRepRecompensaModal'
 import GanguesRetratoImg from '../components/GanguesRetratoImg'
 import LevelUpModal from '../components/resultado/LevelUpModal'
 import ResultadoRecompensa from '../components/resultado/ResultadoRecompensa'
-import ResultadoDestaques from '../components/resultado/ResultadoDestaques'
-import ResultadoDetalhes from '../components/resultado/ResultadoDetalhes'
 import { useGanguesAvancoAutomatico, GANGUES_AVANCO_AUTO_MS } from '../hooks/useGanguesBrigaAutomatica.js'
 import { getGanguesItem } from '../data/ganguesItens.js'
 import { avancarRinha } from '../data/cenas/cenaHelpers.js'
@@ -19,9 +17,9 @@ import '../components/resultado/resultado.css'
 // Tutorial de como o AP é dividido: aparece na 1ª vitória (por conta).
 const XP_TUTORIAL_ID = 'xp_v2'
 
-// Tela de resultado da luta, de cima pra baixo por importância: vitória ou
-// derrota, o socorro (derrota na cena), o que a gangue ganhou, os destaques e
-// os detalhes (fechados). Os botões ficam presos embaixo.
+// Tela de resultado da luta, só o básico: vitória ou derrota, o socorro
+// (derrota na cena) e o que a gangue ganhou (XP, grana, itens, nível).
+// Os botões ficam presos embaixo.
 export default function GanguesVictoryReport({
   t, store, report, victory, torre, cenaChefe, noModoHistoria, storyAlvo,
   podeRecrutar, recrutar, levelUps, clearLevelUps, rewardSummary, socorro, onNavigate,
@@ -106,8 +104,6 @@ export default function GanguesVictoryReport({
         <GangTip text={t('games.gangues.xp_tutorial.regra')} side="right" isLast onNext={fecharXpTip} onSkip={fecharXpTip} />
       )}
 
-      <ResultadoDestaques t={t} report={report} />
-      <ResultadoDetalhes t={t} report={report} />
 
       <footer className="resultado-acoes">
         {torre ? (

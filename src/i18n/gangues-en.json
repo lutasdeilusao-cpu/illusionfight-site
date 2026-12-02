@@ -31,7 +31,10 @@
           "ficha": "Crew sheet",
           "navegar": "Move between buttons",
           "menu": "Top menu on the street (arrows move in it, Esc goes back)"
-        }
+        },
+        "jogo": "Game",
+        "idioma": "Language",
+        "dicas": "Old Nego's tips"
       },
       "jogo": {
         "tag": "THE ACCOUNTANT'S GAME",
@@ -82,13 +85,8 @@
         "rounds": "ROUNDS",
         "damage_dealt": "DAMAGE DEALT",
         "damage_taken": "DAMAGE TAKEN",
-        "final_state": "FINAL GANG STATUS",
         "your_gang": "YOUR GANG",
         "enemy_gang": "THE OTHER CREW",
-        "initiative_order": "TRACK — PACE + BASE",
-        "complete_log": "COMPLETE BATTLE LOG",
-        "round_number": "ROUND {n}",
-        "no_log": "No attacks recorded.",
         "back_to_gang": "BACK TO GANG",
         "recrutar": "RECRUIT NEW MEMBER",
         "socorro_titulo": "They dragged you to the bar",
@@ -4882,7 +4880,8 @@
                 }
               }
             }
-          }
+          },
+          "meta_informante": "Hear the message at the Hilltop Bar"
         },
         "alto": {
           "informante_laje": {
@@ -5111,7 +5110,8 @@
             "regra": "Drag your finger back from the cue ball to aim and set the power, then let go. Sink all 3 balls in 6 shots or fewer. A scratched cue ball goes back to its spot and costs the shot.",
             "ganhou": "He claps slowly. \"Nice. Now we're talking.\" He takes off his jacket and folds it on the table. \"Now we do it the way you like.\"",
             "perdeu": "\"Ran out of shots, kid.\" He racks the balls again. \"Chalk up and try another.\""
-          }
+          },
+          "meta_informante": "Hear the message at the Foot of the Hill Bar"
         },
         "morro": {
           "informante_alto": {
@@ -5292,7 +5292,8 @@
             "nome": "The donation box",
             "sub": "for whoever needs it",
             "linha": "In the donation box, somebody left a little cash and a bottle of syrup. The daycare lady says it's for you: \"whoever helps the daycare, the daycare helps.\""
-          }
+          },
+          "meta_informante": "Hear the message at the bar (in the Projects)"
         },
         "aval": {
           "aval_morro_pista": {
@@ -5602,7 +5603,8 @@
             "nome": "The water tank",
             "sub": "the rooftop valve",
             "intro": "The valve on Rust's water tank sits in a tangle of pipes. Find the way without opening the wrong one — one mistake and the crew gets shocked, and the noise brings the janitor."
-          }
+          },
+          "meta_informante": "Talk to Dona Lurdes (in the Lowside)"
         },
         "boss_trancado": "Lock the spots down before you level up, kid.",
         "treta_nao": "Not now, chill",
@@ -6041,15 +6043,6 @@
         "checklist_dica": "Close all of this and the gap under the wall opens — that's how you reach Carvão.",
         "checklist_tunel_aberto": "The gap is open. Head to the shack against the wall and go down. Carvão is an even fight at level 15 — if your crew is below that, grind a few fights first.",
         "checklist_dominada": "Strip's yours. The wall's open now, come and go as you please.",
-        "minimapa": {
-          "titulo": "Radar",
-          "abrir": "Open the radar",
-          "fechar": "Collapse the radar",
-          "passos": "{n} steps",
-          "tunel": "The tunnel mouth",
-          "galpao": "Carvão's warehouse",
-          "limpo": "Area's clear, kid."
-        },
         "descanso_completo": "Full recovery: health, downed and status (−{grana})",
         "agiota_socorro": "Beg {agiota} for help",
         "agiota_socorro_tag": "{agiota}'s out of patience",
@@ -6430,7 +6423,8 @@
                 "And you won't see either one."
               ]
             }
-          }
+          },
+          "meta_informante": "Talk to Duda (on the Track)"
         },
         "briga_auto": "Auto brawl",
         "briga_auto_aviso": {
@@ -6625,13 +6619,28 @@
           },
           "deposito": {
             "nome": "Old Nono's Storeroom"
-          }
+          },
+          "meta_informante": "Listen to the pirate radio (at the Market)"
         },
         "carregando": "Loading",
         "bando_titulo": "You face ({n})",
         "bando_nivel": "LV {n}",
         "hint_andar_teclado": "Walk with the arrows (or WASD) and head down to the street.",
-        "hint_interagir_teclado": "You hit a hot spot — press E."
+        "hint_interagir_teclado": "You hit a hot spot — press E.",
+        "confirma_sair_bairro": "Leave the neighborhood? Press again to go.",
+        "guia": {
+          "mostrando": "Next:",
+          "dica": "Hint",
+          "dica_aria": "Show which way to go",
+          "pular": "any button skips"
+        },
+        "menu": {
+          "abrir": "Open menu",
+          "titulo": "Menu",
+          "ficha": "Crew sheet",
+          "sair_bairro": "Leave the hood",
+          "continuar": "Resume"
+        }
       },
       "enemy_album": {
         "1701": "Rides the stick-up bike. Never gets off, just revs — the backseat does the talking.",
@@ -7479,11 +7488,6 @@
         "escudo": "Guard soaked {v} damage"
       },
       "resultado": {
-        "destaques": "Highlights",
-        "mais_dano": "most damage",
-        "mais_abates": "most knockdowns",
-        "maior_golpe": "Biggest hit · {nome}",
-        "criticos": "crits",
         "vitoria": "Victory",
         "derrota": "Defeat"
       },
@@ -7513,14 +7517,23 @@
         "depois": "Not now"
       },
       "controle": {
-        "titulo": "How do you want to play?",
-        "texto": "You're on a computer. Choose keyboard or mouse — you can switch later in Options.",
+        "opcao": "Playing with",
+        "toque": "Touch",
         "teclado": "Keyboard",
-        "teclado_dica": "Arrows to choose, Enter to confirm, Esc to go back",
         "mouse": "Mouse",
-        "mouse_dica": "Click the buttons and use the on-screen stick",
-        "rodape": "Shortcut: T = keyboard · M = mouse",
-        "opcao": "Play with"
+        "controle": "Gamepad"
+      },
+      "titulo": {
+        "aperte": "Press any button",
+        "toque": "Tap to start",
+        "jogar": "Play"
+      },
+      "dicas_mundo": {
+        "titulo": "Old Nego's notebook",
+        "recruta": "There's room in the crew. Open the crew sheet and bring someone in.",
+        "equipar": "Gear in the bag doesn't fight by itself — put it on in the crew sheet.",
+        "loja": "With this cash you can check the shop at the bar. Good gear there.",
+        "rinha": "Getting beat? The pit levels the crew fast. Turn on auto and let it roll."
       }
     }
   }
