@@ -1,0 +1,1 @@
+import"./PuzzleAnagrama-Dd_v_KA6.js";import"./PuzzleSimonSays-tkEAci3f.js";import"./PuzzleSlidingTiles-ByBDwa45.js";
