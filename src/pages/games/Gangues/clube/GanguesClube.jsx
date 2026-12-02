@@ -4,6 +4,8 @@ import { useLanguage } from '../../../../context/LanguageContext'
 import { useGanguesStore } from '../store/useGanguesStore'
 import { getGanguesPortraitByTemplateId } from '../data/ganguesPortraits.js'
 import { sfx } from '../../../../lib/sfx'
+import { useTeclasDeAndar } from '../hooks/useGanguesCenaMovimento'
+import { camadaDoTopo } from '../hooks/useGanguesTeclado'
 import '../screens/GanguesCena.css' // joystick/controles do mundo (componente comum da cena)
 import './GanguesClube.css'
 
@@ -49,7 +51,7 @@ export default function GanguesClube({ onNavigate }) {
   })()
   const [facing, setFacing] = useState('up')
   const inputRef = useRef({ x: 0, y: 0 })
-  const keysRef = useRef(new Set())
+  const keysRef = useTeclasDeAndar()
 
   // Sem alvo de clube → não deveria estar aqui.
   useEffect(() => { if (!alvo?.clube) onNavigate('territorio') }, [alvo, onNavigate])
@@ -85,14 +87,6 @@ export default function GanguesClube({ onNavigate }) {
   }
   const prontoPraEntrar = vendaStep >= beatsSequestro.length && vendaCena === 0
 
-  // Teclado (desktop).
-  useEffect(() => {
-    const down = e => { const k = e.key.toLowerCase(); if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'w', 'a', 's', 'd'].includes(k)) { e.preventDefault(); keysRef.current.add(k) } }
-    const up = e => keysRef.current.delete(e.key.toLowerCase())
-    window.addEventListener('keydown', down); window.addEventListener('keyup', up)
-    return () => { window.removeEventListener('keydown', down); window.removeEventListener('keyup', up) }
-  }, [])
-
   // Loop de passo.
   useEffect(() => {
     if (fase !== 'saguao') return
@@ -102,7 +96,9 @@ export default function GanguesClube({ onNavigate }) {
       const k = keysRef.current
       const ix = inputRef.current.x + (k.has('arrowright') || k.has('d') ? 1 : 0) - (k.has('arrowleft') || k.has('a') ? 1 : 0)
       const iy = inputRef.current.y + (k.has('arrowdown') || k.has('s') ? 1 : 0) - (k.has('arrowup') || k.has('w') ? 1 : 0)
-      if (Math.hypot(ix, iy) > 0.35) {
+      // camada aberta por cima (fala, dica, Opções): nada anda por trás dela
+      if (camadaDoTopo()) { k.clear(); inputRef.current = { x: 0, y: 0 } }
+      else if (Math.hypot(ix, iy) > 0.35) {
         const dx = Math.abs(ix) >= Math.abs(iy) ? (ix > 0 ? 1 : -1) : 0
         const dy = dx === 0 ? (iy > 0 ? 1 : -1) : 0
         setFacing(dx > 0 ? 'right' : dx < 0 ? 'left' : dy > 0 ? 'down' : 'up')
@@ -215,7 +211,7 @@ function Stick({ onInput }) {
     <div className="gang-world-stick-zona"
       onPointerDown={start}
       onPointerMove={e => { if (active.current === e.pointerId) update(e.clientX, e.clientY) }}
-      onPointerUp={stop} onPointerCancel={stop}>
+      onPointerUp={stop} onPointerCancel={stop} onLostPointerCapture={stop}>
       <div ref={base} className="gang-world-stick"><i /></div>
     </div>
   )

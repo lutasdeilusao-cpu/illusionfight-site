@@ -46,9 +46,13 @@ import useGanguesGuiaObjetivo from '../hooks/useGanguesGuiaObjetivo.js'
 import useGanguesDicasMundo from '../hooks/useGanguesDicasMundo.js'
 import useGanguesEncontroAleatorio from '../hooks/useGanguesEncontroAleatorio.js'
 import useGanguesTrem from '../hooks/useGanguesTrem.js'
-import useGanguesTeclado, { clicarOpcao } from '../hooks/useGanguesTeclado.js'
+import useGanguesTeclado, { clicarOpcao, camadaDoTopo } from '../hooks/useGanguesTeclado.js'
 import { TremFaixa, BarraRespeito, BarraAlerta, BarreiraFaixa, BarraCaderno, BarraLinhas } from '../components/cena/GanguesBaixadaHud'
+import { useModoControle } from '../hooks/ganguesControle'
 import './GanguesCena.css'
+
+// camadas que são da própria rua (menu, bolsa, ficha, conversa de ponto): os atalhos dela seguem valendo por cima delas
+const CAMADAS_DA_RUA = '.gang-menu__painel, .gang-cena-modal'
 
 // Cada cena vira um tutorial_id próprio (`cena_intro:<cenaId>`) dentro do
 // mesmo dicionário de tutoriais vistos por CONTA (TutorialProgressContext) —
@@ -236,21 +240,26 @@ export default function GanguesCena({ onNavigate, onVoltar }) {
     onAlcancou: tipo => iniciarAleatorioRef.current?.(tipo),
   })
   // Encostou (briga automática ou encontro aleatório): trava o boneco até a luta abrir.
+  // a dica de como andar acompanha o dispositivo (trocou do mouse pro teclado: troca o texto)
+  const modo = useModoControle(), noTeclado = modo === 'teclado' || modo === 'controle'
   congeladoRef.current = Boolean(menuAberto || guia.mostrando || brigaAuto.anuncio || aleatorio.onomatopeia || aleatorio.aviso)
   useEffect(() => {
     if (intro || encontro) return
-    if (!andou && Object.keys(prog.resolvidos).length === 0) { setHint(t(`games.gangues.cena.hint_andar${document.documentElement.classList.contains('gang-teclado') ? '_teclado' : ''}`)); return }
+    if (!andou && Object.keys(prog.resolvidos).length === 0) { setHint(t(`games.gangues.cena.hint_andar${noTeclado ? '_teclado' : ''}`)); return }
     if (local) { setHint(null); return }
-    if (perto && Object.keys(prog.resolvidos).length === 0) { setHint(t(`games.gangues.cena.hint_interagir${document.documentElement.classList.contains('gang-teclado') ? '_teclado' : ''}`)); return }
+    if (perto && Object.keys(prog.resolvidos).length === 0) { setHint(t(`games.gangues.cena.hint_interagir${noTeclado ? '_teclado' : ''}`)); return }
     // Dica da quest de coleta do território (cada cena decide a sua — ver
     // `dicaQuest` em data/cenas/<território>/index.js).
     const dica = cena?.dicaQuest?.(prog, store.inventario || {})
     setHint(dica ? t(dica) : null)
-  }, [intro, encontro, andou, perto, prog, local, t, store.inventario, cena])
+  }, [intro, encontro, andou, perto, prog, local, t, store.inventario, cena, noTeclado])
   // Teclado: o hook mora AQUI, antes de qualquer return (regra dos hooks); as
   // ações são preenchidas mais abaixo em teclasRef, quando já existem.
   const teclasRef = useRef({})
-  const viaTecla = k => (...a) => (teclasRef.current[k] ? teclasRef.current[k](...a) : false)
+  // Atalho da rua só vale com a rua na frente (ou o menu/bolsa/ficha/conversa
+  // dela, que decidem sozinhos): com Opções, escalação, aviso ou dica por cima,
+  // Tab/F/B não abrem nada por trás.
+  const viaTecla = k => (...a) => { const topo = camadaDoTopo(); if (topo && !topo.closest(CAMADAS_DA_RUA)) return false; return teclasRef.current[k] ? teclasRef.current[k](...a) : false }
   useGanguesTeclado({ e: viaTecla('e'), enter: viaTecla('enter'), espaco: viaTecla('espaco'), escape: viaTecla('escape'), numero: viaTecla('numero'), b: viaTecla('b'), i: viaTecla('i'), f: viaTecla('f'), m: viaTecla('m'), tab: viaTecla('tab') }, Boolean(cena) && !intro)
   if (!cena || !terr) return <main className="gang-lobby"><button className="gang-new-sheet" onClick={onVoltar || (() => onNavigate('story'))}>{t('games.gangues.btn_voltar')}</button></main>
   // `local` aponta pra um interior inválido — o efeito acima já vai zerar; só

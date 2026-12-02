@@ -20,6 +20,8 @@ import { useEffect, useRef } from 'react'
 // só o fundo escuro (irmão do cartão) contam pelo pai.
 export const MODAIS = '[role="dialog"], [aria-modal="true"], .gang-cena-modal, .gang-modes-party-modal, .gang-world__pergunta-bg, .gang-aviso-conta, .gang-dlg-stage, .gang-tip-overlay, .gang-dados-rodada, .gang-orb-panel, .gang-opcoes'
 export const FUNDOS = '.gang-story-vs-bg, .gang-esc-bg'
+// telas onde o boneco anda (setas/WASD andam, sem seletor)
+export const MUNDO = '.gang-cena-worldpage, .gang-clube'
 const aberta = el => { const r = el.getBoundingClientRect(); return r.width > 4 && r.height > 4 && (!el.checkVisibility || el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) }
 /** A camada aberta mais de cima (a última na ordem do documento), ou null. */
 export function camadaDoTopo() {
@@ -51,9 +53,12 @@ export default function useGanguesTeclado(mapa, ativo = true, prioridade = 0) {
       // Enter/Espaço com um botão selecionado aperta ESSE botão, desde que ele
       // esteja na camada da frente (diálogo, aviso, modal) — o seletor manda.
       // Botão de uma tela de TRÁS não: aí quem está na frente recebe a tecla.
+      // Na rua sem nada aberto não tem seletor: um botão que ficou com o foco (o
+      // mouse passou ou clicou nele — HUD, "Criar conta") não rouba o Enter — vai pro jogo.
       if ((tecla === 'enter' || tecla === 'espaco') && document.documentElement.classList.contains('gang-teclado') && e.target?.matches?.(BOTAO)) {
         const topo = camadaDoTopo()
-        if (!topo || topo.contains(e.target)) return
+        if (topo ? topo.contains(e.target) : !document.querySelector(MUNDO)) return
+        if (!topo) e.target.blur()
       }
       const fn = mapaRef.current[tecla] || (/^[1-9]$/.test(tecla) && mapaRef.current.numero)
       if (!fn) return

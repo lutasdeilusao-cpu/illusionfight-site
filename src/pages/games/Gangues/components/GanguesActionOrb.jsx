@@ -4,7 +4,7 @@ import { useTutorialProgress } from '../../../../context/TutorialProgressContext
 import { textoEfeitoItem } from '../data/ganguesItens.js'
 import { describeGanguesSpecialEffect } from '../engine/ganguesSpecialEffects.js'
 import GangTip from './GangTip'
-import useGanguesTeclado, { clicarOpcao } from '../hooks/useGanguesTeclado'
+import useGanguesTeclado, { clicarOpcao, camadaDoTopo } from '../hooks/useGanguesTeclado'
 import './GanguesActionOrb.css'
 import GanguesIcone from './GanguesIcone'
 import { arteItem } from '../data/ganguesArte'
@@ -60,13 +60,16 @@ export default function GanguesActionOrb({
 
   // Teclado (Steam): A ataca direto; Enter/Espaço abre o menu; 1–9 escolhe a
   // opção N do painel aberto (atacar, talento, item, o talento N…); Esc volta/fecha.
-  useGanguesTeclado({
+  // Com outra camada na frente (Mete o pé, ficha, dica) as teclas são dela: o A não ataca por trás.
+  const livre = () => { const topo = camadaDoTopo(); return !topo || Boolean(topo.closest('.gang-orb-panel')) }
+  const soLivre = mapa => Object.fromEntries(Object.entries(mapa).map(([k, fn]) => [k, (...a) => (livre() ? fn(...a) : false)]))
+  useGanguesTeclado(soLivre({
     a: () => { if (soAuto || disabled || autoOn) return false; onAtacar(); fechar() },
     enter: () => { if (open) return false; setOpen(true); if (soAuto) abrirAuto() },
     espaco: () => { if (open) return false; setOpen(true); if (soAuto) abrirAuto() },
     escape: () => { if (!open) return false; if (tab !== 'menu') { setTab('menu'); setItemEscolhido(null) } else fechar() },
     numero: (_, n) => (open ? clicarOpcao(document.querySelector('.gang-orb-panel'), 'button:not(.gang-orb-voltar)', Number(n)) || false : false),
-  })
+  }))
 
   const onPointerDown = e => {
     dragRef.current = { dragging: true, moved: false, x: e.clientX, y: e.clientY }

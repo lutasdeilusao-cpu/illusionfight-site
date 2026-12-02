@@ -354,7 +354,7 @@ export function WorldControls({ onInput, onInteract, action, rotulo }) {
     base.current.classList.add('is-ativo'); update(e.clientX, e.clientY)
   }
   return <div className="gang-world-controls">
-    <div className="gang-world-stick-zona" onPointerDown={start} onPointerMove={e => { if (active.current === e.pointerId) update(e.clientX, e.clientY) }} onPointerUp={stop} onPointerCancel={stop}>
+    <div className="gang-world-stick-zona" onPointerDown={start} onPointerMove={e => { if (active.current === e.pointerId) update(e.clientX, e.clientY) }} onPointerUp={stop} onPointerCancel={stop} onLostPointerCapture={stop}>
       <div ref={base} className="gang-world-stick"><i /></div>
     </div>
     <div className="gang-world-botoes">
