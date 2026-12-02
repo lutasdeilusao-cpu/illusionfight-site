@@ -1,5 +1,5 @@
 // Tela de título: logo sobre a Pista à noite, "aperte qualquer botão" e o menu
-// (Jogar / Opções). Aparece uma vez por aba (sessionStorage).
+// (Jogar / Opções). Aparece em todo carregamento do jogo.
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { sfx } from '../../../../lib/sfx'
@@ -9,15 +9,13 @@ import fundo from '../assets/ui/titulo-fundo.webp'
 import './GanguesTitulo.css'
 
 const LOGOS = import.meta.glob('../assets/logos/logo-*.png', { eager: true, import: 'default' })
-const CHAVE = 'ldi-gangues-titulo-visto'
 
-export const tituloJaVisto = () => { try { return sessionStorage.getItem(CHAVE) === '1' } catch { return false } }
 
 export default function GanguesTitulo({ t, lang, onJogar }) {
   const [menu, setMenu] = useState(false)
   const [opcoes, setOpcoes] = useState(false)
   const modo = useModoControle()
-  const jogar = () => { sfx.select?.(); try { sessionStorage.setItem(CHAVE, '1') } catch { /* sem storage: aparece de novo no próximo carregamento */ } onJogar() }
+  const jogar = () => { sfx.select?.(); onJogar() }
   // Primeiro toque/clique/tecla/botão do controle em qualquer lugar abre o menu.
   useEffect(() => {
     if (menu) return

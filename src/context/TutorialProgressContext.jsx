@@ -34,10 +34,9 @@ import { useAuth } from './AuthContext'
    tutorial_id). Sem save ativo ainda (guest, ou entre telas antes de
    `definirSaveAtivo` disparar), `jaViu` sempre volta falso — mostra o
    tutorial, não trava escondido esperando um save que talvez nunca chegue.
-   Guest (sem conta): continua em localStorage, por save.
+   Guest (sem conta): só na memória — o progresso dele some ao recarregar, os tutoriais voltam junto.
    ══════════════════════════════════════════════════════════════ */
 
-const GUEST_PREFIX = 'ldi-gangues-tutorial-visto:'
 const TutorialProgressContext = createContext(null)
 
 export function TutorialProgressProvider({ children }) {
@@ -65,14 +64,11 @@ export function TutorialProgressProvider({ children }) {
 
   const jaViu = useCallback((tutorialId) => {
     if (user?.id) return saveId ? Boolean(vistos[tutorialId]) : false
-    if (vistos[tutorialId]) return true
-    try { return localStorage.getItem(GUEST_PREFIX + tutorialId) === '1' } catch { return false }
+    return Boolean(vistos[tutorialId])
   }, [user?.id, saveId, vistos])
 
   const marcarVisto = useCallback((tutorialId) => {
     if (!user?.id) {
-      try { localStorage.setItem(GUEST_PREFIX + tutorialId, '1') } catch {}
-      // muda o estado também: sem isso quem mostra a dica não re-renderiza e ela não fecha
       setVistos(prev => (prev[tutorialId] ? prev : { ...prev, [tutorialId]: true }))
       return
     }
