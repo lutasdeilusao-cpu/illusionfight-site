@@ -21,6 +21,7 @@ import banner04 from '../../../../assets/images/banners/banner-04.webp'
 import arteLendas from '../../../../assets/images/games/lendas.webp'
 import arteTrunfo from '../../../../assets/images/games/supertrunfo.webp'
 import capaContos from '../../../../assets/images/contos/capa-illusion-tales.webp'
+import SocialBar from '../../../../components/SocialBar'
 import './HomeStreaming.css'
 
 /* Inicial do celular no jeito de app de streaming: destaque de tela quase
@@ -115,6 +116,8 @@ function Destaque({ t }) {
           </Link>
           <Link to={d.info} className="hs-btn hs-btn--info"><span aria-hidden="true">ⓘ</span> {t('home.stream.info')}</Link>
         </div>
+        {/* Redes sociais logo abaixo dos botões: a pessoa vê de cara onde seguir. */}
+        <div className="hs-hero__redes"><SocialBar size="medium" /></div>
       </div>
       <nav className="hs-hero__pontos">
         {DESTAQUES.map((x, i) => (
