@@ -32,7 +32,7 @@ import GuestNotice from '../../../components/GuestNotice/GuestNotice'
 import enemiesData from './data/gangues-enemies.json'
 import { montarBandoFixo } from './data/ganguesBandoFixo.js'
 import { useModoControle } from './hooks/ganguesControle'
-import GanguesTitulo, { tituloJaVisto } from './screens/GanguesTitulo'
+import GanguesTitulo from './screens/GanguesTitulo'
 import useGanguesNavTeclado from './hooks/useGanguesNavTeclado'
 import { useLanguage } from '../../../context/LanguageContext'
 import './Gangues.css'
@@ -64,7 +64,7 @@ export default function GanguesRoute() {
   const [fase, setFase] = useState('lobby')
   // Dispositivo detectado sozinho (toque/teclado/mouse/controle) — ver hooks/ganguesControle.js.
   const { t, locale } = useLanguage()
-  const [titulo, setTitulo] = useState(() => !tituloJaVisto())
+  const [titulo, setTitulo] = useState(true)
   const modoControle = useModoControle()
   useGanguesNavTeclado(modoControle === 'teclado' || modoControle === 'controle')
   // Conta admin: loga tudo do jogo (store/ganguesDebugLog.js). Conta comum: nada.

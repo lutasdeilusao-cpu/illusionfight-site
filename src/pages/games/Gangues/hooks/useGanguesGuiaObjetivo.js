@@ -12,8 +12,9 @@ export const GUIA_EMPACOU_MS = 3 * 60 * 1000
 const SETA_MS = 4000
 
 const chave = cenaId => `ldi-gangues-guia-${cenaId}`
-function lerVistos(cenaId) { try { return new Set(JSON.parse(localStorage.getItem(chave(cenaId)) || '[]')) } catch { return new Set() } }
-function gravarVistos(cenaId, vistos) { try { localStorage.setItem(chave(cenaId), JSON.stringify([...vistos])) } catch { /* sem storage: só nesta sessão */ } }
+const convidado = cenaId => String(cenaId).endsWith(':guest')
+function lerVistos(cenaId) { if (convidado(cenaId)) return new Set(); try { return new Set(JSON.parse(localStorage.getItem(chave(cenaId)) || '[]')) } catch { return new Set() } }
+function gravarVistos(cenaId, vistos) { if (convidado(cenaId)) return; try { localStorage.setItem(chave(cenaId), JSON.stringify([...vistos])) } catch { /* sem storage: só nesta sessão */ } }
 
 /** `alvoRef.current` = { id, nome, pos } do próximo objetivo (ou null);
  *  `progresso` = nº de pontos fechados (muda quando o jogador avança);
