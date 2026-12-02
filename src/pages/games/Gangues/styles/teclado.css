@@ -1,23 +1,22 @@
-/* Teclado (Steam, 01/10/2026): quem joga no teclado navega com Tab e vê onde
-   está o foco — contorno ciano do portal, só no foco por teclado
-   (:focus-visible; toque e mouse não acendem). Mapa das teclas em
-   hooks/useGanguesTeclado.js. */
-.gang-page :focus-visible {
-  outline: 2px solid var(--if-cyan);
-  outline-offset: 2px;
-}
-
-/* MODO TECLADO (10/11/2026, ver hooks/ganguesControle.js): o seletor tem que
-   saltar aos olhos — contorno grosso + brilho, inclusive nos painéis que
-   abrem em portal fora do .gang-page (Opções, pergunta de controle). */
+/* Seletor do teclado/controle (hooks/ganguesControle.js, mapa das teclas em
+   hooks/useGanguesTeclado.js). Botão do kit selecionado já acende (arte de
+   foco) e mostra o ícone do Enter — sem contorno por cima. O resto (campo de
+   texto, slider, carta, retrato) ganha um contorno âmbar fino. Toque e mouse
+   não acendem nada. */
+.gang-page :focus-visible,
 html.gang-teclado :focus,
 html.gang-teclado .gang-nav-sel {
-  outline: 3px solid var(--if-cyan) !important;
+  outline: 2px solid var(--if-amber) !important;
   outline-offset: 3px;
-  box-shadow: 0 0 0 6px rgba(24, 218, 251, 0.18), 0 0 18px rgba(24, 218, 251, 0.55) !important;
+  box-shadow: none !important;
 }
-/* elementos recortados (clip-path) cortariam o contorno: troca pro brilho de dentro */
 html.gang-teclado [class*="gang"]:focus, html.gang-teclado .gang-nav-sel { clip-path: none !important; }
+html.gang-teclado :is(.gk-botao, .gang-cena-btn, .gdlg-btn, .gang-report-primary, .gang-report-secondary, .gang-esc__fechar, .gang-dlg-next, .gang-tip-next, .gang-dlg-skip, .gang-vs-bar-back):is(:focus, .gang-nav-sel),
+.gang-page :is(.gk-botao, .gang-cena-btn, .gdlg-btn, .gang-dlg-next, .gang-tip-next, .gang-dlg-skip):focus-visible {
+  outline: none !important;
+  border-image-source: url('../assets/ui/botao-foco.webp') !important;
+  color: var(--if-amber) !important;
+}
 
 /* Rua no teclado/controle: sem analógico (anda nas setas/WASD); o botão de
    ação fica como aviso, com o ícone da tecla/botão (GanguesTecla). */
