@@ -68,7 +68,7 @@ export default function GangDialog({ lines = [], speaker, sub, retrato, onFinish
           </p>
           <div className="gang-dlg-footer">
             <span className="gang-dlg-dots">{lines.map((_, index) => <i key={index} className={index === lineIndex ? 'gang-dlg-dot gang-dlg-dot--active' : 'gang-dlg-dot'} />)}</span>
-            <button className="gang-dlg-next" onClick={advance}>
+            <button className="gang-dlg-next" data-nav-inicio="" onClick={advance}>
               {typing ? '▸▸' : isLast ? t('games.gangues.dialogo.fechar') : t('games.gangues.dialogo.proximo')}
             </button>
           </div>

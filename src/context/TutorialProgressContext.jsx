@@ -65,12 +65,15 @@ export function TutorialProgressProvider({ children }) {
 
   const jaViu = useCallback((tutorialId) => {
     if (user?.id) return saveId ? Boolean(vistos[tutorialId]) : false
+    if (vistos[tutorialId]) return true
     try { return localStorage.getItem(GUEST_PREFIX + tutorialId) === '1' } catch { return false }
   }, [user?.id, saveId, vistos])
 
   const marcarVisto = useCallback((tutorialId) => {
     if (!user?.id) {
       try { localStorage.setItem(GUEST_PREFIX + tutorialId, '1') } catch {}
+      // muda o estado também: sem isso quem mostra a dica não re-renderiza e ela não fecha
+      setVistos(prev => (prev[tutorialId] ? prev : { ...prev, [tutorialId]: true }))
       return
     }
     if (!saveId) return

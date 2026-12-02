@@ -332,9 +332,9 @@
         "sua_vez": "Sua vez",
         "vez_inimiga": "Vez inimiga",
         "sair_confirm_titulo": "Sair da luta?",
-        "sair_confirm_texto": "Você deseja sair desse jogo e voltar ao menu? Você não ganha nenhuma recompensa por fugir da luta.",
+        "sair_confirm_texto": "Quer sair dessa briga e voltar pra rua? Fugindo você não ganha recompensa nenhuma.",
         "sair_confirm_cancelar": "Continuar lutando",
-        "sair_confirm_confirmar": "Sair pro menu",
+        "sair_confirm_confirmar": "Fugir pra rua",
         "sem_custo": "sem custo",
         "sem_poderes": "Este lutador não tem talentos ativos equipados. Equipe na progressão da ficha."
       },
