@@ -32,17 +32,16 @@
 /* Barra de Respeito — no topo da tela, embaixo do HUD. */
 .gang-respeito {
   position: absolute; top: 54px; left: 50%; transform: translateX(-50%); z-index: 30;
-  display: grid; justify-items: center; gap: 3px; padding: 5px 10px;
-  background: rgba(0, 0, 0, .72); border: 1px solid var(--terr-cor, var(--if-cyan));
-  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+  display: grid; justify-items: center; gap: 3px; padding: 0 4px;
+  border: 14px solid transparent; border-image: url('../../assets/ui/painel.webp') 62 fill / 14px stretch;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .6));
   pointer-events: none;
 }
-.gang-respeito small { font: 800 .5rem var(--font-mono); letter-spacing: .14em; color: var(--terr-cor, var(--if-cyan)); }
+.gang-respeito small { font: 800 .5rem var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--if-amber); }
 .gang-respeito__barra { display: flex; gap: 3px; }
-.gang-respeito__barra i { width: 22px; height: 7px; background: rgba(255, 255, 255, .14); }
+.gang-respeito__barra i { width: 22px; height: 7px; border-radius: 2px; background: rgba(0, 0, 0, .6); box-shadow: inset 0 1px 3px rgba(0, 0, 0, .8); }
 .gang-respeito__barra i.is-on { background: var(--terr-cor, var(--if-cyan)); box-shadow: 0 0 6px var(--terr-cor, var(--if-cyan)); }
 .gang-respeito em { font: 600 .55rem var(--font-mono); font-style: normal; color: var(--gang-branco); }
-.gang-respeito.is-cheia { border-color: var(--if-amber); }
 .gang-respeito.is-cheia .gang-respeito__barra i { background: var(--if-amber); }
 
 /* Portão da escadaria (Morro): a rua fechada de lado a lado, com o recado de onde negociar. */
@@ -53,7 +52,7 @@
 }
 .gang-barreira b {
   font: 800 .55rem var(--font-mono); letter-spacing: .08em; color: var(--gang-branco);
-  background: rgba(0, 0, 0, .8); padding: 3px 8px; max-width: 90%; text-align: center;
+  background: var(--gang-noite-950); padding: 5px 10px; border-radius: 4px; max-width: 90%; text-align: center;
 }
 
 /* Caderno do Contador (Alto): verde = dívida comprada, vermelho = batido na porrada. */
@@ -61,7 +60,6 @@
 .gang-caderno .gang-respeito__barra i.is-batido { background: var(--if-danger); box-shadow: 0 0 6px var(--if-danger); }
 
 /* Barra de Alerta (Vila): mesma peça, cor de perigo — encher é ruim. */
-.gang-alerta { border-color: var(--if-danger); }
 /* Dentro do prédio a escada de subir fica no topo: a barra vira uma linha só, sem o texto. */
 .gang-cena-worldpage.is-interior .gang-alerta { grid-auto-flow: column; align-items: center; top: 50px; }
 .gang-cena-worldpage.is-interior .gang-alerta em { display: none; }

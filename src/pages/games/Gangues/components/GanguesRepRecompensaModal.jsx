@@ -20,8 +20,7 @@ export default function GanguesRepRecompensaModal({ t, marco, onClose }) {
   return createPortal(
     <div className="gang-progression-prompt" role="dialog" aria-modal="true" aria-labelledby="gang-rep-recompensa-title">
       <div className="gang-progression-prompt__card">
-        <span className="gang-progression-prompt__icon">🎖</span>
-        <h2 id="gang-rep-recompensa-title">{t('games.gangues.cena.rep_recompensa.titulo', { valor: marco.valor })}</h2>
+        <h2 id="gang-rep-recompensa-title" className="gang-levelup-titulo">{t('games.gangues.cena.rep_recompensa.titulo', { valor: marco.valor })}</h2>
         <p>{t('games.gangues.cena.rep_recompensa.sub')}</p>
         {item && (
           <div className="gang-rep-recompensa-item">

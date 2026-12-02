@@ -7,6 +7,7 @@ import GanguesDialogoEncontro from './GanguesDialogoEncontro'
 import GanguesAgiotagem from './GanguesAgiotagem'
 import { GanguesClubeTutorial, GanguesAgiotaTutorial } from './GanguesDescansoTutorial'
 import './GanguesDescanso.css'
+import '../../styles/cena/rua.css'
 import { clubePremioDe } from '../../data/ganguesLoadout.js'
 import { apostasPossiveis } from '../../data/ganguesApostas.js'
 
@@ -97,23 +98,23 @@ export default function GanguesAgiota({ poi, onClose, onClube, territorioId = 'p
         onClose={onClose} fecharLabel={fecharLabel}
       >
         {divida > 0 && (
-          <div className="gang-cena-fiado-caderneta">
-            <p className="gang-cena-fiado-linha">{t('games.gangues.cena.fiado_devendo', { divida, agiota: nome })}</p>
+          <div className="rua-poco gds-caderneta">
+            <p>{t('games.gangues.cena.fiado_devendo', { divida, agiota: nome })}</p>
           </div>
         )}
         {/* Clube apostado (Isaias, 30/09/2026): só pra quem entra sem dívida —
             põe uma grana a mais; venceu as 3 rondas, leva o prêmio + o dobro. */}
         {divida <= 0 && apostasPossiveis(store.rep, store.grana).length > 0 && (
-          <div className="gang-cena-aposta">
-            <small>{t('games.gangues.clube.aposta_titulo')}</small>
-            <div className="gang-cena-aposta__opcoes">
+          <div className="gds-aposta">
+            <small className="rua__rotulo">{t('games.gangues.clube.aposta_titulo')}</small>
+            <div className="rua-abas">
               {[0, ...apostasPossiveis(store.rep, store.grana)].map(v => (
-                <button key={v} type="button" className={`gang-cena-aposta__opt${apostaClube === v ? ' is-escolhida' : ''}`} onClick={() => setApostaClube(v)}>
+                <button key={v} type="button" className={`gk-botao${apostaClube === v ? ' is-ativo' : ''}`} onClick={() => setApostaClube(v)}>
                   {v === 0 ? t('games.gangues.clube.aposta_nada') : `💵 ${v}`}
                 </button>
               ))}
             </div>
-            {apostaClube > 0 && <p className="gang-cena-aposta__premio">{t('games.gangues.clube.aposta_premio', { n: apostaClube * 2 })}</p>}
+            {apostaClube > 0 && <p className="rua__nota gds-aposta__premio">{t('games.gangues.clube.aposta_premio', { n: apostaClube * 2 })}</p>}
           </div>
         )}
         <GanguesClubeTutorial />
@@ -188,15 +189,15 @@ export default function GanguesAgiota({ poi, onClose, onClube, territorioId = 'p
         return (
           <GanguesDialogoEncontro retrato={retrato} nome={nome} sub={sub} falas={falas} escolhas={escolhas} onClose={onClose} fecharLabel={fecharLabel}>
             {divida > 0 && (
-              <div className="gang-cena-fiado-caderneta">
+              <div className="rua-poco gds-caderneta">
                 {pgto?.ok ? (
-                  <p className="gang-cena-fiado-linha">
+                  <p>
                     {t(pgto.restante > 0
                       ? 'games.gangues.cena.fiado_pago_parcial'
                       : 'games.gangues.cena.fiado_pago_total', { pago: pgto.pago, restante: pgto.restante, agiota: nome })}
                   </p>
                 ) : (
-                  <p className="gang-cena-fiado-linha">{t('games.gangues.cena.fiado_devendo', { divida, agiota: nome })}</p>
+                  <p>{t('games.gangues.cena.fiado_devendo', { divida, agiota: nome })}</p>
                 )}
               </div>
             )}

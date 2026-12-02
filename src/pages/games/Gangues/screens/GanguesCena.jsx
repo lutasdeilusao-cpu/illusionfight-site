@@ -154,11 +154,7 @@ export default function GanguesCena({ onNavigate, onVoltar }) {
   gateRef.current = amb?.gateAtivo || (local ? null : trem.gate)
   const localRef = useRef(local); localRef.current = local
 
-  // Nível MÉDIO da tropa de batalha — base do aviso "recomendado nível X" no
-  // TretaVS (o Isaias: o cara entra consciente ou upa antes). Morava no
-  // hook do antigo encontro aleatório (useGanguesCenaEventoAleatorio,
-  // removido 21/09/2026 junto com o próprio sistema) — nada a ver com o encontro em si, só ficava junto por
-  // conveniência; movido pra cá.
+  // Nível médio da tropa: base do aviso "recomendado nível X" da carta da treta.
   const nivelTropa = useMemo(() => {
     const time = store.activeParty.length ? store.activeParty : store.roster
     if (!time.length) return 1
@@ -388,11 +384,7 @@ export default function GanguesCena({ onNavigate, onVoltar }) {
   const iniciarTreta = (poi, { viraTreta, revela, anunciar } = {}) => {
     if (barraSeChao()) return
     const chefe = Boolean(poi.ehChefe)
-    // Gate da dívida com o agiota (Isaias, 21/09/2026: "antes de enfrentar o
-    // Carvão você tem que pagar sua dívida, não importa o tamanho... o
-    // melhor esquema pra pagar é o Clube da Luta") — só trava o CHEFE
-    // especificamente; o resto da Pista (farm, pós-muro) continua livre com
-    // dívida em aberto, senão vira soft-lock cruel demais.
+    // Chefe só com a dívida do agiota paga (o resto do bairro segue livre, senão trava).
     // Ponte entre territórios (`precisaInformante`, ganguesTerritorios.js): o
     // chefe daqui só aceita depois de falar com o informante do bairro
     // anterior (a Feira precisa do Duda, na Pista).
@@ -418,14 +410,7 @@ export default function GanguesCena({ onNavigate, onVoltar }) {
     // Briga automática: passou das travas → aviso de 2,5s e aí sim a luta.
     if (anunciar) { anunciar(() => iniciarTreta(poi, { viraTreta, revela })); return }
     guardarPosicao({ ...player, adversario: poi.id }); sfx.vs?.()
-    // `poi.fixo`: POI de NÍVEL FIXO, single-enemy (Generais da Pista) — a
-    // luta é sempre contra a MESMA ficha (`poi.enemy`) escalada pro ponto
-    // autorado `poi.pontosFixo`. `poi.pontosFixo` também existe em POIs
-    // multi-corpo (ex: galpao_m2) sem `poi.fixo` — aí GanguesRoute usa
-    // gerarBandoInimigo pra sortear os corpos com esse total fixo. Sistema
-    // antigo de "farm-lock" (travarPontosFarm, congelava o ponto do
-    // jogador na 1ª vitória de uma treta repetível) removido — não existe
-    // mais nada que escale contra o jogador pra precisar congelar.
+    // `pontosFixo`: ficha fixa do ponto (um General ou o total do bando); escolha que vira treta usa a dela.
     const pontosFixo = viraTreta ? null : poi.pontosFixo
     // Ajustes na ficha do inimigo líder desta luta: o ponto fraco do chefe
     // (Feira: as 3 páginas da caderneta → −2 Couro) e o inimigo que fica mais

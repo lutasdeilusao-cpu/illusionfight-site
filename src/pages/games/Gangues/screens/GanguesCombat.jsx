@@ -290,20 +290,20 @@ export default function GanguesCombat({ onNavigate, onSairConfirmado }) {
           save): o motor fica pausado e nada embaixo é clicável até responder. */}
       {perguntaMultidaoAtiva && (
         <div className="gang-multidao-prompt-overlay">
-          <div className="gang-multidao-prompt-box">
+          <div className="gk-painel gang-multidao-prompt-box">
             <p className="gang-multidao-prompt-texto">{t('games.gangues.multidao.prompt_pergunta')}</p>
             <p className="gang-multidao-prompt-lembra">{t('games.gangues.multidao.prompt_lembra')}</p>
             <div className="gang-multidao-prompt-acoes">
               <button
                 type="button"
-                className="gang-multidao-prompt-btn gang-multidao-prompt-btn--sim"
+                className="gk-botao gang-multidao-prompt-btn gang-multidao-prompt-btn--sim"
                 onClick={() => { setModoMultidaoOn(true); setMultidaoPromptRespondida(true) }}
               >
                 {t('games.gangues.multidao.prompt_sim')}
               </button>
               <button
                 type="button"
-                className="gang-multidao-prompt-btn"
+                className="gk-botao gang-multidao-prompt-btn"
                 onClick={() => { setModoMultidaoOn(false); setMultidaoPromptRespondida(true) }}
               >
                 {t('games.gangues.multidao.prompt_nao')}

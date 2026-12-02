@@ -8,6 +8,7 @@ import GanguesRetratoImg from '../GanguesRetratoImg'
 import GanguesDialogoEncontro from './GanguesDialogoEncontro'
 import { GanguesDescansoTutorial } from './GanguesDescansoTutorial'
 import './GanguesDescanso.css'
+import '../../styles/cena/rua.css'
 
 /* Encontro DESCANSO — a birosca. Restaura o PV/PM de TODA a tropa gastando
    grana e mostra quanto cada personagem recuperou. Repetível.
@@ -95,9 +96,9 @@ export default function GanguesDescanso({ poi, cena, onClose }) {
   }
 
   const listaCura = (detalhe) => (
-    <ul className="gds-lista">
+    <ul className="rua-lista gds-lista">
       {detalhe.map(d => (
-        <li key={d.id} className="gds-lista-item">
+        <li key={d.id} className="rua-poco rua-linha">
           <span className="gds-lista-avatar">
             <GanguesRetratoImg src={retratoMembro(d.id)} alt="" fallback={<b aria-hidden="true">{(d.nome || '?')[0]}</b>} />
           </span>

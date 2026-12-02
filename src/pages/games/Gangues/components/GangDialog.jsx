@@ -7,15 +7,9 @@ import useGanguesTeclado from '../hooks/useGanguesTeclado'
 
 const TYPE_SPEED = 20
 
-/* Diálogo padrão do LDI Gangues — cabeça grande e animada (idle: balanço
-   + "respiração"; ganha um tiquinho de "fala" enquanto o texto tá sendo
-   digitado) com um balão de fala saindo dela, sobre a parede de tijolo
-   oficial (mesmo fundo de GanguesSaveSelect/GanguesNaming). Reconstrução
-   pedida pelo Isaias (14/09/2026): "isso vai virar a comunicação padrão
-   do LDI Gangues... cabeça com destaque e animação, balão de fala saindo
-   da boca do personagem". `speaker`/`sub` = nome/legenda de quem fala;
-   `retrato` = URL do PNG da cabeça (ver ganguesNpcPortraits.js) — sem
-   retrato, cai na inicial do nome dentro do mesmo círculo animado. */
+/* Diálogo padrão do jogo: cabeça grande animada com o balão de fala saindo
+   dela. `speaker`/`sub` = quem fala; `retrato` = PNG da cabeça (sem ele, a
+   inicial no mesmo círculo). */
 export default function GangDialog({ lines = [], speaker, sub, retrato, onFinish, onSkip }) {
   const { t } = useLanguage()
   const [lineIndex, setLineIndex] = useState(0)
@@ -80,12 +74,7 @@ export default function GangDialog({ lines = [], speaker, sub, retrato, onFinish
           </div>
         </motion.div>
 
-        {/* "Pular" (pedido do Isaias, 19/09/2026 — print com um quadrado
-            branco marcando o lugar certo): antes era um selo pequeno
-            "AVANÇA LOGO ✕" discreto no canto superior direito, fácil de
-            não notar. Agora é um botão de verdade, com destaque, embaixo
-            do balão — mesmo padrão visual do resto do jogo (borda +
-            fundo sólido), não mais um selinho semi-transparente. */}
+        {/* Pular: botão de verdade embaixo do balão. */}
         <button className="gang-dlg-skip" onClick={skip}>{t('games.gangues.dialogo.pular')}</button>
       </div>
     </motion.div>

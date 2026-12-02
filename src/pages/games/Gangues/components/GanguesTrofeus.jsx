@@ -58,7 +58,7 @@ export default function GanguesTrofeus() {
         const itens = Object.entries(recompensa.itens || {}).map(([id, qtd]) => `${getGanguesItem(id)?.icone || ''}×${qtd}`)
         return (
           <motion.button key={atual.id} type="button" className="gang-trofeu-toast" onClick={() => setFila(f => f.slice(1))}
-            initial={{ y: -40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -40, opacity: 0 }}>
+            initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 40, opacity: 0 }}>
             <span className="gang-trofeu-toast__icone"><GanguesIcone arte={arteTrofeu(atual.tipo)} emoji={atual.icone} /></span>
             <span className="gang-trofeu-toast__info">
               <small>{t('games.gangues.trofeus.desbloqueou')}</small>

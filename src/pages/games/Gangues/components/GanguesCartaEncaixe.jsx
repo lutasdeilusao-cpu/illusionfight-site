@@ -38,8 +38,8 @@ export default function GanguesCartaEncaixe({ t, def, peca, alvo, indice, onClos
             <em>{textoCarta(t, escolhida)}</em>
             <p>{t('games.gangues.carta.pra_sempre')}</p>
             <div className="gang-carta-encaixe__acoes">
-              <button className="gang-equip-btn gang-equip-btn--off" onClick={() => setEscolhida(null)}>{t('games.gangues.carta.voltar')}</button>
-              <button className="gang-equip-btn" onClick={confirmar}>{t('games.gangues.carta.encaixar')}</button>
+              <button className="gk-botao gang-equip-btn--off" onClick={() => setEscolhida(null)}>{t('games.gangues.carta.voltar')}</button>
+              <button className="gk-botao" onClick={confirmar}>{t('games.gangues.carta.encaixar')}</button>
             </div>
           </div>
         ) : cartas.length === 0 ? (

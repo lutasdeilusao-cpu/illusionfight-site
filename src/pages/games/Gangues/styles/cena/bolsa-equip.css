@@ -1,76 +1,28 @@
-/* ── Bolsa: aba Equipamento (GanguesBagEquip.jsx) ── */
+/* ── Bolsa: aba Equipamento (GanguesBagEquip.jsx) e o "quem veste?" da
+   loja. Base em rua.css. ── */
 
-/* Filtro por lugar do corpo */
-.gang-bagq-slots { width: 100%; display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
-.gang-bagq-slot {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 5px 9px;
-  border: 1px solid var(--if-hair-strong);
-  background: rgba(255, 255, 255, 0.03);
-  color: var(--text-secondary);
-  font: 800 0.54rem var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase;
-  cursor: pointer;
-}
-.gang-bagq-slot b { color: var(--gang-cinza-azul-400); font-weight: 800; }
-.gang-bagq-slot.is-ativa {
-  border-color: var(--terr-cor);
-  background: color-mix(in srgb, var(--terr-cor) 16%, transparent);
-  color: var(--gang-branco);
-}
-.gang-bagq-slot.is-ativa b { color: var(--if-amber); }
+.gang-bagq-peca__linha { width: 100%; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
+.gang-bagq-peca__seta { flex-shrink: 0; font-size: .7rem; color: var(--if-amber); }
+.gang-bagq-det { display: flex; flex-direction: column; gap: 6px; padding: 0 8px 10px; }
 
-/* Peça: uma linha; tocar abre o detalhe */
-.gang-bagq-peca {
-  border: 1px solid var(--if-hair-strong);
-  background: rgba(255, 255, 255, 0.03);
-  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
-}
-.gang-bagq-peca.is-aberta { border-color: color-mix(in srgb, var(--terr-cor) 60%, transparent); }
-.gang-bagq-peca__linha {
-  width: 100%; display: flex; align-items: center; gap: 10px;
-  padding: 9px 10px; border: 0; background: none; text-align: left; cursor: pointer;
-}
-.gang-bagq-peca__icone { font-size: 1.25rem; flex-shrink: 0; }
-.gang-bagq-peca__nome { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.gang-bagq-peca__nome strong { font: 800 0.72rem var(--font-display); text-transform: uppercase; color: var(--gang-branco); }
-.gang-bagq-peca__nome small { font: 700 0.58rem var(--font-mono); color: var(--terr-cor); }
-.gang-bagq-peca__qtd { flex-shrink: 0; font: 800 0.72rem var(--font-mono); color: var(--if-amber); }
-.gang-bagq-peca__seta { flex-shrink: 0; font-size: 0.7rem; color: var(--gang-cinza-azul-400); }
-
-/* Detalhe da peça + "quem veste?" */
-.gang-bagq-det { display: flex; flex-direction: column; gap: 6px; padding: 0 10px 10px; }
-.gang-bagq-det__tags { margin: 0; font: 700 0.54rem var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-secondary); }
-.gang-bagq-det__quem { margin-top: 2px; font: 800 0.52rem var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--gang-cinza-azul-500); }
-
-.gang-bagq-cand {
-  display: flex; align-items: center; gap: 9px;
-  padding: 8px;
-  border: 1px solid var(--if-hair-strong);
-  background: rgba(0, 0, 0, 0.25);
-}
-.gang-bagq-cand.is-off { opacity: 0.55; }
+/* Candidato: quem é, o que usa hoje, o que muda e o botão */
+.gang-bagq-cand { display: flex; align-items: center; gap: 9px; padding: 8px; background: rgba(2, 5, 7, .45); }
+.gang-bagq-cand.is-off { opacity: .55; }
 .gang-bagq-cand__foto {
-  width: 34px; height: 34px; flex-shrink: 0; object-fit: cover; image-rendering: pixelated;
-  display: grid; place-items: center;
-  border: 1px solid var(--if-hair-strong); background: #0b1114;
-  font: 800 0.8rem var(--font-display); color: var(--gang-branco);
+  width: 40px; height: 40px; flex-shrink: 0; object-fit: cover; image-rendering: pixelated; border-radius: 5px;
+  display: grid; place-items: center; background: var(--gang-noite-950);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--if-amber) 40%, transparent);
+  font: 800 .8rem var(--font-display); color: var(--gang-branco);
 }
-.gang-bagq-cand__info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; text-align: left; }
-.gang-bagq-cand__info strong { font: 800 0.7rem var(--font-display); text-transform: uppercase; color: var(--gang-branco); }
-.gang-bagq-cand__info strong small { font: 700 0.54rem var(--font-mono); color: var(--if-amber); }
-.gang-bagq-cand__agora { font: 600 0.56rem var(--font-mono); color: var(--gang-cinza-azul-400); }
+.gang-bagq-cand__info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.gang-bagq-cand__info strong { font: 800 .72rem var(--font-display); text-transform: uppercase; color: var(--gang-branco); }
+.gang-bagq-cand__info strong small { font: 700 .56rem var(--font-mono); color: var(--if-amber); }
+.gang-bagq-cand__agora { font: 600 .56rem var(--font-mono); color: var(--gang-cinza-azul-400); }
+.gang-bagq-cand__agora .gang-icone { width: 16px; height: 16px; vertical-align: -3px; }
 /* O que muda na ficha: antes → depois (verde sobe, vermelho desce) */
 .gang-troca-deltas { display: flex; flex-wrap: wrap; gap: 3px 10px; }
-.gang-troca-deltas span { font: 700 0.6rem var(--font-mono); color: var(--gang-gelo-300); }
+.gang-troca-deltas span { font: 700 .6rem var(--font-mono); color: var(--gang-gelo-300); }
 .gang-troca-deltas b { color: var(--gang-cinza-azul-400); }
-.gang-troca-deltas b.is-up { color: var(--gang-pista); }
+.gang-troca-deltas b.is-up { color: var(--gang-verde-feito); }
 .gang-troca-deltas b.is-down { color: var(--if-danger); }
-.gang-bagq-cand__btn {
-  flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 2px;
-  padding: 7px 11px; cursor: pointer;
-  border: 1px solid var(--terr-cor); background: color-mix(in srgb, var(--terr-cor) 14%, transparent);
-  color: var(--terr-cor); font: 800 0.56rem var(--font-mono); letter-spacing: 0.05em; text-transform: uppercase;
-}
-.gang-bagq-cand__btn b { font-size: 0.62rem; color: var(--gang-branco); }
-.gang-bagq-cand__btn:disabled { opacity: 0.4; cursor: not-allowed; }
-.gang-bagq-cand__motivo { flex-shrink: 0; font-style: normal; font: 700 0.54rem var(--font-mono); text-transform: uppercase; color: var(--if-amber); }
+.gang-bagq-cand__motivo { flex-shrink: 0; max-width: 90px; text-align: right; font-style: normal; font: 700 .54rem var(--font-mono); text-transform: uppercase; color: var(--if-amber); }

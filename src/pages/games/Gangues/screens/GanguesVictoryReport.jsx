@@ -50,23 +50,26 @@ export default function GanguesVictoryReport({
     ms: GANGUES_AVANCO_AUTO_MS.relatorio, acao: naRinha ? proximaRinha : seguir, forcar: naRinha,
   })
 
+  // Botões do kit: o primeiro aceso (é o que o Enter aperta).
+  const botao = principal => `gk-botao ${principal ? 'is-principal gang-report-primary' : 'gang-report-secondary'}`
+
   return (
-    <main className={`gang-report gang-report--${victory ? 'victory' : 'defeat'} resultado`}>
+    <main className={`gang-tela gang-report gang-report--${victory ? 'victory' : 'defeat'}`}>
       {levelUps.length > 0 && <LevelUpModal t={t} levelUps={levelUps} onClose={clearLevelUps} />}
-      <motion.header className="gang-report-hero resultado-topo" initial={{ opacity: 0, y: -18 }} animate={{ opacity: 1, y: 0 }}>
-        <span className="resultado-topo__selo">{t(victory ? 'games.gangues.resultado.vitoria' : 'games.gangues.resultado.derrota')}</span>
-        <motion.h1 className="resultado-topo__nome" initial={{ scale: 0.85, rotate: -4 }} animate={{ scale: 1, rotate: -2 }} transition={{ type: 'spring', stiffness: 220, damping: 14 }}>
-          {store.gangName || t('games.gangues.report.your_gang')}
+      <motion.header className="resultado-topo" initial={{ opacity: 0, y: -18 }} animate={{ opacity: 1, y: 0 }}>
+        <motion.h1 className="resultado-topo__titulo" initial={{ scale: 1.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 240, damping: 15 }}>
+          {t(victory ? 'games.gangues.resultado.vitoria' : 'games.gangues.resultado.derrota')}
         </motion.h1>
+        <p className="gang-tela__sub resultado-topo__gangue">{store.gangName || t('games.gangues.report.your_gang')}</p>
         {derrotados.length > 0 && (
-          <div className="gang-report-derrotados">
+          <div className="resultado-caidos">
             {derrotados.map((member, index) => {
               const retrato = getGanguesPortraitByTemplateId(member.character_template_id)
               const nome = combatantName(t, member)
               return (
                 <motion.span
                   key={member.key}
-                  className="gang-report-derrotado"
+                  className="resultado-caido"
                   initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: 0.15 + index * 0.1 }}
                 >
@@ -81,8 +84,8 @@ export default function GanguesVictoryReport({
 
       {/* Derrota na cena: a tropa acordou na birosca e a recuperação foi cobrada. */}
       {!victory && socorro && (
-        <section className="resultado-bloco resultado-socorro">
-          <h2 className="resultado-titulo">{t(socorro.tipo === 'rinha' ? 'games.gangues.report.socorro_rinha_titulo' : 'games.gangues.report.socorro_titulo')}</h2>
+        <motion.section className="gk-painel resultado-bloco gang-socorro-panel" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}>
+          <h2 className="gang-tela__rotulo resultado-socorro__titulo">{t(socorro.tipo === 'rinha' ? 'games.gangues.report.socorro_rinha_titulo' : 'games.gangues.report.socorro_titulo')}</h2>
           {socorro.perda?.itens?.length > 0 && <p className="resultado-socorro__texto">{t('games.gangues.report.perda_item', { quem: t(`games.gangues.cena.aleatorio.${socorro.perda.quem}.nome`), itens: Object.entries(socorro.perda.itens.reduce((acc, id) => ({ ...acc, [id]: (acc[id] || 0) + 1 }), {})).map(([id, n]) => `${t(getGanguesItem(id)?.nome || '')}${n > 1 ? ` ×${n}` : ''}`).join(', ') })}</p>}
           {socorro.perda?.grana > 0 && <p className="resultado-socorro__texto">{t('games.gangues.report.perda_grana', { quem: t(`games.gangues.cena.aleatorio.${socorro.perda.quem}.nome`), n: socorro.perda.grana })}</p>}
           <p className="resultado-socorro__texto">{t(`games.gangues.report.socorro_${socorro.tipo}`, socorro)}</p>
@@ -92,7 +95,7 @@ export default function GanguesVictoryReport({
               <small>{t('games.gangues.report.socorro_clube')}</small>
             </p>
           )}
-        </section>
+        </motion.section>
       )}
 
       {victory && rewardSummary && <ResultadoRecompensa t={t} rewardSummary={rewardSummary} roster={store.roster} />}
@@ -104,33 +107,32 @@ export default function GanguesVictoryReport({
         <GangTip text={t('games.gangues.xp_tutorial.regra')} side="right" isLast onNext={fecharXpTip} onSkip={fecharXpTip} />
       )}
 
-
       <footer className="resultado-acoes">
         {torre ? (
           <>
-            {victory && <button className="gang-report-primary" onClick={() => { store.torreAvancar(); onNavigate('batalha') }}>{t('games.gangues.batalha.proximo_andar')}</button>}
-            <button className={victory ? 'gang-report-secondary' : 'gang-report-primary'} onClick={() => { store.torreEncerrar(); onNavigate('batalha') }}>{t('games.gangues.batalha.sair_torre')}</button>
+            {victory && <button className={botao(true)} onClick={() => { store.torreAvancar(); onNavigate('batalha') }}>{t('games.gangues.batalha.proximo_andar')}</button>}
+            <button className={botao(!victory)} onClick={() => { store.torreEncerrar(); onNavigate('batalha') }}>{t('games.gangues.batalha.sair_torre')}</button>
           </>
         ) : cenaChefe && victory ? (
           <>
-            {podeRecrutar && <button className="gang-report-primary" onClick={recrutar}>{t('games.gangues.report.recrutar')}</button>}
-            <button className={podeRecrutar ? 'gang-report-secondary' : 'gang-report-primary'} onClick={() => onNavigate('story')}>{t('games.gangues.story.voltar_mapa')}</button>
+            {podeRecrutar && <button className={botao(true)} onClick={recrutar}>{t('games.gangues.report.recrutar')}</button>}
+            <button className={botao(!podeRecrutar)} onClick={() => onNavigate('story')}>{t('games.gangues.story.voltar_mapa')}</button>
           </>
         ) : naRinha ? (
           <>
-            {podeRecrutar && <button className="gang-report-primary" onClick={recrutar}>{t('games.gangues.report.recrutar')}</button>}
-            <button className={podeRecrutar ? 'gang-report-secondary' : 'gang-report-primary'} onClick={proximaRinha}>{t('games.gangues.rinha.proxima')}</button>
-            <button className="gang-report-secondary" onClick={seguir}>{t('games.gangues.rinha.sair')}</button>
+            {podeRecrutar && <button className={botao(true)} onClick={recrutar}>{t('games.gangues.report.recrutar')}</button>}
+            <button className={botao(!podeRecrutar)} onClick={proximaRinha}>{t('games.gangues.rinha.proxima')}</button>
+            <button className={botao(false)} onClick={seguir}>{t('games.gangues.rinha.sair')}</button>
           </>
         ) : noModoHistoria ? (
           <>
-            {podeRecrutar && <button className="gang-report-primary" onClick={recrutar}>{t('games.gangues.report.recrutar')}</button>}
-            <button className={podeRecrutar ? 'gang-report-secondary' : 'gang-report-primary'} onClick={seguir}>
+            {podeRecrutar && <button className={botao(true)} onClick={recrutar}>{t('games.gangues.report.recrutar')}</button>}
+            <button className={botao(!podeRecrutar)} onClick={seguir}>
               {victory ? t('games.gangues.story.continuar_territorio') : socorro ? t('games.gangues.story.ir_birosca') : t('games.gangues.story.tentar_de_novo')}
             </button>
           </>
         ) : (
-          <button className="gang-report-primary" onClick={() => onNavigate('lobby')}>{t('games.gangues.report.back_to_gang')}</button>
+          <button className={botao(true)} onClick={() => onNavigate('lobby')}>{t('games.gangues.report.back_to_gang')}</button>
         )}
       </footer>
     </main>

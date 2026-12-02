@@ -1,0 +1,89 @@
+/* Miolo das telas da rua no kit (loja, banca, ferreiro, bolsa, descanso,
+   jogos, parada, ficha). A chapa é o .gk-painel; aqui vão o topo com
+   retrato, as abas, as linhas em poço escuro, os botões pequenos do kit, a
+   folha que sobe de baixo e a barra de ações no pé (dedão). */
+
+.rua { position: relative; width: 100%; min-width: 0; display: flex; flex-direction: column; gap: 10px; text-align: left; color: var(--gang-branco); }
+.rua--alta { height: min(86dvh, 720px); }
+.rua__corpo { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; display: flex; flex-direction: column; gap: 8px; }
+.rua__corpo::-webkit-scrollbar { display: none; }
+
+/* Topo: retrato, quem é, grana. O X mora no canto. */
+.rua__topo { display: flex; align-items: center; gap: 10px; min-height: 52px; }
+.rua__topo:has(+ .rua-x), .rua-x ~ .rua__topo { padding-right: 46px; }
+.rua__retrato {
+  flex: 0 0 56px; width: 56px; height: 56px; display: grid; place-items: center; overflow: hidden;
+  border-radius: 6px; background: var(--gang-noite-950);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, .8), 0 0 0 1px color-mix(in srgb, var(--if-amber) 45%, transparent);
+}
+.rua__retrato img { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+.rua__retrato b, .rua__retrato i { font: 800 1.4rem var(--font-display); font-style: normal; color: var(--gang-creme); }
+.rua__quem { flex: 1 1 auto; min-width: 0; display: grid; gap: 3px; }
+.rua__rotulo { margin: 0; font: 800 .58rem var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--if-amber); }
+.rua__titulo { margin: 0; font: 800 1.15rem/1.05 var(--font-display); letter-spacing: .05em; text-transform: uppercase; color: var(--gang-branco); text-shadow: 0 2px 8px rgba(0, 0, 0, .85); overflow-wrap: anywhere; }
+.rua__grana { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 6px; font: 800 .8rem var(--font-mono); color: var(--if-amber); background: rgba(2, 5, 7, .6); box-shadow: inset 0 2px 6px rgba(0, 0, 0, .75); white-space: nowrap; }
+.rua__fala { margin: 0; font: italic 500 .84rem/1.45 var(--font-body); color: var(--gang-creme); }
+.rua__texto { margin: 0; font: 600 .74rem/1.45 var(--font-body); color: var(--gang-gelo-300); }
+.rua__nota { margin: 0; font: 700 .56rem/1.4 var(--font-mono); letter-spacing: .03em; color: var(--gang-cinza-azul-400); }
+.rua__vazio { margin: 0; padding: 22px 8px; text-align: center; font: 700 .7rem var(--font-mono); color: var(--gang-cinza-azul-400); }
+.rua__feito { margin: 0; padding: 8px 10px; font: 800 .68rem var(--font-mono); color: var(--gang-verde-feito); }
+.rua__feito.is-ruim { color: var(--if-danger); }
+
+/* Poço: o rebaixo escuro na chapa, onde mora cada linha. */
+.rua-poco { border-radius: 6px; background: rgba(2, 5, 7, .55); box-shadow: inset 0 2px 8px rgba(0, 0, 0, .75), 0 1px 0 rgba(255, 255, 255, .05); }
+.rua-poco.is-ativo { box-shadow: inset 0 2px 8px rgba(0, 0, 0, .75), 0 0 0 1px color-mix(in srgb, var(--if-amber) 65%, transparent); }
+.rua-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.rua-linha { min-width: 0; display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 10px; }
+.rua-linha__icone { flex: none; width: 40px; height: 40px; display: grid; place-items: center; font-size: 1.5rem; }
+.rua-linha__icone img { width: 40px; height: 40px; object-fit: contain; }
+.rua-linha__texto { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.rua-linha__texto strong { font: 800 .76rem var(--font-display); letter-spacing: .03em; text-transform: uppercase; color: var(--gang-branco); overflow-wrap: anywhere; }
+.rua-linha__texto small { font: 700 .6rem var(--font-mono); color: var(--gang-creme); }
+.rua-linha__texto small + small { font-size: .54rem; color: var(--gang-cinza-azul-400); }
+.rua-linha__qtd { flex: none; font: 800 .78rem var(--font-mono); color: var(--if-amber); }
+
+/* Abas (botão pequeno do kit; a escolhida acende). */
+.rua-abas { display: flex; flex-wrap: wrap; gap: 4px; }
+.rua-abas .gk-botao { flex: 1 1 auto; white-space: nowrap; }
+.rua-abas:has(> :nth-child(4)) .gk-botao { border-width: 8px; border-image-width: 8px; padding: 0 2px; letter-spacing: .03em; }
+.gk-botao.rua-mini, .rua-abas .gk-botao {
+  min-height: 42px; padding: 0 4px; border-width: 10px; border-image-width: 10px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  font: 800 .58rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gang-gelo-300);
+}
+.rua-abas .gk-botao b { color: var(--if-amber); }
+.gk-botao.is-ativo, .gk-botao.is-principal { border-image-source: url('../../assets/ui/botao-foco.webp'); color: var(--if-amber); }
+
+/* Botão de preço/ação da linha: valor em cima, verbo embaixo. */
+.gk-botao.rua-preco {
+  flex: none; min-width: 84px; min-height: 52px; padding: 0 2px; border-width: 10px; border-image-width: 10px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+}
+.rua-preco b { font: 800 .76rem var(--font-mono); color: var(--gang-branco); white-space: nowrap; }
+.rua-preco small { font: 800 .5rem var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--if-amber); }
+
+/* X de fechar no canto da chapa. */
+.gk-botao.rua-x { position: absolute; z-index: 3; top: -6px; right: -4px; width: 46px; height: 46px; padding: 0; border-width: 10px; border-image-width: 10px; display: grid; place-items: center; font: 800 1.1rem/1 var(--font-display); }
+
+/* Barra de ações no pé. */
+.rua-acoes { flex: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
+.rua-acoes--pilha { grid-auto-flow: row; }
+.rua-acoes .gk-botao { min-height: 54px; padding: 0 6px; font: 800 .7rem var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+
+/* Folha que sobe de baixo (detalhe do item, do talento, troca de peça). */
+.rua-folha { position: fixed; z-index: 1200; inset: 0 var(--gang-gutter); display: flex; align-items: flex-end; justify-content: center; padding: 10px 8px max(12px, env(safe-area-inset-bottom, 0px)); overscroll-behavior: none; }
+.rua-folha__scrim { position: absolute; inset: 0; border: 0; background: rgba(2, 5, 7, .8); backdrop-filter: blur(4px); }
+.rua-folha__card { position: relative; width: 100%; max-width: var(--app-w); max-height: 88dvh; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; display: flex; flex-direction: column; gap: 8px; }
+.rua-folha__card::-webkit-scrollbar { display: none; }
+.rua-folha__arte { align-self: center; width: 76px; height: 76px; display: grid; place-items: center; font-size: 2.6rem; }
+.rua-folha__arte img { width: 76px; height: 76px; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .6)); }
+.rua-folha .rua__titulo, .rua-folha .rua__rotulo { text-align: center; }
+.rua-folha__da { display: grid; gap: 3px; padding: 10px 12px; }
+.rua-folha__da small { font: 800 .52rem var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gang-cinza-azul-400); }
+.rua-folha__da strong { font: 800 .92rem var(--font-display); color: var(--if-amber); }
+
+/* Parada / desafio: o puzzle mora num poço; o selo do desfecho no topo. */
+.rua .gang-cena-puzzle-wrap { padding: 10px 6px; }
+.gang-parada__selo { align-self: center; width: 64px; height: 64px; display: grid; place-items: center; border-radius: 50%; font: 900 1.8rem var(--font-display); color: var(--if-danger); background: rgba(2, 5, 7, .6); box-shadow: inset 0 2px 8px rgba(0, 0, 0, .8), 0 0 0 2px currentColor; }
+.gang-parada__selo.is-ok { color: var(--gang-verde-feito); }
+.gang-parada__desfecho { text-align: center; }

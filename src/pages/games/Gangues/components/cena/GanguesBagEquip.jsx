@@ -50,7 +50,7 @@ export function Candidato({ t, member, def, peca, acao }) {
       : t('games.gangues.equip.so_caminho', { caminho: t(`games.gangues.loadout.paths.${def.caminho}.name`) }))
     : jaEssa ? t('games.gangues.bag.ja_equipado') : null
   return (
-    <div className={`gang-bagq-cand${motivo ? ' is-off' : ''}`}>
+    <div className={`rua-poco gang-bagq-cand${motivo ? ' is-off' : ''}`}>
       <GanguesRetratoImg className="gang-bagq-cand__foto" src={getGanguesPortraitByTemplateId(member.character_template_id)} fallback={<span className="gang-bagq-cand__foto">{(member.sheet_name || '?')[0]}</span>} />
       <div className="gang-bagq-cand__info">
         <strong>{member.sheet_name || '?'} <small>NV {nivel}</small></strong>
@@ -65,8 +65,8 @@ export function Candidato({ t, member, def, peca, acao }) {
       </div>
       {motivo
         ? <em className="gang-bagq-cand__motivo">{motivo}</em>
-        : <button className="gang-bagq-cand__btn" disabled={acao.semGrana} onClick={() => acao.onClick(member.id)}>
-          {acao.label}{acao.preco != null && <b>💵 {acao.preco}</b>}
+        : <button className="gk-botao rua-preco gang-bagq-cand__btn" disabled={acao.semGrana} onClick={() => acao.onClick(member.id)}>
+          {acao.preco != null && <b>💵 {acao.preco}</b>}<small>{acao.label}</small>
         </button>}
     </div>
   )
@@ -95,37 +95,37 @@ export default function GanguesBagEquip({ store, t, onFeito }) {
   }
 
   return <>
-    <div className="gang-bagq-slots" role="tablist">
+    <div className="rua-abas" role="tablist">
       {['todos', ...SLOTS.filter(s => porSlot[s])].map(s => (
-        <button key={s} role="tab" aria-selected={s === slot} className={`gang-bagq-slot${s === slot ? ' is-ativa' : ''}`}
+        <button key={s} role="tab" aria-selected={s === slot} className={`gk-botao${s === slot ? ' is-ativo' : ''}`}
           onClick={() => { sfx.select?.(); setSlot(s); setAberta(null) }}>
           {s === 'todos' ? t('games.gangues.bag.todos') : t(`games.gangues.equip.slots.${s}`)}
           <b>{s === 'todos' ? pecas.reduce((n, p) => n + p.qtd, 0) : porSlot[s]}</b>
         </button>
       ))}
     </div>
-    <div className="gang-bag-lista">{lista.map(item => {
+    <div className="rua-lista">{lista.map(item => {
       const { chave, def, peca, qtd } = item
       const aberto = aberta === chave
-      return <div key={chave} className={`gang-bagq-peca${aberto ? ' is-aberta' : ''}`}>
-        <button className="gang-bagq-peca__linha" aria-expanded={aberto} onClick={() => { sfx.select?.(); setAberta(aberto ? null : chave) }}>
-          <span className="gang-bagq-peca__icone"><GanguesIcone arte={arteEquip(def.id)} emoji={def.icone} /></span>
-          <span className="gang-bagq-peca__nome">
+      return <div key={chave} className={`rua-poco gang-bagq-peca${aberto ? ' is-ativo' : ''}`}>
+        <button className="rua-linha gang-bagq-peca__linha" aria-expanded={aberto} onClick={() => { sfx.select?.(); setAberta(aberto ? null : chave) }}>
+          <span className="rua-linha__icone"><GanguesIcone arte={arteEquip(def.id)} emoji={def.icone} /></span>
+          <span className="rua-linha__texto">
             <strong>{nomePeca(t, def, peca)}</strong>
             <small>{textoBonusEquip(t, def, peca?.aprim || 0) || '—'}</small>
           </span>
-          <span className="gang-bagq-peca__qtd">×{qtd}</span>
+          <span className="rua-linha__qtd">×{qtd}</span>
           <span className="gang-bagq-peca__seta">{aberto ? '▴' : '▾'}</span>
         </button>
         {aberto && <div className="gang-bagq-det">
-          <p className="gang-bagq-det__tags">
+          <p className="rua__nota">
             {t(`games.gangues.equip.slots.${def.slot}`)} · {t(`games.gangues.equip.raridade.${def.raridade}`)} · {def.caminho === 'livre' ? t('games.gangues.equip.qualquer_caminho') : t('games.gangues.equip.so_caminho', { caminho: t(`games.gangues.loadout.paths.${def.caminho}.name`) })} · {t('games.gangues.equip.nivel_min', { n: nivelMinEquip(def) })}
           </p>
-          <small className="gang-bagq-det__quem">{t('games.gangues.bag.quem_usa')}</small>
+          <small className="rua__rotulo">{t('games.gangues.bag.quem_usa')}</small>
           {time.map(m => <Candidato key={m.id} t={t} member={m} def={def} peca={peca} acao={{ label: t('games.gangues.equip.equipar'), onClick: id => equiparEm(item, id) }} />)}
         </div>}
       </div>
     })}</div>
-    <p className="gang-bag-nota">{t('games.gangues.bag.nota_equip')}</p>
+    <p className="rua__nota">{t('games.gangues.bag.nota_equip')}</p>
   </>
 }

@@ -1,39 +1,21 @@
 import { useLanguage } from '../../../../../context/LanguageContext'
 import { useTutorialProgress } from '../../../../../context/TutorialProgressContext'
+import { useGanguesStore } from '../../store/useGanguesStore'
 import GangTip from '../GangTip'
 
-// Explica o farol de status dos alvos na rua em 2 momentos bem separados
-// (pedido do Isaias, 13/09/2026 — quer tutorial PROGRESSIVO, cada coisa
-// explicada só quando ela realmente importa, não tudo de uma vez no início):
-//  - "farol" na 1ª vez que o jogador vê a rua com algum alvo disponível —
-//    explica vermelho (obrigatório) e amarelo (opcional);
-//  - "feito" só quando o PRIMEIRO alvo vira verde de verdade (resolvido OU
-//    farmável — ver `farolDe()` em GanguesCenaAtores.jsx) — explica que
-//    treta repetível continua batível à vontade mesmo já "feita".
-// v2 (13/09/2026): trocado de verde=alvo/azul=farmável pro farol
-// vermelho/amarelo/verde (pedido do Isaias — "farol" é mais representativo
-// e universal, não precisa de tutorial pra decorar o que cada cor quer
-// dizer) — id novo de propósito pra reexibir pra quem só viu a versão
-// antiga, já que o SIGNIFICADO das cores mudou, não só o texto.
-// Escopado por CONTA (TutorialProgressContext), não mais por save/aparelho —
-// pedido do Isaias (14/09/2026).
-// Um aviso só com as 3 cores (29/09/2026 — antes o verde vinha num 2º aviso,
-// mais tarde; o Isaias prefere 1 tutorial que fala 2 coisas a 2 que aparecem).
+// O farol dos pontos (vermelho obrigatório, amarelo opcional, verde feito)
+// num aviso só, visto uma vez por conta. Só depois da 1ª luta: antes dela a
+// rua tem um ponto só e nada verde, e a primeira coisa é brigar, não ler.
 const TUTORIAL_FAROL = 'alvo_farol_v3'
 
-/** `alvos`: os alvos atuais da cena (amb.alvos). Quem monta decide QUANDO
- *  faz sentido (rua, sem intro/fade/encontro cobrindo a tela) — este
- *  componente só decide se mostra o aviso. */
+/** `alvos`: os alvos atuais da cena. Quem monta decide quando a rua está
+ *  livre (sem intro/fade/encontro); aqui só se decide se o aviso aparece. */
 export default function GanguesAlvoTutorial({ alvos }) {
   const { t } = useLanguage()
   const { jaViu, marcarVisto, carregado } = useTutorialProgress()
+  const jaBrigou = useGanguesStore(s => Boolean(s.storyProgress?.__primeiraLutaFeita))
 
-  if (!carregado || !alvos?.length) return null
-
-  if (!jaViu(TUTORIAL_FAROL)) {
-    const fechar = () => marcarVisto(TUTORIAL_FAROL)
-    return <GangTip text={t('games.gangues.alvo_tutorial.farol')} side="right" isLast onNext={fechar} onSkip={fechar} />
-  }
-
-  return null
+  if (!carregado || !jaBrigou || !alvos?.length || jaViu(TUTORIAL_FAROL)) return null
+  const fechar = () => marcarVisto(TUTORIAL_FAROL)
+  return <GangTip text={t('games.gangues.alvo_tutorial.farol')} side="right" isLast onNext={fechar} onSkip={fechar} />
 }

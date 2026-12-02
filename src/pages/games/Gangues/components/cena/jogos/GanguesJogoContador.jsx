@@ -9,6 +9,7 @@ import { sfx } from '../../../../../../lib/sfx'
 import JogoPorrinha from './JogoPorrinha'
 import JogoBilhar from './JogoBilhar'
 import './JogosContador.css'
+import '../../../styles/cena/rua.css'
 
 const JOGOS = { porrinha: JogoPorrinha, bilhar: JogoBilhar }
 
@@ -24,16 +25,16 @@ export default function GanguesJogoContador({ poi, onResolve, onClose }) {
   const deNovo = () => { setPartida(n => n + 1); setFase('jogo') }
 
   return (
-    <div className="gang-cena-enc gang-jogo">
-      {fase !== 'jogo' && <button className="gang-cena-enc-x" onClick={onClose} aria-label={t('games.gangues.cena.fechar')}>✕</button>}
-      <span className="gang-jogo-tag">{t('games.gangues.jogo.tag')}</span>
-      <h3>{t(`${base}.nome`)}</h3>
+    <div className="gk-painel rua gang-jogo">
+      {fase !== 'jogo' && <button className="gk-botao rua-x" onClick={onClose} aria-label={t('games.gangues.cena.fechar')}>✕</button>}
+      <span className="rua__rotulo">{t('games.gangues.jogo.tag')}</span>
+      <h3 className="rua__titulo">{t(`${base}.nome`)}</h3>
 
       {fase === 'intro' && (
         <>
-          <p className="gang-jogo-fala">{t(`${base}.fala`)}</p>
-          <p className="gang-jogo-regra">{t(`${base}.regra`)}</p>
-          <button className="gang-jogo-acao" onClick={() => { sfx.select?.(); setFase('jogo') }}>{t('games.gangues.jogo.comecar')}</button>
+          <p className="rua__fala">{t(`${base}.fala`)}</p>
+          <p className="rua__texto">{t(`${base}.regra`)}</p>
+          <button className="gk-botao is-principal gang-jogo-acao" onClick={() => { sfx.select?.(); setFase('jogo') }}>{t('games.gangues.jogo.comecar')}</button>
         </>
       )}
 
@@ -41,12 +42,12 @@ export default function GanguesJogoContador({ poi, onResolve, onClose }) {
 
       {fase === 'fim' && (
         <>
-          <p className="gang-jogo-fala">{t(`${base}.${ganhou ? 'ganhou' : 'perdeu'}`)}</p>
+          <p className="rua__fala">{t(`${base}.${ganhou ? 'ganhou' : 'perdeu'}`)}</p>
           {ganhou
-            ? <button className="gang-jogo-acao" onClick={() => onResolve({ ok: true, recompensa: poi.recompensa, revela: poi.revela })}>{t('games.gangues.jogo.seguir')}</button>
-            : <div className="gang-jogo-fim-botoes">
-                <button className="gang-jogo-acao" onClick={deNovo}>{t('games.gangues.jogo.de_novo')}</button>
-                <button className="gang-jogo-acao is-sec" onClick={onClose}>{t('games.gangues.cena.fechar')}</button>
+            ? <button className="gk-botao is-principal gang-jogo-acao" onClick={() => onResolve({ ok: true, recompensa: poi.recompensa, revela: poi.revela })}>{t('games.gangues.jogo.seguir')}</button>
+            : <div className="rua-acoes">
+                <button className="gk-botao is-principal gang-jogo-acao" onClick={deNovo}>{t('games.gangues.jogo.de_novo')}</button>
+                <button className="gk-botao gang-jogo-acao" onClick={onClose}>{t('games.gangues.cena.fechar')}</button>
               </div>}
         </>
       )}

@@ -1,134 +1,15 @@
-/* LDI Gangues — Cena — loja, folha de item, bolsa da gangue, uso de poção.
-   Fatiado de GanguesCena.css (refatoração de CSS, set/2026). A ORDEM de carga é a
-   do índice GanguesCena.css — não importar este arquivo sozinho. */
+/* LDI Gangues — Cena — bolsa da gangue e ficha do item da loja. A base
+   (chapa, abas, linhas em poço, botões pequenos) vem de rua.css. */
 
-/* Abas da bolsa (Cura, Luta, Material, Equipamento, Cartas) */
-.gang-loja-abas {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 5px;
-  width: 100%;
-}
-.gang-loja-aba {
-  flex: 1 1 60px;
-  min-height: 30px;
-  padding: 5px 6px;
-  border: 1px solid var(--if-hair-strong);
-  background: rgba(255, 255, 255, 0.03);
-  color: var(--text-secondary);
-  font: 800 0.56rem var(--font-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-.gang-loja-aba.is-ativa {
-  border-color: var(--terr-cor);
-  background: color-mix(in srgb, var(--terr-cor) 16%, transparent);
-  color: var(--gang-branco);
-}
+/* Bolsa: rola por dentro da chapa da cena */
+.gang-bag { max-height: min(80dvh, 640px); }
+.gang-bag .rua-lista { overflow-y: auto; scrollbar-width: none; }
 
-/* ── Folha de detalhe do item (loja) ── */
-.gang-loja-det { position: fixed; inset: 0 var(--gang-gutter); z-index: 1200; display: flex; align-items: flex-end; justify-content: center; overscroll-behavior: none; }
-.gang-loja-det__scrim { position: absolute; inset: 0; border: 0; background: rgba(2, 5, 8, 0.82); backdrop-filter: blur(4px); }
-.gang-loja-det__card {
-  position: relative; width: 100%; max-width: var(--app-w); max-height: 86dvh; overflow-y: auto;
-  display: grid; justify-items: center; gap: 6px;
-  padding: 20px 16px 16px; text-align: center;
-  background: linear-gradient(160deg, var(--gang-noite-850), var(--gang-noite-950) 72%); border: 1px solid var(--gang-noite-700); border-bottom: 0;
-  clip-path: polygon(0 12px, 12px 0, 100% 0, 100% 100%, 0 100%);
-}
-.gang-loja-det__x { position: absolute; top: 8px; right: 10px; border: 0; background: none; color: var(--gang-cinza-azul-400); font-size: 24px; line-height: 1; cursor: pointer; }
-.gang-loja-det__icone { font-size: 2.4rem; line-height: 1; }
-.gang-loja-det__nome { margin: 0; font: 800 1rem var(--font-display); text-transform: uppercase; color: var(--gang-branco); }
-.gang-loja-det__tag { margin: 0; font: 700 0.56rem var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); }
-/* Historinha do item: caixa de texto de carta (Yu-Gi-Oh/Ragnarok), itálico,
-   canto chanfrado da linguagem do portal. */
-.gang-loja-det__lore {
-  width: 100%; margin: 8px 0 0; padding: 9px 11px;
-  font-size: 0.74rem; font-style: italic; line-height: 1.45; text-align: left;
-  color: var(--text-secondary); background: rgba(255, 255, 255, 0.04);
-  border-left: 2px solid var(--if-amber);
-  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
-}
-.gang-loja-det__da {
-  width: 100%; margin: 8px 0 2px; padding: 10px;
-  display: grid; gap: 3px; background: rgba(245, 166, 35, 0.07); border: 1px solid rgba(245, 166, 35, 0.35);
-}
-.gang-loja-det__da small { font: 700 0.5rem var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--gang-cinza-azul-500); }
-.gang-loja-det__da strong { font: 800 0.92rem var(--font-display); color: var(--if-amber); }
-.gang-loja-det__cards { margin: 0; font: 700 0.54rem var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--if-teal); }
-.gang-loja-det__faixa { margin: 0; font-size: 0.72rem; line-height: 1.4; color: var(--text-secondary); text-align: center; }
+/* Usar poção fora de combate: escolher em quem */
+.gang-bag-alvos { display: flex; flex-direction: column; gap: 4px; margin: -2px 0 2px; padding: 8px; }
+.gang-bag-alvo { min-height: 50px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 8px; }
+.gang-bag-alvo strong { font: 800 .72rem var(--font-display); text-transform: uppercase; }
+.gang-bag-alvo em { font-style: normal; font: 700 .62rem var(--font-mono); color: var(--if-amber); }
 
-/* ── Bolsa da gangue (botão 🎒 do HUD) ── */
-.gang-bag-lista { width: 100%; display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
-.gang-bag-row {
-  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-  padding: 8px 10px; text-align: left;
-  background: rgba(255, 255, 255, 0.03); border: 1px solid var(--if-hair-strong);
-  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
-}
-.gang-bag-row span { font-size: 1.2rem; flex-shrink: 0; }
-.gang-bag-row strong { flex: 1 1 90px; min-width: 0; font: 800 0.72rem var(--font-display); text-transform: uppercase; color: var(--gang-branco); }
-.gang-bag-efeito { display: block; margin-top: 2px; font: 600 0.58rem var(--font-mono); text-transform: none; letter-spacing: 0; color: var(--gang-cinza-azul-500); }
-.gang-bag-row small { font: 700 0.5rem var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); }
-.gang-bag-row b { font: 800 0.72rem var(--font-mono); color: var(--if-amber); }
-.gang-bag-nota { width: 100%; margin: 4px 0 0; text-align: left; font: 700 0.5rem var(--font-mono); letter-spacing: 0.04em; color: var(--gang-cinza-azul-500); }
-
-/* Bolsa pode passar da tela (poções + equipamento + picker) — rola por dentro */
-.gang-cena-enc--bag { max-height: min(84dvh, 640px); overflow-y: auto; scrollbar-width: thin; }
-
-/* Usar poção fora de combate */
-.gang-bag-usar {
-  flex-shrink: 0;
-  padding: 5px 10px;
-  border: 1px solid var(--terr-cor);
-  background: color-mix(in srgb, var(--terr-cor) 14%, transparent);
-  color: var(--terr-cor);
-  font: 800 0.54rem var(--font-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-.gang-bag-alvos {
-  width: 100%;
-  margin-top: 6px;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding: 8px;
-  border: 1px dashed color-mix(in srgb, var(--terr-cor) 45%, transparent);
-  background: color-mix(in srgb, var(--terr-cor) 6%, transparent);
-}
-.gang-bag-lista > .gang-bag-alvos { margin-top: -2px; }
-.gang-bag-alvos > small {
-  text-align: left;
-  font: 700 0.5rem var(--font-mono);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #8fa0a6;
-}
-.gang-bag-alvo {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 7px 10px;
-  border: 1px solid var(--if-hair-strong);
-  background: rgba(255, 255, 255, 0.03);
-  cursor: pointer;
-}
-.gang-bag-alvo strong { font: 800 0.72rem var(--font-display); color: var(--gang-branco); text-transform: uppercase; }
-.gang-bag-alvo em { font-style: normal; font: 700 0.6rem var(--font-mono); color: var(--if-amber); }
-.gang-bag-alvo:disabled { opacity: 0.4; cursor: default; }
-.gang-bag-feito {
-  width: 100%;
-  margin: 2px 0 0;
-  padding: 6px 10px;
-  font: 800 0.66rem var(--font-mono);
-  color: var(--gang-verde-feito);
-  background: rgba(107, 224, 122, 0.1);
-  border: 1px solid rgba(107, 224, 122, 0.4);
-}
-
+/* Lore do item na ficha da loja */
+.gloja-ficha__lore { padding: 10px 12px; font-size: .78rem; }

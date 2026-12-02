@@ -119,7 +119,7 @@ export default function JogoBilhar({ t, onFim }) {
 
   return (
     <div className="gang-jogo-bilhar">
-      <div className="gang-jogo-placar">
+      <div className="rua-poco gang-jogo-placar">
         <span>{t('games.gangues.jogo.bilhar_tacadas', { n: tacadas, max: TACADAS_MAX })}</span>
         <span>{t('games.gangues.jogo.bilhar_bolas', { n: restantes })}</span>
       </div>

@@ -8,6 +8,7 @@ import {
 } from '../../data/ganguesEquip.js'
 import GanguesDialogoEncontro from './GanguesDialogoEncontro'
 import './GanguesFerreiro.css'
+import '../../styles/cena/rua.css'
 import GanguesIcone from '../GanguesIcone'
 import { arteEquip } from '../../data/ganguesArte'
 
@@ -54,19 +55,19 @@ export default function GanguesFerreiro({ poi, onClose }) {
       escolhas={[{ id: 'fechar', label: fecharLabel, onClick: onClose }]}
       onClose={onClose} fecharLabel={fecharLabel}
     >
-      <p className="gang-ferreiro__saldo">💵 {store.grana} · 🔩 {t('games.gangues.ferreiro.sucata', { n: sucata })}</p>
-      <p className="gang-ferreiro__regra">{t('games.gangues.ferreiro.regra')}</p>
-      {pecas.length === 0 && <p className="gang-ferreiro__vazio">{t('games.gangues.ferreiro.vazio')}</p>}
-      <ul className="gang-ferreiro__lista">
+      <p className="rua-poco gang-ferreiro__saldo"><b>💵 {store.grana}</b><b>🔩 {t('games.gangues.ferreiro.sucata', { n: sucata })}</b></p>
+      <p className="rua__nota">{t('games.gangues.ferreiro.regra')}</p>
+      {pecas.length === 0 && <p className="rua__vazio">{t('games.gangues.ferreiro.vazio')}</p>}
+      <ul className="rua-lista gang-ferreiro__lista">
         {pecas.map(peca => {
           const proximo = peca.aprim + 1
           const noTeto = proximo > Math.min(aprimTeto(peca.def), teto)
           const custo = noTeto ? null : custoAprimoramento(peca.def, proximo)
           const podePagar = custo && store.grana >= custo.grana && sucata >= custo.sucata
           return (
-            <li key={peca.key} className="gang-ferreiro__peca">
-              <span className="gang-ferreiro__icone"><GanguesIcone arte={arteEquip(peca.def.id)} emoji={peca.def.icone} /></span>
-              <span className="gang-ferreiro__info">
+            <li key={peca.key} className="rua-poco rua-linha">
+              <span className="rua-linha__icone"><GanguesIcone arte={arteEquip(peca.def.id)} emoji={peca.def.icone} /></span>
+              <span className="rua-linha__texto gang-ferreiro__info">
                 <strong>{t(peca.def.nome)}{peca.aprim ? ` +${peca.aprim}` : ''}</strong>
                 <small>{peca.dono || t('games.gangues.ferreiro.na_mochila')}</small>
                 <em>{textoBonusEquip(t, peca.def, peca.aprim)}{!noTeto && <> → <b>{textoBonusEquip(t, peca.def, proximo)}</b></>}</em>
@@ -74,8 +75,8 @@ export default function GanguesFerreiro({ poi, onClose }) {
               {noTeto
                 ? <span className="gang-ferreiro__teto">{t(aprimTeto(peca.def) <= peca.aprim ? 'games.gangues.ferreiro.no_maximo' : 'games.gangues.ferreiro.teto_aqui')}</span>
                 : (
-                  <button className="gang-ferreiro__btn" disabled={!podePagar} onClick={() => aprimorar(peca)}>
-                    +{proximo}<small>💵{custo.grana} · 🔩{custo.sucata}</small>
+                  <button className="gk-botao rua-preco" disabled={!podePagar} onClick={() => aprimorar(peca)}>
+                    <b>+{proximo}</b><small>💵{custo.grana} · 🔩{custo.sucata}</small>
                   </button>
                 )}
             </li>

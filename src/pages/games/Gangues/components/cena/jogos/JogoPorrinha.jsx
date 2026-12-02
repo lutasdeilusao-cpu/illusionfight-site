@@ -44,7 +44,7 @@ export default function JogoPorrinha({ t, onFim }) {
 
   return (
     <div className="gang-jogo-porrinha">
-      <div className="gang-jogo-placar">
+      <div className="rua-poco gang-jogo-placar">
         <span>{t('games.gangues.jogo.voce')} <b>{palitos(meus)}</b></span>
         <span>{t('games.gangues.jogo.contador')} <b>{palitos(dele)}</b></span>
       </div>
@@ -52,28 +52,28 @@ export default function JogoPorrinha({ t, onFim }) {
       {!rodada && (
         <>
           <p className="gang-jogo-rotulo">{t('games.gangues.jogo.porrinha_mao')}</p>
-          <div className="gang-jogo-opcoes">
+          <div className="rua-abas gang-jogo-opcoes">
             {Array.from({ length: meus + 1 }, (_, n) => (
-              <button key={n} className={mao === n ? 'is-on' : ''} onClick={() => { sfx.select?.(); setMao(n) }}>{n}</button>
+              <button key={n} className={`gk-botao${mao === n ? ' is-ativo' : ''}`} onClick={() => { sfx.select?.(); setMao(n) }}>{n}</button>
             ))}
           </div>
           <p className="gang-jogo-rotulo">{t('games.gangues.jogo.porrinha_chute')}</p>
-          <div className="gang-jogo-opcoes">
+          <div className="rua-abas gang-jogo-opcoes">
             {Array.from({ length: meus + dele + 1 }, (_, n) => (
-              <button key={n} className={chute === n ? 'is-on' : ''} onClick={() => { sfx.select?.(); setChute(n) }}>{n}</button>
+              <button key={n} className={`gk-botao${chute === n ? ' is-ativo' : ''}`} onClick={() => { sfx.select?.(); setChute(n) }}>{n}</button>
             ))}
           </div>
-          <button className="gang-jogo-acao" disabled={mao == null || chute == null} onClick={abrir}>{t('games.gangues.jogo.porrinha_abrir')}</button>
+          <button className="gk-botao is-principal gang-jogo-acao" disabled={mao == null || chute == null} onClick={abrir}>{t('games.gangues.jogo.porrinha_abrir')}</button>
         </>
       )}
 
       {rodada && (
-        <div className="gang-jogo-revela">
+        <div className="rua-poco gang-jogo-revela">
           <p>{t('games.gangues.jogo.porrinha_revela', { mao, maoDele: rodada.maoDele, total: rodada.total, chute, chuteDele: rodada.chuteDele })}</p>
           <strong className={rodada.quem ? `is-${rodada.quem}` : ''}>
             {t(rodada.quem === 'voce' ? 'games.gangues.jogo.porrinha_voce_acertou' : rodada.quem === 'ele' ? 'games.gangues.jogo.porrinha_ele_acertou' : 'games.gangues.jogo.porrinha_ninguem')}
           </strong>
-          <button className="gang-jogo-acao" onClick={seguir}>{t('games.gangues.jogo.seguir')}</button>
+          <button className="gk-botao is-principal gang-jogo-acao" onClick={seguir}>{t('games.gangues.jogo.seguir')}</button>
         </div>
       )}
     </div>

@@ -73,7 +73,7 @@ export default function GanguesGolpe({ result, atacante, alvo, side, velocidade 
       {anim && (
         <GanguesCombatSpriteAnim sheet={anim.sheet} cols={anim.cols} rows={anim.rows} frames={anim.frames} frameMs={anim.frameMs} frameW={anim.frameW} frameH={anim.frameH} className="golpe-sprite" />
       )}
-      <motion.section className={`golpe-painel${g.critico && revelado ? ' is-critico' : ''}`} initial={{ y: 40 }} animate={{ y: 0 }} transition={{ duration: 0.22 }}>
+      <motion.section className={`gk-painel golpe-painel${g.critico && revelado ? ' is-critico' : ''}`} initial={{ y: 40 }} animate={{ y: 0 }} transition={{ duration: 0.22 }}>
         <header className="golpe-quem">
           <span className="golpe-quem__lado"><Rosto c={atacante} t={t} /><b>{fighterName(t, atacante)}</b></span>
           <span className="golpe-quem__seta">➜</span>

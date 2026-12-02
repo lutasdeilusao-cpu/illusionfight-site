@@ -15,6 +15,7 @@ import PuzzleAnagrama from '../../../../../components/Puzzles/PuzzleAnagrama'
 import '../../../../../components/Puzzles/Puzzles.css'
 import GanguesIcone from '../GanguesIcone'
 import { arteDoId } from '../../data/ganguesArte'
+import '../../styles/cena/rua.css'
 
 // Loja da cena. Duas portas no topo: COMPRAR e VENDER. Comprar separa o
 // catálogo por categoria; tocar num item abre a ficha dele com o "quem
@@ -44,38 +45,38 @@ function FichaItem({ item, store, t, onClose, avisar }) {
   }
 
   return createPortal((
-    <div className="gang-loja-det" role="dialog" aria-modal="true">
-      <button className="gang-loja-det__scrim" onClick={onClose} aria-label={t('games.gangues.cena.fechar')} />
-      <div className="gang-loja-det__card">
-        <button className="gang-loja-det__x" onClick={onClose} aria-label={t('games.gangues.cena.fechar')}>×</button>
-        <span className="gang-loja-det__icone"><GanguesIcone arte={arteDoId(item.id)} emoji={item.icone} /></span>
-        <h4 className="gang-loja-det__nome">{t(item.nome)}</h4>
-        <p className="gang-loja-det__tag">
+    <div className="rua-folha" role="dialog" aria-modal="true">
+      <button className="rua-folha__scrim" onClick={onClose} aria-label={t('games.gangues.cena.fechar')} />
+      <div className="rua-folha__card gk-painel rua">
+        <button className="gk-botao rua-x gang-loja-det__x" onClick={onClose} aria-label={t('games.gangues.cena.fechar')}>×</button>
+        <span className="rua-folha__arte"><GanguesIcone arte={arteDoId(item.id)} emoji={item.icone} /></span>
+        <h4 className="rua__titulo">{t(item.nome)}</h4>
+        <p className="rua__rotulo">
           {item._equip
             ? <>{t(`games.gangues.equip.slots.${item.slot}`)} · {t(`games.gangues.equip.raridade.${item.raridade}`)} · {item.caminho === 'livre' ? t('games.gangues.equip.qualquer_caminho') : t('games.gangues.equip.so_caminho', { caminho: t(`games.gangues.loadout.paths.${item.caminho}.name`) })} · {t('games.gangues.equip.nivel_min', { n: nivelMinEquip(item) })}</>
             : t(`games.gangues.bag.abas.${grupoDoItem(item)}`)}
         </p>
-        <p className="gang-loja-det__lore">{t(`games.gangues.lore.${item.id}`)}</p>
-        <div className="gang-loja-det__da">
+        <p className="rua-poco rua__fala gloja-ficha__lore">{t(`games.gangues.lore.${item.id}`)}</p>
+        <div className="rua-folha__da rua-poco">
           <small>{t('games.gangues.equip.o_que_da')}</small>
           <strong>{(item._equip ? textoBonusEquip(t, item) : textoEfeitoItem(t, item)) || '—'}</strong>
         </div>
-        {item._equip && atributoPrincipal(item) && <p className="gang-loja-det__faixa">{t('games.gangues.equip.faixa_explica')}</p>}
-        {item._equip && <p className="gang-loja-det__cards">{t('games.gangues.equip.loja_sem_encaixe')}</p>}
+        {item._equip && atributoPrincipal(item) && <p className="rua__texto">{t('games.gangues.equip.faixa_explica')}</p>}
+        {item._equip && <p className="rua__nota">{t('games.gangues.equip.loja_sem_encaixe')}</p>}
 
         {item._equip && time.length > 0 && <div className="gloja-ficha__quem">
-          <small className="gang-bagq-det__quem">{t('games.gangues.bag.quem_usa')}</small>
+          <small className="rua__rotulo">{t('games.gangues.bag.quem_usa')}</small>
           {time.map(m => (
             <Candidato key={m.id} t={t} member={m} def={item} peca={{ aprim: 0 }}
               acao={{ label: t('games.gangues.loja.comprar_equipar'), preco: item.custo, semGrana: !podePagar, onClick: comprarEEquipar }} />
           ))}
         </div>}
 
-        <button className="gloja-ficha__comprar" disabled={!podePagar} onClick={soComprar}>
+        <button className="gk-botao is-principal gloja-ficha__comprar" disabled={!podePagar} onClick={soComprar}>
           <span>{item._equip ? t('games.gangues.equip.so_comprar') : t('games.gangues.loja.comprar')}</span>
           <b>💵 {item.custo}</b>
         </button>
-        {!podePagar && <p className="gloja-ficha__falta">{t('games.gangues.loja.falta_grana', { n: item.custo - store.grana })}</p>}
+        {!podePagar && <p className="rua__feito is-ruim">{t('games.gangues.loja.falta_grana', { n: item.custo - store.grana })}</p>}
       </div>
     </div>
   ), document.body)
@@ -123,53 +124,53 @@ export default function GanguesLoja({ poi, onClose }) {
   }
 
   return (
-    <div className="gang-cena-enc gloja">
-      <header className="gloja__topo">
-        <span className="gloja__retrato">
+    <div className="gk-painel rua rua--alta gloja">
+      <header className="rua__topo">
+        <span className="rua__retrato">
           <GanguesRetratoImg src={retrato} alt="" fallback={<b aria-hidden="true">🛒</b>} />
         </span>
-        <span className="gloja__quem">
-          <small>{t('games.gangues.cena.tipo.loja')}</small>
-          <strong>{nome}</strong>
+        <span className="rua__quem">
+          <small className="rua__rotulo">{t('games.gangues.cena.tipo.loja')}</small>
+          <strong className="rua__titulo">{nome}</strong>
         </span>
-        <span className="gloja__grana">💵 {store.grana}</span>
+        <span className="rua__grana">💵 {store.grana}</span>
       </header>
 
       <p className={`gloja__aviso${aviso ? ' is-on' : ''}${aviso?.ruim ? ' is-ruim' : ''}`} aria-live="polite">{aviso?.texto}</p>
 
-      <div className="gloja__corpo">
+      <div className="rua__corpo">
       {modo === 'comprar' && <>
         {poi.pechincha && pechincha === 'nao' && (
-          <button className="gloja__pechincha" onClick={() => { sfx.select?.(); setPechincha('jogando') }}>
+          <button className="gk-botao rua-mini gloja__pechincha" onClick={() => { sfx.select?.(); setPechincha('jogando') }}>
             {t('games.gangues.loja.pechincha_botao', { n: Math.round(poi.pechincha.desconto * 100) })}
           </button>
         )}
         {pechincha === 'ganhou' && <p className="gloja__pechincha-res is-ok">{t('games.gangues.loja.pechincha_ok', { n: Math.round(poi.pechincha.desconto * 100) })}</p>}
         {pechincha === 'perdeu' && <p className="gloja__pechincha-res">{t('games.gangues.loja.pechincha_falha')}</p>}
         {pechincha === 'jogando' && (
-          <div className="gang-cena-puzzle-wrap">
+          <div className="rua-poco gang-cena-puzzle-wrap">
             <PuzzleAnagrama config={{ difficulty: 'easy' }} onSolve={() => { sfx.reward?.(); setPechincha('ganhou') }} onFail={() => { sfx.lose?.(); setPechincha('perdeu') }} />
           </div>
         )}
 
         {pechincha !== 'jogando' && <>
-          {categorias.length > 1 && <div className="gloja__cats" role="tablist">
+          {categorias.length > 1 && <div className="rua-abas gloja__cats" role="tablist">
             {categorias.map(c => (
-              <button key={c} role="tab" aria-selected={c === catAtiva} className={`gang-bagq-slot${c === catAtiva ? ' is-ativa' : ''}`}
+              <button key={c} role="tab" aria-selected={c === catAtiva} className={`gk-botao${c === catAtiva ? ' is-ativo' : ''}`}
                 onClick={() => { sfx.select?.(); setCategoria(c) }}>
                 {t(`games.gangues.loja.abas.${c}`)}<b>{catalogo.filter(item => categoriaDo(item) === c).length}</b>
               </button>
             ))}
           </div>}
-          <div className="gloja__lista">
+          <div className="rua-lista">
             {visiveis.map(item => {
               const n = tens(item)
               const podePagar = store.grana >= item.custo
               return (
-                <div key={item.id} className="gloja-item">
+                <div key={item.id} className="rua-poco rua-linha gloja-item">
                   <button className="gloja-item__info" onClick={() => { sfx.click?.(); setFicha(item) }}>
-                    <span className="gloja-item__icone"><GanguesIcone arte={arteDoId(item.id)} emoji={item.icone} /></span>
-                    <span className="gloja-item__texto">
+                    <span className="rua-linha__icone"><GanguesIcone arte={arteDoId(item.id)} emoji={item.icone} /></span>
+                    <span className="rua-linha__texto">
                       <strong>{t(item.nome)}</strong>
                       <small className="gloja-item__da">{(item._equip ? textoBonusEquip(t, item) : textoEfeitoItem(t, item)) || '—'}</small>
                       <small className="gloja-item__meta">
@@ -178,7 +179,7 @@ export default function GanguesLoja({ poi, onClose }) {
                       </small>
                     </span>
                   </button>
-                  <button className="gloja-preco" disabled={!podePagar} onClick={() => comprarRapido(item)}>
+                  <button className="gk-botao rua-preco gloja-preco" disabled={!podePagar} onClick={() => comprarRapido(item)}>
                     <b>💵 {item.custo}</b>
                     <small>{t('games.gangues.loja.comprar')}</small>
                   </button>
@@ -186,7 +187,7 @@ export default function GanguesLoja({ poi, onClose }) {
               )
             })}
           </div>
-          <p className="gloja__nota">{t('games.gangues.loja.toque_detalhe')}</p>
+          <p className="rua__nota">{t('games.gangues.loja.toque_detalhe')}</p>
         </>}
       </>}
 
@@ -194,14 +195,14 @@ export default function GanguesLoja({ poi, onClose }) {
       </div>
 
 
-      <nav className="gloja__barra" role="tablist">
+      <nav className="rua-acoes" role="tablist">
         {['comprar', 'vender'].map(m => (
-          <button key={m} role="tab" aria-selected={modo === m} className={`gloja__modo${modo === m ? ' is-ativo' : ''}`}
+          <button key={m} role="tab" aria-selected={modo === m} className={`gk-botao gloja__modo${modo === m ? ' is-ativo' : ''}`}
             onClick={() => { sfx.select?.(); setModo(m) }}>
             {t(`games.gangues.loja.modo.${m}`)}
           </button>
         ))}
-        <button className="gloja__sair" onClick={onClose}>{t('games.gangues.cena.fechar')}</button>
+        <button className="gk-botao gloja__sair" onClick={onClose}>{t('games.gangues.cena.fechar')}</button>
       </nav>
 
       {ficha && <FichaItem item={ficha} store={store} t={t} avisar={avisar} onClose={() => setFicha(null)} />}

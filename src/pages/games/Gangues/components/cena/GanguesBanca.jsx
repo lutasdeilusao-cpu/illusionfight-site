@@ -17,6 +17,7 @@ import PuzzleAnagrama from '../../../../../components/Puzzles/PuzzleAnagrama'
 import PuzzleLabirinto from '../../../../../components/Puzzles/PuzzleLabirinto'
 import GanguesRetratoImg from '../GanguesRetratoImg'
 import '../../../../../components/Puzzles/Puzzles.css'
+import '../../styles/cena/rua.css'
 
 /* A BANCA (29/09/2026, pedido do Isaias) — onde se farma grana sem porrada.
    Duas mesas: o DESAFIO DE MÃO (aposta + puzzle sorteado) e a RINHA DE
@@ -27,11 +28,11 @@ import '../../../../../components/Puzzles/Puzzles.css'
 const PUZZLES = { forca: PuzzleForça, stealth: PuzzleStealthGrid, decoder: PuzzleDecoder, simon: PuzzleSimonSays, anagrama: PuzzleAnagrama, labirinto: PuzzleLabirinto }
 
 function EscolhaAposta({ t, valores, valor, onValor }) {
-  if (!valores.length) return <p className="gang-banca-aviso">{t('games.gangues.banca.sem_grana')}</p>
+  if (!valores.length) return <p className="rua__texto gang-banca-centro">{t('games.gangues.banca.sem_grana')}</p>
   return (
-    <div className="gang-banca-valores">
+    <div className="rua-abas gang-banca-valores">
       {valores.map(v => (
-        <button key={v} type="button" className={`gang-banca-valor${v === valor ? ' is-on' : ''}`} onClick={() => { sfx.select?.(); onValor(v) }}>{v}</button>
+        <button key={v} type="button" className={`gk-botao gang-banca-valor${v === valor ? ' is-ativo' : ''}`} onClick={() => { sfx.select?.(); onValor(v) }}>{v}</button>
       ))}
     </div>
   )
@@ -60,20 +61,20 @@ function MesaDesafio({ t, store, onFim }) {
   if (jogo) {
     const Puzzle = PUZZLES[jogo.puzzle]
     return (
-      <motion.div className="gang-cena-puzzle-wrap" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-        <p className="gang-banca-rodando">{t('games.gangues.banca.desafio_jogando', { valor: jogo.valor, premio: premio(jogo.valor, jogo.dif.mult) })}</p>
+      <motion.div className="rua-poco gang-cena-puzzle-wrap" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+        <p className="rua__texto gang-banca-centro">{t('games.gangues.banca.desafio_jogando', { valor: jogo.valor, premio: premio(jogo.valor, jogo.dif.mult) })}</p>
         <Puzzle config={{ difficulty: jogo.dif.id }} onSolve={() => terminar(true)} onFail={() => terminar(false)} />
       </motion.div>
     )
   }
   return (
     <div className="gang-banca-mesa">
-      {fim && <p className={`gang-banca-resultado${fim.ok ? ' is-ganhou' : ''}`}>{fim.ok ? t('games.gangues.banca.ganhou', { n: fim.ganho }) : t('games.gangues.banca.perdeu', { n: fim.valor })}</p>}
-      <p className="gang-cena-enc-sub">{t('games.gangues.banca.desafio_intro')}</p>
+      {fim && <p className={`rua-poco gang-banca-resultado${fim.ok ? ' is-ganhou' : ''}`}>{fim.ok ? t('games.gangues.banca.ganhou', { n: fim.ganho }) : t('games.gangues.banca.perdeu', { n: fim.valor })}</p>}
+      <p className="rua__texto">{t('games.gangues.banca.desafio_intro')}</p>
       <EscolhaAposta t={t} valores={valores} valor={valor} onValor={setValor} />
-      <div className="gang-banca-difs">
+      <div className="rua-acoes rua-acoes--pilha">
         {DESAFIO_DIFICULDADES.map(d => (
-          <button key={d.id} type="button" className="gang-cena-btn gang-cena-btn--go" disabled={!valor} onClick={() => comecar(d)}>
+          <button key={d.id} type="button" className="gk-botao is-principal" disabled={!valor} onClick={() => comecar(d)}>
             {t(`games.gangues.banca.dif.${d.id}`)} <b>×{d.mult}</b>
           </button>
         ))}
@@ -87,7 +88,7 @@ function Lutador({ t, c, cotacao, escolhido, onEscolher, vencedor }) {
   const nome = t(`games.gangues.enemy_names.${c.molde}`)
   const s = c.stats
   return (
-    <button type="button" className={`gang-banca-lutador${escolhido ? ' is-on' : ''}${vencedor ? ' is-venceu' : ''}`} onClick={onEscolher}>
+    <button type="button" className={`rua-poco gang-banca-lutador${escolhido ? ' is-ativo' : ''}${vencedor ? ' is-venceu' : ''}`} onClick={onEscolher}>
       <span className="gang-banca-lutador__foto"><GanguesRetratoImg src={foto} fallback={nome[0]} /></span>
       <strong>{nome}</strong>
       <small>{t('games.gangues.banca.ficha', { a: s.A, h: s.H, d: s.D, pv: s.PV, pm: s.PM })}</small>
@@ -134,7 +135,7 @@ function MesaRinha({ t, store, poi, onFim }) {
 
   return (
     <div className="gang-banca-mesa">
-      <p className="gang-cena-enc-sub">{t('games.gangues.banca.rinha_intro')}</p>
+      <p className="rua__texto">{t('games.gangues.banca.rinha_intro')}</p>
       <div className="gang-banca-duelo">
         <Lutador t={t} c={dupla.a} cotacao={dupla.cotacaoA} escolhido={lado === 'a'} vencedor={acabou && luta.vencedor === 'a'} onEscolher={() => !luta && setLado('a')} />
         <span className="gang-banca-x">×</span>
@@ -142,12 +143,12 @@ function MesaRinha({ t, store, poi, onFim }) {
       </div>
       {!luta && <>
         <EscolhaAposta t={t} valores={valores} valor={valor} onValor={setValor} />
-        <button type="button" className="gang-cena-btn gang-cena-btn--go" disabled={!lado || !valor} onClick={apostar}>{t('games.gangues.banca.apostar')}</button>
+        <button type="button" className="gk-botao is-principal gang-banca-apostar" disabled={!lado || !valor} onClick={apostar}>{t('games.gangues.banca.apostar')}</button>
       </>}
-      {luta && <div className="gang-banca-log">
+      {luta && <div className="rua-poco gang-banca-log">
         {luta.linhas.slice(0, mostradas).map((l, i) => <p key={i}>{l}</p>)}
-        {acabou && <p className={`gang-banca-resultado${luta.ganho ? ' is-ganhou' : ''}`}>{luta.ganho ? t('games.gangues.banca.ganhou', { n: luta.ganho }) : t('games.gangues.banca.perdeu', { n: luta.valor })}</p>}
-        {acabou && <button type="button" className="gang-cena-btn" onClick={outra}>{t('games.gangues.banca.outra_rinha')}</button>}
+        {acabou && <p className={`rua-poco gang-banca-resultado${luta.ganho ? ' is-ganhou' : ''}`}>{luta.ganho ? t('games.gangues.banca.ganhou', { n: luta.ganho }) : t('games.gangues.banca.perdeu', { n: luta.valor })}</p>}
+        {acabou && <button type="button" className="gk-botao gang-banca-apostar" onClick={outra}>{t('games.gangues.banca.outra_rinha')}</button>}
       </div>}
     </div>
   )
@@ -161,16 +162,20 @@ export default function GanguesBanca({ poi, onClose }) {
   const foto = getGanguesEnemyPortraitById(poi.retratoEnemyId)
   const nome = t(`${poi.i18n}.nome`)
   return (
-    <div className="gang-cena-enc gang-cena-enc--banca">
-      <button className="gang-cena-enc-x" onClick={onClose} aria-label={t('games.gangues.cena.fechar')}>✕</button>
-      <span className={`gang-cena-enc-selo${foto ? ' gang-cena-enc-selo--foto' : ''}`}><GanguesRetratoImg src={foto} fallback={nome[0]} /></span>
-      <span className="gang-cena-eyebrow">{t('games.gangues.cena.tipo.banca')}</span>
-      <h3 className="gang-cena-enc-titulo">{nome}</h3>
-      <p className="gang-cena-papo-fala">{t(`${poi.i18n}.fala`)}</p>
-      <p className="gang-banca-saldo">💵 {store.grana} · {t('games.gangues.banca.teto', { n: tetoAposta(store.rep) })}</p>
-      <div className="gang-banca-abas">
+    <div className="gk-painel rua gang-banca">
+      <button className="gk-botao rua-x" onClick={onClose} aria-label={t('games.gangues.cena.fechar')}>✕</button>
+      <header className="rua__topo">
+        <span className="rua__retrato"><GanguesRetratoImg src={foto} fallback={<b>{nome[0]}</b>} /></span>
+        <span className="rua__quem">
+          <small className="rua__rotulo">{t('games.gangues.cena.tipo.banca')}</small>
+          <h3 className="rua__titulo">{nome}</h3>
+        </span>
+      </header>
+      <p className="rua__fala">{t(`${poi.i18n}.fala`)}</p>
+      <p className="rua-poco gang-banca-saldo"><b>💵 {store.grana}</b><span>{t('games.gangues.banca.teto', { n: tetoAposta(store.rep) })}</span></p>
+      <div className="rua-abas">
         {['desafio', 'rinha'].map(m => (
-          <button key={m} type="button" className={`gang-banca-aba${mesa === m ? ' is-on' : ''}`} onClick={() => { sfx.select?.(); setMesa(m) }}>{t(`games.gangues.banca.mesa_${m}`)}</button>
+          <button key={m} type="button" className={`gk-botao${mesa === m ? ' is-ativo' : ''}`} onClick={() => { sfx.select?.(); setMesa(m) }}>{t(`games.gangues.banca.mesa_${m}`)}</button>
         ))}
       </div>
       {mesa === 'desafio'

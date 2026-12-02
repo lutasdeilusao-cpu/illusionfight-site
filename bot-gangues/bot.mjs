@@ -289,10 +289,12 @@ async function tratarModal() {
   if (await vis('.gang-cena-puzzle-wrap .puzzle-stealth-grid')) { await infiltracao(); return 'puzzle' }
   if (await vis('.gang-cena-puzzle-wrap .puzzle-dpad')) { await labirinto(); return 'puzzle' }
   if (await vis('.gang-cena-puzzle-wrap')) { await simon(); return 'puzzle' }
+  // Carta da treta (cartão do encontro com o bando): encarar é o botão principal.
+  if (await vis('.gang-cena-modal .gdlg-card--treta')) { await click('.gang-cena-modal .gdlg-card--treta .gdlg-btn--go'); return 'modal-go' }
   if (await vis('.gang-cena-modal .gdlg-btn')) { await escolherPapo(); return 'papo' }
   { const go = page.locator('.gang-cena-modal button', { hasText: /partiu porrada|encarar|encara\b/i }).filter({ visible: true }).first(); if (await go.count()) { await go.click().catch(() => {}); return 'modal-go' } }
-  if (await vis('.gang-cena-modal .gang-cena-btn--go')) { await click('.gang-cena-modal .gang-cena-btn--go'); return 'modal-go' }
-  if (await vis('.gang-cena-modal')) { if (!(await click('.gang-cena-modal .gdlg-close')) && !(await click('.gang-cena-modal .gang-cena-enc-x'))) await page.keyboard.press('Escape'); return 'modal-fechar' }
+  if (await vis('.gang-cena-modal .gang-cena-btn--go, .gang-cena-modal .rua .is-principal')) { await click('.gang-cena-modal .gang-cena-btn--go, .gang-cena-modal .rua .is-principal'); return 'modal-go' }
+  if (await vis('.gang-cena-modal')) { if (!(await click('.gang-cena-modal .gdlg-close')) && !(await click('.gang-cena-modal .gang-cena-enc-x, .gang-cena-modal .rua-x'))) await page.keyboard.press('Escape'); return 'modal-fechar' }
   return null
 }
 async function escolherPapo() {

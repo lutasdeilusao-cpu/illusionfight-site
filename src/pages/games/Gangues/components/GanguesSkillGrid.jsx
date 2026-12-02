@@ -4,6 +4,7 @@ import { describeGanguesSpecialEffect, describeGanguesSpecialCost } from '../eng
 import { getGanguesSpecialUnlockLevel } from '../data/ganguesCharacters.js'
 import GanguesIcone from './GanguesIcone'
 import { arteTalento } from '../data/ganguesArte'
+import '../styles/cena/rua.css'
 
 /* Talentos do personagem, em DUAS partes (Isaias, 30/09/2026: "tá meio
    confuso... você só pode levar dois poderes pra batalha, tem que equipar...
@@ -62,7 +63,7 @@ export default function GanguesSkillGrid({ character, unlockedIds = [], levelsBy
           <div className="gang-skill-node-actions">
             <button
               type="button"
-              className="gang-skill-node-toggle"
+              className={`gk-botao rua-mini gang-skill-node-toggle${equipado ? '' : ' is-principal'}`}
               disabled={!equipado && selectedIds.length >= 2}
               onClick={() => onToggle(node.id)}
             >{t(`games.gangues.progression.${equipado ? 'unequip' : 'equip'}`)}</button>
@@ -90,14 +91,14 @@ export default function GanguesSkillGrid({ character, unlockedIds = [], levelsBy
       )}
 
       {detalhe && (
-        <div className="gang-skill-sheet" role="dialog" aria-modal="true">
-          <button className="gang-skill-sheet__scrim" onClick={() => setAberta(null)} aria-label={t('games.gangues.cena.fechar')} />
-          <div className="gang-skill-sheet__card">
-            <button className="gang-skill-sheet__x" onClick={() => setAberta(null)} aria-label={t('games.gangues.cena.fechar')}>×</button>
-            <span className="gang-skill-sheet__kind">{detalhe.kind}</span>
-            <strong className="gang-skill-sheet__nome">{detalhe.nome}</strong>
-            <p className="gang-skill-sheet__efeito">{detalhe.efeito}</p>
-            {detalhe.custo && <p className="gang-skill-sheet__custo">{detalhe.custo}</p>}
+        <div className="rua-folha" role="dialog" aria-modal="true">
+          <button className="rua-folha__scrim" onClick={() => setAberta(null)} aria-label={t('games.gangues.cena.fechar')} />
+          <div className="rua-folha__card gk-painel rua gang-skill-sheet">
+            <button className="gk-botao rua-x" onClick={() => setAberta(null)} aria-label={t('games.gangues.cena.fechar')}>×</button>
+            <span className="rua__rotulo">{detalhe.kind}</span>
+            <strong className="rua__titulo">{detalhe.nome}</strong>
+            <p className="rua-poco rua__fala gang-skill-sheet__efeito">{detalhe.efeito}</p>
+            {detalhe.custo && <p className="rua__rotulo">{detalhe.custo}</p>}
           </div>
         </div>
       )}

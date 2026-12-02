@@ -3,14 +3,10 @@ import { useLanguage } from '../../../../../context/LanguageContext'
 import { useTutorialProgress } from '../../../../../context/TutorialProgressContext'
 import GangTip from '../GangTip'
 
-// 3 tutoriais autocontidos da birosca/agiota (pedido do Isaias, 13/09/2026 —
-// tutorial progressivo, cada um só na 1ª vez que a tela em questão abre):
-//  - GanguesDescansoTutorial: a tela normal do descanso (só cura PV/PM).
-//  - GanguesAgiotaTutorial: a tela do agiota (empréstimo/escada/socorro) —
-//    agiotagem migrou pra um pino próprio em 21/09/2026, ver GanguesAgiota.jsx.
-//  - GanguesClubeTutorial: a tela de oferta do Clube da Luta.
-// Escopado por CONTA (TutorialProgressContext), não mais por save/aparelho —
-// pedido do Isaias (14/09/2026).
+// 3 tutoriais da birosca, cada um só na 1ª vez que a tela abre (visto por conta):
+//  - GanguesDescansoTutorial: o descanso (cura PV/PM).
+//  - GanguesAgiotaTutorial: o agiota (empréstimo, escada, socorro).
+//  - GanguesClubeTutorial: a oferta do Clube da Luta.
 
 function useTutorialPassos(tutorialId, passos) {
   const { jaViu, marcarVisto, carregado } = useTutorialProgress()

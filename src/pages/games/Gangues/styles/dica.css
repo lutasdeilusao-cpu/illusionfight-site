@@ -1,14 +1,6 @@
-/* LDI Gangues — Dica de rua (GangTip).
-   Fatiado do antigo Gangues.css (refatoração de CSS, set/2026). A ORDEM de
-   carga é a do índice Gangues.css — não importar este arquivo sozinho. */
-
-/* ── Dica de rua (GangTip) — reescrito 19/09/2026: virou overlay de tela
-   cheia com scrim (pausa de verdade, bloqueia clique no jogo por trás),
-   card centralizado, mesmo padrão visual do balão do GangDialog (borda
-   âmbar, fundo escuro). O botão de pular é o `.gang-dlg-skip`
-   compartilhado (mesma classe, mesmo lugar — embaixo do card — de
-   QUALQUER diálogo do jogo). Confinado na coluna mobile via
-   `--app-gutter`, mesmo bloco pronto de todo overlay fixed do site. */
+/* Dica do Nego Véio (GangTip): overlay que pausa, cartão no centro e o
+   `.gang-dlg-skip` compartilhado embaixo. Carregado pelo índice Gangues.css.
+   z-index 10000 de propósito: a dica fica por cima do golpe. */
 .gang-tip-overlay {
   position: fixed; top: 0; bottom: 0; left: var(--gang-gutter); right: var(--gang-gutter); z-index: 10000;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
@@ -24,10 +16,7 @@
   box-shadow: 0 16px 36px -18px rgba(0, 0, 0, .85);
   cursor: default; text-align: center;
 }
-/* Cabeça do Nego Véio (pedido do Isaias, 19/09/2026: "coloque a cabeça
-   do Nego Véio nesses diálogos tutorial") — mesma receita visual do
-   `.gang-dlg-portrait-idle` do GangDialog, só menor e centralizada,
-   metade pra fora do card (mesmo truque de sobrepor a borda de cima). */
+/* cabeça do Nego Véio, metade pra fora do cartão */
 .gang-tip-portrait {
   position: absolute; top: -34px; left: 50%; translate: -50% 0; z-index: 2;
   display: grid; place-items: center; width: 68px; height: 68px; overflow: hidden; border-radius: 50%;

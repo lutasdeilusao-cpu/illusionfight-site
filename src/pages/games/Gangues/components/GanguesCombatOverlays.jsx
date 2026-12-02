@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { getGanguesProgression, ganguesXpMaxForSheet } from '../data/ganguesLoadout.js'
 import { fighterName } from '../engine/ganguesCombatPresentation.js'
@@ -9,28 +9,37 @@ import GanguesGolpe from './golpe/GanguesGolpe'
 import GanguesFichaCard from './GanguesFichaCard'
 import GanguesRetratoImg from './GanguesRetratoImg'
 
-// Avatar do cartão de KO: foto se existir E carregar, caveira se não tiver
-// retrato OU se a imagem falhar ao baixar (rede ruim — ver GanguesRetratoImg).
-// Precisa ser um componente próprio (não uma IIFE inline) porque o estado de
-// "falhou" usa useState, e hooks não podem viver dentro de uma função anônima
-// declarada em pleno JSX.
-function KoAvatar({ retrato }) {
-  const [falhou, setFalhou] = useState(false)
-  if (retrato && !falhou) {
-    return (
-      <motion.span className="gang-ko-cena__foto" initial={{ rotate: -18, scale: 0.8 }} animate={{ rotate: [-18, 12, -6, 0], scale: 1 }} transition={{ duration: 0.5 }}>
-        <img src={retrato} alt="" onError={() => setFalhou(true)} />
-      </motion.span>
-    )
-  }
+// Cartão de quem caiu: retrato, nome e "NOCAUTEADO" numa chapa do kit. Quando
+// a luta acaba, a fala final do inimigo entra NESTE mesmo cartão (embaixo do
+// nome), em vez de abrir um segundo cartão depois do KO.
+function CartaoKo({ t, koCena, falaFinal }) {
+  const lado = koCena ? koCena.side : falaFinal.outcome === 'victory' ? 'enemy' : 'player'
+  const nome = koCena ? koCena.nome : falaFinal.nome
+  const retrato = koCena
+    ? (koCena.side === 'player' ? getGanguesPortraitByTemplateId(koCena.character_template_id) : getGanguesEnemyPortraitById(koCena.id))
+    : falaFinal.retrato
+  const caiu = Boolean(koCena) || falaFinal.outcome === 'victory'
+  const outroFala = falaFinal && falaFinal.nome !== nome
   return (
-    <motion.span className="gang-ko-cena__skull" initial={{ rotate: -18, scale: 0.8 }} animate={{ rotate: [-18, 12, -6, 0], scale: 1 }} transition={{ duration: 0.5 }}>💀</motion.span>
+    <>
+      <motion.span key={nome} className={`gang-ko-cena__foto is-${lado}${caiu ? ' is-caido' : ''}`} initial={{ rotate: -14, scale: 0.8 }} animate={{ rotate: [-14, 10, -5, 0], scale: 1 }} transition={{ duration: 0.45 }}>
+        <GanguesRetratoImg src={retrato} fallback={nome?.[0]} />
+      </motion.span>
+      <strong className="gang-ko-cena__nome">{nome}</strong>
+      {caiu && <span className={`gang-ko-cena__label is-${lado}`}>{t(lado === 'enemy' ? 'games.gangues.ko_cena.inimigo' : 'games.gangues.ko_cena.aliado')}</span>}
+      {falaFinal && (
+        <motion.p className="gang-ko-cena__fala" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}>
+          “{falaFinal.texto}”
+          {outroFala && <small>{falaFinal.nome}</small>}
+        </motion.p>
+      )}
+    </>
   )
 }
 
 // Todos os overlays mutuamente exclusivos do combate: aviso curto, callout
-// grande de dano, cartão de KO, dado dramático, modal de ficha, fala final de
-// quem perdeu, e a tela de resultado. Ficam juntos porque compartilham muito
+// grande de dano, cartão de KO (com a fala final de
+// quem perdeu dentro dele), dado dramático, modal de ficha e a tela de resultado. Ficam juntos porque compartilham muito
 // estado e são exclusivos entre si.
 export default function GanguesCombatOverlays({
   t, aviso, danoCena, koCena, dispararProximoKo, machine, modoMultidaoAtivo,
@@ -84,25 +93,19 @@ export default function GanguesCombatOverlays({
         )}
       </AnimatePresence>
       <AnimatePresence>
-        {koCena && (
+        {(koCena || falaFinal) && (
           <motion.div
-            className={`gang-ko-cena gang-ko-cena--${koCena.side === 'enemy' ? 'inimigo' : 'aliado'}`}
+            key="ko-cena"
+            className="gang-ko-cena"
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            onClick={() => dispararProximoKo()}
+            onClick={() => { if (koCena) dispararProximoKo() }}
           >
             <motion.div
-              className="gang-ko-cena__card"
-              initial={{ scale: 0.65, y: 24 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.9, opacity: 0 }}
-              transition={{ type: 'spring', stiffness: 260, damping: 17 }}
+              className="gang-fala-final-card gang-ko-cena__card"
+              initial={{ scale: 0.7, y: 24 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.92, opacity: 0 }}
+              transition={{ type: 'spring', stiffness: 260, damping: 18 }}
             >
-              <KoAvatar
-                key={koCena.key || koCena.id}
-                retrato={koCena.side === 'player'
-                  ? getGanguesPortraitByTemplateId(koCena.character_template_id)
-                  : getGanguesEnemyPortraitById(koCena.id)}
-              />
-              <strong className="gang-ko-cena__nome">{koCena.nome}</strong>
-              <span className="gang-ko-cena__label">{t(koCena.side === 'enemy' ? 'games.gangues.ko_cena.inimigo' : 'games.gangues.ko_cena.aliado')}</span>
+              <CartaoKo t={t} koCena={koCena} falaFinal={falaFinal} />
             </motion.div>
           </motion.div>
         )}
@@ -143,28 +146,7 @@ export default function GanguesCombatOverlays({
                   return { atual: progression.ap, max: ganguesXpMaxForSheet(fichaAberta), disponivel: progression.xp_unspent }
                 })() : null}
               />
-              <button className="gang-modo-fugir" onClick={() => setFichaAberta(null)}>{t('games.gangues.ficha_fechar')}</button>
-            </motion.div>
-          </motion.div>
-        )}
-        {falaFinal && (
-          <motion.div
-            className={`gang-fala-final gang-fala-final--${falaFinal.outcome}`}
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-          >
-            <div className="gang-fala-final-bg" />
-            <motion.div
-              className="gang-fala-final-card"
-              initial={{ opacity: 0, y: 30, scale: 0.94 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ type: 'spring', stiffness: 200, damping: 18 }}
-            >
-              <span className="gang-fala-final-avatar"><GanguesRetratoImg src={falaFinal.retrato} fallback={falaFinal.nome[0]} /></span>
-              <span className="gang-fala-final-nome">{falaFinal.nome}</span>
-              {falaFinal.outcome === 'victory' && (
-                <span className="gang-fala-final-selo">{t('games.gangues.beat.derrotado')}</span>
-              )}
-              <p className="gang-fala-final-texto">“{falaFinal.texto}”</p>
+              <button type="button" className="gk-botao gang-ficha-modal__fechar" onClick={() => setFichaAberta(null)}>{t('games.gangues.ficha_fechar')}</button>
             </motion.div>
           </motion.div>
         )}
