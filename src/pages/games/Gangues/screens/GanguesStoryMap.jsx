@@ -11,8 +11,9 @@ import mapaArte from '../assets/backgrounds/mapa-marelia.webp'
 import '../styles/tela-kit.css'
 import './GanguesWorldMap.css'
 
-/* Mapa de Marelia — ilustração em pixel art com as regiões do SVG por cima
-   (poly/pos/cor de cada território). Tocar numa região abre a pergunta
+/* Mapa de Marélia — a ilustração ocupa a tela inteira (cover) e as regiões
+   do SVG e as plaquinhas ficam no mesmo quadro da arte (poly/pos/cor de cada
+   território), então nunca desalinham com a proporção da tela. Tocar numa região abre a pergunta
    "entrar?" embaixo, com o resumo do bairro; tocar fora cancela. */
 export default function GanguesStoryMap({ onNavigate, onVoltar }) {
   const { t } = useLanguage()
@@ -51,7 +52,7 @@ export default function GanguesStoryMap({ onNavigate, onVoltar }) {
   }
 
   return (
-    <main className="gang-tela gang-world" style={{ '--mapa-fundo': `url(${mapaArte})` }}>
+    <main className="gang-tela gang-world">
       <header className="gang-tela__topo gang-world__top">
         <button type="button" className="gk-botao gang-tela__voltar" onClick={onVoltar || (() => onNavigate('modes'))}>{t('games.gangues.btn_voltar')}</button>
         <span className="gang-world__dominio"><b>{domainPct}%</b>{t('games.gangues.story.dominio')}</span>
@@ -68,7 +69,7 @@ export default function GanguesStoryMap({ onNavigate, onVoltar }) {
       <section className="gang-world__city" aria-label={t('games.gangues.story.titulo')}>
         <div className="gang-world__map" role="group" aria-label={t('games.gangues.story.titulo')}>
           <img className="gang-world__arte" src={mapaArte} alt="" aria-hidden="true" draggable="false" />
-          <svg viewBox="0 0 100 150" className="gang-world__svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <svg viewBox="0 0 1003 1569" className="gang-world__svg" preserveAspectRatio="none" aria-hidden="true">
             {GANGUES_TERRITORIOS.map(territorio => {
               const state = estadoTerritorio(territorio, progress)
               return (

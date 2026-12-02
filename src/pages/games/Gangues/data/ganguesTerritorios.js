@@ -26,7 +26,8 @@ import enemiesData from './gangues-enemies.json'
      ver ganguesDificuldade.js). O chefe continua com orçamento fixo
      próprio (GANGUES_CHEFE_BUDGET, ganguesChefes.js), sempre acima dos
      3 pontos comuns do território.
-   • `poly` / `pos` são coords no SVG do mapa (viewBox 0 0 100 108).
+   • `poly` é o contorno do bairro em pixels da arte mapa-marelia.webp
+     (viewBox 0 0 1003 1569); `pos` é o centro da plaquinha em % da arte.
 
    LADDER DE PONTOS (19/09/2026 — limpeza do sistema de dificuldade, pedido
    do Isaias: "força numericamente, é mais fácil de balancear"). Antes, só a
@@ -55,8 +56,8 @@ export const GANGUES_TERRITORIOS = [
     // compartilha o ponto exato da fronteira com o vizinho — é o que faz
     // parecer um mapa político real em vez de blocos soltos. viewBox do
     // mapa é "0 0 100 150" (ver GanguesStoryMap.jsx).
-    poly: '0,138 16,150 32,140 50,148 43,130 57,112 40,118 20,108 0,120',
-    pos: { top: 86, left: 29 },
+    poly: '0,1207 267,1190 394,1198 513,1190 513,1275 581,1377 666,1462 734,1569 0,1569',
+    pos: { top: 82.9, left: 30.9 },
     // A Pista tem CENA própria (ver data/cenas/pista/) — os combates são os
     // POIs de lá. Os ids abaixo ficam só como registro de domínio
     // (dominarTerritorioViaCena marca os 3 + o chefe).
@@ -73,8 +74,8 @@ export const GANGUES_TERRITORIOS = [
     dificuldade: 'muvuca',
     ordem: 2,
     cor: '#7ee787',
-    poly: '50,148 68,138 84,148 100,136 100,116 90,106 74,120 57,112 43,130',
-    pos: { top: 85, left: 74 },
+    poly: '539,1130 615,1062 734,1054 1003,1020 1003,1569 734,1569 666,1462 581,1377 513,1275 513,1190',
+    pos: { top: 79.6, left: 71.5 },
     // Ponte entre territórios: o chefe da Feira só abre depois de falar com o
     // informante da Pista (Duda, `informante` — grava __flags.feira). Na cena
     // da Feira isso trava o Cobrador (GanguesCena.jsx, iniciarTreta).
@@ -95,8 +96,8 @@ export const GANGUES_TERRITORIOS = [
     dificuldade: 'correria',
     ordem: 3,
     cor: '#18dafb',
-    poly: '0,120 20,108 40,118 57,112 44,94 56,76 40,82 20,72 0,84 6,100',
-    pos: { top: 64, left: 28 },
+    poly: '0,833 241,850 360,850 445,850 496,935 581,994 615,1062 539,1130 513,1190 394,1198 267,1190 0,1207',
+    pos: { top: 65.0, left: 30.0 },
     // Ponte da Feira: o rádio pirata (POI `radio_pirata`) grava __flags.baixada.
     precisaInformante: true,
     pontos: [
@@ -112,8 +113,8 @@ export const GANGUES_TERRITORIOS = [
     dificuldade: 'disputa',
     ordem: 4,
     cor: '#ffae32',
-    poly: '57,112 74,120 90,106 100,116 94,98 100,80 90,70 74,84 56,76 44,94',
-    pos: { top: 64, left: 78 },
+    poly: '505,595 615,612 734,612 1003,638 1003,1020 734,1054 615,1062 581,994 496,935 445,850 454,731 513,663',
+    pos: { top: 52.0, left: 66.5 },
     // Ponte da Baixada: a Dona Lurdes (POI `informante_vila`) grava __flags.vila.
     precisaInformante: true,
     pontos: [
@@ -129,8 +130,8 @@ export const GANGUES_TERRITORIOS = [
     dificuldade: 'guerra',
     ordem: 5,
     cor: '#ff8f3c',
-    poly: '0,84 20,72 40,82 56,76 43,58 50,54 40,58 28,50 10,60 4,72',
-    pos: { top: 44, left: 29 },
+    poly: '0,408 275,374 394,400 513,400 496,425 479,527 505,595 513,663 454,731 445,850 360,850 241,850 0,833',
+    pos: { top: 39.0, left: 30.0 },
     // Ponte da Vila: o recado do Morro (POI `informante_morro`) grava __flags.morro.
     precisaInformante: true,
     pontos: [
@@ -146,8 +147,8 @@ export const GANGUES_TERRITORIOS = [
     dificuldade: 'sangue',
     ordem: 6,
     cor: '#ff6b6b',
-    poly: '56,76 74,84 90,70 100,80 96,68 90,60 74,50 62,58 50,54 43,58',
-    pos: { top: 44, left: 74 },
+    poly: '496,425 513,400 615,374 734,400 1003,374 1003,638 734,612 615,612 505,595 479,527',
+    pos: { top: 32.5, left: 69.0 },
     // Ponte do Morro: o recado do Alto (POI `informante_alto`) grava __flags.alto.
     precisaInformante: true,
     pontos: [
@@ -163,8 +164,8 @@ export const GANGUES_TERRITORIOS = [
     dificuldade: 'coroa',
     ordem: 7,
     cor: '#a855f7',
-    poly: '10,60 28,50 40,58 50,54 62,58 74,50 90,60 84,44 74,26 60,10 50,6 40,10 24,26 14,44',
-    pos: { top: 27, left: 51 },
+    poly: '394,149 539,144 649,204 751,323 734,400 615,374 513,400 394,400 275,374 258,323 326,255',
+    pos: { top: 21.7, left: 50.3 },
     // Ponte do Alto: o recado da Laje (POI `informante_laje`) grava __flags.laje.
     precisaInformante: true,
     pontos: [

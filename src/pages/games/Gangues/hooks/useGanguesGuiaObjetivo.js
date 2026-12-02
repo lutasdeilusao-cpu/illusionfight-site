@@ -12,9 +12,11 @@ export const GUIA_EMPACOU_MS = 3 * 60 * 1000
 const SETA_MS = 4000
 
 const chave = cenaId => `ldi-gangues-guia-${cenaId}`
+// Convidado: só na memória da página (o progresso dele também some ao recarregar).
 const convidado = cenaId => String(cenaId).endsWith(':guest')
-function lerVistos(cenaId) { if (convidado(cenaId)) return new Set(); try { return new Set(JSON.parse(localStorage.getItem(chave(cenaId)) || '[]')) } catch { return new Set() } }
-function gravarVistos(cenaId, vistos) { if (convidado(cenaId)) return; try { localStorage.setItem(chave(cenaId), JSON.stringify([...vistos])) } catch { /* sem storage: só nesta sessão */ } }
+const vistosConvidado = new Map()
+function lerVistos(cenaId) { if (convidado(cenaId)) return new Set(vistosConvidado.get(cenaId) || []); try { return new Set(JSON.parse(localStorage.getItem(chave(cenaId)) || '[]')) } catch { return new Set() } }
+function gravarVistos(cenaId, vistos) { if (convidado(cenaId)) { vistosConvidado.set(cenaId, [...vistos]); return } try { localStorage.setItem(chave(cenaId), JSON.stringify([...vistos])) } catch { /* sem storage: só nesta sessão */ } }
 
 /** `alvoRef.current` = { id, nome, pos } do próximo objetivo (ou null);
  *  `progresso` = nº de pontos fechados (muda quando o jogador avança);
@@ -24,12 +26,10 @@ export default function useGanguesGuiaObjetivo({ cenaId, alvoRef, progresso, ati
   const [mostrando, setMostrando] = useState(null) // nome do objetivo sendo mostrado
   const [empacou, setEmpacou] = useState(false)
   const [setaAte, setSetaAte] = useState(0)
-  const timers = useRef([])
   const ultimoProgresso = useRef(Date.now())
-  const limpar = () => { timers.current.forEach(clearTimeout); timers.current = [] }
 
   const terminar = useCallback(() => {
-    limpar(); focoRef.current = null; focoRef.voltando = true; setMostrando(null)
+    focoRef.current = null; focoRef.voltando = true; setMostrando(null)
   }, [])
 
   // Câmera de objetivo novo.
@@ -40,10 +40,16 @@ export default function useGanguesGuiaObjetivo({ cenaId, alvoRef, progresso, ati
     if (vistos.has(alvo.id)) return
     vistos.add(alvo.id); gravarVistos(cenaId, vistos)
     focoRef.current = alvo.pos; setMostrando(alvo.nome)
-    timers.current.push(setTimeout(() => { focoRef.current = null; focoRef.voltando = true }, IDA_MS))
-    timers.current.push(setTimeout(() => setMostrando(null), IDA_MS + VOLTA_MS))
   })
-  useEffect(() => () => limpar(), [])
+  // A ida e a volta da câmera vivem no MESMO efeito que vê o `mostrando`: se a
+  // tela remontar ou re-renderizar no meio (troca de idioma), os timers são
+  // refeitos — nunca fica o letreiro preso com o boneco travado.
+  useEffect(() => {
+    if (!mostrando) return
+    const ida = setTimeout(() => { focoRef.current = null; focoRef.voltando = true }, IDA_MS)
+    const fim = setTimeout(() => setMostrando(null), IDA_MS + VOLTA_MS)
+    return () => { clearTimeout(ida); clearTimeout(fim) }
+  }, [mostrando])
 
   // Qualquer tecla ou toque pula a câmera.
   useEffect(() => {

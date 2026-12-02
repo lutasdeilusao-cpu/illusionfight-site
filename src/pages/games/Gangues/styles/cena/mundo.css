@@ -271,5 +271,7 @@ html:not(.gang-teclado) .gang-cena-tutorial { bottom: 150px; }
 .gang-world-interagir { position:relative; }
 .gang-menu-bola .gang-tecla { position:absolute; bottom:-10px; right:-10px; width:22px; height:22px; }
 .gang-menu__fechar { display:flex; align-items:center; justify-content:center; gap:8px; }
-.gang-menu__tecla { margin-left:auto; width:22px; height:22px; }
-.gang-menu__tecla + i { margin-left:8px; }
+/* atalho do item (TAB, F, B): só no item selecionado, no canto de cima, ao lado do ícone do Enter */
+.gang-menu__tecla { display:none; position:absolute; top:-16px; right:46px; width:32px; height:32px; z-index:2; }
+.gang-menu__lista button:is(:focus, .gang-nav-sel) .gang-menu__tecla { display:block; }
+.gang-menu__switch i { margin-left:auto; }

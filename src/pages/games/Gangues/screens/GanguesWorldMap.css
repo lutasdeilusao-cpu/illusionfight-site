@@ -5,10 +5,7 @@
    Tocar numa região abre a pergunta "entrar?" no painel do kit, embaixo.
    ══════════════════════════════════════════════════════════════ */
 .gang-world { gap: 8px; background: var(--gang-tinta); }
-/* o céu da cidade cobre a tela inteira por trás do mapa (a mesma arte, esticada e desfocada) */
-.gang-world::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: var(--mapa-fundo) center top / cover no-repeat; filter: blur(10px) brightness(.6); transform: scale(1.08); }
-.gang-world > * { position: relative; z-index: 1; }
-/* o mapa ocupa toda a altura que sobra embaixo do título (não centraliza como as outras telas) */
+.gang-world > :not(.gang-world__city) { position: relative; z-index: 1; }
 .gang-world .gang-tela__topo, .gang-world > :last-child { margin-bottom: 0; }
 .gang-world__top .gang-tela__voltar, .gang-world__top .gang-tela__chip { font-size: .62rem; letter-spacing: .06em; }
 .gang-world__top .gang-tela__chip .gang-icone { width: 22px; height: 22px; }
@@ -16,15 +13,25 @@
 .gang-world__dominio b { font: 900 1.2rem var(--font-display); color: var(--if-amber); }
 .gang-world .gang-tela__titulo { font-size: 1.35rem; }
 
-.gang-world__city { position: relative; flex: 1 0 auto; display: flex; align-items: flex-start; justify-content: center; }
-.gang-world__map { position: relative; aspect-ratio: 100 / 150; width: min(100%, 440px); flex: none; overflow: hidden; box-shadow: 0 0 40px 10px rgba(5, 10, 20, .55); }
-.gang-world__arte { position: absolute; inset: 0; width: 100%; height: 100%; display: block; image-rendering: pixelated; pointer-events: none; user-select: none; }
-.gang-world__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.gang-world__region { fill: transparent; stroke: color-mix(in srgb, var(--regiao-cor) 55%, transparent); stroke-width: .6; cursor: pointer; transition: fill .2s, stroke-width .2s; }
-.gang-world__region--aberto { fill: color-mix(in srgb, var(--regiao-cor) 10%, transparent); stroke-dasharray: 2 1.4; animation: gang-region-pulse 1.6s ease-in-out infinite; }
-.gang-world__region--dominado { fill: color-mix(in srgb, var(--regiao-cor) 18%, transparent); stroke-width: .9; }
-.gang-world__region--trancado { fill: rgba(2, 5, 7, .55); stroke: rgba(255, 255, 255, .12); }
-.gang-world__region.is-selected { stroke-width: 1.4; }
+/* A arte cobre a tela inteira, por trás do topo e do título. O quadro
+   .gang-world__map tem a proporção da arte (1003×1569) e é dimensionado como
+   "cover" pelo tamanho da tela (container query): img, SVG e plaquinhas usam
+   esse mesmo quadro. O corte sobra mais embaixo do que em cima (35%) pra
+   Laje não ficar atrás do topo. */
+.gang-world__city { position: absolute; inset: 0; z-index: 0; overflow: hidden; container-type: size; }
+.gang-world__city::after { content: ''; position: absolute; inset: 0 0 auto; height: 150px; pointer-events: none; background: linear-gradient(180deg, rgba(2, 5, 7, .7), transparent); }
+.gang-world__map {
+  --mapa-w: max(100cqw, 100cqh * 1003 / 1569); --mapa-h: max(100cqh, 100cqw * 1569 / 1003);
+  position: absolute; width: var(--mapa-w); height: var(--mapa-h);
+  left: calc((100cqw - var(--mapa-w)) / 2); top: calc((100cqh - var(--mapa-h)) * .35);
+}
+.gang-world__arte { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; user-select: none; }
+.gang-world__svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gang-world__region { fill: transparent; stroke: color-mix(in srgb, var(--regiao-cor) 55%, transparent); stroke-width: 4; stroke-linejoin: round; cursor: pointer; transition: fill .2s, stroke-width .2s; }
+.gang-world__region--aberto { fill: color-mix(in srgb, var(--regiao-cor) 10%, transparent); stroke-dasharray: 18 12; animation: gang-region-pulse 1.6s ease-in-out infinite; }
+.gang-world__region--dominado { fill: color-mix(in srgb, var(--regiao-cor) 18%, transparent); stroke-width: 7; }
+.gang-world__region--trancado { fill: rgba(2, 5, 7, .3); stroke: rgba(255, 255, 255, .12); }
+.gang-world__region.is-selected { stroke-width: 11; }
 @keyframes gang-region-pulse { 50% { fill: color-mix(in srgb, var(--regiao-cor) 28%, transparent); } }
 
 /* Rótulo do bairro: plaquinha escura com a cor do território na borda. */
