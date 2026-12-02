@@ -708,14 +708,16 @@ const derrotas = {}
 let rinhaMeta = 0, rinhaLutas = 0, rinhaCheck = 0, rinhaDesde = 0, rinhaSair = false, rinhaTeto = 0, rinhaNivelVisto = 0, rinhaNivelDesde = 0
 async function farmar(s, motivo) {
   // A rinha é o lugar de upar: luta no automático até o nível que falta.
-  const rinha = FARM.find(f => /^rinha/.test(f) && (s.alvos.some(a => a.id === f) || s.resolvidos.includes(f)))
+  // A Rinha só dá XP: pra pagar dívida o farm é em luta de rua, que dá grana.
+  const precisaGrana = /dívida/.test(motivo)
+  const rinha = !precisaGrana && FARM.find(f => /^rinha/.test(f) && (s.alvos.some(a => a.id === f) || s.resolvidos.includes(f)))
   if (rinha && !rinhaTeto) {
     const prox = ORDEM.find(id => id === '__chefe' ? !s.boss : !s.resolvidos.includes(id) && !feitoLocal.has(id))
     rinhaDesde = Date.now(); rinhaNivelDesde = Date.now(); rinhaNivelVisto = s.nivel; rinhaSair = false; rinhaMeta = Math.max(s.nivel + 1, (NIVEL[prox] || s.nivel + 2) - 2 + 2 * Math.max(0, (derrotas[prox] || 0) - 1)); rinhaLutas = 0
     marco(`rinha (${motivo}) — nível ${s.nivel} → meta ${rinhaMeta}`)
     const r = await fazer(rinha, 'rinha'); rinhaMeta = 0; if (!r) await sleep(4000); return r
   }
-  const pode = f => !(/^rinha/.test(f) && rinhaTeto)
+  const pode = f => !(/^rinha/.test(f) && (rinhaTeto || precisaGrana))
   const alvo = FARM.find(f => pode(f) && s.resolvidos.includes(f) && (NIVEL[f] || 0) <= s.nivel - 1) || FARM.find(f => pode(f) && s.resolvidos.includes(f)) || CFG.inicio
   marco(`farm em ${alvo} (${motivo}) — nível ${s.nivel}, rep ${s.rep}, grana ${s.grana}`)
   const r = await fazer(alvo, 'farm ' + alvo)

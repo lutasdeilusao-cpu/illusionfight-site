@@ -71,7 +71,7 @@
 .rua-acoes .gk-botao { min-height: 54px; padding: 0 6px; font: 800 .7rem var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
 
 /* Folha que sobe de baixo (detalhe do item, do talento, troca de peça). */
-.rua-folha { position: fixed; z-index: 1200; inset: 0 var(--gang-gutter); display: flex; align-items: flex-end; justify-content: center; padding: 10px 8px max(12px, env(safe-area-inset-bottom, 0px)); overscroll-behavior: none; }
+.rua-folha { position: fixed; z-index: 1200; inset: 0 var(--gang-gutter); display: flex; align-items: center; justify-content: center; padding: 10px 8px max(12px, env(safe-area-inset-bottom, 0px)); overscroll-behavior: none; }
 .rua-folha__scrim { position: absolute; inset: 0; border: 0; background: rgba(2, 5, 7, .8); backdrop-filter: blur(4px); }
 .rua-folha__card { position: relative; width: 100%; max-width: var(--app-w); max-height: 88dvh; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; display: flex; flex-direction: column; gap: 8px; }
 .rua-folha__card::-webkit-scrollbar { display: none; }

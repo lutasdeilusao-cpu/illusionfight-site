@@ -43,7 +43,7 @@
 .gang-equip-cards .gang-equip-card-slot--btn { width: 22px; height: 22px; padding: 0; cursor: pointer; font-size: 0.7rem; line-height: 1; color: var(--if-violet); }
 .gang-equip-cards .gang-equip-card-slot--cheio { border-color: var(--if-violet); background: color-mix(in srgb, var(--if-violet) 18%, transparent); }
 .gang-equip-cartas-texto { display: block; font: 700 0.5rem var(--font-mono); color: var(--if-violet); }
-.gang-carta-encaixe { position: fixed; inset: 0 var(--gang-gutter); z-index: 1300; display: flex; align-items: flex-end; justify-content: center; overscroll-behavior: none; }
+.gang-carta-encaixe { position: fixed; inset: 0 var(--gang-gutter); z-index: 1300; display: flex; align-items: center; justify-content: center; overscroll-behavior: none; }
 .gang-carta-encaixe__scrim { position: absolute; inset: 0; border: 0; background: rgba(2, 6, 9, 0.78); backdrop-filter: blur(3px); }
 .gang-carta-encaixe__card {
   position: relative; width: 100%; max-height: 78dvh; overflow-y: auto; overscroll-behavior: contain;

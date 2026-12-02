@@ -31,7 +31,7 @@
 .gang-modes-card--locked { opacity: .6; }
 
 /* Escalação aberta pelo botão da gangue */
-.gang-modes-party-modal { position: absolute; inset: 0; z-index: 90; display: flex; align-items: flex-end; padding: 12px; background: rgba(2, 5, 7, .7); }
+.gang-modes-party-modal { position: absolute; inset: 0; z-index: 90; display: flex; align-items: center; padding: 12px; background: rgba(2, 5, 7, .7); }
 .gang-modes-party-modal > section { width: 100%; padding: 2px; }
 .gang-modes-party-modal h2 { margin: 4px 0 10px; font: 800 1.3rem var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--gang-branco); }
 .gang-modes-party-modal article { display: flex; align-items: center; gap: 10px; padding: 8px 2px; border-top: 1px solid rgba(255, 255, 255, .08); }
