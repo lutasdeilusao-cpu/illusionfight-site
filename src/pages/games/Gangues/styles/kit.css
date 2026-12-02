@@ -59,18 +59,22 @@ html.gang-teclado .gang-cena-btn:focus, html.gang-teclado .gdlg-btn:focus, html.
 
 /* Teclado/controle: o botão que o Enter (ou o A/✕) aperta mostra o ícone num
    cantinho — o selecionado (gang-nav-sel, posto por useGanguesNavTeclado em
-   qualquer botão do jogo); sem seleção, o botão principal da tela. */
+   qualquer botão do jogo); sem seleção, o botão principal da tela. Uma marca só. */
 html.gang-teclado .gang-nav-sel:not(input, select, textarea, .tem-aviso)::after,
-html.gang-teclado body:not(:has(.gang-nav-sel)) .gk-botao.is-principal::after,
-html.gang-teclado .gang-tip-next::after, html.gang-teclado .gang-dlg-next::after {
+html.gang-teclado body:not(:has(.gang-nav-sel)) .gk-botao.is-principal::after {
   content: ''; position: absolute; top: -12px; right: -12px; width: 24px; height: 24px; pointer-events: none;
   background: url('../assets/ui/prompts/kb-enter.svg') center / contain no-repeat; filter: drop-shadow(0 1px 2px #000);
 }
 html.gang-controle .gang-nav-sel:not(input, select, textarea, .tem-aviso)::after,
-html.gang-controle body:not(:has(.gang-nav-sel)) .gk-botao.is-principal::after,
-html.gang-controle .gang-tip-next::after, html.gang-controle .gang-dlg-next::after { background-image: url('../assets/ui/prompts/xbox-a.svg'); }
+html.gang-controle body:not(:has(.gang-nav-sel)) .gk-botao.is-principal::after { background-image: url('../assets/ui/prompts/xbox-a.svg'); }
 html.gang-controle.gang-ps .gang-nav-sel:not(input, select, textarea, .tem-aviso)::after,
-html.gang-controle.gang-ps body:not(:has(.gang-nav-sel)) .gk-botao.is-principal::after,
-html.gang-controle.gang-ps .gang-tip-next::after, html.gang-controle.gang-ps .gang-dlg-next::after { background-image: url('../assets/ui/prompts/ps-cross.svg'); }
+html.gang-controle.gang-ps body:not(:has(.gang-nav-sel)) .gk-botao.is-principal::after { background-image: url('../assets/ui/prompts/ps-cross.svg'); }
 .gang-tip-next, .gang-dlg-next, .gdlg-btn, .gang-cena-btn, .gang-nav-rel { position: relative; }
 html.gang-teclado .gang-nav-sel.gang-nav-topo:not(input, select, textarea, .tem-aviso)::after { top: auto; bottom: -12px; }
+
+/* Teclado/controle: só o selecionado acende. Botão principal, hover e opção
+   ligada voltam pra arte normal (ficam só com o texto âmbar) — senão a tela
+   parece ter dois ou três botões selecionados ao mesmo tempo. */
+html.gang-teclado :is(.gk-botao, .gang-cena-btn, .gdlg-btn, .gang-report-primary, .gang-report-secondary, .gang-esc__fechar, .gang-dlg-next, .gang-tip-next, .gang-dlg-skip, .gang-vs-bar-back):not(:focus):not(.gang-nav-sel) {
+  border-image-source: url('../assets/ui/botao.webp') !important;
+}
