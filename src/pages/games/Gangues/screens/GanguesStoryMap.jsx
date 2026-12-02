@@ -51,7 +51,7 @@ export default function GanguesStoryMap({ onNavigate, onVoltar }) {
   }
 
   return (
-    <main className="gang-tela gang-world">
+    <main className="gang-tela gang-world" style={{ '--mapa-fundo': `url(${mapaArte})` }}>
       <header className="gang-tela__topo gang-world__top">
         <button type="button" className="gk-botao gang-tela__voltar" onClick={onVoltar || (() => onNavigate('modes'))}>{t('games.gangues.btn_voltar')}</button>
         <span className="gang-world__dominio"><b>{domainPct}%</b>{t('games.gangues.story.dominio')}</span>
