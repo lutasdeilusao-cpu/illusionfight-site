@@ -204,6 +204,8 @@ Cada short pode ter duas versões: **sem fala** (padrão) e **com fala**, em que
 | Jack | Elio – Youthful & Warm International Voice | Teatral, animado, debochado e leve. |
 | Helena (mãe do Kim) | Ana Alice – Friendly & Clear | Mãe brava, grita de outro cômodo. Escolhida pelo Isaias em 04/11/2026. |
 | Pajé | Grandfather Joe – Gentle, warm & wise | Xamã idoso, debochado, gíria de quebrada e nordestina; vai do místico ao grito. Escolhido em 04/11/2026. |
+| Autor | William – Young Australian Man | O próprio Isaias nas caixas de texto do autor. |
+| Narrador | Brian – Deep, Resonant and Comforting | Caixas pretas de narração. Escolhido em 29/11/2026. |
 | Osvaldo | Spuds Oxley – Grandpa | Porteiro idoso, gentil, medroso de bronca. Escolhido em 04/11/2026. |
 | Fred (valentão loiro) | Lax – Funny, Sarcastic and Smooth | Debochado, provocador. |
 | Brock (valentão careca) | Dontae Brown | Grandalhão, intimidador. |
@@ -222,6 +224,8 @@ Use estes nomes **exatamente assim** no `el_voz.cjs` (`node el_voz.cjs "<busca>"
 | Jack | `Elio Youthful` | Elio – Youthful & Warm International Voice | Oficial (Isaias) |
 | Helena | `Ana Alice` | Ana Alice – Friendly & Clear | Oficial, 04/11/2026 |
 | Pajé | `Grandfather Joe` | Grandfather Joe – Gentle, warm & wise | Oficial, 04/11/2026 |
+| Autor | `William` | William – Young Australian Man | Oficial |
+| Narrador | `Brian Deep Resonant` | Brian – Deep, Resonant and Comforting | Oficial, 29/11/2026 |
 | Osvaldo | `Spuds Oxley` | Spuds Oxley – Grandpa | Oficial, 04/11/2026 (ainda não usado em short) |
 | Fred | `Lax` | Lax – Funny, Sarcastic and Smooth | Usada no Short 12 |
 | Brock | `Dontae` | Dontae Brown | Usada no Short 12 |
