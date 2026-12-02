@@ -64,7 +64,7 @@
 .hs-hero__info {
   position: absolute;
   left: 16px; right: 16px;
-  bottom: 40px;
+  bottom: 30px;
   text-align: center;
   animation: hs-sobe 0.6s ease both;
 }
@@ -113,6 +113,9 @@
 .hs-btn--play { background: var(--text-primary); color: var(--bg-primary); }
 .hs-btn--info { background: rgba(110, 110, 110, 0.55); color: var(--text-primary); backdrop-filter: blur(6px); }
 .hs-btn:active { transform: scale(0.97); }
+/* Redes sociais entre os botões e as barrinhas */
+.hs-hero__redes { display: flex; justify-content: center; margin-top: 14px; }
+.hs-hero__redes .social-bar__link { color: var(--text-primary); opacity: .9; }
 .hs-hero__pontos {
   position: absolute;
   left: 0; right: 0;
