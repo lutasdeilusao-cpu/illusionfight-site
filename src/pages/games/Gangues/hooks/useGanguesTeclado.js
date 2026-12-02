@@ -18,7 +18,7 @@ import { useEffect, useRef } from 'react'
 
 // Camadas que ficam por cima da tela (a de cima recebe o teclado). As que são
 // só o fundo escuro (irmão do cartão) contam pelo pai.
-export const MODAIS = '[role="dialog"], [aria-modal="true"], .gang-cena-modal, .gang-modes-party-modal, .gang-world__pergunta-bg, .gang-aviso-conta, .gang-dlg-stage, .gang-tip-card, .gang-dados-rodada, .gang-orb-panel, .gang-opcoes'
+export const MODAIS = '[role="dialog"], [aria-modal="true"], .gang-cena-modal, .gang-modes-party-modal, .gang-world__pergunta-bg, .gang-aviso-conta, .gang-dlg-stage, .gang-tip-overlay, .gang-dados-rodada, .gang-orb-panel, .gang-opcoes'
 export const FUNDOS = '.gang-story-vs-bg, .gang-esc-bg'
 const aberta = el => { const r = el.getBoundingClientRect(); return r.width > 4 && r.height > 4 && (!el.checkVisibility || el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) }
 /** A camada aberta mais de cima (a última na ordem do documento), ou null. */

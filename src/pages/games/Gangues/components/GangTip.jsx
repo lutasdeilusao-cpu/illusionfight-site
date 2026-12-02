@@ -16,7 +16,8 @@ export default function GangTip({ text, isLast, nextLabel, onNext, onSkip }) {
   const skip = (event) => { event.stopPropagation(); sfx.click(); onSkip?.() }
 
   // Fica na frente de tudo: Enter/Espaço/E avançam ela antes de qualquer tela de trás; Esc pula.
-  useGanguesTeclado({ enter: () => advance(), espaco: () => advance(), e: () => advance(), escape: () => { sfx.click(); onSkip?.() } }, true, 2)
+  // w/a/s/d engolidas: o boneco não anda por trás da dica.
+  useGanguesTeclado({ enter: () => advance(), espaco: () => advance(), e: () => advance(), escape: () => { sfx.click(); onSkip?.() }, w: () => {}, a: () => {}, s: () => {}, d: () => {} }, true, 2)
   return createPortal(
     <motion.div
       className="gang-tip-overlay"
