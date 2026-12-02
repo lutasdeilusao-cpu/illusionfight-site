@@ -7,11 +7,9 @@ import { getGanguesEquip } from '../../data/ganguesEquip.js'
 import { getGanguesNpcPortrait } from '../../data/ganguesNpcPortraits.js'
 import GanguesDialogoEncontro from './GanguesDialogoEncontro'
 
-/* Encontro PAPO — conversa com um local da quebrada. 2–3 escolhas com
-   consequência: revela POI, custa grana, ou parte pra treta. Container de
-   LÓGICA (i18n, store, regras de custo) — a apresentação em si (retrato +
-   balão + botões) é o GanguesDialogoEncontro, componente puro e
-   reutilizável (ver comentário lá pro histórico do redesign). */
+/* Encontro PAPO — conversa com um local da quebrada: escolhas que revelam
+   ponto, custam grana ou partem pra treta. Aqui mora a lógica; o cartão é o
+   GanguesDialogoEncontro. */
 export default function GanguesPapo({ poi, onResolve, onClose }) {
   const { t } = useLanguage()
   const grana = useGanguesStore(s => s.grana)
@@ -48,9 +46,8 @@ export default function GanguesPapo({ poi, onResolve, onClose }) {
     // `exigeItem`: precisa TER o item (a chave do elevador), sem gastar.
     if (escolha.exigeItem && !(inventario[escolha.exigeItem] > 0)) { sfx.cancel(); return }
     sfx.select()
-    // Mesmo pras escolhas que viram treta (ex: apertar o pivete do sinal),
-    // se tiver um `.resultado` no i18n, mostra a linha ANTES de partir pro
-    // combate — antes ia direto, sem fala nenhuma.
+    // Escolheu brigar: a luta abre direto, sem tela de resultado no meio.
+    if (escolha.viraTreta) { passa(escolha); return }
     const raw = t(`${base}.escolhas.${escolha.id}.resultado`)
     const temTexto = raw && raw !== `${base}.escolhas.${escolha.id}.resultado`
     if (temTexto) {
@@ -65,6 +62,7 @@ export default function GanguesPapo({ poi, onResolve, onClose }) {
       <GanguesDialogoEncontro
         retrato={retrato}
         nome={nome}
+        tag={t('games.gangues.cena.tipo.papo')}
         sub={sub}
         falas={[resultado.texto]}
         escolhas={[{ id: 'fechar', label: t('games.gangues.cena.fechar'), variante: 'go', onClick: () => passa(resultado.escolha) }]}
@@ -96,6 +94,7 @@ export default function GanguesPapo({ poi, onResolve, onClose }) {
     <GanguesDialogoEncontro
       retrato={retrato}
       nome={nome}
+      tag={t('games.gangues.cena.tipo.papo')}
       sub={sub}
       falas={falas}
       escolhas={escolhas}

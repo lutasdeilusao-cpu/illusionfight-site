@@ -35,43 +35,43 @@ export default function GanguesLojaVenda({ store, t, avisar }) {
     if (n > 0) { sfx.reward?.(); avisar(t('games.gangues.loja.venda_feita', { n: linha.preco * n, item: linha.nome })) }
   }
 
-  if (!todos.length) return <p className="gloja__vazio">{t('games.gangues.loja.nada_vender')}</p>
+  if (!todos.length) return <p className="rua__vazio">{t('games.gangues.loja.nada_vender')}</p>
 
   return <>
-    <div className="gloja__resumo">
+    <div className="rua-poco gloja__resumo">
       <span>{t('games.gangues.loja.venda_regra')}</span>
       <b>{t('games.gangues.loja.vale_tudo', { n: valeTudo })}</b>
     </div>
-    {grupos.length > 1 && <div className="gloja__cats" role="tablist">
+    {grupos.length > 1 && <div className="rua-abas gloja__cats" role="tablist">
       {grupos.map(g => (
-        <button key={g} role="tab" aria-selected={g === ativo} className={`gang-bagq-slot${g === ativo ? ' is-ativa' : ''}`}
+        <button key={g} role="tab" aria-selected={g === ativo} className={`gk-botao${g === ativo ? ' is-ativo' : ''}`}
           onClick={() => { sfx.select?.(); setGrupo(g) }}>
           {t(`games.gangues.bag.abas.${g}`)}<b>{todos.filter(x => x.grupo === g).reduce((s, x) => s + x.qtd, 0)}</b>
         </button>
       ))}
     </div>}
-    <div className="gloja__lista">
+    <div className="rua-lista">
       {lista.map(linha => (
-        <div key={linha.chave} className="gloja-item gloja-item--venda">
+        <div key={linha.chave} className="rua-poco rua-linha gloja-item gloja-item--venda">
           <span className="gloja-item__info">
-            <span className="gloja-item__icone"><GanguesIcone arte={linha.arte} emoji={linha.icone} /></span>
-            <span className="gloja-item__texto">
+            <span className="rua-linha__icone"><GanguesIcone arte={linha.arte} emoji={linha.icone} /></span>
+            <span className="rua-linha__texto">
               <strong>{linha.nome}</strong>
               <small className="gloja-item__da">{linha.da}</small>
               <small className="gloja-item__meta">{t('games.gangues.loja.tens', { n: linha.qtd })} · {t('games.gangues.loja.paga_cada', { n: linha.preco })}</small>
             </span>
           </span>
           <span className="gloja-venda__botoes">
-            <button className="gloja-preco gloja-preco--venda" onClick={() => vender(linha, 1)}>
+            <button className="gk-botao rua-preco gloja-preco gloja-preco--venda" onClick={() => vender(linha, 1)}>
               <b>+💵 {linha.preco}</b><small>{t('games.gangues.loja.vender_1')}</small>
             </button>
-            {linha.qtd > 1 && <button className="gloja-preco gloja-preco--venda" onClick={() => vender(linha, linha.qtd)}>
+            {linha.qtd > 1 && <button className="gk-botao rua-preco gloja-preco gloja-preco--venda" onClick={() => vender(linha, linha.qtd)}>
               <b>+💵 {linha.preco * linha.qtd}</b><small>{t('games.gangues.loja.vender_todos', { n: linha.qtd })}</small>
             </button>}
           </span>
         </div>
       ))}
     </div>
-    <p className="gloja__nota">{t('games.gangues.loja.venda_equipado')}</p>
+    <p className="rua__nota">{t('games.gangues.loja.venda_equipado')}</p>
   </>
 }

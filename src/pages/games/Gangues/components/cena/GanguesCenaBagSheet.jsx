@@ -10,6 +10,7 @@ import { GANGUES_CARTAS_LISTA, nomeCarta, textoCarta } from '../../data/ganguesC
 import GanguesIcone, { GanguesCartaArte } from '../GanguesIcone'
 import { arteDoId, arteCarta } from '../../data/ganguesArte'
 import { getGanguesEnemyPortraitById } from '../../data/ganguesEnemyPortraits'
+import '../../styles/cena/rua.css'
 
 // Bolsa da gangue — o que o bando tem de item (consumível + equipamento
 // guardado). É a MESMA fonte que a loja abastece e que o combate lê pra usar
@@ -62,30 +63,35 @@ export default function GanguesCenaBagSheet({ store, t, onClose }) {
     else { sfx.cancel(); setFeito(t('games.gangues.bag.ja_cheio', { nome: r.nome })) }
     setUsando(null); setTimeout(() => setFeito(null), 2200)
   }
-  return <div className="gang-cena-enc gang-cena-enc--bag">
-    <button className="gang-cena-enc-x" onClick={onClose} aria-label={t('games.gangues.cena.fechar')}>✕</button>
-    <span className="gang-cena-eyebrow">{t('games.gangues.bag.eyebrow')}</span>
-    <h3 className="gang-cena-enc-titulo">{t('games.gangues.bag.titulo')}</h3>
-    <p className="gang-cena-enc-sub"><b>💵 {store.grana}　⚑ {store.rep}</b></p>
-    {feito && <p className="gang-bag-feito">{feito}</p>}
-    {vazio && <p className="gang-cena-enc-sub">{t('games.gangues.bag.vazio')}</p>}
-    {abas.length > 1 && <div className="gang-loja-abas" role="tablist">{abas.map(a => (
-      <button key={a} role="tab" aria-selected={a === aba} className={`gang-loja-aba${a === aba ? " is-ativa" : ""}`} onClick={() => { sfx.select?.(); setAba(a); setUsando(null) }}>{t(`games.gangues.bag.abas.${a}`)}</button>
+  return <div className="rua gang-bag">
+    <button className="gk-botao rua-x" onClick={onClose} aria-label={t('games.gangues.cena.fechar')}>✕</button>
+    <header className="rua__topo">
+      <span className="rua__quem">
+        <small className="rua__rotulo">{t('games.gangues.bag.eyebrow')}</small>
+        <h3 className="rua__titulo">{t('games.gangues.bag.titulo')}</h3>
+      </span>
+      <span className="rua__grana">💵 {store.grana}　⚑ {store.rep}</span>
+    </header>
+    {feito && <p className="rua-poco rua__feito">{feito}</p>}
+    {vazio && <p className="rua__vazio">{t('games.gangues.bag.vazio')}</p>}
+    {abas.length > 1 && <div className="rua-abas" role="tablist">{abas.map(a => (
+      <button key={a} role="tab" aria-selected={a === aba} className={`gk-botao${a === aba ? " is-ativo" : ""}`} onClick={() => { sfx.select?.(); setAba(a); setUsando(null) }}>{t(`games.gangues.bag.abas.${a}`)}</button>
     ))}</div>}
     {listaConsumiveis.length > 0 && <>
-      <div className="gang-bag-lista">{listaConsumiveis.map(it => (
+      <div className="rua-lista">{listaConsumiveis.map(it => (
         <Fragment key={it.id}>
-        <div className="gang-bag-row">
-          <span><GanguesIcone arte={arteDoId(it.id)} emoji={it.icone} /></span><strong>{t(it.nome)}<small className="gang-bag-efeito">{textoEfeitoItem(t, it)}</small></strong>
-          {podeUsar(it) && time.length > 0 && <button className="gang-bag-usar" onClick={() => setUsando(u => u?.id === it.id ? null : it)}>{t('games.gangues.bag.usar')}</button>}
-          <b>×{it.qtd}</b>
+        <div className={`rua-poco rua-linha gang-bag-row${usando?.id === it.id ? ' is-ativo' : ''}`}>
+          <span className="rua-linha__icone"><GanguesIcone arte={arteDoId(it.id)} emoji={it.icone} /></span>
+          <span className="rua-linha__texto"><strong>{t(it.nome)}</strong><small>{textoEfeitoItem(t, it)}</small></span>
+          <b className="rua-linha__qtd">×{it.qtd}</b>
+          {podeUsar(it) && time.length > 0 && <button className={`gk-botao rua-mini gang-bag-usar${usando?.id === it.id ? ' is-ativo' : ''}`} onClick={() => setUsando(u => u?.id === it.id ? null : it)}>{t('games.gangues.bag.usar')}</button>}
         </div>
-        {usando?.id === it.id && <div className="gang-bag-alvos">
-        <small>{t('games.gangues.bag.usar_em', { item: t(usando.nome) })}</small>
+        {usando?.id === it.id && <div className="rua-poco gang-bag-alvos">
+        <small className="rua__rotulo">{t('games.gangues.bag.usar_em', { item: t(usando.nome) })}</small>
         {time.map(m => {
           const ehStatus = usando.tipo === 'cura_status'
           const cheio = ehStatus ? !temStatus(m, usando.status) : usando.tipo === 'cura_pm' ? m.pm >= m.pmMax : m.pv >= m.pvMax
-          return <button key={m.id} className="gang-bag-alvo" disabled={cheio} onClick={() => usarEm(usando, m.id)}>
+          return <button key={m.id} className="gk-botao gang-bag-alvo" disabled={cheio} onClick={() => usarEm(usando, m.id)}>
             <strong>{m.nome}</strong>
             <em>{ehStatus ? (m.statuses.map(s => GANGUES_STATUS[s.id]?.icone).join(' ') || '—') : usando.tipo === 'cura_pm' ? `${m.pm}/${m.pmMax} PM` : `${m.pv}/${m.pvMax} PV`}</em>
           </button>
@@ -93,19 +99,19 @@ export default function GanguesCenaBagSheet({ store, t, onClose }) {
         </div>}
         </Fragment>
       ))}</div>
-      {aba !== 'material' && <p className="gang-bag-nota">{t('games.gangues.bag.nota_combate')}</p>}
+      {aba !== 'material' && <p className="rua__nota">{t('games.gangues.bag.nota_combate')}</p>}
     </>}
     {aba === 'equip' && <GanguesBagEquip store={store} t={t} onFeito={msg => { setFeito(msg); setTimeout(() => setFeito(null), 2800) }} />}
     {aba === 'cartas' && <>
-      <div className="gang-bag-lista">{cartas.map(c => (
-        <div key={c.id} className="gang-bag-row">
-          <span><GanguesCartaArte moldura={arteCarta(c.slot)} rosto={getGanguesEnemyPortraitById(c.enemyId)} /></span>
-          <strong>{nomeCarta(t, c)}<small className="gang-bag-efeito">{t(`games.gangues.equip.slots.${c.slot}`)} · {textoCarta(t, c)}</small></strong>
-          <b>×{store.inventario[c.id]}</b>
+      <div className="rua-lista">{cartas.map(c => (
+        <div key={c.id} className="rua-poco rua-linha gang-bag-row">
+          <span className="rua-linha__icone"><GanguesCartaArte moldura={arteCarta(c.slot)} rosto={getGanguesEnemyPortraitById(c.enemyId)} /></span>
+          <span className="rua-linha__texto"><strong>{nomeCarta(t, c)}</strong><small>{t(`games.gangues.equip.slots.${c.slot}`)} · {textoCarta(t, c)}</small></span>
+          <b className="rua-linha__qtd">×{store.inventario[c.id]}</b>
         </div>
       ))}</div>
-      <p className="gang-bag-nota">{t('games.gangues.bag.nota_cartas')}</p>
+      <p className="rua__nota">{t('games.gangues.bag.nota_cartas')}</p>
     </>}
-    <div className="gang-cena-enc-acoes"><button className="gang-cena-btn gang-cena-btn--go" onClick={onClose}>{t('games.gangues.cena.fechar')}</button></div>
+    <div className="rua-acoes"><button className="gk-botao is-principal" onClick={onClose}>{t('games.gangues.cena.fechar')}</button></div>
   </div>
 }

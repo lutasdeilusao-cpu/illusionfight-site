@@ -19,8 +19,7 @@ export default function LevelUpModal({ t, levelUps, onClose }) {
   return (
     <div className="gang-progression-prompt" role="dialog" aria-modal="true" aria-labelledby="gang-levelup-prompt-title">
       <div className="gang-progression-prompt__card">
-        <span className="gang-progression-prompt__icon">⬆</span>
-        <h2 id="gang-levelup-prompt-title">{t('games.gangues.levelup.titulo')}</h2>
+        <h2 id="gang-levelup-prompt-title" className="gang-levelup-titulo">{t('games.gangues.levelup.titulo')}</h2>
         {levelUps.map(lu => {
           const character = getGanguesCharacter(lu.characterTemplateId)
           const eventos = character ? eventosDoLevelUp(character, lu.fromLevel, lu.toLevel, eventosDoNivel) : []

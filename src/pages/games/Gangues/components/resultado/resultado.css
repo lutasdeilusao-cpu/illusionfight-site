@@ -1,67 +1,111 @@
-/* Tela de resultado da luta: blocos empilhados por importância e os botões
-   presos embaixo. */
-.gang-report.resultado{ padding: 54px 16px 0; display: flex; flex-direction: column; gap: 12px; }
-/* Coluna com rolagem: nenhum bloco encolhe (o topo cortava o nome da gangue). */
-.gang-report.resultado > *{ flex-shrink: 0; }
-.resultado-bloco{ display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid var(--if-hair); background: var(--if-panel); }
-.resultado-titulo{ margin: 0; font: 800 0.6rem var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--if-teal); }
-.resultado-subtitulo{ margin: 4px 0 0; font: 800 0.56rem var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-secondary); }
+/* Tela de resultado da luta no kit: VITÓRIA/DERROTA grande sobre a Pista à
+   noite, o que a gangue ganhou numa chapa rebitada e os botões presos
+   embaixo. */
+.gang-tela.gang-report { height: 100%; min-height: 0; gap: 10px; padding-bottom: 0; }
+.gang-report > * { flex-shrink: 0; }
 
-/* Lutadores: rosto, nível com a barra, AP ganho */
-.resultado-lutadores{ list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.resultado-lutadores li{ display: grid; grid-template-columns: 38px 1fr auto; align-items: center; gap: 10px; }
-.resultado-lutadores li.is-ko{ opacity: 0.6; }
-.resultado-lutadores__rosto {
-  display: grid; place-items: center; overflow: hidden; border: 1px solid var(--if-hair-strong); background: rgba(0, 0, 0, 0.35);
-  font: 800 0.8rem var(--font-display); color: var(--text-secondary);
+.resultado-topo { display: grid; justify-items: center; gap: 2px; padding: 34px 0 6px; text-align: center; }
+.resultado-topo__titulo {
+  margin: 0; font: 800 clamp(3rem, calc(16 * var(--app-vw) / 100), 4.2rem)/.95 var(--font-display); letter-spacing: .04em; text-transform: uppercase;
+  color: var(--if-amber);
+  text-shadow: 0 4px 0 var(--gang-preto), 0 0 34px color-mix(in srgb, var(--if-amber) 60%, transparent);
 }
-.resultado-lutadores__rosto{ width: 38px; height: 38px; }
+.gang-report--defeat .resultado-topo__titulo { color: var(--gang-vermelho-400); text-shadow: 0 4px 0 var(--gang-preto), 0 0 34px color-mix(in srgb, var(--gang-vermelho-550) 70%, transparent); }
+.resultado-topo__gangue { margin-top: 6px; font-size: .74rem; letter-spacing: .2em; text-transform: uppercase; }
+
+/* Derrota: quem caiu, apagado */
+.resultado-caidos { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 14px; }
+.resultado-caido { display: grid; justify-items: center; gap: 4px; }
+.resultado-caido i {
+  width: 64px; height: 64px; overflow: hidden; display: grid; place-items: center;
+  border: 2px solid var(--gang-vermelho-600); background: var(--gang-noite-950);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .7); filter: grayscale(.85) brightness(.75);
+  font: 800 1.2rem var(--font-display); font-style: normal; color: var(--text-secondary);
+}
+.resultado-caido i img { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+.resultado-caido small { max-width: 80px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 800 .6rem var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--gang-vermelho-300); }
+
+.resultado-bloco { display: flex; flex-direction: column; gap: 10px; padding: 2px; }
+
+/* Lutadores: rosto, nome e nível com a barra, pontos ganhos */
+.resultado-lutadores { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.resultado-lutadores li { display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 10px; }
+.resultado-lutadores li.is-ko { opacity: .55; }
+.resultado-lutadores li.is-ko .resultado-lutadores__rosto { filter: grayscale(1); }
+.resultado-lutadores__rosto {
+  width: 52px; height: 52px; overflow: hidden; display: grid; place-items: center;
+  border: 2px solid color-mix(in srgb, var(--if-amber) 55%, var(--gang-preto)); background: var(--gang-noite-950);
+  box-shadow: inset 0 0 0 1px var(--gang-preto);
+  font: 800 1rem var(--font-display); color: var(--text-secondary);
+}
 .resultado-lutadores__rosto img { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
-.resultado-lutadores__info{ display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.resultado-lutadores__info b{ font: 800 0.76rem var(--font-display); text-transform: uppercase; color: var(--gang-branco); }
-.resultado-lutadores__info small{ font: 700 0.56rem var(--font-mono); color: var(--if-amber); }
-.resultado-lutadores__ap{ display: flex; flex-direction: column; align-items: flex-end; }
-.resultado-lutadores__ap strong{ font: 900 1.1rem var(--font-display); line-height: 1; color: var(--if-teal); }
-.resultado-lutadores__ap small{ font: 700 0.48rem var(--font-mono); text-transform: uppercase; color: var(--text-secondary); }
-.resultado-barra{ position: relative; display: block; height: 6px; border: 1px solid var(--if-hair-strong); background: rgba(0, 0, 0, 0.4); }
-.resultado-barra i{ position: absolute; inset: 0 auto 0 0; width: var(--pct); background: var(--if-teal); transition: width 0.8s ease-out; }
+.resultado-lutadores__info { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.resultado-lutadores__nome { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.resultado-lutadores__nome b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 800 1rem/1 var(--font-display); letter-spacing: .04em; text-transform: uppercase; color: var(--gang-branco); }
+.resultado-lutadores__nome small { flex-shrink: 0; font: 800 .62rem var(--font-mono); letter-spacing: .08em; color: var(--if-amber); }
+.resultado-lutadores__ap { display: flex; flex-direction: column; align-items: flex-end; min-width: 58px; }
+.resultado-lutadores__ap strong { font: 800 1.5rem/1 var(--font-display); color: var(--if-amber); text-shadow: 0 2px 0 var(--gang-preto); }
+.resultado-lutadores__ap small { max-width: 92px; text-align: right; font: 700 .5rem/1.2 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gang-creme); }
+.resultado-barra {
+  position: relative; display: block; height: 10px; overflow: hidden;
+  border: 1px solid var(--gang-preto); background: var(--gang-noite-950);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--if-amber) 30%, transparent);
+}
+.resultado-barra i {
+  position: absolute; inset: 0 auto 0 0; width: var(--pct);
+  background: linear-gradient(180deg, var(--gang-ouro-300), var(--if-amber) 55%, var(--gang-laranja-500));
+  transition: width .8s ease-out;
+}
 
 /* Grana e reputação */
-.resultado-moedas{ display: flex; gap: 8px; }
-.resultado-moeda{ flex: 1; padding: 7px; text-align: center; border: 1px solid var(--if-hair-strong); font: 700 0.7rem var(--font-mono); color: var(--text-secondary); }
-.resultado-moeda b{ font: 900 1rem var(--font-display); }
-.resultado-moeda.is-grana b{ color: var(--if-ok); }
-.resultado-moeda.is-rep b{ color: var(--if-amber); }
+.resultado-moedas { display: flex; gap: 8px; }
+.resultado-moeda {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px;
+  border: 1px solid var(--gang-preto); background: rgba(0, 0, 0, .4); font-size: 1.1rem;
+}
+.resultado-moeda b { font: 800 1.3rem var(--font-display); }
+.resultado-moeda.is-grana b { color: var(--if-ok); }
+.resultado-moeda.is-rep b { color: var(--if-amber); }
+
+/* Rinha: aviso de que o caído foi levantado pagando a recuperação */
+.resultado-rinha-reviveu { margin: 0; padding: 8px 10px; font: 700 .78rem/1.35 var(--font-body); color: var(--gang-branco); background: rgba(0, 0, 0, .4); border-left: 3px solid var(--if-amber); }
 
 /* Socorro da derrota */
-.resultado-socorro{ border-color: color-mix(in srgb, var(--if-danger) 45%, transparent); }
-.resultado-socorro__texto{ margin: 0; font: 600 0.72rem/1.4 var(--font-body); color: var(--gang-branco); }
-.resultado-socorro__divida{ margin: 0; display: flex; flex-direction: column; font: 800 0.8rem var(--font-display); color: var(--if-danger); text-transform: uppercase; }
-.resultado-socorro__divida small{ font: 600 0.56rem var(--font-mono); color: var(--text-secondary); text-transform: none; }
+.resultado-socorro__titulo { color: var(--gang-vermelho-400); }
+.resultado-socorro__texto { margin: 0; font: 600 .84rem/1.45 var(--font-body); color: var(--gang-branco); }
+.resultado-socorro__divida {
+  margin: 0; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px;
+  border-left: 3px solid var(--gang-vermelho-550); background: rgba(0, 0, 0, .4);
+  font: 800 .95rem var(--font-display); letter-spacing: .04em; color: var(--gang-vermelho-400); text-transform: uppercase;
+}
+.resultado-socorro__divida small { font: 600 .62rem var(--font-mono); color: var(--text-secondary); text-transform: none; letter-spacing: 0; }
 
-/* Botões presos embaixo */
-.resultado-acoes{
-  position: sticky; bottom: 0; z-index: 2; margin: 0 -16px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
-  display: flex; flex-direction: column; gap: 8px; background: linear-gradient(to top, var(--bg-primary, #050a0c) 70%, transparent);
+/* Botões presos embaixo, o principal por último (perto do polegar) */
+.resultado-acoes {
+  position: sticky; bottom: 0; z-index: 2; margin: auto -14px 0; padding: 18px 14px max(14px, calc(env(safe-area-inset-bottom, 0px) + 10px));
+  display: flex; flex-direction: column-reverse; gap: 8px;
+  background: linear-gradient(to top, var(--gang-breu) 65%, transparent);
 }
-.resultado-acoes button{ width: 100%; padding: 14px 10px; cursor: pointer; font: 900 0.62rem var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; }
+.resultado-acoes .gk-botao { width: 100%; min-height: 56px; padding: 0 8px; font: 800 .9rem var(--font-display); letter-spacing: .12em; text-transform: uppercase; }
 
-/* Topo: o nome da gangue pichado na parede */
-.resultado-topo{
-  position: relative; padding: 26px 16px 22px; overflow: hidden; text-align: center;
-  background: linear-gradient(rgba(5, 8, 10, 0.3), rgba(5, 8, 10, 0.62)), url('../../assets/backgrounds/parede-oficial.jpg') center / cover;
+/* Volta do farm da Rinha (app no fundo): o mesmo resultado, num cartão só */
+.gang-farm-ausente {
+  min-height: 100dvh; display: grid; place-items: center; padding: 24px 12px;
+  background: linear-gradient(180deg, rgba(2, 5, 7, .8), rgba(2, 5, 7, .92)), var(--gang-tinta) url('../../assets/ui/titulo-fundo.webp') center / cover no-repeat;
 }
-.resultado-topo__selo{
-  display: inline-block; padding: 3px 10px; border: 1px solid var(--if-amber);
-  font: 800 0.58rem var(--font-mono); letter-spacing: 0.3em; text-transform: uppercase; color: var(--if-amber);
-}
-.gang-report--defeat .resultado-topo__selo{ border-color: var(--if-danger); color: var(--if-danger); }
-.gang-report-hero .resultado-topo__nome{
-  margin: 12px 0 0; letter-spacing: 0; word-break: break-word;
-  font: 400 clamp(2rem, calc(12 * var(--app-vw) / 100), 3.2rem)/1.05 'Permanent Marker', cursive; color: var(--gang-creme);
-  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.7), 0 0 30px color-mix(in srgb, var(--if-amber) 55%, transparent);
-}
-.gang-report--defeat .gang-report-hero .resultado-topo__nome{ color: var(--gang-creme); text-shadow: 0 3px 0 rgba(0, 0, 0, 0.7), 0 0 30px color-mix(in srgb, var(--if-danger) 60%, transparent); }
-
-/* Rinha: aviso de que o caído foi levantado pagando a recuperação. */
-.resultado-rinha-reviveu{ margin: 8px 0 0; padding: 8px 10px; font: 700 0.78rem/1.35 var(--font-body); color: var(--if-ink); background: rgba(255, 174, 50, 0.12); border-left: 3px solid var(--if-amber); }
+.gang-farm-ausente__card { width: 100%; display: grid; gap: 12px; padding: 2px; text-align: center; }
+.gang-farm-ausente__eyebrow { font: 800 .62rem var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--if-amber); }
+.gang-farm-ausente__card h2 { margin: 0; font: 800 1.9rem/1.05 var(--font-display); letter-spacing: .04em; text-transform: uppercase; color: var(--gang-branco); text-shadow: 0 3px 0 var(--gang-preto); }
+.gang-farm-ausente__tempo { margin: 0; font: 700 .7rem var(--font-mono); color: var(--gang-creme); }
+.gang-farm-ausente__numeros { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(60px, 1fr)); gap: 6px; }
+.gang-farm-ausente__numeros div { display: grid; gap: 2px; padding: 8px 4px; border: 1px solid var(--gang-preto); background: rgba(0, 0, 0, .42); }
+.gang-farm-ausente__numeros dt { font: 700 .52rem var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text-secondary); }
+.gang-farm-ausente__numeros dd { margin: 0; font: 800 1.3rem var(--font-display); color: var(--if-amber); }
+.gang-farm-ausente__niveis { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.gang-farm-ausente__niveis li { display: flex; justify-content: space-between; padding: 8px 10px; border-left: 3px solid var(--if-amber); background: rgba(0, 0, 0, .42); font: 800 .9rem var(--font-display); text-transform: uppercase; color: var(--gang-branco); }
+.gang-farm-ausente__niveis span { color: var(--if-amber); }
+.gang-farm-ausente__aviso { margin: 0; padding: 8px 10px; text-align: left; font: 600 .78rem/1.4 var(--font-body); color: var(--gang-creme); border-left: 3px solid var(--gang-cinza-400); background: rgba(0, 0, 0, .42); }
+.gang-farm-ausente__aviso.is-derrota { color: var(--gang-vermelho-400); border-left-color: var(--gang-vermelho-550); }
+.gang-farm-ausente__aviso.is-teto { color: var(--if-amber); border-left-color: var(--if-amber); }
+.gang-farm-ausente__voltar.gk-botao { min-height: 56px; font: 800 .9rem var(--font-display); letter-spacing: .12em; text-transform: uppercase; }
+.gang-farm-ausente__voltar.is-principal { border-image-source: url('../../assets/ui/botao-foco.webp'); color: var(--if-amber); }

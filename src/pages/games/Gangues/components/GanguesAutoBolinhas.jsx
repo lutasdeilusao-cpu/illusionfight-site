@@ -1,5 +1,4 @@
-// As bolinhas de controle da luta no automático (Isaias, 30/09/2026: "três
-// bolinhas bonitinhas... segurou em cima, vê a explicação"). Toque = faz a
+// Os botões de controle da luta no automático (botões do kit). Toque = faz a
 // ação; segurar ~0,45s = mostra o que o botão faz (e soltar não aciona).
 import { useRef, useState } from 'react'
 
@@ -16,7 +15,7 @@ function Bolinha({ variante, rotulo, dica, onAcionar, children }) {
       {dicaAberta && <span className="gang-auto-bola-dica" role="tooltip">{dica}</span>}
       <button
         type="button"
-        className={`gang-auto-bola is-${variante}`}
+        className={`gk-botao gang-auto-bola is-${variante}`}
         aria-label={rotulo}
         onPointerDown={() => {
           segurou.current = false

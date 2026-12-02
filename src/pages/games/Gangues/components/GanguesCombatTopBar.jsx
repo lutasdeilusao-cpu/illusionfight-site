@@ -24,7 +24,7 @@ export default function GanguesCombatTopBar({
         // Ligar só na sua vez, sem golpe pendente (podeLigar); desligar a qualquer momento.
         <button
           type="button"
-          className={`gang-multidao-switch ${modoMultidaoOn ? 'gang-multidao-switch--on' : ''} ${!multidaoBlinkVisto && !modoMultidaoOn ? 'gang-multidao-switch--blink' : ''}`}
+          className={`gk-botao gang-multidao-switch ${modoMultidaoOn ? 'gang-multidao-switch--on' : ''} ${!multidaoBlinkVisto && !modoMultidaoOn ? 'gang-multidao-switch--blink' : ''}`}
           disabled={revelandoRodada || Boolean(result) || (!modoMultidaoOn && !podeLigar)}
           title={!modoMultidaoOn && !podeLigar ? t('games.gangues.multidao.switch_titulo_bloqueado') : t('games.gangues.multidao.switch_titulo')}
           onClick={alternarMultidao}

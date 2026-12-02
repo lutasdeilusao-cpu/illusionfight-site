@@ -25,16 +25,13 @@
 /* Telas que já existiam passam a usar o mesmo kit: cartões das conversas,
    lojas, descanso, banca, ferreiro, bolsa, ficha, escalação, opções e o
    resultado da luta. */
-.gang-cena-enc, .gang-cena-ficha-scroll, .gang-esc, .gang-opcoes__card, .gang-fala-final-card, .gang-ficha-modal-card, .gang-dlg-bubble, .gdlg-bubble, .gang-tip-card {
+.gang-cena-ficha-scroll, .gang-esc, .gang-opcoes__card, .gang-fala-final-card, .gang-ficha-modal-card, .gang-dlg-bubble, .gdlg-bubble, .gang-tip-card {
   border: 26px solid transparent !important;
   border-image: url('../assets/ui/painel.webp') 62 fill / 26px stretch !important;
   background: none !important;
   box-shadow: 0 12px 40px rgba(0, 0, 0, .65) !important;
   clip-path: none !important;
 }
-.gang-cena-enc { padding: .4rem .2rem .3rem; }
-/* card dentro de um modal que já tem moldura: uma moldura só */
-.gang-cena-ficha-scroll .gang-cena-enc { border: 0 !important; border-image: none !important; box-shadow: none !important; }
 .gang-cena-ficha-scroll { padding: 0 4px 4px; }
 .gang-cena-ficha-nav { margin: 0 -4px 10px; }
 .gang-esc, .gang-opcoes__card { padding: 4px 2px; }
@@ -59,4 +56,3 @@ html.gang-teclado .gang-cena-btn:focus, html.gang-teclado .gdlg-btn:focus, html.
 /* botão de fugir da luta: o do kit, menor e com o texto em vermelho */
 .gang-vs-bar-back { border-width: 9px !important; border-image-width: 9px !important; padding: 2px 6px !important; color: var(--gang-vermelho-550) !important; font: 800 10px var(--font-mono) !important; letter-spacing: .08em; }
 .gdlg-bubble { padding: 30px 6px 6px !important; }
-.gdlg-bubble-tail { display: none; }

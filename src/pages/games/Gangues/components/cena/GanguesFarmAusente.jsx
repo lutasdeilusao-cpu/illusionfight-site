@@ -6,6 +6,7 @@ import { getGanguesLevelFromXp } from '../../data/ganguesCharacters.js'
 import { GANGUES_ITENS_LISTA } from '../../data/ganguesItens.js'
 import { simularFarmRinha, lutaAoVivo, rinhaDoAlvo } from '../../engine/ganguesFarmAusente.js'
 import enemiesData from '../../data/gangues-enemies.json'
+import '../resultado/resultado.css'
 
 // App em segundo plano (Isaias, 28/09/2026). Envolve a CENA, a LUTA e a tela
 // de VITÓRIA (por onde o avanço automático passa entre luta e rua).
@@ -201,7 +202,7 @@ export default function GanguesFarmAusente({ children, luta = false, vitoria = f
     const min = Math.max(1, Math.round(resumo.segundos / 60))
     return (
       <div className="gang-farm-ausente" role="dialog" aria-modal="true" aria-labelledby="gang-farm-ausente-titulo">
-        <div className="gang-farm-ausente__card">
+        <div className="gang-farm-ausente__card gk-painel">
           <span className="gang-farm-ausente__eyebrow">{t('games.gangues.farm_ausente.eyebrow')}</span>
           <h2 id="gang-farm-ausente-titulo">{t('games.gangues.farm_ausente.titulo')}</h2>
           <p className="gang-farm-ausente__tempo">{t('games.gangues.farm_ausente.tempo', { min, lugar: resumo.lugar || '—' })}</p>
@@ -222,11 +223,11 @@ export default function GanguesFarmAusente({ children, luta = false, vitoria = f
           {resumo.remendos > 0 && <p className="gang-farm-ausente__aviso">{t('games.gangues.farm_ausente.remendos', { n: resumo.remendos })}</p>}
           {resumo.meioNaoConta && resumo.lutas > 0 && <p className="gang-farm-ausente__aviso">{t('games.gangues.farm_ausente.meio_nao_conta')}</p>}
           {podeContinuar && (
-            <button type="button" className="gang-farm-ausente__voltar" onClick={() => { const alvo = resumo.alvo; setResumo(null); setFase('cena'); aoContinuarRinha(alvo) }}>
+            <button type="button" className="gk-botao gang-farm-ausente__voltar is-principal" onClick={() => { const alvo = resumo.alvo; setResumo(null); setFase('cena'); aoContinuarRinha(alvo) }}>
               {t('games.gangues.farm_ausente.continuar_rinha')}
             </button>
           )}
-          <button type="button" className={`gang-farm-ausente__voltar${podeContinuar ? ' is-secundario' : ''}`} onClick={() => { setResumo(null); setFase('cena'); aoVoltar?.() }}>
+          <button type="button" className={`gk-botao gang-farm-ausente__voltar${podeContinuar ? '' : ' is-principal'}`} onClick={() => { setResumo(null); setFase('cena'); aoVoltar?.() }}>
             {t('games.gangues.farm_ausente.voltar')}
           </button>
         </div>

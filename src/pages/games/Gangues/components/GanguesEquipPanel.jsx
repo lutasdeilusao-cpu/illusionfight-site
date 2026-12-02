@@ -7,6 +7,7 @@ import { getGanguesCarta, nomeCarta, textoCarta } from '../data/ganguesCartas.js
 import GanguesCartaEncaixe from './GanguesCartaEncaixe'
 import { sfx } from '../../../../lib/sfx'
 import './GanguesEquipPanel.css'
+import '../styles/cena/rua.css'
 import GanguesIcone from './GanguesIcone'
 import { arteEquip, arteSlot } from '../data/ganguesArte'
 
@@ -67,17 +68,17 @@ export default function GanguesEquipPanel({ member }) {
 
   return (
     <div className="gang-equip">
-      <h3 className="gang-progression-section-title">{t('games.gangues.equip.titulo')}</h3>
-      <p className="gang-equip-sub">{t('games.gangues.equip.sub')}</p>
+      <h3 className="rua__rotulo gang-equip-titulo">{t('games.gangues.equip.titulo')}</h3>
+      <p className="rua__nota gang-equip-sub">{t('games.gangues.equip.sub')}</p>
 
-      <ul className="gang-equip-slots">
+      <ul className="rua-lista">
         {GANGUES_EQUIP_SLOTS.map(({ id: slot, icone }) => {
           const equipada = equipment[slot]
           const def = equipada && getGanguesEquip(equipada.itemId)
           return (
             <li key={slot}>
-              <button className={`gang-equip-slot${def ? ' is-filled' : ''}`} onClick={() => { sfx.click?.(); setSlotAberto(slot) }}>
-                <span className="gang-equip-slot__icone">{def ? <GanguesIcone arte={arteEquip(def.id)} emoji={def.icone} /> : <GanguesIcone arte={arteSlot(slot)} emoji={icone} />}</span>
+              <button className={`rua-poco rua-linha gang-equip-slot${def ? ' is-ativo' : ''}`} onClick={() => { sfx.click?.(); setSlotAberto(slot) }}>
+                <span className="rua-linha__icone">{def ? <GanguesIcone arte={arteEquip(def.id)} emoji={def.icone} /> : <GanguesIcone arte={arteSlot(slot)} emoji={icone} />}</span>
                 <span className="gang-equip-slot__info">
                   <small>{t(`games.gangues.equip.slots.${slot}`)}</small>
                   <strong>{def ? nomePeca(t, def, equipada) : t('games.gangues.equip.vazio')}</strong>
@@ -92,12 +93,12 @@ export default function GanguesEquipPanel({ member }) {
       </ul>
 
       {slotAberto && createPortal((
-        <div className="gang-equip-picker" role="dialog" aria-modal="true">
-          <button className="gang-equip-picker__scrim" onClick={fechar} aria-label={t('games.gangues.cena.fechar')} />
-          <div className="gang-equip-picker__card">
-            <header className="gang-equip-picker__head">
-              <strong>{t(`games.gangues.equip.slots.${slotAberto}`)}</strong>
-              <button onClick={fechar} aria-label={t('games.gangues.cena.fechar')}>×</button>
+        <div className="rua-folha" role="dialog" aria-modal="true">
+          <button className="rua-folha__scrim" onClick={fechar} aria-label={t('games.gangues.cena.fechar')} />
+          <div className="rua-folha__card gk-painel rua">
+            <header className="rua__topo">
+              <strong className="rua__titulo">{t(`games.gangues.equip.slots.${slotAberto}`)}</strong>
+              <button className="gk-botao rua-x" onClick={fechar} aria-label={t('games.gangues.cena.fechar')}>×</button>
             </header>
 
             {equipment[slotAberto] && (() => {
@@ -105,24 +106,24 @@ export default function GanguesEquipPanel({ member }) {
               const { aprim } = peca
               const def = getGanguesEquip(equipment[slotAberto].itemId)
               return (
-                <div className="gang-equip-picker__equipada">
-                  <span className="gang-equip-slot__icone"><GanguesIcone arte={arteEquip(def.id)} emoji={def.icone} /></span>
+                <div className="rua-poco rua-linha is-ativo gang-equip-oferta">
+                  <span className="rua-linha__icone"><GanguesIcone arte={arteEquip(def.id)} emoji={def.icone} /></span>
                   <span className="gang-equip-slot__info">
                     <strong>{nomePeca(t, def, peca)}</strong>
                     <em>{textoBonusEquip(t, def, aprim)}</em>
                     <TextoCartas t={t} peca={peca} />
                     <CardSlots t={t} peca={peca} onEncaixar={indice => setEncaixe({ def, peca, alvo: { memberId: member.id, slot: slotAberto }, indice })} />
                   </span>
-                  <button className="gang-equip-btn gang-equip-btn--off" onClick={() => desequipar(slotAberto)}>{t('games.gangues.equip.desequipar')}</button>
+                  <button className="gk-botao rua-mini gang-equip-btn--off" onClick={() => desequipar(slotAberto)}>{t('games.gangues.equip.desequipar')}</button>
                 </div>
               )
             })()}
 
-            <div className="gang-equip-picker__lista">
-              {disponiveisDoSlot(slotAberto).length === 0 && <p className="gang-equip-picker__vazio">{t('games.gangues.equip.sem_itens')}</p>}
+            <div className="rua-lista">
+              {disponiveisDoSlot(slotAberto).length === 0 && <p className="rua__vazio">{t('games.gangues.equip.sem_itens')}</p>}
               {disponiveisDoSlot(slotAberto).map(({ inst, def }) => (
-                <div key={inst.uid} className={`gang-equip-oferta gang-equip-oferta--${def.raridade}`}>
-                  <span className="gang-equip-slot__icone"><GanguesIcone arte={arteEquip(def.id)} emoji={def.icone} /></span>
+                <div key={inst.uid} className={`rua-poco rua-linha gang-equip-oferta gang-equip-oferta--${def.raridade}`}>
+                  <span className="rua-linha__icone"><GanguesIcone arte={arteEquip(def.id)} emoji={def.icone} /></span>
                   <span className="gang-equip-slot__info">
                     <strong>{nomePeca(t, def, inst)}</strong>
                     <small>{t(`games.gangues.equip.raridade.${def.raridade}`)}</small>
@@ -130,7 +131,7 @@ export default function GanguesEquipPanel({ member }) {
                     <TextoCartas t={t} peca={inst} />
                     <CardSlots t={t} peca={inst} onEncaixar={indice => setEncaixe({ def, peca: inst, alvo: { uid: inst.uid }, indice })} />
                   </span>
-                  <button className="gang-equip-btn" onClick={() => equipar(inst.uid)}>{t('games.gangues.equip.equipar')}</button>
+                  <button className="gk-botao rua-mini is-principal" onClick={() => equipar(inst.uid)}>{t('games.gangues.equip.equipar')}</button>
                 </div>
               ))}
             </div>

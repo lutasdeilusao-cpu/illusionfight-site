@@ -10,6 +10,7 @@ import PuzzleLabirinto from '../../../../../components/Puzzles/PuzzleLabirinto'
 // Os puzzles da lib (stealth/decoder/força) dependem das classes .puzzle-* —
 // sem este import a grade de infiltração renderiza em branco e falha sozinha.
 import '../../../../../components/Puzzles/Puzzles.css'
+import '../../styles/cena/rua.css'
 
 /* Encontro de PUZZLE — atende PARADA (problema pra equipe resolver) e
    CORRE (tarefa da gangue: entrega/fuga). Base técnica é a lib
@@ -52,20 +53,20 @@ export default function GanguesParada({ poi, onResolve, onClose }) {
   }
 
   return (
-    <div className="gang-cena-enc gang-cena-enc--parada">
+    <div className="gk-painel rua gang-parada">
       {fase !== 'jogo' && (
-        <button className="gang-cena-enc-x" onClick={onClose} aria-label={t('games.gangues.cena.fechar')}>✕</button>
+        <button className="gk-botao rua-x" onClick={onClose} aria-label={t('games.gangues.cena.fechar')}>✕</button>
       )}
 
       {fase === 'intro' && (
         <>
-          <span className="gang-cena-eyebrow">{t(`games.gangues.cena.tipo.${poi.tipo}`)}{spec.skin ? ` · ${t(`games.gangues.cena.skin.${spec.skin}`)}` : ''}</span>
-          <h3 className="gang-cena-enc-titulo">{t(`${base}.nome`)}</h3>
-          <p className="gang-cena-enc-sub">{t(`${base}.sub`)}</p>
-          <p className="gang-cena-enc-intro">{t(`${base}.intro`)}</p>
-          <div className="gang-cena-enc-acoes">
-            <button className="gang-cena-btn" onClick={onClose}>{t('games.gangues.cena.parada_pular')}</button>
-            <button className="gang-cena-btn gang-cena-btn--go" onClick={() => { sfx.select(); setFase('jogo') }}>
+          <span className="rua__rotulo">{t(`games.gangues.cena.tipo.${poi.tipo}`)}{spec.skin ? ` · ${t(`games.gangues.cena.skin.${spec.skin}`)}` : ''}</span>
+          <h3 className="rua__titulo">{t(`${base}.nome`)}</h3>
+          <p className="rua__nota">{t(`${base}.sub`)}</p>
+          <p className="rua__fala">{t(`${base}.intro`)}</p>
+          <div className="rua-acoes">
+            <button className="gk-botao" onClick={onClose}>{t('games.gangues.cena.parada_pular')}</button>
+            <button className="gk-botao is-principal" onClick={() => { sfx.select(); setFase('jogo') }}>
               {t('games.gangues.cena.parada_tentar')}
             </button>
           </div>
@@ -73,22 +74,22 @@ export default function GanguesParada({ poi, onResolve, onClose }) {
       )}
 
       {fase === 'jogo' && (
-        <motion.div className="gang-cena-puzzle-wrap" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+        <motion.div className="rua-poco gang-cena-puzzle-wrap" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
           <Puzzle config={spec.config || {}} onSolve={() => terminar(true)} onFail={() => terminar(false)} />
         </motion.div>
       )}
 
       {fase === 'fim' && (
         <>
-          <span className={`gang-cena-enc-selo ${ganhou ? 'is-ok' : 'is-fail'}`}>{ganhou ? '✓' : '✕'}</span>
-          <p className="gang-cena-enc-desfecho">
+          <span className={`gang-parada__selo${ganhou ? ' is-ok' : ''}`}>{ganhou ? '✓' : '✕'}</span>
+          <p className="rua__fala gang-parada__desfecho">
             {ganhou
               ? t(ehCorre ? 'games.gangues.cena.corre_ok' : 'games.gangues.cena.parada_ok')
               : poi.falha?.viraTreta
                 ? t('games.gangues.cena.parada_falha')
                 : t(ehCorre ? 'games.gangues.cena.corre_falha' : 'games.gangues.cena.parada_falha_leve')}
           </p>
-          <button className="gang-cena-btn gang-cena-btn--go" onClick={sair}>{t('games.gangues.cena.fechar')}</button>
+          <div className="rua-acoes"><button className="gk-botao is-principal" onClick={sair}>{t('games.gangues.cena.fechar')}</button></div>
         </>
       )}
     </div>

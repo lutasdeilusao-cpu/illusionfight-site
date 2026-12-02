@@ -15,7 +15,7 @@
 /* Retrato (cabeça, pixel art) no canto do topo. */
 .gang-sheet-modal__retrato { position: absolute; right: 12px; bottom: -6px; width: 130px; height: 130px; object-fit: contain; image-rendering: pixelated; filter: drop-shadow(0 8px 14px rgba(0,0,0,.5)); }
 .gang-sheet-modal__hero small { display: block; margin-top: 28px; color: var(--if-amber); font: 800 9px var(--font-mono); letter-spacing: 2px; text-transform: uppercase; }
-.gang-sheet-modal__hero h2 { position: relative; margin: 4px 0 0; color: var(--gang-papel); font: 400 2rem/.95 'Permanent Marker', cursive; text-shadow: 0 2px 0 rgba(0, 0, 0, .6); }
+.gang-sheet-modal__hero h2 { position: relative; margin: 4px 0 0; color: var(--gang-branco); font: 800 1.7rem/1 var(--font-display); letter-spacing: .04em; text-transform: uppercase; text-shadow: 0 2px 8px rgba(0, 0, 0, .8); }
 .gang-sheet-modal__hero p { position: relative; margin: 4px 0 0; color: var(--text-secondary); font: 700 11px var(--font-mono); text-transform: uppercase; }
 
 /* Corpo inteiro: banner alto centralizado, nome e caminho embaixo. */
@@ -26,20 +26,20 @@
 .gang-sheet-modal__hero--corpo small { margin-top: 4px; }
 .gang-sheet-modal__hero--corpo h2, .gang-sheet-modal__hero--corpo p { position: static; }
 .gang-sheet-modal__stats { display: grid; gap: 5px; }
-.gang-sheet-modal__stats > div { display: grid; grid-template-columns: 1fr 28px 92px; align-items: center; gap: 8px; padding: 5px 8px; border-left: 2px solid var(--if-amber); background: rgba(0, 0, 0, .25); }
-.gang-sheet-modal__stats span { font: 700 10px var(--font-mono); text-transform: uppercase; }
+.gang-sheet-modal__stats > div { display: grid; grid-template-columns: 1fr 28px 92px; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 6px; background: rgba(2, 5, 7, .55); box-shadow: inset 0 2px 8px rgba(0, 0, 0, .75), 0 1px 0 rgba(255, 255, 255, .05); }
+.gang-sheet-modal__stats span { font: 800 10px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gang-creme); }
 .gang-sheet-modal__stats strong { font: 900 18px var(--font-title); text-align: center; }
 .gang-sheet-modal__stats i { display: flex; gap: 3px; }
-.gang-sheet-modal__stats i b { width: 15px; height: 4px; background: rgba(255, 255, 255, .12); }
+.gang-sheet-modal__stats i b { width: 15px; height: 5px; border-radius: 2px; background: rgba(255, 255, 255, .1); }
 .gang-sheet-modal__stats i b.is-on { background: var(--if-amber); }
 .gang-sheet-modal__resources { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
-.gang-sheet-modal__resources > span { padding: 6px 12px; border: 1px solid color-mix(in srgb, var(--if-amber) 22%, transparent); display: grid; gap: 4px; }
+.gang-sheet-modal__resources > span { padding: 7px 12px; border-radius: 6px; background: rgba(2, 5, 7, .55); box-shadow: inset 0 2px 8px rgba(0, 0, 0, .75), 0 1px 0 rgba(255, 255, 255, .05); display: grid; gap: 4px; }
 .gang-sheet-modal__resource-row { display: flex; justify-content: space-between; align-items: center; }
 .gang-sheet-modal__resources small, .gang-sheet-modal__xp small { color: var(--text-secondary); font: 800 10px var(--font-mono); }
 .gang-sheet-modal__resources strong, .gang-sheet-modal__xp strong { color: var(--if-amber); font: 900 24px var(--font-title); }
 /* Barra fina de PV/PM/XP atual — só aparece quando quem chama passa `atual`
    (fora de combate/recrutamento não existe "atual" de PV/PM, só o máximo). */
-.gang-ficha-bar { display: block; height: 5px; border-radius: 3px; background: var(--if-hair); overflow: hidden; }
+.gang-ficha-bar { display: block; height: 6px; border-radius: 3px; background: rgba(0, 0, 0, .6); overflow: hidden; }
 .gang-ficha-bar b { display: block; height: 100%; border-radius: inherit; }
 .gang-ficha-bar--pv b { background: linear-gradient(90deg, var(--gang-pista), #22a06b); transition: background 0.25s; }
 .gang-ficha-bar--pm b { background: linear-gradient(90deg, #8b6df0, #5b3fc9); }
@@ -53,12 +53,12 @@
 .gang-ficha-bar--pv-critico b { background: var(--gang-vermelho-500); animation: gang-ficha-pv-pulso 0.6s ease-in-out infinite; }
 @keyframes gang-ficha-pv-pulso { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
 @media (prefers-reduced-motion: reduce) { .gang-ficha-bar--pv-critico b { animation: none; } }
-.gang-sheet-modal__xp { margin-top: 8px; padding: 8px 12px; border: 1px solid color-mix(in srgb, var(--if-amber) 22%, transparent); display: grid; gap: 5px; }
+.gang-sheet-modal__xp { margin-top: 6px; padding: 8px 12px; border-radius: 6px; background: rgba(2, 5, 7, .55); box-shadow: inset 0 2px 8px rgba(0, 0, 0, .75), 0 1px 0 rgba(255, 255, 255, .05); display: grid; gap: 5px; }
 .gang-ficha-xp-disponivel { color: var(--if-amber) !important; text-transform: none !important; letter-spacing: 0 !important; font-weight: 700 !important; }
 .gang-ficha-nivel { color: var(--if-amber); font-size: .55em; letter-spacing: .06em; }
-.gang-sheet-modal__technique { margin-top: 6px; padding: 8px 12px; border: 1px solid color-mix(in srgb, var(--if-amber) 22%, transparent); display: grid; grid-template-columns: 1fr auto; }
+.gang-sheet-modal__technique { margin-top: 6px; padding: 8px 12px; border-radius: 6px; background: rgba(2, 5, 7, .55); box-shadow: inset 0 2px 8px rgba(0, 0, 0, .75), 0 1px 0 rgba(255, 255, 255, .05); display: grid; grid-template-columns: 1fr auto; }
 .gang-sheet-modal__technique small { grid-column: 1 / -1; color: var(--text-secondary); font: 700 8px var(--font-mono); letter-spacing: 2px; text-transform: uppercase; }
-.gang-sheet-modal__technique strong { color: var(--gang-papel); font: 400 1.2rem/1 'Permanent Marker', cursive; }
+.gang-sheet-modal__technique strong { color: var(--gang-branco); font: 800 1rem/1 var(--font-display); letter-spacing: .04em; text-transform: uppercase; }
 .gang-sheet-modal__technique span { color: var(--if-amber); font: 700 11px var(--font-mono); }
 /* Ações: HISTÓRIA (quando o lutador tem bio) + escolher/tirar. */
 .gang-sheet-modal__actions-row { display: flex; gap: 6px; margin-top: 10px; }
@@ -81,8 +81,3 @@
 @media (max-width: 370px) {
   .gang-fighter-card--current { width: 204px; left: calc(50% - 102px); }
 }
-
-/* Dentro da chapa do recrutamento a ficha fala a tipografia do kit. */
-.gang-sheet-modal__card .gang-sheet-modal__hero h2, .gang-sheet-modal__card .gang-sheet-modal__technique strong { color: var(--gang-branco); font-family: var(--font-display); font-weight: 800; letter-spacing: .04em; text-transform: uppercase; text-shadow: 0 2px 8px rgba(0, 0, 0, .8); }
-.gang-sheet-modal__card .gang-sheet-modal__hero h2 { font-size: 1.7rem; line-height: 1; }
-.gang-sheet-modal__card .gang-sheet-modal__technique strong { font-size: 1rem; }

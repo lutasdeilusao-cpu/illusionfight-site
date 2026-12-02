@@ -93,7 +93,7 @@ export default function GanguesDadosRodada({ t, eventos, combatants, velocidade 
   const nome = key => fighterName(t, combatants.find(c => c.key === key)) || '?'
   return createPortal((
     <div className="gang-dados-rodada" onClick={() => pousou && fechar()}>
-      <div className="gang-dados-rodada__card">
+      <div className="gk-painel gang-dados-rodada__card">
         <p className="gang-dados-rodada__titulo">{t('games.gangues.multidao.rodada_titulo', { n: ataques.length })}</p>
         <div ref={caixa} className="gang-dados-rodada__mesa">
           <span className="gang-dados-rodada__semwebgl" aria-hidden="true">🎲 × {ataques.length * 2}</span>
@@ -108,7 +108,7 @@ export default function GanguesDadosRodada({ t, eventos, combatants, velocidade 
             ))}
           </ul>
         )}
-        {pousou && !auto && <button type="button" className="gang-dados-rodada__ok" onClick={fechar}>{t('games.gangues.multidao.rodada_continuar')}</button>}
+        {pousou && !auto && <button type="button" className="gk-botao gang-dados-rodada__ok" onClick={fechar}>{t('games.gangues.multidao.rodada_continuar')}</button>}
       </div>
     </div>
   ), document.body)

@@ -8,6 +8,9 @@ import useGanguesTeclado, { clicarOpcao } from '../hooks/useGanguesTeclado'
 import './GanguesActionOrb.css'
 import GanguesIcone from './GanguesIcone'
 import { arteItem } from '../data/ganguesArte'
+import iconeBriga from '../assets/ui/icone-briga.webp'
+import iconeBolsa from '../assets/ui/icone-bolsa.webp'
+import iconeDica from '../assets/ui/icone-dica.webp'
 
 const POS_KEY = 'ldi-gangues-orb-pos'
 const ANCHORS = ['right-top', 'right-mid', 'right-bottom', 'left-top', 'left-mid', 'left-bottom']
@@ -21,9 +24,7 @@ const AUTO_TUTORIAL_PASSOS = ['talento', 'pocao', 'derrota']
 
 const pct = (v, max) => `${Math.max(0, Math.min(100, max > 0 ? (v / max) * 100 : 0))}%`
 
-/** Menu de ação da luta (a "bolinha"), redesenhado na v3.73.0 (pedido do
- *  Isaias, 28/09/2026 — "precisa ser mais atual, mais direcionado pro que a
- *  gente está fazendo"). Arrasta pra qualquer um dos 6 cantos (posição salva
+/** Menu de ação da luta (a "bolinha"), na chapa e nos botões do kit. Arrasta pra qualquer um dos 6 cantos (posição salva
  *  por dispositivo); toque abre o painel:
  *   • cabeçalho de quem está na vez, com PV/PM;
  *   • ATACAR em destaque; TALENTO (cada um com custo e O QUE FAZ — pro
@@ -95,14 +96,14 @@ export default function GanguesActionOrb({
   const animPainel = { initial: { opacity: 0, scale: 0.92, y: vpos === 'top' ? -8 : 8 }, animate: { opacity: 1, scale: 1, y: 0 }, exit: { opacity: 0, scale: 0.92 } }
   const cabecalho = (titulo, voltarPara = 'menu') => (
     <div className="gang-orb-head">
-      <button type="button" className="gang-orb-voltar" aria-label={t('games.gangues.orb.voltar')} onClick={() => { if (soAuto) { fechar(); return } setTab(voltarPara); setItemEscolhido(null) }}>←</button>
+      <button type="button" className="gk-botao gang-orb-voltar" aria-label={t('games.gangues.orb.voltar')} onClick={() => { if (soAuto) { fechar(); return } setTab(voltarPara); setItemEscolhido(null) }}>←</button>
       <span>{titulo}</span>
     </div>
   )
   const switchAuto = onToggleAuto && (
     <button
       type="button" role="switch" aria-checked={autoOn}
-      className={`gang-orb-auto${autoOn ? ' gang-orb-auto--on' : ''}${autoBloqueado ? ' gang-orb-auto--lock' : ''}`}
+      className={`gk-botao gang-orb-auto${autoOn ? ' gang-orb-auto--on' : ''}${autoBloqueado ? ' gang-orb-auto--lock' : ''}`}
       title={t(autoBloqueado ? 'games.gangues.auto.premium_titulo' : 'games.gangues.auto.switch_titulo')}
       onClick={() => onToggleAuto()}
     >
@@ -116,7 +117,7 @@ export default function GanguesActionOrb({
       <div className={`gang-orb-menu gang-orb-menu--${vpos === 'top' ? 'baixo' : 'cima'}`}>
         <AnimatePresence mode="wait">
           {open && tab === 'menu' && (
-            <motion.div key="menu" className="gang-orb-panel" {...animPainel}>
+            <motion.div key="menu" className="gk-painel gang-orb-panel" {...animPainel}>
               {ator && (
                 <div className="gang-orb-ator">
                   <span className="gang-orb-ator__eyebrow">{t('games.gangues.orb.na_vez')}</span>
@@ -125,27 +126,27 @@ export default function GanguesActionOrb({
                   {ator.pmMax > 0 && <div className="gang-orb-barra gang-orb-barra--pm" style={{ '--v': pct(ator.pm, ator.pmMax) }}><i /><small>PM {ator.pm}/{ator.pmMax}</small></div>}
                 </div>
               )}
-              <button type="button" className="gang-orb-atacar" disabled={disabled || autoOn} onClick={() => { onAtacar(); fechar() }}>
-                <b aria-hidden="true">⚔️</b>{t('games.gangues.orb.atacar')}
+              <button type="button" className="gk-botao gang-orb-atacar" disabled={disabled || autoOn} onClick={() => { onAtacar(); fechar() }}>
+                <GanguesIcone arte={iconeBriga} />{t('games.gangues.orb.atacar')}
               </button>
               <div className="gang-orb-duas">
-                <button type="button" className="gang-orb-opt gang-orb-opt--poder" disabled={disabled || autoOn} onClick={() => setTab('poder')}>
-                  <b aria-hidden="true">✨</b>{t('games.gangues.orb.poder')}<em>{equippedSpecials.length}</em>
+                <button type="button" className="gk-botao gang-orb-opt gang-orb-opt--poder" disabled={disabled || autoOn} onClick={() => setTab('poder')}>
+                  <GanguesIcone arte={iconeDica} />{t('games.gangues.orb.poder')}<em>{equippedSpecials.length}</em>
                 </button>
-                <button type="button" className="gang-orb-opt gang-orb-opt--item" disabled={autoOn} onClick={() => setTab('item')}>
-                  <b aria-hidden="true">🎒</b>{t('games.gangues.orb.item')}<em>{totalItens}</em>
+                <button type="button" className="gk-botao gang-orb-opt gang-orb-opt--item" disabled={autoOn} onClick={() => setTab('item')}>
+                  <GanguesIcone arte={iconeBolsa} />{t('games.gangues.orb.item')}<em>{totalItens}</em>
                 </button>
               </div>
               {onToggleAuto && (
                 <div className="gang-orb-auto-linha">
                   {switchAuto}
-                  <button type="button" className="gang-orb-ajustar" onClick={abrirAuto}>{t('games.gangues.orb.auto_ajustar')}</button>
+                  <button type="button" className="gk-botao gang-orb-ajustar" onClick={abrirAuto}>{t('games.gangues.orb.auto_ajustar')}</button>
                 </div>
               )}
             </motion.div>
           )}
           {open && tab === 'poder' && (
-            <motion.div key="poder" className="gang-orb-panel" {...animPainel}>
+            <motion.div key="poder" className="gk-painel gang-orb-panel" {...animPainel}>
               {cabecalho(t('games.gangues.orb.poder'))}
               {equippedSpecials.map(special => {
                 const affordable = canAffordSpecial(special)
@@ -154,7 +155,7 @@ export default function GanguesActionOrb({
                 return (
                   <button
                     key={special.id} type="button" disabled={disabled || !affordable}
-                    className="gang-orb-talento"
+                    className="gk-botao gang-orb-talento"
                     onClick={() => { onUsarPoder(special.id); fechar() }}
                   >
                     <span className="gang-orb-talento__topo">
@@ -170,12 +171,12 @@ export default function GanguesActionOrb({
             </motion.div>
           )}
           {open && tab === 'item' && (
-            <motion.div key="item" className="gang-orb-panel" {...animPainel}>
+            <motion.div key="item" className="gk-painel gang-orb-panel" {...animPainel}>
               {cabecalho(t('games.gangues.orb.item'))}
               {itens.map(item => (
                 <button
                   key={item.id} type="button" disabled={disabled}
-                  className="gang-orb-talento gang-orb-talento--item"
+                  className="gk-botao gang-orb-talento gang-orb-talento--item"
                   // Bombinha (debuff em TODOS os inimigos) não escolhe alvo —
                   // usa direto. Cura/buff escolhem o aliado na próxima tela.
                   onClick={() => {
@@ -194,7 +195,7 @@ export default function GanguesActionOrb({
             </motion.div>
           )}
           {open && tab === 'item-alvo' && itemEscolhido && (
-            <motion.div key="item-alvo" className="gang-orb-panel" {...animPainel}>
+            <motion.div key="item-alvo" className="gk-painel gang-orb-panel" {...animPainel}>
               {cabecalho(`${itemEscolhido.icone} ${t(itemEscolhido.nome)} · ${t('games.gangues.orb.item_em_quem')}`, 'item')}
               {aliados.map(a => {
                 // `poder_unico` não cura ninguém (é um golpe emprestado que
@@ -205,7 +206,7 @@ export default function GanguesActionOrb({
                 return (
                   <button
                     key={a.key} type="button" disabled={disabled || a.dead || cheio}
-                    className="gang-orb-talento"
+                    className="gk-botao gang-orb-talento"
                     onClick={() => { onUsarItem(itemEscolhido.id, a.key); fechar() }}
                   >
                     <span className="gang-orb-talento__topo"><strong>{a.nome}</strong></span>
@@ -216,7 +217,7 @@ export default function GanguesActionOrb({
             </motion.div>
           )}
           {open && tab === 'auto' && autoConfig && (
-            <motion.div key="auto" className="gang-orb-panel" {...animPainel}>
+            <motion.div key="auto" className="gk-painel gang-orb-panel" {...animPainel}>
               {cabecalho(t('games.gangues.auto.switch_label'))}
               {switchAuto}
               <span className="gang-orb-secao">{t('games.gangues.orb.auto_cada_um')}</span>
@@ -226,11 +227,11 @@ export default function GanguesActionOrb({
                   <div key={a.key} className="gang-orb-auto-membro">
                     <strong>{a.nome}</strong>
                     <div className="gang-orb-chips" role="radiogroup" aria-label={a.nome}>
-                      <button type="button" role="radio" aria-checked={!escolhido} className={`gang-orb-chip${!escolhido ? ' is-on' : ''}`} onClick={() => onEscolherTalentoAuto(a.id, null)}>
+                      <button type="button" role="radio" aria-checked={!escolhido} className={`gk-botao gang-orb-chip${!escolhido ? ' is-on' : ''}`} onClick={() => onEscolherTalentoAuto(a.id, null)}>
                         {t('games.gangues.orb.auto_normal')}
                       </button>
                       {(a.especiais || []).map(s => (
-                        <button key={s.id} type="button" role="radio" aria-checked={escolhido === s.id} className={`gang-orb-chip gang-orb-chip--talento${escolhido === s.id ? ' is-on' : ''}`} onClick={() => onEscolherTalentoAuto(a.id, s.id)}>
+                        <button key={s.id} type="button" role="radio" aria-checked={escolhido === s.id} className={`gk-botao gang-orb-chip gang-orb-chip--talento${escolhido === s.id ? ' is-on' : ''}`} onClick={() => onEscolherTalentoAuto(a.id, s.id)}>
                           {t(`games.gangues.progression.skills.${s.id}`)}
                         </button>
                       ))}
@@ -238,11 +239,11 @@ export default function GanguesActionOrb({
                   </div>
                 )
               })}
-              <button type="button" role="switch" aria-checked={autoConfig.pocao} className={`gang-orb-pocao${autoConfig.pocao ? ' is-on' : ''}`} onClick={onAlternarPocaoAuto}>
+              <button type="button" role="switch" aria-checked={autoConfig.pocao} className={`gk-botao gang-orb-pocao${autoConfig.pocao ? ' is-on' : ''}`} onClick={onAlternarPocaoAuto}>
                 <span className="gang-orb-auto__track"><span className="gang-orb-auto__dot" /></span>
                 <span><strong>{t('games.gangues.orb.auto_pocao')}</strong><small>{t('games.gangues.orb.auto_pocao_desc')}</small></span>
               </button>
-              <button type="button" role="switch" aria-checked={autoConfig.pocaoPm} className={`gang-orb-pocao gang-orb-pocao--pm${autoConfig.pocaoPm ? ' is-on' : ''}`} onClick={onAlternarPocaoPmAuto}>
+              <button type="button" role="switch" aria-checked={autoConfig.pocaoPm} className={`gk-botao gang-orb-pocao gang-orb-pocao--pm${autoConfig.pocaoPm ? ' is-on' : ''}`} onClick={onAlternarPocaoPmAuto}>
                 <span className="gang-orb-auto__track"><span className="gang-orb-auto__dot" /></span>
                 <span><strong>{t('games.gangues.orb.auto_pocao_pm')}</strong><small>{t('games.gangues.orb.auto_pocao_pm_desc')}</small></span>
               </button>
@@ -252,7 +253,7 @@ export default function GanguesActionOrb({
       </div>
       <motion.button
         type="button"
-        className={`gang-orb ${open ? 'gang-orb--aberto' : ''} ${autoOn && !open ? 'gang-orb--auto' : ''}`}
+        className={`gk-botao gang-orb ${open ? 'gang-orb--aberto' : ''} ${autoOn && !open ? 'gang-orb--auto' : ''}`}
         style={drag ? { transform: `translate(${drag.dx}px, ${drag.dy}px)` } : undefined}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
@@ -263,7 +264,7 @@ export default function GanguesActionOrb({
         data-nav-inicio=""
       >
         {/* O anel/glow de .gang-orb--auto já avisa que o automático tá ligado. */}
-        {open ? '✕' : '👊'}
+        {open ? '✕' : <GanguesIcone arte={iconeBriga} />}
       </motion.button>
       <AnimatePresence>
         {tutorialPasso !== null && (
