@@ -1,0 +1,1 @@
+import{a as e,i as t,n,r,t as i}from"./GanguesRoute-DawT_bKP.js";export{i as CORES,r as alvoDe,t as criarDado,n as default,e as pegarRenderer};
