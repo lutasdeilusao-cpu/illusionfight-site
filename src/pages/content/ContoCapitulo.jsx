@@ -7,9 +7,9 @@ import index from '../../data/historias/contos.json'
 import { historiaPorSlug, linhaPrincipal } from '../../lib/historias/catalogo'
 import { useTrackedSession } from '../../lib/sessionAnalytics'
 import LeitorCapitulo from '../../components/Leitor/LeitorCapitulo'
+import { ADMIN_EMAILS } from '../../config/launch'
 
 const contoLoaders = import.meta.glob('../../data/historias/contos/**/*.md', { query: '?raw', import: 'default' })
-const ADMIN_EMAILS = ['isaiasgamedev@gmail.com', 'gramikgames@gmail.com']
 
 /** Capítulo de um Conto de Ilusão — só resolve o dado; a tela é o
  *  LeitorCapitulo (components/Leitor). */

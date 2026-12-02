@@ -5,8 +5,8 @@ import { estaDisponivel } from '../config/site'
 import { releaseDateFor, resolveAccessLevel } from '../lib/releaseAccess'
 import { capituloTemConteudo, emBeta } from '../lib/webshard/catalogo'
 import { creatorAtivo } from '../lib/creator'
+import { ADMIN_EMAILS } from '../config/launch'
 
-const ADMIN_EMAILS = ['isaiasgamedev@gmail.com', 'gramikgames@gmail.com']
 
 /** Quem pode ler o quê no WEB SHARD. Mesma regra que o leitor antigo:
  *  admin lê tudo, capítulo `sempre_livre` é de todo mundo, capítulo em

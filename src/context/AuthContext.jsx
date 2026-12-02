@@ -4,6 +4,7 @@ import { supabase } from '../lib/supabase'
 import { filterTopTrumpsInitialAccountPool } from '../lib/topTrumpsCardAccess'
 import { ensureUserProfile } from '../lib/profileProvisioning'
 import { conviteGuardado, resgatarConvite } from '../lib/creatorConvite'
+import { ehAdminReal, verComoUsuario } from '../config/launch'
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || 'https://dvxfrzixtetdzmdrzkpx.supabase.co'
 
@@ -243,8 +244,15 @@ export function AuthProvider({ children }) {
     setPerfil(null)
   }
 
+  // "Ver como usuário": a conta admin recebe o perfil de uma conta grátis comum (sem admin, creator nem assinatura).
+  const adminReal = ehAdminReal(user?.email, perfil)
+  const comoUsuario = adminReal && verComoUsuario()
+  const perfilVisto = comoUsuario
+    ? { ...perfil, is_admin: false, is_creator: false, creator_ate: null, tier: 'free', subscription_status: null }
+    : perfil
+
   return (
-    <AuthContext.Provider value={{ user, perfil, carregando, session, logout, carregarPerfil, horasDesdeUltimaSessao }}>
+    <AuthContext.Provider value={{ user, perfil: perfilVisto, carregando, session, logout, carregarPerfil, horasDesdeUltimaSessao, adminReal, comoUsuario }}>
       {children}
     </AuthContext.Provider>
   )

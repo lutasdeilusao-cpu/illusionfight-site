@@ -19,4 +19,16 @@ export const LAUNCH_DATE = null
 export const LAUNCH_ANO = 2027
 
 /** E-mails de administradores que sempre têm acesso completo */
-export const ADMIN_EMAILS = ['isaiasgamedev@gmail.com', 'gramikgames@gmail.com']
+const LISTA_ADMIN = ['isaiasgamedev@gmail.com', 'gramikgames@gmail.com']
+
+// "Ver como": a conta admin pode navegar como conta grátis sem deslogar (escolha guardada no navegador).
+export const VER_COMO_CHAVE = 'ldi-ver-como'
+export function verComoUsuario() {
+  try { return localStorage.getItem(VER_COMO_CHAVE) === 'usuario' } catch { return false }
+}
+/** Admin de verdade, ignorando o "ver como" (painel, botão de troca, analytics). */
+export const ehAdminReal = (email, perfil) => perfil?.is_admin === true || LISTA_ADMIN.includes(email || '')
+/** Lista usada pelas telas: no modo "ver como usuário" não reconhece ninguém. */
+export const ADMIN_EMAILS = { includes: email => !verComoUsuario() && LISTA_ADMIN.includes(email || '') }
+/** Lista sem o "ver como": quem não deve contar visita nem perder acesso ao painel. */
+export const ADMIN_EMAILS_REAIS = LISTA_ADMIN

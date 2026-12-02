@@ -15,6 +15,8 @@
   html.is-wide .navbar__link--agradecimentos { display: none; }
   html.is-wide .navbar__search-btn,
   html.is-wide .navbar__lang,
+  html.is-wide .navbar__vercomo { display: flex; flex-shrink: 0; }
+  html.is-wide .navbar__vercomo button { flex: none; min-height: 30px; padding: 4px 8px; }
   html.is-wide .navbar__auth-actions { display: flex; flex-shrink: 0; align-items: center; gap: .5rem; }
 
   /* Rodapé: colunas abertas */

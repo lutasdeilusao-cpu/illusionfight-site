@@ -24,6 +24,7 @@ import Loja from './screens/Loja'
 import Partida from './screens/Partida'
 import Gacha from './screens/Gacha'
 import './Tamagoshi.css'
+import { ADMIN_EMAILS } from '../../../config/launch'
 
 export default function Tamagoshi() {
   const { user, perfil, horasDesdeUltimaSessao } = useAuth()
@@ -36,7 +37,7 @@ export default function Tamagoshi() {
   const [opcoesSelecao, setOpcoesSelecao] = useState([])
 
   const userTier = perfil?.role || 'free'
-  const isAdmin = perfil?.is_admin === true || user?.email === 'isaiasgamedev@gmail.com' || user?.email === 'gramikgames@gmail.com'
+  const isAdmin = perfil?.is_admin === true || ADMIN_EMAILS.includes(user?.email)
 
   useEffect(() => {
     const uid = user?.id || null

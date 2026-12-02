@@ -7,7 +7,6 @@ import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { useAuth } from '../../context/AuthContext'
 import { useLanguage } from '../../context/LanguageContext'
-import { ADMIN_EMAILS } from '../../config/launch'
 import PainelVisao from './PainelVisao'
 import PainelFinanceiro from './PainelFinanceiro'
 import PainelLogs from './PainelLogs'
@@ -32,10 +31,10 @@ const COM_PERIODO = ['visao', 'sessoes', 'steam', 'financeiro', 'logs']
 const FILTROS = ['origem', 'rota', 'dispositivo', 'idioma', 'pais', 'logado']
 
 export default function Painel() {
-  const { user, perfil, carregando } = useAuth()
+  const { carregando, adminReal } = useAuth()
   const { t, locale } = useLanguage()
   const lc = localeDe(locale)
-  const admin = perfil?.is_admin === true || ADMIN_EMAILS.includes(user?.email || '')
+  const admin = adminReal
 
   const [secao, setSecao] = useState('numeros')
   const [aba, setAba] = useState('visao')

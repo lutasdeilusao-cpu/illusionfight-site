@@ -1,4 +1,5 @@
 import { painelEvento, painelPagina } from './painelColeta'
+import { ADMIN_EMAILS_REAIS } from '../config/launch'
 
 const MAX_PARAM_LENGTH = 100
 
@@ -29,7 +30,6 @@ export function updateAnalyticsConsent(granted) {
 }
 
 const GA_ID = 'G-QVDGMZ1F58'
-const ADMIN_EMAILS = ['isaiasgamedev@gmail.com', 'gramikgames@gmail.com']
 const CHAVE_SEM_ANALYTICS = 'ldi-analytics-off'
 
 /* Admin/equipe não entra no Analytics: o relatório de set/2026 tinha o
@@ -42,7 +42,7 @@ function desligarAnalytics() {
 
 export function setAnalyticsUser(user, perfil) {
   if (typeof window === 'undefined') return
-  if (perfil?.is_admin === true || ADMIN_EMAILS.includes(user?.email || '')) { desligarAnalytics(); return }
+  if (perfil?.is_admin === true || ADMIN_EMAILS_REAIS.includes(user?.email || '')) { desligarAnalytics(); return }
   if (typeof window.gtag !== 'function') return
   window.gtag('set', 'user_properties', {
     account_type: user ? 'authenticated' : 'guest',

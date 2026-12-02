@@ -7,9 +7,9 @@ import obras from '../../data/historias/obras.json'
 import { historiaPorSlug, linhaPrincipal } from '../../lib/historias/catalogo'
 import { useTrackedSession } from '../../lib/sessionAnalytics'
 import LeitorCapitulo from '../../components/Leitor/LeitorCapitulo'
+import { ADMIN_EMAILS } from '../../config/launch'
 
 const obraLoaders = import.meta.glob('../../data/historias/obras/**/*.md', { query: '?raw', import: 'default' })
-const ADMIN_EMAILS = ['isaiasgamedev@gmail.com', 'gramikgames@gmail.com']
 
 /** Capítulo de uma obra de fora (Mundo das Sombras, Mar de Cinzas) — só
  *  resolve o dado; a tela é o LeitorCapitulo (components/Leitor). */

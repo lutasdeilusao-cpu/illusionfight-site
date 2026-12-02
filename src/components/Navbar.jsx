@@ -11,7 +11,7 @@ import ShareButton from './ShareButton/ShareButton'
 import { trackEvent } from '../lib/analytics'
 import { supabase } from '../lib/supabase'
 import { creatorAtivo } from '../lib/creator'
-import { ADMIN_EMAILS } from '../config/launch'
+import { ADMIN_EMAILS, VER_COMO_CHAVE } from '../config/launch'
 import logoMarkEn from '../assets/images/logos/logo-mark-en.png'
 import logoMarkPtEs from '../assets/images/logos/logo-mark-pt-es.png'
 import { ehAssinante } from '../lib/releaseAccess'
@@ -28,11 +28,26 @@ function planoDe(perfil) { return ehAssinante(perfil) ? 'elite' : 'free' }
 function primeiroNome(perfil) { return perfil?.nome?.trim().split(/\s+/)[0] || '' }
 function inicialDe(perfil) { return perfil?.nome?.trim()?.[0]?.toUpperCase() || '?' }
 
+// Só conta admin: alterna entre ver o site como admin e como conta grátis comum, sem deslogar.
+function VerComo({ comoUsuario, t, classe }) {
+  const trocar = modo => {
+    try { modo === 'usuario' ? localStorage.setItem(VER_COMO_CHAVE, 'usuario') : localStorage.removeItem(VER_COMO_CHAVE) } catch { /* sem storage */ }
+    window.location.reload()
+  }
+  return (
+    <div className={`vercomo ${classe}`} role="group" aria-label={t('nav.ver_como.titulo')}>
+      <span className="vercomo__rotulo">{t('nav.ver_como.titulo')}</span>
+      <button type="button" className={!comoUsuario ? 'is-ativo' : ''} onClick={() => comoUsuario && trocar('admin')}>{t('nav.ver_como.admin')}</button>
+      <button type="button" className={comoUsuario ? 'is-ativo' : ''} onClick={() => !comoUsuario && trocar('usuario')}>{t('nav.ver_como.usuario')}</button>
+    </div>
+  )
+}
+
 export default function Navbar({ hidden, onSearchOpen }) {
   const scrolled = useScrollPosition(20)
   const [menuOpen, setMenuOpen] = useState(false)
   const { t, locale, changeLocale } = useLanguage()
-  const { user, perfil, logout } = useAuth()
+  const { user, perfil, logout, adminReal, comoUsuario } = useAuth()
   const { pathname } = useLocation()
   // Botão Creators: creator e admin veem sempre; o público só quando já há
   // conteúdo aprovado na vitrine.
@@ -131,6 +146,8 @@ export default function Navbar({ hidden, onSearchOpen }) {
             <SocialBar size="small" />
           </div>
 
+          {adminReal && <VerComo comoUsuario={comoUsuario} t={t} classe="navbar__vercomo" />}
+
           {user ? (
             <Link to="/perfil" className={`navbar-perfil navbar-perfil--${planoDe(perfil)}`} aria-label={t('site.perfil.meu_perfil')}>
               <span className="navbar-perfil__avatar">{inicialDe(perfil)}</span>
@@ -162,6 +179,7 @@ export default function Navbar({ hidden, onSearchOpen }) {
             <span className="drawer-perfil__ir">{t('site.perfil.meu_perfil')} →</span>
           </Link>
         )}
+        {adminReal && <VerComo comoUsuario={comoUsuario} t={t} classe="drawer__vercomo" />}
         <ShareButton variante="item" onFeito={() => setMenuOpen(false)} />
         <button className="drawer__search" onClick={() => { setMenuOpen(false); onSearchOpen?.() }}>
           🔍 {t('nav.aria.search')}
