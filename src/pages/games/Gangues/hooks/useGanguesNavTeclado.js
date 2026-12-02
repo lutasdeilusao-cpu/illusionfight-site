@@ -7,10 +7,9 @@
 // (o último aberto). Na rua/clube sem modal as setas ANDAM com o boneco — aí
 // os botões do HUD seguem no Tab e nos atalhos (I, F, B, Esc).
 import { useEffect } from 'react'
-import { camadaDoTopo } from './useGanguesTeclado'
+import { camadaDoTopo, MUNDO } from './useGanguesTeclado'
 
 const FOCAVEIS = 'button:not([disabled]), a[href], input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [role="button"], [role="switch"], [role="tab"], [role="option"], [tabindex]:not([tabindex="-1"])'
-const MUNDO = '.gang-cena-worldpage, .gang-clube'
 // o "Voltar" de cada tela (o Esc aperta ele)
 const VOLTAR = '.gang-tela__voltar, .gang-album__voltar, [data-nav-voltar]'
 
@@ -117,6 +116,20 @@ export default function useGanguesNavTeclado(ativo) {
         if (scrim) { e.preventDefault(); e.stopImmediatePropagation(); scrim.click() }
         return
       }
+      // Tab roda só dentro do jogo (do modal aberto, se tiver): no fim volta pro
+      // primeiro, em vez de sair pra barra do navegador. Na rua sem nada
+      // aberto (e no menu, na bolsa e na ficha dela) o Tab é a mochila (GanguesCena).
+      if (e.key === 'Tab') {
+        const camada = escopo()
+        if (document.querySelector(MUNDO) && (!camada || camada.closest('.gang-menu__painel, .gang-cena-modal'))) return
+        const lista = candidatos(camada || document.body)
+        if (!lista.length) return
+        const i = lista.indexOf(document.activeElement)
+        const alvo = i < 0 ? primeiro(lista) : lista[(i + (e.shiftKey ? -1 : 1) + lista.length) % lista.length]
+        e.preventDefault(); e.stopImmediatePropagation()
+        alvo.focus({ focusVisible: true }); alvo.scrollIntoView?.({ block: 'nearest', inline: 'nearest' })
+        return
+      }
       const dir = DIRS[e.key.toLowerCase()]
       if (!dir) return
       // minigame que anda com as setas (labirinto, infiltração, quebra-cabeça): as setas são dele
@@ -203,7 +216,10 @@ export default function useGanguesNavTeclado(ativo) {
     let marcado = null
     const marcar = () => {
       const f = document.activeElement
-      const alvo = f && f !== document.body && f.matches?.(FOCAVEIS) ? f : null
+      // na rua sem nada aberto o Enter é do jogo (useGanguesTeclado): botão do
+      // HUD que ficou com o foco do mouse não ganha a marca do Enter
+      const naRua = document.querySelector(MUNDO) && !escopo()
+      const alvo = !naRua && f && f !== document.body && f.matches?.(FOCAVEIS) ? f : null
       // (o React reescreve o className ao re-renderizar: confere se a marca ainda está lá)
       if (alvo === marcado && (!alvo || alvo.classList.contains('gang-nav-sel'))) return
       marcado?.classList.remove('gang-nav-sel', 'gang-nav-rel', 'gang-nav-topo')
@@ -219,13 +235,16 @@ export default function useGanguesNavTeclado(ativo) {
     document.addEventListener('focusin', lembrar)
     document.addEventListener('click', aoApertar, true)
     document.addEventListener('focusout', marcar)
-    // Esc que nenhuma tela usou (sem diálogo por cima, fora da rua): aperta o
-    // "Voltar" da tela — Esc volta um nível em todo lugar.
+    // Esc que ninguém usou: aperta o "Voltar" da camada da frente (a pergunta
+    // marca o "Não" com data-nav-voltar) ou, sem camada e fora da rua, o da
+    // tela — Esc volta um nível em todo lugar.
     const onEsc = e => {
       if (e.key !== 'Escape' || e.repeat || e.ctrlKey || e.altKey || e.metaKey) return
       setTimeout(() => {
-        if (e.defaultPrevented || escopo() || document.querySelector(MUNDO)) return
-        const voltar = [...document.querySelectorAll(VOLTAR)].find(visivel)
+        if (e.defaultPrevented) return
+        const camada = escopo()
+        if (!camada && document.querySelector(MUNDO)) return
+        const voltar = [...(camada || document).querySelectorAll(VOLTAR)].find(visivel)
         voltar?.click()
       })
     }

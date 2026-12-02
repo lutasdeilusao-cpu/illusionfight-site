@@ -287,11 +287,9 @@ export default function GanguesRoute() {
 
     let enemyTeam
     if (alvo.clube) {
-      // Clube da Luta — gauntlet de 3 rondas, bando fixo (não escala com o
-      // jogador). A ronda vem do storyTarget (1 → 2 → 3).
-      // As rondas escalam com o território de onde o jogador veio (o Clube
-      // da Feira é mais pesado que o da Pista — ver GANGUES_CLUBE_RONDAS).
-      enemyTeam = gerarBandoClube({ enemiesData, ronda: Number(alvo.clubeRonda) || 3, territorioId: alvo.voltar?.territorioId })
+      // Clube da Luta — gauntlet de 3 rondas (1 → 2 → 3, do storyTarget),
+      // medido pela tropa com teto no chefe do bairro (ver GANGUES_CLUBE_RONDAS).
+      enemyTeam = gerarBandoClube({ enemiesData, ronda: Number(alvo.clubeRonda) || 3, territorioId: alvo.voltar?.territorioId, playerTeam: party, modo })
       if (!enemyTeam?.length) { setFase('territorio'); return }
     } else if (alvo.isChefe) {
       // Bando do chefe = orçamento de pontos FIXO por território (não escala com

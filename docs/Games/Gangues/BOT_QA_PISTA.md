@@ -52,6 +52,7 @@ Diálogos: `.gang-dlg-skip` / Esc; tips: `.gang-tip-overlay .gang-dlg-skip`.
 7. posmuro_1 → posmuro_2 (**rep ≥ 25**) → galpão: galpao_m1, galpao_m2 (rep ≥25), escritório, **breu (260,120) = Chefe Carvão** (enemy 1500, orçamento 48 pts, 2 corpos, não suaviza).
 - Bloqueios: **qualquer dívida no agiota bloqueia o chefe**; tropa toda no chão; briga-auto desligada na área do chefe (iniciar manual). Nível recomendado 20.
 - Estratégia: fácil + combate auto; farmar beco_3/rinha com briga-auto até nível ~20 e rep 25; curar no descanso (birosca, 10 grana); quitar dívida.
+- **Dívida sem grana pra pagar → Clube da Luta** (bot, 02/12/2026): se `dívida > 0` e `grana < dívida`, o bot vai no agiota do mundo (`CFG.agiota`), escolhe "▸ O Clube da Luta" → "Topar", toca a cutscene, sobe até a porta no saguão e "ENTRAR NA RODA", luta as 3 rondas no automático. Ajeite entre rondas: só aceita se alguém caiu ou a vida média < 60% (vencer a ronda 3 zera a dívida com ou sem ajeite; o ×2 só fica se perder — então só paga o risco quando a tropa está mal). Log: `Clube: venceu a ronda N/3 …`, `CLUBE VENCIDO: dívida X → 0` ou `Clube PERDIDO …`. Perdeu → volta ao farm e só tenta de novo 2 níveis acima (ou 40 ciclos). Sem entrar → BUG `clube`.
 - Derrota desliga automáticos — religar. Encontro aleatório aos 5 min na rua (moto, depois polícia), interrompe farm.
 - **Sucesso:** `__ganguesStore.getState().cenaProgresso.pista.boss === true`.
 

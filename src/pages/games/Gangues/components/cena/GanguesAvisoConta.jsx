@@ -36,6 +36,8 @@ export default function GanguesAvisoConta({ ativo }) {
   const criar = () => { fechar(); navigate('/cadastro') }
 
   // Enter aperta o botão selecionado (useGanguesTeclado deixa o seletor mandar); Esc é "agora não".
+  // O seletor nasce no "Agora não": o aviso aparece no meio do jogo (entrou na
+  // birosca), e um Enter apertado no embalo não pode tirar o convidado do jogo.
   useGanguesTeclado({ escape: fechar }, aberto, 1)
 
   if (!aberto) return null
@@ -45,7 +47,7 @@ export default function GanguesAvisoConta({ ativo }) {
         <p className="gang-aviso-conta__titulo">{t('games.gangues.aviso_conta.titulo')}</p>
         <p className="gang-aviso-conta__texto">{t('games.gangues.aviso_conta.texto')}</p>
         <button className="gk-botao is-principal gang-aviso-conta__btn" onClick={criar}>{t('games.gangues.aviso_conta.criar')}</button>
-        <button className="gk-botao gang-aviso-conta__depois" onClick={fechar}>{t('games.gangues.aviso_conta.depois')}</button>
+        <button className="gk-botao gang-aviso-conta__depois" data-nav-inicio="" onClick={fechar}>{t('games.gangues.aviso_conta.depois')}</button>
       </motion.div>
     </div>,
     document.body,

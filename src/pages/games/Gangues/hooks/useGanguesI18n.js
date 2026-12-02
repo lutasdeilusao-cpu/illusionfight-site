@@ -20,7 +20,9 @@ export default function useGanguesI18n() {
 
   useEffect(() => {
     if (loadedLocales.has(locale)) { setReady(true); return }
-    setReady(false)
+    // Trocou de idioma com o jogo já aberto (Opções): segue mostrando o texto
+    // antigo até o novo chegar — desmontar o jogo pra uma tela de carregando
+    // fechava as Opções e zerava o que estava aberto na rua.
     let cancelled = false
     const currentRequest = ++requestId.current
     const loader = LOADERS[locale] || LOADERS.pt

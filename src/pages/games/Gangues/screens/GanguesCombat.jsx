@@ -304,6 +304,7 @@ export default function GanguesCombat({ onNavigate, onSairConfirmado }) {
               <button
                 type="button"
                 className="gk-botao gang-multidao-prompt-btn"
+                data-nav-voltar=""
                 onClick={() => { setModoMultidaoOn(false); setMultidaoPromptRespondida(true) }}
               >
                 {t('games.gangues.multidao.prompt_nao')}

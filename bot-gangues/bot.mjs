@@ -263,6 +263,7 @@ async function tratarModal() {
   // Caiu no mapa da cidade no meio do jogo (saída do bairro): volta pro mundo certo.
   if (objetivo && await vis('.gang-world__pergunta-acoes')) { await click('.gang-world__pergunta-acoes button:not(.is-nao)'); return 'mapa' }
   if (objetivo && await vis('.gang-world__map')) { await bug('saiu_bairro', 'foi parar no mapa da cidade andando até ' + objetivo + ' | rastro: ' + rastro.join(' · ')); await click('button.gang-world__region-label', { hasText: CFG.label }); return 'mapa' }
+  { const c = await clubeTela(); if (c) return c }
   if (await vis('.gang-tip-overlay')) { if (!(await click('.gang-tip-overlay .gang-dlg-skip'))) await click('.gang-tip-next'); return 'tutorial' }
   if (await vis('.gang-dlg-skip')) { await click('.gang-dlg-skip'); return 'dialogo' }
   if (await vis('.gang-multidao-prompt-btn')) { await click(MULTIDAO ? '.gang-multidao-prompt-btn--sim' : '.gang-multidao-prompt-btn:not(.gang-multidao-prompt-btn--sim)'); if (MULTIDAO) marco('briga em multidão: aceitou'); return 'multidao' }
@@ -301,6 +302,10 @@ async function escolherPapo() {
   const btns = page.locator('.gang-cena-modal .gdlg-btn:not([disabled])').filter({ visible: true })
   const n = await btns.count(); if (!n) { await click('.gang-cena-modal .gdlg-close'); return }
   const textos = await btns.allInnerTexts()
+  if (clubeModo && objetivo === CFG.agiota) {
+    const k = textos.findIndex(t => /^\s*Topar/i.test(t)) >= 0 ? textos.findIndex(t => /^\s*Topar/i.test(t)) : textos.findIndex(t => /Clube da Luta/i.test(t))
+    if (k >= 0) { note(`papo [${objetivo}] → "${textos[k].trim().slice(0, 50)}" (Clube)`); escolheu = true; await btns.nth(k).click().catch(() => {}); return }
+  }
   const pads = ESCOLHA[objetivo] || []
   let i = -1, principal = false
   if (!escolheu) {
@@ -318,6 +323,55 @@ async function escolherPapo() {
   if (principal) escolheu = true
   await btns.nth(i).click().catch(() => {})
 }
+// ---------- Clube da Luta (clube/GanguesClube*.jsx) ----------
+// Endividado sem grana pra pagar: o jogador vai no agiota, "▸ O Clube da Luta" →
+// "Topar", e vence as 3 rondas — a vitória na ronda 3 QUITA a dívida inteira.
+let clubeModo = false, clubeAjeites = 0, clubeRondasVistas = 0
+async function clubeTela() {
+  if (!clubeModo && !(await vis('.gang-clube, .gang-clube-cena'))) return null
+  // Cutscene do sequestro: toca até arrancarem o saco.
+  if (await vis('.gang-clube-venda')) { await click('.gang-clube-venda'); await sleep(500); return 'clube-venda' }
+  // Saguão: sobe até a porta da roda (spawn 170,420 → porta 130..210 × 40..84) e "ENTRAR NA RODA".
+  if (await vis('.gang-clube-sala')) {
+    if (await page.locator('.gang-world-interagir:not([disabled])').count()) { marco('Clube: entrou na roda'); await click('.gang-world-interagir'); await sleep(800); return 'clube-saguao' }
+    await page.keyboard.down('ArrowUp'); await sleep(1200); await page.keyboard.up('ArrowUp'); return 'clube-saguao'
+  }
+  // Sala entre rondas: decide o ajeite.
+  if (await vis('.gang-clube-cena--sala')) {
+    const seguir = page.locator('.gang-clube-cena-btn:not(.gang-clube-cena-btn--ajeite):not(.gang-clube-cena-btn--sair):not([disabled])').first()
+    if (!(await seguir.count())) { await sleep(400); return 'clube-sala' }   // ainda no "impacto"
+    const s = await estado()
+    const ronda = Number(await page.evaluate(() => window.__ganguesStore.getState().storyTarget?.clubeRonda).catch(() => 0)) || 0
+    const pvMedio = s.membros.reduce((t, m) => t + (m.pvMax ? m.pv / m.pvMax : 1), 0) / Math.max(1, s.membros.length)
+    const caidos = s.membros.filter(m => m.pv <= 0).length
+    // Regra: vencer a ronda 3 zera a dívida com ou sem ajeite — o ajeite (cura + dívida ×2)
+    // só pesa se PERDER depois. Então: tropa inteira → vai assim (não arrisca dobrar à toa);
+    // alguém caído ou vida média < 60% → ajeita, porque perder aí é o risco maior.
+    const ajeitar = (caidos > 0 || pvMedio < 0.6) && await page.locator('.gang-clube-cena-btn--ajeite:not([disabled])').count()
+    marco(`Clube: venceu a ronda ${ronda}/3 — pv médio ${Math.round(pvMedio * 100)}%, ${caidos} caído(s), dívida ${s.divida} → ${ajeitar ? `ACEITA o ajeite (dívida vira ${s.divida * 2}; só fica se perder)` : 'segue sem ajeite'}`)
+    clubeRondasVistas = ronda
+    if (ajeitar) { clubeAjeites++; await click('.gang-clube-cena-btn--ajeite') } else await seguir.click().catch(() => {})
+    await sleep(800); return 'clube-sala'
+  }
+  // Fuga (só se vazar): "Voltar".
+  if (await vis('.gang-clube-cena')) { const b = page.locator('.gang-clube-cena-btn').filter({ visible: true }).first(); if (await b.count()) await b.click().catch(() => {}); await sleep(500); return 'clube-resultado' }
+  return null
+}
+let clubeBloqueadoAte = { ciclo: 0, nivel: 0 }
+async function irAoClube(s) {
+  marco(`Clube da Luta: dívida ${s.divida}, grana ${s.grana} (não paga) — vai no agiota (${CFG.agiota}) topar as 3 rondas · nível ${s.nivel}, pv ${Math.round(s.pvFrac * 100)}%`)
+  clubeModo = true; clubeAjeites = 0; clubeRondasVistas = 0
+  await shot('clube_antes')
+  let r
+  try { r = await fazer(CFG.agiota, 'Clube da Luta') } finally { clubeModo = false }
+  const d = await estado()
+  await shot('clube_depois')
+  if (d.divida === 0) { marco(`CLUBE VENCIDO: dívida ${s.divida} → 0 (quitada) · grana ${s.grana} → ${d.grana} · ${clubeAjeites} ajeite(s)`); return true }
+  if (!clubeRondasVistas && d.divida <= s.divida) { await bug('clube', `não conseguiu entrar no Clube pelo agiota (fazer → ${r}); dívida ${s.divida} → ${d.divida}`) }
+  marco(`Clube PERDIDO (passou da ronda ${clubeRondasVistas}): dívida ${s.divida} → ${d.divida} · ${clubeAjeites} ajeite(s) — volta ao farm`)
+  return false
+}
+
 let ultimoAtaque = 0, autoTentado = false, lutaDesde = 0
 async function lutar() {
   // Ficha de lutador aberta por cima da luta: fecha.
@@ -529,7 +583,7 @@ async function simon() {
   await page.evaluate(() => { window.__botSimon.seq = [] })
   await sleep(500)
 }
-const cenaLivre = async () => (await vis('.gang-world-player')) && !(await vis('.gang-cena-modal')) && !(await vis('.gang-dlg-skip')) && !(await vis('.gang-tip-overlay')) && !(await vis('.gang-progression-prompt'))
+const cenaLivre = async () => (await vis('.gang-world-player')) && !(await vis('.gang-clube, .gang-clube-cena')) && !(await vis('.gang-cena-modal')) && !(await vis('.gang-dlg-skip')) && !(await vis('.gang-tip-overlay')) && !(await vis('.gang-progression-prompt'))
 
 async function resolverModais(maxMs = 15 * 60e3) {
   const ini = Date.now(); let parado = 0, ultimo = ''
@@ -678,7 +732,7 @@ async function irPara(id) {
   return false
 }
 
-async function fazer(...a) { let t; const r = await Promise.race([fazer0(...a), new Promise(ok => { t = setTimeout(() => ok("timeout"), /^rinha/.test(a[0]) ? 50 * 60e3 : 360000) })]); clearTimeout(t); if (r === 'timeout') { await bug('travou', 'fazer ' + a[0] + ' passou de 6 min sem terminar'); await page.keyboard.press('Escape').catch(() => {}) } return r === 'timeout' ? false : r }
+async function fazer(...a) { let t; const r = await Promise.race([fazer0(...a), new Promise(ok => { t = setTimeout(() => ok("timeout"), /^rinha/.test(a[0]) || clubeModo ? 50 * 60e3 : 360000) })]); clearTimeout(t); if (r === 'timeout') { await bug('travou', 'fazer ' + a[0] + ' passou de 6 min sem terminar'); await page.keyboard.press('Escape').catch(() => {}) } return r === 'timeout' ? false : r }
 async function fazer0(id, rotulo) {
   objetivo = id; escolheu = false
   note(`→ ${rotulo || id}`)
@@ -690,7 +744,7 @@ async function fazer0(id, rotulo) {
     if (await cenaLivre()) { await encostar(); await apertarE(); await sleep(600) }
     if (await cenaLivre()) { const st = await estado(); if (st.resolvidos.includes(id)) return true; await bug('nao_abriu', `apertou E em ${id} e nada abriu [${rastro.slice(-3).join(' · ')}] (local ${JSON.stringify(st.local)}, alvos ${st.alvos.map(a => a.id + ':' + a.estado).join(',')})`); return false }
   }
-  const m = await resolverModais(/^rinha/.test(id) ? 50 * 60e3 : undefined); if (m === 'fim') return 'fim'
+  const m = await resolverModais(/^rinha/.test(id) || clubeModo ? 50 * 60e3 : undefined); if (m === 'fim') return 'fim'
   // Depois da luta: onde o boneco aparece (tela) × onde o jogo guardou a posição
   await sleep(1500)
   const p = await page.evaluate(m => { const el = document.querySelector('.gang-world-player'); const pos = window.__ganguesStore.getState().cenaProgresso?.[m]?.posicao; return { tela: el && [Math.round(parseFloat(el.style.left)), Math.round(parseFloat(el.style.top))], salvo: pos && [pos.x, pos.y], botao: document.querySelector('.gang-world-interagir')?.innerText.replace(/\s+/g, ' ').slice(0, 30) } }, MUNDO).catch(() => null)
@@ -738,6 +792,12 @@ async function jogar() {
     if (s.boss) { marco({ pista: 'CHEFE CARVÃO DERROTADO', feira: 'CHEFE COBRADOR DERROTADO', baixada: 'CHEFE FURA-BUCHO DERROTADO' }[MUNDO] || 'CHEFE DERROTADO'); return true }
     if (ciclo % 5 === 0) note(`⏱ ${tempoVideo()} · estado: nível ${s.nivel} · pv ${Math.round(s.pvFrac * 100)}% · grana ${s.grana} · rep ${s.rep} · dívida ${s.divida} · feitos ${s.resolvidos.length}`)
     if (s.divida > 0 && s.grana >= s.divida) { await fazer(CFG.agiota, 'pagar dívida'); continue }
+    // Deve e a grana não paga: o Clube da Luta quita tudo (quem deve nunca é barrado pelo gate de rep).
+    // Perdeu: farm normal e só tenta de novo 2 níveis depois (ou 40 ciclos).
+    if (s.divida > 0 && s.grana < s.divida && ciclo >= clubeBloqueadoAte.ciclo && s.nivel >= clubeBloqueadoAte.nivel) {
+      const temAgiota = s.alvos.some(a => a.id === CFG.agiota) || await page.evaluate(i => Boolean(window.__botLocalizar(i)), CFG.agiota).catch(() => false)
+      if (temAgiota) { const ok = await irAoClube(s); if (!ok) clubeBloqueadoAte = { ciclo: ciclo + 40, nivel: s.nivel + 2 }; continue }
+    }
     const temCaido = s.membros.some(m => m.pv <= 0)
     if (s.pvFrac < 0.55 && s.grana >= (temCaido ? 30 : 10) && ciclo >= curaBloqueadaAte) {
       const pvAntes = s.pvFrac

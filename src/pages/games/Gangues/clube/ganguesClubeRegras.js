@@ -11,7 +11,8 @@
    A dívida em si é da agiotagem (storyProgress.__birosca, ver
    store/slices/ganguesBiroscaSlice.js) — o Clube só mexe nela.
    ══════════════════════════════════════════════════════════════ */
-import { escalarInimigo, distribuirPontos, numerarRepetidos } from '../data/ganguesEncontros.js'
+import { escalarInimigo, numerarRepetidos, pontosDoChefe } from '../data/ganguesEncontros.js'
+import { fichaMaisForte } from '../data/cenas/cenaHelpers.js'
 
 // Reputação mínima pra entrar "por vontade própria" (sem dívida). Quem já
 // deve nunca é barrado — o Clube é a rota de escape dele (sem soft-lock).
@@ -24,29 +25,23 @@ export const GANGUES_CLUBE_ENTRADA_MULT = 15
 // Venceu a ronda final: ganha o Chip Ígneo (item 22).
 export const GANGUES_CLUBE_ITEM_PREMIO = 22
 
-/** Pool do Clube — brigões de galpão (vapores e cobradores mais casca-grossa
- *  da Pista/Feira). Orçamento FIXO e alto (não escala com o jogador): é pra
- *  doer, o cara só cai aqui em último caso, endividado até o pescoço. */
+/** Pool do Clube — brigões de galpão (vapores e cobradores mais casca-grossa). */
 const GANGUES_CLUBE_POOL = [1211, 1212, 1213, 1219, 1311, 1312, 1411, 1412]
 
-// Gauntlet: 1 corpo fraco → 2 → 3 casca-grossa. O orçamento escala com o
-// território de onde o jogador veio: a roda da Feira (26/50/80) é pro time
-// que já passou da Pista (PLANO_FEIRA.md §1).
+// Gauntlet: 1 corpo → 2 → 3. Cada corpo é medido pela ficha do lutador mais
+// forte da tropa (puxado em qualquer nível: nem muro pra quem chega fraco,
+// nem passeio pra quem chega forte), com teto na ficha do chefe do bairro.
 const GANGUES_CLUBE_RONDAS = {
-  pista: { 1: { qtd: 1, budget: 7 }, 2: { qtd: 2, budget: 15 }, 3: { qtd: 3, budget: 26 } },
-  feira: { 1: { qtd: 1, budget: 22 }, 2: { qtd: 2, budget: 42 }, 3: { qtd: 3, budget: 66 } },
-  baixada: { 1: { qtd: 1, budget: 36 }, 2: { qtd: 2, budget: 70 }, 3: { qtd: 3, budget: 110 } },
-  vila: { 1: { qtd: 1, budget: 49 }, 2: { qtd: 2, budget: 96 }, 3: { qtd: 3, budget: 150 } },
-  morro: { 1: { qtd: 1, budget: 61 }, 2: { qtd: 2, budget: 120 }, 3: { qtd: 3, budget: 186 } },
-  alto: { 1: { qtd: 1, budget: 74 }, 2: { qtd: 2, budget: 146 }, 3: { qtd: 3, budget: 227 } },
-  laje: { 1: { qtd: 1, budget: 86 }, 2: { qtd: 2, budget: 170 }, 3: { qtd: 3, budget: 265 } },
+  1: { qtd: 1, abaixo: 2 },
+  2: { qtd: 2, abaixo: 4 },
+  3: { qtd: 3, abaixo: 3 },
 }
 
-export function gerarBandoClube({ enemiesData, ronda = GANGUES_CLUBE_RONDAS_TOTAL, territorioId = 'pista' }) {
+export function gerarBandoClube({ enemiesData, ronda = GANGUES_CLUBE_RONDAS_TOTAL, territorioId = 'pista', playerTeam = [], modo }) {
   if (!enemiesData?.length) return null
-  const tabela = GANGUES_CLUBE_RONDAS[territorioId] || GANGUES_CLUBE_RONDAS.pista
-  const cfg = tabela[ronda] || tabela[GANGUES_CLUBE_RONDAS_TOTAL]
-  const partes = distribuirPontos(cfg.budget, cfg.qtd)
+  const cfg = GANGUES_CLUBE_RONDAS[ronda] || GANGUES_CLUBE_RONDAS[GANGUES_CLUBE_RONDAS_TOTAL]
+  const porCorpo = Math.max(2, Math.min(fichaMaisForte(playerTeam) - cfg.abaixo, pontosDoChefe(territorioId, modo, enemiesData)))
+  const partes = Array(cfg.qtd).fill(porCorpo)
   const bag = []
   const sortear = () => {
     if (!bag.length) bag.push(...GANGUES_CLUBE_POOL)
