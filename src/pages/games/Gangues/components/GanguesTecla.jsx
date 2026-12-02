@@ -7,7 +7,7 @@ const arte = nome => SVG[`../assets/ui/prompts/${nome}.svg`]
 
 // ação → [teclado, xbox, playstation]
 const MAPA = {
-  confirmar: ['e', 'xbox-a', 'ps-cross'],
+  confirmar: ['enter', 'xbox-a', 'ps-cross'],
   voltar: ['escape', 'xbox-b', 'ps-circle'],
   menu: ['escape', 'xbox-menu', 'ps-options'],
   briga: ['b', 'xbox-x', 'ps-square'],

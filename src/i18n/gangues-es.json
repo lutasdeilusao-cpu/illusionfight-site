@@ -6592,7 +6592,7 @@
         "bando_titulo": "Te enfrentas a ({n})",
         "bando_nivel": "NV {n}",
         "hint_andar_teclado": "Camina con las flechas (o WASD) y baja a la calle.",
-        "hint_interagir_teclado": "Llegaste a un punto caliente — aprieta E.",
+        "hint_interagir_teclado": "Llegaste a un punto caliente — presiona Enter.",
         "confirma_sair_bairro": "¿Salir del barrio? Presiona de nuevo para irte.",
         "guia": {
           "mostrando": "Siguiente:",

@@ -14,6 +14,17 @@ const ouvintes = new Set()
 
 export const noComputador = () => typeof window !== 'undefined' && Boolean(window.matchMedia?.('(hover: hover) and (pointer: fine)').matches)
 
+// Família do controle pros ícones de botão: 'xbox' (padrão, cobre Steam/
+// genéricos) ou 'ps' (Sony, pelo id do Gamepad API).
+let marca = 'xbox'
+export const marcaControle = () => marca
+function definirMarca(m) {
+  if (m === marca) return
+  marca = m
+  aplicarClasse()
+  ouvintes.forEach(fn => fn())
+}
+
 let atual = typeof window === 'undefined' ? 'toque' : (noComputador() ? 'teclado' : 'toque')
 
 function aplicarClasse() {
@@ -21,6 +32,7 @@ function aplicarClasse() {
   const h = document.documentElement
   h.classList.toggle('gang-teclado', atual === 'teclado' || atual === 'controle')
   h.classList.toggle('gang-controle', atual === 'controle')
+  h.classList.toggle('gang-ps', marca === 'ps')
 }
 
 /** 'toque' | 'teclado' | 'mouse' | 'controle'. */
@@ -30,16 +42,6 @@ function definir(modo) {
   if (modo === atual) return
   atual = modo
   aplicarClasse()
-  ouvintes.forEach(fn => fn())
-}
-
-// Família do controle pros ícones de botão: 'xbox' (padrão, cobre Steam/
-// genéricos) ou 'ps' (Sony, pelo id do Gamepad API).
-let marca = 'xbox'
-export const marcaControle = () => marca
-function definirMarca(m) {
-  if (m === marca) return
-  marca = m
   ouvintes.forEach(fn => fn())
 }
 
