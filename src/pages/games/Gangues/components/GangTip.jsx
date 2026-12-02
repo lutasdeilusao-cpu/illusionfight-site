@@ -32,7 +32,7 @@ export default function GangTip({ text, isLast, nextLabel, onNext, onSkip }) {
           <GanguesRetratoImg src={getGanguesNpcPortrait('nego_veio')} fallback={<b aria-hidden="true">N</b>} />
         </span>
         <p className="gang-tip-text">{text}</p>
-        <button className="gang-tip-next" onClick={advance}>
+        <button className="gang-tip-next" data-nav-inicio="" onClick={advance}>
           {nextLabel || (isLast ? t('games.gangues.dialogo.fechar') : t('games.gangues.dialogo.proximo'))}
         </button>
       </div>

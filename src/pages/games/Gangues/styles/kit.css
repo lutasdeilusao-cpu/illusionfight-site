@@ -73,3 +73,4 @@ html.gang-controle.gang-ps .gang-nav-sel:not(input, select, textarea, .tem-aviso
 html.gang-controle.gang-ps body:not(:has(.gang-nav-sel)) .gk-botao.is-principal::after,
 html.gang-controle.gang-ps .gang-tip-next::after, html.gang-controle.gang-ps .gang-dlg-next::after { background-image: url('../assets/ui/prompts/ps-cross.svg'); }
 .gang-tip-next, .gang-dlg-next, .gdlg-btn, .gang-cena-btn, .gang-nav-rel { position: relative; }
+html.gang-teclado .gang-nav-sel.gang-nav-topo:not(input, select, textarea, .tem-aviso)::after { top: auto; bottom: -12px; }
