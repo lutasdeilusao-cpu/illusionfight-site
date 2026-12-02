@@ -4,15 +4,12 @@ import { useLanguage } from '../../../../context/LanguageContext'
 import { useGanguesStore } from '../store/useGanguesStore'
 import { sfx } from '../../../../lib/sfx'
 import GangDialog from '../components/GangDialog'
-import GanguesOpcoes from '../components/GanguesOpcoes'
-import useGanguesTeclado from '../hooks/useGanguesTeclado'
 import { getGanguesNpcPortrait } from '../data/ganguesNpcPortraits.js'
 import logoPt from '../assets/logos/logo-pt.png'
 import logoEn from '../assets/logos/logo-en.png'
 import logoEs from '../assets/logos/logo-es.png'
 import GanguesIcone from '../components/GanguesIcone'
 import iconeGangue from '../assets/ui/icone-gangue.webp'
-import iconeOpcoes from '../assets/ui/icone-opcoes.webp'
 import './GanguesModes.css' // base do .gang-naming-campo
 import '../styles/tela-kit.css'
 import './GanguesNaming.css'
@@ -32,8 +29,6 @@ export default function GanguesNaming({ onDone, modoEdicao = false, onSair }) {
   const store = useGanguesStore()
   const [nome, setNome] = useState(store.gangName || '')
   const [intro, setIntro] = useState(!modoEdicao)
-  const [opcoes, setOpcoes] = useState(false)
-  useGanguesTeclado({ o: () => setOpcoes(true) }, !intro && !opcoes && !modoEdicao)
   const fecharIntro = () => setIntro(false)
 
   const limpo = nome.replace(/\s+/g, ' ').trim()
@@ -66,13 +61,7 @@ export default function GanguesNaming({ onDone, modoEdicao = false, onSair }) {
       {!intro && (<>
         <header className="gang-tela__topo">
           {(modoEdicao || onSair) && <button type="button" className="gk-botao gang-tela__voltar" onClick={modoEdicao ? onDone : onSair}>{t('games.gangues.btn_voltar')}</button>}
-          {!modoEdicao && (
-            <button type="button" className="gk-botao gang-tela__chip gang-naming__opcoes" onClick={() => { sfx.select?.(); setOpcoes(true) }}>
-              <GanguesIcone arte={iconeOpcoes} emoji="⚙" />{t('games.gangues.opcoes.titulo')}
-            </button>
-          )}
         </header>
-        {opcoes && <GanguesOpcoes t={t} onFechar={() => setOpcoes(false)} />}
 
         <img className="gang-naming__logo" src={LOGOS[locale] || logoPt} alt="LDI Gangues" />
 

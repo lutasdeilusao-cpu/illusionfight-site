@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { useNavigate } from 'react-router-dom'
 import { useLanguage } from '../../../../context/LanguageContext'
 import { useAuth } from '../../../../context/AuthContext'
 import { useGanguesStore } from '../store/useGanguesStore'
@@ -8,9 +7,7 @@ import { temCena } from '../data/cenas/cenaHelpers.js'
 import { GANGUES_TERRITORIOS } from '../data/ganguesTerritorios.js'
 import { contarTerritoriosDominados, getGanguesSaveSlotLimit, GANGUES_SAVE_SLOTS_BETA_LIBERADO } from '../data/ganguesLoadout.js'
 import { sfx } from '../../../../lib/sfx'
-import GanguesOpcoes from '../components/GanguesOpcoes'
 import GanguesIcone from '../components/GanguesIcone'
-import useGanguesTeclado from '../hooks/useGanguesTeclado'
 import logoPt from '../assets/logos/logo-pt.png'
 import logoEn from '../assets/logos/logo-en.png'
 import logoEs from '../assets/logos/logo-es.png'
@@ -19,7 +16,6 @@ import somTijolo from '../assets/sons/saves-tijolo.mp3'
 import iconeGangue from '../assets/ui/icone-gangue.webp'
 import iconeMapa from '../assets/ui/icone-mapa.webp'
 import iconeSair from '../assets/ui/icone-sair.webp'
-import iconeOpcoes from '../assets/ui/icone-opcoes.webp'
 import '../styles/tela-kit.css'
 import './GanguesSaveSelect.css'
 
@@ -70,12 +66,9 @@ export function territorioParaAbrir(estado) {
 
 export default function GanguesSaveSelect({ onNavigate }) {
   const { t, locale } = useLanguage()
-  const navigate = useNavigate()
   const { user, perfil } = useAuth()
   const store = useGanguesStore()
   // Opções (som, Rádio Nina, controles) — tecla O abre.
-  const [opcoes, setOpcoes] = useState(false)
-  useGanguesTeclado({ o: () => setOpcoes(true) }, !opcoes)
   const [loading, setLoading] = useState(true)
   const [abrindo, setAbrindo] = useState(null)
   const [excluindo, setExcluindo] = useState(null)
@@ -175,12 +168,6 @@ export default function GanguesSaveSelect({ onNavigate }) {
   // impacto. Só o CORPO (cards/CTA) espera o carregamento de verdade.
   return (
     <main className="gang-tela gang-saves">
-      <header className="gang-tela__topo gang-saves__barra">
-        <button type="button" className="gk-botao gang-tela__chip" onClick={() => { sfx.select?.(); setOpcoes(true) }}>
-          <GanguesIcone arte={iconeOpcoes} emoji="⚙" />{t('games.gangues.opcoes.titulo')}
-        </button>
-      </header>
-      {opcoes && <GanguesOpcoes t={t} onFechar={() => setOpcoes(false)} />}
       <span className="gang-saves__flash" aria-hidden="true" />
       <span className="gang-saves__tijolos" aria-hidden="true">
         <i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i />
@@ -257,7 +244,7 @@ export default function GanguesSaveSelect({ onNavigate }) {
         ) : (
           <p className="gang-saves__limite">{t('games.gangues.saves.limite_atingido', { n: limite })}</p>
         ))}
-        <button className="gk-botao gang-saves__sair" onClick={() => navigate('/games')}>
+        <button className="gk-botao gang-saves__sair" onClick={() => onNavigate('titulo')}>
           <GanguesIcone arte={iconeSair} emoji="←" />{t('games.gangues.sair_do_jogo')}
         </button>
       </footer>

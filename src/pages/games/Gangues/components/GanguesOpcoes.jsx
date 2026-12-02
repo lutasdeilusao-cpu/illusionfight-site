@@ -11,25 +11,51 @@ import { createPortal } from 'react-dom'
 import { sfx } from '../../../../lib/sfx'
 import { useRadio } from '../../../../components/RadioNina/RadioNinaContext'
 import useGanguesTeclado from '../hooks/useGanguesTeclado'
-import { useModoControle } from '../hooks/ganguesControle'
+import { useModoControle, noComputador } from '../hooks/ganguesControle'
+import GanguesIcone from './GanguesIcone'
 import { useLanguage } from '../../../../context/LanguageContext'
 import { dicasDesligadas, desligarDicas } from '../hooks/useGanguesDicasMundo'
 import './GanguesOpcoes.css'
 
+const PROMPTS = import.meta.glob('../assets/ui/prompts/kb-*.svg', { eager: true, import: 'default' })
+const ICONES = import.meta.glob('../assets/ui/icone-*.webp', { eager: true, import: 'default' })
+const icone = nome => ICONES[`../assets/ui/icone-${nome}.webp`]
+const SETAS = ['seta-cima', 'seta-baixo', 'seta-esquerda', 'seta-direita']
+
+// ação → teclas (nome do kb-*.svg; '…' é texto), e as alternativas depois do "ou"
 const TECLAS = [
-  ['setas', ['↑', '↓', '←', '→'], 'ou', ['W', 'A', 'S', 'D']],
-  ['interagir', ['E'], 'ou', ['Enter', 'Espaço']],
-  ['voltar', ['Esc']],
+  ['setas', SETAS, 'ou', ['w', 'a', 's', 'd']],
+  ['interagir', ['e'], 'ou', ['enter', 'espaco']],
+  ['voltar', ['escape']],
   ['opcao', ['1', '…', '9']],
-  ['atacar', ['A']],
-  ['briga_auto', ['B']],
-  ['mochila', ['I']],
-  ['ficha', ['F']],
-  ['menu', ['M']],
-  ['navegar', ['↑', '↓', '←', '→'], 'ou', ['Tab']],
+  ['atacar', ['a']],
+  ['briga_auto', ['b']],
+  ['mochila', ['i']],
+  ['ficha', ['f']],
+  ['menu', ['m']],
+  ['navegar', SETAS, 'ou', ['tab']],
 ]
 
-import { noComputador } from '../hooks/ganguesControle'
+const Tecla = ({ k, t }) => (PROMPTS[`../assets/ui/prompts/kb-${k}.svg`]
+  ? <img src={PROMPTS[`../assets/ui/prompts/kb-${k}.svg`]} alt={k === 'espaco' ? t('games.gangues.opcoes.espaco') : k} draggable="false" />
+  : <em>{k}</em>)
+
+function Liga({ t, ligado, onClick, children }) {
+  return (
+    <button type="button" role="switch" aria-checked={ligado} className={`gk-botao gang-opcoes__switch${ligado ? ' is-on' : ''}`} onClick={onClick}>
+      {children}<small>{t(ligado ? 'games.gangues.opcoes.ligado' : 'games.gangues.opcoes.desligado')}</small><i aria-hidden="true"><b /></i>
+    </button>
+  )
+}
+
+function Faixa({ rotulo, valor, onChange, disabled, onPointerUp }) {
+  return (
+    <label className={`gang-opcoes__faixa${disabled ? ' is-off' : ''}`}>
+      <span>{rotulo}<b>{Math.round(valor * 100)}%</b></span>
+      <input type="range" min="0" max="1" step="0.05" value={valor} disabled={disabled} style={{ '--cheio': `${valor * 100}%` }} onChange={e => onChange(Number(e.target.value))} onPointerUp={onPointerUp} />
+    </label>
+  )
+}
 
 export default function GanguesOpcoes({ t, onFechar }) {
   const radio = useRadio()
@@ -48,83 +74,52 @@ export default function GanguesOpcoes({ t, onFechar }) {
 
   return createPortal(
     <div className="gang-opcoes" role="dialog" aria-modal="true" aria-label={t('games.gangues.opcoes.titulo')}>
-      <button type="button" className="gang-opcoes__fundo" onClick={onFechar} aria-label={t('games.gangues.opcoes.fechar')} />
+      <button type="button" tabIndex={-1} className="gang-opcoes__fundo" onClick={onFechar} aria-label={t('games.gangues.opcoes.fechar')} />
       <div className="gang-opcoes__card">
-        <header className="gang-opcoes__cabeca">
-          <span className="gang-opcoes__eyebrow">LDI GANGUES</span>
-          <h2>{t('games.gangues.opcoes.titulo')}</h2>
-          <button type="button" className="gang-opcoes__x" onClick={onFechar} aria-label={t('games.gangues.opcoes.fechar')}>✕</button>
-        </header>
+        <h2 className="gang-opcoes__titulo"><GanguesIcone arte={icone('opcoes')} emoji="⚙" />{t('games.gangues.opcoes.titulo')}</h2>
 
-        {/* ── SOM ── */}
-        <section className="gang-opcoes__secao">
-          <h3>{t('games.gangues.opcoes.som')}</h3>
-          <div className="gang-opcoes__linha">
-            <span>{t('games.gangues.opcoes.efeitos')}</span>
-            <button type="button" role="switch" aria-checked={somLigado} className={`gang-opcoes__switch${somLigado ? ' is-on' : ''}`} onClick={alternarSom}>
-              <i aria-hidden="true" />{t(somLigado ? 'games.gangues.opcoes.ligado' : 'games.gangues.opcoes.desligado')}
+        <div className="gang-opcoes__corpo">
+          <section className="gang-opcoes__secao">
+            <h3>{t('games.gangues.opcoes.som')}</h3>
+            <Liga t={t} ligado={somLigado} onClick={alternarSom}>{t('games.gangues.opcoes.efeitos')}</Liga>
+            <Faixa rotulo={t('games.gangues.opcoes.volume')} valor={volume} disabled={!somLigado} onChange={mudarVolume} onPointerUp={() => sfx.select?.()} />
+            <p className="gang-opcoes__nota">{t('games.gangues.opcoes.sem_trilha')}</p>
+            <button type="button" className="gk-botao gang-opcoes__switch" onClick={() => (radioNoAr ? radio.alternar() : radio.ligar('gangues'))}>
+              <span className="gang-opcoes__radio">{t('games.gangues.opcoes.radio')}{radioNoAr && <small>{radio.faixaAtual.titulo}</small>}</span>
+              <small>{radio.tocando ? `⏸ ${t('games.gangues.opcoes.pausar_radio')}` : `▶ ${t('games.gangues.opcoes.ligar_radio')}`}</small>
             </button>
-          </div>
-          <label className={`gang-opcoes__linha${somLigado ? '' : ' is-off'}`}>
-            <span>{t('games.gangues.opcoes.volume')} · {Math.round(volume * 100)}%</span>
-            <input type="range" min="0" max="1" step="0.05" value={volume} disabled={!somLigado} onChange={e => mudarVolume(Number(e.target.value))} onPointerUp={() => sfx.select?.()} />
-          </label>
+            <Faixa rotulo={t('games.gangues.opcoes.volume_radio')} valor={radio.volume} onChange={radio.setVolume} />
+          </section>
 
-          <div className="gang-opcoes__radio">
-            <p>{t('games.gangues.opcoes.sem_trilha')}</p>
-            <div className="gang-opcoes__linha">
-              <span>{radioNoAr ? radio.faixaAtual.titulo : t('games.gangues.opcoes.radio')}</span>
-              <button type="button" className="gang-opcoes__btn" onClick={() => (radioNoAr ? radio.alternar() : radio.ligar('gangues'))}>
-                {radio.tocando ? `⏸ ${t('games.gangues.opcoes.pausar_radio')}` : `▶ ${t('games.gangues.opcoes.ligar_radio')}`}
-              </button>
+          <section className="gang-opcoes__secao">
+            <h3>{t('games.gangues.opcoes.jogo')}</h3>
+            <span className="gang-opcoes__rotulo">{t('games.gangues.opcoes.idioma')}</span>
+            <div className="gang-opcoes__idiomas">
+              {['pt', 'en', 'es'].map(l => <button key={l} type="button" aria-pressed={locale === l} className={`gk-botao${locale === l ? ' is-ativo' : ''}`} onClick={() => changeLocale(l)}>{l.toUpperCase()}</button>)}
             </div>
-            <label className="gang-opcoes__linha">
-              <span>{t('games.gangues.opcoes.volume_radio')} · {Math.round(radio.volume * 100)}%</span>
-              <input type="range" min="0" max="1" step="0.05" value={radio.volume} onChange={e => radio.setVolume(Number(e.target.value))} />
-            </label>
-          </div>
-        </section>
+            <Liga t={t} ligado={!dicasOff} onClick={() => { desligarDicas(!dicasOff); setDicasOff(!dicasOff) }}>{t('games.gangues.opcoes.dicas')}</Liga>
+          </section>
 
-        {/* ── JOGO ── */}
-        <section className="gang-opcoes__secao">
-          <h3>{t('games.gangues.opcoes.jogo')}</h3>
-          <div className="gang-opcoes__linha">
-            <span>{t('games.gangues.opcoes.idioma')}</span>
-            <span className="gang-opcoes__idiomas">
-              {['pt', 'en', 'es'].map(l => <button key={l} type="button" aria-pressed={locale === l} className={`gang-opcoes__switch${locale === l ? ' is-on' : ''}`} onClick={() => changeLocale(l)}>{l.toUpperCase()}</button>)}
-            </span>
-          </div>
-          <div className="gang-opcoes__linha">
-            <span>{t('games.gangues.opcoes.dicas')}</span>
-            <button type="button" role="switch" aria-checked={!dicasOff} className={`gang-opcoes__switch${!dicasOff ? ' is-on' : ''}`} onClick={() => { desligarDicas(!dicasOff); setDicasOff(!dicasOff) }}>
-              <i aria-hidden="true" />{t(!dicasOff ? 'games.gangues.opcoes.ligado' : 'games.gangues.opcoes.desligado')}
-            </button>
-          </div>
-        </section>
+          <section className="gang-opcoes__secao">
+            <h3>{t('games.gangues.opcoes.controles')}</h3>
+            <p className="gang-opcoes__detectado">{t('games.gangues.controle.opcao')}<b>{t(`games.gangues.controle.${modo}`)}</b></p>
+            <p className="gang-opcoes__nota">{t(pc ? 'games.gangues.opcoes.aviso_pc' : 'games.gangues.opcoes.aviso_toque')}</p>
+            <ul className="gang-opcoes__teclas">
+              {TECLAS.map(([acao, teclas, liga, outras]) => (
+                <li key={acao}>
+                  <span>{t(`games.gangues.opcoes.teclas.${acao}`)}</span>
+                  <span className="gang-opcoes__keys">
+                    {teclas.map(k => <Tecla key={k} k={k} t={t} />)}
+                    {liga && <small>{t(`games.gangues.opcoes.${liga}`)}</small>}
+                    {(outras || []).map(k => <Tecla key={k} k={k} t={t} />)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
 
-        {/* ── CONTROLES ── */}
-        <section className="gang-opcoes__secao">
-          <h3>{t('games.gangues.opcoes.controles')}</h3>
-          <div className="gang-opcoes__linha">
-            <span>{t('games.gangues.controle.opcao')}</span>
-            <b className="gang-opcoes__detectado">{t(`games.gangues.controle.${modo}`)}</b>
-          </div>
-          <p className={`gang-opcoes__aviso${pc ? ' is-pc' : ''}`}>{t(pc ? 'games.gangues.opcoes.aviso_pc' : 'games.gangues.opcoes.aviso_toque')}</p>
-          <ul className="gang-opcoes__teclas">
-            {TECLAS.map(([acao, teclas, liga, outras]) => (
-              <li key={acao}>
-                <span className="gang-opcoes__acao">{t(`games.gangues.opcoes.teclas.${acao}`)}</span>
-                <span className="gang-opcoes__keys">
-                  {teclas.map(k => <kbd key={k}>{k === 'Espaço' ? t('games.gangues.opcoes.espaco') : k}</kbd>)}
-                  {liga && <em>{t(`games.gangues.opcoes.${liga}`)}</em>}
-                  {(outras || []).map(k => <kbd key={k}>{k === 'Espaço' ? t('games.gangues.opcoes.espaco') : k}</kbd>)}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <button type="button" className="gang-opcoes__fechar" onClick={onFechar}>{t('games.gangues.opcoes.fechar')}</button>
+        <button type="button" className="gk-botao gang-opcoes__fechar" onClick={onFechar}>{t('games.gangues.opcoes.fechar')}</button>
       </div>
     </div>,
     document.body,

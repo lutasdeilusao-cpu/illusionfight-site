@@ -78,6 +78,8 @@ export default function GanguesRoute() {
   // escolher modo de jogo e território de novo.
   const faseAntesCreate = useRef('lobby')
   const navegar = (destino) => {
+    // 'titulo' = sair pro começo do jogo (o Voltar nunca joga o jogador pra fora do jogo)
+    if (destino === 'titulo') { setTitulo(true); return }
     if (destino === 'album') faseAntesAlbum.current = fase
     if (destino === 'create') faseAntesCreate.current = fase
     setFase(destino)
@@ -357,7 +359,7 @@ export default function GanguesRoute() {
     <div className={`gang-page ${fase === 'lobby' ? 'gang-page--lobby' : ''}`}>
       <GuestNotice />
       {i18nReady && <GanguesTrofeus />}
-      {fase === 'save-select' && <GanguesSaveSelect onNavigate={setFase} />}
+      {fase === 'save-select' && <GanguesSaveSelect onNavigate={navegar} />}
       {fase === 'lobby' && <GanguesLobby onNavigate={navegar} />}
       {fase === 'create' && (
         <GanguesCreate

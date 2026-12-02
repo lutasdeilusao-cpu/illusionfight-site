@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { useLanguage } from '../../../../context/LanguageContext'
 import { useAuth } from '../../../../context/AuthContext'
-import { useNavigate } from 'react-router-dom'
 import GanguesNaming from './GanguesNaming'
 import { sfx } from '../../../../lib/sfx'
 import { useGanguesStore } from '../store/useGanguesStore'
@@ -16,7 +15,6 @@ import logoEn from '../assets/logos/logo-en.png'
 import logoEs from '../assets/logos/logo-es.png'
 import GanguesRetratoImg from '../components/GanguesRetratoImg'
 import GanguesIcone from '../components/GanguesIcone'
-import iconeOpcoes from '../assets/ui/icone-opcoes.webp'
 import iconeMapa from '../assets/ui/icone-mapa.webp'
 import iconeGangue from '../assets/ui/icone-gangue.webp'
 import iconeCaderno from '../assets/ui/icone-caderno.webp'
@@ -41,20 +39,15 @@ function lutadoresComPoderPraEquipar(party) {
 }
 import '../styles/tela-kit.css'
 import './GanguesLobby.css'
-import GanguesOpcoes from '../components/GanguesOpcoes'
-import useGanguesTeclado from '../hooks/useGanguesTeclado'
 import './GanguesProgressionFlow.css'
 
 const PATH_MARKS = { atacante: 'A', defensor: 'D', mistico: 'M' }
 
 export default function GanguesLobby({ onNavigate }) {
   const { t, locale } = useLanguage()
-  const navigate = useNavigate()
   const { user, perfil } = useAuth()
   const store = useGanguesStore()
   // Opções (som, Rádio Nina, controles) — tecla O abre.
-  const [opcoes, setOpcoes] = useState(false)
-  useGanguesTeclado({ o: () => setOpcoes(true) }, !opcoes)
   const [loading, setLoading] = useState(Boolean(user))
   const [avisoParty, setAvisoParty] = useState('')
   const [avisoPoderes, setAvisoPoderes] = useState(null) // { nomes } — poderes por equipar
@@ -153,21 +146,17 @@ export default function GanguesLobby({ onNavigate }) {
 
   // Primeira coisa ao entrar: batizar a gangue. `onSair` leva pro mesmo
   // destino do Voltar do lobby (seletor de saves ou catálogo, se convidado).
-  if (!store.gangName) return <GanguesNaming onDone={() => {}} onSair={() => store._saveId ? onNavigate('save-select') : navigate('/games')} />
+  if (!store.gangName) return <GanguesNaming onDone={() => {}} onSair={() => store._saveId ? onNavigate('save-select') : onNavigate('titulo')} />
   if (renomeando) return <GanguesNaming modoEdicao onDone={() => setRenomeando(false)} />
 
-  const sair = () => store._saveId ? onNavigate('save-select') : navigate('/games')
+  const sair = () => store._saveId ? onNavigate('save-select') : onNavigate('titulo')
 
   return (
     <main className={`gang-tela gang-lobby-tela${roster.length === 0 ? ' gang-lobby-tela--vazio' : ''}`}>
       {/* Voltar sempre no topo: com conta volta pro seletor de gangues, convidado sai pro catálogo. */}
       <header className="gang-tela__topo">
         <button type="button" className="gk-botao gang-tela__voltar" onClick={sair}>{t('games.gangues.btn_voltar')}</button>
-        <button type="button" className="gk-botao gang-tela__chip" onClick={() => { sfx.select?.(); setOpcoes(true) }}>
-          <GanguesIcone arte={iconeOpcoes} emoji="⚙" />{t('games.gangues.opcoes.titulo')}
-        </button>
       </header>
-      {opcoes && <GanguesOpcoes t={t} onFechar={() => setOpcoes(false)} />}
 
       {/* Convite só com o elenco VAZIO. Com 1 ficha o jogador continua na
           lista (pode excluir até a última sem ser empurrado pra criação). */}
