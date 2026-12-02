@@ -9,9 +9,13 @@
 import { useEffect, useState } from 'react'
 import { progressoNaPista } from '../engine/ganguesLinhaDoTempo.js'
 import { fighterName } from '../engine/ganguesCombatPresentation.js'
+import { getGanguesPortraitByTemplateId } from '../data/ganguesPortraits.js'
+import { getGanguesEnemyPortraitById } from '../data/ganguesEnemyPortraits.js'
+import GanguesRetratoImg from './GanguesRetratoImg'
 import './GanguesPistaTempo.css'
 
 const MAX_RAIAS = 6
+const foto = c => (c.side === 'player' ? getGanguesPortraitByTemplateId(c.character_template_id) : getGanguesEnemyPortraitById(c.id))
 
 export default function GanguesPistaTempo({ t, tempo, combatants, vezKey }) {
   // Na montagem todo mundo nasce na largada e só depois corre pra posição
@@ -40,7 +44,7 @@ export default function GanguesPistaTempo({ t, tempo, combatants, vezKey }) {
             style={{ '--p': largou ? (prog[c.key] || 0) : 0 }}
             title={nome}
           >
-            {(nome || '?')[0]}
+            <GanguesRetratoImg src={foto(c)} fallback={(nome || '?')[0]} />
             {/* Pique sorteado das peças nesta luta ("hoje o tênis tá
                 ligeiro"). Só aparece se a peça somou algo. */}
             {c.equipPique > 0 && <i className="gang-pista__pique">+{c.equipPique}</i>}

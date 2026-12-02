@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { getGanguesProgression, ganguesXpMaxForSheet } from '../data/ganguesLoadout.js'
 import { fighterName } from '../engine/ganguesCombatPresentation.js'
@@ -34,11 +34,13 @@ function KoAvatar({ retrato }) {
 // estado e são exclusivos entre si.
 export default function GanguesCombatOverlays({
   t, aviso, danoCena, koCena, dispararProximoKo, machine, modoMultidaoAtivo,
-  fichaAberta, setFichaAberta, falaFinal, result, showResultBtn,
-  openBattleReport, enemy, velocidade = 1,
+  fichaAberta, setFichaAberta, falaFinal, showResultBtn,
+  openBattleReport, velocidade = 1,
 }) {
+  // Acabou a luta (e o último KO já passou): vai direto pro relatório.
+  useEffect(() => { if (showResultBtn && !koCena) openBattleReport() }, [showResultBtn, koCena]) // eslint-disable-line react-hooks/exhaustive-deps
   // Teclado (Steam): o aviso por cima da luta passa com Enter/Espaço; Esc fecha a ficha.
-  const passar = () => { if (koCena) dispararProximoKo(); else if (showResultBtn) openBattleReport(); else return false }
+  const passar = () => { if (koCena) dispararProximoKo(); else return false }
   useGanguesTeclado({
     enter: passar, espaco: passar,
     escape: () => { if (fichaAberta) setFichaAberta(null); else return passar() },
@@ -164,44 +166,6 @@ export default function GanguesCombatOverlays({
               )}
               <p className="gang-fala-final-texto">“{falaFinal.texto}”</p>
             </motion.div>
-          </motion.div>
-        )}
-        {result && !falaFinal && (
-          <motion.div className="gang-match-result" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-            <div className="gang-match-result-bg" />
-            <div className="gang-match-result-content">
-              <motion.div
-                className={`gang-match-result-icon gang-match-result-icon--${result === 'victory' ? 'win' : 'lose'}`}
-                initial={{ scale: 0, rotate: -15 }} animate={{ scale: 1, rotate: 0 }}
-                transition={{ type: 'spring', stiffness: 220, damping: 14, delay: 0.1 }}
-              >
-                {result === 'victory' ? '🏆' : '💀'}
-              </motion.div>
-              <motion.h1
-                className={`gang-match-result-title gang-match-result-title--${result === 'victory' ? 'win' : 'lose'}`}
-                initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, duration: 0.35 }}
-              >
-                {t(`games.gangues.${result === 'victory' ? 'vitoria' : 'derrota'}`)}
-              </motion.h1>
-              {result === 'victory' ? (
-                <motion.p className="gang-match-result-sub" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 }}
-                  dangerouslySetInnerHTML={{ __html: t('games.gangues.vitoria_sub', { name: fighterName(t, enemy && { ...enemy, side: 'enemy' }) }) }} />
-              ) : (
-                <motion.p className="gang-match-result-sub" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 }}>
-                  {t('games.gangues.derrota_sub')}
-                </motion.p>
-              )}
-              {showResultBtn && (
-                <motion.button
-                  className="gang-match-result-btn" onClick={openBattleReport}
-                  initial={{ scale: 0, y: 20 }} animate={{ scale: 1, y: 0 }}
-                  transition={{ type: 'spring', stiffness: 250, damping: 15 }}
-                  whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
-                >
-                  {t('games.gangues.btn_proximo')}
-                </motion.button>
-              )}
-            </div>
           </motion.div>
         )}
       </AnimatePresence>

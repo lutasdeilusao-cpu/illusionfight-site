@@ -38,7 +38,7 @@ UI é mobile-first (colunas 420px). Viewport `432x768`, `deviceScaleFactor 2.5` 
 - Para **gravação**, NÃO pré-semear tutoriais/diálogos se quiser mostrar a experiência real.
 
 ## Fluxo (state machine `fase`, URL não muda)
-loading → [pergunta controle] → naming (`#gang-nome-input`, `.gang-naming-spray`) → lobby (`.gang-onboarding-spray`) → create (recrutar 2: card central → `.gang-sheet-modal__select` → `.gang-sheet-modal__close` → `.gang-recruit__arrow--right` → … → `.gang-recruit__confirm`; sugerido Trinca+Fenda) → modes (`.gang-modes-dif-btn--facil`, `.gang-modes-card--historia`) → story (`button.gang-world__region-label` "A Pista" → "Sim, bora") → territorio (cena) → TretaVS (`.gang-cena-btn--go`) → combat → victory (`.gang-match-result-btn`, `.gang-progression-prompt__confirm`, `.gang-report-primary`).
+loading → [pergunta controle] → naming (`#gang-nome-input`, `.gang-naming-spray`) → lobby (`.gang-lobby-convite__entrar`) → create (recrutar 2: card central → `.gang-sheet-modal__select` → `.gang-sheet-modal__close` → `.gang-recruit__arrow--right` → … → `.gang-recruit__confirm`; sugerido Trinca+Fenda) → modes (`.gang-modes-dif-btn--facil`, `.gang-modes-card--historia`) → story (`button.gang-world__region-label` "A Pista" → "Sim, bora") → territorio (cena) → TretaVS (`.gang-cena-btn--go`) → combat → victory (`.gang-match-result-btn`, `.gang-progression-prompt__confirm`, `.gang-report-primary`).
 Diálogos: `.gang-dlg-skip` / Esc; tips: `.gang-tip-overlay .gang-dlg-skip`.
 
 ## Controles

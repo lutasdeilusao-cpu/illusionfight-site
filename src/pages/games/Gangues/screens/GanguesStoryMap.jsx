@@ -4,10 +4,11 @@ import { useLanguage } from '../../../../context/LanguageContext'
 import { useGanguesStore } from '../store/useGanguesStore'
 import { sfx } from '../../../../lib/sfx'
 import { GANGUES_TERRITORIOS, estadoTerritorio, progressoTerritorio, totalNos } from '../data/ganguesTerritorios.js'
-import GanguesVoltarBtn from '../components/GanguesVoltarBtn'
+import GanguesIcone from '../components/GanguesIcone'
+import iconeGangue from '../assets/ui/icone-gangue.webp'
 import useGanguesTeclado from '../hooks/useGanguesTeclado'
 import mapaArte from '../assets/backgrounds/mapa-marelia.webp'
-import '../styles/parede.css' // .gang-brickwall-bg (o resto do CSS base vem do Gangues.css, importado pelo GanguesRoute)
+import '../styles/tela-kit.css'
 import './GanguesWorldMap.css'
 
 /* Mapa de Marelia — ilustração em pixel art com as regiões do SVG por cima
@@ -50,23 +51,21 @@ export default function GanguesStoryMap({ onNavigate, onVoltar }) {
   }
 
   return (
-    <main className="gang-world gang-brickwall-bg">
-      <header className="gang-world__top">
-        <GanguesVoltarBtn onClick={onVoltar || (() => onNavigate('modes'))} />
-        <span><b>{domainPct}%</b>{t('games.gangues.story.dominio')}</span>
-        <button className="gang-world__top-gang" onClick={() => { sfx.select?.(); onNavigate('lobby') }}>
-          👥 {t('games.gangues.story.gerenciar_gangue')}
+    <main className="gang-tela gang-world">
+      <header className="gang-tela__topo gang-world__top">
+        <button type="button" className="gk-botao gang-tela__voltar" onClick={onVoltar || (() => onNavigate('modes'))}>{t('games.gangues.btn_voltar')}</button>
+        <span className="gang-world__dominio"><b>{domainPct}%</b>{t('games.gangues.story.dominio')}</span>
+        <button type="button" className="gk-botao gang-tela__chip gang-world__top-gang" onClick={() => { sfx.select?.(); onNavigate('lobby') }}>
+          <GanguesIcone arte={iconeGangue} emoji="👥" />{t('games.gangues.story.gerenciar_gangue')}
         </button>
       </header>
 
-      <div className="gang-world__title">
-        <h1>{t('games.gangues.story.world_title')}</h1>
-        <p>{t('games.gangues.story.world_hint')}</p>
+      <div>
+        <h1 className="gang-tela__titulo">{t('games.gangues.story.world_title')}</h1>
+        <p className="gang-tela__sub">{t('games.gangues.story.world_hint')}</p>
       </div>
 
       <section className="gang-world__city" aria-label={t('games.gangues.story.titulo')}>
-        <div className="gang-world__sky" aria-hidden="true"><i /><i /><i /><i /><i /></div>
-
         <div className="gang-world__map" role="group" aria-label={t('games.gangues.story.titulo')}>
           <img className="gang-world__arte" src={mapaArte} alt="" aria-hidden="true" draggable="false" />
           <svg viewBox="0 0 100 150" className="gang-world__svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
@@ -104,12 +103,12 @@ export default function GanguesStoryMap({ onNavigate, onVoltar }) {
       </section>
       {perguntando && createPortal(
         <div className="gang-world__pergunta-bg" onClick={cancelar}>
-          <section className={`gang-world__intel gang-world__pergunta${bloqueadoNoFacil ? ' gang-world__intel--facil' : ''}`} onClick={e => e.stopPropagation()} role="dialog" aria-modal="true">
-            <span>{t('games.gangues.story.territorio_selecionado')}</span>
+          <section className={`gk-painel gang-world__pergunta${bloqueadoNoFacil ? ' gang-world__pergunta--facil' : ''}`} onClick={e => e.stopPropagation()} role="dialog" aria-modal="true">
+            <span className="gang-tela__rotulo">{t('games.gangues.story.territorio_selecionado')}</span>
             <h2>{t(`games.gangues.story.territorios.${active.id}.nome`)}</h2>
             <p>{bloqueadoNoFacil ? t('games.gangues.story.facil_ultimo') : t(`games.gangues.story.territorios.${active.id}.desc`)}</p>
             {!bloqueadoNoFacil && (
-              <div className="gang-world__intel-progress">
+              <div className="gang-world__progresso">
                 <progress max={totalNos(active)} value={Math.round(progressoTerritorio(active, progress) * totalNos(active))} />
                 <small>{Math.round(progressoTerritorio(active, progress) * totalNos(active))}/{totalNos(active)}</small>
               </div>
@@ -117,19 +116,19 @@ export default function GanguesStoryMap({ onNavigate, onVoltar }) {
             {activeState === 'trancado' ? (
               <>
                 <strong className="gang-world__pergunta-txt">{t('games.gangues.story.bloqueado_cta')}</strong>
-                <div className="gang-world__pergunta-acoes"><button type="button" className="is-nao" onClick={cancelar}>{t('games.gangues.story.pergunta_ok')}</button></div>
+                <div className="gang-world__pergunta-acoes"><button type="button" className="gk-botao is-nao" onClick={cancelar}>{t('games.gangues.story.pergunta_ok')}</button></div>
               </>
             ) : bloqueadoNoFacil ? (
               <div className="gang-world__pergunta-acoes">
-                <button type="button" className="is-nao" onClick={cancelar}>{t('games.gangues.story.pergunta_nao')}</button>
-                <button type="button" onClick={enter}>{t('games.gangues.story.facil_ultimo_cta')}</button>
+                <button type="button" className="gk-botao is-nao" onClick={cancelar}>{t('games.gangues.story.pergunta_nao')}</button>
+                <button type="button" className="gk-botao is-principal" onClick={enter}>{t('games.gangues.story.facil_ultimo_cta')}</button>
               </div>
             ) : (
               <>
                 <strong className="gang-world__pergunta-txt">{t('games.gangues.story.pergunta_entrar')}</strong>
                 <div className="gang-world__pergunta-acoes">
-                  <button type="button" className="is-nao" onClick={cancelar}>{t('games.gangues.story.pergunta_nao')}</button>
-                  <button type="button" onClick={enter}>{t('games.gangues.story.pergunta_sim')}</button>
+                  <button type="button" className="gk-botao is-nao" onClick={cancelar}>{t('games.gangues.story.pergunta_nao')}</button>
+                  <button type="button" className="gk-botao is-principal" onClick={enter}>{t('games.gangues.story.pergunta_sim')}</button>
                 </div>
               </>
             )}

@@ -25,7 +25,7 @@
 /* Telas que já existiam passam a usar o mesmo kit: cartões das conversas,
    lojas, descanso, banca, ferreiro, bolsa, ficha, escalação, opções e o
    resultado da luta. */
-.gang-cena-enc, .gang-cena-ficha-scroll, .gang-esc, .gang-opcoes__card, .gang-fala-final-card, .gang-match-result-content, .gang-ficha-modal-card, .gang-dlg-bubble, .gang-tip-card {
+.gang-cena-enc, .gang-cena-ficha-scroll, .gang-esc, .gang-opcoes__card, .gang-fala-final-card, .gang-ficha-modal-card, .gang-dlg-bubble, .gdlg-bubble, .gang-tip-card {
   border: 26px solid transparent !important;
   border-image: url('../assets/ui/painel.webp') 62 fill / 26px stretch !important;
   background: none !important;
@@ -38,7 +38,7 @@
 .gang-cena-ficha-scroll { padding: 0 4px 4px; }
 .gang-cena-ficha-nav { margin: 0 -4px 10px; }
 .gang-esc, .gang-opcoes__card { padding: 4px 2px; }
-.gang-cena-btn, .gdlg-btn, .gang-report-primary, .gang-report-secondary, .gang-esc__fechar, .gang-match-result-btn, .gang-dlg-next, .gang-tip-next, .gang-dlg-skip {
+.gang-cena-btn, .gdlg-btn, .gang-report-primary, .gang-report-secondary, .gang-esc__fechar, .gang-dlg-next, .gang-tip-next, .gang-dlg-skip, .gang-vs-bar-back {
   border: 12px solid transparent !important;
   border-image: url('../assets/ui/botao.webp') 22 fill / 12px stretch !important;
   background: none !important;
@@ -47,7 +47,7 @@
   color: var(--gang-branco) !important;
   min-height: 52px;
 }
-.gang-cena-btn--go, .gdlg-btn--go, .gang-report-primary, .gang-esc__fechar, .gang-match-result-btn, .gang-dlg-next, .gang-tip-next { border-image-source: url('../assets/ui/botao-foco.webp') !important; color: var(--if-amber) !important; }
+.gang-cena-btn--go, .gdlg-btn--go, .gang-report-primary, .gang-esc__fechar, .gang-dlg-next, .gang-tip-next { border-image-source: url('../assets/ui/botao-foco.webp') !important; color: var(--if-amber) !important; }
 .gdlg-btn--treta { color: #ffb3b3 !important; }
 .gdlg-btn--link { border-image: none !important; border-color: transparent !important; min-height: 34px; color: var(--terr-cor) !important; }
 @media (hover: hover) { .gang-cena-btn:hover:not(:disabled), .gdlg-btn:hover:not(:disabled), .gang-report-secondary:hover { border-image-source: url('../assets/ui/botao-foco.webp') !important; color: var(--if-amber) !important; } }
@@ -56,3 +56,7 @@ html.gang-teclado .gang-cena-btn:focus, html.gang-teclado .gdlg-btn:focus, html.
 
 .gang-dlg-bubble-tail { display: none !important; }
 .gang-dlg-next, .gang-tip-next, .gang-dlg-skip { min-height: 44px; }
+/* botão de fugir da luta: o do kit, menor e com o texto em vermelho */
+.gang-vs-bar-back { border-width: 9px !important; border-image-width: 9px !important; padding: 2px 6px !important; color: var(--gang-vermelho-550) !important; font: 800 10px var(--font-mono) !important; letter-spacing: .08em; }
+.gdlg-bubble { padding: 30px 6px 6px !important; }
+.gdlg-bubble-tail { display: none; }

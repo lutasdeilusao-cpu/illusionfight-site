@@ -13,7 +13,6 @@ import useGanguesBattleOutcome from '../hooks/useGanguesBattleOutcome.js'
 import useGanguesCombatLog from '../hooks/useGanguesCombatLog.js'
 import useGanguesDanoAoVivo from '../hooks/useGanguesDanoAoVivo.js'
 import { fighterName } from '../engine/ganguesCombatPresentation.js'
-import { getGanguesPortraitByTemplateId } from '../data/ganguesPortraits.js'
 import { precarregarAnimacaoCombate } from '../data/ganguesCombatAnimations.js'
 import { getEquippedActiveGanguesSpecials } from '../engine/ganguesSpecialEffects.js'
 import { GANGUES_ITENS_LISTA, GANGUES_TIPOS_USO_COMBATE, getGanguesItem } from '../data/ganguesItens.js'
@@ -51,8 +50,6 @@ export default function GanguesCombat({ onNavigate, onSairConfirmado }) {
   // sai da luta e volta pro lobby.
   const [pedindoSair, setPedindoSair] = useState(false)
   const [log, setLog] = useState([])
-  const [trashOptions, setTrashOptions] = useState([])
-  const [trashAberto, setTrashAberto] = useState(false)
   const [fichaAberta, setFichaAberta] = useState(null) // combatant ou null — popup de status completo
   const logEndRef = useRef(null)
   // Barra do automático: fica logo ACIMA do roster inimigo, sem tampar PV de
@@ -108,7 +105,9 @@ export default function GanguesCombat({ onNavigate, onSairConfirmado }) {
   const { velocidade, ciclarVelocidade } = useGanguesVelocidadeAuto()
   const velocidadeEfetiva = modoAutoOn ? velocidade : 1
 
-  const machine = useGanguesTurnMachine({ playerTeam: store.match.playerTeam, enemyTeam: store.match.enemyTeam, onFinish: finish, pausado: modoMultidaoAtivoPreMachine || perguntaMultidaoAtiva, enemyDelay: 2200 / velocidadeEfetiva })
+  // Dica do Nego Véio aberta (1º aliado caído): a luta espera o jogador ler.
+  const [dicaKoAberta, setDicaKoAberta] = useState(false)
+  const machine = useGanguesTurnMachine({ playerTeam: store.match.playerTeam, enemyTeam: store.match.enemyTeam, onFinish: finish, pausado: modoMultidaoAtivoPreMachine || perguntaMultidaoAtiva || dicaKoAberta, enemyDelay: 2200 / velocidadeEfetiva })
 
   // Pré-carrega a animação (sprite + sons) de cada personagem do time assim
   // que a luta começa. O cache é do módulo (ganguesCombatAnimations.js): só
@@ -170,14 +169,6 @@ export default function GanguesCombat({ onNavigate, onSairConfirmado }) {
     }
   }, [enemies, selectedTarget, modoMultidaoAtivo])
 
-  useEffect(() => {
-    const pool = t('games.gangues.trash_talk_player')
-    if (Array.isArray(pool) && pool.length >= 3) {
-      const shuffled = [...pool].sort(() => Math.random() - 0.5)
-      setTrashOptions(shuffled.slice(0, 3))
-    }
-  }, [machine.round, estadoMultidao?.round, t])
-
   useGanguesCombatLog({
     modoMultidaoAtivo, machine, t, eventosBrutosRef, setLog,
     dispararCriticoFx: fx.dispararCriticoFx, soltarDmgPop: fx.soltarDmgPop,
@@ -186,12 +177,6 @@ export default function GanguesCombat({ onNavigate, onSairConfirmado }) {
   })
 
   useEffect(() => { logEndRef.current?.scrollIntoView({ behavior: 'smooth' }) }, [log])
-
-  const sendPlayerTrash = (phrase) => {
-    sfx.click()
-    setLog(prev => [...prev, { id: `player-trash-${Date.now()}`, kind: 'trash', side: 'player', sender: players[0]?.sheet_name, senderRetrato: getGanguesPortraitByTemplateId(players[0]?.character_template_id), text: phrase }])
-    setTrashAberto(false)
-  }
 
   // Aceita specialId explícito (a bolinha de ação chama isso direto ao
   // escolher um golpe na lista, sem precisar de um botão ATACAR separado
@@ -349,9 +334,9 @@ export default function GanguesCombat({ onNavigate, onSairConfirmado }) {
         t={t} aviso={aviso} danoCena={fx.danoCena} koCena={fx.koCena}
         dispararProximoKo={fx.dispararProximoKo} machine={machine} modoMultidaoAtivo={modoMultidaoAtivo}
         fichaAberta={fichaAberta} setFichaAberta={setFichaAberta}
-        falaFinal={falaFinal} result={result} showResultBtn={showResultBtn}
+        falaFinal={falaFinal} showResultBtn={showResultBtn}
         openBattleReport={abrirRelatorio}
-        enemy={store.match.enemy} velocidade={velocidadeEfetiva}
+        velocidade={velocidadeEfetiva}
       />
 
       <div className={`gang-combat-fx${fx.critShake ? ' gang-combat-fx--shake' : ''}${fx.hitNudge ? ' gang-combat-fx--nudge' : ''}`}>
@@ -360,7 +345,6 @@ export default function GanguesCombat({ onNavigate, onSairConfirmado }) {
         estadoMultidao={estadoMultidao} result={result} revelandoRodada={revelandoRodada}
         multidaoDisponivel={multidaoDisponivel} modoMultidaoOn={modoMultidaoOn} alternarMultidao={alternarMultidao} podeLigar={podeLigar}
         multidaoBlinkVisto={multidaoBlinkVisto}
-        trashOptions={trashOptions} trashAberto={trashAberto} setTrashAberto={setTrashAberto} sendPlayerTrash={sendPlayerTrash}
       />
 
       {/* Na Multidão a pista de velocidade não vale: a rodada inteira sai de uma vez. */}
@@ -407,7 +391,7 @@ export default function GanguesCombat({ onNavigate, onSairConfirmado }) {
       )}
 
       {!modoMultidaoAtivo && !perguntaMultidaoAtiva && machine.phase === 'player' && !result && <GanguesCombatTutorial />}
-      <GanguesKoTutorial koSide={fx.koCena?.side} />
+      <GanguesKoTutorial koSide={fx.koCena?.side} onAberta={setDicaKoAberta} />
 
       {!modoMultidaoAtivo && !perguntaMultidaoAtiva && machine.phase === 'player' && !result && (
         <GanguesActionOrb

@@ -1,273 +1,57 @@
 /* ══════════════════════════════════════════════════════════════
-   MODO HISTÓRIA — o mapa de Marelia
-   Esqueleto visual. O Isaias vai trocar o fundo por arte de verdade,
-   pôr os retratos dos chefes e mexer nas animações. A estrutura de
-   estados (trancado / aberto / dominado) e o layout ficam.
+   MODO HISTÓRIA — dentro de um território (GanguesTerritorio, no kit
+   novo: base em styles/tela-kit.css).
    ══════════════════════════════════════════════════════════════ */
-
-.gang-story {
-  align-self: stretch;
-  width: 100%;
-  max-height: 100%;
-  overflow-y: auto;
-  overflow-x: hidden;
-  /* .gang-page já reserva o espaço da tira de guest/rádio no topo — aqui só
-     falta a respiração normal do header. */
-  padding: 20px 14px 44px;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-}
-.gang-story::-webkit-scrollbar { display: none; }
-
-/* ── Entrada no lobby — o destaque do lobby, jeito principal de jogar ── */
-
-/* ── Batalha avulsa: ação secundária no lobby ── */
-
-/* ── Cabeçalho ── */
-.gang-story-head {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 12px; margin-bottom: 14px;
-}
-
-/* ── O mapa ── */
-
-/* SVG dos distritos da cidade — placeholder pra arte de mapa depois */
-@keyframes gang-story-regiao-pulso {
-  0%, 100% { fill: color-mix(in srgb, var(--terr-cor) 20%, #0b1015); }
-  50% { fill: color-mix(in srgb, var(--terr-cor) 34%, #0b1015); }
-}
-@keyframes gang-story-farol {
-  0%, 100% { opacity: 0.4; r: 1.2; }
-  50% { opacity: 1; r: 1.9; }
-}
-
-/* grade de quarteirões */
-
-/* névoa sobre o mapa — dá o clima e esconde o que não foi explorado */
-@keyframes gang-story-fog {
-  from { transform: translate3d(-3%, -2%, 0); }
-  to { transform: translate3d(4%, 3%, 0) scale(1.08); }
-}
-
-/* ── Rótulo da região sobre o mapa ── */
-
-/* estados */
-@keyframes gang-story-terr-pulso {
-  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--terr-cor) 45%, transparent); }
-  50% { box-shadow: 0 0 14px 3px color-mix(in srgb, var(--terr-cor) 30%, transparent); }
-}
 
 /* ══ Dentro de um território ══ */
 .gang-story-terr-view { --terr-cor: var(--if-teal); }
-.gang-story-terr-hero {
-  position: relative; margin-bottom: 18px; padding: 18px 16px;
-  border: 1px solid color-mix(in srgb, var(--terr-cor) 55%, transparent);
-  border-left: 4px solid var(--terr-cor);
-  background: linear-gradient(120deg, color-mix(in srgb, var(--terr-cor) 14%, var(--if-panel-flat)), var(--bg-primary));
-  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
-}
-.gang-story-terr-titulo {
-  margin: 0.3rem 0 0;
-  font-family: var(--font-display); font-weight: 800;
-  font-size: clamp(1.8rem, calc(9 * var(--app-vw) / 100), 2.3rem);
-  line-height: 1; color: var(--gang-branco);
-  text-shadow: 0 0 26px color-mix(in srgb, var(--terr-cor) 40%, transparent);
-}
-.gang-story-terr-desc {
-  margin: 0.6rem 0 0; max-width: 44ch;
-  color: #b9c4cc; font-size: 0.84rem; line-height: 1.55;
-}
-.gang-story-terr-dominado {
-  display: inline-flex; margin-top: 0.7rem;
-  padding: 3px 9px; font: 800 0.62rem var(--font-mono); letter-spacing: 0.1em;
-  color: var(--gang-noite-900); background: var(--terr-cor);
-  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 0 100%);
-}
+.gang-story-terr-hero { padding: 2px 4px 4px; }
+.gang-story-terr-titulo { margin: 4px 0 0; font: 800 1.7rem/1.05 var(--font-display); letter-spacing: .05em; text-transform: uppercase; color: var(--gang-branco); }
+.gang-story-terr-desc { margin: 6px 0 0; font: 500 .78rem/1.5 var(--font-body); color: var(--gang-creme); }
+.gang-story-terr-dominado { display: inline-flex; margin-top: 8px; padding: 3px 9px; border-radius: 4px; font: 800 .62rem var(--font-mono); letter-spacing: .1em; color: var(--gang-tinta); background: var(--terr-cor); }
 
-/* ── A trilha de pontos ── */
-.gang-story-trilha {
-  list-style: none; margin: 0 0 18px; padding: 20px 8px;
-  display: flex; flex-direction: column; gap: 8px;
-  border: 1px solid var(--if-hair); background: repeating-linear-gradient(130deg, var(--if-glass) 0 1px, transparent 1px 32px);
-}
-.gang-story-no { position: relative; width: 88%; padding-left: 22px; }
-.gang-story-no:nth-child(even) { align-self: flex-end; }
-.gang-story-no::before {
-  content: ''; position: absolute; left: 8px; top: 0; bottom: 0;
-  width: 2px; background: repeating-linear-gradient(180deg, color-mix(in srgb, var(--terr-cor) 45%, transparent) 0 6px, transparent 6px 12px);
-}
-.gang-story-no:first-child::before { top: 50%; }
-.gang-story-no:last-child::before { bottom: 50%; }
-
-.gang-story-no-btn {
-  display: flex; align-items: center; gap: 12px;
-  width: 100%; min-height: 68px; margin: 5px 0; padding: 11px 12px;
-  text-align: left; cursor: pointer;
-  border: 1px solid var(--if-hair-strong);
-  background: linear-gradient(105deg, color-mix(in srgb, var(--terr-cor) 7%, var(--if-panel-flat)), var(--bg-primary));
-  transition: border-color 0.18s, background 0.18s, transform 0.15s;
-  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 0 100%);
-}
+/* A trilha de pontos: lista de botões do kit na metade de baixo, ligados por uma linha. */
+.gang-story-trilha { list-style: none; margin: auto 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.gang-story-no { position: relative; }
+.gang-story-no:not(:last-child)::after { content: ''; position: absolute; left: 33px; bottom: -8px; width: 2px; height: 10px; background: color-mix(in srgb, var(--terr-cor) 60%, transparent); }
+.gang-story-no-btn { width: 100%; min-height: 64px; padding: 0 4px; display: flex; align-items: center; gap: 12px; text-align: left; }
 .gang-story-no-marca {
-  display: grid; place-items: center; flex-shrink: 0;
-  width: 30px; height: 30px;
-  font: 800 0.85rem var(--font-display);
-  border: 1px solid color-mix(in srgb, var(--terr-cor) 55%, transparent);
-  color: color-mix(in srgb, var(--terr-cor) 90%, var(--gang-branco));
-  background: color-mix(in srgb, var(--terr-cor) 12%, transparent);
-  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 0 100%);
+  flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%;
+  font: 800 .9rem var(--font-display); color: var(--gang-branco);
+  border: 2px solid var(--terr-cor); background: rgba(2, 5, 7, .6);
 }
-.gang-story-no-info { flex: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-.gang-story-no-info strong {
-  font-family: var(--font-display); font-weight: 700; font-size: 0.92rem;
-  letter-spacing: 0.02em; color: var(--text-primary);
-}
-.gang-story-no-info small { font: 600 0.68rem var(--font-mono); color: var(--text-secondary); }
-.gang-story-no-forca { letter-spacing: 0.1em; color: color-mix(in srgb, var(--terr-cor, var(--if-amber)) 70%, var(--gang-branco)); }
-.gang-story-no-vai {
-  flex-shrink: 0; font: 700 0.6rem var(--font-mono); letter-spacing: 0.08em;
-  text-transform: uppercase; color: color-mix(in srgb, var(--terr-cor) 92%, var(--gang-branco));
-}
-.gang-story-no-lock { flex-shrink: 0; font-size: 0.8rem; }
-.gang-story-no-hint {
-  margin: 6px 0 0; padding: 6px 10px; border: 1px solid var(--if-hair);
-  border-left: 3px solid var(--if-amber); background: var(--if-panel-flat);
-  color: var(--text-secondary); font: 600 0.62rem var(--font-mono); line-height: 1.4;
-}
+.gang-story-no-info { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.gang-story-no-info strong { font: 800 .9rem var(--font-display); letter-spacing: .03em; text-transform: uppercase; color: var(--gang-branco); }
+.gang-story-no-info small { font: 600 .64rem var(--font-mono); color: var(--gang-creme); }
+.gang-story-no-forca { letter-spacing: .1em; color: color-mix(in srgb, var(--terr-cor) 70%, var(--gang-branco)); }
+.gang-story-no-vai { flex: none; font: 800 .6rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--if-amber); }
+.gang-story-no-lock { flex: none; font-size: .85rem; }
+.gang-story-no-hint { margin: 4px 0 0; padding: 6px 10px; border-left: 3px solid var(--if-amber); background: rgba(2, 5, 7, .7); font: 600 .64rem/1.4 var(--font-mono); color: var(--gang-creme); }
+.gang-story-no--atual .gang-story-no-btn { border-image-source: url('../assets/ui/botao-foco.webp'); }
+.gang-story-no--dominado .gang-story-no-marca { color: var(--gang-tinta); background: var(--terr-cor); }
+.gang-story-no--dominado .gang-story-no-info strong { color: var(--gang-creme); }
+.gang-story-no--chefe .gang-story-no-marca { border-color: var(--if-amber); color: var(--if-amber); }
+.gang-story-no--trancado .gang-story-no-btn { opacity: .45; }
 
-.gang-story-no--atual .gang-story-no-btn {
-  border-color: color-mix(in srgb, var(--terr-cor) 60%, transparent);
-  background: color-mix(in srgb, var(--terr-cor) 8%, transparent);
-  box-shadow: 0 0 22px -8px color-mix(in srgb, var(--terr-cor) 60%, transparent);
-}
-.gang-story-no--atual .gang-story-no-btn:hover { transform: translateX(3px); }
-.gang-story-no--dominado .gang-story-no-marca {
-  color: var(--gang-noite-900); background: color-mix(in srgb, var(--terr-cor) 85%, var(--gang-branco));
-}
-.gang-story-no--dominado .gang-story-no-info strong { color: var(--text-secondary); }
-.gang-story-no--trancado .gang-story-no-btn { opacity: 0.42; cursor: not-allowed; }
-.gang-story-no--chefe .gang-story-no-marca {
-  border-color: var(--if-amber); color: var(--if-amber);
-  background: var(--if-amber-16);
-}
-.gang-story-no--chefe.gang-story-no--atual .gang-story-no-btn {
-  border-color: var(--if-amber-72);
-  box-shadow: 0 0 26px -6px rgba(255, 174, 50, 0.5);
-}
-
-/* ── Apresentação do desafiante (VS) ── */
+/* ── Apresentação do desafiante (VS): painel do kit na metade de baixo ── */
 .gang-story-vs {
-  position: fixed; inset: 0 var(--gang-gutter); z-index: 940;
-  display: grid; place-items: center; padding: 1.5rem; overscroll-behavior: none;
+  position: fixed; inset: 0 var(--gang-gutter); z-index: 940; overscroll-behavior: none;
+  display: flex; align-items: flex-end; justify-content: center; padding: 12px 10px max(16px, calc(env(safe-area-inset-bottom, 0px) + 12px));
 }
-.gang-story-vs-bg { position: absolute; inset: 0; background: rgba(2, 5, 8, 0.86); backdrop-filter: blur(7px); }
-.gang-story-vs-card {
-  --terr-cor: var(--if-teal);
-  position: relative; display: grid; justify-items: center; gap: 0.5rem;
-  width: 100%; max-width: 320px;
-  padding: 1.7rem 1.3rem 1.4rem; text-align: center;
-  border: 1px solid color-mix(in srgb, var(--terr-cor) 50%, transparent);
-  background: linear-gradient(160deg, var(--gang-noite-850), var(--gang-noite-950) 72%);
-  box-shadow: 0 0 46px -10px color-mix(in srgb, var(--terr-cor) 55%, transparent);
-  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
-}
-.gang-story-vs-card--chefe {
-  border-color: var(--if-amber-72);
-  box-shadow: 0 0 50px -8px rgba(255, 174, 50, 0.5);
-}
+.gang-story-vs-bg { position: absolute; inset: 0; background: rgba(2, 5, 7, .8); }
+.gang-story-vs-card { position: relative; width: 100%; max-width: 460px; display: grid; justify-items: center; gap: 6px; padding: 4px 2px 0; text-align: center; }
 .gang-story-vs-avatar {
-  display: grid; place-items: center;
-  width: 60px; height: 60px;
-  font: 800 1.6rem var(--font-display); color: var(--gang-branco);
-  border: 1px solid color-mix(in srgb, var(--terr-cor) 60%, transparent);
-  background: color-mix(in srgb, var(--terr-cor) 16%, transparent);
+  width: 72px; height: 72px; display: grid; place-items: center; border-radius: 50%;
+  font: 800 1.7rem var(--font-display); color: var(--gang-branco); border: 2px solid var(--terr-cor); background: rgba(2, 5, 7, .6);
 }
-.gang-story-vs-card--chefe .gang-story-vs-avatar { border-color: var(--if-amber); color: var(--gang-ouro-300); background: var(--if-amber-16); }
-.gang-story-vs-avatar--foto { padding: 0; overflow: hidden; border-radius: 50%; }
-.gang-story-vs-avatar--foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.gang-story-vs-tag {
-  padding: 0.14rem 0.5rem; font: 700 0.54rem var(--font-mono);
-  letter-spacing: 0.14em; text-transform: uppercase;
-  color: color-mix(in srgb, var(--terr-cor) 92%, var(--gang-branco));
-  border: 1px solid color-mix(in srgb, var(--terr-cor) 55%, transparent);
-}
-.gang-story-vs-card--chefe .gang-story-vs-tag { color: var(--gang-ouro-300); border-color: var(--if-amber-72); }
-.gang-story-vs-nome {
-  margin: 0.2rem 0 0; font: 800 1.3rem var(--font-display);
-  letter-spacing: 0.03em; color: var(--gang-branco);
-}
-.gang-story-vs-fala {
-  margin: 0.15rem 0 0; font-family: var(--font-body); font-size: 0.85rem;
-  font-style: italic; line-height: 1.5; color: var(--gang-gelo-350);
-}
-.gang-story-vs-stats {
-  display: flex; gap: 8px; margin-top: 0.4rem;
-  font: 700 0.62rem var(--font-mono); color: var(--text-secondary);
-}
-.gang-story-vs-stats i { font-style: normal; color: var(--if-cyan); margin-right: 2px; }
-.gang-story-vs-acoes { display: flex; gap: 8px; width: 100%; margin-top: 0.7rem; }
-.gang-story-vs-no, .gang-story-vs-yes {
-  flex: 1; min-height: 44px; padding: 0.6rem;
-  font: 800 0.72rem var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase;
-  cursor: pointer;
-  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
-}
-.gang-story-vs-no {
-  color: var(--gang-gelo-400); background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-}
-.gang-story-vs-yes {
-  color: var(--gang-noite-900); background: var(--terr-cor); border: 1px solid var(--terr-cor);
-}
-.gang-story-vs-card--chefe .gang-story-vs-yes { background: var(--if-amber); border-color: var(--if-amber); color: var(--gang-breu); }
-
-/* ── Saída — precisa de destaque de verdade, não uma linha discreta
-   perdida no fim da tela (pedido do Isaias, 14/09/2026: "os usuários são
-   complicados... tem que ser maior, tem que mostrar que existe uma
-   saída"). Ajuste no mesmo dia: o vermelho não aparecia direito por cima
-   do marrom avermelhado da parede de tijolo (cor de fundo perto demais
-   da cor do botão) e a fonte mono destoava do resto do redesign — fundo
-   sólido bem escuro (não mais um vermelho translúcido que deixa o tijolo
-   vazar por trás) garante contraste em qualquer parede, e o texto virou
-   'Permanent Marker' (a mesma fonte de rua do resto das telas novas). */
-.gang-lobby-quit {
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-  width: 100%; max-width: 360px; margin: 18px auto 0; min-height: 46px;
-  padding: 10px 22px;
-  font: 400 1.05rem/1 'Permanent Marker', cursive;
-  color: var(--gang-vermelho-400);
-  background: #170a08;
-  border: 2px solid var(--gang-vermelho-475);
-  cursor: pointer;
-  transition: color 0.2s, border-color 0.2s, background 0.2s;
-  box-shadow: 0 10px 24px -14px rgba(255, 77, 77, .6);
-  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 0 100%);
-}
-.gang-lobby-quit::before { content: '←'; font-size: 1rem; font-family: var(--font-mono); }
-.gang-lobby-quit:hover { color: var(--gang-branco); border-color: #ff8080; background: #240c0a; }
-
-/* ══ Confronto final contra o Alan — tela de canon ══ */
-.gang-report--final {
-  min-height: 100%;
-  display: flex; align-items: center; justify-content: center;
-  padding: 40px 20px;
-  background:
-    radial-gradient(70% 50% at 50% 15%, rgba(168, 85, 247, 0.14), transparent 70%),
-    linear-gradient(180deg, #0a0710, #05060a 75%);
-}
-.gang-final {
-  max-width: 40ch; text-align: center;
-  display: flex; flex-direction: column; align-items: center; gap: 14px;
-}
-.gang-final .gang-report-code { color: #c99bf5; }
-.gang-final-titulo {
-  margin: 4px 0 6px;
-  font: 800 clamp(1.6rem, calc(9 * var(--app-vw) / 100), 2.2rem)/1 var(--font-display);
-  letter-spacing: 0.04em; color: var(--gang-branco);
-  text-shadow: 0 0 26px rgba(168, 85, 247, 0.45);
-}
-.gang-final-par {
-  margin: 0; font-size: 0.92rem; line-height: 1.6; color: #c7cdd6;
-}
-.gang-final-par:last-of-type { color: var(--gang-branco); font-weight: 600; }
-.gang-report--final .gang-report-primary { margin-top: 12px; }
+.gang-story-vs-card--chefe .gang-story-vs-avatar { border-color: var(--if-amber); }
+.gang-story-vs-avatar--foto { overflow: hidden; }
+.gang-story-vs-avatar--foto img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.gang-story-vs-tag { font: 800 .58rem var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--if-amber); }
+.gang-story-vs-nome { margin: 0; font: 800 1.4rem var(--font-display); letter-spacing: .05em; text-transform: uppercase; color: var(--gang-branco); }
+.gang-story-vs-fala { margin: 0; font: italic 500 .82rem/1.5 var(--font-body); color: var(--gang-creme); }
+.gang-story-vs-stats { display: flex; gap: 10px; font: 700 .64rem var(--font-mono); color: var(--gang-creme); }
+.gang-story-vs-stats i { margin-right: 2px; font-style: normal; color: var(--if-amber); }
+.gang-story-vs-acoes { display: flex; gap: 8px; width: 100%; margin-top: 6px; }
+.gang-story-vs-no, .gang-story-vs-yes { flex: 1; min-height: 56px; font: 800 .76rem var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+.gang-story-vs-yes.gk-botao { border-image-source: url('../assets/ui/botao-foco.webp'); color: var(--if-amber); }

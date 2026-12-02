@@ -1,13 +1,11 @@
-import { AnimatePresence, motion } from 'framer-motion'
 import GanguesMultidaoTutorial from './GanguesMultidaoTutorial'
 
 // Barra superior do combate: botão de sair, rodada/vez, switch da Briga em
-// Multidão, e o toggle de provocação (trash talk do jogador).
+// Multidão.
 export default function GanguesCombatTopBar({
   t, onPedirSair, machine, modoMultidaoAtivo, estadoMultidao, result, revelandoRodada,
   multidaoDisponivel, modoMultidaoOn, alternarMultidao, podeLigar,
   multidaoBlinkVisto,
-  trashOptions, trashAberto, setTrashAberto, sendPlayerTrash,
 }) {
   return (
     <div className="gang-vs-bar">
@@ -36,20 +34,6 @@ export default function GanguesCombatTopBar({
         </button>
       )}
       {multidaoDisponivel && <GanguesMultidaoTutorial />}
-      {!modoMultidaoAtivo && machine.phase === 'player' && !result && trashOptions.length >= 3 && (
-        <div className="gang-trash-toggle-wrap">
-          <button type="button" className="gang-trash-toggle" onClick={() => setTrashAberto(v => !v)} aria-label={t('games.gangues.combat_specials.provocar')}>💬</button>
-          <AnimatePresence>
-            {trashAberto && (
-              <motion.div className="gang-trash-pop" initial={{ opacity: 0, y: -6, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -6, scale: 0.96 }}>
-                {trashOptions.map((phrase, i) => (
-                  <button key={phrase + i} className="gang-trash-pop-btn" onClick={() => sendPlayerTrash(phrase)}>{phrase}</button>
-                ))}
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-      )}
     </div>
   )
 }

@@ -37,8 +37,9 @@ export default function GanguesClubeResultado({ modo = 'derrota', entrouLimpo = 
     ? (entrouLimpo ? 'games.gangues.clube.venceu_blocos_grana' : 'games.gangues.clube.venceu_blocos')
     : `games.gangues.clube.${chave}_blocos`
   const raw = t(blocosKey, { premio })
+  // Texto em lista não passa pela interpolação do t(): troca o {premio} aqui.
   const blocos = [
-    ...(Array.isArray(raw) ? raw : String(raw).split('\n').filter(Boolean)),
+    ...(Array.isArray(raw) ? raw : String(raw).split('\n').filter(Boolean)).map(b => String(b).replace(/\{premio\}/g, premio)),
     // Clube apostado: o que a aposta rendeu (ou levou)
     ...(aposta > 0 && modo !== 'fuga' ? [t(venceu ? 'games.gangues.clube.aposta_ganhou' : 'games.gangues.clube.aposta_perdeu', { n: venceu ? aposta * 2 : aposta })] : []),
   ]
@@ -101,7 +102,7 @@ export default function GanguesClubeResultado({ modo = 'derrota', entrouLimpo = 
 
         <div className="gang-clube-cena-regua" aria-hidden="true" />
 
-        <div className="gang-clube-cena-blocos">
+        <div className="gang-clube-cena-blocos gk-painel">
           {blocos.map((b, i) => (
             <motion.p key={i}
               className={`gang-clube-cena-bloco${ehFala(b) ? ' is-fala' : ''}${i === blocos.length - 1 ? ' is-fecho' : ''}`}
@@ -121,15 +122,17 @@ export default function GanguesClubeResultado({ modo = 'derrota', entrouLimpo = 
           </motion.div>
         )}
 
-        <AnimatePresence>
-          {mostraBtn && (
-            <motion.button className="gang-clube-cena-btn"
-              initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
-              onClick={onVoltar}>
-              {t('games.gangues.clube.voltar')}
-            </motion.button>
-          )}
-        </AnimatePresence>
+        <footer className="gang-clube-cena-rodape">
+          <AnimatePresence>
+            {mostraBtn && (
+              <motion.button type="button" className="gk-botao gang-clube-cena-btn"
+                initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
+                onClick={onVoltar}>
+                {t('games.gangues.clube.voltar')}
+              </motion.button>
+            )}
+          </AnimatePresence>
+        </footer>
       </div>
     </main>
   )

@@ -70,10 +70,6 @@
       },
       "party_size_atual": "Current gang: {n}/{max}",
       "critico": "CRITICAL",
-      "derrota": "TOUGH BREAK",
-      "derrota_sub": "The ones who fall and get back up are the ones who run it later.",
-      "vitoria": "THAT'S THE CREW",
-      "vitoria_sub": "You threw hands with <strong>{name}</strong> and showed you've got grit.",
       "report": {
         "enemy_thinking": "THE MARK'S PLOTTING",
         "enemy_strategy": "Sizing up that last hit and cooking up the next move...",
@@ -320,7 +316,6 @@
         "beta_liberado": "Beta: 3 slots unlocked for everyone. After the beta: Free 1 · Ancestral 2 · Primordial 3."
       },
       "carregando": "loading...",
-      "btn_proximo": "next →",
       "btn_voltar": "← back",
       "btn_fugir": "BOUNCE",
       "btn_sair": "EXIT",
@@ -328,8 +323,6 @@
       "ficha_dossie": "Member dossier",
       "ficha_xp_disponivel": "{n} XP available for progression",
       "ficha_ap_label": "AP",
-      "card_dano": "damage",
-      "card_escudo": "guard held",
       "combat_specials": {
         "normal_attack": "Normal attack",
         "cost_pm": "{n} PM",
@@ -342,7 +335,6 @@
         "sair_confirm_texto": "Do you want to leave this fight and go back to the menu? You get no reward for bouncing.",
         "sair_confirm_cancelar": "Keep fighting",
         "sair_confirm_confirmar": "Leave to menu",
-        "provocar": "Taunt",
         "sem_custo": "free",
         "sem_poderes": "This fighter has no active talents equipped. Equip them in the sheet progression."
       },
@@ -4349,32 +4341,6 @@
           ]
         }
       },
-      "trash_talk_player": [
-        "you call that a fight? my grandpa hits harder asleep",
-        "go back to your street, kid",
-        "good riddance",
-        "come back when you've got a level, rookie",
-        "your whole crew together can't touch me",
-        "this spot ain't yours. never was",
-        "fighting you wastes time I could spend taking blocks",
-        "am I on easy mode or are you just like this?",
-        "stop shaking and fight right",
-        "that hit was free. the next one costs you",
-        "who do you train with, a lamppost?",
-        "spit the tooth and get up",
-        "that was just the warning",
-        "your crew sent you up here alone? brave",
-        "stop running and face me",
-        "done already? thought you'd be trouble",
-        "was that the lag or is your reflex just that bad?",
-        "your HP drops faster than your rep on the block",
-        "even the track rat hits better",
-        "sit down. the payback's coming",
-        "you came for my spot with THAT hand?",
-        "note that hit. it's landing again",
-        "the whole block's gonna know you got beat today",
-        "at least fall with some style"
-      ],
       "beat": {
         "derrotado": "DEFEATED"
       },

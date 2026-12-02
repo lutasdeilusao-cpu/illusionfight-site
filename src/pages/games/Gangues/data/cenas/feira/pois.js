@@ -78,14 +78,14 @@ export const POIS_FEIRA = [
     revela: ['balanca', 'muamba'],
   },
   {
-    // A Balança do Pesagem — dá a 1ª válvula do rádio (só na 1ª vitória).
+    // A Balança do Pesagem — cada vitória dá uma válvula do rádio.
     id: 'balanca',
     tipo: 'treta',
     nivelRec: 26,
     repetivel: true,
     i18n: 'games.gangues.cena.feira.balanca',
     revezamento: { pool: FEIRA_POOL_COBRANCA, budgetPorCorpo: 26, chanceDupla: 0.4 },
-    recompensa: { rep: 3 },
+    recompensa: { rep: 3, item: 15 },
     revela: ['caderneta_viva'],
   },
   {

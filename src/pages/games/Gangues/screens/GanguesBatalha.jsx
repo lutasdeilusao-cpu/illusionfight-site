@@ -6,7 +6,7 @@ import { GANGUES_TERRITORIOS } from '../data/ganguesTerritorios.js'
 import { GANGUES_TERRITORIO_ENCONTRO, calcularPontosTime } from '../data/ganguesEncontros.js'
 import { GANGUES_STORY_BATTLE_PARTY_MAX } from '../data/ganguesLoadout.js'
 import { getGanguesLevelFromXp } from '../data/ganguesCharacters.js'
-import GanguesVoltarBtn from '../components/GanguesVoltarBtn'
+import '../styles/tela-kit.css'
 import './GanguesBatalha.css'
 
 /* ══════════════════════════════════════════════════════════════
@@ -73,20 +73,20 @@ export default function GanguesBatalha({ onNavigate }) {
   // ── Já numa subida ativa: tela de "andar N" ──
   if (torre) {
     return (
-      <main className="gang-torre">
-        <header className="gang-torre__top">
-          <GanguesVoltarBtn onClick={() => { sfx.cancel?.(); store.torreEncerrar(); onNavigate('modes') }} />
+      <main className="gang-tela gang-torre">
+        <header className="gang-tela__topo">
+          <button type="button" className="gk-botao gang-tela__voltar" onClick={() => { sfx.cancel?.(); store.torreEncerrar(); onNavigate('modes') }}>{t('games.gangues.btn_voltar')}</button>
         </header>
-        <div className="gang-torre__andar-hero">
-          <span className="gang-torre__eyebrow">{t(`games.gangues.story.territorios.${torre.territorioId}.nome`)}</span>
+        <div className="gang-torre__andar-hero gk-painel">
+          <span className="gang-tela__rotulo">{t(`games.gangues.story.territorios.${torre.territorioId}.nome`)}</span>
           <b className="gang-torre__andar-num">{t('games.gangues.batalha.andar', { n: torre.andar })}</b>
           <small>{t(`games.gangues.batalha.folga.${torre.folga}`)}</small>
         </div>
         <div className="gang-torre__acoes">
-          <button className="gang-torre__go" onClick={() => { sfx.select?.(); lutar(torre.andar, torre.territorioId, torre.folga) }}>
+          <button type="button" className="gk-botao is-principal gang-torre__go" onClick={() => { sfx.select?.(); lutar(torre.andar, torre.territorioId, torre.folga) }}>
             {t('games.gangues.batalha.continuar')}
           </button>
-          <button className="gang-torre__quit" onClick={() => { sfx.cancel?.(); store.torreEncerrar(); onNavigate('modes') }}>
+          <button type="button" className="gk-botao gang-torre__quit" onClick={() => { sfx.cancel?.(); store.torreEncerrar(); onNavigate('modes') }}>
             {t('games.gangues.batalha.encerrar')}
           </button>
         </div>
@@ -96,23 +96,24 @@ export default function GanguesBatalha({ onNavigate }) {
 
   // ── Seletor: tema + folga ──
   return (
-    <main className="gang-torre">
-      <header className="gang-torre__top">
-        <GanguesVoltarBtn onClick={() => { sfx.cancel?.(); onNavigate('modes') }} />
+    <main className="gang-tela gang-torre">
+      <header className="gang-tela__topo">
+        <button type="button" className="gk-botao gang-tela__voltar" onClick={() => { sfx.cancel?.(); onNavigate('modes') }}>{t('games.gangues.btn_voltar')}</button>
       </header>
 
-      <div className="gang-torre__title">
-        <h1>{t('games.gangues.batalha.titulo')}</h1>
-        <p>{t('games.gangues.batalha.sub', { n: nivelMedio })}</p>
+      <div>
+        <h1 className="gang-tela__titulo">{t('games.gangues.batalha.titulo')}</h1>
+        <p className="gang-tela__sub">{t('games.gangues.batalha.sub', { n: nivelMedio })}</p>
       </div>
 
       <section className="gang-torre__bloco">
-        <h2>{t('games.gangues.batalha.escolha_tema')}</h2>
+        <h2 className="gang-tela__rotulo">{t('games.gangues.batalha.escolha_tema')}</h2>
         <div className="gang-torre__temas">
           {GANGUES_TERRITORIOS.map(terr => (
             <button
               key={terr.id}
-              className={`gang-torre__tema${territorioId === terr.id ? ' is-active' : ''}`}
+              type="button"
+              className={`gk-botao gang-torre__tema${territorioId === terr.id ? ' is-ativo' : ''}`}
               style={{ '--terr-cor': terr.cor }}
               onClick={() => { sfx.select?.(); setTerritorioId(terr.id) }}
             >
@@ -124,12 +125,13 @@ export default function GanguesBatalha({ onNavigate }) {
       </section>
 
       <section className="gang-torre__bloco">
-        <h2>{t('games.gangues.batalha.escolha_folga')}</h2>
+        <h2 className="gang-tela__rotulo">{t('games.gangues.batalha.escolha_folga')}</h2>
         <div className="gang-torre__folgas">
           {FOLGAS.map(f => (
             <button
               key={f.id}
-              className={`gang-torre__folga${folgaId === f.id ? ' is-active' : ''}`}
+              type="button"
+              className={`gk-botao gang-torre__folga${folgaId === f.id ? ' is-ativo' : ''}`}
               onClick={() => { sfx.select?.(); setFolgaId(f.id) }}
             >
               <strong>{t(`games.gangues.batalha.folga.${f.id}`)}</strong>
@@ -139,7 +141,7 @@ export default function GanguesBatalha({ onNavigate }) {
         </div>
       </section>
 
-      <button className="gang-torre__go" onClick={iniciar}>
+      <button type="button" className="gk-botao is-principal gang-torre__go" onClick={iniciar}>
         {t('games.gangues.batalha.subir')}
       </button>
     </main>

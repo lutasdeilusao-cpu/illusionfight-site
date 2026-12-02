@@ -7,8 +7,9 @@
   padding-bottom: var(--radio-nina-h, 0px);
   display: flex;
   flex-direction: column;
-  background: #05060a;
-  color: #e7e7ea;
+  padding-top: calc(var(--guest-notice-h, 0px) + var(--radio-nina-top-h, 0px));
+  background: var(--gang-breu);
+  color: var(--gang-branco);
   overflow: hidden;
   overscroll-behavior: none;
 }
@@ -16,10 +17,10 @@
 .gang-clube-hud {
   display: flex; align-items: baseline; gap: 10px;
   padding: max(10px, calc(env(safe-area-inset-top, 0px) + 8px)) 14px 8px;
-  border-bottom: 1px solid #2a1414;
+  border-bottom: 1px solid var(--if-hair);
 }
 .gang-clube-hud strong { font: 800 0.9rem var(--font-display); letter-spacing: 0.08em; color: var(--gang-vermelho-300); text-transform: uppercase; }
-.gang-clube-hud span { font: 700 0.6rem var(--font-mono); letter-spacing: 0.1em; color: #7a6060; text-transform: uppercase; }
+.gang-clube-hud span { font: 700 0.6rem var(--font-mono); letter-spacing: 0.1em; color: var(--text-secondary); text-transform: uppercase; }
 
 .gang-clube-viewport {
   flex: 1 1 auto; min-height: 0;
@@ -27,11 +28,11 @@
   overflow: hidden;
   background:
     radial-gradient(120% 60% at 50% 0%, rgba(255, 90, 90, 0.08), transparent 60%),
-    #070810;
+    var(--gang-breu);
 }
 .gang-clube-sala {
   position: relative;
-  border: 2px solid #241a1a;
+  border: 2px solid var(--if-hair-strong);
   background:
     repeating-linear-gradient(0deg, #0c0d12, #0c0d12 22px, #0a0b10 22px, #0a0b10 44px),
     #0b0c11;
@@ -55,7 +56,7 @@
 
 .gang-clube-dica {
   margin: 0; padding: 8px 14px; text-align: center;
-  font: 700 0.74rem var(--font-mono); color: #b9a0a0; line-height: 1.4;
+  font: 700 0.74rem var(--font-mono); color: var(--text-secondary); line-height: 1.4;
 }
 
 /* Cutscene do sequestro (vendado) */
@@ -84,7 +85,7 @@
 }
 .gang-clube-venda-bloco {
   margin: 0;
-  font: 500 0.96rem var(--font-body); line-height: 1.55; color: #cbcbd1;
+  font: 500 0.96rem var(--font-body); line-height: 1.55; color: var(--text-secondary);
   text-shadow: 0 2px 8px var(--gang-preto);
 }
 .gang-clube-venda-bloco.is-fecho {
@@ -92,7 +93,6 @@
   letter-spacing: 0.005em;
 }
 .gang-clube-venda-skip {
-  color: #9a8f8f; font-size: 0.66rem;
   animation: gang-clube-skip-pulse 1.6s ease-in-out infinite;
 }
 @keyframes gang-clube-skip-pulse { 0%,100% { opacity: .5; } 50% { opacity: 1; } }
@@ -115,16 +115,16 @@
 .gang-clube-venda-skip {
   position: absolute; bottom: calc(16px + var(--radio-nina-h, 0px)); z-index: 5;
   font: 700 0.6rem var(--font-mono); letter-spacing: 0.14em;
-  color: #555; text-transform: uppercase;
+  color: var(--text-secondary); text-transform: uppercase;
   animation: gang-clube-fadein 0.6s ease 2.8s both;
 }
 
 /* ---- base das cenas (sala + desfecho) ---- */
 .gang-clube-cena {
   position: fixed; inset: 0 var(--gang-gutter); z-index: 20;
-  padding-bottom: var(--radio-nina-h, 0px);
-  display: flex; align-items: center; justify-content: center;
-  background: #04040a; color: #f0eef0; overflow: hidden;
+  padding: calc(var(--guest-notice-h, 0px) + var(--radio-nina-top-h, 0px)) 0 var(--radio-nina-h, 0px);
+  display: flex; align-items: stretch; justify-content: center;
+  background: var(--gang-breu); color: var(--gang-branco); overflow: hidden;
   isolation: isolate;
   overscroll-behavior: none;
 }
@@ -180,13 +180,13 @@
 }
 
 .gang-clube-cena-conteudo {
-  position: relative; z-index: 5;
+  position: relative; z-index: 5; flex: 1; min-width: 0;
   display: flex; flex-direction: column; align-items: center; text-align: center;
-  gap: 0.7rem; padding: 1.6rem; max-width: calc(0.86 * var(--app-vw, 480px));
+  gap: 0.6rem; padding: 28px 12px max(14px, calc(env(safe-area-inset-bottom, 0px) + 10px));
 }
 .gang-clube-cena-code {
   font: 800 0.58rem var(--font-mono); letter-spacing: 0.32em; text-transform: uppercase;
-  color: #8a6bff;
+  color: var(--if-violet);
 }
 .gang-clube-cena-titulo, .gang-clube-impacto-titulo {
   margin: 0; font: 900 clamp(1.9rem, calc(9 * var(--app-vw) / 100), 2.9rem) var(--font-display);
@@ -198,7 +198,7 @@
   animation: gang-clube-title-hit 0.5s ease both;
 }
 .gang-clube-cena--derrota .gang-clube-cena-titulo {
-  color: #d98a8a;
+  color: var(--gang-vermelho-300);
   filter: blur(0.4px);
   animation: gang-clube-title-wobble 3s ease-in-out infinite;
 }
@@ -211,37 +211,34 @@
   background: linear-gradient(90deg, transparent, var(--gang-vermelho-450), transparent);
 }
 .gang-clube-cena-blocos {
-  align-self: stretch; display: flex; flex-direction: column; gap: 0.62rem;
-  text-align: left;
+  align-self: stretch; flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 0.62rem;
+  margin-top: auto; padding: 2px; text-align: left; overflow-y: auto; scrollbar-width: none;
 }
 .gang-clube-cena-bloco {
   margin: 0; padding-left: 11px;
   border-left: 2px solid rgba(255, 255, 255, 0.12);
-  font: 500 0.9rem var(--font-body); line-height: 1.5; color: #c8c3c7;
+  font: 500 0.88rem var(--font-body); line-height: 1.5; color: var(--text-secondary);
 }
-.gang-clube-cena--vitoria .gang-clube-cena-bloco { color: #d6d0d4; }
 .gang-clube-cena-bloco.is-fala {
   border-left-color: var(--gang-vermelho-450);
-  font: italic 600 1.02rem var(--font-body); color: #ffdede;
+  font: italic 600 0.98rem var(--font-body); color: var(--gang-vermelho-200);
   padding: 2px 0 2px 12px;
 }
 .gang-clube-cena-bloco.is-fecho {
   border-left-color: rgba(255, 255, 255, 0.4);
   font-weight: 700; color: var(--gang-branco); font-size: 0.98rem;
 }
-.gang-clube-cena--derrota .gang-clube-cena-bloco.is-fecho { color: #f0d6d6; }
 .gang-clube-cena-bloco.is-fala.is-fecho { border-left-color: var(--gang-vermelho-450); color: var(--gang-branco); }
-.gang-clube-cena-btn {
-  margin-top: 0.4rem; padding: 0.85rem 1.4rem;
-  display: flex; flex-direction: column; align-items: center; gap: 2px;
+/* Botões do kit (.gk-botao) com o rótulo grande e o aviso pequeno embaixo. */
+.gang-clube-cena-rodape { align-self: stretch; min-height: 54px; display: flex; flex-direction: column; }
+.gang-clube-cena-btn.gk-botao {
+  width: 100%; min-height: 54px; padding: 2px 6px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   font: 800 0.82rem var(--font-display); letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--gang-noite-900); background: var(--gang-vermelho-450); border: 0;
-  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
-  cursor: pointer;
 }
-.gang-clube-cena-btn small { font: 600 0.58rem var(--font-mono); letter-spacing: 0.06em; text-transform: none; opacity: 0.8; }
-.gang-clube-cena-btn:disabled { opacity: 0.4; }
-.gang-clube-cena-btn--ghost { background: transparent; color: var(--gang-vermelho-200); border: 1px solid #ff5a5a66; }
+.gang-clube-cena-btn small { font: 600 0.58rem var(--font-mono); letter-spacing: 0.04em; text-transform: none; color: var(--text-secondary); }
+.gang-clube-cena-rodape .gang-clube-cena-btn, .gang-clube-cena-btn--ajeite { border-image-source: url('../assets/ui/botao-foco.webp'); color: var(--if-amber); }
+.gang-clube-cena-btn--sair.gk-botao { color: var(--text-secondary); }
 
 /* ---- desfecho: vitória (faíscas, caco de caderneta, strobe) ---- */
 .gang-clube-flash {
@@ -257,7 +254,7 @@
 .gang-clube-faiscas i {
   position: absolute; bottom: -6%; left: calc(6% + var(--i) * 6%);
   width: 3px; height: 3px; border-radius: 50%;
-  background: #ffcf7a; box-shadow: 0 0 8px 2px rgba(255, 180, 90, 0.7);
+  background: var(--gang-ouro-300); box-shadow: 0 0 8px 2px rgba(255, 180, 90, 0.7);
   animation: gang-clube-faisca 2.6s ease-in infinite;
   animation-delay: calc(var(--i) * -0.18s);
 }
@@ -268,7 +265,7 @@
 }
 .gang-clube-papel i {
   position: absolute; top: -8%; left: calc(12% + var(--i) * 8%);
-  width: 10px; height: 13px; background: #e8e2d2;
+  width: 10px; height: 13px; background: var(--gang-papel);
   animation: gang-clube-papel 3.4s ease-in infinite;
   animation-delay: calc(0.4s + var(--i) * -0.24s);
 }
@@ -289,10 +286,11 @@
   font: 800 0.62rem var(--font-mono); letter-spacing: 0.3em; text-transform: uppercase; color: var(--gang-vermelho-300);
 }
 .gang-clube-sala-nato {
-  position: relative; z-index: 5;
-  display: flex; flex-direction: column; align-items: center; text-align: center;
-  gap: 0.85rem; padding: 1.4rem; max-width: calc(0.88 * var(--app-vw, 480px));
+  position: relative; z-index: 5; flex: 1; min-width: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center;
+  gap: 10px; padding: 20px 12px max(14px, calc(env(safe-area-inset-bottom, 0px) + 10px));
 }
+.gang-clube-sala-painel { align-self: stretch; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 2px; }
 .gang-clube-nato-vulto {
   position: relative; width: 120px; height: 150px; margin-bottom: 0.2rem;
   background: var(--gang-preto);
@@ -301,29 +299,26 @@
 }
 .gang-clube-nato-brasa {
   position: absolute; right: 24px; top: 30px; width: 6px; height: 6px; border-radius: 50%;
-  background: #ff7a3a; box-shadow: 0 0 10px 3px rgba(255, 120, 50, 0.8);
+  background: var(--gang-laranja-500); box-shadow: 0 0 10px 3px rgba(255, 120, 50, 0.8);
   animation: gang-clube-brasa 2.2s ease-in-out infinite;
 }
 @keyframes gang-clube-brasa { 0%, 100% { opacity: 0.5; } 45% { opacity: 1; } 55% { opacity: 0.7; } }
 .gang-clube-nato-fala {
-  margin: 0; font: 600 1rem var(--font-body); line-height: 1.55; color: #ede6e6;
+  margin: 0; font: 600 0.95rem var(--font-body); line-height: 1.5; color: var(--gang-branco);
   text-shadow: 0 2px 10px var(--gang-preto);
 }
 .gang-clube-sala-tropa {
-  font: 700 0.68rem var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: #b79a9a;
+  font: 700 0.68rem var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary);
 }
 .gang-clube-sala-caderneta, .gang-clube-cena-caderneta {
   padding: 6px 12px;
-  font: 800 0.82rem var(--font-mono); letter-spacing: 0.04em; color: var(--if-amber, #ffb020);
-  border: 1px dashed color-mix(in srgb, var(--if-amber, #ffb020) 55%, transparent);
+  font: 800 0.82rem var(--font-mono); letter-spacing: 0.04em; color: var(--if-amber);
+  border: 1px dashed color-mix(in srgb, var(--if-amber) 55%, transparent);
   background: rgba(255, 174, 50, 0.07);
 }
-.gang-clube-cena-caderneta { margin-top: 0.2rem; }
-.gang-clube-cena-btn--sair {
-  background: transparent; color: #9aa0a6; border: 1px solid #6b6b6b55;
-}
-.gang-clube-sala-acoes { display: flex; flex-direction: column; gap: 10px; width: 100%; margin-top: 0.3rem; }
-.gang-clube-sala-acoes .gang-clube-cena-btn { width: 100%; }
+.gang-clube-sala-acoes { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+/* impacto da ronda: centralizado na tela */
+.gang-clube-impacto { margin: auto; }
 
 @media (prefers-reduced-motion: reduce) {
   .gang-clube-venda-bloco, .gang-clube-venda-skip,

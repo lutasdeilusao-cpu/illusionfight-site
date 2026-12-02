@@ -90,6 +90,7 @@ export default function GanguesClubeSala({ onNavigate }) {
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6 }}>
             <div className="gang-clube-nato-vulto" aria-hidden="true"><i className="gang-clube-nato-brasa" /></div>
 
+            <div className="gang-clube-sala-painel gk-painel">
             <p className="gang-clube-nato-fala">
               {t(ronda >= 2 ? 'games.gangues.clube.sala_nato_2' : 'games.gangues.clube.sala_nato_1')}
             </p>
@@ -103,18 +104,19 @@ export default function GanguesClubeSala({ onNavigate }) {
             <div className="gang-clube-sala-caderneta">
               {t('games.gangues.clube.sala_caderneta', { divida })}
             </div>
+            </div>
 
             <div className="gang-clube-sala-acoes">
-              <button className="gang-clube-cena-btn gang-clube-cena-btn--ghost" disabled={indo}
+              <button type="button" className="gk-botao gang-clube-cena-btn" disabled={indo}
                 onClick={() => proximaRonda(false)}>
                 {t('games.gangues.clube.sala_entrar')}
               </button>
-              <button className="gang-clube-cena-btn" disabled={indo || feridos.length === 0}
+              <button type="button" className="gk-botao gang-clube-cena-btn gang-clube-cena-btn--ajeite" disabled={indo || feridos.length === 0}
                 onClick={() => proximaRonda(true)}>
                 {t('games.gangues.clube.sala_ajeitar')}
                 <small>{t('games.gangues.clube.sala_ajeitar_aviso', { antes: divida, depois: divida * 2 })}</small>
               </button>
-              <button className="gang-clube-cena-btn gang-clube-cena-btn--sair" disabled={indo}
+              <button type="button" className="gk-botao gang-clube-cena-btn gang-clube-cena-btn--sair" disabled={indo}
                 onClick={vazar}>
                 {t('games.gangues.clube.sala_vazar')}
                 <small>{t('games.gangues.clube.sala_vazar_aviso', { divida })}</small>

@@ -1,60 +1,26 @@
-/* LDI Gangues — Lobby — modal da ficha (GanguesFichaCard), barras, lore.
-   Fatiado de GanguesLobby.css (refatoração de CSS, set/2026). A ORDEM de carga é a
-   do índice GanguesLobby.css — não importar este arquivo sozinho. */
+/* LDI Gangues — Lobby — modal da ficha (GanguesFichaCard), barras, história.
+   A ORDEM de carga é a do índice GanguesLobby.css — não importar sozinho. */
 
-/* Ficha modal */
-/* ── FICHA (GanguesFichaCard) — redesign completo, 15/09/2026: pedido do
-   Isaias pra tirar o ultimo resquicio do visual tecnico antigo (chanfro
-   cyan, fonte mono no nome) do conteudo de ficha, reusado em TODA MOLDURA
-   que existe no jogo (recrutamento aqui, popup de combate em
-   GanguesCombat.css, cena/progressao herdam de graca). Segue a
-   mesma identidade dos fighter-card: corte irregular, fundo marrom-tijolo,
-   nome/tecnica em Permanent Marker; numeros/labels de atributo continuam
-   em mono de proposito (dado tecnico, nao "voz" do jogo). */
-/* `align-items: center` (era `end`) — pedido do Isaias, 18/09/2026: com a
-   ficha de corpo inteiro (§15.1 do GDD) o card raramente enche o `88dvh`
-   de antes, e ancorado no fundo isso sobrava tudo em cima, largado, sem
-   servir pra nada ("tá sobrando espaço lá em cima"). Centralizado, a
-   folga que sobra se divide em cima E embaixo — usa o espaço em vez de
-   empilhar ele todo de um lado. */
-.gang-sheet-modal { position: fixed; z-index: 1200; inset: 0 var(--gang-gutter); display: grid; align-items: center; padding: 10px; }
-.gang-sheet-modal__scrim { position: absolute; inset: 0; border: 0; background: color-mix(in srgb, var(--bg-primary) 88%, transparent); backdrop-filter: blur(7px); }
-.gang-sheet-modal__card {
-  --corte: polygon(0 3%, 8% 0, 92% 1%, 100% 4%, 99% 55%, 100% 92%, 92% 100%, 8% 99%, 0 94%);
-  position: relative; width: 100%; max-height: 94dvh; overflow-y: auto; padding: 16px;
-  border: 1px solid color-mix(in srgb, var(--if-amber) 25%, transparent);
-  background: linear-gradient(155deg, var(--gang-madeira-800), var(--gang-madeira-925) 55%, var(--gang-madeira-950));
-  color: var(--text-primary);
-  box-shadow: 0 -18px 70px rgba(0, 0, 0, .55), 0 0 0 1px color-mix(in srgb, var(--if-amber) 30%, transparent) inset;
-  clip-path: var(--corte);
-}
-.gang-sheet-modal__card--defensor { box-shadow: 0 -18px 70px rgba(0, 0, 0, .55), 0 0 0 1px color-mix(in srgb, var(--if-cyan) 40%, transparent) inset; }
-.gang-sheet-modal__card--mistico { box-shadow: 0 -18px 70px rgba(0, 0, 0, .55), 0 0 0 1px color-mix(in srgb, var(--if-violet) 40%, transparent) inset; }
-.gang-sheet-modal__close {
-  position: absolute; z-index: 3; top: 10px; right: 10px; width: 34px; height: 34px;
-  border: 1px solid color-mix(in srgb, var(--if-amber) 40%, transparent); background: var(--gang-madeira-900); color: var(--gang-creme); font-size: 22px;
-}
+/* Modal da ficha (recrutamento): chapa do kit por cima da tela, ações embaixo.
+   O conteúdo (GanguesFichaCard, classes __hero/__stats/...) também aparece
+   no combate e na progressão. */
+.gang-sheet-modal { position: fixed; z-index: 1200; inset: 0 var(--gang-gutter); display: grid; align-items: end; padding: 10px 8px max(12px, env(safe-area-inset-bottom, 0px)); overscroll-behavior: none; }
+.gang-sheet-modal__scrim { position: absolute; inset: 0; border: 0; background: rgba(2, 5, 7, .78); backdrop-filter: blur(5px); }
+.gang-sheet-modal__card { position: relative; width: 100%; max-height: 94dvh; overflow-y: auto; overscroll-behavior: contain; padding: 0 2px 2px; color: var(--gang-branco); scrollbar-width: none; }
+.gang-sheet-modal__card::-webkit-scrollbar { display: none; }
+.gang-sheet-modal__close { position: absolute; z-index: 5; top: 0; right: 0; width: 52px; min-height: 48px; padding: 0; display: grid; place-items: center; font: 800 1.3rem/1 var(--font-display); }
 .gang-sheet-modal__hero { min-height: 154px; padding: 12px 112px 10px 4px; position: relative; overflow: hidden; }
 .gang-sheet-modal__hero > span { color: var(--if-amber); font: 700 10px var(--font-mono); letter-spacing: 2px; }
 .gang-sheet-modal__hero > i { position: absolute; right: 12px; bottom: -14px; color: color-mix(in srgb, var(--if-amber) 16%, transparent); font: 900 150px/.8 var(--font-title); font-style: normal; }
-/* Retrato de verdade (cabeça, pixel art) no lugar da letra gigante
-   translúcida — mesmo canto, tamanho legível em vez de decoração de fundo. */
+/* Retrato (cabeça, pixel art) no canto do topo. */
 .gang-sheet-modal__retrato { position: absolute; right: 12px; bottom: -6px; width: 130px; height: 130px; object-fit: contain; image-rendering: pixelated; filter: drop-shadow(0 8px 14px rgba(0,0,0,.5)); }
 .gang-sheet-modal__hero small { display: block; margin-top: 28px; color: var(--if-amber); font: 800 9px var(--font-mono); letter-spacing: 2px; text-transform: uppercase; }
 .gang-sheet-modal__hero h2 { position: relative; margin: 4px 0 0; color: var(--gang-papel); font: 400 2rem/.95 'Permanent Marker', cursive; text-shadow: 0 2px 0 rgba(0, 0, 0, .6); }
 .gang-sheet-modal__hero p { position: relative; margin: 4px 0 0; color: var(--text-secondary); font: 700 11px var(--font-mono); text-transform: uppercase; }
 
-/* Corpo inteiro no modal de recrutamento (pedido do Isaias, 17/09/2026:
-   "primeiro contato" merece o personagem inteiro, não só a cabeça no
-   cantinho). Layout muda de "faixa baixa com retrato no canto" pra
-   "banner alto centralizado" — nome/subcaminho descem pra baixo da
-   imagem em vez de dividir espaço com ela. */
+/* Corpo inteiro: banner alto centralizado, nome e caminho embaixo. */
 .gang-sheet-modal__hero--corpo { min-height: unset; padding: 4px 4px 10px; text-align: center; }
 .gang-sheet-modal__hero--corpo > span { position: absolute; top: 8px; left: 8px; z-index: 3; }
-/* Altura reduzida de 300/320 (18/09/2026, Isaias: "sobra espaço lá em
-   cima... a ficha deve caber na tela") — o hero sozinho comia espaço
-   demais e empurrava stats/PV-PM/técnica/botão pra fora do `max-height`
-   do card, forçando scroll interno mesmo sem nada de exótico na ficha. */
 .gang-sheet-modal__corpo-wrap { position: relative; display: grid; place-items: center; width: 100%; min-height: 230px; }
 .gang-sheet-modal__corpo-img { max-width: 74%; max-height: 250px; width: auto; height: auto; object-fit: contain; filter: drop-shadow(0 16px 22px rgba(0,0,0,.55)); }
 .gang-sheet-modal__hero--corpo small { margin-top: 4px; }
@@ -94,61 +60,29 @@
 .gang-sheet-modal__technique small { grid-column: 1 / -1; color: var(--text-secondary); font: 700 8px var(--font-mono); letter-spacing: 2px; text-transform: uppercase; }
 .gang-sheet-modal__technique strong { color: var(--gang-papel); font: 400 1.2rem/1 'Permanent Marker', cursive; }
 .gang-sheet-modal__technique span { color: var(--if-amber); font: 700 11px var(--font-mono); }
-/* CTA spray-paint — mesmo halo dos outros botões de ação do jogo. */
-.gang-sheet-modal__select {
-  --cor: var(--if-amber);
-  position: relative; width: 100%; min-height: 50px; margin-top: 10px;
-  background: transparent; border: none;
-  color: var(--gang-papel); font: 400 1.15rem/1 'Permanent Marker', cursive;
-  text-shadow: 0 2px 0 rgba(0, 0, 0, .6), 0 0 16px color-mix(in srgb, var(--cor) 70%, transparent);
-}
-.gang-sheet-modal__select::before {
-  content: ''; position: absolute; inset: -6px; z-index: -1;
-  background:
-    radial-gradient(38% 60% at 22% 30%, color-mix(in srgb, var(--cor) 40%, transparent), transparent 70%),
-    radial-gradient(30% 50% at 78% 70%, color-mix(in srgb, var(--cor) 32%, transparent), transparent 70%),
-    radial-gradient(70% 80% at 50% 50%, color-mix(in srgb, var(--cor) 20%, transparent), transparent 75%);
-  border: 2px solid color-mix(in srgb, var(--cor) 60%, transparent);
-  border-radius: 52% 48% 55% 45% / 44% 56% 44% 56%;
-}
-.gang-sheet-modal__select:active::before { background: color-mix(in srgb, var(--cor) 30%, transparent); }
-.gang-sheet-modal__select.is-selected { --cor: var(--text-secondary); }
-.gang-sheet-modal__select.is-selected::before { border-color: rgba(255, 255, 255, .25); }
+/* Ações: HISTÓRIA (quando o lutador tem bio) + escolher/tirar. */
+.gang-sheet-modal__actions-row { display: flex; gap: 6px; margin-top: 10px; }
+.gang-sheet-modal__select { flex: 1; min-height: 58px; font: 800 .86rem var(--font-display); letter-spacing: .08em; text-transform: uppercase; }
+.gang-sheet-modal__historia { flex: 0 0 auto; min-height: 58px; padding: 0 8px; font: 800 .66rem var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
 
-/* Linha de ações — quando existe bio de recrutamento (nem todo personagem
-   tem, ver ganguesBiografias.js), o botão HISTÓRIA divide espaço com o de
-   selecionar em vez do select sozinho ocupando a largura toda. */
-.gang-sheet-modal__actions-row { display: flex; gap: 8px; margin-top: 10px; }
-.gang-sheet-modal__actions-row .gang-sheet-modal__select { margin-top: 0; flex: 1; }
-.gang-sheet-modal__historia {
-  flex: 0 0 auto; min-height: 50px; padding: 0 16px;
-  border: 1px solid color-mix(in srgb, var(--if-amber) 35%, transparent); background: var(--gang-madeira-900); color: var(--gang-creme);
-  font: 800 11px var(--font-mono); letter-spacing: 1px; text-transform: uppercase;
-}
-.gang-sheet-modal__historia:active { border-color: var(--if-amber); color: var(--if-amber); }
-
-/* ── Painel de história/lore — sobe por cima da ficha, mesma linguagem
-   visual do gang-sheet-modal (corte irregular, parede de tijolo, título
-   em Permanent Marker — texto de lore é "voz" do jogo, não dado técnico). ── */
+/* História do lutador: sobe por cima da ficha, dentro da mesma chapa. */
 .gang-ficha-bio {
-  position: absolute; inset: 0; z-index: 4;
+  position: absolute; inset: 0; z-index: 6;
   display: flex; flex-direction: column;
-  padding: 18px 16px 16px; overflow-y: auto;
-  background: linear-gradient(155deg, var(--gang-madeira-800), var(--gang-madeira-925) 55%, var(--gang-madeira-950));
-  border-top: 1px solid color-mix(in srgb, var(--if-amber) 30%, transparent);
-  clip-path: polygon(0 3%, 8% 0, 92% 1%, 100% 4%, 99% 92%, 92% 100%, 8% 99%, 0 94%);
+  padding: 8px 6px 10px; overflow-y: auto; overscroll-behavior: contain;
+  background: var(--gang-noite-950);
 }
-.gang-ficha-bio__close { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border: 1px solid color-mix(in srgb, var(--if-amber) 40%, transparent); background: var(--gang-madeira-900); color: var(--gang-creme); font-size: 22px; }
-.gang-ficha-bio h3 { margin: 0 22px 14px 0; color: var(--gang-creme); font: 400 1.7rem/1 'Permanent Marker', cursive; text-shadow: 0 2px 0 rgba(0, 0, 0, .6); }
+.gang-ficha-bio__close { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; border: 1px solid color-mix(in srgb, var(--if-amber) 40%, transparent); border-radius: 50%; background: var(--gang-noite-875); color: var(--gang-creme); font-size: 22px; }
+.gang-ficha-bio h3 { margin: 6px 50px 14px 0; color: var(--gang-branco); font: 800 1.4rem/1.05 var(--font-display); letter-spacing: .05em; text-transform: uppercase; }
 .gang-ficha-bio__body { display: flex; flex-direction: column; gap: 14px; }
 .gang-ficha-bio__body section b { display: block; margin-bottom: 4px; color: var(--if-amber); font: 800 10px var(--font-mono); letter-spacing: 1.5px; text-transform: uppercase; }
 .gang-ficha-bio__body section p { margin: 0; color: var(--text-secondary); font: 400 13px/1.55 var(--font-desc, inherit); }
 
 @media (max-width: 370px) {
-  .gang-fighter-card { width: 220px; left: calc(50% - 110px); }
-  .gang-recruit__head h1 { font-size: 26px; }
+  .gang-fighter-card--current { width: 204px; left: calc(50% - 102px); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .gang-fighter-card { transition: none; }
-}
+/* Dentro da chapa do recrutamento a ficha fala a tipografia do kit. */
+.gang-sheet-modal__card .gang-sheet-modal__hero h2, .gang-sheet-modal__card .gang-sheet-modal__technique strong { color: var(--gang-branco); font-family: var(--font-display); font-weight: 800; letter-spacing: .04em; text-transform: uppercase; text-shadow: 0 2px 8px rgba(0, 0, 0, .8); }
+.gang-sheet-modal__card .gang-sheet-modal__hero h2 { font-size: 1.7rem; line-height: 1; }
+.gang-sheet-modal__card .gang-sheet-modal__technique strong { font-size: 1rem; }

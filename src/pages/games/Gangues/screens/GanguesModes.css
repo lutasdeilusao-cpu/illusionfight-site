@@ -1,69 +1,47 @@
-/* ══════════════════════════════════════════════════════════════
-   SELEÇÃO DE MODO — história x batalha, depois da dupla montada
-   ══════════════════════════════════════════════════════════════ */
+/* SELEÇÃO DE MODO (.gang-modes-*) e o campo de nome que o GanguesNaming
+   reaproveita (.gang-naming-campo, no fim). */
 
-.gang-modes {
-  align-self: stretch;
-  width: 100%;
-  max-height: 100%;
-  overflow-y: auto;
-  overflow-x: hidden;
-  /* .gang-page já reserva o espaço da tira de guest/rádio no topo (padding
-     dinâmico via --guest-notice-h/--radio-nina-top-h) — aqui só falta a
-     respiração normal do header. */
-  padding: 20px 16px 44px;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-}
-.gang-modes::-webkit-scrollbar { display: none; }
+/* ══ Escolha de modo — kit novo: topo com Voltar e a gangue, ações na metade de baixo ══ */
+.gang-modes-tela .gang-tela__chip { max-width: 62%; padding-right: 10px; }
+.gang-modes-gang-button > span { display: grid; min-width: 0; text-align: left; }
+.gang-modes-gang-button b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 800 .82rem var(--font-display); letter-spacing: .04em; color: var(--gang-branco); }
+.gang-modes-gang-button small { font: 700 .54rem var(--font-mono); letter-spacing: .08em; color: var(--if-amber); }
+.gang-modes-acoes { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
 
-/* ── Os dois modos ── */
-.gang-modes-grid { display: flex; flex-direction: column; gap: 14px; }
-.gang-modes-card {
-  position: relative;
-  display: flex; flex-direction: column; gap: 6px;
-  width: 100%;
-  padding: 20px 18px 16px;
-  text-align: left;
-  cursor: pointer;
-  border: 1px solid var(--modo-cor);
-  background:
-    radial-gradient(130% 100% at 100% 0%, color-mix(in srgb, var(--modo-cor) 18%, transparent), transparent 62%),
-    var(--if-panel);
-  box-shadow: inset 4px 0 var(--modo-cor), 0 0 34px -12px var(--modo-cor);
-  transition: transform 0.15s, box-shadow 0.2s;
-  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
-}
-.gang-modes-card:hover {
-  transform: translateY(-3px);
-  box-shadow: inset 4px 0 var(--modo-cor), 0 0 42px -6px var(--modo-cor);
-}
-.gang-modes-card:active { transform: translateY(-1px); }
-.gang-modes-card-tag {
-  position: absolute; top: 14px; right: 18px;
-  font: 700 0.58rem var(--font-mono); letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--modo-cor);
-  border: 1px solid color-mix(in srgb, var(--modo-cor) 45%, transparent);
-  padding: 3px 7px;
-}
-.gang-modes-card-titulo {
-  font: 800 1.35rem/1 var(--font-display); letter-spacing: 0.03em;
-  color: var(--text-primary);
-}
-.gang-modes-card-desc {
-  font-size: 0.8rem; line-height: 1.45; color: var(--text-secondary);
-}
-.gang-modes-card-cta {
-  margin-top: 8px;
-  font: 700 0.72rem var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--modo-cor); display: flex; align-items: center; gap: 8px;
-}
-.gang-modes-card-cta b { font-size: 1.1rem; transition: transform 0.15s; }
-.gang-modes-card:hover .gang-modes-card-cta b { transform: translateX(5px); }
+.gang-modes-dif { display: grid; gap: 8px; padding: 0 2px 2px; }
+.gang-modes-dif-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.gang-modes-dif-btn { min-height: 56px; padding: 0 2px; display: grid; place-content: center; gap: 2px; text-align: center; }
+.gang-modes-dif-btn b { font: 800 .8rem var(--font-display); letter-spacing: .06em; text-transform: uppercase; }
+.gang-modes-dif-btn small { font: 600 .55rem var(--font-mono); opacity: .8; }
+.gang-modes-dif-nota { margin: 0; min-height: 2.9em; font: 600 .68rem/1.45 var(--font-body); color: var(--gang-creme); }
 
-@media (prefers-reduced-motion: reduce) {
-  .gang-modes-card, .gang-modes-card-cta b { transition: none; }
-}
+.gang-modes-card { width: 100%; display: flex; align-items: center; gap: 12px; padding: 4px 6px; text-align: left; }
+.gang-modes-card .gang-icone { width: 48px; height: 48px; flex: none; object-fit: contain; }
+.gang-modes-card-texto { display: grid; gap: 3px; min-width: 0; }
+.gang-modes-card-tag { font: 800 .55rem var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--if-amber); }
+.gang-modes-card-titulo { font: 800 1.25rem/1.05 var(--font-display); letter-spacing: .05em; text-transform: uppercase; color: var(--gang-branco); }
+.gang-modes-card-desc { font: 600 .72rem/1.4 var(--font-body); color: var(--gang-creme); }
+.gang-modes-card-cta { margin-top: 3px; font: 800 .66rem var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--if-amber); }
+.gang-modes-card--historia { min-height: 132px; }
+.gang-modes-par { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.gang-modes-par .gang-modes-card { min-height: 96px; align-items: flex-start; }
+.gang-modes-par .gang-modes-card .gang-icone { width: 32px; height: 32px; }
+.gang-modes-par .gang-modes-card-titulo { font-size: .9rem; }
+.gang-modes-par .gang-modes-card-cta { font-size: .54rem; letter-spacing: .04em; }
+.gang-modes-card--locked { opacity: .6; }
+
+/* Escalação aberta pelo botão da gangue */
+.gang-modes-party-modal { position: absolute; inset: 0; z-index: 90; display: flex; align-items: flex-end; padding: 12px; background: rgba(2, 5, 7, .7); }
+.gang-modes-party-modal > section { width: 100%; padding: 2px; }
+.gang-modes-party-modal h2 { margin: 4px 0 10px; font: 800 1.3rem var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--gang-branco); }
+.gang-modes-party-modal article { display: flex; align-items: center; gap: 10px; padding: 8px 2px; border-top: 1px solid rgba(255, 255, 255, .08); }
+.gang-modes-party-modal article i { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--if-amber); color: var(--if-amber); font: 900 .9rem var(--font-display); font-style: normal; }
+.gang-modes-party-foto { width: 36px; height: 36px; flex: 0 0 36px; border-radius: 50%; object-fit: cover; border: 1px solid var(--if-amber); }
+.gang-modes-party-modal article span { display: grid; }
+.gang-modes-party-modal article strong { font: 800 .85rem var(--font-display); color: var(--gang-branco); }
+.gang-modes-party-modal article small { font: .58rem var(--font-mono); text-transform: uppercase; color: var(--gang-creme); }
+.gang-modes-party-modal article > b { margin-left: auto; color: var(--if-amber); }
+.gang-modes-party-modal > section > button { width: 100%; margin-top: 10px; min-height: 52px; font: 800 .72rem var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
 
 /* ══ Batizar a gangue ══ */
 .gang-naming-campo {
@@ -87,118 +65,4 @@
 .gang-naming-contador {
   align-self: flex-end;
   font: 0.62rem var(--font-mono); color: var(--text-secondary);
-}
-
-/* ── Redesign (ex-GanguesModesRedesign.css, fundido aqui na refatoração de CSS — mesma ordem de cascata) ── */
-/* ══════════════════════════════════════════════════════════════
-   Redesign completo (pedido do Isaias, 15/09/2026, com print da tela
-   ainda no visual tecnico cyan/scanline: "refazer o layout e o redesign
-   dessa tela"). Sai o fundo de scanline + trilha cyan, entra a parede
-   oficial. Nome da gangue e titulo dos modos em Permanent Marker;
-   labels/tags/descricoes continuam em mono (dado de UI, nao "voz").
-   Classes gang-modes-titulo e gang-modes-dupla (e variantes) que existiam
-   aqui eram resíduo morto (JSX nao usa mais, ver GanguesModes.jsx) — apagadas
-   junto com a duplicata em GanguesModes.css. ══════════════════════ */
-.gang-modes { position: relative; padding: 18px 14px 42px; }
-.gang-modes > * { position: relative; z-index: 1; }
-.gang-modes-grid { display: grid; gap: 12px; }
-.gang-modes-gang-button {
-  width: 100%; min-height: 58px; margin: 16px 0 14px; padding: 9px 14px;
-  display: grid; grid-template-columns: 1fr auto; text-align: left;
-  border: 1px solid color-mix(in srgb, var(--if-amber) 30%, transparent);
-  background: linear-gradient(155deg, var(--gang-madeira-800), var(--gang-madeira-925) 55%, var(--gang-madeira-950)); color: var(--text-primary);
-  clip-path: polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%);
-}
-.gang-modes-gang-button span { color: var(--gang-papel); font: 400 1.3rem/1 'Permanent Marker', cursive; text-shadow: 0 2px 0 rgba(0, 0, 0, .6); }
-.gang-modes-gang-button small { grid-column: 1; color: var(--if-amber); font: 700 .56rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
-.gang-modes-gang-button b { grid-column: 2; grid-row: 1/3; align-self: center; color: var(--if-amber); }
-.gang-modes-party-modal { position: absolute; inset: 0; z-index: 90; display: flex; align-items: flex-end; padding: 12px; background: color-mix(in srgb,var(--bg-primary) 88%,transparent); backdrop-filter: blur(8px); }
-.gang-modes-party-modal>section {
-  width: 100%; padding: 18px; border: 1px solid color-mix(in srgb, var(--if-amber) 30%, transparent); border-left-width: 4px;
-  background: linear-gradient(155deg, var(--gang-madeira-800), var(--gang-madeira-925) 55%, var(--gang-madeira-950));
-  clip-path: polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);
-}
-.gang-modes-party-modal h2 { margin: 6px 0 12px; color: var(--gang-creme); font: 400 1.9rem/1 'Permanent Marker', cursive; text-shadow: 0 2px 0 rgba(0, 0, 0, .6); }
-.gang-modes-party-modal article { display: flex; align-items: center; gap: 9px; padding: 8px; border-top: 1px solid color-mix(in srgb, var(--if-amber) 18%, transparent); }
-.gang-modes-party-modal article i { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--if-amber) 40%, transparent); color: var(--if-amber); font: 900 .9rem var(--font-title); font-style: normal; }
-.gang-modes-party-foto { width: 32px; height: 32px; flex: 0 0 32px; border-radius: 50%; object-fit: cover; border: 1px solid var(--if-amber); }
-.gang-modes-party-modal article span { display: grid; }
-.gang-modes-party-modal article strong { color: var(--text-primary); font: 800 .8rem var(--font-display); }
-.gang-modes-party-modal article small { color: var(--text-secondary); font: .55rem var(--font-mono); text-transform: uppercase; }
-.gang-modes-party-modal article>b { margin-left: auto; color: var(--if-amber); }
-.gang-modes-party-modal>section>button {
-  width: 100%; margin-top: 12px; min-height: 46px;
-  border: 1px solid color-mix(in srgb, var(--if-amber) 40%, transparent); background: var(--gang-madeira-900); color: var(--gang-creme);
-  font: 800 .65rem var(--font-mono); text-transform: uppercase;
-}
-.gang-modes-card {
-  /* Corte irregular igual o resto do jogo (fighter-card/ficha) — o
-     chanfro de canto único herdado de GanguesModes.css era a última
-     "quadrado técnico antigo" sobrevivendo aqui (reportado pelo Isaias,
-     15/09/2026, com print: "você manteve os quadrados exatamente como
-     eram antigamente"). Redeclarado aqui pra vencer a cascata (o arquivo
-     base nunca tinha o clip-path sobrescrito, então a forma velha
-     sobrevivia por baixo do fundo novo). */
-  --modo-cor: var(--if-amber); position: relative; min-height: 210px; width: 100%; padding: 18px;
-  display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 5px;
-  overflow: hidden; text-align: left; border: 1px solid color-mix(in srgb, var(--modo-cor) 35%, transparent); border-left-width: 4px; border-left-color: var(--modo-cor);
-  background: linear-gradient(155deg, color-mix(in srgb, var(--modo-cor) 20%, var(--gang-madeira-900)), var(--gang-madeira-950));
-  box-shadow: 0 18px 44px -28px var(--modo-cor);
-  clip-path: polygon(0 3%, 6% 0, 94% 1%, 100% 5%, 99% 90%, 95% 100%, 5% 99%, 0 93%);
-}
-button.gang-modes-card { cursor: pointer; }
-.gang-modes-card-index { position: absolute; top: 14px; left: 15px; color: var(--modo-cor); font: 800 .62rem var(--font-mono); letter-spacing: .18em; }
-.gang-modes-card-art { position: absolute; inset: 0; pointer-events: none; opacity: .65; }
-.gang-modes-card-art::before, .gang-modes-card-art::after, .gang-modes-card-art i {
-  content: ''; position: absolute; height: 78px; transform: skew(-18deg);
-  border: 1px solid var(--if-amber-72); background: var(--if-amber-16);
-}
-.gang-modes-card-art::before { width: 76px; right: 25px; top: 30px; }
-.gang-modes-card-art::after { width: 48px; right: 92px; top: 54px; }
-.gang-modes-card-art i { width: 32px; right: 9px; top: 70px; }
-.gang-modes-card-art b {
-  position: absolute; right: -5px; top: 80px; color: var(--if-amber-16);
-  font: 900 2.5rem var(--font-display); letter-spacing: .08em; transform: rotate(-90deg);
-}
-.gang-modes-card-tag {
-  position: static; align-self: flex-start; padding: 3px 7px; border: 1px solid color-mix(in srgb, var(--modo-cor) 50%, transparent);
-  color: var(--modo-cor); font: 800 .54rem var(--font-mono); letter-spacing: .12em;
-}
-.gang-modes-card-titulo { color: var(--gang-papel); font: 400 1.7rem/1 'Permanent Marker', cursive; text-shadow: 0 2px 0 rgba(0, 0, 0, .6); }
-.gang-modes-card-desc { max-width: 35ch; color: var(--text-secondary); font-size: .75rem; line-height: 1.45; }
-.gang-modes-card-cta { margin-top: 7px; color: var(--modo-cor); font: 400 1rem/1 'Permanent Marker', cursive; }
-.gang-modes-card--batalha { --modo-cor: var(--if-teal); min-height: 145px; }
-.gang-modes-card--multiplayer { --modo-cor: var(--if-violet); min-height: 145px; }
-/* Bloqueado precisa continuar lendo como "menos" (opacidade), não como
-   "voltou pro visual antigo" — grayscale(.6) apagava toda a cor da
-   identidade nova (o fundo marrom-tijolo+accent virava só cinza chapado,
-   indistinguível do painel técnico de antes). Só opacidade agora. */
-.gang-modes-card--locked { opacity: .55; }
-@media (prefers-reduced-motion: reduce) { .gang-modes-card { transition: none; } }
-/* .gang-naming-poster e afins: reconstruídos por completo em
-   GanguesNaming.css (14/09/2026) — cartaz rasgado/colado na parede,
-   fonte de pichação, logo oficial, CTA "spray-paint". */
-
-/* ── Seletor de dificuldade (fácil / médio / difícil) ── */
-.gang-modes .gang-modes-dif { margin: 0 0 14px; display: grid; gap: 8px; }
-.gang-modes-dif-tag {
-  font: 800 .58rem var(--font-mono); letter-spacing: .22em; text-transform: uppercase; color: var(--text-secondary);
-  text-shadow: 0 1px 3px rgba(0, 0, 0, .9);
-}
-.gang-modes-dif-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-.gang-modes-dif-btn {
-  display: grid; gap: 2px; padding: 9px 6px; text-align: center; cursor: pointer;
-  border: 1px solid color-mix(in srgb, var(--if-amber) 18%, transparent); background: rgba(12, 6, 3, .5); color: var(--text-secondary);
-  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%);
-  transition: border-color .15s, color .15s, background .15s;
-}
-.gang-modes-dif-btn b { font: 800 .82rem var(--font-display); letter-spacing: .04em; text-transform: uppercase; }
-.gang-modes-dif-btn small { font: 600 .52rem var(--font-mono); letter-spacing: .04em; opacity: .8; }
-.gang-modes-dif-btn.is-ativo { color: var(--text-primary); background: color-mix(in srgb, var(--dif-cor) 16%, var(--gang-madeira-950)); border-color: var(--dif-cor); }
-.gang-modes-dif-btn--facil { --dif-cor: #4bd18a; }
-.gang-modes-dif-btn--medio { --dif-cor: var(--if-amber); }
-.gang-modes-dif-btn--dificil { --dif-cor: var(--gang-vermelho-450); }
-.gang-modes-dif-nota {
-  margin: 0; padding: 7px 10px; font: 600 .68rem var(--font-mono); line-height: 1.45; color: #d9c9a8;
-  border-left: 3px solid var(--if-amber); background: rgba(10, 5, 2, .7);
 }

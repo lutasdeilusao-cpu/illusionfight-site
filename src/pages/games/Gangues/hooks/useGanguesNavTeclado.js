@@ -11,7 +11,7 @@ import { useEffect } from 'react'
 const FOCAVEIS = 'button:not([disabled]), a[href], input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [role="button"], [role="switch"], [role="tab"], [role="option"], [tabindex]:not([tabindex="-1"])'
 // Camadas que ficam por cima da tela. As que são só o fundo escuro (irmão do
 // cartão) contam pelo pai.
-const MODAIS = '[role="dialog"], [aria-modal="true"], .gang-cena-modal, .gang-modes-party-modal, .gang-world__pergunta-bg, .gang-aviso-conta, .gang-dlg-stage, .gang-tip-card, .gang-dados-rodada, .gang-orb-panel, .gang-opcoes, .gang-trash-pop'
+const MODAIS = '[role="dialog"], [aria-modal="true"], .gang-cena-modal, .gang-modes-party-modal, .gang-world__pergunta-bg, .gang-aviso-conta, .gang-dlg-stage, .gang-tip-card, .gang-dados-rodada, .gang-orb-panel, .gang-opcoes'
 const FUNDOS = '.gang-story-vs-bg, .gang-esc-bg'
 const MUNDO = '.gang-cena-worldpage, .gang-clube'
 

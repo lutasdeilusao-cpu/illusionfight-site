@@ -96,7 +96,7 @@ export default function useGanguesModoMultidao({ store, machine, t, setLog, even
     }
     if (evento.type === 'item' || evento.itemId) store.usarItem(evento.itemId)
     eventosBrutosRef.current = [...eventosBrutosRef.current, evento]
-    setLog(prev => [...prev, ...transformarEvento(t, evento, combatentesFinais, { compacto: true })])
+    setLog(prev => [...prev, ...transformarEvento(t, evento, combatentesFinais)])
   }
 
   // O painel dos dados fechou: a rodada inteira cai de uma vez (vida, números, registro).

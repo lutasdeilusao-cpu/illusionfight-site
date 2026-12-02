@@ -7,7 +7,6 @@ import { getGanguesPortrait } from '../data/ganguesPortraits.js'
 import GanguesFichaCard from '../components/GanguesFichaCard'
 import GanguesEquipPanel from '../components/GanguesEquipPanel'
 import GanguesSkillGrid from '../components/GanguesSkillGrid'
-import GanguesVoltarBtn from '../components/GanguesVoltarBtn'
 
 export default function GanguesProgression({ onNavigate }) {
   const { t } = useLanguage()
@@ -22,8 +21,9 @@ export default function GanguesProgression({ onNavigate }) {
     else onNavigate('lobby')
   }
 
-  if (!member) return <main className="gang-lobby gang-progression-screen"><p className="gang-lobby-empty">{t('games.gangues.progression.no_member')}</p><GanguesVoltarBtn onClick={voltar} /></main>
-  if (member.character_type !== 'template') return <main className="gang-lobby gang-progression-screen"><GanguesVoltarBtn onClick={voltar} /><p className="gang-lobby-empty">{t('games.gangues.progression.no_member')}</p></main>
+  // Voltar fica sempre embaixo, no alcance do polegar.
+  const rodape = <footer className="gang-progression-rodape"><button type="button" className="gk-botao" onClick={voltar}>{t('games.gangues.btn_voltar')}</button></footer>
+  if (!member || member.character_type !== 'template') return <main className="gang-progression-screen"><p className="gang-progression-vazio gk-painel">{t('games.gangues.progression.no_member')}</p>{rodape}</main>
 
   const character = getGanguesCharacter(member.character_template_id)
   const level = getGanguesLevelFromXp(member.xp_total)
@@ -34,11 +34,8 @@ export default function GanguesProgression({ onNavigate }) {
   const effAttrs = getGanguesAttributesWithEquip(member.attributes)
   const resources = applyGanguesEquipResources(getGanguesResources(character.combat_path, effAttrs.PV, effAttrs.PM), member.attributes?.equipment)
 
-  return <main className="gang-lobby gang-progression-screen">
-    <header className="gang-progression-screen-head">
-      <GanguesVoltarBtn onClick={voltar} />
-    </header>
-    <section className="gang-progression-panel">
+  return <main className="gang-progression-screen">
+    <section className="gang-progression-panel gk-painel">
       <GanguesFichaCard
         nome={character.name}
         caminho={character.combat_path}
@@ -65,5 +62,6 @@ export default function GanguesProgression({ onNavigate }) {
       />
       <GanguesEquipPanel member={member} />
     </section>
+    {rodape}
   </main>
 }

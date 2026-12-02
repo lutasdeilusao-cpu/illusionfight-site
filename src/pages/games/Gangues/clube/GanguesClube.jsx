@@ -175,12 +175,16 @@ export default function GanguesClube({ onNavigate }) {
 
       {fase === 'saguao' && <p className="gang-clube-dica">{t(naPorta ? 'games.gangues.clube.dica_porta' : 'games.gangues.clube.dica_anda')}</p>}
 
+      {/* Mesmo controle da rua: o analógico nasce onde o dedo toca e o botão
+          de interagir fica no canto de baixo. */}
       <div className="gang-world-controls">
         <Stick onInput={v => { inputRef.current = v }} />
-        <button className="gang-world-interagir" disabled={!naPorta || fase !== 'saguao'} onClick={entrarNaRoda}>
-          <b>{naPorta ? t('games.gangues.clube.entrar') : '...'}</b>
-          <span>{t('games.gangues.clube.interagir')}</span>
-        </button>
+        <div className="gang-world-botoes">
+          <button type="button" className="gang-world-interagir" disabled={!naPorta || fase !== 'saguao'} onClick={entrarNaRoda}>
+            <b>{naPorta ? t('games.gangues.clube.entrar') : '...'}</b>
+            <span>{t('games.gangues.clube.interagir')}</span>
+          </button>
+        </div>
       </div>
     </main>
   )
@@ -198,13 +202,21 @@ function Stick({ onInput }) {
   }, [onInput])
   const stop = useCallback(() => {
     active.current = null
-    if (base.current) { base.current.style.setProperty('--jx', '0px'); base.current.style.setProperty('--jy', '0px') }
+    if (base.current) { base.current.style.setProperty('--jx', '0px'); base.current.style.setProperty('--jy', '0px'); base.current.classList.remove('is-ativo') }
     onInput({ x: 0, y: 0 })
   }, [onInput])
+  const start = e => {
+    active.current = e.pointerId; e.currentTarget.setPointerCapture(e.pointerId)
+    const r = e.currentTarget.getBoundingClientRect()
+    base.current.style.left = `${e.clientX - r.left}px`; base.current.style.top = `${e.clientY - r.top}px`
+    base.current.classList.add('is-ativo'); update(e.clientX, e.clientY)
+  }
   return (
-    <div ref={base} className="gang-world-stick"
-      onPointerDown={e => { active.current = e.pointerId; e.currentTarget.setPointerCapture(e.pointerId); update(e.clientX, e.clientY) }}
+    <div className="gang-world-stick-zona"
+      onPointerDown={start}
       onPointerMove={e => { if (active.current === e.pointerId) update(e.clientX, e.clientY) }}
-      onPointerUp={stop} onPointerCancel={stop}><i /></div>
+      onPointerUp={stop} onPointerCancel={stop}>
+      <div ref={base} className="gang-world-stick"><i /></div>
+    </div>
   )
 }

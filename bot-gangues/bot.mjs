@@ -245,6 +245,7 @@ const ESCOLHA = {
   pensao: [[/Recuperar com o caído/i, /Descansar/i], /Só quer|informa/i], pensao_2: [[/Recuperar com o caído/i, /Descansar/i], /Só quer|informa/i],
   banca_turco: [/n[ãa]o paga|nem/i], favor_devedor: [/convenc|papo|conversa/i], radio: [/entrega|consert/i], radio_pirata: [/escut|ouv/i],
 }
+const FALTA_ITEM = { radio: [15, 3, 'balanca'] }
 async function tratarModal() {
   if (await vis('.gang-dados-rodada__ok')) { await click('.gang-dados-rodada__ok'); return 'combate' }
   // Rinha: a luta segue sozinha no automático; de 10 em 10 s confere o nível e, batida a meta, sai pelo "Sair da rinha".
@@ -265,7 +266,6 @@ async function tratarModal() {
   if (await vis('.gang-tip-overlay')) { if (!(await click('.gang-tip-overlay .gang-dlg-skip'))) await click('.gang-tip-next'); return 'tutorial' }
   if (await vis('.gang-dlg-skip')) { await click('.gang-dlg-skip'); return 'dialogo' }
   if (await vis('.gang-multidao-prompt-btn')) { await click(MULTIDAO ? '.gang-multidao-prompt-btn--sim' : '.gang-multidao-prompt-btn:not(.gang-multidao-prompt-btn--sim)'); if (MULTIDAO) marco('briga em multidão: aceitou'); return 'multidao' }
-  if (await vis('.gang-match-result-btn')) { await click('.gang-match-result-btn'); return 'resultado' }
   if (await vis('.gang-progression-prompt__confirm')) { await click('.gang-progression-prompt__confirm'); return 'levelup' }
   if (await vis('.gang-report-primary')) {
     const s = await estado().catch(() => null)
@@ -363,7 +363,10 @@ async function comprar() {
   for (let a = 0; a < abas; a++) {
     if (abas > 1) { await page.locator('.gloja__cats [role=tab]').nth(a).click().catch(() => {}); await sleep(400) }
     const n = await page.locator('.gloja-item').count()
-    for (let i = 0; i < n; i++) {
+    // item de missão (válvula) primeiro: com pouca grana, é o que o jogador compraria
+    const nomes = await page.$$eval('.gloja-item', els => els.map(e => e.querySelector('strong')?.innerText || '')).catch(() => [])
+    const ordem = [...Array(n).keys()].sort((a, b) => /V[ÁA]LVULA/i.test(nomes[b] || '') - /V[ÁA]LVULA/i.test(nomes[a] || ''))
+    for (const i of ordem) {
       const it = page.locator('.gloja-item').nth(i)
       const meta = await it.locator('.gloja-item__meta').innerText().catch(() => '')
       const nome = (await it.locator('strong').first().innerText().catch(() => '?')).trim()
@@ -759,6 +762,13 @@ async function jogar() {
     if (REP[prox] && s.rep < REP[prox]) { await farmar(s, 'rep para ' + prox); continue }
     if (NIVEL[prox] && s.nivel < NIVEL[prox] - 4) { await farmar(s, 'nível para ' + prox); continue }
     if ((derrotas[prox] || 0) >= 2 && s.nivel < Math.min(NIVEL[prox] || 0, (NIVEL[prox] || 0) - 4 + 2 * (derrotas[prox] - 1))) { await farmar(s, `perdeu ${derrotas[prox]}x ` + prox); continue }
+    // missão de entrega sem os itens: vai buscar onde o jogo dá (a balança dá válvula a cada vitória)
+    const falta = FALTA_ITEM[prox]
+    if (falta) {
+      const inv = await page.evaluate(() => window.__ganguesStore.getState().inventario || {})
+      const [item, qtd, fonte] = falta
+      if ((inv[item] || 0) < qtd) { note(`${prox}: tem ${inv[item] || 0}/${qtd} do item ${item} — buscando em ${fonte}`); await fazer(fonte); continue }
+    }
     const antes = s.resolvidos.length
     const r = await fazer(prox)
     if (r === 'fim') continue
@@ -789,7 +799,7 @@ const TELAS = [
   }],
   ['fundar', '.gang-saves__spray--primary', async () => { await click('.gang-saves__spray--primary') }],
   ['naming', '#gang-nome-input', async () => { await page.fill('#gang-nome-input', SLOT || 'Bonde do Bot'); await click('.gang-naming-spray') }],
-  ['lobby-vazio', '.gang-onboarding-spray', async () => { await click('.gang-onboarding-spray') }],
+  ['lobby-vazio', '.gang-lobby-convite__entrar', async () => { await click('.gang-lobby-convite__entrar') }],
   ['ficha-modal', '.gang-sheet-modal', async () => {
     const sel = page.locator('.gang-sheet-modal__select').first()
     const c = await sel.getAttribute('class', { timeout: 2000 }).catch(() => null); if (c !== null && !c.includes('is-selected')) { await sel.click({ timeout: 3000 }).catch(() => {}); note('recrutou') }
