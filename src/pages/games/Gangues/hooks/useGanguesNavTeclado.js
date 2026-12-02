@@ -26,7 +26,8 @@ const visivel = el => {
 
 const escopo = camadaDoTopo
 
-const candidatos = raiz => [...raiz.querySelectorAll(FOCAVEIS)].filter(el => el.getAttribute('tabindex') !== '-1' && !el.closest('[aria-hidden="true"], [inert]') && visivel(el))
+// a faixa "sem conta / criar conta" é do site, não do jogo: o seletor nunca cai nela
+const candidatos = raiz => [...raiz.querySelectorAll(FOCAVEIS)].filter(el => el.getAttribute('tabindex') !== '-1' && !el.closest('[aria-hidden="true"], [inert], .guest-notice') && visivel(el))
 
 const centro = el => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, r } }
 
@@ -75,7 +76,7 @@ function naOrdem(atual, lista, dir) {
 // botão principal: o do kit (is-principal) ou a escolha de destaque das conversas (variante 'go')
 const PRINCIPAL = '.is-principal, .gdlg-btn--go, .gang-cena-btn--go'
 const ehPrincipal = el => el.matches(PRINCIPAL) && !el.disabled
-const SECUNDARIOS = '.guest-notice, .gang-opcoes-abrir, .gang-voltar-btn, .gang-dlg-skip'
+const SECUNDARIOS = '.gang-voltar-btn, .gang-dlg-skip'
 // o lugar marcado pela tela, o campo de texto ou o botão principal (ou null)
 const preferido = lista =>
   // a tela pode marcar onde o seletor começa (ex.: o card do meio do recrutamento)
