@@ -1,5 +1,6 @@
-// Ícone do botão que faz a ação, no dispositivo que o jogador está usando
-// (Kenney Input Prompts, CC0 — assets/ui/prompts). No toque não aparece nada.
+// Dica da tecla/botão que faz a ação, no dispositivo que o jogador está usando:
+// no teclado, um selo com o nome da tecla (legível); no controle, o botão
+// desenhado (Kenney Input Prompts, CC0 — assets/ui/prompts). No toque, nada.
 import { useMarcaControle, useModoControle } from '../hooks/ganguesControle'
 
 const SVG = import.meta.glob('../assets/ui/prompts/*.svg', { eager: true, import: 'default' })
@@ -20,6 +21,7 @@ export default function GanguesTecla({ acao, className = '' }) {
   const marca = useMarcaControle()
   if (modo === 'toque' || !MAPA[acao]) return null
   const [kb, xb, ps] = MAPA[acao]
-  const nome = modo === 'controle' ? (marca === 'ps' ? ps : xb) : `kb-${kb}`
+  if (modo !== 'controle') return <span className={`gang-tecla gang-tecla--texto ${className}`} aria-hidden="true">{kb === 'escape' ? 'ESC' : kb.toUpperCase()}</span>
+  const nome = marca === 'ps' ? ps : xb
   return <img className={`gang-tecla ${className}`} src={arte(nome)} alt="" aria-hidden="true" draggable="false" />
 }

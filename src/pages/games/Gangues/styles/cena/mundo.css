@@ -272,6 +272,7 @@ html:not(.gang-teclado) .gang-cena-tutorial { bottom: 150px; }
 .gang-menu-bola .gang-tecla { position:absolute; bottom:-10px; right:-10px; width:22px; height:22px; }
 .gang-menu__fechar { display:flex; align-items:center; justify-content:center; gap:8px; }
 /* atalho do item (TAB, F, B): só no item selecionado, no canto de cima, ao lado do ícone do Enter */
-.gang-menu__tecla { display:none; position:absolute; top:-16px; right:46px; width:32px; height:32px; z-index:2; }
-.gang-menu__lista button:is(:focus, .gang-nav-sel) .gang-menu__tecla { display:block; }
+.gang-menu__tecla { display:none; position:absolute; top:-14px; right:84px; width:32px; height:32px; z-index:2; }
+.gang-menu__lista button:is(:focus, .gang-nav-sel) .gang-menu__tecla { display:inline-grid; }
 .gang-menu__switch i { margin-left:auto; }
+:is(.gang-menu-bola, .gang-menu__lista, .gang-world-interagir, .gang-menu__fechar) .gang-tecla--texto, .gang-tecla--texto { display: inline-grid; place-items: center; width: auto; height: auto; min-width: 26px; padding: 4px 7px 3px; border-radius: 4px; background: var(--gang-branco); color: var(--gang-tinta); font: 900 .74rem/1 var(--font-mono); letter-spacing: .06em; box-shadow: 0 2px 0 var(--if-amber), 0 3px 8px rgba(0, 0, 0, .7); filter: none; }
