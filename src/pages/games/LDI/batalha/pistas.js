@@ -6,12 +6,14 @@ export const MUSICA = INIMIGOS[1].musica
 export const BATIDA = 60 / INIMIGOS[1].bpm
 export const PRIMEIRA_NOTA = MUSICA.entrada / MUSICA.velocidade
 export const VOO = 1.65
-export const TOLERANCIA = 0.18
+export const TOLERANCIA = 0.08
+export const CENTRO_ALVO = 86
+export const MEIA_FAIXA = CENTRO_ALVO * TOLERANCIA / VOO
 export const VIDA = 100
 export const FIM_DA_FAIXA = PRIMEIRA_NOTA + 48 * BATIDA
 
 export const DUELOS = [
-  { inimigo: 1, pistas: 2, vida: 192, dano: 16, teclas: ['F', 'J'], frases: [
+  { inimigo: 9, pistas: 2, vida: 192, dano: 16, teclas: ['F', 'J'], frases: [
     [[0, 0], [1, 1], [3, 1, 'd'], [4, 0], [5, 1], [7, 0, 'd']],
     [[0, 1], [1, 0], [2, 1], [3, 0, 'd'], [5, 0], [6, 1], [7, 1, 'd']],
   ] },
