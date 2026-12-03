@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { useLanguage } from '../../../../context/LanguageContext'
+import { useRadio } from '../../../../components/RadioNina/RadioNinaContext'
+import icoRadio from '../../../../assets/images/characters/nina-radio.webp'
 import { focarPrimeiro, useModoControle } from '../controle/lendasControle'
 import { usePreferencias, mudarPref, TEMPOS, TEXTOS } from '../controle/preferencias'
 import { volumes, mudarVolume, estaMudo, alternarMudo, somEscolha } from '../batalha/som'
@@ -22,6 +24,7 @@ import '../styles/opcoes.css'
 // Abre da tela de título e do menu de pausa. Esc/B volta.
 export default function Opcoes({ t, onFechar }) {
   const { locale, changeLocale } = useLanguage()
+  const { tocando: radioTocando, alternar: alternarRadio } = useRadio()
   const prefs = usePreferencias()
   const modo = useModoControle()
   const [vol, setVol] = useState(volumes)
@@ -63,6 +66,7 @@ export default function Opcoes({ t, onFechar }) {
         <h3 className="ld-op__secao">{O('som')}</h3>
         {linha(icoEfeitos, O('efeitos'), deslizante('efeitos', O('efeitos')))}
         {linha(icoMusica, O('musica'), deslizante('musica', O('musica')))}
+        {linha(icoRadio, O('radio'), chave(radioTocando, alternarRadio, O('radio')))}
         {linha(icoMudo, O('mudo'), chave(mudo, () => setMudo(alternarMudo()), O('mudo')))}
 
         <h3 className="ld-op__secao">{O('leitura')}</h3>

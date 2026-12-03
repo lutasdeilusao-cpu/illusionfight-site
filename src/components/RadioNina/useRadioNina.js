@@ -96,7 +96,7 @@ export function useRadioNina() {
   const filtroRef = useRef((k) => podeOuvir(k, nivel, admin))
   const filaRef = useRef([])
   const idxRef = useRef(0)
-  const carregandoRef = useRef(false)
+  const carregandoRef = useRef(null)
   const origemRef = useRef('auto')
   const anunciadaRef = useRef(null)
   // Propagandas: pool do idioma + shuffle-bag sem repetir a última, 1 a cada N músicas
@@ -124,20 +124,20 @@ export function useRadioNina() {
     setTravadas(poolTodoRef.current.filter((t) => !filtroRef.current(t.key)))
   }, [nivel, admin])
 
-  const garantirPool = useCallback(async () => {
-    if (poolTodoRef.current.length || carregandoRef.current) return
-    carregandoRef.current = true
-    try {
-      const p = await buscarPool()
-      poolTodoRef.current = p
-      poolRef.current = p.filter((t) => filtroRef.current(t.key))
-      setPool(poolRef.current)
-      setTravadas(p.filter((t) => !filtroRef.current(t.key)))
-    } catch (err) {
-      console.warn(err)
-    } finally {
-      carregandoRef.current = false
-    }
+  const garantirPool = useCallback(() => {
+    if (poolTodoRef.current.length) return
+    if (carregandoRef.current) return carregandoRef.current
+
+    carregandoRef.current = buscarPool()
+      .then(p => {
+        poolTodoRef.current = p
+        poolRef.current = p.filter((t) => filtroRef.current(t.key))
+        setPool(poolRef.current)
+        setTravadas(p.filter((t) => !filtroRef.current(t.key)))
+      })
+      .catch(err => console.warn(err))
+      .finally(() => { carregandoRef.current = null })
+    return carregandoRef.current
   }, [])
 
   // Recarrega o pool de propaganda sempre que o idioma do site mudou.

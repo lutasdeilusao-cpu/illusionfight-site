@@ -65,7 +65,7 @@ function comItalico(texto) {
 const ARTES = import.meta.glob('../arte/*.webp', { eager: true, query: '?url', import: 'default' })
 export const arteDe = nome => ARTES[`../arte/${nome}.webp`] || null
 
-// Cada quadro usa o tempo escolhido pelo leitor (ms), inclusive o último.
+// O último quadro começa a contar quando a última fala terminou de aparecer.
 export default function Narrativa({ cenaId, linhas, veia, habilidades = [], nome, flags, tempo = 5000, pausado = false, onPronto, onContagem }) {
   // A lista de habilidades entra pela chave, não pela referência: aprender no
   // meio da cena não pode reiniciar o texto.
@@ -85,7 +85,11 @@ export default function Narrativa({ cenaId, linhas, veia, habilidades = [], nome
   }, [cenaId, linhas, veia, chaveHabs, nome]) // eslint-disable-line react-hooks/exhaustive-deps
   const [vistos, setVistos] = useState(1)
   const [acabou, setAcabou] = useState(false)
+  const [ultimaLinhaVisivel, setUltimaLinhaVisivel] = useState(false)
+  const ultimaLinha = useRef(null)
   const noFim = vistos >= quadros.length
+  const temUltimaLinha = noFim && Boolean(quadros.at(-1)?.blocos.length)
+  const aguardandoUltimaLinha = temUltimaLinha && !ultimaLinhaVisivel
   const avancar = () => {
     if (!manual && !pausado && !noFim) setVistos(v => v + 1)
   }
@@ -121,12 +125,51 @@ export default function Narrativa({ cenaId, linhas, veia, habilidades = [], nome
     onPronto?.(false)
   }, [manual]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  // A última linha precisa terminar de aparecer e entrar na área de leitura.
+  useEffect(() => {
+    const linha = ultimaLinha.current
+    if (!linha || !aguardandoUltimaLinha || manual || pausado) return
+
+    let quadroAnimacao
+    let observador
+    const esperarLinha = () => {
+      if (Number(getComputedStyle(linha).opacity) < .99) {
+        quadroAnimacao = requestAnimationFrame(esperarLinha)
+        return
+      }
+
+      const recuo = parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom) || 0
+      const alturaDeLeitura = window.innerHeight - recuo
+      const caixa = linha.getBoundingClientRect()
+      if (caixa.top < 0 || caixa.bottom > alturaDeLeitura) {
+        linha.scrollIntoView({ behavior: 'smooth', block: 'end' })
+      }
+
+      if (!window.IntersectionObserver || alturaDeLeitura <= 0) {
+        setUltimaLinhaVisivel(true)
+        return
+      }
+      const limiar = Math.min(.95, .8 * alturaDeLeitura / Math.max(1, caixa.height))
+      observador = new IntersectionObserver(([entrada]) => {
+        if (!entrada.isIntersecting || entrada.intersectionRatio < limiar) return
+        setUltimaLinhaVisivel(true)
+        observador.disconnect()
+      }, { rootMargin: `0px 0px -${recuo}px`, threshold: limiar })
+      observador.observe(linha)
+    }
+    quadroAnimacao = requestAnimationFrame(esperarLinha)
+    return () => {
+      cancelAnimationFrame(quadroAnimacao)
+      observador?.disconnect()
+    }
+  }, [aguardandoUltimaLinha, manual, pausado])
+
   // Avisa que a página acabou UMA vez só. Durante a virada da página, esta Narrativa
   // ainda está montada recebendo o texto da cena nova; sem a trava, ela avisava de novo
   // e a escolha da página nova abria antes de qualquer quadro.
   useEffect(() => {
     if (acabou) { if (!avisou.current) { avisou.current = true; onPronto?.() } return }
-    if (manual || pausado) return
+    if (manual || pausado || aguardandoUltimaLinha) return
     const terminaEm = performance.now() + tempo
     let timer
     const contar = () => {
@@ -145,7 +188,7 @@ export default function Narrativa({ cenaId, linhas, veia, habilidades = [], nome
       clearTimeout(timer)
       onContagem?.(null)
     }
-  }, [vistos, acabou, tempo, noFim, onPronto, onContagem, manual, pausado])
+  }, [vistos, acabou, tempo, noFim, onPronto, onContagem, manual, pausado, aguardandoUltimaLinha])
 
   // Câmera que acompanha a leitura: o quadro novo entra pelo topo e, se for
   // mais alto que a tela (arte grande + balões), a página desce suave até o fim
@@ -154,15 +197,16 @@ export default function Narrativa({ cenaId, linhas, veia, habilidades = [], nome
     if (manual || pausado) return
     const q = ultimo.current; if (!q) return
     if (vistos > 1) q.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    if (temUltimaLinha) return
     if (q.getBoundingClientRect().height <= window.innerHeight * 0.8) return
     const tm = setTimeout(() => q.scrollIntoView({ behavior: 'smooth', block: 'end' }), Math.max(1200, tempo * 0.4))
     return () => clearTimeout(tm)
-  }, [vistos, pausado, manual, tempo])
+  }, [vistos, pausado, manual, tempo, temUltimaLinha])
 
   return (
     <div className="ld-narrativa" onClick={avancar}>
       {/* quanto falta pro próximo quadro: barrinha discreta, presa no pé da tela */}
-      {!acabou && !manual && !pausado && <span key={`${vistos}-${tempo}`} className="ld-relogio" style={{ '--dur': `${tempo}ms` }} aria-hidden="true" />}
+      {!acabou && !manual && !pausado && !aguardandoUltimaLinha && <span key={`${vistos}-${tempo}`} className="ld-relogio" style={{ '--dur': `${tempo}ms` }} aria-hidden="true" />}
       {quadros.slice(0, vistos).map((q, i) => (
         <motion.figure key={i} ref={i === vistos - 1 ? ultimo : null} className={`ld-quadro${q.arte ? ' tem-arte' : ''}`}
           initial={{ opacity: 0, y: 26, rotate: i % 2 ? 1.4 : -1.4, scale: 0.96 }} animate={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
@@ -180,6 +224,7 @@ export default function Narrativa({ cenaId, linhas, veia, habilidades = [], nome
                 <div className="ld-quadro__moldura is-segunda"><img className="ld-quadro__arte" src={q.arte2} alt="" /></div>
               )}
               <motion.div className={`ld-bloco ld-bloco--${b.tipo}${b.tipo === 'fala' && gritada(b.texto) ? ' is-grito' : ''}`}
+                ref={i === quadros.length - 1 && j === q.blocos.length - 1 ? ultimaLinha : null}
                 initial={{ opacity: 0, y: 6, scale: 0.92 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.3, delay: 0.25 + j * 0.22 }}>
                 {b.nome && <span className="ld-bloco__nome" style={{ '--quem': b.cor }}>{b.nome}</span>}
                 <p>{comItalico(b.texto)}</p>
