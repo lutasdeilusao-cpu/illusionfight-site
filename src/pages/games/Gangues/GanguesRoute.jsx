@@ -36,6 +36,7 @@ import GanguesTitulo from './screens/GanguesTitulo'
 import useGanguesNavTeclado from './hooks/useGanguesNavTeclado'
 import { useLanguage } from '../../../context/LanguageContext'
 import './Gangues.css'
+import { descarregarSavePendente } from './store/slices/ganguesCenaEconomiaSlice.js'
 
 import { GANGUES_VERSION } from '../../../config/version'
 console.log(`[GANGUES] versão carregada: ${GANGUES_VERSION}`)
@@ -59,6 +60,8 @@ export default function GanguesRoute() {
   useEffect(() => { definirSaveAtivo(store._saveId) }, [store._saveId, definirSaveAtivo])
   // Dentro do jogo a página é sempre a coluna de celular.
   useEffect(() => { const h = document.documentElement; h.classList.add('ldi-jogo'); h.classList.remove('is-wide') }, [])
+  // Saiu do jogo pela navegação do site (voltar, menu): grava o que estava pendente.
+  useEffect(() => () => descarregarSavePendente(), [])
   // App no fundo com automático ligado: o jogo segue rodando (ver o hook).
   useGanguesManterVivo()
   const [fase, setFase] = useState('lobby')

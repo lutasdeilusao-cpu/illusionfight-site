@@ -9,6 +9,12 @@ import { repMarcosCruzados } from '../../data/ganguesLoadout.js'
 // sequência (marcar POI + grana + rep) e não faz sentido um upsert por campo.
 let storySaveTimer = null
 let storySavePendente = null
+let pendenteDesde = 0
+// Com ações seguidas (farm, luta) o debounce sozinho nunca grava: no máximo
+// ESPERA_MAX_MS entre a 1ª ação pendente e a gravação.
+const ESPERA_MAX_MS = 2000
+/** Grava agora o que estiver esperando o debounce (sair do jogo pela navegação do site). */
+export function descarregarSavePendente() { if (storySavePendente) { clearTimeout(storySaveTimer); const f = storySavePendente; storySavePendente = null; f() } }
 // Página sumindo (fechar aba, trocar de app, bloquear o celular): grava na hora
 // o que estava esperando o debounce, senão a última ação se perde.
 let saidaLigada = false
@@ -54,11 +60,17 @@ export default function createGanguesCenaEconomiaSlice(set, get) {
       clearTimeout(storySaveTimer)
       const gravar = (saindo = false) => {
         storySavePendente = null
+        pendenteDesde = 0
         const { gangName, storyProgress, cenaProgresso, grana, rep, campaignClears, eventCharacterIds, inventario, equipamentos } = get()
         return salvarProgressoHistoria(saveId, { gangName, storyProgress, cenaProgresso, grana, rep, campaignClears, eventCharacterIds, inventario, equipamentos }, saindo)
       }
       if (agora) gravar()
-      else { storySavePendente = gravar; storySaveTimer = setTimeout(() => gravar(), 800) }
+      else {
+        if (!pendenteDesde) pendenteDesde = Date.now()
+        storySavePendente = gravar
+        if (Date.now() - pendenteDesde >= ESPERA_MAX_MS) gravar()
+        else storySaveTimer = setTimeout(() => gravar(), Math.min(800, ESPERA_MAX_MS - (Date.now() - pendenteDesde)))
+      }
     },
 
     _persistCena: () => get()._persistStory(),
