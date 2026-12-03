@@ -28,7 +28,9 @@
         "guest_desc": "Sem conta, a jornada vive só nesta aba: recarregou ou fechou, perdeu. Com uma conta grátis, ela fica salva e você continua de onde parou.",
         "guest_criar_conta": "Criar conta grátis",
         "status_encerrado": "encerrado",
-        "status_arquivado": "arquivado"
+        "status_arquivado": "arquivado",
+        "status_reescrito": "reescrito",
+        "status_remendado": "remendo"
       },
       "jogo": {
         "ato": "Ato {n}",
@@ -86,7 +88,11 @@
         "encerrado_titulo": "Caso Encerrado",
         "encerrado_texto": "O fio vermelho fechou. O Engenheiro caiu com prova na mão, e os Ecos do depósito voltaram pra casa.",
         "arquivado_titulo": "Caso Arquivado",
-        "arquivado_texto": "Faltou prova. O Engenheiro sumiu, o depósito virou barro. Caso arquivado não é caso perdido: é caso esperando quem tenha paciência."
+        "arquivado_texto": "Faltou prova. O Engenheiro sumiu, o depósito virou barro. Caso arquivado não é caso perdido: é caso esperando quem tenha paciência.",
+        "reescrito_titulo": "Reescrito",
+        "reescrito_texto": "Você reescreveu o NULL_ENTITY por dentro e pagou com a sua conta. Todo mundo que ele apagou voltou. Você nunca mais loga.",
+        "remendado_titulo": "Remendo",
+        "remendado_texto": "Você venceu o NULL lá fora, do jeito normal. O Engenheiro remendou e o NULL voltou menor. O exploit espera numa caixa de sapato."
       },
       "veias": {
         "1": {
@@ -230,7 +236,12 @@
         "titulo": "Duelo de Ritmo",
         "mutar": "Som ligado",
         "ligar_som": "Som desligado",
-        "instrucoes": "Toque quando o centro da nota entrar na faixa iluminada. ✦ Golpeia. ◆ Defende.",
+        "instrucoes": "Aperte no amarelo ou no verde. Antecipar o toque perde a nota.",
+        "soco": "Soco",
+        "chute": "Chute",
+        "defesa": "Defesa",
+        "cedo": "Cedo demais",
+        "chutou": "Acertou o chute",
         "pistas": "pistas",
         "pista": "Pista",
         "lutar": "Lutar",
@@ -997,6 +1008,80 @@
               "q3": "A porta não abre sem o cartão nesse quadro."
             },
             "fixo": {}
+          },
+          "ferro": {
+            "titulo": "O Fundo do Ferro-Velho",
+            "intro": "Seis quadros até o baú. A prensa não sai do lugar: alguém tem que desligar ela.",
+            "venceu": "A página roda limpa e o baú abre: a outra metade do exploit.",
+            "el": {
+              "cao": "Cão-robô",
+              "prensa": "Prensa",
+              "alavanca": "Alavanca",
+              "chave": "Chave-mestra corrompida",
+              "sucata": "Sucata"
+            },
+            "pego": {
+              "cao": "O cão-robô te farejou nesse quadro.",
+              "prensa": "A prensa fechou com você no meio."
+            },
+            "trava": {
+              "q4": "O portão não abre sem a chave-mestra nesse quadro."
+            },
+            "fixo": {
+              "prensa": "A prensa é pesada demais pra recortar. Desliga ela."
+            }
+          },
+          "yohu": {
+            "titulo": "O Andar da Coleta",
+            "intro": "Segurança que não sai, câmera presa na parede, drone na ronda. Recorte, cole, desligue.",
+            "venceu": "A página roda limpa até a sala do Engenheiro.",
+            "el": {
+              "seguranca": "Segurança",
+              "alarme": "Alarme de incêndio",
+              "cracha": "Crachá clonado",
+              "camera": "Câmera",
+              "curto": "Curto-circuito",
+              "drone": "Drone"
+            },
+            "pego": {
+              "seguranca": "O segurança te pediu o crachá.",
+              "camera": "A câmera te filmou passando.",
+              "drone": "O drone passou a luz em você."
+            },
+            "trava": {
+              "q2": "A catraca não gira sem o crachá nesse quadro."
+            },
+            "fixo": {
+              "seguranca": "Segurança não se recorta. Mas alarme de incêndio tira qualquer um da cadeira.",
+              "camera": "A câmera está chumbada na parede. Um curto apaga ela."
+            }
+          },
+          "null": {
+            "titulo": "Dentro do NULL_ENTITY",
+            "intro": "A página dele é feita de olhos. Leve o exploit até o núcleo; as linhas de código cegam os olhos presos.",
+            "venceu": "O núcleo para de bater. Agora você reescreve.",
+            "el": {
+              "exploit": "Exploit inteiro",
+              "olho1": "Olho vermelho",
+              "olho2": "Olho vermelho",
+              "olho3": "Olho solto",
+              "linha_a": "Linha de código",
+              "linha_b": "Linha de código",
+              "espelho": "Espelho"
+            },
+            "pego": {
+              "olho1": "Um olho vermelho te viu.",
+              "olho2": "Um olho vermelho te viu.",
+              "olho3": "O olho solto te achou.",
+              "espelho": "O espelho te mostrou pro NULL."
+            },
+            "trava": {
+              "q6": "O núcleo só abre com o exploit nesse quadro."
+            },
+            "fixo": {
+              "olho1": "Esse olho é raiz do NULL. Uma linha de código cega ele.",
+              "olho2": "Esse olho é raiz do NULL. Uma linha de código cega ele."
+            }
           }
         },
         "rede": {
@@ -1010,6 +1095,16 @@
             "titulo": "A Energia da Porta",
             "intro": "Gire as placas até a energia do núcleo chegar na porta.",
             "venceu": "O cabo acende de ponta a ponta. A trava solta com um clique."
+          },
+          "mdi": {
+            "titulo": "O Furo no MDI",
+            "intro": "Gire as placas até a energia chegar no arquivo do MDI. Kaeda está olhando.",
+            "venceu": "O furo abre limpo. Nenhum alarme."
+          },
+          "cameras": {
+            "titulo": "As Câmeras do Andar",
+            "intro": "Leve a energia até o painel das câmeras e elas passam a mostrar o corredor vazio.",
+            "venceu": "As câmeras entram em loop. O andar é seu."
           }
         },
         "fuga": {
@@ -1024,6 +1119,16 @@
             "titulo": "Andar Sem Rastro",
             "intro": "Chegue na saída verde sem terminar o turno na vista vermelha do ICE.",
             "venceu": "Você sai do servidor e o ICE nem percebeu."
+          },
+          "mascate": {
+            "titulo": "O Depósito do Mascate",
+            "intro": "Três ICE de aluguel. Pegue o cartão (dourado) pra abrir as portas e chegue na saída verde.",
+            "venceu": "Você sai com o backup do velho debaixo do braço."
+          },
+          "cofre": {
+            "titulo": "Os Anéis do Cofre",
+            "intro": "Quatro ICE, três anéis. O cartão está no anel do meio; o terminal, atrás da última porta.",
+            "venceu": "Você chega no terminal do Engenheiro sem acender nenhum leque."
           }
         },
         "telhados": {

@@ -2,12 +2,18 @@ import { useEffect, useRef, useState } from 'react'
 import { useLanguage } from '../../../../context/LanguageContext'
 import { useReader } from '../../../../context/ReaderContext'
 import { alternarMudo, estaMudo, ligarSom, pararMusica, somApanhou, somBatida, somBloqueio, somGolpe, somNocaute, tocarMusica } from './som'
-import { BATIDA, CENTRO_ALVO, criarNotas, DUELOS, FIM_DA_FAIXA, MEIA_FAIXA, MUSICA, PRIMEIRA_NOTA, TOLERANCIA, VIDA, VOO } from './pistas'
+import { ALERTA, BATIDA, CENTRO_ALVO, criarNotas, DUELOS, faseDaNota, FIM_DA_FAIXA, MEIA_FAIXA, MUSICA, PRIMEIRA_NOTA, TOLERANCIA, VIDA, VOO } from './pistas'
 import arena from '../arte/1.3d-luta-1.webp'
 import luta from '../assets/ui/icone-luta.webp'
 import atleta from './sprites/protagonista-soco.webp'
 import bot from './sprites/bot-neoguide-soco.webp'
+import botao from './sprites/botao-fliperama.webp'
+import icoSoco from './sprites/nota-soco.webp'
+import icoChute from './sprites/nota-chute.webp'
+import icoDefesa from './sprites/nota-defesa.webp'
 import './pistas.css'
+
+const ICONES = { soco: icoSoco, chute: icoChute, defesa: icoDefesa }
 
 const POSICOES = ['0% 0%', '100% 0%', '0% 100%', '100% 100%']
 
@@ -69,6 +75,7 @@ export default function PistasLab() {
     const ficha = DUELOS[indice]
     ligarSom()
     const audio = tocarMusica(MUSICA.url, MUSICA.velocidade)
+    audio.volume *= 0.76
     const inicio = performance.now()
     const notas = criarNotas(ficha)
     const jogo = {
@@ -85,6 +92,21 @@ export default function PistasLab() {
     pararMusica()
     estado.current = null
     setPartida(null)
+  }
+
+  function errar(jogo, nota, tempo, cedo = false) {
+    nota.resolvida = true
+    nota.passou = !cedo
+    jogo.erros++
+    jogo.combo = 0
+    jogo.aviso = {
+      chave: cedo ? 'cedo' : nota.defesa ? 'apanhou' : 'perdeu_golpe',
+      hora: tempo, pista: nota.pista, fase: 'vermelho',
+    }
+    if (nota.defesa) {
+      jogo.vida = Math.max(0, jogo.vida - jogo.ficha.dano)
+      somApanhou()
+    }
   }
 
   useEffect(() => {
@@ -114,15 +136,8 @@ export default function PistasLab() {
       }
       for (const nota of partida.notas) {
         if (nota.resolvida || partida.tempo <= nota.hora + TOLERANCIA) continue
-        nota.resolvida = true
-        partida.erros++
-        partida.combo = 0
-        partida.aviso = { chave: nota.defesa ? 'apanhou' : 'perdeu_golpe', hora: partida.tempo, pista: nota.pista }
-        if (nota.defesa) {
-          partida.vida = Math.max(0, partida.vida - partida.ficha.dano)
-          somApanhou()
-          if (partida.vida === 0) break
-        }
+        errar(partida, nota, partida.tempo)
+        if (partida.vida === 0) break
       }
       if (partida.vida === 0 || partida.tempo >= FIM_DA_FAIXA) {
         encerrar(partida, partida.vida === 0 ? 'derrota' : 'tempo')
@@ -142,17 +157,26 @@ export default function PistasLab() {
       ? jogo.audio.currentTime / MUSICA.velocidade
       : (performance.now() - jogo.relogioLocal) / 1000
     const nota = jogo.notas.find(n => !n.resolvida && n.pista === pista && Math.abs(n.hora - tempo) <= TOLERANCIA)
-    if (!nota) return
+    if (!nota) {
+      const ultimasDaPista = jogo.notas.filter(n => n.pista === pista)
+      if (ultimasDaPista.some(n => n.passou && tempo - n.hora <= ALERTA)) return
+      const perdida = ultimasDaPista.find(n => !n.resolvida)
+      if (!perdida) return
+      errar(jogo, perdida, tempo, tempo < perdida.hora)
+      if (jogo.vida === 0) encerrar(jogo, 'derrota')
+      else setQuadro(q => q + 1)
+      return
+    }
     nota.resolvida = true
     jogo.acertos++
     jogo.combo++
     jogo.melhor = Math.max(jogo.melhor, jogo.combo)
-    jogo.aviso = { chave: nota.defesa ? 'defendeu' : 'golpe', hora: tempo, pista }
+    jogo.aviso = { chave: nota.defesa ? 'defendeu' : nota.tipo === 'chute' ? 'chutou' : 'golpe', hora: tempo, pista, fase: faseDaNota(nota.hora - tempo) }
     if (nota.defesa) somBloqueio(true)
     else {
-      jogo.soco = tempo + 0.04
+      if (nota.tipo === 'soco') jogo.soco = tempo + 0.04
       jogo.inimigo = Math.max(0, jogo.inimigo - 12)
-      somGolpe('soco')
+      somGolpe(nota.tipo)
     }
     if (jogo.inimigo === 0) encerrar(jogo, 'vitoria')
     else setQuadro(q => q + 1)
@@ -188,6 +212,7 @@ export default function PistasLab() {
         <section className="lp-menu">
           <img src={luta} alt="" />
           <p>{texto('instrucoes')}</p>
+          <div className="lp-legenda">{Object.entries(ICONES).map(([tipo, icone]) => <span key={tipo}><img src={icone} alt="" />{texto(tipo)}</span>)}</div>
           <div className="lp-niveis">
             {DUELOS.map((ficha, i) => (
               <button key={ficha.pistas} type="button" aria-pressed={i === nivel} onClick={() => setNivel(i)}>
@@ -210,27 +235,32 @@ export default function PistasLab() {
             </div>
             {duelo.inimigo === 9 && <Lutadores partida={partida} />}
             <div className="lp-trilhos" style={{
+              '--lp-botao': `url("${botao}")`,
               '--lp-pistas': duelo.pistas,
               '--lp-alvo-inicio': `${CENTRO_ALVO - MEIA_FAIXA}%`,
               '--lp-alvo-altura': `${2 * MEIA_FAIXA}%`,
             }}>
-              {duelo.teclas.map((tecla, pista) => (
-                <button type="button" key={tecla} className="lp-pista" aria-label={`${texto('pista')} ${pista + 1} (${tecla})`} disabled={Boolean(resultado)}
-                  data-acesa={aviso?.pista === pista && (aviso.chave === 'golpe' || aviso.chave === 'defendeu')}
-                  onPointerDown={e => { if (e.button === 0) { e.preventDefault(); tocar(pista) } }}
-                  onClick={e => { if (e.detail === 0) tocar(pista) }}>
-                  <span className="lp-curso" aria-hidden="true">
-                    <span className="lp-alvo" />
-                    {!resultado && partida.notas.filter(n => n.pista === pista && !n.resolvida && n.hora - partida.tempo <= VOO).map(n => (
-                      <span key={n.id} className={`lp-nota${n.defesa ? ' lp-nota--defesa' : ''}${Math.abs(n.hora - partida.tempo) <= TOLERANCIA ? ' lp-nota--valida' : ''}`}
-                        style={{ '--lp-y': `${CENTRO_ALVO * (1 - (n.hora - partida.tempo) / VOO)}%` }}>
-                        {n.defesa ? '◆' : '✦'}
-                      </span>
-                    ))}
-                  </span>
-                  <span className="lp-tecla" aria-hidden="true"><b>{tecla}</b><span>{pista + 1}</span></span>
-                </button>
-              ))}
+              {duelo.teclas.map((tecla, pista) => {
+                const notas = resultado ? [] : partida.notas.filter(n => n.pista === pista && !n.resolvida && n.hora - partida.tempo <= VOO)
+                const fase = faseDaNota((notas[0]?.hora ?? Infinity) - partida.tempo) || (aviso?.pista === pista ? aviso.fase : undefined)
+                return (
+                  <button type="button" key={tecla} className="lp-pista" aria-label={`${texto('pista')} ${pista + 1} (${tecla})`} disabled={Boolean(resultado)}
+                    data-fase={fase}
+                    onPointerDown={e => { if (e.button === 0) { e.preventDefault(); tocar(pista) } }}
+                    onClick={e => { if (e.detail === 0) tocar(pista) }}>
+                    <span className="lp-curso" aria-hidden="true">
+                      <span className="lp-alvo" />
+                      {notas.map(n => (
+                        <span key={n.id} className={`lp-nota lp-nota--${n.tipo}${Math.abs(n.hora - partida.tempo) <= TOLERANCIA ? ' lp-nota--valida' : ''}`}
+                          style={{ '--lp-y': `${CENTRO_ALVO * (1 - (n.hora - partida.tempo) / VOO)}%` }}>
+                          <img src={ICONES[n.tipo]} alt="" />
+                        </span>
+                      ))}
+                    </span>
+                    <span className="lp-tecla" aria-hidden="true"><span className="lp-arcade"><b>{tecla}</b><span>{pista + 1}</span></span></span>
+                  </button>
+                )
+              })}
             </div>
             {resultado && (
               <section className="lp-resultado" aria-live="polite">
