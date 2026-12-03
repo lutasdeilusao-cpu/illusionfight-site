@@ -41,7 +41,7 @@ const PALAVRA = { soco: 'POW!', cruzado: 'KRAK!', chute: 'THWACK!', defesa: 'CLA
 
 export function Impacto({ aviso }) {
   return (
-    <div className={`lp-impacto lp-impacto--${aviso.efeito}`} aria-hidden="true">
+    <div className={`lp-impacto lp-impacto--${aviso.efeito}`} data-potencia={Boolean(aviso.energizado)} aria-hidden="true">
       <Faiscas tipo={aviso.efeito} />
       <strong>{PALAVRA[aviso.efeito]}</strong>
       {aviso.dano > 0 && <b>−{aviso.dano}</b>}

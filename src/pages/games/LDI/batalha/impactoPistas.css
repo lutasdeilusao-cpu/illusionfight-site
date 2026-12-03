@@ -38,6 +38,8 @@
   font: 950 italic clamp(1.35rem, 6vw, 2.75rem)/1 var(--font-display, system-ui);
   text-shadow: 2px 3px #261925, -1px -1px #211321, 0 0 12px var(--lp-faísca);
 }
+.lp-impacto[data-potencia='true'] { --lp-faísca: #ffee9c; }
+.lp-impacto[data-potencia='true'] b { color: #ffe281; }
 .lp-impacto b { font: 800 .9rem var(--font-mono, monospace); color: #fff; }
 .lp-faiscas {
   position: absolute;
@@ -68,6 +70,7 @@
   color: #ffe59d;
   text-shadow: 0 1px 6px #332010;
 }
+.lp-combo--poder { color: #ffdf7f; font-size: .78rem; }
 .lp-corte-poder {
   position: absolute;
   z-index: 5;
@@ -78,6 +81,18 @@
   pointer-events: none;
   overflow: hidden;
   background: radial-gradient(ellipse, #35170b44, #0a0716db 76%);
+}
+.lp-corte-poder > div {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+}
+.lp-corte-poder small {
+  padding: 5px 9px;
+  color: #fff1c4;
+  background: #211830;
+  font: 750 .8rem var(--font-body, system-ui);
 }
 .lp-corte-poder strong {
   padding: 10px 32px;
