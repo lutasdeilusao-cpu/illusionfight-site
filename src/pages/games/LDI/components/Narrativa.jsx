@@ -65,13 +65,7 @@ function comItalico(texto) {
 const ARTES = import.meta.glob('../arte/*.webp', { eager: true, query: '?url', import: 'default' })
 export const arteDe = nome => ARTES[`../arte/${nome}.webp`] || null
 
-// Revela um quadro de cada vez. Cada quadro fica o tempo escolhido pelo leitor
-// (`tempo`, ms; quadro com muito texto ganha mais, na proporção), com uma barrinha
-// enchendo embaixo; tocar adianta. A página só termina (onPronto → a escolha abre)
-// DEPOIS do tempo de leitura do último quadro — nunca no instante em que ele aparece.
-const LETRAS_POR_TEMPO = 200
-// No último quadro, a escolha nunca abre antes de FIM_MIN: chegar no fim não quer dizer que terminou de ler.
-const FIM_MIN = 5000
+// Cada quadro usa o tempo escolhido pelo leitor (ms), inclusive o último.
 export default function Narrativa({ cenaId, linhas, veia, habilidades = [], nome, flags, tempo = 5000, pausado = false, onPronto, onContagem }) {
   // A lista de habilidades entra pela chave, não pela referência: aprender no
   // meio da cena não pode reiniciar o texto.
@@ -91,17 +85,9 @@ export default function Narrativa({ cenaId, linhas, veia, habilidades = [], nome
   }, [cenaId, linhas, veia, chaveHabs, nome]) // eslint-disable-line react-hooks/exhaustive-deps
   const [vistos, setVistos] = useState(1)
   const [acabou, setAcabou] = useState(false)
-  const atual = quadros[vistos - 1]
-  const letrasAtual = atual ? atual.blocos.reduce((s, b) => s + b.texto.length, 0) : 0
   const noFim = vistos >= quadros.length
-  const dur = Math.round(Math.max(noFim ? FIM_MIN : 0, tempo * Math.max(1, letrasAtual / LETRAS_POR_TEMPO)))
-  // Quando o último quadro apareceu (o toque não pula a espera do fim).
-  const fimEm = useRef(null)
-  if (noFim && fimEm.current === null && !pausado) fimEm.current = Date.now()
   const avancar = () => {
-    if (manual || pausado) return
-    if (!noFim) setVistos(v => v + 1)
-    else if (Date.now() - fimEm.current >= FIM_MIN) setAcabou(true)
+    if (!manual && !pausado && !noFim) setVistos(v => v + 1)
   }
   const ultimo = useRef(null)
   const avisou = useRef(false)
@@ -140,8 +126,8 @@ export default function Narrativa({ cenaId, linhas, veia, habilidades = [], nome
   // e a escolha da página nova abria antes de qualquer quadro.
   useEffect(() => {
     if (acabou) { if (!avisou.current) { avisou.current = true; onPronto?.() } return }
-    if (manual || pausado) { fimEm.current = noFim && !manual ? null : fimEm.current; return }
-    const terminaEm = performance.now() + dur
+    if (manual || pausado) return
+    const terminaEm = performance.now() + tempo
     let timer
     const contar = () => {
       const restante = terminaEm - performance.now()
@@ -159,7 +145,7 @@ export default function Narrativa({ cenaId, linhas, veia, habilidades = [], nome
       clearTimeout(timer)
       onContagem?.(null)
     }
-  }, [vistos, acabou, dur, noFim, onPronto, onContagem, manual, pausado])
+  }, [vistos, acabou, tempo, noFim, onPronto, onContagem, manual, pausado])
 
   // Câmera que acompanha a leitura: o quadro novo entra pelo topo e, se for
   // mais alto que a tela (arte grande + balões), a página desce suave até o fim
@@ -169,14 +155,14 @@ export default function Narrativa({ cenaId, linhas, veia, habilidades = [], nome
     const q = ultimo.current; if (!q) return
     if (vistos > 1) q.scrollIntoView({ behavior: 'smooth', block: 'start' })
     if (q.getBoundingClientRect().height <= window.innerHeight * 0.8) return
-    const tm = setTimeout(() => q.scrollIntoView({ behavior: 'smooth', block: 'end' }), Math.max(1200, dur * 0.4))
+    const tm = setTimeout(() => q.scrollIntoView({ behavior: 'smooth', block: 'end' }), Math.max(1200, tempo * 0.4))
     return () => clearTimeout(tm)
-  }, [vistos, pausado]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [vistos, pausado, manual, tempo])
 
   return (
     <div className="ld-narrativa" onClick={avancar}>
       {/* quanto falta pro próximo quadro: barrinha discreta, presa no pé da tela */}
-      {!acabou && !manual && !pausado && <span key={vistos} className="ld-relogio" style={{ '--dur': `${dur}ms` }} aria-hidden="true" />}
+      {!acabou && !manual && !pausado && <span key={`${vistos}-${tempo}`} className="ld-relogio" style={{ '--dur': `${tempo}ms` }} aria-hidden="true" />}
       {quadros.slice(0, vistos).map((q, i) => (
         <motion.figure key={i} ref={i === vistos - 1 ? ultimo : null} className={`ld-quadro${q.arte ? ' tem-arte' : ''}`}
           initial={{ opacity: 0, y: 26, rotate: i % 2 ? 1.4 : -1.4, scale: 0.96 }} animate={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
