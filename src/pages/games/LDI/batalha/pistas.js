@@ -7,14 +7,20 @@ export const BATIDA = 60 / INIMIGOS[1].bpm
 export const PRIMEIRA_NOTA = MUSICA.entrada / MUSICA.velocidade
 export const VOO = 1.65
 export const TOLERANCIA = 0.112
+const FOLGA_ADIANTADA = 0.045
 export const PERFEITO = 0.038
 export const ALERTA = 0.22
 export const CENTRO_ALVO = 100 / (1 + TOLERANCIA / VOO)
 export const MEIA_FAIXA = CENTRO_ALVO * TOLERANCIA / VOO
+// Intervalo positivo significa que a nota ainda está chegando.
+export function notaNoTempo(intervalo) {
+  return intervalo >= -TOLERANCIA && intervalo <= TOLERANCIA + FOLGA_ADIANTADA
+}
+
 export function faseDaNota(intervalo) {
   const distancia = Math.abs(intervalo)
   if (distancia <= PERFEITO) return 'verde'
-  if (distancia <= TOLERANCIA) return 'amarelo'
+  if (notaNoTempo(intervalo)) return 'amarelo'
   if (distancia <= ALERTA) return 'vermelho'
   return undefined
 }
