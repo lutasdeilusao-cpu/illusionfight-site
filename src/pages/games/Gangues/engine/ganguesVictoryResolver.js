@@ -3,6 +3,7 @@
 // aqui chama store.* — só recebe dados e devolve números prontos pra aplicar.
 // Isso permite testar a distribuição de AP/recompensa sem montar componente.
 import { getGanguesLevelFromXp } from '../data/ganguesCharacters.js'
+import { ganguesApCostForLevel } from '../data/ganguesLoadout.js'
 
 /** Nome do combatente pro relatório — numera instâncias repetidas do mesmo
  *  molde de inimigo (ver gerarBandoInimigo/numeroInstancia). */
@@ -88,8 +89,24 @@ export function apPorInimigo(pontosInimigo, pontosMaisForte, tamanhoTime = 1) {
   return Math.max(GANGUES_AP_PISO_MINIMO, GANGUES_AP_POR_INIMIGO_BASE - niveisAbaixoDaTolerancia * time)
 }
 
-export function calcularApTotal({ victory, enemyCount, cenaChefe, torre, torreAndar, inimigosAttrs, pontosMaisForte, tamanhoTime = 1, territorioId = 'pista' }) {
+/** XP medido pelo custo do próximo nível (PROPOSTA_REBALANCEAMENTO.md §3):
+ *  uma luta justa rende 1/5,5 do nível pra cada um da tropa, e o fator pela
+ *  diferença de ficha (inimigo − teu mais forte) sobe/desce suave, sem degrau:
+ *  f = 1 + 0,12 × diferença, entre 0,5 (inimigo bem mais fraco) e 2,5. */
+const GANGUES_LUTAS_POR_NIVEL = 5.5
+const fatorDiferenca = d => Math.min(2.5, Math.max(0.5, 1 + 0.12 * d))
+export function apPelaCurva({ nivelMaisForte, tamanhoTime, inimigosAttrs, pontosMaisForte }) {
+  const porLuta = ganguesApCostForLevel(nivelMaisForte) * Math.max(1, tamanhoTime) / GANGUES_LUTAS_POR_NIVEL
+  const n = inimigosAttrs.length
+  return inimigosAttrs.reduce((soma, attrs) => soma + (porLuta / n) * fatorDiferenca(pontosDeAtributos(attrs) - (pontosMaisForte ?? 0)), 0)
+}
+
+export function calcularApTotal({ victory, enemyCount, cenaChefe, torre, torreAndar, inimigosAttrs, pontosMaisForte, tamanhoTime = 1, territorioId = 'pista', nivelMaisForte }) {
   if (!victory) return 1
+  if (Number.isFinite(nivelMaisForte) && Array.isArray(inimigosAttrs) && inimigosAttrs.length) {
+    const multiplicadorTorre = torre ? 1 + Math.floor(torreAndar / 5) : 1
+    return Math.max(1, Math.round(apPelaCurva({ nivelMaisForte, tamanhoTime, inimigosAttrs, pontosMaisForte }) * (cenaChefe ? 5 : 1) * multiplicadorTorre))
+  }
   const multiplicadorChefe = cenaChefe ? 5 : 1
   const multiplicadorTerritorio = torre ? 1 : recompensaDoTerritorio(territorioId).apMult
   const multiplicadorTorre = torre ? 1 + Math.floor(torreAndar / 5) : 1

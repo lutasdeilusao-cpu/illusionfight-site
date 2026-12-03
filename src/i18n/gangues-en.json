@@ -740,7 +740,7 @@
         "aliado": "An ally went down? They're out for the rest of the fight, but the rest of your crew keeps swinging. Keep an eye on everyone's PV."
       },
       "xp_tutorial": {
-        "regra": "Fight points aren't split evenly: whoever finishes off the most takes the biggest share. Beating someone way weaker than your strongest pays little (never under 5); taking on someone stronger pays double or triple."
+        "regra": "Fight points aren't split evenly: whoever finishes off the most takes the biggest share. Beating someone way weaker than your strongest pays half; taking on someone stronger pays more — the stronger they are, the more points."
       },
       "descanso_tutorial": {
         "recuperar": "Here the crew rests: 10 heals whoever's standing, 30 gets the downed back up too, and 50 is the full job — health, downed and status. Status only goes away here or with a cure."

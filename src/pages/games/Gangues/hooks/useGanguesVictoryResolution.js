@@ -14,6 +14,7 @@ import { GANGUES_ITENS_LISTA } from '../data/ganguesItens.js'
 import { ALEATORIO_TIPOS } from '../engine/ganguesEncontroAleatorio.js'
 import { desligarAutomaticos } from './useGanguesBrigaAutomatica.js'
 import { useGanguesStore } from '../store/useGanguesStore'
+import { getGanguesLevelFromXp } from '../data/ganguesCharacters.js'
 
 const naoDominado = (territorioId) => {
   const terr = GANGUES_TERRITORIOS.find(t => t.id === territorioId)
@@ -69,7 +70,7 @@ export default function useGanguesVictoryResolution({ store, user, report, victo
     // ganguesVictoryResolver.js pra régua completa).
     const inimigosAttrs = inimigosCombatentes.map(c => c.attributes)
     const pontosMaisForte = Math.max(1, ...match.playerTeam.map(m => ['A', 'H', 'D', 'PV', 'PM'].reduce((s, k) => s + (Number(m.attributes?.[k]) || 0), 0)))
-    const apBruto = calcularApTotal({ victory, enemyCount, cenaChefe, torre, torreAndar, inimigosAttrs, pontosMaisForte, tamanhoTime: match.playerTeam.length, territorioId: storyAlvo?.territorioId })
+    const apBruto = calcularApTotal({ victory, enemyCount, cenaChefe, torre, torreAndar, inimigosAttrs, pontosMaisForte, tamanhoTime: match.playerTeam.length, territorioId: storyAlvo?.territorioId, nivelMaisForte: Math.max(1, ...match.playerTeam.map(m => getGanguesLevelFromXp(m.xp_total ?? 0))) })
     // Piso: "vai chegar no limiar mínimo que vai dar um ponto por
     // personagem da gangue e acabou" — mesmo depois de descontar tudo (farm
     // de inimigo muito mais fraco), a luta nunca rende menos que 1 AP por
