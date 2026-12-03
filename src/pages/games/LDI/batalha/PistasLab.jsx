@@ -34,10 +34,18 @@ function lerNivel() {
 }
 
 function Barra({ texto, vida, total, inimigo }) {
+  const fracao = vida / total
+  const critica = fracao > 0 && fracao <= 0.25
   return (
-    <div className={`lp-vida${inimigo ? ' lp-vida--inimigo' : ''}`}>
-      <span>{texto}</span>
-      <progress value={vida} max={total} aria-label={texto} />
+    <div className={`lp-vida${inimigo ? ' lp-vida--inimigo' : ''}`} data-critica={critica}>
+      <span className="lp-vida__linha"><span>{texto}</span><b aria-hidden="true">{vida}/{total}</b></span>
+      <div className="lp-hp" style={{ '--lp-hp': `${100 * fracao}%` }}>
+        <progress value={vida} max={total} aria-label={texto} />
+        <span className="lp-hp__interior" aria-hidden="true">
+          <span className="lp-hp__rastro" />
+          <span className="lp-hp__sangue" />
+        </span>
+      </div>
     </div>
   )
 }
