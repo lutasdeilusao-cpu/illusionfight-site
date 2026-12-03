@@ -811,10 +811,10 @@ async function jogar() {
     if (ciclo % 5 === 0) note(`⏱ ${tempoVideo()} · estado: nível ${s.nivel} · pv ${Math.round(s.pvFrac * 100)}% · grana ${s.grana} · rep ${s.rep} · dívida ${s.divida} · feitos ${s.resolvidos.length}`)
     if (s.divida > 0 && s.grana >= s.divida) { await fazer(CFG.agiota, 'pagar dívida'); continue }
     // Deve e a grana não paga: o Clube da Luta quita tudo (quem deve nunca é barrado pelo gate de rep).
-    // Perdeu: farm normal e só tenta de novo 2 níveis depois (ou 40 ciclos).
+    // Perdeu: farma 1 nível e volta pro Clube — com dívida é sempre o Clube.
     if (s.divida > 0 && s.grana < s.divida && ciclo >= clubeBloqueadoAte.ciclo && s.nivel >= clubeBloqueadoAte.nivel) {
       const temAgiota = s.alvos.some(a => a.id === CFG.agiota) || await page.evaluate(i => Boolean(window.__botLocalizar(i)), CFG.agiota).catch(() => false)
-      if (temAgiota) { const ok = await irAoClube(s); if (!ok) clubeBloqueadoAte = { ciclo: ciclo + 40, nivel: s.nivel + 2 }; continue }
+      if (temAgiota) { const ok = await irAoClube(s); if (!ok) clubeBloqueadoAte = { ciclo: ciclo + 1, nivel: s.nivel + 1 }; continue }  // com dívida é sempre o Clube (Isaias): perdeu, farma 1 nível e volta
     }
     const temCaido = s.membros.some(m => m.pv <= 0)
     if (s.pvFrac < 0.55 && s.grana >= (temCaido ? 30 : 10) && ciclo >= curaBloqueadaAte) {

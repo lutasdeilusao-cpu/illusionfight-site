@@ -90,7 +90,7 @@ export function criarCaos({ page, ctx, estado, note, bug, marco, shot, recuperar
         const n = await bs.count().catch(() => 0); if (!n) break
         const b = bs.nth(Math.floor(Math.random() * n))
         const txt = ((await b.innerText({ timeout: 500 }).catch(() => '')) + ' ' + ((await b.getAttribute('class').catch(() => '')) || '')).toLowerCase()
-        if (/apagar|delete|excluir|sair da conta|logout|vender|mete o p|abandon|resetar|crie|criar conta|saida|sa[ií]da|bairro|mapa/.test(txt)) continue
+        if (/apagar|delete|excluir|sair da conta|logout|vender|mete o p|abandon|resetar|crie|criar conta|saida|sa[ií]da|bairro|mapa|celular|controle/.test(txt)) continue
         await b.click({ timeout: 800, force: Math.random() < 0.3 }).catch(() => {})
         if (Math.random() < 0.3) await b.dblclick({ timeout: 800 }).catch(() => {})
         await sleep(150 + Math.random() * 300)
@@ -131,6 +131,9 @@ export function criarCaos({ page, ctx, estado, note, bug, marco, shot, recuperar
     // e deixa as outras janelas pro tratamento normal do bot (resolverModais).
     for (let i = 0; i < 6; i++) {
       if (await vis('.gang-menu__painel').catch(() => false)) { await page.locator('.gang-menu__fechar').first().click({ timeout: 1500 }).catch(() => {}); await sleep(400); continue }
+      // janela de fora do jogo (ex.: QR do celular como controle) — fecha pelo botão
+      const fechar = page.locator('[role="dialog"] button, [aria-modal="true"] button').filter({ hasText: /^Fechar$/ }).first()
+      if (await fechar.count().catch(() => 0)) { await fechar.click({ timeout: 1500 }).catch(() => {}); await sleep(400); continue }
       break
     }
     await resolverModais(60e3).catch(() => {})

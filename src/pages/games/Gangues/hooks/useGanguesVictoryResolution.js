@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react'
 import { registrarPontuacaoArenaRanking } from '../../../../hooks/useLeaderboardDB'
 import { sfx } from '../../../../lib/sfx'
 import { calcularApTotal, calcularPesosEParticipantes, calcularRecompensaCena } from '../engine/ganguesVictoryResolver.js'
-import { tetoDaRinha } from '../data/ganguesTerritorios.js'
+import { tetoDaRinha, estadoTerritorio, GANGUES_TERRITORIOS } from '../data/ganguesTerritorios.js'
 import { GANGUES_LEVEL_CAP } from '../data/ganguesCharacters.js'
 import { GANGUES_AP_PRIMEIRA_VITORIA } from '../data/ganguesLoadout.js'
 import { CENAS_POR_ID, destinoSocorroDerrota, custoRecuperacaoRinha } from '../data/cenas/cenaHelpers.js'
@@ -14,6 +14,11 @@ import { GANGUES_ITENS_LISTA } from '../data/ganguesItens.js'
 import { ALEATORIO_TIPOS } from '../engine/ganguesEncontroAleatorio.js'
 import { desligarAutomaticos } from './useGanguesBrigaAutomatica.js'
 import { useGanguesStore } from '../store/useGanguesStore'
+
+const naoDominado = (territorioId) => {
+  const terr = GANGUES_TERRITORIOS.find(t => t.id === territorioId)
+  return Boolean(terr) && estadoTerritorio(terr, useGanguesStore.getState().storyProgress) !== 'dominado'
+}
 import { bonusGranaDasCartas } from '../engine/ganguesCartaEfeitos.js'
 
 export default function useGanguesVictoryResolution({ store, user, report, victory, storyAlvo, match, torre, torreAndar, clube, emCena, noModoHistoria, cenaChefe, confrontoFinal, onNavigate }) {
@@ -158,6 +163,11 @@ export default function useGanguesVictoryResolution({ store, user, report, victo
           store.marcarBossCena(storyAlvo.cenaId)
           store.dominarTerritorioViaCena(storyAlvo.territorioId, storyAlvo.pontoIds || [])
           store.restaurarPvPmTodos()
+        } else if (emCena && cenaChefe && naoDominado(storyAlvo.territorioId)) {
+          // Revanche com o bairro ainda não dominado no save (chefe marcado na
+          // cena, mas o território não): domina agora, senão o próximo bairro
+          // nunca abre.
+          store.dominarTerritorioViaCena(storyAlvo.territorioId, storyAlvo.pontoIds || [])
         }
         if (!emCena && noModoHistoria) {
           // Modo história — trilha: marca o nó dominado.
