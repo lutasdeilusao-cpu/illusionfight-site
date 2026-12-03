@@ -85,10 +85,10 @@ export default function Telhados({ t, caso: casoId, onFim }) {
         <div><small>{G('rotulo')}</small><h2>{T('titulo')}</h2></div>
         <span className="ldj__placar">{G('folego', { n: Math.max(0, folego) })}</span>
       </header>
-      <p className="ldj__dica">{estado === 'fim' ? (resultado ? T('venceu') : G('perdeu')) : estado === 'pronto' ? G('pronto') : G('instrucao')}</p>
+      <p className="ldj__dica">{estado === 'fim' ? (resultado ? T('venceu') : T('perdeu')) : estado === 'pronto' ? G('pronto') : G('instrucao')}</p>
       <div className="ldj-tel__alcance" aria-hidden="true"><i style={{ '--v': Math.min(1, acertos / fase.obstaculos.length) }} /></div>
 
-      <div className="ldj-tel__cena" style={{ backgroundImage: `url(${FUNDO})`, backgroundPositionX: `${fundoX}px` }}>
+      <div className="ldj-tel__cena" style={{ backgroundImage: `url(${fase.fundo || FUNDO})`, backgroundPositionX: `${fundoX}px` }}>
         <button type="button" className="ldj-tel__zona is-cima" aria-label={G('pular')} onPointerDown={() => agir('pular')} />
         <button type="button" className="ldj-tel__zona is-baixo" aria-label={G('rolar')} onPointerDown={() => agir('rolar')} />
         {fase.obstaculos.map((o, i) => {

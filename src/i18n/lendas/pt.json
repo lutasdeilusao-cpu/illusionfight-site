@@ -30,7 +30,9 @@
         "status_encerrado": "encerrado",
         "status_arquivado": "arquivado",
         "status_reescrito": "reescrito",
-        "status_remendado": "remendo"
+        "status_remendado": "remendo",
+        "status_campeao": "campeão do povo",
+        "status_depe": "de pé"
       },
       "jogo": {
         "ato": "Ato {n}",
@@ -92,7 +94,11 @@
         "reescrito_titulo": "Reescrito",
         "reescrito_texto": "Você reescreveu o NULL_ENTITY por dentro e pagou com a sua conta. Todo mundo que ele apagou voltou. Você nunca mais loga.",
         "remendado_titulo": "Remendo",
-        "remendado_texto": "Você venceu o NULL lá fora, do jeito normal. O Engenheiro remendou e o NULL voltou menor. O exploit espera numa caixa de sapato."
+        "remendado_texto": "Você venceu o NULL lá fora, do jeito normal. O Engenheiro remendou e o NULL voltou menor. O exploit espera numa caixa de sapato.",
+        "campeao_titulo": "Campeão do Povo",
+        "campeao_texto": "Você derrubou o NULL_ENTITY ao vivo enquanto a lista da coleta passava no telão. O Mestre ganhou a conta de volta.",
+        "depe_titulo": "De Pé",
+        "depe_texto": "Ninguém caiu e o Engenheiro cortou o sinal. Mas três bilhões viram um ninguém aguentar o NULL até o fim."
       },
       "veias": {
         "1": {
@@ -463,6 +469,10 @@
         "exploit": {
           "nome": "Exploit do Patch",
           "desc": "Abre porta de servidor sem energia. O Patch cobra depois."
+        },
+        "cinturao": {
+          "nome": "Cinturão do Mestre",
+          "desc": "Cinturão de bairro do Mestre Pé-de-Cabra. Abre respeito com as gangues."
         }
       },
       "jogos": {
@@ -1164,7 +1174,18 @@
           "continuar": "Continuar",
           "perseguicao": {
             "titulo": "Atrás do StormByte",
-            "venceu": "Você encosta nele no último telhado. Ele joga o cinturão de volta."
+            "venceu": "Você encosta nele no último telhado. Ele joga o cinturão de volta.",
+            "perdeu": "Sem fôlego. Ele sumiu entre as antenas."
+          },
+          "mercado": {
+            "titulo": "Por Cima da Feira",
+            "venceu": "Você pega o moleque pela gola em cima da barraca de banana.",
+            "perdeu": "Sem fôlego. O moleque some entre as lonas da feira."
+          },
+          "arena": {
+            "titulo": "O Teto da Arena",
+            "venceu": "Você chega na cabine da coleta pendurado num cabo, sem ninguém lá embaixo olhar pra cima.",
+            "perdeu": "Sem fôlego. Você escorrega da passarela e cai no telão."
           }
         },
         "golpe": {
@@ -1188,6 +1209,26 @@
             "titulo": "A Gravação do StormByte",
             "intro": "Ombro caindo = soco (alto). Quadril girando = chute (baixo). Mexe tudo com o pé plantado = finta (esperar).",
             "venceu": "Você lê o StormByte antes de ele mesmo saber o que vai fazer."
+          },
+          "kaeda": {
+            "titulo": "Segura o Braço",
+            "intro": "A Kaeda vem sem aviso e finta muito. Quem se mexe primeiro apanha.",
+            "venceu": "Você segura o braço dela no meio do soco."
+          },
+          "chefe": {
+            "titulo": "A Rainha do Mercado",
+            "intro": "Pesada e rápida. Quase nunca finta. Quase.",
+            "venceu": "A Rainha para, ri e te dá a passagem."
+          },
+          "vigia": {
+            "titulo": "O Vigia da Cabine",
+            "intro": "Rápido: apague antes dele pegar o rádio.",
+            "venceu": "Ele dorme antes de lembrar que tinha rádio."
+          },
+          "null": {
+            "titulo": "A Piscada do NULL",
+            "intro": "Ele não tem ombro nem quadril. Leia a piscada do código antes de cada golpe.",
+            "venceu": "Você lê a piscada. O Mestre desliga o telão sem dizer nada: não precisa."
           }
         },
         "aguentar": {
@@ -1202,7 +1243,20 @@
           "saco": {
             "titulo": "O Saco do Mestre",
             "intro": "Segure o botão (ou Espaço/A) só na hora em que o saco bate.",
-            "venceu": "O Mestre balança a cabeça. Em linguagem de Mestre, isso é um abraço."
+            "venceu": "O Mestre balança a cabeça. Em linguagem de Mestre, isso é um abraço.",
+            "perdeu": "O saco venceu. Respira e volta."
+          },
+          "rua": {
+            "titulo": "O Círculo de Giz",
+            "intro": "Os brutamontes empurram em dupla. Segure a guarda na hora do tranco, solte entre um e outro.",
+            "venceu": "Os três saem do giz. Você não.",
+            "perdeu": "Você saiu do giz. A plateia vaia, a Penha ri."
+          },
+          "cabine": {
+            "titulo": "A Porta da Cabine",
+            "intro": "O ICE bate cada vez mais rápido. Levantar a guarda cedo demais gasta o fôlego que você vai precisar no fim.",
+            "venceu": "Noventa segundos. A porta amassou, você não.",
+            "perdeu": "A porta cedeu antes da cópia terminar."
           }
         }
       },

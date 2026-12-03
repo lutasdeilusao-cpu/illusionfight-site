@@ -75,7 +75,7 @@ export default function LerGolpe({ t, caso: casoId, onFim }) {
         <div className="ldj-golpe__prazo" aria-hidden="true"><i style={{ '--v': prazo }} /></div>
         <AnimatePresence mode="wait">
           {pose && !retorno && (
-            <motion.img key={rodada} className="ldj-golpe__lutador" src={POSES[pose]} alt="" draggable="false"
+            <motion.img key={rodada} className="ldj-golpe__lutador" src={(luta.poses || POSES)[pose]} alt="" draggable="false"
               initial={{ scale: 0.85, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }} />
           )}
           {retorno && (
