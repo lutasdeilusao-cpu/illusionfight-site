@@ -6,8 +6,8 @@ import { useGanguesStore } from '../store/useGanguesStore'
 import { GANGUES_CHARACTER_CATALOG, getGanguesAvailableCharacterIds } from '../data/ganguesCharacters.js'
 import { getGanguesPortrait, getGanguesCorpo } from '../data/ganguesPortraits.js'
 import GanguesRetratoCorpo from '../components/GanguesRetratoCorpo'
-import { GANGUES_MAX_PARTY_SIZE } from '../data/ganguesLoadout.js'
-import { tetoDaRinha } from '../data/ganguesTerritorios.js'
+import { GANGUES_MAX_PARTY_SIZE, GANGUES_STORY_ROSTER_BASE } from '../data/ganguesLoadout.js'
+import { tetoDaRinha, GANGUES_TERRITORIOS } from '../data/ganguesTerritorios.js'
 import { GANGUES_LEVEL_CAP } from '../data/ganguesCharacters.js'
 import { sfx } from '../../../../lib/sfx'
 import GanguesFichaCard from '../components/GanguesFichaCard'
@@ -82,14 +82,15 @@ export default function GanguesCreate({ onNavigate, onCreated }) {
     setDetailId(null)
   }
 
-  // A dupla fundadora nasce no nível 1. Todo recruta depois dela vem
-  // GANGUES_RECRUTA_ABAIXO_DA_RINHA níveis abaixo do teto da Rinha do bairro
-  // onde a gangue está (Pista: 20 − 5 = 15): sobe o resto rápido na Rinha.
+  // A dupla fundadora nasce no nível 1. Cada vaga a mais é aberta ao dominar um
+  // mundo, e o recruta dela tem nível FIXO desse mundo (teto da Rinha dele −
+  // GANGUES_RECRUTA_ABAIXO_DA_RINHA), esteja a gangue onde estiver: a 3ª vaga é
+  // a da Pista, a 4ª a da Feira, a 5ª a da Baixada...
   const nivelDoProximoRecruta = () => {
     if (initialRecruitment) return 1
-    const st = useGanguesStore.getState()
-    const bairro = st.storyTarget?.territorioId || st.storyProgress?.__ultimoTerritorio || 'pista'
-    return Math.max(1, tetoDaRinha(bairro, GANGUES_LEVEL_CAP) - GANGUES_RECRUTA_ABAIXO_DA_RINHA)
+    const vaga = useGanguesStore.getState().roster.length - GANGUES_STORY_ROSTER_BASE
+    const mundo = GANGUES_TERRITORIOS[Math.max(0, Math.min(GANGUES_TERRITORIOS.length - 1, vaga))]
+    return Math.max(1, tetoDaRinha(mundo.id, GANGUES_LEVEL_CAP) - GANGUES_RECRUTA_ABAIXO_DA_RINHA)
   }
 
   const confirmRecruitment = async () => {
