@@ -1,5 +1,15 @@
 {
   "watch": {
+    "unmute": "Turn sound on",
+    "mute": "Mute",
+    "reactions": "Reactions",
+    "reaction_lixo": "Trash",
+    "reaction_aceitavel": "Okay",
+    "reaction_gostei": "Loved it",
+    "reaction_parabens": "Applause",
+    "stats_plays": "Plays",
+    "stats_time": "Watch time",
+    "stats_videos": "Videos by watch time",
     "autoplay": "Autoplay",
     "meta": "Watch — Illusion Fight Videos",
     "description": "Watch scenes from the Illusion Fight comic.",
@@ -1699,6 +1709,7 @@
     "media": "avg",
     "em_sessoes": "in {n} sessions",
     "aba": {
+      "watch": "Watch",
       "visao": "Overview",
       "agora": "Live",
       "sessoes": "Sessions",

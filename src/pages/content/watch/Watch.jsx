@@ -1,14 +1,24 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { useLanguage } from '../../../context/LanguageContext'
-import { canal, videos } from './watchVideos'
+import { canal, chaveReacaoWatch, videos } from './watchVideos'
+import Reacoes from '../../../components/Reacoes/Reacoes'
+import WatchPlayer from './WatchPlayer'
 import './Watch.css'
 
 const POR_LOTE = 3
+const CHAVE_SOM = 'ldi-watch-som'
+
+function somDaSessao() {
+  try { return sessionStorage.getItem(CHAVE_SOM) === '1' } catch { return false }
+}
 
 export default function Watch() {
   const { t, locale } = useLanguage()
   const [limite, setLimite] = useState(POR_LOTE)
+  const player = useRef(null)
+  const [som, setSom] = useState(somDaSessao)
+  const [primeiro, setPrimeiro] = useState(null)
   const [auto, setAuto] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [foco, setFoco] = useState(null)
   const [escolha, setEscolha] = useState(null)
@@ -23,7 +33,25 @@ export default function Watch() {
   const tocando = abaVisivel && (escolha && escolhaNoFoco
     ? (escolha.tocar ? escolha.id : null)
     : (auto ? foco : null))
-  const mudo = tocando !== escolha?.id
+  const lembrarSom = useCallback(ativo => {
+    setSom(ativo)
+    try { sessionStorage.setItem(CHAVE_SOM, ativo ? '1' : '0') } catch { /* sem storage */ }
+  }, [])
+
+  function mudarSom() {
+    const ativo = !som
+    const yt = player.current
+    if (ativo) {
+      if (yt?.getVolume() === 0) yt.setVolume(70)
+      yt?.unMute()
+      if (tocando && yt?.getPlayerState() === -1) yt.playVideo()
+    } else yt?.mute()
+    lembrarSom(ativo)
+  }
+
+  useEffect(() => {
+    if (tocando) setPrimeiro(atual => atual || tocando)
+  }, [tocando])
 
   useEffect(() => {
     const mudar = () => setAbaVisivel(!document.hidden)
@@ -63,7 +91,7 @@ export default function Watch() {
       if (anterior && anterior !== id) {
         setEscolha(atual => atual?.id === anterior ? null : atual)
       }
-    }, { rootMargin: '-48px 0px -8px', threshold: [0, .5, .51, .65, .8, 1] })
+    }, { rootMargin: '-100px 0px -8px', threshold: [0, .5, .51, .65, .8, 1] })
     feed.current.querySelectorAll('[data-video]').forEach(tela => observador.observe(tela))
     return () => observador.disconnect()
   }, [limite])
@@ -87,33 +115,30 @@ export default function Watch() {
         <meta name="description" content={t('watch.description')} />
       </Helmet>
       <div className="watch-page__layout">
-        <header className="watch-page__topo">
-          <h1>Watch</h1>
-          <p>{t('watch.description')}</p>
-          <button type="button" className="watch-page__autoplay" aria-pressed={auto} onClick={mudarAutoplay}>
-            <span className="watch-page__autoplay-luz" aria-hidden="true" /> {t('watch.autoplay')}
-          </button>
-        </header>
+        <div className="watch-page__intro">
+          <header className="watch-page__topo">
+            <h1>Watch</h1>
+            <p>{t('watch.description')}</p>
+          </header>
+          <div className="watch-page__controles">
+            <button type="button" className="watch-page__autoplay" aria-pressed={auto} onClick={mudarAutoplay}>
+              <span className="watch-page__autoplay-luz" aria-hidden="true" /> {t('watch.autoplay')}
+            </button>
+            <button type="button" className="watch-page__som" aria-pressed={som} onClick={mudarSom}>
+              <span aria-hidden="true">{som ? '🔊' : '🔇'}</span> {t(som ? 'watch.mute' : 'watch.unmute')}
+            </button>
+          </div>
+        </div>
 
         <div className="watch-page__rolagem">
           <ul className="watch-feed" ref={feed}>
             {videos.slice(0, limite).map(video => (
               <li className="watch-video" key={video.id}>
-                <div className="watch-video__tela" data-video={video.id}>
-                  {tocando === video.id ? (
-                    <iframe
-                      title={video.title}
-                      src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&mute=${mudo ? 1 : 0}&playsinline=1&rel=0&hl=${locale}`}
-                      referrerPolicy="strict-origin-when-cross-origin"
-                      allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                      allowFullScreen
-                    />
-                  ) : (
-                    <button type="button" onClick={event => assistir(event, video.id)} aria-label={`${t('watch.play')}: ${video.title}`}>
-                      <img src={video.capa} alt="" width="405" height="720" loading="lazy" decoding="async" />
-                      <span className="watch-video__play" aria-hidden="true">▶</span>
-                    </button>
-                  )}
+                <div className="watch-video__tela" data-video={video.id} data-ativo={tocando === video.id || undefined}>
+                  <button type="button" onClick={event => assistir(event, video.id)} aria-label={`${t('watch.play')}: ${video.title}`}>
+                    <img src={video.capa} alt="" width="405" height="720" loading="lazy" decoding="async" />
+                    <span className="watch-video__play" aria-hidden="true">▶</span>
+                  </button>
                 </div>
                 <div className="watch-video__info">
                   <h2 lang="pt-BR">{video.title}</h2>
@@ -123,10 +148,12 @@ export default function Watch() {
                       <button type="button" onClick={() => setEscolha({ id: video.id, tocar: false })}>{t('watch.close')}</button>
                     )}
                   </div>
+                  <Reacoes titulo={chaveReacaoWatch(video.id)} capitulo="video" idioma={locale} videoId={video.id} />
                 </div>
               </li>
             ))}
           </ul>
+          {primeiro && <WatchPlayer inicial={primeiro} id={tocando} som={som} idioma={locale} feed={feed} player={player} onSom={lembrarSom} />}
 
           <div className="watch-page__fim" ref={fim}>
             {mais

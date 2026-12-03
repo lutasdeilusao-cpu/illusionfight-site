@@ -1,5 +1,15 @@
 {
   "watch": {
+    "unmute": "Activar sonido",
+    "mute": "Silenciar",
+    "reactions": "Reacciones",
+    "reaction_lixo": "Basura",
+    "reaction_aceitavel": "Aceptable",
+    "reaction_gostei": "Me gustó",
+    "reaction_parabens": "Aplausos",
+    "stats_plays": "Reproducciones",
+    "stats_time": "Tiempo visto",
+    "stats_videos": "Videos por tiempo visto",
     "autoplay": "Reproducción automática",
     "meta": "Watch — Videos de Luchas de Ilusión",
     "description": "Mira escenas del cómic Luchas de Ilusión.",
@@ -1699,6 +1709,7 @@
     "media": "media",
     "em_sessoes": "en {n} sesiones",
     "aba": {
+      "watch": "Watch",
       "visao": "Visión",
       "agora": "Ahora",
       "sessoes": "Sesiones",

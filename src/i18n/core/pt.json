@@ -1,5 +1,15 @@
 {
   "watch": {
+    "unmute": "Ligar som",
+    "mute": "Mutar",
+    "reactions": "Reações",
+    "reaction_lixo": "Lixo",
+    "reaction_aceitavel": "Aceitável",
+    "reaction_gostei": "Gostei",
+    "reaction_parabens": "Aplausos",
+    "stats_plays": "Reproduções",
+    "stats_time": "Tempo assistido",
+    "stats_videos": "Vídeos por tempo assistido",
     "autoplay": "Reprodução automática",
     "meta": "Watch — Vídeos de Lutas de Ilusão",
     "description": "Assista a cenas do quadrinho Lutas de Ilusão.",
@@ -1699,6 +1709,7 @@
     "media": "média",
     "em_sessoes": "em {n} sessões",
     "aba": {
+      "watch": "Watch",
       "visao": "Visão",
       "agora": "Agora",
       "sessoes": "Sessões",

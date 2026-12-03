@@ -8,6 +8,7 @@ import { Helmet } from 'react-helmet-async'
 import { useAuth } from '../../context/AuthContext'
 import { useLanguage } from '../../context/LanguageContext'
 import PainelVisao from './PainelVisao'
+import PainelWatch from './PainelWatch'
 import PainelFinanceiro from './PainelFinanceiro'
 import PainelLogs from './PainelLogs'
 import PainelCreators from './PainelCreators'
@@ -20,14 +21,14 @@ import './Painel.css'
 
 const NotFound = lazy(() => import('../site/NotFound/NotFound'))
 const SECOES = {
-  numeros: ['visao', 'agora', 'sessoes', 'steam'],
+  numeros: ['visao', 'agora', 'sessoes', 'watch', 'steam'],
   projeto: ['projeto'],
   dinheiro: ['financeiro'],
   tarefas: ['tarefas'],
   mais: ['creators', 'logs'],
 }
 const ICONE = { tarefas: '☑', projeto: '◔', numeros: '▤', dinheiro: '$', mais: '⋯' }
-const COM_PERIODO = ['visao', 'sessoes', 'steam', 'financeiro', 'logs']
+const COM_PERIODO = ['visao', 'sessoes', 'watch', 'steam', 'financeiro', 'logs']
 const FILTROS = ['origem', 'rota', 'dispositivo', 'idioma', 'pais', 'logado']
 
 export default function Painel() {
@@ -164,6 +165,7 @@ export default function Painel() {
       {aba === 'creators' && <PainelCreators t={t} locale={lc} />}
       {aba === 'projeto' && <PainelProjeto t={t} locale={lc} />}
       {aba === 'tarefas' && <PainelTarefas t={t} locale={lc} />}
+      {aba === 'watch' && <PainelWatch t={t} locale={lc} inicio={inicio} fim={fim} />}
       {aba === 'steam' && <PainelSteam t={t} locale={lc} inicio={inicio} fim={fim} />}
       </div>
 
