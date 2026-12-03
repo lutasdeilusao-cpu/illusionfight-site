@@ -110,10 +110,13 @@ export const POIS_BAIXADA = [
   // ══ OPCIONAIS ═══════════════════════════════════════════════════════
   {
     // A Rinha do Trilho — o farm da Baixada (rinha infinita, igual as outras).
+    // Aberta desde a chegada: quem vem da Feira abaixo do nível do 1º folgado
+    // tem onde subir sem voltar de bairro.
     id: 'rinha_trilho',
     tipo: 'treta',
     opcional: true,
     repetivel: true,
+    visivel: true,
     i18n: 'games.gangues.cena.baixada.rinha_trilho',
     rinhaInfinita: true,
     semGrana: true,
