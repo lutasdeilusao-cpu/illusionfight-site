@@ -48,7 +48,9 @@ export default function Game() {
   const navigate = useNavigate()
   const { setReaderMode } = useReader()
   const { registrarEvento } = useEventos()
-  const { save, cena, escolhas, aprendeu, iniciar, escolher, limparAprendeu, mudarBolso, ganhar } = useLendasStore()
+  const { save, cena, escolhas, aprendeu, iniciar, escolher: aplicarEscolha, limparAprendeu, mudarBolso, ganhar, ultimaEscolha, prepararEscolha, cancelarEscolha, voltarEscolha } = useLendasStore()
+  const [retorno, setRetorno] = useState(null)
+  const paginaRevelada = retorno?.cena === cena
   const [pronto, setPronto] = useState(false)
   const [segundos, setSegundos] = useState(null)
   const [diario, setDiario] = useState(false)
@@ -85,18 +87,22 @@ export default function Game() {
 
   useEffect(() => {
     somPagina() // virou a página (antes do 1º toque não toca: o som ainda não nasceu)
-    setPronto(false)
-    setEscolhaAberta(false)
-    if (cena?.capitulo && !capsVistos.has(cena.id)) { capsVistos.add(cena.id); setCapitulo(cena) }
+    setPronto(paginaRevelada)
+    setEscolhaAberta(paginaRevelada)
+    setSegundos(null)
+    if (cena?.capitulo && !capsVistos.has(cena.id)) {
+      capsVistos.add(cena.id)
+      if (!paginaRevelada) setCapitulo(cena)
+    }
     window.scrollTo(0, 0)
-  }, [cena, capsVistos])
+  }, [cena, capsVistos, paginaRevelada])
 
   // Cena de briga (com `luta` no topo e uma escolha só, que leva o inimigo):
   // a batalha abre ANTES da narração. Vencida, o texto conta como foi e a
   // escolha só segue a história.
   const lutaDaCena = cena?.luta && escolhas.length === 1 && escolhas[0].luta ? escolhas[0] : null
   useEffect(() => {
-    if (!lutaDaCena || vencidaEm === cena.id) return
+    if (!lutaDaCena || paginaRevelada || vencidaEm === cena.id) return
     ligarSom()
     setLuta({ escolha: lutaDaCena, tentativa: 0, abertura: true, vs: true })
   }, [cena?.id]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -133,7 +139,26 @@ export default function Game() {
   }, [])
   // Escolha com `luta` (id do inimigo da campanha) abre a luta rítmica
   // por cima da cena. Venceu, segue; perdeu, vai pro `next_falha` ou tenta de novo.
+  const onVoltarEscolha = () => {
+    const contexto = voltarEscolha()
+    if (!contexto) return
+    setRetorno({ cena: useLendasStore.getState().cena, chave: Date.now() })
+    setVencidaEm(contexto.vencidaEm ?? null)
+    setBonusEnergia(contexto.bonusEnergia ?? 0)
+    cenasSemEncontro.current = contexto.cenasSemEncontro ?? 0
+    setAvisoEncontro(null)
+    setAvisoPremio(null)
+    setCapitulo(null)
+    setMenu(false)
+  }
+
+  const escolher = (ch, falhou) => {
+    setRetorno(null)
+    aplicarEscolha(ch, falhou)
+  }
+
   const onEscolher = ch => {
+    if (!prepararEscolha({ vencidaEm, bonusEnergia, cenasSemEncontro: cenasSemEncontro.current })) return
     if (ch.luta && vencidaEm !== cena.id) { ligarSom(); setEscolhaAberta(false); setLuta({ escolha: ch, tentativa: 0, vs: true }); return }
     if (ch.jogo) { setEscolhaAberta(false); setJogo(ch); return }
     cenasSemEncontro.current++
@@ -223,7 +248,7 @@ export default function Game() {
     return () => clearTimeout(tm)
   }, [pronto, escolhaAberta, cena?.id])
 
-  if (save.status !== 'ativo') return <Fim t={t} save={save} onSair={() => navigate('/games/ldi')} />
+  if (save.status !== 'ativo') return <Fim t={t} save={save} onVoltarEscolha={ultimaEscolha && onVoltarEscolha} onSair={() => navigate('/games/ldi')} />
   if (!cena) return <div className="ld-page ld-carregando">{t('games.ldi.jogo.carregando')}</div>
 
   const veia = veiaPorId(save.veia)
@@ -257,14 +282,14 @@ export default function Game() {
       {/* Cada cena é uma página: a anterior vira (dobra pela esquerda) e a nova aparece embaixo. */}
       <div className="ld-livro">
       <AnimatePresence mode="wait" initial={false}>
-      <motion.main className="ld-cena ld-pagina" key={cena.id}
+      <motion.main className="ld-cena ld-pagina" key={paginaRevelada ? `${cena.id}-retorno-${retorno.chave}` : cena.id}
         initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1, transition: { duration: 0.35 } }}
         exit={{ rotateY: -115, opacity: 0.2, transition: { duration: 0.55, ease: [0.55, 0, 0.75, 0.3] } }}>
         {cena.luta
           ? <p className="ld-cena__luta"><span>{t('games.ldi.jogo.luta')}</span>{cena.luta}</p>
           : <p className="ld-rotulo">{cena.capitulo || t('games.ldi.jogo.ato', { n: romano(save.ato) })}</p>}
         <h1 className={`ld-cena__titulo${cena.destaque ? ' is-destaque' : ''}`}>{cena.title}</h1>
-        <Narrativa cenaId={cena.id} tempo={tempoQuadro * 1000} pausado={Boolean(luta || capitulo || jogo || menu || opcoes)} linhas={cena.text} veia={save.veia} habilidades={save.habilidades} nome={save.nome} flags={save.flags} onPronto={onPronto} onContagem={setSegundos} />
+        <Narrativa paginaRevelada={paginaRevelada} cenaId={cena.id} tempo={tempoQuadro * 1000} pausado={Boolean(luta || capitulo || jogo || menu || opcoes)} linhas={cena.text} veia={save.veia} habilidades={save.habilidades} nome={save.nome} flags={save.flags} onPronto={onPronto} onContagem={setSegundos} />
         {pronto
           ? <button type="button" className="lk-botao lk-botao--principal ld-abrir-escolha" onClick={() => setEscolhaAberta(true)}>{t('games.ldi.jogo.abrir_escolha')}</button>
           : <p className="ld-cena__toque">{t('games.ldi.jogo.continuar')}</p>}
@@ -306,11 +331,11 @@ export default function Game() {
         {menu && (
           <MenuPausa key="menu" t={t} bolso={save.veia ? bolsoDe(save) : null} onBolso={m => mudarBolso({ ...bolsoDe(save), ...m })}
             tempo={tempoQuadro} onTempo={trocarTempo} auto={autoVitoria} onAuto={trocarAuto}
-            onDiario={() => { setMenu(false); setDiario(true) }} onOpcoes={() => { setMenu(false); setOpcoes(true) }} onSair={() => navigate('/games/ldi')} onFechar={() => setMenu(false)} />
+            onVoltarEscolha={ultimaEscolha && onVoltarEscolha} onDiario={() => { setMenu(false); setDiario(true) }} onOpcoes={() => { setMenu(false); setOpcoes(true) }} onSair={() => navigate('/games/ldi')} onFechar={() => setMenu(false)} />
         )}
         {opcoes && <Opcoes key="opcoes" t={t} onFechar={() => setOpcoes(false)} />}
         {/* A história da página acabou: a escolha sobe pro centro da tela, por cima do quadrinho. */}
-        {pronto && escolhaAberta && !luta && !capitulo && escolhas.length > 0 && (
+        {pronto && escolhaAberta && !luta && !jogo && !capitulo && !menu && !opcoes && escolhas.length > 0 && (
           <motion.div key={`escolha-${cena.id}`} className="ld-escolha-overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <motion.div className="ld-escolha-overlay__caixa lk-painel" initial={{ scale: 0.8, rotate: -2, y: 30 }} animate={{ scale: 1, rotate: 0, y: 0 }}
               transition={{ type: 'spring', stiffness: 240, damping: 18 }}>
@@ -337,7 +362,10 @@ export default function Game() {
       {luta && !autoVitoria && (
         <div className="ld-luta">
           <LutaRitmo key={luta.tentativa} t={t} ficha={fichaDe(luta.escolha.luta, luta.encontro)} energiaInicial={luta.encontro ? 0 : bonusEnergia} vidaInicial={luta.escolha.luta === TUTORIAL.id ? PV_MAX : bolsoDe(save).pv}
-            onSair={() => (luta.abertura ? navigate('/games/ldi') : setLuta(null))} onResultado={fimLuta} />
+            onSair={() => {
+              if (luta.abertura) navigate('/games/ldi')
+              else { cancelarEscolha(); setLuta(null) }
+            }} onResultado={fimLuta} />
         </div>
       )}
       {jogo && JOGOS[jogo.jogo?.tipo] && (() => { const Jogo = JOGOS[jogo.jogo.tipo]; return <Jogo t={t} caso={jogo.jogo.id} onFim={fimJogo} /> })()}
@@ -345,7 +373,7 @@ export default function Game() {
   )
 }
 
-function Fim({ t, save, onSair }) {
+function Fim({ t, save, onSair, onVoltarEscolha }) {
   const veia = veiaPorId(save.veia)
   const s = save.status
   return (
@@ -358,6 +386,7 @@ function Fim({ t, save, onSair }) {
         <p className="ld-fim__veia"><img className="ld-emblema-mini" src={emblemaDe(veia.id)} alt="" /> {t(`games.ldi.veias.${veia.id}.nome`)} · {t('games.ldi.fim.habilidades', { n: save.habilidades.length })}</p>
       )}
       <p className="ld-fim__decisoes">{t('games.ldi.fim.decisoes', { n: save.diario.length })}</p>
+      {onVoltarEscolha && <button type="button" className="lk-botao lk-botao--papel" onClick={onVoltarEscolha}>{t('games.ldi.jogo.voltar_escolha')}</button>}
       <p className="ld-fim__replay">{t('games.ldi.fim.replay')}</p>
       <button type="button" className="lk-botao lk-botao--principal" onClick={onSair}>{t('games.ldi.fim.lobby')}</button>
       </div>
