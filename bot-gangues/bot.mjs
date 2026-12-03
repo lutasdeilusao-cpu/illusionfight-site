@@ -85,6 +85,12 @@ const page = await ctx.newPage()
 const met = criarMetricas({ ctx, page, mundo: MUNDO, outDir: path.resolve('bot-gangues/out') })
 await met.instalar(); met.inicio({ slot: SLOT })
 const metTimer = setInterval(() => { met.drenar() }, 4000)
+// Janela do "celular como controle" (LDI Controller, em desenvolvimento noutra sessão): o QA não usa;
+// se abrir (Tab+Enter do caos cai no botão), fecha sozinho, esteja o bot andando, lutando ou num modal.
+const foraTimer = setInterval(() => {
+  page.evaluate(() => { const p = document.querySelector('.gcc-painel'); if (!p) return false; const b = [...p.querySelectorAll('button')].find(x => x.innerText.trim() === 'Fechar'); (b || document.querySelector('.gcc-fundo'))?.click(); return true })
+    .then(f => { if (f) note('fechou a janela do celular como controle') }).catch(() => {})
+}, 3000)
 // Rastro das últimas ações (tecla/clique) — vai junto no bug quando algo inesperado acontece.
 const rastro = []; const rastrear = m => { rastro.push(new Date().toISOString().slice(14, 22) + ' ' + m); if (rastro.length > 25) rastro.shift() }
 for (const f of ['press', 'down']) { const o = page.keyboard[f].bind(page.keyboard); page.keyboard[f] = (k, ...r) => { if (!/^Arrow/.test(k) || f === 'press') rastrear(f + ' ' + k); return o(k, ...r) } }
@@ -991,7 +997,7 @@ try {
 } catch (e) {
   await bug('excecao', e.message.split('\n')[0])
 } finally {
-  await met.drenar(); clearInterval(metTimer)
+  await met.drenar(); clearInterval(metTimer); clearInterval(foraTimer)
   const s = await estado().catch(() => null)
   met.fim({ resultado, nivel: s?.nivel, grana: s?.grana, feitos: s?.resolvidos?.length })
   const min = Math.round((Date.now() - T0) / 60000)

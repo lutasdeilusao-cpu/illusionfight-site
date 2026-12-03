@@ -740,7 +740,7 @@
         "aliado": "¿Cayó un aliado? Se queda fuera el resto de la pelea, pero el resto de tu banda sigue peleando. Ojo con el PV de todos."
       },
       "xp_tutorial": {
-        "regra": "Los puntos de la pelea no se reparten igual: quien remata más se lleva la mayor parte. Pegarle a alguien mucho más débil que tu mejor rinde poco (nunca menos de 5); enfrentar a alguien más fuerte rinde el doble o el triple."
+        "regra": "Los puntos de la pelea no se reparten igual: quien remata más se lleva la mayor parte. Pegarle a alguien mucho más débil que tu mejor rinde la mitad; enfrentar a alguien más fuerte rinde más: cuanto más fuerte, más puntos."
       },
       "descanso_tutorial": {
         "recuperar": "Acá la tropa descansa: 10 cura al que está de pie, 30 levanta hasta al caído, y 50 es el completo — vida, caídos y estados. El estado solo se va acá o con remedio."

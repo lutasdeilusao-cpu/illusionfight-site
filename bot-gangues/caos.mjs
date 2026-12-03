@@ -132,7 +132,7 @@ export function criarCaos({ page, ctx, estado, note, bug, marco, shot, recuperar
     for (let i = 0; i < 6; i++) {
       if (await vis('.gang-menu__painel').catch(() => false)) { await page.locator('.gang-menu__fechar').first().click({ timeout: 1500 }).catch(() => {}); await sleep(400); continue }
       // janela de fora do jogo (ex.: QR do celular como controle) — fecha pelo botão
-      const fechar = page.locator('[role="dialog"] button, [aria-modal="true"] button').filter({ hasText: /^Fechar$/ }).first()
+      const fechar = page.locator('[role="dialog"] button, [aria-modal="true"] button, .gcc-painel button').filter({ hasText: /^Fechar$/ }).first()
       if (await fechar.count().catch(() => 0)) { await fechar.click({ timeout: 1500 }).catch(() => {}); await sleep(400); continue }
       break
     }

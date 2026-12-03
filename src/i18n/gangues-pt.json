@@ -740,7 +740,7 @@
         "aliado": "Caiu um aliado? Ele para de agir até a luta acabar, mas o resto da tropa segue brigando. Fica de olho no PV de todo mundo."
       },
       "xp_tutorial": {
-        "regra": "Os pontos da luta não são divididos igual: quem finaliza mais pega a maior fatia. E bater em quem é bem mais fraco que o teu brabo rende pouco (nunca menos que 5); encarar alguém mais forte rende o dobro ou o triplo."
+        "regra": "Os pontos da luta não são divididos igual: quem finaliza mais pega a maior fatia. E bater em quem é bem mais fraco que o teu brabo rende metade; encarar alguém mais forte rende mais — quanto mais forte, mais pontos."
       },
       "descanso_tutorial": {
         "recuperar": "Aqui a tropa descansa: 10 recupera quem tá de pé, 30 levanta até quem caiu, e 50 é o completo — vida, caído e status. Status só sai aqui ou com remédio."
