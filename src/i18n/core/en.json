@@ -1,5 +1,6 @@
 {
   "watch": {
+    "autoplay": "Autoplay",
     "meta": "Watch — Illusion Fight Videos",
     "description": "Watch scenes from the Illusion Fight comic.",
     "play": "Play",
