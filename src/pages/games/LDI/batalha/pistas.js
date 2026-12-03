@@ -81,13 +81,27 @@ export function criarNotas(duelo) {
     .map(n => ({ ...n, hora: PRIMEIRA_NOTA + n.batida * BATIDA }))
 }
 
-export function cargaInimiga(duelo, tempo) {
-  const batida = (tempo - PRIMEIRA_NOTA) / BATIDA
-  let inicio = 0
-  for (const alvo of duelo.rajadas) {
-    if (batida < alvo) return Math.max(0, (batida - inicio) / (alvo - inicio) * 100)
-    if (batida < alvo + 1 + TOLERANCIA / BATIDA) return 100
-    inicio = alvo + 2
+// Abre espaço para as notas voltarem do topo, em batidas inteiras para manter
+// cada nota sincronizada à música e preservar a ordem do trecho.
+export function reabrirPista(notas, tempo) {
+  const pendentes = notas.filter(n => !n.resolvida)
+  if (!pendentes.length) return null
+  const espera = Math.max(0, ...pendentes.map(n => tempo + n.voo + 0.12 - n.hora))
+  const atraso = Math.ceil(espera / BATIDA) * BATIDA
+  for (const nota of pendentes) nota.hora += atraso
+  return {
+    atraso,
+    primeira: pendentes[0].hora,
+    entrada: Math.min(...pendentes.map(n => n.hora - n.voo)),
+  }
+}
+
+export function cargaInimiga(rajadas, tempo) {
+  let inicio = PRIMEIRA_NOTA
+  for (const { hora } of rajadas) {
+    if (tempo < hora) return Math.max(0, (tempo - inicio) / (hora - inicio) * 100)
+    if (tempo < hora + BATIDA + TOLERANCIA) return 100
+    inicio = hora + 2 * BATIDA
   }
   return 0
 }
