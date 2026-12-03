@@ -86,3 +86,18 @@ html.ld-teclado .ld-escolha-overlay .ld-escolha:focus { outline: none; border-im
   font: 800 .95rem var(--lk-letra) !important;
 }
 .ld-fim { min-height: 100dvh; align-items: center; justify-content: safe center !important; padding: var(--lk-safe); }
+
+/* Pé da página: faixa desenhada (a barra, espelhada) com o tempo à esquerda e
+   o bolso à direita. A leitura reserva esse espaço embaixo, então nenhum
+   quadro/legenda fica escondido atrás dos botões. */
+.ld-page { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important; }
+html:has(.ld-page) { scroll-padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)); }
+.ld-page::after {
+  content: ''; position: fixed; left: var(--app-gutter); right: var(--app-gutter); bottom: 0; z-index: 29; pointer-events: none;
+  height: calc(78px + env(safe-area-inset-bottom, 0px));
+  border: 0 solid transparent; border-width: 22px 22px 0;
+  border-image: url('../assets/ui/barra.webp') 50 60 0 fill / 22px 22px 0 stretch;
+  transform: scaleY(-1);
+}
+.ld-tempo-zona { bottom: env(safe-area-inset-bottom, 0px) !important; padding: 12px 10px 12px 12px !important; }
+.ld-bolso { bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important; }
