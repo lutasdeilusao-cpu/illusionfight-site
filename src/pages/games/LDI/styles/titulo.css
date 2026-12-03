@@ -116,7 +116,9 @@
   border: 14px solid transparent; border-image: url('../assets/ui/botao-escuro.webp') 30 fill / 14px stretch;
   background: none; color: #fff; font: 800 1.3rem var(--lk-letra); outline: none;
 }
-.ld-titulo__campo:focus { border-image-source: url('../assets/ui/botao-foco.webp'); border-image-slice: 64 fill; }
+.ld-titulo__campo:focus { border-image-source: url('../assets/ui/botao-foco.webp'); border-image-slice: 64 fill; color: var(--lk-tinta); caret-color: var(--lk-tinta); }
+.ld-titulo__campo::placeholder { color: #8a93a8; }
+.ld-titulo__campo:focus::placeholder { color: #5a3f17; }
 .ld-titulo__lista { display: flex; flex-direction: column; gap: 10px; max-height: 50vh; overflow-y: auto; overscroll-behavior: contain; padding: 4px; }
 .ld-titulo__vazio { margin: 0; color: #cfe9f2; font: 800 1rem var(--lk-letra); }
 .ld-jornada { display: flex; align-items: center; gap: 8px; }
