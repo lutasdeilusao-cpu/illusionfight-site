@@ -98,31 +98,37 @@ export default function Narrativa({ cenaId, linhas, veia, habilidades = [], nome
   const noFim = vistos >= quadros.length
   const temUltimaLinha = noFim && Boolean(quadros.at(-1)?.blocos.length)
   const aguardandoUltimaLinha = temUltimaLinha && !ultimaLinhaVisivel
-  const avancar = () => {
-    if (!manual && !pausado && !noFim) setVistos(v => v + 1)
-  }
   const ultimo = useRef(null)
   const avisou = useRef(paginaRevelada)
-  // Quem rola a página com o dedo (ou a roda do mouse) quer ler no próprio ritmo:
-  // a página inteira aparece de uma vez, o relógio some, nada rola sozinho, e a
-  // escolha só abre quando ele tocar no botão no fim da página.
+  // Quem toca na leitura, rola com o dedo ou com a roda do mouse quer ler no
+  // próprio ritmo: a página inteira aparece de uma vez, o relógio some, nada rola
+  // sozinho, e a escolha só abre quando ele tocar no botão no fim da página.
+  // Toque em botão (menu, rodapé, escolha) não conta: é comando, não leitura.
   const [manual, setManual] = useState(paginaRevelada)
   const pausadoRef = useRef(pausado); pausadoRef.current = pausado
+  // Enter/Espaço/A do controle pede o próximo quadro (comando; toque na tela não avança)
+  useEffect(() => {
+    const h = () => { if (!manual && !pausado && !noFim) setVistos(v => v + 1) }
+    window.addEventListener('ld:avancar', h)
+    return () => window.removeEventListener('ld:avancar', h)
+  }, [manual, pausado, noFim])
   useEffect(() => {
     const montou = Date.now()
     let y0 = null
     // durante a luta/capa por cima, o dedo é da luta: não conta como leitor rolando
     const soltar = () => { if (Date.now() - montou > 800 && !pausadoRef.current) setManual(true) }
     const inicio = e => { y0 = e.touches[0].clientY }
+    const toque = e => { if (!e.target.closest?.('button, a, [role="button"], [role="dialog"], .ld-rodape')) soltar() }
     const move = e => { if (y0 !== null && Math.abs(e.touches[0].clientY - y0) > 24) soltar() }
     const roda = e => { if (Math.abs(e.deltaY) > 4) soltar() }
     const tecla = e => { if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'End', 'Home'].includes(e.key)) soltar() }
     window.addEventListener('touchstart', inicio, { passive: true })
+    window.addEventListener('pointerdown', toque, { passive: true })
     window.addEventListener('touchmove', move, { passive: true })
     window.addEventListener('wheel', roda, { passive: true })
     window.addEventListener('keydown', tecla)
     return () => {
-      window.removeEventListener('touchstart', inicio); window.removeEventListener('touchmove', move)
+      window.removeEventListener('touchstart', inicio); window.removeEventListener('touchmove', move); window.removeEventListener('pointerdown', toque)
       window.removeEventListener('wheel', roda); window.removeEventListener('keydown', tecla)
     }
   }, [])
@@ -146,10 +152,18 @@ export default function Narrativa({ cenaId, linhas, veia, habilidades = [], nome
           setUltimaLinhaVisivel(true)
           return
         }
-        // Uma arte pode carregar e mudar a altura do quadro durante a descida.
-        if (agora - ultimoAjuste >= 500) {
+        // Desce em passos: a última linha inteira na tela vira o topo da próxima
+        // vista, então quem está lendo nunca perde o fio (e a arte que carregou
+        // no meio do caminho só muda o tamanho do passo).
+        if (agora - ultimoAjuste >= 1300) {
           ultimoAjuste = agora
-          linha.scrollIntoView({ behavior: 'smooth', block: 'end' })
+          const recuo = parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom) || 0
+          const altura = window.innerHeight - recuo
+          const blocos = [...document.querySelectorAll('.ld-narrativa .ld-bloco')]
+          const ultimaInteira = blocos.filter(b => b.getBoundingClientRect().bottom <= altura && b.getBoundingClientRect().top >= 0).pop()
+          const falta = linha.getBoundingClientRect().bottom - altura + 16
+          const passo = ultimaInteira ? Math.max(80, ultimaInteira.getBoundingClientRect().top - 12) : altura * 0.6
+          window.scrollBy({ top: Math.min(falta, passo), behavior: 'smooth' })
         }
       }
       quadroAnimacao = requestAnimationFrame(esperarLinha)
@@ -188,21 +202,43 @@ export default function Narrativa({ cenaId, linhas, veia, habilidades = [], nome
     }
   }, [vistos, acabou, tempo, noFim, onPronto, onContagem, manual, pausado, aguardandoUltimaLinha, temUltimaLinha])
 
-  // Câmera que acompanha a leitura: o quadro novo entra pelo topo e, se for
-  // mais alto que a tela (arte grande + balões), a página desce suave até o fim
-  // dele no meio do tempo de leitura — os balões de baixo nunca ficam fora da vista.
+  // Câmera que acompanha a leitura. Quadro novo entra com a última fala do
+  // quadro anterior ainda à vista no alto (âncora pra não se perder). Quadro mais
+  // alto que a tela desce em passos de uma tela menos uma linha: a última linha
+  // lida sempre continua visível no alto quando a página anda.
   useEffect(() => {
     if (manual || pausado) return
     const q = ultimo.current; if (!q) return
-    if (vistos > 1) q.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    const recuo = parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom) || 0
+    const altura = window.innerHeight - recuo
+    const topoDoc = el => el.getBoundingClientRect().top + window.scrollY
+    const anterior = q.previousElementSibling?.querySelectorAll?.('.ld-bloco, .ld-quadro__moldura')
+    const ancora = anterior?.length ? anterior[anterior.length - 1] : null
+    const rolarPara = y => window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' })
+    if (vistos > 1) {
+      // a âncora (última fala anterior) fica no topo, mas nunca empurra o começo do quadro novo pra fora
+      const alvo = ancora ? Math.min(topoDoc(ancora) - 12, topoDoc(q) - 16) : topoDoc(q) - 16
+      const ancoraAlta = ancora && topoDoc(q) - topoDoc(ancora) > altura * 0.45
+      rolarPara(ancoraAlta ? topoDoc(q) - altura * 0.2 : alvo)
+    }
     if (temUltimaLinha) return
-    if (q.getBoundingClientRect().height <= window.innerHeight * 0.8) return
-    const tm = setTimeout(() => q.scrollIntoView({ behavior: 'smooth', block: 'end' }), Math.max(1200, tempo * 0.4))
-    return () => clearTimeout(tm)
+    const passos = []
+    const passo = () => {
+      const fundo = q.getBoundingClientRect().bottom
+      if (fundo <= altura - 8) return
+      const linhas = [...q.querySelectorAll('.ld-bloco')]
+      // a próxima linha a ficar no topo é a última que ainda está inteira na tela
+      const ultimaInteira = linhas.filter(l => l.getBoundingClientRect().bottom <= altura).pop()
+      const desce = ultimaInteira ? Math.max(80, ultimaInteira.getBoundingClientRect().top - 12) : altura * 0.7
+      window.scrollBy({ top: Math.min(desce, fundo - altura + 24), behavior: 'smooth' })
+      passos.push(setTimeout(passo, Math.max(1400, tempo * 0.35)))
+    }
+    passos.push(setTimeout(passo, Math.max(1400, tempo * 0.4)))
+    return () => passos.forEach(clearTimeout)
   }, [vistos, pausado, manual, tempo, temUltimaLinha])
 
   return (
-    <div className="ld-narrativa" onClick={avancar}>
+    <div className="ld-narrativa">
       {/* quanto falta pro próximo quadro: barrinha discreta, presa no pé da tela */}
       {!acabou && !manual && !pausado && !aguardandoUltimaLinha && <span key={`${vistos}-${tempo}`} className="ld-relogio" style={{ '--dur': `${tempo}ms` }} aria-hidden="true" />}
       {quadros.slice(0, vistos).map((q, i) => (

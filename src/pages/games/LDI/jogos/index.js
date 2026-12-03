@@ -11,6 +11,10 @@ import Fuga from './fuga/Fuga'
 import Telhados from './telhados/Telhados'
 import LerGolpe from './golpe/LerGolpe'
 import Aguentar from './aguentar/Aguentar'
+import Rolo from './rolo/Rolo'
+import Labia from './labia/Labia'
+import Sintonizar from './sintonizar/Sintonizar'
+import Separar from './separar/Separar'
 
 export const JOGOS = {
   investigacao: Investigacao,
@@ -23,6 +27,10 @@ export const JOGOS = {
   telhados: Telhados,
   golpe: LerGolpe,
   aguentar: Aguentar,
+  rolo: Rolo,
+  labia: Labia,
+  sintonizar: Sintonizar,
+  separar: Separar,
 }
 
 // Todos os casos jogáveis, na ordem do laboratório (/games/ldi/jogos).
@@ -60,4 +68,17 @@ export const CATALOGO = [
   { tipo: 'golpe', id: 'vigia', veia: 2 },
   { tipo: 'aguentar', id: 'cabine', veia: 2 },
   { tipo: 'golpe', id: 'null', veia: 2 },
+  { tipo: 'rolo', id: 'ingresso', veia: 4 },
+  { tipo: 'labia', id: 'porteiro', veia: 4 },
+  { tipo: 'rolo', id: 'vinil', veia: 4 },
+  { tipo: 'labia', id: 'celeste', veia: 4 },
+  { tipo: 'rolo', id: 'uniforme', veia: 4 },
+  { tipo: 'labia', id: 'mascate', veia: 4 },
+  { tipo: 'labia', id: 'engenheiro', veia: 4 },
+  { tipo: 'separar', id: 'voz', veia: 5 },
+  { tipo: 'sintonizar', id: 'menino', veia: 5 },
+  { tipo: 'separar', id: 'fita', veia: 5 },
+  { tipo: 'sintonizar', id: 'coleta', veia: 5 },
+  { tipo: 'separar', id: 'ronda', veia: 5 },
+  { tipo: 'separar', id: 'presos', veia: 5 },
 ]
