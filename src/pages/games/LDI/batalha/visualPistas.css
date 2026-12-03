@@ -1,0 +1,213 @@
+@font-face {
+  font-family: 'Barlow Condensed LDI';
+  src: url('/fonts/BarlowCondensed-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Bring Race';
+  src: url('/fonts/BringRace.otf') format('opentype');
+  font-display: swap;
+}
+
+.lp-page {
+  --lp-letra: 'Barlow Condensed LDI', 'Barlow Condensed', var(--font-display), system-ui;
+  --lp-acao: url('./sprites/visual-acao.webp');
+  --lp-neutro: url('./sprites/visual-neutro.webp');
+  --lp-placa: url('./sprites/visual-placar.webp');
+  --lp-moldura-fim: url('./sprites/visual-moldura-fim.webp');
+  background: radial-gradient(ellipse at 44% 0%, #1a2941, #0c0e19 52%, #10101a);
+}
+.lp-header {
+  background: linear-gradient(90deg, #0b1428cc, #101525ad), var(--lp-placa) center / 100% 100%;
+  background-size: cover, 100% 100%;
+  min-height: 50px;
+  padding: 3px 6px;
+}
+.lp-marca { min-width: 0; }
+.lp-marca p { color: #8de9ff; letter-spacing: .12em; font: 800 .76rem/1.1 var(--lp-letra); }
+.lp-marca h1 {
+  margin-top: 2px;
+  font: 400 clamp(.92rem, 4.05vw, 1.6rem)/1.14 'Bring Race', var(--lp-letra);
+  color: #d6ffff;
+  text-shadow: 1px 2px #23328f, 0 0 14px #49c2ff64;
+  overflow-wrap: anywhere;
+}
+.lp-page .lp-primario, .lp-page .lp-secundario {
+  box-sizing: border-box;
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-image: var(--lp-neutro) 24% fill / 12px stretch;
+  background: transparent;
+  color: #edfbff;
+  font: 800 clamp(.98rem, 4vw, 1.19rem)/1.05 var(--lp-letra);
+  text-transform: uppercase;
+  letter-spacing: .035em;
+}
+.lp-page .lp-primario {
+  border-image-source: var(--lp-acao);
+  color: #291416;
+  text-shadow: 0 1px #ffd799;
+}
+.lp-page .lp-primario:active, .lp-page .lp-secundario:active { transform: translateY(1px); }
+.lp-page .lp-som {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 7px;
+  gap: 4px;
+  min-width: 80px;
+  flex: none;
+  font-size: .9rem;
+}
+.lp-som img { width: 17px; height: 17px; object-fit: contain; }
+.lp-som[aria-pressed='false'] img { opacity: .56; }
+.lp-menu, .lp-ringue {
+  border: 2px solid #264d6d;
+  border-image: url('../assets/ui/cartao.webp') 16% / 5px stretch;
+}
+.lp-menu {
+  background: linear-gradient(#08122155 0%, #0c1224c7 39%, #110d21f0 94%), var(--lp-arena) center 39% / cover;
+  gap: 13px;
+  padding-inline: clamp(11px, 5vw, 36px);
+}
+.lp-menu .lp-menu__icone { width: 64px; filter: drop-shadow(0 0 16px #4dccf499); }
+.lp-menu > p { color: #e3f5fb; text-shadow: 0 2px #0a1227; }
+.lp-legenda { color: #d8f1ff; }
+.lp-selecao {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding: 11px 8px;
+  background: var(--lp-placa) center / 100% 100%;
+}
+.lp-menu h2, .lp-resultado h2 {
+  font: 800 clamp(1.3rem, 5vw, 2.2rem)/1 var(--lp-letra);
+  color: #ffd178;
+}
+.lp-niveis { gap: 7px; }
+.lp-niveis button {
+  display: grid;
+  place-content: end center;
+  justify-items: center;
+  gap: 2px;
+  min-height: 82px;
+  padding: 7px 5px;
+  border: 1px solid #5190ba80;
+  border-radius: 3px 14px;
+  background: linear-gradient(#090e1855, #0b1329b5), var(--lp-card) center / cover;
+  box-shadow: inset 0 0 0 2px #0b192c;
+  color: #f4fbff;
+  text-shadow: 0 2px 4px #020713;
+  text-transform: uppercase;
+  font: 800 .9rem/1 var(--lp-letra);
+}
+.lp-niveis button[data-nivel='lenta'] { --lp-card: url('./sprites/visual-card-lento.webp'); }
+.lp-niveis button[data-nivel='media'] { --lp-card: url('./sprites/visual-card-medio.webp'); }
+.lp-niveis button[data-nivel='rapida'] { --lp-card: url('./sprites/visual-card-rapido.webp'); }
+.lp-niveis button[aria-pressed='true'] {
+  background: linear-gradient(#05102916, #08122799), var(--lp-card) center / cover;
+  border-color: #98efff;
+  color: #fff3c4;
+  box-shadow: inset 0 0 0 2px #53d8ff55, 0 0 10px #3ab7ff45;
+}
+.lp-niveis b { font: 800 2.46rem/.82 var(--lp-letra); }
+
+.lp-placar {
+  padding: 3px 7px 5px;
+  background: var(--lp-placa) center / 100% 100%;
+}
+.lp-vida > span, .lp-rajada > span, .lp-carga > span {
+  font: 800 .93rem/1.1 var(--lp-letra);
+  letter-spacing: .025em;
+}
+.lp-vida progress, .lp-rajada progress, .lp-carga progress {
+  border: 1px solid #687caf80;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.lp-vida progress::-webkit-progress-value { background: linear-gradient(90deg, #4a85ef, #9bffff); }
+.lp-vida--inimigo progress::-webkit-progress-value { background: linear-gradient(90deg, #a8417e, #ff9aab); }
+.lp-carga progress::-webkit-progress-value { background: linear-gradient(90deg, #765ae3, var(--lp-poder-cor)); }
+.lp-rajada progress::-webkit-progress-value { background: linear-gradient(90deg, #ad487c, #ffa3ae); }
+.lp-feedback {
+  background: linear-gradient(90deg, #101023cc, #172845df, #101023cc);
+  border-bottom: 1px solid #7db9ef5c;
+  font: 800 1.08rem/1 var(--lp-letra);
+  text-shadow: 0 1px #0a1528;
+}
+.lp-poder {
+  padding-inline: 5px;
+  background: var(--lp-placa) center / 100% 100%;
+}
+.lp-poder select {
+  border: 1px solid #6976a0;
+  background-color: #111d36;
+  font: 800 .99rem/1 var(--lp-letra);
+}
+.lp-page .lp-acionar {
+  color: #fff3cb;
+  background: linear-gradient(#29315c88, #150f22c2), var(--lp-neutro) center / 100% 100%;
+  border-radius: 7px 16px;
+  text-transform: uppercase;
+  font: 800 1rem/1 var(--lp-letra);
+  box-shadow: 0 0 12px #ffd27266;
+}
+
+.lp-resultado {
+  z-index: 6;
+  display: flex;
+  align-items: safe center;
+  justify-content: center;
+  padding: 8px;
+  background: #070b15c4;
+  overflow-y: auto;
+}
+.lp-resultado__cartao {
+  box-sizing: border-box;
+  width: min(100%, 360px);
+  padding: clamp(11px, 3vh, 24px);
+  display: grid;
+  gap: 9px;
+  justify-items: stretch;
+  border: 1px solid transparent;
+  border-image: var(--lp-moldura-fim) 19% / 14px stretch;
+  background: linear-gradient(#0c122a20, #0c122aa0), url('./sprites/visual-card-fim.webp') center / cover;
+}
+.lp-resultado__cartao h2 { color: #f0faff; text-shadow: 0 2px #25215b; }
+.lp-resultado__cartao[data-resultado='vitoria'] h2 { color: #ffeab0; }
+.lp-resultado__numeros {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  margin: 0;
+}
+.lp-resultado__numeros > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: start;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 2px;
+  background: #112340c9;
+  border-bottom: 1px solid #509dcf;
+}
+.lp-resultado__numeros dt {
+  font: 800 clamp(.78rem, 3.4vw, .93rem)/1.05 var(--lp-letra);
+  color: #bde8ff;
+  text-transform: uppercase;
+}
+.lp-resultado__numeros dd {
+  margin: 0;
+  font: 800 1.55rem/1 var(--lp-letra);
+  color: #fff3cb;
+}
+.lp-resultado__cartao .lp-subiu { font: 800 1.03rem/1.12 var(--lp-letra); }
+@media (max-height: 700px) {
+  .lp-resultado__cartao { gap: 6px; }
+  .lp-resultado__cartao .lp-cartela--ko { width: 79px; }
+  .lp-menu { gap: 10px; }
+}
+.lp-page[data-gamepad] .lp-arcade b,
+.lp-page[data-gamepad] .lp-acionar kbd { display: inline; }
+.lp-page[data-gamepad] .lp-arcade > span { display: none; }

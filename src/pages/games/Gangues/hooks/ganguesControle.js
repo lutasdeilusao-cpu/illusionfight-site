@@ -79,6 +79,11 @@ function apertar(key) {
 let laco = null
 function lerControles() {
   const pads = navigator.getGamepads?.() || []
+  if (document.querySelector('.lp-page')) {
+    segurando.clear()
+    laco = pads.some(Boolean) ? requestAnimationFrame(lerControles) : null
+    return
+  }
   const agora = new Set()
   for (const gp of pads) {
     if (!gp) continue
