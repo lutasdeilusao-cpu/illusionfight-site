@@ -21,7 +21,7 @@ import { bolsoDe } from '../batalha/bolso'
 // depois que o texto for aprovado.
 const IDIOMAS_PRONTOS = ['pt', 'en', 'es']
 // atos + um arquivo por Veia (cada Veia é praticamente um jogo à parte)
-const ARQUIVOS = ['act1', 'act2', 'act3', 'act4', 'faro', 'fio']
+const ARQUIVOS = ['act1', 'act2', 'act3', 'act4', 'faro', 'fio', 'lona']
 const cache = {}
 
 export async function carregarCenas(locale) {

@@ -15,7 +15,7 @@ import ONOMATOPEIAS from '../data/onomatopeias.json'
 // Linha que começa com {veia:N} só aparece pra quem segue a Veia N;
 // com {hab:ID}, só pra quem já sabe aquela habilidade.
 // {nome} vira o nome do jogador; *assim* vira pensamento (itálico).
-const NOMES = { NEOGUIDE: 'NeoGuide', STORMBYTE: 'StormByte_91', 'SEU BYTE': 'Seu Byte' }
+const NOMES = { NEOGUIDE: 'NeoGuide', STORMBYTE: 'StormByte_91', 'SEU BYTE': 'Seu Byte', MESTRE: 'Mestre Pé-de-Cabra' }
 
 function nomeDe(bruto) {
   if (NOMES[bruto]) return NOMES[bruto]

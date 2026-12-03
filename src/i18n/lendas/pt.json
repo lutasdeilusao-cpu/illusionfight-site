@@ -537,7 +537,10 @@
           "log": "Log",
           "descosturar": "Descosturar",
           "rede": "Rede",
-          "fuga": "Sem Rastro"
+          "fuga": "Sem Rastro",
+          "telhados": "Telhados",
+          "golpe": "Ler o Golpe",
+          "aguentar": "Aguentar"
         },
         "lab": "Laboratório de jogos",
         "lab_venceu": "venceu",
@@ -661,6 +664,61 @@
             "titulo": "Andar Sem Rastro",
             "intro": "Chegue na saída verde sem terminar o turno na vista vermelha do ICE.",
             "venceu": "Você sai do servidor e o ICE nem percebeu."
+          }
+        },
+        "telhados": {
+          "rotulo": "Lona · Telhados",
+          "folego": "Fôlego {n}",
+          "pronto": "Toque, ou aperte ↑ / A, pra começar a correr.",
+          "instrucao": "Pule a caixa e o vão (toque em cima, ↑, A). Role por baixo do varal (toque embaixo, ↓).",
+          "perdeu": "Sem fôlego. Ele sumiu entre as antenas.",
+          "pular": "Pular",
+          "rolar": "Rolar",
+          "teclas": "↑/W/A pula · ↓/S rola · toque em cima ou embaixo",
+          "comecar": "Correr",
+          "tentar": "Tentar de novo",
+          "continuar": "Continuar",
+          "perseguicao": {
+            "titulo": "Atrás do StormByte",
+            "venceu": "Você encosta nele no último telhado. Ele joga o cinturão de volta."
+          }
+        },
+        "golpe": {
+          "rotulo": "Lona · Ler o Golpe",
+          "placar": "{n}/{total} · aguenta {e}",
+          "leia": "Leia o corpo e responda antes do golpe sair.",
+          "perdeu": "Ele leu você primeiro. De novo.",
+          "resp_alto": "Bloqueio alto",
+          "resp_baixo": "Bloqueio baixo",
+          "resp_esperar": "Esperar",
+          "acertou_soco": "Bloqueou o soco!",
+          "acertou_chute": "Segurou o chute!",
+          "acertou_finta": "Era finta! Contra-ataque!",
+          "errou_soco": "Era soco. Pegou.",
+          "errou_chute": "Era chute. Pegou.",
+          "errou_finta": "Era finta. Você se mexeu primeiro.",
+          "comecar": "Começar",
+          "tentar": "Tentar de novo",
+          "continuar": "Continuar",
+          "storm": {
+            "titulo": "A Gravação do StormByte",
+            "intro": "Ombro caindo = soco (alto). Quadril girando = chute (baixo). Mexe tudo com o pé plantado = finta (esperar).",
+            "venceu": "Você lê o StormByte antes de ele mesmo saber o que vai fazer."
+          }
+        },
+        "aguentar": {
+          "rotulo": "Lona · Aguentar",
+          "vida": "Aguenta {n}",
+          "instrucao": "Segure a guarda na hora do impacto. Segurar cansa: solte entre uma batida e outra.",
+          "perdeu": "O saco venceu. Respira e volta.",
+          "comecar": "Começar",
+          "guarda": "Segurar a guarda",
+          "tentar": "Tentar de novo",
+          "continuar": "Continuar",
+          "saco": {
+            "titulo": "O Saco do Mestre",
+            "intro": "Segure o botão (ou Espaço/A) só na hora em que o saco bate.",
+            "venceu": "O Mestre balança a cabeça. Em linguagem de Mestre, isso é um abraço."
           }
         }
       },

@@ -537,7 +537,10 @@
           "log": "Log",
           "descosturar": "Descoser",
           "rede": "Red",
-          "fuga": "Sin Rastro"
+          "fuga": "Sin Rastro",
+          "telhados": "Techos",
+          "golpe": "Leer el Golpe",
+          "aguentar": "Aguantar"
         },
         "lab": "Laboratorio de juegos",
         "lab_venceu": "ganó",
@@ -661,6 +664,61 @@
             "titulo": "Andar Sin Rastro",
             "intro": "Llega a la salida verde sin terminar el turno en la vista roja del ICE.",
             "venceu": "Sales del servidor y el ICE ni lo notó."
+          }
+        },
+        "telhados": {
+          "rotulo": "Lona · Techos",
+          "folego": "Aliento {n}",
+          "pronto": "Toca, o presiona ↑ / A, para empezar a correr.",
+          "instrucao": "Salta el tinaco y el hueco (toca arriba, ↑, A). Rueda bajo el tendedero (toca abajo, ↓).",
+          "perdeu": "Sin aliento. Desapareció entre las antenas.",
+          "pular": "Saltar",
+          "rolar": "Rodar",
+          "teclas": "↑/W/A salta · ↓/S rueda · toca arriba o abajo",
+          "comecar": "Correr",
+          "tentar": "Intentar de nuevo",
+          "continuar": "Continuar",
+          "perseguicao": {
+            "titulo": "Tras StormByte",
+            "venceu": "Lo alcanzas en el último techo. Te lanza el cinturón de vuelta."
+          }
+        },
+        "golpe": {
+          "rotulo": "Lona · Leer el Golpe",
+          "placar": "{n}/{total} · aguanta {e}",
+          "leia": "Lee el cuerpo y responde antes de que salga el golpe.",
+          "perdeu": "Él te leyó primero. Otra vez.",
+          "resp_alto": "Bloqueo alto",
+          "resp_baixo": "Bloqueo bajo",
+          "resp_esperar": "Esperar",
+          "acertou_soco": "¡Bloqueaste el puñetazo!",
+          "acertou_chute": "¡Paraste la patada!",
+          "acertou_finta": "¡Era finta! ¡Contraataque!",
+          "errou_soco": "Era puñetazo. Te pegó.",
+          "errou_chute": "Era patada. Te pegó.",
+          "errou_finta": "Era finta. Te moviste primero.",
+          "comecar": "Empezar",
+          "tentar": "Intentar de nuevo",
+          "continuar": "Continuar",
+          "storm": {
+            "titulo": "La Grabación de StormByte",
+            "intro": "Hombro que cae = puñetazo (alto). Cadera que gira = patada (bajo). Mueve todo con el pie plantado = finta (esperar).",
+            "venceu": "Lees a StormByte antes de que él mismo sepa qué va a hacer."
+          }
+        },
+        "aguentar": {
+          "rotulo": "Lona · Aguantar",
+          "vida": "Aguanta {n}",
+          "instrucao": "Sostén la guardia en el momento del impacto. Sostener cansa: suelta entre un golpe y otro.",
+          "perdeu": "El saco ganó. Respira y vuelve.",
+          "comecar": "Empezar",
+          "guarda": "Sostener la guardia",
+          "tentar": "Intentar de nuevo",
+          "continuar": "Continuar",
+          "saco": {
+            "titulo": "El Saco del Maestro",
+            "intro": "Mantén el botón (o Espacio/A) solo cuando el saco golpea.",
+            "venceu": "El Maestro asiente. En idioma de Maestro, eso es un abrazo."
           }
         }
       },
