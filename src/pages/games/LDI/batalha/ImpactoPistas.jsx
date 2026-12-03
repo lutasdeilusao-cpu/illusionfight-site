@@ -2,7 +2,43 @@ import guardaJogador from './sprites/protagonista-soco.webp'
 import guardaRobo from './sprites/bot-neoguide-soco.webp'
 import golpesJogador from './sprites/protagonista-golpes.webp'
 import golpesRobo from './sprites/bot-neoguide-golpes.webp'
+import conjuracao from './sprites/conjuracao.webp'
+import magias from './sprites/magias.webp'
+import superPower from './sprites/tag-super.webp'
+import hyperCombo from './sprites/tag-hyper.webp'
+import hitCombo from './sprites/tag-hit.webp'
+import nocaute from './sprites/tag-ko.webp'
+import pow from './sprites/tag-pow.webp'
+import krak from './sprites/tag-krak.webp'
+import thwack from './sprites/tag-thwack.webp'
+import clang from './sprites/tag-clang.webp'
+import bam from './sprites/tag-bam.webp'
+import perfect from './sprites/tag-perfect.webp'
 import './impactoPistas.css'
+
+const CARTELAS = {
+  super: [superPower, 'SUPER POWER'],
+  hyper: [hyperCombo, 'HYPER COMBO'],
+  hit: [hitCombo, 'HIT COMBO'],
+  ko: [nocaute, 'K.O.'],
+  soco: [pow, 'POW!'],
+  cruzado: [krak, 'KRAK!'],
+  chute: [thwack, 'THWACK!'],
+  defesa: [clang, 'CLANG!'],
+  dano: [bam, 'BAM!'],
+  perfeito: [perfect, 'PERFECT!'],
+}
+
+export function precarregarImpacto() {
+  for (const arte of [conjuracao, magias, ...Object.values(CARTELAS).map(([src]) => src)]) {
+    new Image().src = arte
+  }
+}
+
+export function Cartela({ tipo }) {
+  const [arte, legenda] = CARTELAS[tipo]
+  return <img className={`lp-cartela lp-cartela--${tipo}`} src={arte} alt={legenda} draggable={false} />
+}
 
 const QUADROS = ['0% 0%', '100% 0%', '0% 100%', '100% 100%']
 const PARTICULAS = [
@@ -40,15 +76,46 @@ export function Faiscas({ tipo, y, icone }) {
   )
 }
 
-const PALAVRA = { soco: 'POW!', cruzado: 'KRAK!', chute: 'THWACK!', defesa: 'CLANG!', dano: 'BAM!' }
-
 export function Impacto({ aviso }) {
   return (
     <div className={`lp-impacto lp-impacto--${aviso.efeito}`} data-potencia={Boolean(aviso.energizado)} aria-hidden="true">
       <Faiscas tipo={aviso.efeito} />
-      <strong>{PALAVRA[aviso.efeito]}</strong>
+      <Cartela tipo={aviso.efeito} />
+      {aviso.fase === 'verde' && <Cartela tipo="perfeito" />}
       {aviso.dano > 0 && <b>−{aviso.dano}</b>}
     </div>
+  )
+}
+
+const VOO_MAGIA = 0.22
+
+function Magias({ ataque, rajada, tempo, barreira, cenaPoder }) {
+  const tempoGolpe = tempo - (ataque?.hora ?? -Infinity)
+  const faseRival = rajada ? (tempo - rajada.hora) : Infinity
+  const emVoo = faseRival >= -VOO_MAGIA && faseRival < 0
+  const colisao = faseRival >= 0 && faseRival < 0.17
+  const mostrarEscudo = (colisao && rajada.bloqueada) || barreira
+  return (
+    <>
+      {cenaPoder && !barreira && (
+        <span className="lp-magia lp-magia--carga" data-magia="carga" style={quadro(magias, 0, 0, 2)} />
+      )}
+      {!cenaPoder && ataque?.energizado && tempoGolpe >= 0 && tempoGolpe < 0.28 && (
+        <span className="lp-magia lp-magia--jogador" data-magia="jogador"
+          style={{
+            ...quadro(magias, tempoGolpe < 0.035 ? 0 : tempoGolpe < 0.18 ? 1 : 2, 0, 2),
+            left: `${31 + 41 * Math.min(1, tempoGolpe / 0.18)}%`,
+          }} />
+      )}
+      {!cenaPoder && emVoo && (
+        <span className="lp-magia lp-magia--rival" data-magia="rival"
+          style={{
+            ...quadro(magias, faseRival < -0.18 ? 0 : 1, 1, 2),
+            left: `${24 + 48 * (-faseRival / VOO_MAGIA)}%`,
+          }} />
+      )}
+      {mostrarEscudo && <span className="lp-magia lp-magia--escudo" data-magia="escudo" style={quadro(magias, 2, 1, 2)} />}
+    </>
   )
 }
 
@@ -57,28 +124,34 @@ export function Lutadores({ partida }) {
   const ofensiva = etapa(tempo - (ataque?.hora ?? -Infinity))
   const ferida = etapa(tempo - danoJogador)
   const danoBot = etapa(tempo - danoRobo)
+  const rajada = defesas.find(n => n.rajada && tempo >= n.hora - 0.32 && tempo < n.hora + 0.17)
   const ataqueBot = defesas.find(n => tempo >= n.hora - 0.16 && tempo < n.hora + 0.23)
   const etapaBot = ataqueBot ? (tempo < ataqueBot.hora ? 0 : tempo < ataqueBot.hora + 0.11 ? 1 : 2) : -1
   const tipo = ataque?.tipo
   let jogador = pose(guardaJogador)
   let robo = pose(guardaRobo)
-  if (cenaPoder) jogador = quadro(golpesJogador, 0, 1)
+  if (cenaPoder) jogador = quadro(conjuracao, 0, 0, 2)
   else if (ferida >= 0 && danoJogador >= (ataque?.hora ?? -Infinity)) jogador = quadro(golpesJogador, ferida, 2)
   else if (ofensiva >= 0) {
-    jogador = tipo === 'soco'
+    jogador = ataque.energizado ? quadro(conjuracao, ofensiva, 0, 2) : tipo === 'soco'
       ? pose(guardaJogador, ofensiva + 1)
       : quadro(golpesJogador, ofensiva, tipo === 'chute' ? 0 : 1)
   }
   if (danoBot >= 0) robo = quadro(golpesRobo, danoBot, 0, 2)
-  else if (etapaBot >= 0) {
-    robo = ataqueBot.rajada || ataqueBot.id % 2 === 0
+  else if (rajada) {
+    const fase = tempo - rajada.hora
+    robo = quadro(conjuracao, fase < -VOO_MAGIA ? 0 : fase < -0.15 ? 1 : 2, 1, 2)
+  } else if (etapaBot >= 0) {
+    robo = ataqueBot.id % 2 === 0
       ? quadro(golpesRobo, etapaBot, 1, 2)
       : pose(guardaRobo, etapaBot + 1)
   }
   return (
     <div className="lp-lutadores" aria-hidden="true">
-      <div className="lp-sprite" data-quadro={ofensiva >= 0 ? ofensiva + 1 : 0} data-golpe={ofensiva === 1 ? tipo : undefined} style={jogador} />
+      <div className="lp-sprite" data-conjura={Boolean(cenaPoder)} data-quadro={ofensiva >= 0 ? ofensiva + 1 : 0} data-golpe={ofensiva === 1 ? tipo : undefined} style={jogador} />
       <div className="lp-sprite" data-quadro={etapaBot >= 0 ? etapaBot + 1 : 0} style={robo} />
+      <Magias ataque={ataque} rajada={rajada} tempo={tempo} cenaPoder={cenaPoder}
+        barreira={partida.poderAtivo === 'barreira' && tempo < partida.poderAte} />
     </div>
   )
 }

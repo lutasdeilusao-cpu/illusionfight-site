@@ -33,11 +33,11 @@
 .lp-impacto--dano { left: 24%; --lp-faísca: #ff729d; }
 .lp-impacto--defesa { --lp-faísca: #85f8ff; }
 .lp-impacto--chute { --lp-faísca: #ffa372; }
-.lp-impacto strong {
-  color: var(--lp-faísca);
-  font: 950 italic clamp(1.35rem, 6vw, 2.75rem)/1 var(--font-display, system-ui);
-  text-shadow: 2px 3px #261925, -1px -1px #211321, 0 0 12px var(--lp-faísca);
+.lp-impacto .lp-cartela {
+  width: clamp(62px, 21vw, 126px);
+  max-height: 57px;
 }
+.lp-impacto .lp-cartela--perfeito { width: 53px; max-height: 23px; }
 .lp-impacto[data-potencia='true'] { --lp-faísca: #ffee9c; }
 .lp-impacto[data-potencia='true'] b { color: #ffe281; }
 .lp-impacto b { font: 800 .9rem var(--font-mono, monospace); color: #fff; }
@@ -69,6 +69,11 @@
   font: 900 1rem var(--font-mono, monospace);
   color: #ffe59d;
   text-shadow: 0 1px 6px #332010;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  pointer-events: none;
+  animation: lp-contagem-hit .2s ease-out both;
 }
 
 .lp-corte-poder {
@@ -80,7 +85,7 @@
   isolation: isolate;
   pointer-events: none;
   overflow: hidden;
-  background: radial-gradient(ellipse, #35170b44, #0a0716db 76%);
+  background: linear-gradient(#160d222f 8%, #09061796 59%, #0a0716ed);
 }
 .lp-corte-poder > div {
   display: grid;
@@ -94,16 +99,15 @@
   background: #211830;
   font: 750 .8rem var(--font-body, system-ui);
 }
-.lp-corte-poder strong {
-  padding: 10px 32px;
-  border-block: 2px solid #ffd882;
-  color: #fff1c4;
-  background: #221733ed;
-  transform: rotate(-6deg);
-  font: 950 italic clamp(2rem, 10vw, 3.5rem)/1.1 var(--font-display, system-ui);
-  text-transform: uppercase;
-  text-shadow: 2px 2px #9e512e;
+.lp-corte-poder .lp-cartela--super {
+  width: min(66vw, 240px);
   animation: lp-corte .9s ease-out both;
+}
+.lp-corte-poder strong {
+  color: #fff1c4;
+  text-shadow: 0 2px 8px #120c29;
+  font: 950 italic 1.15rem var(--font-display, system-ui);
+  text-transform: uppercase;
 }
 .lp-ringue[data-corte='true'] .lp-trilhos { opacity: .45; }
 .lp-ringue[data-corte='true'] .lp-lutadores { filter: drop-shadow(0 0 14px #ffc95c); }
@@ -126,7 +130,7 @@
   100% { opacity: 0; transform: rotate(-6deg) scale(1); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lp-impacto, .lp-corte-poder strong { animation: none; }
+  .lp-impacto, .lp-corte-poder .lp-cartela { animation: none; }
   .lp-faiscas { display: none; }
 }
 
@@ -205,7 +209,7 @@
 .lp-meta-combo[data-hyper='true'] { color: #fff3c6; border-color: #ffd77a; }
 .lp-marco-combo {
   position: absolute;
-  top: calc(100% + 5px);
+  top: calc(100% + 7px);
   left: 50%;
   transform: translateX(-50%);
   display: grid;
@@ -217,6 +221,9 @@
   animation: lp-marco .64s ease-out both;
 }
 .lp-meta-combo[data-hyper='true'] .lp-marco-combo { color: #ffe18f; }
+.lp-marco-combo .lp-cartela--hit { width: 95px; }
+.lp-marco-combo .lp-cartela--hyper { width: min(47vw, 192px); }
+.lp-marco-combo > span { font-size: 1.2rem; }
 .lp-marco-combo small {
   margin-top: 3px;
   font: 800 .64rem var(--font-mono, monospace);
@@ -230,4 +237,53 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .lp-marco-combo { animation: none; }
+}
+
+
+.lp-cartela {
+  display: block;
+  object-fit: contain;
+  height: auto;
+  user-select: none;
+  pointer-events: none;
+}
+.lp-combo .lp-cartela--hit { width: 47px; }
+.lp-ringue[data-poder="true"] .lp-combo { top: 71px; }
+.lp-resultado .lp-cartela--ko { width: 125px; justify-self: center; }
+.lp-lutadores { position: relative; }
+.lp-sprite[data-conjura='true'] { animation: lp-conjuracao .9s steps(1, end) both; }
+.lp-magia {
+  position: absolute;
+  top: 46%;
+  width: clamp(24px, 12vw, 64px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 2;
+}
+.lp-magia--carga { left: 38%; filter: drop-shadow(0 0 13px #78eaff); }
+.lp-magia--jogador { filter: drop-shadow(0 0 8px #53bfff); }
+.lp-magia--rival { filter: drop-shadow(0 0 8px #ff8337); }
+.lp-magia--escudo {
+  top: 56%;
+  left: 25%;
+  width: clamp(46px, 18vw, 92px);
+  opacity: .8;
+}
+@keyframes lp-conjuracao {
+  0% { background-position: 0% 0%; }
+  33% { background-position: 50% 0%; }
+  68% { background-position: 100% 0%; }
+}
+@keyframes lp-contagem-hit {
+  from { transform: scale(.88); }
+  to { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-sprite[data-conjura='true'], .lp-combo { animation: none; }
+}
+@media (max-width: 380px) {
+  .lp-combo .lp-cartela--hit { width: 37px; }
+  .lp-combo { top: 72px; }
 }

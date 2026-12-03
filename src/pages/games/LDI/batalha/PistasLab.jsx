@@ -4,7 +4,7 @@ import { useReader } from '../../../../context/ReaderContext'
 import { alternarMudo, estaMudo, ligarSom, pararMusica, somApanhou, somBatida, somBloqueio, somGolpe, somNocaute, somPoder, somSuperSolta, tocarMusica } from './som'
 import { ALERTA, BATIDA, CENTRO_ALVO, cargaInimiga, criarNotas, DIAMETRO_NOTA, DUELOS, faseDaNota, FIM_DA_FAIXA, limiteAdiantado, MEIA_FAIXA, MUSICA, notaNoTempo, posicaoDaNota, PRIMEIRA_NOTA, reabrirPista, TOLERANCIA, VIDA } from './pistas'
 import arena from './sprites/arena-registro.webp'
-import { Faiscas, Impacto, Lutadores } from './ImpactoPistas'
+import { Cartela, Faiscas, Impacto, Lutadores, precarregarImpacto } from './ImpactoPistas'
 import luta from '../assets/ui/icone-luta.webp'
 import botao from './sprites/botao-fliperama.webp'
 import icoSoco from './sprites/nota-soco.webp'
@@ -56,6 +56,7 @@ export default function PistasLab() {
 
   useEffect(() => {
     setReaderMode(true)
+    precarregarImpacto()
     return () => { pararMusica(); setReaderMode(false) }
   }, [setReaderMode])
 
@@ -250,14 +251,17 @@ export default function PistasLab() {
     } else jogo.carga = Math.min(CARGA_MAX, jogo.carga + (fase === 'verde' ? 15 : 10))
     jogo.aviso = { chave: nota.defesa ? 'defendeu' : nota.tipo === 'chute' ? 'chutou' : 'golpe', hora: tempo, pista, fase, id: nota.id, tipo: nota.tipo,
       y: posicaoDaNota(nota.hora - tempo, nota.voo), efeito: nota.defesa ? 'defesa' : nota.tipo }
-    if (nota.defesa) somBloqueio(true)
+    if (nota.defesa) {
+      nota.bloqueada = true
+      somBloqueio(true)
+    }
     else {
       const tipo = nota.tipo === 'soco' && jogo.combo % 2 === 0 ? 'cruzado' : nota.tipo
       const energizado = poderAtivo && jogo.poderAtivo === 'impulso'
       const dano = DANO_BASE * (energizado ? 2 : 1)
       if (energizado) jogo.aviso.chave = 'impulso_golpe'
-      jogo.ataque = { tipo, hora: tempo }
-      jogo.danoRobo = tempo + 0.035
+      jogo.ataque = { tipo, hora: tempo, energizado }
+      jogo.danoRobo = tempo + (energizado ? 0.15 : 0.035)
       jogo.inimigo = Math.max(0, jogo.inimigo - dano)
       Object.assign(jogo.aviso, { efeito: tipo, dano, energizado })
       somGolpe(nota.tipo)
@@ -335,7 +339,7 @@ export default function PistasLab() {
           </div>
           <div data-poder={poderAtivo} data-corte={Boolean(cenaPoder)} className={`lp-ringue${duelo.inimigo === 9 ? ' lp-ringue--treino' : ''}${aviso?.chave === 'apanhou' ? ' lp-ringue--dano' : ''}`}>
             <div className="lp-feedback" data-efeito={aviso?.chave}>
-              {aviso ? texto(aviso.chave) : rajadaAtiva ? texto('rajada_alerta') : partida.tempo < PRIMEIRA_NOTA && !notaNoTempo(PRIMEIRA_NOTA - partida.tempo, limiteAdiantado(duelo.voo, dimensao.current)) ? texto('prepare') : partida.combo > 1 ? `×${partida.combo}` : ''}
+              {aviso ? texto(aviso.chave) : rajadaAtiva ? texto('rajada_alerta') : partida.tempo < PRIMEIRA_NOTA && !notaNoTempo(PRIMEIRA_NOTA - partida.tempo, limiteAdiantado(duelo.voo, dimensao.current)) ? texto('prepare') : ''}
             </div>
             {duelo.inimigo === 9 && <Lutadores partida={partida} />}
             {aviso?.efeito && <Impacto key={aviso.id} aviso={aviso} />}
@@ -347,16 +351,23 @@ export default function PistasLab() {
                 {metaPoder && <b>{comboPoder}/{metaPoder}</b>}
                 {marcoPoder && (
                   <strong key={comboPoder} className="lp-marco-combo" role="status">
-                    {comboPoder === HYPER ? texto('hyper_combo') : `×${comboPoder}`}
+                    <Cartela tipo={comboPoder === HYPER ? 'hyper' : 'hit'} />
+                    {comboPoder < HYPER && <span>×{comboPoder}</span>}
                     {comboPoder === HYPER && partida.hyperNota === partida.aviso?.id && <small>{texto('hyper_bonus')}</small>}
                   </strong>
                 )}
               </div>
             )}
-            {!poderAtivo && aviso?.efeito && partida.combo >= 3 && <b className="lp-combo">×{partida.combo}</b>}
+            {partida.combo > 0 && !cenaPoder && (
+              <div className="lp-combo" key={partida.combo}>
+                <Cartela tipo="hit" />
+                <b>×{partida.combo}</b>
+              </div>
+            )}
             {cenaPoder && (
               <div className="lp-corte-poder" role="status">
                 <div>
+                  <Cartela tipo="super" />
                   <strong>{texto(partida.poderAtivo)}</strong>
                   <small>{texto(partida.poderAtivo === 'barreira' ? 'barreira_ativa' : 'poder_ativo')}</small>
                 </div>
@@ -403,6 +414,7 @@ export default function PistasLab() {
             </div>
             {resultado && (
               <section className="lp-resultado" aria-live="polite">
+                {resultado !== 'tempo' && <Cartela tipo="ko" />}
                 <h2>{texto(resultado)}</h2>
                 <p>{partida.acertos} {texto('acertos')} · {partida.erros} {texto('erros')}</p>
                 {partida.subiu && <p className="lp-subiu">{t('games.ldi.pistas.nivel_subiu', { n: partida.subiu })}{partida.subiu === 2 ? ` · ${texto('barreira_liberada')}` : ''}</p>}
