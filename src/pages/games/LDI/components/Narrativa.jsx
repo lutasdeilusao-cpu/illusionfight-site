@@ -65,6 +65,14 @@ function comItalico(texto) {
 const ARTES = import.meta.glob('../arte/*.webp', { eager: true, query: '?url', import: 'default' })
 export const arteDe = nome => ARTES[`../arte/${nome}.webp`] || null
 
+function linhaNaAreaDeLeitura(linha) {
+  const recuo = parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom) || 0
+  const altura = window.innerHeight - recuo
+  const caixa = linha.getBoundingClientRect()
+  const parteVisivel = Math.min(caixa.bottom, altura) - Math.max(caixa.top, 0)
+  return altura <= 0 || parteVisivel >= Math.min(.95 * caixa.height, .8 * altura)
+}
+
 // O último quadro começa a contar quando a última fala terminou de aparecer.
 export default function Narrativa({ cenaId, linhas, veia, habilidades = [], nome, flags, tempo = 5000, pausado = false, onPronto, onContagem }) {
   // A lista de habilidades entra pela chave, não pela referência: aprender no
@@ -131,37 +139,23 @@ export default function Narrativa({ cenaId, linhas, veia, habilidades = [], nome
     if (!linha || !aguardandoUltimaLinha || manual || pausado) return
 
     let quadroAnimacao
-    let observador
-    const esperarLinha = () => {
-      if (Number(getComputedStyle(linha).opacity) < .99) {
-        quadroAnimacao = requestAnimationFrame(esperarLinha)
-        return
+    let ultimoAjuste = -Infinity
+    const esperarLinha = agora => {
+      if (Number(getComputedStyle(linha).opacity) >= .99) {
+        if (linhaNaAreaDeLeitura(linha)) {
+          setUltimaLinhaVisivel(true)
+          return
+        }
+        // Uma arte pode carregar e mudar a altura do quadro durante a descida.
+        if (agora - ultimoAjuste >= 500) {
+          ultimoAjuste = agora
+          linha.scrollIntoView({ behavior: 'smooth', block: 'end' })
+        }
       }
-
-      const recuo = parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom) || 0
-      const alturaDeLeitura = window.innerHeight - recuo
-      const caixa = linha.getBoundingClientRect()
-      if (caixa.top < 0 || caixa.bottom > alturaDeLeitura) {
-        linha.scrollIntoView({ behavior: 'smooth', block: 'end' })
-      }
-
-      if (!window.IntersectionObserver || alturaDeLeitura <= 0) {
-        setUltimaLinhaVisivel(true)
-        return
-      }
-      const limiar = Math.min(.95, .8 * alturaDeLeitura / Math.max(1, caixa.height))
-      observador = new IntersectionObserver(([entrada]) => {
-        if (!entrada.isIntersecting || entrada.intersectionRatio < limiar) return
-        setUltimaLinhaVisivel(true)
-        observador.disconnect()
-      }, { rootMargin: `0px 0px -${recuo}px`, threshold: limiar })
-      observador.observe(linha)
+      quadroAnimacao = requestAnimationFrame(esperarLinha)
     }
     quadroAnimacao = requestAnimationFrame(esperarLinha)
-    return () => {
-      cancelAnimationFrame(quadroAnimacao)
-      observador?.disconnect()
-    }
+    return () => cancelAnimationFrame(quadroAnimacao)
   }, [aguardandoUltimaLinha, manual, pausado])
 
   // Avisa que a página acabou UMA vez só. Durante a virada da página, esta Narrativa
@@ -173,6 +167,10 @@ export default function Narrativa({ cenaId, linhas, veia, habilidades = [], nome
     const terminaEm = performance.now() + tempo
     let timer
     const contar = () => {
+      if (temUltimaLinha && ultimaLinha.current && !linhaNaAreaDeLeitura(ultimaLinha.current)) {
+        setUltimaLinhaVisivel(false)
+        return
+      }
       const restante = terminaEm - performance.now()
       if (restante <= 0) {
         if (noFim) setAcabou(true)
@@ -188,7 +186,7 @@ export default function Narrativa({ cenaId, linhas, veia, habilidades = [], nome
       clearTimeout(timer)
       onContagem?.(null)
     }
-  }, [vistos, acabou, tempo, noFim, onPronto, onContagem, manual, pausado, aguardandoUltimaLinha])
+  }, [vistos, acabou, tempo, noFim, onPronto, onContagem, manual, pausado, aguardandoUltimaLinha, temUltimaLinha])
 
   // Câmera que acompanha a leitura: o quadro novo entra pelo topo e, se for
   // mais alto que a tela (arte grande + balões), a página desce suave até o fim
