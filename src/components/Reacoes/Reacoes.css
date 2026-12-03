@@ -107,7 +107,6 @@
   .ws-reacao__icone { transition: none; }
 }
 
-.ws-reacoes--compactas .ws-reacoes__titulo { font-size: 1rem; }
 .ws-reacoes--compactas .ws-reacao { min-height: 0; padding: .3rem .15rem .4rem; }
 .ws-reacoes--compactas .ws-reacao__icone { width: 44px; height: 44px; }
 .ws-reacoes--compactas .ws-reacao__rotulo { font-size: .78rem; }
