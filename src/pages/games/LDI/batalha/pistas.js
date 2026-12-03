@@ -19,32 +19,69 @@ export function faseDaNota(intervalo) {
   return undefined
 }
 
+export const VOO_RAJADA = 0.88
+
+// A velocidade muda a aproximação. Dentro da faixa, a posição continua
+// correspondendo à mesma janela de toque em todos os níveis.
+export function posicaoDaNota(intervalo, voo) {
+  if (intervalo <= TOLERANCIA) return CENTRO_ALVO * (1 - intervalo / VOO)
+  return (CENTRO_ALVO - MEIA_FAIXA) * (voo - intervalo) / (voo - TOLERANCIA)
+}
+
 export const VIDA = 100
 export const FIM_DA_FAIXA = PRIMEIRA_NOTA + 48 * BATIDA
 
 export const DUELOS = [
-  { inimigo: 9, pistas: 2, vida: 192, dano: 16, teclas: ['F', 'J'], frases: [
+  { inimigo: 9, pistas: 2, voo: 1.90, velocidade: 'lenta', rajadas: [12, 28, 44], vida: 192, dano: 16, teclas: ['F', 'J'], frases: [
     [[0, 0], [1, 1], [3, 1, 'd'], [4, 0], [5, 1, 'c'], [7, 0, 'd']],
     [[0, 1], [1, 0], [2, 1], [3, 0, 'd'], [5, 0], [6, 1, 'c'], [7, 1, 'd']],
   ] },
-  { inimigo: 2, pistas: 3, vida: 216, dano: 18, teclas: ['F', 'J', 'K'], frases: [
+  { inimigo: 2, pistas: 3, voo: 1.52, velocidade: 'media', rajadas: [11, 27, 43], vida: 216, dano: 18, teclas: ['F', 'J', 'K'], frases: [
     [[0, 0], [1, 1], [2, 2], [3, 0, 'd'], [4, 2], [5.5, 1, 'c'], [7, 2, 'd']],
     [[0, 2], [1, 0], [2, 1, 'd'], [3, 2], [4, 1], [5.5, 0], [6.5, 1, 'c'], [7.5, 2, 'd']],
   ] },
-  { inimigo: 5, pistas: 4, vida: 240, dano: 20, teclas: ['D', 'F', 'J', 'K'], frases: [
+  { inimigo: 5, pistas: 4, voo: 1.23, velocidade: 'rapida', rajadas: [10, 25, 40], vida: 240, dano: 20, teclas: ['D', 'F', 'J', 'K'], frases: [
     [[0, 0], [1, 2], [1.5, 3], [2.5, 1, 'd'], [4, 3], [5, 1, 'c'], [6, 0], [7, 2, 'd']],
     [[0, 3], [0.5, 2], [1.5, 1], [2.5, 0, 'd'], [3.5, 2], [4, 3], [5, 1, 'd'], [6, 0, 'c'], [7, 3, 'd']],
   ] },
 ]
 
 export function criarNotas(duelo) {
-  return Array.from({ length: 6 }, (_, bloco) =>
+  const notas = Array.from({ length: 6 }, (_, bloco) =>
     duelo.frases[bloco < 2 ? 0 : 1].map(([batida, pista, tipo], i) => ({
       id: bloco * 10 + i,
-      hora: PRIMEIRA_NOTA + (bloco * 8 + batida) * BATIDA,
+      batida: bloco * 8 + batida,
       pista,
       defesa: tipo === 'd',
       tipo: tipo === 'd' ? 'defesa' : tipo === 'c' ? 'chute' : 'soco',
+      voo: duelo.voo,
     })),
-  ).flat()
+  ).flat().filter(n => !duelo.rajadas.some(inicio => n.batida >= inicio && n.batida < inicio + 2))
+
+  duelo.rajadas.forEach((inicio, rodada) => {
+    for (let passo = 0; passo < 3; passo++) {
+      notas.push({
+        id: 100 + rodada * 3 + passo,
+        batida: inicio + passo * 0.5,
+        pista: (rodada + passo) % duelo.pistas,
+        defesa: true,
+        tipo: 'defesa',
+        rajada: true,
+        voo: VOO_RAJADA,
+      })
+    }
+  })
+  return notas.sort((a, b) => a.batida - b.batida)
+    .map(n => ({ ...n, hora: PRIMEIRA_NOTA + n.batida * BATIDA }))
+}
+
+export function cargaInimiga(duelo, tempo) {
+  const batida = (tempo - PRIMEIRA_NOTA) / BATIDA
+  let inicio = 0
+  for (const alvo of duelo.rajadas) {
+    if (batida < alvo) return Math.max(0, (batida - inicio) / (alvo - inicio) * 100)
+    if (batida < alvo + 1 + TOLERANCIA / BATIDA) return 100
+    inicio = alvo + 2
+  }
+  return 0
 }

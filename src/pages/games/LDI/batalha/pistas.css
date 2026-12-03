@@ -117,13 +117,13 @@
 .lp-vida--inimigo progress::-webkit-progress-value { background: var(--lp-red); }
 
 .lp-ringue {
-  height: clamp(260px, calc(100dvh - 224px), 700px);
+  height: clamp(260px, calc(100dvh - 245px), 700px);
   display: flex;
   flex-direction: column;
   overflow: hidden;
 }
 .lp-ringue--treino {
-  background: radial-gradient(ellipse at 50% 18%, #183b54 0%, #111423 47%, #0b0d19 100%);
+  background: linear-gradient(#08162622, #0a1224d0 64%, #0a1224eb), var(--lp-arena) center 39% / cover;
 }
 .lp-lutadores {
   display: flex;
@@ -132,7 +132,7 @@
   height: clamp(88px, 23dvh, 175px);
   flex: none;
   border-bottom: 1px solid #537695;
-  background: linear-gradient(0deg, #17365177, transparent 42%);
+  background: linear-gradient(0deg, #122745a6, transparent 30%);
 }
 .lp-sprite {
   width: min(50%, clamp(88px, 23dvh, 175px));
@@ -140,7 +140,8 @@
   background-size: 200% 200%;
   background-repeat: no-repeat;
 }
-.lp-sprite:first-child[data-quadro="2"] { transform: translateX(6%); }
+.lp-sprite:first-child[data-golpe] { transform: translateX(11%); }
+.lp-sprite:first-child[data-golpe='chute'] { transform: translateX(16%); }
 .lp-sprite + .lp-sprite {
   margin-left: clamp(-58px, -13vw, -32px);
   transform: scale(.82);
@@ -224,17 +225,17 @@
   transform: translate(-50%, -50%);
   display: grid;
   place-items: center;
-  width: min(76%, 58px);
-  height: 30px;
+  width: min(76%, 39px);
+  aspect-ratio: 1;
   border: 2px solid #ffe2a2;
-  border-radius: 6px;
-  background: #693415;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 27%, #9e5422, #321a26);
   box-shadow: 0 0 13px #ffb24874;
   color: #fff1c5;
   font-size: 1.15rem;
 }
 .lp-nota img { width: 24px; height: 24px; object-fit: contain; }
-.lp-nota--chute { background: #6b2840; border-color: #ffa5ae; }
+.lp-nota--chute { background: radial-gradient(circle at 35% 27%, #a54861, #46182a); border-color: #ffa5ae; }
 .lp-nota--valida {
   outline: 2px solid white;
   outline-offset: 2px;
@@ -245,6 +246,14 @@
   box-shadow: 0 0 13px #67f1ff66;
   color: #e0fbff;
 }
+
+.lp-nota.lp-nota--rajada {
+  color: #fff3b7;
+  background: radial-gradient(circle, #a24463, #4b1539);
+  border-color: #ffd87c;
+  box-shadow: 0 0 14px #ff876c;
+}
+.lp-nota--rajada img { filter: hue-rotate(160deg) saturate(1.55); }
 
 .lp-resultado {
   position: absolute;
@@ -271,6 +280,19 @@
   gap: 10px;
   --lp-poder-cor: #b8aaff;
 }
+.lp-poder:has(select) { grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px; }
+.lp-poder select {
+  box-sizing: border-box;
+  min-height: 44px;
+  max-width: 100%;
+  border: 1px solid #585278;
+  padding: 4px;
+  background: #1b1930;
+  color: #eef;
+  font: 700 .78rem var(--font-body, system-ui);
+}
+.lp-subiu { color: #ffd783; }
+.lp-nivel-atual { color: #aaddff; font-size: .8rem; }
 .lp-poder[data-pronto='true'], .lp-poder[data-ativo='true'] { --lp-poder-cor: #ffd06e; }
 .lp-carga { display: grid; gap: 4px; font-size: .78rem; color: var(--lp-poder-cor); }
 .lp-carga progress {
