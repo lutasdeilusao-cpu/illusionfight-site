@@ -1,7 +1,7 @@
 # ILLUSIONFIGHT.COM — MAPA DO SITE E DO PROJETO
 
 > Referência do estado atual do projeto para navegação humana e contexto de IA.
-> `SITE_VERSION` **10.487.1**.
+> `SITE_VERSION` **10.487.2**.
 > Última atualização: 23/10/2026.
 > Este documento descreve só o que existe hoje. Histórico de mudanças não pertence aqui.
 > Regras de trabalho, arquivos proibidos e decisões arquiteturais: `AGENTS.md`.
@@ -114,7 +114,7 @@ Componentes montados globalmente por `App.jsx`: `AnalyticsPageView`, `AfinidadeT
 | `/cadastro` | Cadastro | `src/pages/platform/Cadastro.jsx` |
 | `/perfil` | Perfil, progresso, coleção e conta | `src/pages/platform/Perfil/Perfil.jsx` |
 | `/creators` | Área Creator: porta com login, termos, NeoGuide servindo livros, webtoon, jogos, artes, press kit (`/presskit/illusion-fight-presskit.zip`, montado no build por `scripts/gerar-presskit.cjs` com as artes, as artes de divulgação geradas por `scripts/presskit/gerar-artes.cjs` e os textos de imprensa `scripts/presskit/<idioma>.txt`), ficha técnica e dúvidas. Acesso pela tag `is_creator` (migration 052), concedida na aba Creators do painel ou por link de convite (`/creators?convite=CODIGO`, migrations 053/055) | `src/pages/creators/Creators.jsx` |
-| `/watch` | Vídeos oficiais do Lutas de Ilusão com reprodução incorporada e carregamento por rolagem | `src/pages/content/watch/Watch.jsx` | gratuito |
+| `/watch` | Vídeos oficiais com autoplay por rolagem, som compartilhado e reações anônimas | `src/pages/content/watch/Watch.jsx` | gratuito |
 | `/creators/destaques` | Destaques dos creators: o creator envia o link do conteúdo que fez (YouTube, TikTok, Instagram, X, Twitch, Kwai) e embaixo fica a vitrine pública do que o admin aprovou (migration 054) | `src/pages/creators/CreatorsDestaques.jsx` |
 | `/creator` | Redirect para `/creators` | `Navigate` em `src/App.jsx` |
 | `/admin` (`ROTA_PAINEL`) | Área do Administrador, abre em **Números**. Seções em ordem: **Números** (Visão, Agora, Sessões, Steam), **Projeto** (resumo pronto/em andamento/falta, "o que entrou nos últimos 30 dias" gerado do git log a cada build em `src/data/painel-novidades.json` por `scripts/gerar-novidades.cjs`, e cada grupo da Temporada 1 com o que não está pronto primeiro; `PainelProjeto`), **Dinheiro**, **Tarefas** (quadro simples a fazer / em progresso / em teste / feito: cada tarefa é texto + prints no bucket privado `tarefas`; em teste: Corrigido → feito, Não corrigiu → volta pra a fazer com o porquê e print novo; feito some depois de 7 dias; sem prioridade, prazo, responsável ou revisor; `PainelTarefas`, migration 064; pelo terminal: `node scripts/tarefas.cjs`) e **Mais** (Creators e Logs). Escondido, só `is_admin`, `noindex` | `src/pages/painel/Painel.jsx` |
@@ -425,7 +425,7 @@ Fonte única: `src/config/version.js`. Versão atual de cada módulo.
 
 | Constante | Módulo | Versão |
 |---|---|---:|
-| `SITE_VERSION` | Site global | **10.487.1** |
+| `SITE_VERSION` | Site global | **10.487.2** |
 | `PP_VERSION` | Pesadelo Particular | 2.3.2 |
 | `LDI_VERSION` | Lendas do LDI | 3.37.1 |
 | `JACK_VERSION` | Jack Dream Beer | 5.3.3 |

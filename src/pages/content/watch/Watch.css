@@ -1,7 +1,9 @@
 html:has(.watch-page) {
   scroll-snap-type: y proximity;
-  scroll-padding-top: 58px;
+  scroll-padding-top: 106px;
 }
+
+body:has(.watch-page) { overflow-x: clip; }
 
 .watch-page {
   position: relative;
@@ -32,7 +34,7 @@ html:has(.watch-page) {
 
 .watch-page__topo p { color: #c5d7de; max-width: 22rem; font-size: .95rem; }
 
-.watch-page__autoplay {
+.watch-page__autoplay, .watch-page__som {
   display: inline-flex;
   align-items: center;
   gap: .45rem;
@@ -47,6 +49,35 @@ html:has(.watch-page) {
 
 .watch-page__autoplay-luz { width: .55rem; height: .55rem; border-radius: 50%; background: #69808b; }
 .watch-page__autoplay[aria-pressed="true"] .watch-page__autoplay-luz { background: #53e2f6; }
+
+.watch-page__intro { display: contents; }
+.watch-page__controles {
+  position: sticky;
+  z-index: 4;
+  top: 48px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-bottom: .6rem;
+  padding-block: .25rem;
+  background: #080d12;
+}
+
+.watch-page__som[aria-pressed="true"] { border-color: #53e2f6; }
+.watch-page__rolagem { position: relative; }
+
+.watch-player {
+  position: absolute;
+  z-index: 2;
+  top: var(--watch-player-top);
+  left: 0;
+  width: 100%;
+  height: var(--watch-player-height);
+  background: #06090c;
+}
+
+.watch-player iframe { display: block; width: 100%; height: 100%; border: 0; }
+.watch-page__rolagem:has(.watch-player:not([hidden])) .watch-video__tela[data-ativo] > button { visibility: hidden; }
 
 .watch-feed { display: grid; gap: 1rem; list-style: none; }
 
@@ -131,6 +162,12 @@ html:has(.watch-page) {
     max-width: 1150px;
     align-items: start;
   }
-  .watch-page__topo { position: sticky; top: 6rem; padding-top: 1rem; }
+  html:has(.watch-page) { scroll-padding-top: 58px; }
+  .watch-page__intro { display: block; position: sticky; top: 6rem; padding-top: 1rem; }
+  .watch-page__controles { position: static; background: transparent; }
   .watch-page__topo p { font-size: 1rem; }
+}
+
+@media (max-width: 479px) {
+  .watch-page__autoplay, .watch-page__som { padding-inline: .5rem; font-size: .8rem; }
 }

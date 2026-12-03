@@ -1,22 +1,37 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { useLanguage } from '../../context/LanguageContext'
 import { trackEvent } from '../../lib/analytics'
 import {
   REACOES, contarReacoes, reacaoLocal, reagir, sincronizarPendente,
 } from '../../lib/webshard/reacoes'
+import lixo from '../../assets/images/reacoes/lixo.webp'
+import aceitavel from '../../assets/images/reacoes/aceitavel.webp'
+import gostei from '../../assets/images/reacoes/gostei.webp'
+import parabens from '../../assets/images/reacoes/parabens.webp'
 import './Reacoes.css'
+
+const artes = { lixo, aceitavel, gostei, parabens }
 
 /** Um toque, anônimo, no fim do capítulo. Trocar de ideia é só tocar em
  *  outra. "Parabéns, vou compartilhar" já abre o compartilhar. Admin vê os
  *  totais embaixo de cada uma — o público não (sem efeito manada). */
-export default function Reacoes({ titulo, capitulo, idioma, isAdmin, onCompartilhar }) {
+export default function Reacoes({ titulo, capitulo, idioma, isAdmin, onCompartilhar, videoId }) {
   const { t } = useLanguage()
+  const idTitulo = useId()
+  const enviando = useRef(false)
+  const [salvando, setSalvando] = useState(false)
   const [escolhida, setEscolhida] = useState(() => reacaoLocal(titulo, capitulo)?.reacao || null)
   const [totais, setTotais] = useState(null)
 
   useEffect(() => {
     setEscolhida(reacaoLocal(titulo, capitulo)?.reacao || null)
-    sincronizarPendente(titulo, capitulo)
+    if (!reacaoLocal(titulo, capitulo)?.pendente) return
+    enviando.current = true
+    setSalvando(true)
+    sincronizarPendente(titulo, capitulo).finally(() => {
+      enviando.current = false
+      setSalvando(false)
+    })
   }, [titulo, capitulo])
 
   useEffect(() => {
@@ -27,20 +42,36 @@ export default function Reacoes({ titulo, capitulo, idioma, isAdmin, onCompartil
   }, [isAdmin, titulo, capitulo, escolhida])
 
   const escolher = async id => {
+    if (enviando.current || escolhida === id) return
     const anterior = escolhida
+    enviando.current = true
+    setSalvando(true)
     setEscolhida(id)
-    trackEvent('webshard_reacao', { titulo, capitulo, reacao: id, trocou: Boolean(anterior && anterior !== id) })
-    if (id === 'parabens') onCompartilhar?.()
-    await reagir({ titulo, capitulo, reacao: id, idioma })
-    if (isAdmin) setTotais(await contarReacoes(titulo, capitulo))
+    try {
+      if (id === 'parabens') onCompartilhar?.()
+      const salvo = await reagir({ titulo, capitulo, reacao: id, idioma })
+      if (salvo) {
+        trackEvent(videoId ? 'watch_reaction' : 'webshard_reacao', {
+          ...(videoId ? { video_id: videoId } : { titulo, capitulo }),
+          reacao: id,
+          trocou: Boolean(anterior),
+        })
+      }
+      if (isAdmin) setTotais(await contarReacoes(titulo, capitulo))
+    } finally {
+      enviando.current = false
+      setSalvando(false)
+    }
   }
 
   return (
-    <section className="ws-reacoes" aria-labelledby="ws-reacoes-titulo">
-      <h2 id="ws-reacoes-titulo" className="ws-reacoes__titulo">{t('webShard.reacoes.titulo')}</h2>
-      <p className="ws-reacoes__hint">
+    <section className={`ws-reacoes${videoId ? ' ws-reacoes--compactas' : ''}`} aria-labelledby={idTitulo}>
+      {videoId
+        ? <h3 id={idTitulo} className="ws-reacoes__titulo">{t('watch.reactions')}</h3>
+        : <h2 id={idTitulo} className="ws-reacoes__titulo">{t('webShard.reacoes.titulo')}</h2>}
+      {!videoId && <p className="ws-reacoes__hint">
         {escolhida ? t('webShard.reacoes.obrigado') : t('webShard.reacoes.hint')}
-      </p>
+      </p>}
       <div className={`ws-reacoes__grade${escolhida ? ' tem-escolha' : ''}`}>
         {REACOES.map(r => (
           <button
@@ -49,9 +80,10 @@ export default function Reacoes({ titulo, capitulo, idioma, isAdmin, onCompartil
             className={`ws-reacao ws-reacao--${r.id}${escolhida === r.id ? ' is-active' : ''}`}
             onClick={() => escolher(r.id)}
             aria-pressed={escolhida === r.id}
+            disabled={salvando}
           >
-            <span className="ws-reacao__icone" aria-hidden="true">{r.icone}</span>
-            <span className="ws-reacao__rotulo">{t(`webShard.reacoes.${r.id}`)}</span>
+            <img className="ws-reacao__icone" src={artes[r.id]} alt="" width="52" height="52" loading="lazy" />
+            <span className="ws-reacao__rotulo">{t(videoId ? `watch.reaction_${r.id}` : `webShard.reacoes.${r.id}`)}</span>
             {isAdmin && totais && (
               <span className="ws-reacao__total">{totais[r.id] || 0}</span>
             )}
