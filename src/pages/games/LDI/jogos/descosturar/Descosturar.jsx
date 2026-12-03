@@ -4,7 +4,8 @@
 // quadro e cola em outro (ou joga pra margem, fora da história). Cada recorte
 // deixa rastro no sistema; rastro cheio = o ICE te acha.
 // Regras de cada caso em dados.js: o que bloqueia (vigia, câmera), o que abre
-// (cartão no quadro da porta). onFim({ ok, flags, ... }).
+// (cartão no quadro da porta), o que desliga (`desliga`: no mesmo quadro de um
+// bloqueio fixo, anula ele). onFim({ ok, flags, ... }).
 import { useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { PAGINAS, SPRITES } from './dados'
@@ -57,7 +58,9 @@ export default function Descosturar({ t, caso: casoId, onFim }) {
       setRodando(i)
       const q = caso.quadros[i]
       const aqui = id => onde[id] === q.id
-      const bloqueio = caso.elementos.find(e => e.bloqueia && aqui(e.id))
+      // um elemento com `desliga` no mesmo quadro anula o bloqueio (curto na câmera, isca no drone)
+      const anulado = id => caso.elementos.some(o => o.desliga?.includes(id) && aqui(o.id))
+      const bloqueio = caso.elementos.find(e => e.bloqueia && aqui(e.id) && !anulado(e.id))
       if (bloqueio) { setTimeout(() => { setAviso(T(`pego.${bloqueio.id}`)); setRodando(null) }, 650); return }
       if (q.precisa && !aqui(q.precisa)) { setTimeout(() => { setAviso(T(`trava.${q.id}`)); setRodando(null) }, 650); return }
       if (i === caso.quadros.length - 1) { setTimeout(() => setFim({ ok: true }), 700); return }

@@ -25,4 +25,27 @@ export const REDES = {
       { tipo: 'curva', rot: 2 }, { tipo: 'reto', rot: 0 }, { tipo: 'curva', rot: 1 }, { tipo: 'porta', fixa: true, rot: 0 },
     ],
   },
+  // Ato II do Fio: o furo no arquivo do MDI pra provar valor pra Kaeda (mínimo 17 giros)
+  mdi: {
+    linhas: 5, colunas: 5, girosMax: 24, flags: ['FIO_FURO_MDI'],
+    placas: [
+      { tipo: 'nucleo', fixa: true }, { tipo: 'reto', rot: 1 }, { tipo: 'curva', rot: 3 }, N, { tipo: 'curva', rot: 2 },
+      { tipo: 'reto', rot: 0 }, { tipo: 'curva', rot: 2 }, { tipo: 't', rot: 2 }, { tipo: 'curva', rot: 3 }, { tipo: 't', rot: 0 },
+      { tipo: 'reto', rot: 1 }, { tipo: 'curva', rot: 0 }, { tipo: 'curva', rot: 3 }, { tipo: 'curva', rot: 2 }, { tipo: 'curva', rot: 1 },
+      { tipo: 'curva', rot: 2 }, { tipo: 'curva', rot: 2 }, { tipo: 'reto', rot: 3 }, { tipo: 'curva', rot: 3 }, { tipo: 'curva', rot: 0 },
+      { tipo: 'reto', rot: 2 }, N, { tipo: 'curva', rot: 3 }, { tipo: 'curva', rot: 0 }, { tipo: 'porta', fixa: true, rot: 0 },
+    ],
+  },
+  // Ato III do Fio: apagar as câmeras do andar da Yohualticit (mínimo 21 giros)
+  cameras: {
+    linhas: 6, colunas: 6, girosMax: 30, flags: ['FIO_CAMERAS'],
+    placas: [
+      { tipo: 'nucleo', fixa: true }, { tipo: 'curva', rot: 1 }, { tipo: 'curva', rot: 2 }, { tipo: 'curva', rot: 1 }, { tipo: 'reto', rot: 2 }, { tipo: 'reto', rot: 3 },
+      { tipo: 'reto', rot: 1 }, { tipo: 'curva', rot: 1 }, { tipo: 'reto', rot: 1 }, { tipo: 'reto', rot: 2 }, { tipo: 'curva', rot: 1 }, { tipo: 't', rot: 2 },
+      { tipo: 'reto', rot: 1 }, { tipo: 'curva', rot: 0 }, { tipo: 'curva', rot: 2 }, N, { tipo: 'curva', rot: 1 }, { tipo: 't', rot: 3 },
+      { tipo: 'curva', rot: 0 }, { tipo: 't', rot: 2 }, { tipo: 'reto', rot: 3 }, { tipo: 'curva', rot: 3 }, { tipo: 'curva', rot: 0 }, { tipo: 't', rot: 0 },
+      { tipo: 'curva', rot: 2 }, { tipo: 'reto', rot: 1 }, { tipo: 'reto', rot: 1 }, N, { tipo: 't', rot: 2 }, { tipo: 'curva', rot: 3 },
+      N, { tipo: 'curva', rot: 2 }, { tipo: 't', rot: 3 }, { tipo: 'curva', rot: 0 }, { tipo: 'reto', rot: 0 }, { tipo: 'porta', fixa: true, rot: 0 },
+    ],
+  },
 }

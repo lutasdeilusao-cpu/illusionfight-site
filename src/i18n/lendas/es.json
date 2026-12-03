@@ -28,7 +28,9 @@
         "guest_desc": "Sin cuenta, la jornada solo vive en esta pestaña: si recargas o cierras, se pierde. Con una cuenta gratis queda guardada y sigues donde la dejaste.",
         "guest_criar_conta": "Crear cuenta gratis",
         "status_encerrado": "caso cerrado",
-        "status_arquivado": "caso archivado"
+        "status_arquivado": "caso archivado",
+        "status_reescrito": "reescrito",
+        "status_remendado": "remiendo"
       },
       "jogo": {
         "ato": "Acto {n}",
@@ -86,7 +88,11 @@
         "encerrado_titulo": "Caso Cerrado",
         "encerrado_texto": "El hilo rojo cerró. El Ingeniero cayó con la prueba en la mano, y los Ecos del depósito volvieron a casa.",
         "arquivado_titulo": "Caso Archivado",
-        "arquivado_texto": "Faltó prueba. El Ingeniero desapareció, el depósito se volvió barro. Caso archivado no es caso perdido: espera a alguien con paciencia."
+        "arquivado_texto": "Faltó prueba. El Ingeniero desapareció, el depósito se volvió barro. Caso archivado no es caso perdido: espera a alguien con paciencia.",
+        "reescrito_titulo": "Reescrito",
+        "reescrito_texto": "Reescribiste a NULL_ENTITY por dentro y pagaste con tu cuenta. Todos los que borró volvieron. Nunca más entras.",
+        "remendado_titulo": "Remiendo",
+        "remendado_texto": "Venciste a NULL afuera, de la forma normal. El Ingeniero lo remendó y NULL volvió más chico. El exploit espera en una caja de zapatos."
       },
       "veias": {
         "1": {
@@ -1018,6 +1024,80 @@
               "q3": "La puerta no abre sin la tarjeta en ese cuadro."
             },
             "fixo": {}
+          },
+          "ferro": {
+            "titulo": "El Fondo del Chatarral",
+            "intro": "Seis cuadros hasta el baúl. La prensa no se mueve: alguien tiene que apagarla.",
+            "venceu": "La página corre limpia y el baúl se abre: la otra mitad del exploit.",
+            "el": {
+              "cao": "Perro robot",
+              "prensa": "Prensa",
+              "alavanca": "Palanca",
+              "chave": "Llave maestra corrupta",
+              "sucata": "Chatarra"
+            },
+            "pego": {
+              "cao": "El perro robot te olfateó en este cuadro.",
+              "prensa": "La prensa se cerró contigo en medio."
+            },
+            "trava": {
+              "q4": "El portón no abre sin la llave maestra en este cuadro."
+            },
+            "fixo": {
+              "prensa": "La prensa es demasiado pesada para recortarla. Apágala."
+            }
+          },
+          "yohu": {
+            "titulo": "El Piso de la Recolección",
+            "intro": "Un guardia que no se va, una cámara empotrada, un dron de ronda. Recorta, pega, apaga.",
+            "venceu": "La página corre limpia hasta la sala del Ingeniero.",
+            "el": {
+              "seguranca": "Guardia",
+              "alarme": "Alarma de incendio",
+              "cracha": "Gafete clonado",
+              "camera": "Cámara",
+              "curto": "Cortocircuito",
+              "drone": "Dron"
+            },
+            "pego": {
+              "seguranca": "El guardia te pidió el gafete.",
+              "camera": "La cámara te filmó pasando.",
+              "drone": "El dron te pasó la luz encima."
+            },
+            "trava": {
+              "q2": "El torniquete no gira sin el gafete en este cuadro."
+            },
+            "fixo": {
+              "seguranca": "Un guardia no se recorta. Pero una alarma de incendio saca a cualquiera de la silla.",
+              "camera": "La cámara está empotrada en la pared. Un cortocircuito la apaga."
+            }
+          },
+          "null": {
+            "titulo": "Dentro de NULL_ENTITY",
+            "intro": "Su página está hecha de ojos. Lleva el exploit al núcleo; las líneas de código ciegan a los ojos enraizados.",
+            "venceu": "El núcleo deja de latir. Ahora reescribes.",
+            "el": {
+              "exploit": "Exploit entero",
+              "olho1": "Ojo rojo",
+              "olho2": "Ojo rojo",
+              "olho3": "Ojo suelto",
+              "linha_a": "Línea de código",
+              "linha_b": "Línea de código",
+              "espelho": "Espejo"
+            },
+            "pego": {
+              "olho1": "Un ojo rojo te vio.",
+              "olho2": "Un ojo rojo te vio.",
+              "olho3": "El ojo suelto te encontró.",
+              "espelho": "El espejo te mostró a NULL."
+            },
+            "trava": {
+              "q6": "El núcleo solo abre con el exploit en este cuadro."
+            },
+            "fixo": {
+              "olho1": "Este ojo es raíz de NULL. Una línea de código lo ciega.",
+              "olho2": "Este ojo es raíz de NULL. Una línea de código lo ciega."
+            }
           }
         },
         "rede": {
@@ -1031,6 +1111,16 @@
             "titulo": "La Energía de la Puerta",
             "intro": "Gira las placas hasta que la energía del núcleo llegue a la puerta.",
             "venceu": "El cable se enciende de punta a punta. El seguro se suelta con un clic."
+          },
+          "mdi": {
+            "titulo": "El Agujero en el MDI",
+            "intro": "Gira las placas hasta que la energía llegue al archivo del MDI. Kaeda está mirando.",
+            "venceu": "El agujero abre limpio. Ninguna alarma."
+          },
+          "cameras": {
+            "titulo": "Las Cámaras del Piso",
+            "intro": "Lleva la energía al panel de las cámaras y empezarán a mostrar el pasillo vacío.",
+            "venceu": "Las cámaras entran en bucle. El piso es tuyo."
           }
         },
         "fuga": {
@@ -1045,6 +1135,16 @@
             "titulo": "Andar Sin Rastro",
             "intro": "Llega a la salida verde sin terminar el turno en la vista roja del ICE.",
             "venceu": "Sales del servidor y el ICE ni lo notó."
+          },
+          "mascate": {
+            "titulo": "El Depósito del Mascate",
+            "intro": "Tres ICE de alquiler. Toma la tarjeta (dorada) para abrir las puertas y llega a la salida verde.",
+            "venceu": "Sales con el respaldo del viejo bajo el brazo."
+          },
+          "cofre": {
+            "titulo": "Los Anillos de la Bóveda",
+            "intro": "Cuatro ICE, tres anillos. La tarjeta está en el anillo del medio; la terminal, detrás de la última puerta.",
+            "venceu": "Llegas a la terminal del Ingeniero sin encender ningún abanico."
           }
         },
         "telhados": {

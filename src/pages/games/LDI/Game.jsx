@@ -126,7 +126,7 @@ export default function Game() {
   }, [aprendeu, limparAprendeu])
 
   useEffect(() => {
-    if (save.status === 'vitoria' || save.status === 'encerrado') registrarEvento('lendas_act', 'Completou o Act 1 em Lendas do LDI', 1)
+    if (['vitoria', 'encerrado', 'reescrito', 'remendado'].includes(save.status)) registrarEvento('lendas_act', 'Completou o Act 1 em Lendas do LDI', 1)
   }, [save.status]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Acabou de contar a página: as escolhas abrem no centro da tela.
