@@ -81,6 +81,16 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://illusionfight.com/watch/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://illusionfight.com/watch/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://illusionfight.com/pt/watch/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://illusionfight.com/es/watch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://illusionfight.com/watch/"/>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://illusionfight.com/webtoon/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://illusionfight.com/webtoon/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://illusionfight.com/pt/webtoon/"/>
@@ -511,6 +521,16 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://illusionfight.com/pt/watch/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://illusionfight.com/watch/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://illusionfight.com/pt/watch/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://illusionfight.com/es/watch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://illusionfight.com/watch/"/>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://illusionfight.com/pt/webtoon/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://illusionfight.com/webtoon/"/>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://illusionfight.com/pt/webtoon/"/>
@@ -939,6 +959,16 @@
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://illusionfight.com/es/watch/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://illusionfight.com/watch/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://illusionfight.com/pt/watch/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://illusionfight.com/es/watch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://illusionfight.com/watch/"/>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://illusionfight.com/es/webtoon/</loc>
