@@ -25,7 +25,7 @@ import GanguesClubeSala from './clube/GanguesClubeSala'
 import GanguesClubeResultado from './clube/GanguesClubeResultado'
 import { gerarBandoClube } from './clube/ganguesClubeRegras.js'
 import { temCena, revezamentoNoTerritorio, avancarRinha, lutaForteDaRinha, CENAS_POR_ID } from './data/cenas/cenaHelpers.js'
-import { GANGUES_STORY_BATTLE_PARTY_MAX } from './data/ganguesLoadout.js'
+import { GANGUES_STORY_BATTLE_PARTY_MAX, getGanguesRosterLimitComHistoria } from './data/ganguesLoadout.js'
 import { gerarBandoInimigo, gerarBandoChefe, gerarBandoRevezamento, suavizarPrimeiraLuta, suavizarPorFrustracao, escalarInimigo, completarBandoMinimo } from './data/ganguesEncontros.js'
 import { ajustarPontosFixo, GANGUES_FRUSTRACAO_LIMIAR } from './data/ganguesDificuldade.js'
 import GuestNotice from '../../../components/GuestNotice/GuestNotice'
@@ -48,7 +48,7 @@ console.log(`[GANGUES] versão carregada: ${GANGUES_VERSION}`)
 const GANGUES_FASES_TRANSITORIAS = new Set(['story-combat', 'combat', 'victory'])
 
 export default function GanguesRoute() {
-  const { user } = useAuth()
+  const { user, perfil } = useAuth()
   const { setReaderMode } = useReader()
   const store = useGanguesStore()
   const i18nReady = useGanguesI18n()
@@ -80,6 +80,18 @@ export default function GanguesRoute() {
   // confirmar o recruta sempre chutava o jogador pro lobby, obrigando a
   // escolher modo de jogo e território de novo.
   const faseAntesCreate = useRef('lobby')
+  // Vaga aberta no elenco (cada mundo dominado abre uma): o jogo não entra em
+  // bairro sem recrutar. Abre o recrutamento e volta pro bairro depois; tentar
+  // sair do recrutamento sem escolher cai aqui de novo.
+  useEffect(() => {
+    if (fase !== 'territorio') return
+    const st = useGanguesStore.getState()
+    if (!st.roster.length) return
+    if (getGanguesRosterLimitComHistoria(perfil?.tier, st.storyProgress) - st.roster.length <= 0) return
+    store.newSheet()
+    faseAntesCreate.current = 'territorio'
+    setFase('create')
+  }, [fase]) // eslint-disable-line react-hooks/exhaustive-deps
   const navegar = (destino) => {
     // 'titulo' = sair pro começo do jogo (o Voltar nunca joga o jogador pra fora do jogo)
     if (destino === 'titulo') { setTitulo(true); return }

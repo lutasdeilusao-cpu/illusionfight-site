@@ -837,6 +837,13 @@ async function jogar() {
     // Perdeu: farma 1 nível e volta pro Clube — com dívida é sempre o Clube.
     if (s.divida > 0 && s.grana < s.divida && ciclo >= clubeBloqueadoAte.ciclo && s.nivel >= clubeBloqueadoAte.nivel) {
       const temAgiota = s.alvos.some(a => a.id === CFG.agiota) || await page.evaluate(i => Boolean(window.__botLocalizar(i)), CFG.agiota).catch(() => false)
+      // Clube só com a tropa curada (Isaias): descansa antes se alguém está ferido ou caído.
+      if (temAgiota && s.pvFrac < 0.95 && ciclo >= curaBloqueadaAte) {
+        const foi = await fazer(s.resolvidos.includes(CFG.posMuro) && !s.local ? CFG.descanso2 : CFG.descanso, 'curar antes do Clube')
+        const dep = await estado()
+        if (dep.pvFrac > s.pvFrac) { marco(`curou antes do Clube: pv ${Math.round(s.pvFrac * 100)}% → ${Math.round(dep.pvFrac * 100)}%`); continue }
+        if (!foi) curaBloqueadaAte = ciclo + 4
+      }
       if (temAgiota) { const ok = await irAoClube(s); if (!ok) clubeBloqueadoAte = { ciclo: ciclo + 1, nivel: s.nivel + 1 }; continue }  // com dívida é sempre o Clube (Isaias): perdeu, farma 1 nível e volta
     }
     const temCaido = s.membros.some(m => m.pv <= 0)

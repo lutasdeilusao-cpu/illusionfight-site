@@ -70,3 +70,12 @@ Erros de console/pageerror, requests falhos, tela sem mudança >30s (travamento)
 - Resumo: `node bot-gangues/metricas-resumo.mjs` → `bot-gangues/out/BALANCEAMENTO_MEDIDO.md`.
 - Medir do zero: `node bot-gangues/snapshot-save.cjs salvar <nome>`, `node bot-gangues/resetar-save.cjs`, apagar `out/metricas_*.jsonl` e `SLOT="Bonde Medido" bash bot-gangues/tres_mundos.sh`.
 - Página recarregada no meio (dev server) é retomada: o bot detecta que o planejador sumiu, volta pra cena e reinstala; as métricas reinstalam sozinhas (addInitScript).
+
+## Regras do jogo que o bot segue (03/12/2026)
+
+- **Montar a gangue:** cada mundo dominado abre 1 vaga no elenco (2 + dominados, até 10). O jogo **não entra em bairro com vaga aberta**: abre o recrutamento antes (`GanguesRoute`). O recruta tem **nível fixo pelo mundo que abriu a vaga** (teto da Rinha do mundo − 5): vaga da Pista 21, Feira 26, Baixada 38, Vila 53, Morro 65, Alto 78, Laje 94. O recrutado entra sozinho na tropa. O bot trata a tela `recrutamento` e, ao entrar, também confere vagas (`recrutarSePrecisa`). O botão do lobby é `.gang-roster-carousel__recrutar`.
+- **Dívida:** com dívida, vai pro **Clube da Luta**, **curando a tropa antes**. Perdeu, farma 1 nível e volta. Dívida grande é design (uma vitória no Clube quita tudo).
+- **Briga em Multidão:** aceita sempre. Ela só resolve a luta em grupo mais rápido, sem mudar o bando.
+- **Descanso:** com a tropa toda caída o "Descansar" comum não aparece (só curava quem está de pé). Sobram "Recuperar com os caídos" e o fiado.
+- **Janela do "celular como controle"** (LDI Controller, em desenvolvimento): se abrir, o bot fecha sozinho a cada 3 s (`.gcc-painel`).
+- **QA de caos:** `CAOS=0.15 bash bot-gangues/tres_caos.sh` (`CONTINUAR=1` continua do mesmo save). Rodar como serviço: `systemd-run --user --unit=ldi-qa-caos ...`. Relatório em `docs/Games/Gangues/RELATORIO_QA_CAOS.md`.
