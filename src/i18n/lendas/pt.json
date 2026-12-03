@@ -220,6 +220,30 @@
           "onde": "Alguém ensina no Dia 3, ou dá pra treinar no abrigo da Kaeda."
         }
       },
+      "pistas": {
+        "titulo": "Duelo de Ritmo",
+        "mutar": "Som ligado",
+        "ligar_som": "Som desligado",
+        "instrucoes": "Toque na pista quando a nota cruzar a linha. ✦ Golpeia. ◆ Defende.",
+        "pistas": "pistas",
+        "pista": "Pista",
+        "lutar": "Lutar",
+        "voce": "Você",
+        "prepare": "Prepare-se",
+        "apanhou": "Levou um golpe",
+        "perdeu_golpe": "Perdeu a abertura",
+        "defendeu": "Defendeu",
+        "golpe": "Acertou o golpe",
+        "vitoria": "Vitória",
+        "derrota": "Nocaute",
+        "tempo": "Tempo esgotado",
+        "acertos": "acertos",
+        "erros": "erros",
+        "melhor_combo": "Melhor combo",
+        "proximo": "Próximo duelo",
+        "repetir": "Repetir duelo",
+        "escolher": "Escolher pistas"
+      },
       "batalha": {
         "lab": "Laboratório",
         "titulo": "Luta rítmica",

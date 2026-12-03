@@ -1,7 +1,7 @@
 # ILLUSIONFIGHT.COM — MAPA DO SITE E DO PROJETO
 
 > Referência do estado atual do projeto para navegação humana e contexto de IA.
-> `SITE_VERSION` **10.487.8**.
+> `SITE_VERSION` **10.487.9**.
 > Última atualização: 23/10/2026.
 > Este documento descreve só o que existe hoje. Histórico de mudanças não pertence aqui.
 > Regras de trabalho, arquivos proibidos e decisões arquiteturais: `AGENTS.md`.
@@ -133,6 +133,7 @@ Componentes montados globalmente por `App.jsx`: `AnalyticsPageView`, `AfinidadeT
 | `/games/toptrumps/multiplayer` | Partida Top Trumps multiplayer | `src/pages/games/TopTrumps/TopTrumpsMP.jsx` | |
 | `/games/ldi` | Título do Lendas do LDI (capa da revista → sumário, com Rádio Nina nas opções) | `src/pages/games/LDI/Lobby.jsx` | gratuito |
 | `/games/ldi/game` | História LDI (cenas, escolhas, diário, jogos das Veias, vitória automática e fim) | `src/pages/games/LDI/Game.jsx` | gratuito |
+| `/games/ldi/luta/pistas` | Teste de duelos rítmicos de 2, 3 e 4 pistas | `src/pages/games/LDI/batalha/PistasLab.jsx` | Link direto, fora do sitemap |
 | `/games/ldi/luta` | Laboratório da luta rítmica (`/games/ldi/pentagrama` redireciona pra cá) | `src/pages/games/LDI/batalha/BatalhaLab.jsx` | Só admin (a própria página confere; no dev abre para todos) |
 | `/games/ldi/jogos` | Laboratório dos jogos do Lendas (todos os jogos das Veias, direto) | `src/pages/games/LDI/jogos/JogosLab.jsx` | Só admin (no dev abre para todos) |
 | `/games/jackcandy` | Jack Dream Beer | `src/pages/games/JackCandy/JackCandy.jsx` | só admin (fora do catálogo) |
@@ -425,9 +426,9 @@ Fonte única: `src/config/version.js`. Versão atual de cada módulo.
 
 | Constante | Módulo | Versão |
 |---|---|---:|
-| `SITE_VERSION` | Site global | **10.487.8** |
+| `SITE_VERSION` | Site global | **10.487.9** |
 | `PP_VERSION` | Pesadelo Particular | 2.3.2 |
-| `LDI_VERSION` | Lendas do LDI | 3.39.0 |
+| `LDI_VERSION` | Lendas do LDI | 3.40.0 |
 | `JACK_VERSION` | Jack Dream Beer | 5.3.3 |
 | `GANGUES_VERSION` | LDI Gangues | **3.129.0** |
 | `TAMA_VERSION` | Tamagoshi LDI | 3.4.2 |

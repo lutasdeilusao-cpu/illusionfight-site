@@ -195,6 +195,12 @@ export const FIXAS = {
     pt: ['LDI Lendas — RPG narrativo grátis | Lutas de Ilusão', 'Jogue LDI Lendas, o RPG narrativo grátis do universo de Lutas de Ilusão, direto no navegador.', 'LDI Lendas', 'Entre na aventura narrativa e escreva sua história na arena LDI.'],
     es: ['Leyendas LDI — RPG narrativo gratis | Luchas de Ilusión', 'Juega Leyendas LDI, el RPG narrativo gratis del universo de Luchas de Ilusión, directo en el navegador.', 'Leyendas LDI', 'Entra en la aventura narrativa y escribe tu historia en la arena LDI.'],
   },
+  '/games/ldi/luta/pistas': {
+    meta: ['0.3', 'monthly', false],
+    en: ['Rhythm Duel — LDI Legends', 'Try two, three and four lanes in rhythm combat.', 'Rhythm Duel', 'Try the LDI Legends rhythm combat prototype.'],
+    pt: ['Duelo de Ritmo — Lendas do LDI', 'Teste lutas rítmicas de duas, três e quatro pistas.', 'Duelo de Ritmo', 'Teste o protótipo de combate rítmico do Lendas do LDI.'],
+    es: ['Duelo de Ritmo — Leyendas LDI', 'Prueba combates rítmicos de dos, tres y cuatro carriles.', 'Duelo de Ritmo', 'Prueba el prototipo de combate rítmico de Leyendas LDI.'],
+  },
   '/games/ldi-gangues': {
     meta: ['0.6', 'monthly'],
     og: '/og/gangues.jpg',

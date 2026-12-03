@@ -1,0 +1,220 @@
+import { useEffect, useRef, useState } from 'react'
+import { useLanguage } from '../../../../context/LanguageContext'
+import { useReader } from '../../../../context/ReaderContext'
+import { alternarMudo, estaMudo, ligarSom, pararMusica, somApanhou, somBatida, somBloqueio, somGolpe, somNocaute, tocarMusica } from './som'
+import { BATIDA, criarNotas, DUELOS, FIM_DA_FAIXA, MUSICA, PRIMEIRA_NOTA, TOLERANCIA, VIDA, VOO } from './pistas'
+import arena from '../arte/1.3d-luta-1.webp'
+import luta from '../assets/ui/icone-luta.webp'
+import './pistas.css'
+
+function Barra({ texto, vida, total, inimigo }) {
+  return (
+    <div className={`lp-vida${inimigo ? ' lp-vida--inimigo' : ''}`}>
+      <span>{texto}</span>
+      <progress value={vida} max={total} aria-label={texto} />
+    </div>
+  )
+}
+
+export default function PistasLab() {
+  const { t } = useLanguage()
+  const { setReaderMode } = useReader()
+  const [nivel, setNivel] = useState(0)
+  const [partida, setPartida] = useState(null)
+  const [, setQuadro] = useState(0)
+  const [mudo, setMudo] = useState(estaMudo)
+  const estado = useRef(null)
+  const duelo = DUELOS[nivel]
+  const texto = chave => t(`games.ldi.pistas.${chave}`)
+  const adversario = t(`games.ldi.batalha.inimigos.${duelo.inimigo}.nome`)
+
+  useEffect(() => {
+    setReaderMode(true)
+    return () => { pararMusica(); setReaderMode(false) }
+  }, [setReaderMode])
+
+  function encerrar(jogo, resultado) {
+    jogo.resultado = resultado
+    pararMusica()
+    if (resultado === 'vitoria') somNocaute()
+    setQuadro(q => q + 1)
+  }
+
+  function iniciar(indice = nivel) {
+    const ficha = DUELOS[indice]
+    ligarSom()
+    const audio = tocarMusica(MUSICA.url, MUSICA.velocidade)
+    const inicio = performance.now()
+    const jogo = {
+      audio, avancouEm: inicio, tempoAudio: 0, tempo: 0, batidaAnterior: -1, relogioLocal: null,
+      notas: criarNotas(ficha), ficha, vida: VIDA, inimigo: ficha.vida,
+      acertos: 0, erros: 0, combo: 0, melhor: 0, resultado: null, aviso: null,
+    }
+    estado.current = jogo
+    setNivel(indice)
+    setPartida(jogo)
+  }
+
+  function sair() {
+    pararMusica()
+    estado.current = null
+    setPartida(null)
+  }
+
+  useEffect(() => {
+    if (!partida) return
+    let raf
+    function atualizar(agora) {
+      if (estado.current !== partida || partida.resultado) return
+      const { audio } = partida
+      if (partida.relogioLocal === null) {
+        const tempo = audio.currentTime / MUSICA.velocidade
+        if (tempo > partida.tempoAudio) {
+          partida.tempoAudio = tempo
+          partida.avancouEm = agora
+        }
+        if (audio.error || audio.ended || agora - partida.avancouEm > 2200) {
+          partida.relogioLocal = agora - partida.tempoAudio * 1000
+          pararMusica()
+        }
+      }
+      partida.tempo = partida.relogioLocal === null ? partida.tempoAudio : (agora - partida.relogioLocal) / 1000
+      if (partida.relogioLocal !== null) {
+        const batida = Math.floor((partida.tempo - PRIMEIRA_NOTA) / BATIDA)
+        if (batida >= 0 && batida !== partida.batidaAnterior) {
+          partida.batidaAnterior = batida
+          somBatida(batida)
+        }
+      }
+      for (const nota of partida.notas) {
+        if (nota.resolvida || partida.tempo <= nota.hora + TOLERANCIA) continue
+        nota.resolvida = true
+        partida.erros++
+        partida.combo = 0
+        partida.aviso = { chave: nota.defesa ? 'apanhou' : 'perdeu_golpe', hora: partida.tempo, pista: nota.pista }
+        if (nota.defesa) {
+          partida.vida = Math.max(0, partida.vida - partida.ficha.dano)
+          somApanhou()
+          if (partida.vida === 0) break
+        }
+      }
+      if (partida.vida === 0 || partida.tempo >= FIM_DA_FAIXA) {
+        encerrar(partida, partida.vida === 0 ? 'derrota' : 'tempo')
+        return
+      }
+      setQuadro(q => q + 1)
+      raf = requestAnimationFrame(atualizar)
+    }
+    raf = requestAnimationFrame(atualizar)
+    return () => cancelAnimationFrame(raf)
+  }, [partida])
+
+  function tocar(pista) {
+    const jogo = estado.current
+    if (!jogo || jogo.resultado) return
+    const tempo = jogo.relogioLocal === null
+      ? jogo.audio.currentTime / MUSICA.velocidade
+      : (performance.now() - jogo.relogioLocal) / 1000
+    const nota = jogo.notas.find(n => !n.resolvida && n.pista === pista && Math.abs(n.hora - tempo) <= TOLERANCIA)
+    if (!nota) return
+    nota.resolvida = true
+    jogo.acertos++
+    jogo.combo++
+    jogo.melhor = Math.max(jogo.melhor, jogo.combo)
+    jogo.aviso = { chave: nota.defesa ? 'defendeu' : 'golpe', hora: tempo, pista }
+    if (nota.defesa) somBloqueio(true)
+    else {
+      jogo.inimigo = Math.max(0, jogo.inimigo - 12)
+      somGolpe('soco')
+    }
+    if (jogo.inimigo === 0) encerrar(jogo, 'vitoria')
+    else setQuadro(q => q + 1)
+  }
+
+  useEffect(() => {
+    if (!partida) return
+    function tecla(e) {
+      if (e.repeat || e.altKey || e.ctrlKey || e.metaKey) return
+      const pista = partida.ficha.teclas.indexOf(e.key.toUpperCase())
+      if (pista < 0) return
+      e.preventDefault()
+      tocar(pista)
+    }
+    window.addEventListener('keydown', tecla)
+    return () => window.removeEventListener('keydown', tecla)
+  }, [partida])
+
+  const aviso = partida?.aviso && partida.tempo - partida.aviso.hora < 0.44 ? partida.aviso : null
+  const resultado = partida?.resultado
+  return (
+    <main className="lp-page" style={{ '--lp-arena': `url("${arena}")` }}>
+      <header className="lp-header">
+        <div>
+          <p>Lendas do LDI</p>
+          <h1>{texto('titulo')}</h1>
+        </div>
+        <button type="button" className="lp-secundario" aria-pressed={!mudo} onClick={() => setMudo(alternarMudo())}>
+          {texto(mudo ? 'ligar_som' : 'mutar')}
+        </button>
+      </header>
+      {!partida ? (
+        <section className="lp-menu">
+          <img src={luta} alt="" />
+          <p>{texto('instrucoes')}</p>
+          <div className="lp-niveis">
+            {DUELOS.map((ficha, i) => (
+              <button key={ficha.pistas} type="button" aria-pressed={i === nivel} onClick={() => setNivel(i)}>
+                <b>{ficha.pistas}</b> {texto('pistas')}
+              </button>
+            ))}
+          </div>
+          <h2>{adversario}</h2>
+          <button type="button" className="lp-primario" onClick={() => iniciar()}>{texto('lutar')}</button>
+        </section>
+      ) : (
+        <>
+          <div className="lp-placar">
+            <Barra texto={texto('voce')} vida={partida.vida} total={VIDA} />
+            <Barra texto={adversario} vida={partida.inimigo} total={duelo.vida} inimigo />
+          </div>
+          <div className={`lp-ringue${aviso?.chave === 'apanhou' ? ' lp-ringue--dano' : ''}`}>
+            <div className="lp-feedback" data-efeito={aviso?.chave}>
+              {aviso ? texto(aviso.chave) : partida.tempo < PRIMEIRA_NOTA - TOLERANCIA ? texto('prepare') : partida.combo > 1 ? `×${partida.combo}` : ''}
+            </div>
+            <div className="lp-trilhos" style={{ '--lp-pistas': duelo.pistas }}>
+              {duelo.teclas.map((tecla, pista) => (
+                <button type="button" key={tecla} className="lp-pista" aria-label={`${texto('pista')} ${pista + 1} (${tecla})`} disabled={Boolean(resultado)}
+                  data-acesa={aviso?.pista === pista && (aviso.chave === 'golpe' || aviso.chave === 'defendeu')}
+                  onPointerDown={e => { if (e.button === 0) { e.preventDefault(); tocar(pista) } }}
+                  onClick={e => { if (e.detail === 0) tocar(pista) }}>
+                  <span className="lp-curso" aria-hidden="true">
+                    <span className="lp-alvo" />
+                    {!resultado && partida.notas.filter(n => n.pista === pista && !n.resolvida && n.hora - partida.tempo <= VOO).map(n => (
+                      <span key={n.id} className={`lp-nota${n.defesa ? ' lp-nota--defesa' : ''}`}
+                        style={{ '--lp-y': `${Math.min(100, 100 * (1 - (n.hora - partida.tempo) / VOO))}%` }}>
+                        {n.defesa ? '◆' : '✦'}
+                      </span>
+                    ))}
+                  </span>
+                  <span className="lp-tecla" aria-hidden="true"><b>{tecla}</b><span>{pista + 1}</span></span>
+                </button>
+              ))}
+            </div>
+            {resultado && (
+              <section className="lp-resultado" aria-live="polite">
+                <h2>{texto(resultado)}</h2>
+                <p>{partida.acertos} {texto('acertos')} · {partida.erros} {texto('erros')}</p>
+                <p>{texto('melhor_combo')} ×{partida.melhor}</p>
+                {resultado === 'vitoria' && nivel < DUELOS.length - 1 && (
+                  <button type="button" className="lp-primario" onClick={() => iniciar(nivel + 1)}>{texto('proximo')}</button>
+                )}
+                <button type="button" className={resultado === 'vitoria' && nivel < DUELOS.length - 1 ? 'lp-secundario' : 'lp-primario'} onClick={() => iniciar()}>{texto('repetir')}</button>
+              </section>
+            )}
+          </div>
+          <button type="button" className="lp-secundario lp-voltar" onClick={sair}>{texto('escolher')}</button>
+        </>
+      )}
+    </main>
+  )
+}

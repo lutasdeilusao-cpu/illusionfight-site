@@ -220,6 +220,30 @@
           "onde": "Alguien la enseña el Día 3, o se puede entrenar en el refugio de Kaeda."
         }
       },
+      "pistas": {
+        "titulo": "Duelo de Ritmo",
+        "mutar": "Sonido activado",
+        "ligar_som": "Sonido desactivado",
+        "instrucoes": "Toca el carril cuando la nota cruce la línea. ✦ Ataca. ◆ Defiende.",
+        "pistas": "carriles",
+        "pista": "Carril",
+        "lutar": "Luchar",
+        "voce": "Tú",
+        "prepare": "Prepárate",
+        "apanhou": "Recibiste un golpe",
+        "perdeu_golpe": "Perdiste la oportunidad",
+        "defendeu": "Bloqueaste",
+        "golpe": "Golpe acertado",
+        "vitoria": "Victoria",
+        "derrota": "Fuera de combate",
+        "tempo": "Se acabó el tiempo",
+        "acertos": "aciertos",
+        "erros": "fallos",
+        "melhor_combo": "Mejor combo",
+        "proximo": "Siguiente duelo",
+        "repetir": "Repetir duelo",
+        "escolher": "Elegir carriles"
+      },
       "batalha": {
         "lab": "Laboratorio",
         "titulo": "Pelea rítmica",
