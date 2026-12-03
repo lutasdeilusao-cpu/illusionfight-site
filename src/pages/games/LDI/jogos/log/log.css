@@ -1,0 +1,17 @@
+/* Ler o log (LerLog.jsx): terminal dentro do quadro desenhado. */
+.ldj-log__tela { width: 100%; }
+.ldj-log__cabeca { margin: 0 0 8px; font: 700 .78rem var(--font-mono); color: var(--lk-ciano); letter-spacing: .08em; text-transform: uppercase; }
+.ldj-log__lista { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; max-height: 50dvh; overflow-y: auto; overscroll-behavior: contain; }
+.ldj-log__linha {
+  width: 100%; display: grid; grid-template-columns: 48px 62px 1fr; gap: 8px; align-items: center; min-height: 40px; padding: 4px 8px;
+  background: rgba(34, 227, 245, .04); border: 0; border-left: 3px solid transparent; color: #b8f3ff; text-align: left; cursor: pointer;
+  font: 700 .8rem/1.25 var(--font-mono);
+}
+.ldj-log__hora { color: var(--lk-ambar); }
+.ldj-log__id { color: #8fa3b8; }
+.ldj-log__linha.is-marcada { background: rgba(255, 61, 90, .14); border-left-color: #ff3d5a; color: #ffd6dc; }
+.ldj-log__linha.is-acerto { background: rgba(34, 197, 94, .16); border-left-color: #22c55e; color: #d6ffe4; }
+.ldj-log__linha.is-faltou { background: rgba(255, 181, 71, .14); border-left-color: var(--lk-ambar); }
+.ldj-log__linha.is-erro { background: rgba(255, 61, 90, .2); border-left-color: #ff3d5a; text-decoration: line-through; }
+@media (hover: hover) { .ldj-log__linha:hover { background: rgba(34, 227, 245, .12); } }
+html.ld-teclado .ldj-log__linha:focus { outline: 2px solid var(--lk-ambar); outline-offset: -2px; }

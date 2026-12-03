@@ -4,7 +4,8 @@
 // Cena:    { id, title, text[], choices[], capitulo?, destaque?, luta?, ensina?: [ids] }
 // Escolha: { id, label, next_scene, requer?: { hab: id | [ids] }, veia?, someQuandoSabe?: [ids],
 //            decisao?, flags_required?, flags_set?, luta?, next_falha?,
-//            requer?: { item: id | [ids] }, gasta?: [ids], da?: [ids], custa?: grana, jogo?: { tipo, id } }
+//            requer?: { item: id | [ids] }, gasta?: [ids], da?: [ids], custa?: grana, jogo?: { tipo, id },
+//            someQuandoFlag?: [flags] }  (some depois que o jogador já fez aquilo)
 // Itens vivem em save.flags.itens (lista de ids); grana no bolso (flags.bolso.grana).
 // `jogo` abre um jogo do Lendas (jogos/) por cima da cena: venceu = next_scene, falhou = next_falha.
 // next_scene "fim:<vitoria|derrota|fork>" encerra a jornada.
@@ -45,6 +46,7 @@ export function avaliarEscolhas(cena, save) {
   return (cena?.choices || [])
     .filter(ch => (ch.flags_required || []).every(f => save.flags?.[f]))
     .filter(ch => !(ch.someQuandoSabe || []).some(h => sabe.includes(h)))
+    .filter(ch => !(ch.someQuandoFlag || []).some(f => save.flags?.[f]))
     .map(ch => {
       const itens = [].concat(ch.requer?.item ?? [])
       if (itens.length && !itens.some(i => itensDe(save).includes(i))) return { ...ch, disponivel: false, motivoItem: itens[0] }

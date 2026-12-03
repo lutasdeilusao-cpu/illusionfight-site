@@ -374,9 +374,9 @@
       },
       "bolso": {
         "titulo": "Punto de recuperación",
-        "recuperar": "Recuperar todo · 💰 {n}",
+        "recuperar": "Recuperar todo · $ {n}",
         "usar": "Usar poción · +{n} PV",
-        "comprar": "Comprar poción · 💰 {n}",
+        "comprar": "Comprar poción · $ {n}",
         "fechar": "Cerrar",
         "premio": "Botín de la pelea",
         "ganhou_grana": "+{n} de dinero en el bolsillo",
@@ -450,8 +450,180 @@
               "2": "El 12 hay ranked en la Arena Este. Ahí es donde aparece."
             }
           },
-          "arraste": "← arrastra para mirar el cuarto →"
+          "arraste": "← arrastra para mirar el cuarto →",
+          "vestiario": {
+            "titulo": "El Vestuario de la Arena Este",
+            "intro": "Después de las peleas, el vestuario queda vacío. Casi vacío.",
+            "obj": {
+              "visor": {
+                "nome": "Visor rajado",
+                "pista": "La pantalla del SBI se rajó de adentro hacia afuera. Le arrancaron los lentes de la cara."
+              },
+              "chave": {
+                "nome": "Llave del casillero",
+                "pista": "La llave del casillero 47. Estaba en el suelo, no en la cerradura."
+              },
+              "lata": {
+                "nome": "Lata aplastada",
+                "pista": "Energética aplastada con una sola mano. La gente nerviosa aprieta la lata."
+              },
+              "moletom": {
+                "nome": "Sudadera en el gancho",
+                "pista": "Su sudadera sigue aquí. Nadie sale sin sudadera con el frío de Marelia."
+              },
+              "cracha_vigia": {
+                "nome": "Credencial de guardia",
+                "pista": "Credencial de guardia de la Arena Este. Los guardias no entran al vestuario de los luchadores."
+              },
+              "bilhete": {
+                "nome": "Nota quemada",
+                "pista": "Quemada a la mitad. Solo quedó un pedazo: \"...03:47...\"."
+              }
+            },
+            "deducao": {
+              "0": "El guardia abrió el casillero del 47 con su llave.",
+              "1": "No salió caminando: se lo llevaron a la fuerza, sin lentes y sin sudadera.",
+              "2": "Alguien esperó nervioso aquí y quemó el mensaje de las 03:47."
+            }
+          },
+          "cartorio": {
+            "titulo": "El Cajón del 47",
+            "intro": "El Registro Fantasma. El cajón del cubo 47 está abierto. No fui yo.",
+            "obj": {
+              "pasta": {
+                "nome": "Ficha abierta",
+                "pista": "La ficha del 47, abierta y copiada. El holograma todavía brilla."
+              },
+              "foto_metade": {
+                "nome": "La otra mitad",
+                "pista": "La otra mitad de la foto: la cara del hombre de traje, medio en sombra."
+              },
+              "digitais": {
+                "nome": "Huellas en la manija",
+                "pista": "Polvo cian en la manija: alguien tocó este cajón hoy."
+              },
+              "carimbo": {
+                "nome": "Sello fresco",
+                "pista": "La tinta sigue mojada. El sello dice BORRADO, con la fecha de mañana."
+              },
+              "leitor": {
+                "nome": "Lector cortado",
+                "pista": "Cortaron el cable del lector de tarjetas. Entraron sin dejar registro."
+              },
+              "oculos": {
+                "nome": "Lentes en el cordón",
+                "pista": "Lentes de lectura colgando de un cordón. Conozco estos lentes."
+              }
+            },
+            "deducao": {
+              "0": "Entraron cortando el lector para no dejar rastro.",
+              "1": "La cuenta del 47 será borrada mañana. Alguien ya la selló.",
+              "2": "La Delegada estuvo aquí antes que tú. Y escondió la otra mitad."
+            }
+          },
+          "lupa": "Mueve la lupa (flechas, WASD o analógico) · Enter o A examina"
+        },
+        "tipos": {
+          "investigacao": "Investigación",
+          "rastro": "Rastro",
+          "diferencas": "Diferencias",
+          "log": "Log"
+        },
+        "lab": "Laboratorio de juegos",
+        "lab_venceu": "ganó",
+        "lab_perdeu": "no cerró",
+        "rastro": {
+          "rotulo": "Olfato · Rastro",
+          "frio": "Rastro: {n}",
+          "esfriou": "El rastro se secó. Perdiste la pista.",
+          "seguir": "Seguir este rastro",
+          "continuar": "Continuar",
+          "beco": {
+            "titulo": "El Rastro Mojado",
+            "intro": "Solo un rastro tiene huellas mojadas. Las secas son de otra gente. Toca el rastro correcto en cada cruce.",
+            "achou": "Las huellas mojadas terminan en una puerta iluminada. Aquí fue donde entró.",
+            "beco": {
+              "b1": "Callejón sin salida. Huella seca: era un repartidor.",
+              "b2": "Da a un muro. Estas huellas son de ayer.",
+              "b3": "Vuelve a la plaza. Rastro de turista.",
+              "b4": "Escalera de servicio cerrada. No fue por aquí.",
+              "b5": "Un basurero y nada más. Huellas de gato, incluso."
+            }
+          }
+        },
+        "diferencas": {
+          "rotulo": "Olfato · Diferencias",
+          "placar": "{n}/{total} · intentos {c}",
+          "nada": "Ahí no cambió nada.",
+          "espiar": "Mantén: ver el antes",
+          "pista": "Pista (gasta intento)",
+          "esfriou": "Se acabaron los intentos. Cierra con lo que encontraste.",
+          "continuar": "Continuar",
+          "cubo47": {
+            "titulo": "Alguien Estuvo Aquí",
+            "intro": "Volviste al cubo 47. Mantén el botón para recordar cómo estaba y toca lo que cambió.",
+            "achou": "Alguien volvió al cubo después de ti. Y no quería que lo notaran.",
+            "ponto": {
+              "0": "La pantalla ahora muestra un aviso rojo.",
+              "1": "El cajón fue abierto y revuelto.",
+              "2": "La almohada está en el suelo: buscaron debajo.",
+              "3": "La ventana está rajada: alguien entró o salió por ahí.",
+              "4": "Arrancaron un gancho de la pared."
+            }
+          }
+        },
+        "log": {
+          "rotulo": "Olfato · Log",
+          "marcadas": "Marcadas: {n}",
+          "quase": "{n} de {total} líneas torcidas, {e} marcadas por error.",
+          "analisar": "Analizar",
+          "continuar": "Continuar",
+          "acao": {
+            "saiu": "SALIÓ DE {lugar}",
+            "entrou": "ENTRÓ EN {lugar}",
+            "catraca": "TORNIQUETE {lugar}",
+            "porta": "PUERTA {lugar}",
+            "desconectou": "DESCONECTÓ",
+            "copiou": "COPIÓ DATOS DE {lugar}",
+            "aviso": "RECIBIÓ AVISO DE RECOLECCIÓN",
+            "marcada": "CUENTA {lugar} MARCADA P/ RECOLECCIÓN"
+          },
+          "cubo47": {
+            "titulo": "El Log del Cubo 47",
+            "cabeca": "MDI · registro de acceso · cubo 47",
+            "intro": "Es aburrido. Muy aburrido. En medio de lo aburrido hay una línea torcida. Marca las que no cuadran.",
+            "achou": "Una credencial que no existe entró a las 03:47 y copió todo. Y el aviso llegó con él desconectado."
+          }
         }
+      },
+      "pausa": {
+        "titulo": "Pausa",
+        "continuar": "Continuar",
+        "auto_on": "Victoria auto: activada",
+        "auto_off": "Victoria auto: desactivada"
+      },
+      "opcoes": {
+        "titulo": "Opciones",
+        "som": "Sonido",
+        "efeitos": "Efectos",
+        "musica": "Música",
+        "mudo": "Sin sonido",
+        "leitura": "Lectura",
+        "texto": "Tamaño del texto",
+        "tempo": "Tiempo del cuadro",
+        "jogo": "Juego",
+        "auto": "Victoria automática",
+        "idioma": "Idioma",
+        "controles": "Controles",
+        "jogando_com": "Jugando con",
+        "modo_toque": "Táctil",
+        "modo_teclado": "Teclado",
+        "modo_mouse": "Mouse",
+        "modo_controle": "Control",
+        "teclas_toque": "Toca para avanzar el cuadro y elegir. ☰ abre el menú.",
+        "teclas_teclado": "Espacio/Enter avanza · flechas eligen · 1–9 elección directa · Tab diario · M o Esc menú · A victoria automática",
+        "teclas_controle": "A avanza y confirma · B vuelve · cruceta elige · Y diario · Start menú · X victoria automática",
+        "voltar": "Volver"
       }
     }
   }

@@ -9,7 +9,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { CASOS } from './casos'
-import { focarPrimeiro } from '../../controle/lendasControle'
+import Panorama from '../comum/Panorama'
+import { focarPrimeiro, useModoControle } from '../../controle/lendasControle'
 import { somEscolha } from '../../batalha/som'
 import './investigacao.css'
 
@@ -17,6 +18,7 @@ const chave = (a, b) => [a, b].sort().join('+')
 
 export default function Investigacao({ t, caso: casoId, onFim }) {
   const caso = CASOS[casoId]
+  const modo = useModoControle()
   const T = (k, o) => t(`games.ldi.jogos.investigacao.${casoId}.${k}`, o)
   const G = (k, o) => t(`games.ldi.jogos.investigacao.${k}`, o)
   const [fase, setFase] = useState('vasculhar')
@@ -30,7 +32,7 @@ export default function Investigacao({ t, caso: casoId, onFim }) {
   const porPar = useMemo(() => new Map(caso.deducoes.map((d, i) => [chave(...d.pistas), i])), [caso])
 
   // seletor nasce no primeiro botão de cada fase / ao fechar a pista
-  useEffect(() => { const tm = setTimeout(() => focarPrimeiro(aberto ? '.ldj-pista button' : null), 250); return () => clearTimeout(tm) }, [fase, aberto])
+  useEffect(() => { const tm = setTimeout(() => focarPrimeiro(aberto ? '.ldj-pista button' : fase === 'quadro' ? '.ldj-invest__cartao' : '.ldj__acoes button:not([disabled])'), 250); return () => clearTimeout(tm) }, [fase, aberto])
   useEffect(() => { if (!aviso) return; const tm = setTimeout(() => setAviso(null), 2200); return () => clearTimeout(tm) }, [aviso])
 
   const examinar = o => {
@@ -74,19 +76,17 @@ export default function Investigacao({ t, caso: casoId, onFim }) {
       {fase === 'vasculhar' && (
         <>
           <p className="ldj__dica">{T('intro')}</p>
-          {/* celular em pé: o cômodo ocupa metade da tela e arrasta pro lado; nasce no meio */}
-          <div className="ldj-invest__rolo" ref={el => { if (el && !el.dataset.c) { el.dataset.c = 1; requestAnimationFrame(() => { el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2 }) } }}>
-          <div className="ldj-invest__cena" style={{ aspectRatio: caso.proporcao }}>
+          {/* cenário grande: arrasta de um lado pro outro (dedo, mouse, setas) */}
+          <Panorama proporcao={caso.proporcao} rotulo={T('titulo')}>
             <img className="ldj-invest__fundo" src={caso.fundo} alt="" draggable="false" />
             {caso.objetos.map(o => (
-              <button key={o.id} type="button" className={`ldj-invest__obj${achados.includes(o.id) ? ' is-visto' : ''}`}
+              <button key={o.id} type="button" tabIndex={-1} className={`ldj-invest__obj${achados.includes(o.id) ? ' is-visto' : ''}`}
                 style={{ left: `${o.x}%`, top: `${o.y}%`, width: `${o.w}%` }} onClick={() => examinar(o)} aria-label={T(`obj.${o.id}.nome`)}>
                 <img src={o.arte} alt="" draggable="false" />
               </button>
             ))}
-          </div>
-          </div>
-          <p className="ldj-invest__arraste">{G('arraste')}</p>
+          </Panorama>
+          <p className="ldj-invest__arraste">{G(modo === 'teclado' || modo === 'controle' ? 'lupa' : 'arraste')}</p>
           <div className="ldj__acoes">
             <button type="button" className="lk-botao lk-botao--principal" disabled={achados.length < 2} onClick={() => setFase('quadro')}>{G('ir_quadro')}</button>
           </div>

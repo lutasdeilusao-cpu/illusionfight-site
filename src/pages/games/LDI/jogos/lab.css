@@ -1,0 +1,10 @@
+/* Laboratório dos jogos (JogosLab.jsx): coluna do jogo, centralizado. */
+.ld-lab { position: fixed; inset: 0 var(--app-gutter); overflow-y: auto; overscroll-behavior: none; display: flex; flex-direction: column; justify-content: safe center; padding: var(--lk-safe); background: var(--lk-reticula), #05060c; color: var(--lk-papel-letra); }
+.ld-lab__caixa { display: flex; flex-direction: column; gap: 8px; }
+.ld-lab__titulo { margin: 0 0 6px; text-align: center; font: 800 1.6rem var(--lk-letra); text-transform: uppercase; color: var(--lk-ciano); text-shadow: 2px 2px 0 var(--lk-roxo); }
+.ld-lab__lista { display: flex; flex-direction: column; gap: 6px; }
+.ld-lab__lista .lk-botao { flex-direction: column; gap: 0; font-size: 1rem; text-transform: none; }
+.ld-lab__veia { font: 800 .72rem var(--lk-letra); letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
+.ld-lab__res { margin: 0; padding: 8px 10px; font: 800 .95rem/1.3 var(--lk-letra); color: #ffb3b3; text-align: center; }
+.ld-lab__res.is-ok { color: #9ff0b9; }
+.ld-lab__nota { margin: auto; font: 800 1rem var(--lk-letra); text-align: center; }

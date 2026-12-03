@@ -38,7 +38,7 @@ export const useModoControle = () => useSyncExternalStore(assinar, modoControle,
 export const useMarcaControle = () => useSyncExternalStore(assinar, marcaControle, () => 'xbox')
 
 // ── Camadas: a navegação fica presa na da frente ──────────────────────────
-const CAMADAS = ['.ldj-pista', '.ldj', '.ld-decisao', '.ld-bolso-overlay', '.ld-pausa', '.ld-opcoes', '.ld-diario', '.ld-escolha-overlay', '.ld-sumario', '.ld-titulo', '.ld-page', '.ld-lobby']
+const CAMADAS = ['.ldj-pista', '.ldj', '.ld-lab', '.ld-decisao', '.ld-bolso-overlay', '.ld-pausa', '.ld-opcoes', '.ld-diario', '.ld-escolha-overlay', '.ld-sumario', '.ld-titulo', '.ld-page', '.ld-lobby']
 export function camadaDoTopo() {
   for (const sel of CAMADAS) {
     const els = [...document.querySelectorAll(sel)]
@@ -89,7 +89,9 @@ export function useNavegacaoLendas() {
   useEffect(() => {
     const tecla = e => {
       if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return
-      if (e.target?.matches?.('input, textarea')) return
+      // campo de texto fica com as setas; no deslizante, ←/→ mudam o valor e ↑/↓ navegam
+      if (e.target?.matches?.('input:not([type="range"]), textarea')) return
+      if (e.target?.matches?.('input[type="range"]') && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) return
       const raiz = camadaDoTopo()
       if (raiz.matches('.ld-page') && !raiz.matches('.ld-page--menu')) return
       const lista = focaveis(raiz)

@@ -28,7 +28,12 @@
         "next_scene": "1.faro.2",
         "flags_set": [
           "FARO_PEGADAS"
-        ]
+        ],
+        "jogo": {
+          "tipo": "rastro",
+          "id": "beco"
+        },
+        "next_falha": "1.faro.2"
       },
       {
         "id": "B",
@@ -36,7 +41,12 @@
         "next_scene": "1.faro.2",
         "flags_set": [
           "FARO_FOTOGRAFOU"
-        ]
+        ],
+        "jogo": {
+          "tipo": "rastro",
+          "id": "beco"
+        },
+        "next_falha": "1.faro.2"
       }
     ]
   },
@@ -169,12 +179,34 @@
         "next_scene": "1.faro.5a"
       },
       {
+        "id": "D",
+        "label": "Go back to cube 47: someone may have been there",
+        "jogo": {
+          "tipo": "diferencas",
+          "id": "cubo47"
+        },
+        "next_scene": "1.faro.4",
+        "next_falha": "1.faro.4",
+        "someQuandoFlag": [
+          "FARO_MEXERAM",
+          "FARO_VOLTOU_CUBO"
+        ],
+        "flags_set": [
+          "FARO_VOLTOU_CUBO"
+        ]
+      },
+      {
         "id": "C",
         "label": "Read the cube 47 logs all night",
         "next_scene": "1.faro.5",
         "flags_set": [
           "FARO_LEU_LOGS"
-        ]
+        ],
+        "jogo": {
+          "tipo": "log",
+          "id": "cubo47"
+        },
+        "next_falha": "1.faro.5"
       }
     ]
   },
@@ -192,9 +224,14 @@
     "choices": [
       {
         "id": "A",
-        "label": "Go back to the Registry",
+        "label": "Search the locker room before leaving",
         "luta": 5,
+        "jogo": {
+          "tipo": "investigacao",
+          "id": "vestiario"
+        },
         "next_scene": "1.faro.5",
+        "next_falha": "1.faro.5",
         "flags_set": [
           "FARO_RANKED"
         ]
@@ -221,6 +258,16 @@
     "choices": [
       {
         "id": "A",
+        "label": "Before noon: 47's drawer at the Registry",
+        "jogo": {
+          "tipo": "investigacao",
+          "id": "cartorio"
+        },
+        "next_scene": "2.1",
+        "next_falha": "2.1"
+      },
+      {
+        "id": "B",
         "label": "Go to the address at noon",
         "next_scene": "2.1"
       }

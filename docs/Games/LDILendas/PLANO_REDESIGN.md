@@ -80,3 +80,12 @@ Objetivo (Isaias, 02/12/2026): o Lendas tem que ter **cara de jogo**, no mesmo n
 ## 4. Fora do escopo agora
 - Mexer na luta rítmica.
 - Tradução en/es do texto novo antes da sua aprovação.
+
+## 5. Feito
+
+- **Interface de gibi, toda em arte** (`assets/ui/`, PNG transparente do ChatGPT): capa de revista + sumário, balões, legendas, botões, molduras, barra, ícones; Barlow Condensed ExtraBold; dark; mobile only; tudo centralizado.
+- **Menu de pausa (☰ / M / Esc / Start)** com fundo ilustrado: continuar, diário, bolso, tempo do quadro, vitória automática, **Opções**, sair. O pé da página fica livre.
+- **Opções de jogo** (título e pausa): volume de efeitos e de música, sem som, tamanho do texto 100/125/150%, tempo do quadro, vitória automática, idioma e controles detectados. Deslizante, chave e abas são arte. Preferências em `controle/preferencias.js` e `batalha/som.js`.
+- **Controles:** teclado e controle em tudo (`controle/lendasControle.js`).
+- **Jogos do Faro** (registro em `jogos/index.js`; laboratório em `/games/ldi/jogos`, só admin, abre no dev): investigação point & click com quadro de pistas (casos Cubo 47, Vestiário da Arena Leste e Gaveta do 47 no Cartório), Seguir o rastro (mapa), Alguém mexeu aqui (diferenças medidas por pixel) e Ler o log. Cenários grandes arrastáveis (`jogos/comum/Panorama.jsx`: dedo, mouse e setas).
+- **Caminho do Faro** (`data/scenes/<lang>/faro.json`): 7 cenas, a Delegada, itens, grana e os 5 jogos na história, com idas e voltas (`someQuandoFlag`).
