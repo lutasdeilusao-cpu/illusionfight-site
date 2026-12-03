@@ -1,0 +1,88 @@
+/* Tela da história (Game.jsx) — tudo arte (assets/ui/): a barra de cima é a
+   faixa desenhada, os botões são botões-ícone desenhados, a escolha é o último
+   quadro e cada opção é uma legenda. Mobile only, dark, tudo centralizado. */
+
+/* Barra de cima: faixa desenhada; botões-ícone com o ícone dentro */
+.ld-barra {
+  background: none; backdrop-filter: none;
+  border: 0 solid transparent; border-width: 0 22px 22px;
+  border-image: url('../assets/ui/barra.webp') 0 60 50 fill / 0 22px 22px stretch;
+}
+.ld-barra__ato { font: 800 1rem var(--lk-letra); letter-spacing: .14em; color: var(--lk-ciano); }
+.ld-barra__dir { display: flex; gap: 6px; align-items: center; }
+.ld-barra__ico {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 46px; min-width: 46px; padding: 0 8px;
+  background: none; border: 10px solid transparent;
+  border-image: url('../assets/ui/ico-botao.webp') 40 fill / 10px stretch;
+  color: var(--lk-papel-letra); font: 800 .9rem var(--lk-letra); text-transform: uppercase; letter-spacing: .04em;
+  transition: transform .12s cubic-bezier(.3, 1.6, .5, 1);
+}
+.ld-barra__ico img { width: 26px; height: 26px; object-fit: contain; }
+.ld-barra__ico small { font: inherit; white-space: nowrap; }
+.ld-barra__auto.is-on { border-image-source: url('../assets/ui/ico-botao-foco.webp'); border-image-slice: 50 fill; color: var(--lk-tinta); }
+.ld-barra__auto:not(.is-on) img { filter: grayscale(1); }
+@media (hover: hover) { .ld-barra__ico:hover { transform: scale(1.06); } }
+html.ld-teclado .ld-barra__ico:focus { outline: none; transform: scale(1.06); border-image-source: url('../assets/ui/ico-botao-foco.webp'); border-image-slice: 50 fill; color: var(--lk-tinta); }
+@media (max-width: 400px) { .ld-barra__veia small { display: none; } }
+
+/* A escolha: o último quadro (moldura desenhada), centralizado; opções = legendas desenhadas */
+.ld-escolha-overlay { padding: var(--lk-safe) !important; justify-content: safe center; }
+.ld-escolha-overlay__caixa.lk-painel { width: 100%; max-width: 560px; margin: 0 auto; }
+.ld-escolha-overlay .ld-escolhas-painel { border: 0; background: none; box-shadow: none !important; padding: 0; margin: 0; }
+.ld-escolhas-painel .ld-escolhas__titulo {
+  display: inline-block; margin: 0 0 10px; padding: 0 8px;
+  border: 22px solid transparent; border-image: url('../assets/ui/balao-fala.webp') 110 fill / 22px stretch;
+  color: var(--lk-tinta); font: 800 1.3rem/1 var(--lk-letra); text-shadow: none; background: none;
+}
+.ld-escolha-overlay .ld-escolhas { gap: 8px; }
+.ld-escolha-overlay .ld-escolha {
+  clip-path: none; box-shadow: none !important; background: none;
+  grid-template-columns: 34px 1fr; align-items: center; gap: 8px; padding: 0 4px;
+  border: 16px solid transparent; border-image: url('../assets/ui/botao.webp') 34 fill / 16px stretch;
+  color: var(--lk-tinta); transition: transform .12s cubic-bezier(.3, 1.6, .5, 1);
+}
+.ld-escolha-overlay .ld-escolha .ld-escolha__texto { font-size: 1.12rem; line-height: 1.2; color: var(--lk-tinta); }
+.ld-escolha-overlay .ld-escolha .ld-escolha__veia, .ld-escolha-overlay .ld-escolha .ld-escolha__requer { color: #3a1d6e; font: 800 .82rem var(--lk-letra); letter-spacing: .06em; }
+.ld-escolha-overlay .ld-escolha .ld-escolha__dica { color: #3b3020; }
+/* o número vira o selo desenhado (no teclado, 1–9 escolhe direto) */
+.ld-escolha-overlay .ld-escolha .ld-escolha__n {
+  display: grid; place-items: center; width: 32px; height: 32px;
+  background: url('../assets/ui/selo.webp') center / contain no-repeat;
+  color: var(--lk-tinta); font: 800 1rem var(--lk-letra);
+}
+@media (hover: hover) { .ld-escolha-overlay .ld-escolha:hover:not(:disabled) { border-image: url('../assets/ui/botao-foco.webp') 64 fill / 24px / 8px stretch; transform: scale(1.02); } }
+html.ld-teclado .ld-escolha-overlay .ld-escolha:focus { outline: none; border-image: url('../assets/ui/botao-foco.webp') 64 fill / 24px / 8px stretch; transform: scale(1.02); }
+.ld-escolha-overlay .ld-escolha:active:not(:disabled) { border-image: url('../assets/ui/botao-apertado.webp') 34 fill / 16px stretch; transform: translateY(2px); }
+.ld-escolha-overlay .ld-escolha.is-trancada { border-image: url('../assets/ui/botao-escuro.webp') 30 fill / 16px stretch; opacity: .85; }
+.ld-escolha-overlay .ld-escolha.is-trancada .ld-escolha__texto, .ld-escolha-overlay .ld-escolha.is-trancada .ld-escolha__requer, .ld-escolha-overlay .ld-escolha.is-trancada .ld-escolha__dica { color: #b9c7d3; }
+.ld-reler.lk-botao { margin-top: 4px; }
+
+/* Tempo do quadro e bolso: botões-ícone desenhados no pé da página */
+.ld-tempo, .ld-bolso {
+  background: none !important; box-shadow: none !important; clip-path: none !important;
+  border: 10px solid transparent !important; border-image: url('../assets/ui/ico-botao.webp') 40 fill / 10px stretch !important;
+  color: var(--lk-papel-letra) !important; font: 800 .9rem var(--lk-letra) !important; text-transform: uppercase;
+}
+.ld-bolso { align-items: center; }
+.ld-bolso b { color: var(--lk-papel-letra); }
+.ld-bolso__ico { width: 26px; height: 26px; object-fit: contain; }
+.ld-bolso-painel.lk-painel { display: flex; flex-direction: column; gap: 10px; width: min(380px, 100%); }
+.ld-bolso-painel__linha { font: 800 1.15rem var(--lk-letra); }
+
+/* Diário e bolso: quadros desenhados no meio da tela (regra crítica: centralizado) */
+.ld-diario, .ld-bolso-overlay {
+  display: flex !important; flex-direction: column; align-items: center !important; justify-content: safe center !important;
+  padding: var(--lk-safe) !important;
+}
+.ld-diario__painel {
+  position: relative !important; inset: auto !important; width: 100%; max-width: 520px; max-height: 100%;
+  background: none !important; border: 30px solid transparent !important; border-image: url('../assets/ui/quadro.webp') 70 fill / 30px stretch !important;
+  padding: 0 6px !important;
+}
+.ld-diario__topo h2 { font: 800 1.5rem var(--lk-letra) !important; color: var(--lk-ciano); }
+.ld-diario__fechar {
+  min-height: 44px; padding: 0 10px !important; background: none !important; color: var(--lk-papel-letra) !important;
+  border: 12px solid transparent !important; border-image: url('../assets/ui/botao-escuro.webp') 30 fill / 12px stretch !important;
+  font: 800 .95rem var(--lk-letra) !important;
+}
+.ld-fim { min-height: 100dvh; align-items: center; justify-content: safe center !important; padding: var(--lk-safe); }

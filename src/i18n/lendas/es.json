@@ -46,7 +46,13 @@
         "encontro_grito": "¡EMBOSCADA!",
         "encontro_titulo": "Encuentro en el camino",
         "encontro_ganhou": "¡Ganaste! Tu próxima pelea empieza con media energía.",
-        "encontro_perdeu": "Escapaste por poco. La historia sigue."
+        "encontro_perdeu": "Escapaste por poco. La historia sigue.",
+        "auto_on": "Auto",
+        "auto_off": "Pelear",
+        "auto_venceu": "Victoria automática",
+        "auto_dica": "Pelea saltada: activa/desactiva la victoria automática",
+        "requer_item": "🔒 Necesita: {item}",
+        "requer_grana": "🔒 Necesita $ {n}"
       },
       "decisao": {
         "eyebrow": "Decisión",
@@ -375,6 +381,77 @@
         "premio": "Botín de la pelea",
         "ganhou_grana": "+{n} de dinero en el bolsillo",
         "ganhou_pocao": "Encontraste una poción"
+      },
+      "titulo_tela": {
+        "toque": "Toca para empezar",
+        "aperte": "Pulsa cualquier botón",
+        "sair": "Salir",
+        "guest": "Sin cuenta, la jornada solo vive en esta pestaña.",
+        "gratis": "GRATIS",
+        "sumario": "Índice"
+      },
+      "itens": {
+        "foto_rasgada": {
+          "nome": "Media foto",
+          "desc": "Un hombre de traje, rasgado por la mitad. Alguien se llevó la otra mitad."
+        },
+        "cracha_leste": {
+          "nome": "Credencial de la Arena Este",
+          "desc": "Pase de luchador ranked. Abre el torniquete de la Arena Este."
+        }
+      },
+      "jogos": {
+        "investigacao": {
+          "rotulo": "Olfato · Investigación",
+          "achados": "Pistas {n}/{total}",
+          "deducoes": "Deducciones {n}/{total}",
+          "ir_quadro": "Armar el tablero",
+          "quadro_dica": "Toca dos pistas para unirlas con el hilo rojo. Si cierra, es una deducción.",
+          "esfriou": "El caso se enfrió. Ciérralo con lo que tienes.",
+          "tudo": "Todo unido. El caso habla solo.",
+          "ja_ligou": "Esa ya la probaste.",
+          "nao_fecha": "No cierra. La pista se enfrió un poco.",
+          "voltar_comodo": "Volver al cuarto",
+          "fechar_caso": "Cerrar el caso",
+          "anotar": "Anotar",
+          "item_bolso": "Al bolsillo: {item}",
+          "cubo47": {
+            "titulo": "El Cubo 47",
+            "intro": "El dueño salió hace poco. Míralo todo: lo que está fuera de lugar cuenta la historia.",
+            "obj": {
+              "tenis": {
+                "nome": "Zapatilla mojada",
+                "pista": "Empapada. En el LDI no llueve: esta agua vino de afuera, del MDR."
+              },
+              "quadro": {
+                "nome": "Foto rasgada",
+                "pista": "Un hombre de traje. Alguien arrancó la otra mitad con prisa."
+              },
+              "caneca": {
+                "nome": "Café caliente",
+                "pista": "Todavía humea. Salió hace minutos, no horas."
+              },
+              "cracha": {
+                "nome": "Credencial de la Arena Este",
+                "pista": "Pase de luchador ranked, colgado del gancho. Él peleaba."
+              },
+              "calendario": {
+                "nome": "Calendario",
+                "pista": "Un día marcado en rojo: el 12."
+              },
+              "display": {
+                "nome": "Pantalla de alerta",
+                "pista": "Aviso del sistema: \"cuenta marcada para recolección\"."
+              }
+            },
+            "deducao": {
+              "0": "Recibió el aviso y huyó al instante: el café ni se enfrió.",
+              "1": "Alguien de afuera, de traje, vino por la otra mitad de la foto.",
+              "2": "El 12 hay ranked en la Arena Este. Ahí es donde aparece."
+            }
+          },
+          "arraste": "← arrastra para mirar el cuarto →"
+        }
       }
     }
   }

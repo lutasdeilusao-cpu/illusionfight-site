@@ -3,7 +3,10 @@
 //
 // Cena:    { id, title, text[], choices[], capitulo?, destaque?, luta?, ensina?: [ids] }
 // Escolha: { id, label, next_scene, requer?: { hab: id | [ids] }, veia?, someQuandoSabe?: [ids],
-//            decisao?, flags_required?, flags_set?, isPuzzle?, puzzleType?, puzzleDiff?, luta?, next_falha? }
+//            decisao?, flags_required?, flags_set?, luta?, next_falha?,
+//            requer?: { item: id | [ids] }, gasta?: [ids], da?: [ids], custa?: grana, jogo?: { tipo, id } }
+// Itens vivem em save.flags.itens (lista de ids); grana no bolso (flags.bolso.grana).
+// `jogo` abre um jogo do Lendas (jogos/) por cima da cena: venceu = next_scene, falhou = next_falha.
 // next_scene "fim:<vitoria|derrota|fork>" encerra a jornada.
 //
 // Habilidade só se aprende dentro da própria Veia. `ensina` numa cena é uma
@@ -11,21 +14,26 @@
 // ainda não sabe (uma por visita). `requer.hab` com lista = qualquer uma serve.
 
 import { habilidadePorId } from '../data/habilidades'
+import { bolsoDe } from '../batalha/bolso'
 
 // O texto do Lendas só está pronto em português; os outros idiomas entram
 // depois que o texto for aprovado.
 const IDIOMAS_PRONTOS = ['pt', 'en', 'es']
-const ATOS = [1, 2, 3, 4]
+// atos + um arquivo por Veia (cada Veia é praticamente um jogo à parte)
+const ARQUIVOS = ['act1', 'act2', 'act3', 'act4', 'faro']
 const cache = {}
 
 export async function carregarCenas(locale) {
   const lang = IDIOMAS_PRONTOS.includes(locale) ? locale : 'pt'
   if (!cache[lang]) {
-    const atos = await Promise.all(ATOS.map(a => import(`../data/scenes/${lang}/act${a}.json`)))
+    const atos = await Promise.all(ARQUIVOS.map(a => import(`../data/scenes/${lang}/${a}.json`)))
     cache[lang] = new Map(atos.flatMap(m => m.default).map(c => [c.id, c]))
   }
   return cache[lang]
 }
+
+export const itensDe = save => save.flags?.itens || []
+const granaDe = save => bolsoDe(save).grana
 
 export const atoDaCena = id => parseInt(id, 10) || 1
 
@@ -38,6 +46,9 @@ export function avaliarEscolhas(cena, save) {
     .filter(ch => (ch.flags_required || []).every(f => save.flags?.[f]))
     .filter(ch => !(ch.someQuandoSabe || []).some(h => sabe.includes(h)))
     .map(ch => {
+      const itens = [].concat(ch.requer?.item ?? [])
+      if (itens.length && !itens.some(i => itensDe(save).includes(i))) return { ...ch, disponivel: false, motivoItem: itens[0] }
+      if (ch.custa && granaDe(save) < ch.custa) return { ...ch, disponivel: false, motivoGrana: ch.custa }
       const pedidas = [].concat(ch.requer?.hab ?? [])
       if (!pedidas.length || pedidas.some(h => sabe.includes(h))) return { ...ch, disponivel: true }
       const motivo = pedidas.find(h => habilidadePorId(h)?.veia === save.veia) ?? pedidas[0]
@@ -58,6 +69,15 @@ export function aplicarEscolha(save, cena, escolha) {
     diario: escolheu ? [...save.diario, { cena: cena.title, escolha: escolha.label, ato: atoDaCena(cena.id) }] : save.diario,
   }
   if (escolha.veia) novo.veia = escolha.veia
+  if (escolha.gasta || escolha.da) {
+    const itens = itensDe(novo).filter(i => !(escolha.gasta || []).includes(i))
+    for (const i of escolha.da || []) if (!itens.includes(i)) itens.push(i)
+    novo.flags.itens = itens
+  }
+  if (escolha.custa) {
+    const b = bolsoDe(novo)
+    novo.flags.bolso = { ...b, grana: b.grana - escolha.custa }
+  }
   return novo
 }
 

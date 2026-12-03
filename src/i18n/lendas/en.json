@@ -46,7 +46,13 @@
         "encontro_grito": "AMBUSH!",
         "encontro_titulo": "Run-in on the way",
         "encontro_ganhou": "You won! Your next fight starts with half energy.",
-        "encontro_perdeu": "Barely got away. The story goes on."
+        "encontro_perdeu": "Barely got away. The story goes on.",
+        "auto_on": "Auto",
+        "auto_off": "Fight",
+        "auto_venceu": "Automatic win",
+        "auto_dica": "Fight skipped: toggle automatic win",
+        "requer_item": "🔒 Needs: {item}",
+        "requer_grana": "🔒 Needs $ {n}"
       },
       "decisao": {
         "eyebrow": "Decision",
@@ -375,6 +381,77 @@
         "premio": "Fight loot",
         "ganhou_grana": "+{n} cash in your pocket",
         "ganhou_pocao": "Found a potion"
+      },
+      "titulo_tela": {
+        "toque": "Tap to start",
+        "aperte": "Press any button",
+        "sair": "Quit",
+        "guest": "Without an account, the journey only lives in this tab.",
+        "gratis": "FREE",
+        "sumario": "Contents"
+      },
+      "itens": {
+        "foto_rasgada": {
+          "nome": "Half of a photo",
+          "desc": "A man in a suit, torn in half. Someone took the other half."
+        },
+        "cracha_leste": {
+          "nome": "East Arena badge",
+          "desc": "Ranked fighter pass. Opens the East Arena turnstile."
+        }
+      },
+      "jogos": {
+        "investigacao": {
+          "rotulo": "Nose · Investigation",
+          "achados": "Clues {n}/{total}",
+          "deducoes": "Deductions {n}/{total}",
+          "ir_quadro": "Build the board",
+          "quadro_dica": "Tap two clues to tie them with the red string. If it holds, it becomes a deduction.",
+          "esfriou": "The case went cold. Close it with what you have.",
+          "tudo": "Everything tied. The case speaks for itself.",
+          "ja_ligou": "You already tried that one.",
+          "nao_fecha": "Doesn't hold. The trail cooled a little.",
+          "voltar_comodo": "Back to the room",
+          "fechar_caso": "Close the case",
+          "anotar": "Take note",
+          "item_bolso": "Into your pocket: {item}",
+          "cubo47": {
+            "titulo": "Cube 47",
+            "intro": "The owner left a moment ago. Look at everything: what is out of place tells the story.",
+            "obj": {
+              "tenis": {
+                "nome": "Wet sneaker",
+                "pista": "Soaked. It doesn't rain in the LDI: this water came from outside, from the MDR."
+              },
+              "quadro": {
+                "nome": "Torn photo",
+                "pista": "A man in a suit. Someone ripped off the other half in a hurry."
+              },
+              "caneca": {
+                "nome": "Hot coffee",
+                "pista": "Still steaming. He left minutes ago, not hours."
+              },
+              "cracha": {
+                "nome": "East Arena badge",
+                "pista": "Ranked fighter pass, hanging on the hook. He fought."
+              },
+              "calendario": {
+                "nome": "Calendar",
+                "pista": "One day circled in red: the 12th."
+              },
+              "display": {
+                "nome": "Alert display",
+                "pista": "System notice: \"account flagged for collection\"."
+              }
+            },
+            "deducao": {
+              "0": "He got the warning and ran right away: the coffee didn't even cool.",
+              "1": "Someone from outside, in a suit, came for the other half of the photo.",
+              "2": "There's a ranked match at the East Arena on the 12th. That's where he shows up."
+            }
+          },
+          "arraste": "← drag to look around the room →"
+        }
       }
     }
   }

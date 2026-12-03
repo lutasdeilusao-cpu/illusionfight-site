@@ -43,7 +43,7 @@ export const useLendasStore = create((set, get) => ({
     set({ save: novo, cena, escolhas: avaliarEscolhas(cena, novo), aprendeu })
   },
 
-  // Escolha feita (ou puzzle terminado, com `falhou`).
+  // Escolha feita (ou jogo terminado, com `falhou`).
   escolher(escolha, falhou = false) {
     const { save, cena } = get()
     const destino = falhou && escolha.next_falha ? escolha.next_falha : escolha.next_scene
@@ -63,6 +63,18 @@ export const useLendasStore = create((set, get) => ({
   },
 
   limparAprendeu: () => set({ aprendeu: null }),
+
+  // Resultado de um jogo (jogos/): flags, itens pro bolso e pistas pro diário.
+  ganhar({ flags = [], itens = [], pistas = [] }) {
+    set(s => {
+      const f = { ...s.save.flags }
+      for (const x of flags) f[x] = true
+      const lista = [...(f.itens || [])]
+      for (const i of itens) if (!lista.includes(i)) lista.push(i)
+      f.itens = lista
+      return { save: { ...s.save, flags: f, pistas: [...s.save.pistas, ...pistas] } }
+    })
+  },
 
   // Bolso (PV, grana, poções) vive em flags.bolso.
   mudarBolso(bolso) {

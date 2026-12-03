@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { veiaPorId } from '../data/veias'
@@ -43,6 +43,7 @@ export default function Escolhas({ t, escolhas, veiaJogador, onEscolher }) {
 
 function Cartao({ t, ch, i, veiaJogador, escolhida, onClick }) {
   const veia = veiaPorId(ch.veia || habilidadePorId(ch.motivo)?.veia)
+  if (ch.motivoItem || ch.motivoGrana) ch = { ...ch }
   const classes = ['ld-escolha', !ch.disponivel && 'is-trancada', ch.veia && 'is-veia', ch.decisao && 'is-decisao', escolhida && 'is-escolhida'].filter(Boolean).join(' ')
   return (
     <li>
@@ -53,6 +54,9 @@ function Cartao({ t, ch, i, veiaJogador, escolhida, onClick }) {
           {ch.veia && <span className="ld-escolha__veia">{veia.icone} {t(`games.ldi.veias.${ch.veia}.nome`)} · {t(`games.ldi.veias.${ch.veia}.area`)}</span>}
           <span className="ld-escolha__texto">{ch.label}</span>
           {ch.motivo && <Trava t={t} hab={ch.motivo} veiaJogador={veiaJogador} />}
+          {ch.motivoItem && <span className="ld-escolha__requer">{t('games.ldi.jogo.requer_item', { item: t(`games.ldi.itens.${ch.motivoItem}.nome`) })}</span>}
+          {ch.motivoGrana && <span className="ld-escolha__requer">{t('games.ldi.jogo.requer_grana', { n: ch.motivoGrana })}</span>}
+          {ch.custa && ch.disponivel && <span className="ld-escolha__requer">− $ {ch.custa}</span>}
         </span>
       </button>
     </li>
@@ -76,6 +80,13 @@ function Trava({ t, hab, veiaJogador }) {
 
 function Decisao({ t, ch, onConfirmar, onVoltar }) {
   const veia = veiaPorId(ch.veia)
+  // teclado/controle: o seletor nasce no Confirmar; Esc/B volta
+  useEffect(() => {
+    const tm = setTimeout(() => document.querySelector('.ld-decisao__ok')?.focus(), 300)
+    const h = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); onVoltar() } }
+    window.addEventListener('keydown', h, true)
+    return () => { clearTimeout(tm); window.removeEventListener('keydown', h, true) }
+  }, [onVoltar])
   return (
     <motion.div className="ld-decisao" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
       style={veia ? { '--veia-cor': veia.cor } : undefined}>

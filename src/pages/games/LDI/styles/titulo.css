@@ -1,0 +1,130 @@
+/* Título do Lendas (Lobby.jsx) = uma REVISTA: a capa e, virando, o sumário.
+   Mobile only: ocupa a coluna do jogo (presa em --app-gutter), com safe area
+   leve em volta e tudo centralizado. Moldura, selo e balão são arte. */
+.ld-titulo {
+  position: fixed; inset: 0 var(--app-gutter); z-index: 60; overflow: hidden;
+  display: flex; align-items: center; justify-content: safe center;
+  padding: var(--lk-safe);
+  perspective: 1600px;
+  background: var(--lk-reticula), #05060c;
+  color: var(--lk-papel-letra);
+  overscroll-behavior: none;
+}
+
+/* a revista: capa e sumário têm o mesmo tamanho de página, centralizados */
+.ld-capa, .ld-sumario {
+  position: relative;
+  width: 100%; height: 100%; max-height: 900px;
+  transform-origin: left center;
+  container-type: inline-size;
+}
+
+/* ── CAPA ── a arte do título dentro da moldura de quadro desenhada */
+.ld-capa {
+  display: flex; flex-direction: column; justify-content: space-between;
+  border: 26px solid transparent;
+  border-image: url('../assets/ui/quadro.webp') 70 / 26px stretch;
+  background: var(--titulo-fundo) center 30% / cover no-repeat;
+  background-origin: border-box; background-clip: padding-box;
+  padding: 0 0 18px;
+}
+.ld-capa__cabeca {
+  position: relative; margin: -4px -4px 0; padding: 14px 10px 18px;
+  border: 0 solid transparent; border-width: 0 0 26px;
+  border-image: url('../assets/ui/barra.webp') 0 60 50 / 0 0 26px stretch;
+  background: linear-gradient(180deg, rgba(5, 6, 12, .96), rgba(5, 6, 12, .82));
+  text-align: center;
+}
+.ld-capa__cabeca h1 {
+  margin: 0; font: 400 min(3.2rem, 12cqw)/.92 'Bring Race', var(--font-display); color: var(--lk-ciano);
+  text-shadow: 3px 3px 0 var(--lk-roxo);
+}
+.ld-capa__selo { display: inline-block; margin-top: 6px; font: 800 .9rem var(--lk-letra); letter-spacing: .14em; text-transform: uppercase; color: #cfe9f2; }
+.ld-capa__num {
+  position: absolute; left: 4px; top: 4px; width: 46px; height: 46px; display: grid; place-items: center;
+  background: url('../assets/ui/selo.webp') center / contain no-repeat;
+  color: var(--lk-tinta); font: 800 .85rem var(--lk-letra); transform: rotate(-8deg);
+}
+.ld-capa__preco {
+  position: absolute; right: 8px; top: 32%; z-index: 1;
+  width: 84px; height: 84px; display: grid; place-items: center;
+  background: url('../assets/ui/selo.webp') center / contain no-repeat;
+  color: #c2185b; font: 800 1.15rem var(--lk-letra); letter-spacing: .04em; transform: rotate(12deg);
+}
+/* "aperte qualquer botão" no balão estourado desenhado */
+.ld-capa__balao {
+  align-self: center; margin: 0; width: min(330px, 92%); min-height: 120px;
+  display: grid; place-items: center; padding: 0 34px;
+  background: url('../assets/ui/balao-grito.webp') center / 100% 100% no-repeat;
+  color: var(--lk-tinta);
+  font: 800 1.35rem/1 var(--lk-letra); text-transform: uppercase; letter-spacing: .02em; text-align: center;
+  animation: ld-balao-pulsa 1.2s ease-in-out infinite;
+}
+@keyframes ld-balao-pulsa { 50% { transform: scale(1.06) rotate(-2deg); } }
+
+/* ── SUMÁRIO: uma página de quadros, centralizada, ações embaixo (dedão) ── */
+.ld-sumario {
+  display: flex; flex-direction: column; justify-content: safe center; gap: 12px;
+  border: 26px solid transparent;
+  border-image: url('../assets/ui/quadro.webp') 70 fill / 26px stretch;
+  padding: 0;
+  overflow-y: auto; overscroll-behavior: contain;
+}
+.ld-sumario__legenda {
+  align-self: flex-start; margin: 0; padding: 0 6px;
+  border: 12px solid transparent; border-image: url('../assets/ui/legenda.webp') 34 fill / 12px stretch;
+  color: var(--lk-tinta); font: 800 1rem var(--lk-letra); text-transform: uppercase; letter-spacing: .06em;
+}
+.ld-sumario__grade { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; grid-auto-rows: auto; gap: 12px; min-height: 0; }
+.ld-sumario__nota { margin: 0; color: #b9c7d3; font: 800 .9rem/1.3 var(--lk-letra); text-align: center; }
+.ld-sumario__nota a { color: var(--lk-ambar); }
+
+/* cada opção é um QUADRO com arte da história e a legenda desenhada por cima */
+.ld-sq {
+  position: relative; overflow: hidden; padding: 0; cursor: pointer; min-height: 140px;
+  background: var(--lk-tinta); border: 0;
+  transition: transform .14s cubic-bezier(.3, 1.6, .5, 1);
+}
+.ld-sq--grande { grid-column: 1 / -1; min-height: 240px; }
+.ld-sq--legenda { grid-column: 1 / -1; min-height: 0; height: 60px; background: none; align-self: start; }
+.ld-sq img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.85) brightness(.75); transition: filter .14s, transform .4s; }
+.ld-sq__legenda {
+  position: absolute; left: 8px; bottom: 8px; max-width: calc(100% - 16px); padding: 0 6px;
+  border: 12px solid transparent; border-image: url('../assets/ui/legenda.webp') 34 fill / 12px stretch;
+  color: var(--lk-tinta); font: 800 1.15rem/1.05 var(--lk-letra); text-transform: uppercase; text-align: left;
+}
+.ld-sq--legenda .ld-sq__legenda {
+  inset: 0; max-width: none; display: grid; place-items: center;
+  border-image: url('../assets/ui/botao-escuro.webp') 30 fill / 12px stretch; color: var(--lk-papel-letra);
+}
+/* selecionado: o marcador de seleção desenhado por cima + a arte acende */
+.ld-sq::after { content: ''; position: absolute; inset: 6px; border: 26px solid transparent; border-image: url('../assets/ui/selecao.webp') 70 / 26px stretch; opacity: 0; transform: scale(1.04); transition: opacity .12s, transform .16s; pointer-events: none; } /* só os 4 cantos desenhados, pequenos */
+@media (hover: hover) { .ld-sq:hover { transform: scale(1.02); } .ld-sq:hover img { filter: none; transform: scale(1.05); } .ld-sq:hover::after { opacity: 1; transform: scale(1); } }
+.ld-sq:focus-visible, html.ld-teclado .ld-sq:focus { outline: none; transform: scale(1.02); }
+.ld-sq:focus-visible img, html.ld-teclado .ld-sq:focus img { filter: none; transform: scale(1.05); }
+.ld-sq:focus-visible::after, html.ld-teclado .ld-sq:focus::after { opacity: 1; transform: scale(1); }
+
+/* nome e jornadas: um quadro de texto no meio da página */
+.ld-titulo__painel { display: flex; flex-direction: column; gap: 12px; margin: auto 0; }
+.ld-balao {
+  align-self: flex-start; margin: 0; padding: 0 8px;
+  border: 22px solid transparent; border-image: url('../assets/ui/balao-fala.webp') 110 fill / 22px stretch;
+  color: var(--lk-tinta); font: 800 1.1rem/1.1 var(--lk-letra); text-transform: uppercase;
+}
+.ld-titulo__campo {
+  min-height: 56px; padding: 0 4px;
+  border: 14px solid transparent; border-image: url('../assets/ui/botao-escuro.webp') 30 fill / 14px stretch;
+  background: none; color: #fff; font: 800 1.3rem var(--lk-letra); outline: none;
+}
+.ld-titulo__campo:focus { border-image-source: url('../assets/ui/botao-foco.webp'); border-image-slice: 64 fill; }
+.ld-titulo__lista { display: flex; flex-direction: column; gap: 10px; max-height: 50vh; overflow-y: auto; overscroll-behavior: contain; padding: 4px; }
+.ld-titulo__vazio { margin: 0; color: #cfe9f2; font: 800 1rem var(--lk-letra); }
+.ld-jornada { display: flex; align-items: center; gap: 8px; }
+.ld-jornada__abrir { flex-direction: column; gap: 2px; text-transform: none; }
+.ld-jornada__nome { font: 800 1.15rem var(--lk-letra); }
+.ld-jornada small { font: 800 .78rem var(--lk-letra); opacity: .8; }
+.ld-jornada__apagar {
+  width: 46px; height: 46px; flex: none; padding: 0; cursor: pointer; border: 0;
+  background: url('../assets/ui/ico-botao.webp') center / contain no-repeat; color: #ff6b8a; font: 800 1.1rem var(--lk-letra);
+}
+@media (prefers-reduced-motion: reduce) { .ld-capa__balao { animation: none; } }

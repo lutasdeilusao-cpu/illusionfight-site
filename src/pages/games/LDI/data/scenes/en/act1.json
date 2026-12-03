@@ -149,7 +149,7 @@
         "label": "Follow the trail",
         "veia": 3,
         "decisao": true,
-        "next_scene": "1.3"
+        "next_scene": "1.faro.1"
       },
       {
         "id": "D",
