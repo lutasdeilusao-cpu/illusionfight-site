@@ -1,17 +1,35 @@
-/* Seguir o rastro (Rastro.jsx): pegadas e marcadores por cima do mapa. */
-.ldj-rastro__pe, .ldj-rastro__trilha img { position: absolute; width: 4.6%; min-width: 34px; pointer-events: none; }
-.ldj-rastro__pe { transform-origin: center; }
-.ldj-rastro__pe.is-andado { opacity: .9; filter: drop-shadow(0 0 4px rgba(34, 227, 245, .8)); }
+/* Seguir o rastro (Rastro.jsx): pegadas, objetos no chão e entradas por cima do mapa. */
+.ldj-rastro__pe, .ldj-rastro__trilha img { position: absolute; width: 2.4%; min-width: 20px; pointer-events: none; }
+.ldj-rastro__pe { transform: translate(-50%, -50%) rotate(var(--ang)) translateX(-30%); }
+.ldj-rastro__pe.is-par { transform: translate(-50%, -50%) rotate(var(--ang)) translateX(30%) scaleX(-1); }
+.ldj-rastro__pe.is-andado { opacity: .55; }
 .ldj-rastro__trilha {
-  position: absolute; width: 6.5%; min-width: 48px; aspect-ratio: 1; padding: 0; border: 0; background: none; cursor: pointer;
+  position: absolute; width: 4.6%; min-width: 40px; aspect-ratio: 1; padding: 0; border: 0; background: none; cursor: pointer;
   transform: translate(-50%, -50%);
 }
-.ldj-rastro__trilha img { left: 50%; top: 50%; width: 80%; min-width: 0; margin: -40% 0 0 -40%; transition: transform .15s; }
+.ldj-rastro__trilha img { left: 50%; top: 50%; width: 70%; min-width: 0; transform: translate(-50%, -50%) rotate(var(--ang)) translateX(-22%); transition: opacity .6s, filter .6s; }
+.ldj-rastro__trilha.is-par img { transform: translate(-50%, -50%) rotate(var(--ang)) translateX(22%) scaleX(-1); }
+/* secou: vira marca apagada (ainda dá pra seguir, mas já não diz nada) */
+.ldj-rastro__trilha.is-seca img { opacity: .14; filter: grayscale(1) brightness(.6); }
 @media (hover: hover) { .ldj-rastro__trilha:hover img { filter: drop-shadow(0 0 6px var(--lk-ambar)); } }
-.ldj-rastro__trilha:focus-visible img, html.ld-teclado .ldj-rastro__trilha:focus img { filter: drop-shadow(0 0 6px var(--lk-ambar)) drop-shadow(0 0 12px var(--lk-ambar)); }
 .ldj-rastro__trilha:focus { outline: none; }
-.ldj-rastro__aqui, .ldj-rastro__destino { position: absolute; width: 7%; min-width: 46px; transform: translate(-50%, -50%); pointer-events: none; }
-.ldj-rastro__aqui { animation: ld-rastro-pulsa 1s ease-in-out infinite; }
-.ldj-rastro__destino { opacity: .55; filter: hue-rotate(140deg); }
+
+/* o que ficou no chão: pequeno, sem brilho — tem que reparar */
+.ldj-rastro__objeto { position: absolute; z-index: 2; width: 4.2%; min-width: 34px; aspect-ratio: 1; padding: 0; border: 0; background: none; cursor: zoom-in; transform: translate(-50%, -50%); }
+.ldj-rastro__objeto::before { content: ''; position: absolute; inset: -10px; }
+.ldj-rastro__objeto img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 2px 2px #000); pointer-events: none; }
+.ldj-rastro__objeto.is-visto img { filter: drop-shadow(0 0 5px var(--lk-ciano)); }
+
+/* entradas possíveis no fim: invisíveis até você tocar */
+.ldj-rastro__entrada { position: absolute; z-index: 2; aspect-ratio: 1; min-width: 40px; padding: 0; border: 0; background: none; cursor: zoom-in; transform: translate(-50%, -50%); border-radius: 50%; }
+.ldj-rastro__entrada.is-tentada { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .18); }
+.ldj-rastro__entrada.is-acesa { box-shadow: 0 0 24px 8px var(--lk-ambar), inset 0 0 18px var(--lk-ambar); animation: ld-rastro-pulsa 1s ease-in-out infinite; }
+.ldj-rastro__entrada img { width: 100%; pointer-events: none; }
+
+.ldj-rastro__aqui { position: absolute; z-index: 3; width: 5%; min-width: 40px; transform: translate(-50%, -50%); pointer-events: none; animation: ld-rastro-pulsa 1s ease-in-out infinite; }
 @keyframes ld-rastro-pulsa { 50% { transform: translate(-50%, -50%) scale(1.15); } }
-@media (prefers-reduced-motion: reduce) { .ldj-rastro__aqui { animation: none; } }
+
+/* barra da secagem: a água indo embora */
+.ldj-rastro__seca { height: 8px; margin: 0 4px; border-radius: 4px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+.ldj-rastro__seca i { display: block; height: 100%; width: calc(var(--v) * 100%); background: var(--lk-ciano); transition: width .12s linear; }
+@media (prefers-reduced-motion: reduce) { .ldj-rastro__aqui, .ldj-rastro__entrada.is-acesa { animation: none; } }

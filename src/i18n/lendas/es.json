@@ -824,16 +824,90 @@
           "continuar": "Continuar",
           "beco": {
             "titulo": "El Rastro Mojado",
-            "intro": "Solo un rastro tiene huellas mojadas. Las secas son de otra gente. Toca el rastro correcto en cada cruce.",
-            "achou": "Las huellas mojadas terminan en una puerta iluminada. Aquí fue donde entró.",
+            "intro": "Salió con café en la mano, zapatillas empapadas de agua de afuera y el cordón del gafete de la Arena Este. Las huellas son todas iguales: fíjate en lo que quedó en el suelo de cada salida. Rápido, el agua se seca.",
+            "procure": "Las huellas terminan aquí. Entró por algún lado. Toca lo que pueda ser una entrada.",
+            "chegou": "Fin de las huellas.",
+            "achou": "La puertita de servicio se enciende bajo tu mano. Por aquí entró.",
+            "pista": {
+              "cafe": {
+                "nome": "Vaso de café derramado",
+                "texto": "Todavía humea. Tenía café en la mano cuando salió."
+              },
+              "agua": {
+                "nome": "Charco de agua limpia",
+                "texto": "Agua de lluvia. En el LDI no llueve: vino de afuera, en las zapatillas de alguien."
+              },
+              "cordao": {
+                "nome": "Pedazo de cordón",
+                "texto": "Morado y cian. Cordón de gafete de la Arena Este."
+              },
+              "meia": {
+                "nome": "Marca de media mojada",
+                "texto": "La zapatilla se empapó tanto que la media marcó el suelo."
+              },
+              "tampa": {
+                "nome": "Tapa de vaso de café",
+                "texto": "Se cayó caminando. Café para llevar."
+              },
+              "gotas": {
+                "nome": "Gotas en la piedra",
+                "texto": "Una fila de gotas, cayendo de alguien empapado."
+              },
+              "lata": {
+                "nome": "Lata de energizante aplastada",
+                "texto": "La gente de rango alto toma esto por litro. No es su caso."
+              },
+              "chiclete": {
+                "nome": "Envoltorio de chicle",
+                "texto": "Chicle de menta. Cualquiera."
+              },
+              "guarda": {
+                "nome": "Paraguas seco",
+                "texto": "Seco. Quien caminó por aquí no se mojó nada."
+              },
+              "sacola": {
+                "nome": "Bolsa de la feria",
+                "texto": "Naranjas y verduras. Alguien volviendo de la feria, sin prisa."
+              },
+              "bituca": {
+                "nome": "Colilla de cigarro",
+                "texto": "Todavía encendida. Él no fuma: en el cubo no había cenicero."
+              },
+              "embrulho": {
+                "nome": "Papel de empanada",
+                "texto": "Grasa fresca. Alguien comiendo, no huyendo."
+              }
+            },
             "beco": {
-              "b1": "Callejón sin salida. Huella seca: era un repartidor.",
-              "b2": "Da a un muro. Estas huellas son de ayer.",
-              "b3": "Vuelve a la plaza. Rastro de turista.",
-              "b4": "Escalera de servicio cerrada. No fue por aquí.",
-              "b5": "Un basurero y nada más. Huellas de gato, incluso."
+              "b1": "Da contra un muro. Quien pasó saltó, y él no saltaría con café en la mano.",
+              "b2": "Callejón sin salida. Era un repartidor.",
+              "b3": "Vuelve a la feria. Rastro de alguien de compras.",
+              "b4": "Escalera cerrada. No fue por aquí.",
+              "b5": "Un basurero y un gato. El gato te mira con desprecio.",
+              "b6": "Otra vez la plaza. Caminaste en círculo.",
+              "b7": "Un portón de garaje cerrado hace años.",
+              "b8": "Una escalinata hacia arriba. Seca de punta a punta.",
+              "b9": "Da a un patio cerrado. Todo seco, nadie pasó mojado por aquí."
+            },
+            "entrada": {
+              "alcapao": "Trampilla de sótano. Cerrada por fuera, con polvo encima.",
+              "escada": "Escalera de incendios. Óxido intacto: nadie subió.",
+              "aco": "Puerta de acero enrollable. Candado viejo, sin marcas de mano.",
+              "bueiro": "Tapa de alcantarilla. Demasiado pesada para quien lleva café.",
+              "janela": "Ventana del sótano. Telaraña entera."
+            },
+            "entrada_nome": {
+              "alcapao": "Trampilla",
+              "escada": "Escalera de incendios",
+              "aco": "Puerta de acero",
+              "bueiro": "Alcantarilla",
+              "servico": "Puerta de servicio",
+              "janela": "Ventana del sótano"
             }
-          }
+          },
+          "secou": "La pista se secó. Ahora es a ojo.",
+          "anotar": "Anotar",
+          "tentar": "Empezar de nuevo"
         },
         "diferencas": {
           "rotulo": "Olfato · Diferencias",

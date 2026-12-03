@@ -1,27 +1,67 @@
-// Casos do Seguir o rastro. Nós em % do mapa (x da largura, y da altura);
-// trilhas ligam dois nós; só as `certa` têm pegada molhada. Os becos (b1…)
-// são finais sem saída (texto em games.ldi.jogos.rastro.<caso>.beco.<id>).
-import mapaBeco from './arte/beco-mapa.webp'
-import molhada from './arte/molhada.webp'
-import seca from './arte/seca.webp'
+// Casos do Seguir o rastro. Nós em % do mapa (x da largura, y da altura),
+// sempre em cima das ruas desenhadas. Cada trilha liga dois nós e leva a
+// `pista` (o que ficou no chão perto daquela saída): na certa, algo do
+// suspeito; nas erradas, coisa de outra gente. Os becos (b1…) são finais sem
+// saída (texto em games.ldi.jogos.rastro.<caso>.beco.<id>). No destino não tem
+// marca: `entradas` são os lugares por onde ele PODERIA ter entrado (só uma
+// `certa`), tocados no escuro até a certa acender.
+import mapa from './arte/bairro-mapa.webp'
+import pe from './arte/molhada.webp'
 import marcador from './arte/marcador.webp'
+import cafe from './arte/pista-cafe.webp'
+import agua from './arte/pista-agua.webp'
+import cordao from './arte/pista-cordao.webp'
+import meia from './arte/pista-meia.webp'
+import tampa from './arte/pista-tampa.webp'
+import gotas from './arte/pista-gotas.webp'
+import lata from './arte/pista-lata.webp'
+import chiclete from './arte/pista-chiclete.webp'
+import guarda from './arte/pista-guarda.webp'
+import sacola from './arte/pista-sacola.webp'
+import bituca from './arte/pista-bituca.webp'
+import embrulho from './arte/pista-embrulho.webp'
+
+const P = (id, arte) => ({ id, arte })
 
 export const RASTROS = {
+  // 1.faro.1: o dono do cubo 47 fugindo pelo bairro (mapa 3:1, becos pra todo lado)
   beco: {
-    mapa: mapaBeco, molhada, seca, marcador,
-    proporcao: 1774 / 887,
+    mapa, pe, marcador,
+    proporcao: 2172 / 724,
     inicio: 'p', destino: 'd',
     nos: [
-      { id: 'p', x: 11, y: 50 }, { id: 'j1', x: 51, y: 51 }, { id: 'j2', x: 61, y: 63 }, { id: 'j3', x: 83, y: 53 }, { id: 'd', x: 94, y: 43 },
-      { id: 'b1', x: 55, y: 9 }, { id: 'b2', x: 33, y: 23 }, { id: 'b3', x: 12, y: 80 }, { id: 'b4', x: 63, y: 92 }, { id: 'b5', x: 98, y: 63 },
+      { id: 'p', x: 11, y: 46 }, { id: 'j1', x: 26, y: 48 }, { id: 'j2', x: 36, y: 53 }, { id: 'j3', x: 45.5, y: 57 },
+      { id: 'j4', x: 45, y: 34 }, { id: 'j5', x: 58, y: 32 }, { id: 'j6', x: 70, y: 36 }, { id: 'j7', x: 71, y: 60 }, { id: 'd', x: 77, y: 61 },
+      { id: 'b1', x: 48.5, y: 86 }, { id: 'b2', x: 10, y: 84 }, { id: 'b3', x: 57, y: 61 }, { id: 'b4', x: 4.5, y: 14 }, { id: 'b5', x: 55.5, y: 8 },
+      { id: 'b6', x: 37, y: 21 }, { id: 'b7', x: 35, y: 71 }, { id: 'b8', x: 27.5, y: 20 }, { id: 'b9', x: 87, y: 35 },
     ],
     trilhas: [
-      { de: 'p', para: 'j1', certa: true }, { de: 'p', para: 'b3' },
-      { de: 'j1', para: 'j2', certa: true }, { de: 'j1', para: 'b1' }, { de: 'j1', para: 'b2' },
-      { de: 'j2', para: 'j3', certa: true }, { de: 'j2', para: 'b4' },
-      { de: 'j3', para: 'd', certa: true }, { de: 'j3', para: 'b5' },
+      { de: 'p', para: 'j1', certa: true, pista: P('cafe', cafe) },
+      { de: 'p', para: 'b4', pista: P('guarda', guarda) },
+      { de: 'p', para: 'b2', pista: P('sacola', sacola) },
+      { de: 'j1', para: 'j2', certa: true, pista: P('agua', agua) },
+      { de: 'j1', para: 'b8', pista: P('bituca', bituca) },
+      { de: 'j2', para: 'j3', certa: true, pista: P('cordao', cordao) },
+      { de: 'j2', para: 'b7', pista: P('lata', lata) },
+      { de: 'j3', para: 'j4', certa: true, pista: P('tampa', tampa) },
+      { de: 'j3', para: 'b3', pista: P('sacola', sacola) },
+      { de: 'j3', para: 'b1', pista: P('embrulho', embrulho) },
+      { de: 'j4', para: 'j5', certa: true, pista: P('gotas', gotas) },
+      { de: 'j4', para: 'b6', pista: P('chiclete', chiclete) },
+      { de: 'j5', para: 'j6', certa: true, pista: P('meia', meia) },
+      { de: 'j5', para: 'b5', pista: P('guarda', guarda) },
+      { de: 'j6', para: 'j7', certa: true, pista: P('agua', agua) },
+      { de: 'j6', para: 'b9', pista: P('bituca', bituca) },
+      { de: 'j7', para: 'd', certa: true, pista: P('cafe', cafe) },
     ],
-    erros: 2,
+    entradas: [
+      { id: 'servico', x: 78.5, y: 53, w: 3, certa: true },
+      { id: 'janela', x: 80.5, y: 83.5, w: 3.5 },
+      { id: 'bueiro', x: 69.5, y: 34, w: 3 },
+      { id: 'aco', x: 88, y: 28, w: 3 },
+    ],
+    frio: 3, // erros (trilha errada ou trilha que secou) até o rastro esfriar
+    seca: 14, // segundos até as pegadas de um cruzamento secarem
     flags: ['FARO_ACHOU_PORTA'],
   },
 }

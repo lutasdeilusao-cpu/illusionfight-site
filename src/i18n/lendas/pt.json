@@ -824,16 +824,90 @@
           "continuar": "Continuar",
           "beco": {
             "titulo": "O Rastro Molhado",
-            "intro": "Só uma trilha tem pegada molhada. As secas são de outra gente. Toque na trilha certa em cada cruzamento.",
-            "achou": "As pegadas molhadas terminam numa porta acesa. Foi aqui que ele entrou.",
+            "intro": "Ele saiu com café na mão, tênis encharcado de água de fora e o cordão do crachá da Arena Leste. As pegadas são todas iguais: repare no que ficou no chão de cada saída. Rápido, a água seca.",
+            "procure": "As pegadas acabam aqui. Ele entrou em algum lugar. Toque no que pode ser entrada.",
+            "chegou": "Fim das pegadas.",
+            "achou": "A portinha de serviço acende debaixo da sua mão. Foi por aqui que ele entrou.",
+            "pista": {
+              "cafe": {
+                "nome": "Copo de café derramado",
+                "texto": "Ainda solta fumaça. Ele estava com café na mão quando saiu."
+              },
+              "agua": {
+                "nome": "Poça de água limpa",
+                "texto": "Água de chuva. No LDI não chove: veio de fora, no tênis de alguém."
+              },
+              "cordao": {
+                "nome": "Pedaço de cordão",
+                "texto": "Roxo e ciano. Cordão de crachá da Arena Leste."
+              },
+              "meia": {
+                "nome": "Marca de meia molhada",
+                "texto": "O tênis encharcou tanto que a meia marcou o chão."
+              },
+              "tampa": {
+                "nome": "Tampa de copo de café",
+                "texto": "Caiu andando. Café pra viagem."
+              },
+              "gotas": {
+                "nome": "Gotas na pedra",
+                "texto": "Uma fila de gotas, pingando de alguém encharcado."
+              },
+              "lata": {
+                "nome": "Lata de energético amassada",
+                "texto": "Gente de rank alto bebe isso em litro. Não é o caso dele."
+              },
+              "chiclete": {
+                "nome": "Papel de chiclete",
+                "texto": "Chiclete de menta. Qualquer um."
+              },
+              "guarda": {
+                "nome": "Guarda-chuva seco",
+                "texto": "Seco. Quem andou por aqui não tomou chuva nenhuma."
+              },
+              "sacola": {
+                "nome": "Sacola da feira",
+                "texto": "Laranja e verdura. Alguém voltando da feira, sem pressa."
+              },
+              "bituca": {
+                "nome": "Bituca de cigarro",
+                "texto": "Ainda acesa. Ele não fuma: no cubo não tinha cinzeiro."
+              },
+              "embrulho": {
+                "nome": "Papel de pastel",
+                "texto": "Gordura fresca. Alguém comendo, não fugindo."
+              }
+            },
             "beco": {
-              "b1": "Beco sem saída. Pegada seca: era um entregador.",
-              "b2": "Dá num muro. Essas pegadas são de ontem.",
-              "b3": "Volta pra praça. Rastro de turista.",
-              "b4": "Escada de serviço trancada. Não foi por aqui.",
-              "b5": "Lixeira e mais nada. Pegada de gato, inclusive."
+              "b1": "Dá num muro. Quem passou aqui pulou, e ele não pularia de café na mão.",
+              "b2": "Beco sem saída. Era um entregador.",
+              "b3": "Volta pra feira. Rastro de quem foi comprar.",
+              "b4": "Escada trancada. Não foi por aqui.",
+              "b5": "Lixeira e um gato. O gato te olha com desprezo.",
+              "b6": "Dá na praça de novo. Você andou em círculo.",
+              "b7": "Um portão de garagem fechado há anos.",
+              "b8": "Uma escadaria pra cima. Seca de ponta a ponta.",
+              "b9": "Dá num pátio fechado. Tudo seco, ninguém passou molhado aqui."
+            },
+            "entrada": {
+              "alcapao": "Alçapão de porão. Trancado por fora, com poeira em cima.",
+              "escada": "Escada de incêndio. Ferrugem intacta: ninguém subiu.",
+              "aco": "Porta de aço de enrolar. Cadeado velho, sem marca de mão.",
+              "bueiro": "Tampa de bueiro. Pesada demais pra quem está com café na mão.",
+              "janela": "Janela do subsolo. Teia de aranha inteira."
+            },
+            "entrada_nome": {
+              "alcapao": "Alçapão",
+              "escada": "Escada de incêndio",
+              "aco": "Porta de aço",
+              "bueiro": "Bueiro",
+              "servico": "Porta de serviço",
+              "janela": "Janela do subsolo"
             }
-          }
+          },
+          "secou": "A trilha secou. Agora é no olho.",
+          "anotar": "Anotar",
+          "tentar": "Começar de novo"
         },
         "diferencas": {
           "rotulo": "Faro · Diferenças",

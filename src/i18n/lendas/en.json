@@ -824,16 +824,90 @@
           "continuar": "Continue",
           "beco": {
             "titulo": "The Wet Trail",
-            "intro": "Only one trail has wet footprints. The dry ones belong to other people. Tap the right trail at each junction.",
-            "achou": "The wet footprints end at a lit door. This is where he went in.",
+            "intro": "He left with coffee in hand, sneakers soaked with water from outside and the East Arena badge lanyard. The footprints are all the same: notice what was left on the ground at each exit. Hurry, the water dries.",
+            "procure": "The footprints end here. He went in somewhere. Tap whatever could be a way in.",
+            "chegou": "End of the footprints.",
+            "achou": "The little service door lights up under your hand. This is where he went in.",
+            "pista": {
+              "cafe": {
+                "nome": "Spilled coffee cup",
+                "texto": "Still steaming. He had coffee in hand when he left."
+              },
+              "agua": {
+                "nome": "Puddle of clean water",
+                "texto": "Rain water. It doesn't rain in the LDI: it came from outside, on someone's sneakers."
+              },
+              "cordao": {
+                "nome": "Piece of cord",
+                "texto": "Purple and cyan. An East Arena badge lanyard."
+              },
+              "meia": {
+                "nome": "Wet sock mark",
+                "texto": "The sneaker soaked so much the sock marked the ground."
+              },
+              "tampa": {
+                "nome": "Coffee cup lid",
+                "texto": "Dropped while walking. Coffee to go."
+              },
+              "gotas": {
+                "nome": "Drops on the stone",
+                "texto": "A line of drops, dripping from someone soaked."
+              },
+              "lata": {
+                "nome": "Crushed energy can",
+                "texto": "High-rank people drink this by the liter. Not him."
+              },
+              "chiclete": {
+                "nome": "Gum wrapper",
+                "texto": "Mint gum. Anyone."
+              },
+              "guarda": {
+                "nome": "Dry umbrella",
+                "texto": "Dry. Whoever walked here didn't get any rain."
+              },
+              "sacola": {
+                "nome": "Market bag",
+                "texto": "Oranges and greens. Someone coming back from the market, in no hurry."
+              },
+              "bituca": {
+                "nome": "Cigarette butt",
+                "texto": "Still lit. He doesn't smoke: there was no ashtray in the cube."
+              },
+              "embrulho": {
+                "nome": "Pastel wrapper",
+                "texto": "Fresh grease. Someone eating, not running."
+              }
+            },
             "beco": {
-              "b1": "Dead end. Dry prints: a delivery guy.",
-              "b2": "It hits a wall. These prints are from yesterday.",
-              "b3": "Back to the square. Tourist trail.",
-              "b4": "Locked service stairs. Not this way.",
-              "b5": "A dumpster and nothing else. Cat prints, too."
+              "b1": "It hits a wall. Whoever came here jumped, and he wouldn't jump with coffee in hand.",
+              "b2": "Dead end. It was a delivery guy.",
+              "b3": "Back to the market. The trail of someone shopping.",
+              "b4": "Locked stairs. Not this way.",
+              "b5": "A dumpster and a cat. The cat looks at you with contempt.",
+              "b6": "Back at the plaza. You walked in a circle.",
+              "b7": "A garage gate shut for years.",
+              "b8": "A stairway going up. Dry from end to end.",
+              "b9": "It ends in a closed courtyard. All dry, nobody wet came through here."
+            },
+            "entrada": {
+              "alcapao": "Cellar hatch. Locked from outside, dust on top.",
+              "escada": "Fire escape. Untouched rust: nobody climbed.",
+              "aco": "Rolling steel door. Old padlock, no hand marks.",
+              "bueiro": "Manhole cover. Too heavy for someone holding coffee.",
+              "janela": "Basement window. Spider web intact."
+            },
+            "entrada_nome": {
+              "alcapao": "Hatch",
+              "escada": "Fire escape",
+              "aco": "Steel door",
+              "bueiro": "Manhole",
+              "servico": "Service door",
+              "janela": "Basement window"
             }
-          }
+          },
+          "secou": "The trail dried. Now it's by eye.",
+          "anotar": "Note it",
+          "tentar": "Start over"
         },
         "diferencas": {
           "rotulo": "Nose · Differences",
