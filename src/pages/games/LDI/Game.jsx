@@ -50,6 +50,7 @@ export default function Game() {
   const { registrarEvento } = useEventos()
   const { save, cena, escolhas, aprendeu, iniciar, escolher, limparAprendeu, mudarBolso, ganhar } = useLendasStore()
   const [pronto, setPronto] = useState(false)
+  const [segundos, setSegundos] = useState(null)
   const [diario, setDiario] = useState(false)
   const [menu, setMenu] = useState(false) // menu de pausa (☰)
   const [jogo, setJogo] = useState(null) // escolha com `jogo` (jogos/ do Lendas)
@@ -236,6 +237,9 @@ export default function Game() {
       {/* Rodapé de navegação: sempre à vista; some só em cena especial (capítulo, VS, luta, jogo) */}
       {!(luta || jogo || capitulo) && (
         <nav className="ld-rodape" aria-label={t('games.ldi.pausa.titulo')}>
+          {segundos !== null && !diario && !menu && !opcoes && (
+            <span className="ld-rodape__contagem" aria-hidden="true">{segundos}</span>
+          )}
           <button type="button" className="ld-rodape__btn" data-qa="diario" onClick={() => setDiario(true)}>
             <img src={icoDiario} alt="" /><span>{t('games.ldi.jogo.diario')}</span>
           </button>
@@ -260,7 +264,7 @@ export default function Game() {
           ? <p className="ld-cena__luta"><span>{t('games.ldi.jogo.luta')}</span>{cena.luta}</p>
           : <p className="ld-rotulo">{cena.capitulo || t('games.ldi.jogo.ato', { n: romano(save.ato) })}</p>}
         <h1 className={`ld-cena__titulo${cena.destaque ? ' is-destaque' : ''}`}>{cena.title}</h1>
-        <Narrativa cenaId={cena.id} tempo={tempoQuadro * 1000} pausado={Boolean(luta || capitulo || jogo || menu || opcoes)} linhas={cena.text} veia={save.veia} habilidades={save.habilidades} nome={save.nome} flags={save.flags} onPronto={onPronto} />
+        <Narrativa cenaId={cena.id} tempo={tempoQuadro * 1000} pausado={Boolean(luta || capitulo || jogo || menu || opcoes)} linhas={cena.text} veia={save.veia} habilidades={save.habilidades} nome={save.nome} flags={save.flags} onPronto={onPronto} onContagem={setSegundos} />
         {pronto
           ? <button type="button" className="lk-botao lk-botao--principal ld-abrir-escolha" onClick={() => setEscolhaAberta(true)}>{t('games.ldi.jogo.abrir_escolha')}</button>
           : <p className="ld-cena__toque">{t('games.ldi.jogo.continuar')}</p>}
