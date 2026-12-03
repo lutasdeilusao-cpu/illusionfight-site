@@ -1,0 +1,81 @@
+# QA de caos — LDI Gangues
+
+O bot joga Pista → Feira → Baixada do zero, em 15% dos ciclos faz algo inesperado (F5, sem internet, teclado amassado, cliques/mouse aleatórios, redimensionar, aba no fundo, voltar do navegador) e confere o save depois de cada ação. Ferramentas: `bot-gangues/caos.mjs`, `bot-gangues/tres_caos.sh`. Métricas: `bot-gangues/out/BALANCEAMENTO_MEDIDO.md`.
+
+## Rodada 1 (02–03/12/2026, XP antigo) — os 3 mundos vencidos
+
+| Mundo | Tempo ativo | Lutas | Rinha | Lutas de Rinha por nível | Resultado |
+|---|---|---|---|---|---|
+| Pista | ~460 min | 972 | 721 (AP 3 por lutador) | 11 → 40 subindo | Carvão vencido; Clube vencido (dívida 24.400 → 0) |
+| Feira | ~47 min | 34 | 3 | — | Cobrador vencido |
+| Baixada | ~120 min | 199 | 190 (52% de derrota, −31 de grana por luta) | ~30 | Fura-Bucho vencido |
+
+Métricas arquivadas em `bot-gangues/out/metricas_rodada_0303_xp_antigo/`.
+
+### Bugs do jogo achados e corrigidos (todos no ar)
+
+| Versão | Bug | Correção |
+|---|---|---|
+| 10.484.3 | Vitória sobre o chefe gravava com 0,8 s de atraso: fechar o app logo depois perdia o chefe (a Feira ficava trancada) | Chefe e domínio do bairro gravam na hora; gravação pendente sai com `keepalive` ao fechar/esconder a aba |
+| 10.484.4 | Com ação contínua (farm, luta) o save **nunca** gravava; voltar do navegador perdia o progresso | Espera máxima de 2 s entre ações; grava ao sair do jogo pela navegação do site |
+| 10.484.5 | Clube da Luta sorteava o inimigo dentro do `find` → bando com lutador faltando ou vazio → tela "Nenhuma quebrada selecionada" sem saída | Sorteio 1 vez por lutador; se não montar, volta pro bairro. O Clube estava **mais fácil** do que o desenhado |
+| 10.484.6 | Revanche contra o chefe com o bairro não dominado no save deixava o próximo mundo trancado pra sempre | Qualquer vitória sobre o chefe garante o domínio |
+
+### Balanceamento aplicado (10.485.0)
+
+**XP pela curva do nível** (PROPOSTA_REBALANCEAMENTO.md §3) no lugar do XP fixo por inimigo:
+
+| Situação | Lutas por nível antes | Agora |
+|---|---|---|
+| Pista nível 10, Rinha | 22 | 11 |
+| Pista nível 10, luta justa | 11 | 5,5 |
+| Feira nível 28, 2 inimigos um pouco mais fracos | 48 | 8,7 |
+| Baixada nível 40, Rinha | 82 | 11 |
+| Baixada nível 40, história (mais forte) | 13,7 | 4 |
+
+Mantido de propósito: a espiral de dívida do agiota e o "ajeite" (design: uma vitória no Clube quita tudo).
+
+### Coisas de outra sessão que o QA esbarrou (não estão no ar)
+
+- **LDI Controller** (botão "Celular como controle"): o `Tab` da luta cai nele e o `Enter` abre o QR no meio da briga; a janela não tem `role="dialog"` nem fecha com `Esc`. O bot fecha sozinho; vale corrigir no componente.
+
+## Rodada 2 (03/12/2026, XP novo) — os 3 mundos vencidos
+
+| Mundo | Rodada 1 (XP antigo) | Rodada 2 (XP novo) | Meta |
+|---|---|---|---|
+| Pista | ~460 min · 972 lutas · Rinha 11→40 lutas/nível | **58 min** · 230 lutas · Rinha ~10 lutas/nível | 60–90 min ✅ |
+| Feira | ~47 min | **46 min** | 90–150 ✅ (rápida) |
+| Baixada | ~120 min | 288 min de jogo ativo (último trecho, já corrigido: 159 min) | 90–150 ⚠️ |
+
+A Baixada ficou longa por defeitos que esta rodada achou e corrigiu no meio (a rodada 3 mede limpo):
+
+| Versão | O que estava errado | Correção |
+|---|---|---|
+| 10.486.3 | Com o XP novo a tropa chega da Feira no nível ~31, o 1º folgado pede 34 e a Rinha do Trilho só abria depois dele → sem farm no bairro (o bot ficou em laço) | Rinha do Trilho aberta desde a chegada |
+| 10.486.5 | Tropa toda caída: a birosca oferecia o "Descansar" comum, que cobrava e não curava ninguém | Só aparece com alguém de pé |
+| 10.486.7 | Recruta vinha no nível do bairro "atual" (recrutar na Pista depois da Feira dava um lutador fraco) e dava pra seguir sem recrutar | Nível **fixo** pelo mundo que abriu a vaga (Pista 21, Feira 26, Baixada 38…) e o jogo não entra em bairro com vaga aberta |
+| bot | O bot não achava o botão novo de recrutar: jogou tudo com **2 lutadores** em vez de 4 (Rinha da Baixada com 64% de derrota) | Recruta pelo `.gang-roster-carousel__recrutar`; com 4: 70% de vitória |
+| bot | Com dívida ia pro Clube com a tropa caída | Cura antes; perdeu, farma 1 nível e volta (dívida grande é design) |
+
+Métricas arquivadas em `bot-gangues/out/metricas_rodada_0303_xp_novo/`.
+
+## Rodada 3 (03/12/2026 15:52 → 18:45, tudo junto: XP novo + recrutamento + correções) — os 3 mundos vencidos
+
+| Mundo | Rodada 2 | Rodada 3 | Lutas | Derrotas | Nível | Meta |
+|---|---|---|---|---|---|---|
+| Pista | 58 min | **63 min** | 224 | 0 | 1 → 24 | 60–90 ✅ |
+| Feira | 46 min | **45 min** | 57 | 9 | 24 → 35 | 90–150 (rápida) |
+| Baixada | 288 min | **65 min** | 84 | 11 | 34 → 45 | 90–150 (rápida) |
+
+- **3 mundos em ~2h55** de jogo do zero, com caos (F5, sem internet, cliques aleatórios…) em 15% dos ciclos e nenhum progresso perdido.
+- **Recrutamento obrigatório funcionou:** a tropa foi 2 → 3 (pós-Carvão) → 4 (pós-Cobrador); o jogo não deixou seguir com vaga aberta.
+- **Rinha ~10 lutas por nível** em todos os mundos (a curva da Pista ficou lisa de 1 a 24).
+- A Baixada caiu de 288 → 65 min com a Rinha do Trilho aberta, o Descansar corrigido e a tropa completa.
+- Feira e Baixada ficaram abaixo da meta, mas o Isaias aprovou o ritmo dos 3 primeiros mundos (03/12): não mexer agora.
+- Os avisos de "bug" desta rodada (10/74/49) são quase todos do próprio caos (tela sem saída momentânea depois de F5/sem internet, recuperada sozinho); nenhum perdeu save.
+
+Métricas arquivadas em `bot-gangues/out/metricas_rodada_0303_r3_completa/`.
+
+## Vila (mundo 4) — próximo
+
+Preparado: o bot conhece a Vila (ordem dos andares, níveis, escolhas, descanso, loja, ferreiro); a **Rinha da Laje** abre desde a chegada (mesmo problema que travou a Baixada). Teste continuando do save pós-Baixada (`CONTINUAR=1 MUNDOS=vila`).

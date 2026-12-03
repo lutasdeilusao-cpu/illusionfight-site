@@ -8,7 +8,7 @@ OUT=bot-gangues/out; R=$OUT/QA_CAOS.md; SLOT="${SLOT:-Bonde Caos}"; CAOS="${CAOS
 [ -z "$CONTINUAR" ] && node bot-gangues/resetar-save.cjs
 mkdir -p $OUT/metricas_antigas; mv -n $OUT/metricas_*.jsonl $OUT/metricas_antigas/ 2>/dev/null
 [ -z "$CONTINUAR" ] && echo "# QA de caos — 3 mundos do zero — $SLOT, CAOS=$CAOS ($(date '+%d/%m %H:%M'))" > $R
-for M in pista feira baixada; do
+for M in ${MUNDOS:-pista feira baixada vila}; do
   for t in 1 2 3; do
     ini=$(date +%s)
     CAOS=$CAOS SLOT="$SLOT" MUNDO=$M HEADLESS=1 ESPERA=500 FIM=1000 LIMITE=28800000 node bot-gangues/bot.mjs > $OUT/caos_$M.txt 2>&1
