@@ -5,6 +5,7 @@ html:has(.watch-page) {
 }
 
 body:has(.watch-page) { overflow-x: clip; }
+body:has(.watch-page) .scroll-top-btn { display: none; }
 
 .watch-page {
   position: relative;
@@ -139,21 +140,7 @@ body:has(.watch-page) { overflow-x: clip; }
 .watch-video__tela > button:hover .watch-video__play { background: #00637a; }
 .watch-video__tela > button:focus-visible { outline: 3px solid var(--accent-teal); outline-offset: -3px; }
 
-.watch-video__info { flex: 1; display: grid; align-content: space-between; gap: .55rem; padding: .85rem 1rem; }
-.watch-video__info h2 { margin: 0; font: 700 1.15rem/1.2 var(--font-body); color: var(--text-primary); }
-
-.watch-video__acoes { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem .8rem; }
-.watch-video__acoes :is(a, button) {
-  color: var(--text-secondary);
-  font: 600 .82rem/1.4 var(--font-body);
-  background: transparent;
-  border: 0;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  cursor: pointer;
-}
-.watch-video__acoes :is(a, button):hover { color: var(--text-primary); }
+.watch-video > .ws-reacoes { padding: .5rem .6rem; }
 .watch-page__fim { display: flex; justify-content: center; margin-top: 1.7rem; scroll-snap-align: end; }
 html:has(.watch-page) .footer { scroll-snap-align: start; }
 
@@ -166,7 +153,7 @@ html:has(.watch-page) .footer { scroll-snap-align: start; }
   }
   .watch-page__layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(290px, calc((100svh - 215px) * .5625), 430px) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) clamp(290px, calc((100svh - 148px) * .5625), 430px) minmax(0, 1fr);
     gap: clamp(1.4rem, 4vw, 4rem);
     max-width: 1150px;
     align-items: start;

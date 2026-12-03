@@ -1,13 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { useLanguage } from '../../../context/LanguageContext'
-import { canal, chaveReacaoWatch, videos } from './watchVideos'
+import { chaveReacaoWatch, videos } from './watchVideos'
 import Reacoes from '../../../components/Reacoes/Reacoes'
 import WatchPlayer from './WatchPlayer'
 import './Watch.css'
 
 const POR_LOTE = 3
 const CHAVE_SOM = 'ldi-watch-som'
+
+// O foco por toque na barra fixa pode puxar o scroll snap de volta ao início.
+const manterEncaixe = event => event.preventDefault()
 
 function somDaSessao() {
   try { return sessionStorage.getItem(CHAVE_SOM) === '1' } catch { return false }
@@ -29,10 +32,8 @@ export default function Watch() {
   const focoAnterior = useRef(null)
   const mais = limite < videos.length
   const carregar = useCallback(() => setLimite(atual => Math.min(atual + POR_LOTE, videos.length)), [])
-  const escolhaNoFoco = escolha?.id === foco || !window.IntersectionObserver
-  const tocando = abaVisivel && (escolha && escolhaNoFoco
-    ? (escolha.tocar ? escolha.id : null)
-    : (auto ? foco : null))
+  const escolhaNoFoco = escolha && (escolha === foco || !window.IntersectionObserver)
+  const tocando = abaVisivel ? (escolhaNoFoco ? escolha : auto ? foco : null) : null
   const lembrarSom = useCallback(ativo => {
     setSom(ativo)
     try { sessionStorage.setItem(CHAVE_SOM, ativo ? '1' : '0') } catch { /* sem storage */ }
@@ -89,7 +90,7 @@ export default function Watch() {
       focoAnterior.current = id
       setFoco(id)
       if (anterior && anterior !== id) {
-        setEscolha(atual => atual?.id === anterior ? null : atual)
+        setEscolha(atual => atual === anterior ? null : atual)
       }
     }, { rootMargin: '-100px 0px -8px', threshold: [0, .5, .51, .65, .8, 1] })
     feed.current.querySelectorAll('[data-video]').forEach(tela => observador.observe(tela))
@@ -97,7 +98,7 @@ export default function Watch() {
   }, [limite])
 
   function assistir(event, id) {
-    setEscolha({ id, tocar: true })
+    setEscolha(id)
     if (window.IntersectionObserver && foco !== id) {
       event.currentTarget.closest('.watch-video').scrollIntoView({ block: 'start' })
     }
@@ -121,10 +122,10 @@ export default function Watch() {
             <p>{t('watch.description')}</p>
           </header>
           <div className="watch-page__controles">
-            <button type="button" className="watch-page__autoplay" aria-label={t('watch.autoplay')} aria-pressed={auto} onClick={mudarAutoplay}>
+            <button type="button" className="watch-page__autoplay" aria-label={t('watch.autoplay')} aria-pressed={auto} onPointerDown={manterEncaixe} onClick={mudarAutoplay}>
               <span className="watch-page__autoplay-luz" aria-hidden="true" /> Autoplay
             </button>
-            <button type="button" className="watch-page__som" aria-pressed={som} onClick={mudarSom}>
+            <button type="button" className="watch-page__som" aria-pressed={som} onPointerDown={manterEncaixe} onClick={mudarSom}>
               <span aria-hidden="true">{som ? '🔊' : '🔇'}</span> {t(som ? 'watch.mute' : 'watch.unmute')}
             </button>
           </div>
@@ -140,26 +141,17 @@ export default function Watch() {
                     <span className="watch-video__play" aria-hidden="true">▶</span>
                   </button>
                 </div>
-                <div className="watch-video__info">
-                  <h2 lang="pt-BR">{video.title}</h2>
-                  <div className="watch-video__acoes">
-                    <a href={video.youtube} target="_blank" rel="noopener noreferrer">{t('watch.youtube')} ↗</a>
-                    {tocando === video.id && (
-                      <button type="button" onClick={() => setEscolha({ id: video.id, tocar: false })}>{t('watch.close')}</button>
-                    )}
-                  </div>
-                  <Reacoes titulo={chaveReacaoWatch(video.id)} capitulo="video" idioma={locale} videoId={video.id} />
-                </div>
+                <Reacoes titulo={chaveReacaoWatch(video.id)} capitulo="video" idioma={locale} videoId={video.id} />
               </li>
             ))}
           </ul>
           {primeiro && <WatchPlayer inicial={primeiro} id={tocando} som={som} idioma={locale} feed={feed} player={player} onSom={lembrarSom} />}
 
-          <div className="watch-page__fim" ref={fim}>
-            {mais
-              ? <button type="button" className="if-btn if-btn--ghost" onClick={carregar}>{t('watch.more')}</button>
-              : <a className="if-btn if-btn--ghost" href={canal} target="_blank" rel="noopener noreferrer">{t('watch.channel')} ↗</a>}
-          </div>
+          {mais && (
+            <div className="watch-page__fim" ref={fim}>
+              <button type="button" className="if-btn if-btn--ghost" onClick={carregar}>{t('watch.more')}</button>
+            </div>
+          )}
         </div>
       </div>
     </div>

@@ -65,10 +65,12 @@ export default function Reacoes({ titulo, capitulo, idioma, isAdmin, onCompartil
   }
 
   return (
-    <section className={`ws-reacoes${videoId ? ' ws-reacoes--compactas' : ''}`} aria-labelledby={idTitulo}>
-      {videoId
-        ? <h3 id={idTitulo} className="ws-reacoes__titulo">{t('watch.reactions')}</h3>
-        : <h2 id={idTitulo} className="ws-reacoes__titulo">{t('webShard.reacoes.titulo')}</h2>}
+    <section
+      className={`ws-reacoes${videoId ? ' ws-reacoes--compactas' : ''}`}
+      aria-label={videoId ? t('watch.reactions') : undefined}
+      aria-labelledby={videoId ? undefined : idTitulo}
+    >
+      {!videoId && <h2 id={idTitulo} className="ws-reacoes__titulo">{t('webShard.reacoes.titulo')}</h2>}
       {!videoId && <p className="ws-reacoes__hint">
         {escolhida ? t('webShard.reacoes.obrigado') : t('webShard.reacoes.hint')}
       </p>}
