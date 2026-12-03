@@ -1,6 +1,6 @@
 /* Tela da história (Game.jsx) — tudo arte (assets/ui/): a barra de cima é a
    faixa desenhada, os botões são botões-ícone desenhados, a escolha é o último
-   quadro e cada opção é uma legenda. Mobile only, dark, tudo centralizado. */
+   quadro e cada opção é uma legenda. A leitura fica centralizada na moldura. */
 
 /* Barra de cima: faixa desenhada; botões-ícone com o ícone dentro */
 .ld-barra {
@@ -95,3 +95,7 @@ html.ld-teclado .ld-escolha-overlay .ld-escolha:focus { outline: none; border-im
    centralizada e o quadro inteiro sempre cabe na altura da tela (nunca estica nem corta). */
 .ld-livro { width: 100%; max-width: 640px; margin-inline: auto; }
 .ld-quadro.tem-arte .ld-quadro__moldura { max-height: 72dvh; max-width: 100%; width: auto; aspect-ratio: 4 / 5; justify-self: center; }
+
+@media (min-width: 900px) {
+  .ld-livro { max-width: 720px; }
+}
