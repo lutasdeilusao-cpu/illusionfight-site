@@ -64,3 +64,9 @@ Erros de console/pageerror, requests falhos, tela sem mudança >30s (travamento)
 
 ## Medir fluidez do movimento
 `MEDIR=1 node bot-gangues/bot.mjs` entra na Pista, segura cada seta 1,5 s e loga `MEDIDA` (px por quadro do boneco e da câmera, quadros parados). Em 27/11/2026, depois do `useGanguesCenaSuave`: andando livre, 0–1 quadro parado e velocidade entre 0,8 e 1,3 px/quadro (com a animação por passo antiga, já trocada pra linear, ainda era ~50% dos quadros parados).
+
+## Métricas de balanceamento
+- `bot-gangues/metricas.mjs` (ligado sempre no `bot.mjs`): um script na página assina o `window.__ganguesStore` e grava um evento por linha em `bot-gangues/out/metricas_<mundo>.jsonl` (acrescenta; várias execuções no mesmo arquivo). Eventos: `luta` (ponto, tipo história/farm/rinha/clube/chefe/aleatória pelo `storyTarget`, fichas em pontos A+H+D+PV+PM do inimigo e da tropa, nível máx/médio, resultado, rodadas, duração, XP por lutador pela diferença de `xp_total`, grana, itens, vida antes/depois, Multidão, poções), `nivel` (por lutador), `ponto`/`chefe` (resolvidos da cena), `grana` (com origem: loja, ferreiro, descanso, socorro, dívida, rinha, clube, luta), `divida`, `acao` (cada ida do bot: rótulo, duração, ok) e `execucao`.
+- Resumo: `node bot-gangues/metricas-resumo.mjs` → `bot-gangues/out/BALANCEAMENTO_MEDIDO.md`.
+- Medir do zero: `node bot-gangues/snapshot-save.cjs salvar <nome>`, `node bot-gangues/resetar-save.cjs`, apagar `out/metricas_*.jsonl` e `SLOT="Bonde Medido" bash bot-gangues/tres_mundos.sh`.
+- Página recarregada no meio (dev server) é retomada: o bot detecta que o planejador sumiu, volta pra cena e reinstala; as métricas reinstalam sozinhas (addInitScript).

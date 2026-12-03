@@ -1,12 +1,15 @@
 // Bot de QA + gameplay do LDI Gangues — joga a Pista do começo até o chefe Carvão.
 // Uso: node bot-gangues/bot.mjs        (dev server em :5173)
 // Assistir: abrir http://localhost:5199 no Simple Browser do VS Code.
+// CAOS=0.3: QA de caos (caos.mjs) — a cada ciclo, essa chance de fazer algo inesperado (F5, sem internet, teclado amassado, redimensionar…) e checar o save.
 // Env: HEADLESS=1 (Chrome invisível; padrão é janela visível) · ESPERA=ms antes de começar · FIM=ms antes de fechar · NOVO=1 (apaga o save e começa do zero)
 import { chromium } from 'playwright'
 import fs from 'node:fs'
 import path from 'node:path'
 import http from 'node:http'
 import { spawn, execSync } from 'node:child_process'
+import { criarMetricas } from './metricas.mjs'
+import { criarCaos } from './caos.mjs'
 
 const env = Object.fromEntries(fs.readFileSync(new URL('../.env.local', import.meta.url), 'utf8')
   .split('\n').filter(l => l.includes('=') && !l.startsWith('#')).map(l => [l.slice(0, l.indexOf('=')).trim(), l.slice(l.indexOf('=') + 1).trim()]))
@@ -52,6 +55,9 @@ const MUNDOS = {
   },
 }
 const CFG = MUNDOS[MUNDO]
+// Nome do mundo e do chefe pro relatório e pros marcos (antes o relatório dizia sempre Pista/Carvão).
+const NOME_MUNDO = { pista: 'Pista', feira: 'Feira', baixada: 'Baixada' }[MUNDO] || MUNDO
+const CHEFE = { pista: 'Carvão', feira: 'Cobrador', baixada: 'Fura-Bucho' }[MUNDO] || 'do mundo'
 const hora = () => new Date().toISOString().slice(11, 19)
 const note = (m) => { const l = `[${hora()}] ${m}`; console.log(l); log.push(l) }
 const marco = (m) => { marcos.push({ t: Math.round((Date.now() - T0) / 1000), m, v: typeof tempoVideo === 'function' ? tempoVideo() : '' }); note('★ ' + m); try { fs.writeFileSync(OUT + '/CAPITULOS.txt', marcos.map(x => `${x.v} ${x.m}`).join('\n')) } catch {} }
@@ -75,6 +81,10 @@ const browser = GRAVAR
   : await chromium.launch({ channel: 'chrome', headless: Boolean(process.env.HEADLESS), args: ['--window-size=460,900', '--autoplay-policy=no-user-gesture-required'] })
 const ctx = GRAVAR ? await browser.newContext({ viewport: null }) : await browser.newContext({ viewport: { width: 432, height: 768 }, deviceScaleFactor: 2.5 })
 const page = await ctx.newPage()
+// Métricas de balanceamento (metricas.mjs): eventos do store → out/metricas_<mundo>.jsonl
+const met = criarMetricas({ ctx, page, mundo: MUNDO, outDir: path.resolve('bot-gangues/out') })
+await met.instalar(); met.inicio({ slot: SLOT })
+const metTimer = setInterval(() => { met.drenar() }, 4000)
 // Rastro das últimas ações (tecla/clique) — vai junto no bug quando algo inesperado acontece.
 const rastro = []; const rastrear = m => { rastro.push(new Date().toISOString().slice(14, 22) + ' ' + m); if (rastro.length > 25) rastro.shift() }
 for (const f of ['press', 'down']) { const o = page.keyboard[f].bind(page.keyboard); page.keyboard[f] = (k, ...r) => { if (!/^Arrow/.test(k) || f === 'press') rastrear(f + ' ' + k); return o(k, ...r) } }
@@ -386,6 +396,9 @@ async function lutar() {
     if (await page.locator('.gang-mdao__avancar:not([disabled])').count()) await click('.gang-mdao__avancar')
     return
   }
+  // O automático fica salvo de uma luta pra outra: se a bolinha já está no automático (.gang-orb--auto),
+  // não tenta o Ajustar de novo (antes dava 'botão Ajustar não apareceu' em toda luta depois da 1ª).
+  if (!autoTentado && await vis('button.gang-orb--auto')) autoTentado = true
   if (!autoTentado && await vis('button.gang-orb')) {
     autoTentado = true
     const orb = page.locator('button.gang-orb').first()
@@ -401,6 +414,7 @@ async function lutar() {
 
     await page.keyboard.press('Escape').catch(() => {})
   }
+  if (caos && Math.random() < CAOS * 0.05) { note('🌀 caos na luta: teclas'); for (const k of ['Escape', '1', '9', 'Tab', 'Enter', 'Escape', 'i', 'm', 'Escape']) { await page.keyboard.press(k).catch(() => {}); await sleep(80) } }
   if (Date.now() - ultimoAtaque > 700) { ultimoAtaque = Date.now(); await page.keyboard.press('a').catch(() => {}) }
 }
 let lojaFeita = false
@@ -732,7 +746,8 @@ async function irPara(id) {
   return false
 }
 
-async function fazer(...a) { let t; const r = await Promise.race([fazer0(...a), new Promise(ok => { t = setTimeout(() => ok("timeout"), /^rinha/.test(a[0]) || clubeModo ? 50 * 60e3 : 360000) })]); clearTimeout(t); if (r === 'timeout') { await bug('travou', 'fazer ' + a[0] + ' passou de 6 min sem terminar'); await page.keyboard.press('Escape').catch(() => {}) } return r === 'timeout' ? false : r }
+async function fazer(...a) { const t0 = Date.now(), e0 = await estado().catch(() => null); const r = await fazer1(...a); const e1 = await estado().catch(() => null); met.acao({ id: a[0], rotulo: a[1] || a[0], duracaoS: Math.round((Date.now() - t0) / 1000), ok: r === true || r === 'fim', nivel0: e0?.nivel, nivel1: e1?.nivel, grana0: e0?.grana, grana1: e1?.grana, divida1: e1?.divida, feitos: e1?.resolvidos?.length }); return r }
+async function fazer1(...a) { let t; const r = await Promise.race([fazer0(...a), new Promise(ok => { t = setTimeout(() => ok("timeout"), /^rinha/.test(a[0]) || clubeModo ? 50 * 60e3 : 360000) })]); clearTimeout(t); if (r === 'timeout') { await bug('travou', 'fazer ' + a[0] + ' passou de 6 min sem terminar'); await page.keyboard.press('Escape').catch(() => {}) } return r === 'timeout' ? false : r }
 async function fazer0(id, rotulo) {
   objetivo = id; escolheu = false
   note(`→ ${rotulo || id}`)
@@ -783,13 +798,16 @@ async function farmar(s, motivo) {
 let farmFalhas = 0
 
 let curaBloqueadaAte = 0, proxLoja = 0, proxLojinha = 0, bolsaEm = -99
+const CAOS = Number(process.env.CAOS || 0)
+let caos = null
 async function jogar() {
   // SO=<ponto>: faz só esse ponto e encerra (ex.: MUNDO=pista SO=informante — o Duda libera o chefe da Feira)
   if (process.env.CHECKLIST) { await page.keyboard.press('m'); await sleep(800); await shot('checklist'); await page.keyboard.press('Escape'); await sleep(300) }
   if (process.env.SO) { const r = await fazer(process.env.SO); marco('SO ' + process.env.SO + ': ' + r); if (process.env.FOTO) { await sleep(1500); await shot('rua') } if (process.env.CHECKLIST) { await sleep(1500); await click('.gang-cena-meta-btn'); await sleep(900); await shot('checklist_rua') } return true }
   for (let ciclo = 0; ciclo < 100000 && Date.now() - T0 < LIMITE_MS; ciclo++) {
     const s = await estado()
-    if (s.boss) { marco({ pista: 'CHEFE CARVÃO DERROTADO', feira: 'CHEFE COBRADOR DERROTADO', baixada: 'CHEFE FURA-BUCHO DERROTADO' }[MUNDO] || 'CHEFE DERROTADO'); return true }
+    if (s.boss) { marco(`CHEFE ${CHEFE.toUpperCase()} DERROTADO`); return true }
+    if (caos && Math.random() < CAOS) { await caos.rodada('ciclo ' + ciclo); continue }
     if (ciclo % 5 === 0) note(`⏱ ${tempoVideo()} · estado: nível ${s.nivel} · pv ${Math.round(s.pvFrac * 100)}% · grana ${s.grana} · rep ${s.rep} · dívida ${s.divida} · feitos ${s.resolvidos.length}`)
     if (s.divida > 0 && s.grana >= s.divida) { await fazer(CFG.agiota, 'pagar dívida'); continue }
     // Deve e a grana não paga: o Clube da Luta quita tudo (quem deve nunca é barrado pelo gate de rep).
@@ -956,27 +974,32 @@ try {
     await browser.close(); process.exit(0)
   }
   await instalarPlanejador()
+  if (CAOS) caos = criarCaos({ page, ctx, estado, note, bug, marco, shot, vis, resolverModais, recuperar: async () => { await sleep(3000); await entrarNaPista().catch(() => {}); await instalarPlanejador().catch(() => {}) } })
   if (process.env.DUMP) { note('DUMP ' + await page.evaluate(() => { const s = window.__ganguesStore.getState(); return JSON.stringify({ party: s.activeParty.map(m => ({ n: m.sheet_name, a: m.attributes, xp: m.xp_total, lv: m.level, cp: m.combat_path })), est: window.__botEstado().membros }) })); throw new Error('dump') }
   // Exceção no meio do jogo (elemento sumiu, tela inesperada) vira bug no
   // relatório e o bot segue de onde está, em vez de encerrar a partida.
-  for (let vida = 0; vida < 20; vida++) {
+  for (let vida = 0; vida < 200; vida++) {
     try { resultado = await jogar(); break }
     catch (e) {
       if (/closed|Target page/i.test(e.message)) throw e
       // Página recarregou (servidor de dev, versão nova): reinstala o planejador e volta pra cena.
-      if (/__bot\w* is not a function/.test(e.message)) { note('página recarregou — reinstalando o bot'); await sleep(4000); await entrarNaPista().catch(() => {}); await instalarPlanejador().catch(() => {}); continue }
+      const recarregou = /__bot\w* is not a function|context was destroyed|navigation/i.test(e.message) || await page.evaluate(() => typeof window.__botEstado !== 'function').catch(() => true)
+      if (recarregou) { note('página recarregou — reinstalando o bot'); await sleep(4000); await entrarNaPista().catch(() => {}); await instalarPlanejador().catch(() => {}); continue }
       await bug('excecao', e.message.split('\n')[0]); await page.keyboard.press('Escape').catch(() => {}); await sleep(1500)
     }
   }
 } catch (e) {
   await bug('excecao', e.message.split('\n')[0])
 } finally {
+  await met.drenar(); clearInterval(metTimer)
   const s = await estado().catch(() => null)
+  met.fim({ resultado, nivel: s?.nivel, grana: s?.grana, feitos: s?.resolvidos?.length })
   const min = Math.round((Date.now() - T0) / 60000)
   const rel = [
-    `# Relatório do bot — LDI Gangues, Pista`, ``,
-    `- Data: ${new Date().toISOString()}`, `- Duração: ${min} min`, `- Resultado: ${resultado ? '✅ chefe Carvão derrotado' : '❌ não chegou ao fim'}`,
+    `# Relatório do bot — LDI Gangues, ${NOME_MUNDO}`, ``,
+    `- Data: ${new Date().toISOString()}`, `- Duração: ${min} min`, `- Resultado: ${resultado ? `✅ chefe ${CHEFE} derrotado` : '❌ não chegou ao fim'}`,
     s ? `- Estado final: nível ${s.nivel}, grana ${s.grana}, rep ${s.rep}, dívida ${s.divida}, POIs feitos: ${s.resolvidos.join(', ')}` : '',
+    caos ? `- Caos: ${caos.resumo()}` : '',
     ``, `## Bugs / problemas (${bugs.length})`, ...bugs.map(b => `- [${b.t}s] **${b.tipo}** — ${b.msg}${b.print ? ` (print: ${b.print})` : ''}`),
     ``, `## Linha do tempo`, ...marcos.map(m => `- ${Math.floor(m.t / 60)}:${String(m.t % 60).padStart(2, '0')} — ${m.m}`),
   ].join('\n')
