@@ -76,7 +76,7 @@ export default function Navbar({ hidden, onSearchOpen }) {
   }, [menuOpen])
 
   const navLinks = [
-    ['assinar', '/assinar/'], ['calendario', '/calendario/'], ['webtoon', '/webtoon/'],
+    ['assinar', '/assinar/'], ['calendario', '/calendario/'], ['webtoon', '/webtoon/'], ['watch', '/watch/'],
     ['historias', '/historias/'], ['games', '/games/'], ['musicas', '/musicas/'],
     ['mundo', '/universos/'], ['autor', '/autor/'], ['agradecimentos', '/webtoon/agradecimentos/01'],
     ...(veCreators ? [['creators', '/creators/destaques/']] : []),

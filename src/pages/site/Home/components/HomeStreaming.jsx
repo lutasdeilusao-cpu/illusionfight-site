@@ -22,6 +22,7 @@ import arteLendas from '../../../../assets/images/games/lendas.webp'
 import arteTrunfo from '../../../../assets/images/games/supertrunfo.webp'
 import capaContos from '../../../../assets/images/contos/capa-illusion-tales.webp'
 import SocialBar from '../../../../components/SocialBar'
+import WatchTeaser from '../../../content/watch/WatchTeaser'
 import './HomeStreaming.css'
 
 /* Inicial do celular no jeito de app de streaming: destaque de tela quase
@@ -31,6 +32,7 @@ import './HomeStreaming.css'
 const TEMPO = 7000
 const CHIPS = [
   { key: 'quadrinhos', rota: '/webtoon' },
+  { key: 'watch', rota: '/watch', rotulo: 'nav.links.watch' },
   { key: 'jogos', rota: '/games' },
   { key: 'historias', rota: '/historias' },
   { key: 'musicas', rota: '/musicas' },
@@ -154,10 +156,11 @@ export default function HomeStreaming() {
   return (
     <div className="hs">
       <nav className="hs-chips" aria-label={t('home.meta_title')}>
-        {CHIPS.map(c => <Link key={c.key} to={c.rota} onClick={() => trackEvent('home_stream_chip', { chip: c.key })}>{t(`home.stream.chips.${c.key}`)}</Link>)}
+        {CHIPS.map(c => <Link key={c.key} to={c.rota} onClick={() => trackEvent('home_stream_chip', { chip: c.key })}>{t(c.rotulo || `home.stream.chips.${c.key}`)}</Link>)}
       </nav>
 
       <Destaque t={t} />
+      <WatchTeaser />
 
       <div className="hs-pravoce"><PraVoce /></div>
 
