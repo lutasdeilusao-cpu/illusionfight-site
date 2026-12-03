@@ -19,6 +19,7 @@ import LoginGate from './components/LoginGate/LoginGate'
 import GameSessionRoute from './components/GameSessionRoute/GameSessionRoute'
 const Home = lazyWithReload(() => import('./pages/site/Home/Home'))
 const Musicas = lazyWithReload(() => import('./pages/content/Musicas'))
+const Watch = lazyWithReload(() => import('./pages/content/watch/Watch'))
 const Personagens = lazyWithReload(() => import('./pages/content/Personagens'))
 const PersonagemDetalhe = lazyWithReload(() => import('./pages/content/PersonagemDetalhe'))
 const HistoriasHub = lazyWithReload(() => import('./pages/content/historias/HistoriasHub'))
@@ -203,6 +204,7 @@ export default function App() {
         <Route path="/assinar" element={<Assinar />} />
         <Route path="/autor" element={<Autor />} />
         <Route path="/musicas" element={<Musicas />} />
+        <Route path="/watch" element={<Watch />} />
         <Route path="/universos" element={<UniversosHub />} />
         <Route path="/universos/lutas-de-ilusao" element={<UniversoLDI />} />
         <Route path="/universos/:universo" element={<Universo />} />

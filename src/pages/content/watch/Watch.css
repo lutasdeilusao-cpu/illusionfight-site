@@ -1,0 +1,100 @@
+.watch-page {
+  max-width: 1080px;
+  min-height: 75vh;
+  margin-inline: auto;
+  padding: calc(48px + 2rem) 1rem 3rem;
+}
+
+.watch-page__topo {
+  display: grid;
+  gap: .45rem;
+  padding: 1.1rem 0 1.45rem;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 1.25rem;
+}
+
+.watch-page__topo h1 {
+  color: var(--text-primary);
+  font: 700 clamp(3.7rem, 8vw, 6.4rem)/.84 var(--font-display);
+  letter-spacing: -.065em;
+}
+
+.watch-page__topo p { color: var(--text-secondary); }
+
+.watch-feed {
+  display: grid;
+  gap: 1.2rem;
+  grid-template-columns: minmax(0, 1fr);
+  list-style: none;
+}
+
+.watch-video {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-secondary);
+}
+
+.watch-video__tela {
+  position: relative;
+  aspect-ratio: 9 / 15;
+  background: #06090c;
+}
+
+.watch-video__tela > :is(button, iframe) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.watch-video__tela > button {
+  cursor: pointer;
+  background: #11212a;
+  overflow: hidden;
+}
+
+.watch-video__tela img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.watch-video__play {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 1px solid rgb(255 255 255 / .65);
+  border-radius: 50%;
+  background: rgb(6 10 14 / .78);
+  color: white;
+  padding-inline-start: .15rem;
+}
+
+.watch-video__tela > button:hover .watch-video__play { background: #00637a; }
+.watch-video__tela > button:focus-visible { outline: 3px solid var(--accent-teal); outline-offset: -3px; }
+
+.watch-video__info { flex: 1; display: grid; align-content: space-between; gap: .55rem; padding: .85rem 1rem; }
+.watch-video__info h2 { margin: 0; font: 700 1.15rem/1.2 var(--font-body); color: var(--text-primary); }
+
+.watch-video__acoes { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem .8rem; }
+.watch-video__acoes :is(a, button) {
+  color: var(--text-secondary);
+  font: 600 .82rem/1.4 var(--font-body);
+  background: transparent;
+  border: 0;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+.watch-video__acoes :is(a, button):hover { color: var(--text-primary); }
+.watch-page__fim { display: flex; justify-content: center; margin-top: 1.7rem; }
+
+@media (min-width: 900px) {
+  .watch-page { padding-inline: 2rem; }
+  .watch-feed { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

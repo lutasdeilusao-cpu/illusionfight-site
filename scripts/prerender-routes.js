@@ -319,7 +319,7 @@ function breadcrumbFor(route, url) {
   return { '@type': 'BreadcrumbList', itemListElement: items }
 }
 
-const SITE_NAV = ['/historias/', '/webtoon/', '/games/', '/personagens/', '/universos/']
+const SITE_NAV = ['/historias/', '/webtoon/', '/games/', '/personagens/', '/universos/', '/watch/']
 
 function staticContent(route, heroImage = '') {
   const L = route.lang

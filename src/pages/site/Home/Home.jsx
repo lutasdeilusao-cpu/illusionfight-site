@@ -7,6 +7,7 @@ import HeroSlideshow from './components/HeroSlideshow'
 import { PraVoce } from '../../../components/Recomendacoes/Recomendacoes'
 import LatestEpisodes from './components/LatestEpisodes'
 import HomeStreaming from './components/HomeStreaming'
+import WatchTeaser from '../../content/watch/WatchTeaser'
 import DeferredSection from '../../../components/DeferredSection'
 import './Home.css'
 
@@ -61,6 +62,7 @@ export default function Home() {
     <div className="home-page">
       {meta}
       <HeroSlideshow />
+      <WatchTeaser />
       {/* Quem volta: continuar de onde parou, porque você leu X, novidades. */}
       <PraVoce />
       <DeferredSection size="large"><Suspense fallback={null}><HomeGames /></Suspense></DeferredSection>
