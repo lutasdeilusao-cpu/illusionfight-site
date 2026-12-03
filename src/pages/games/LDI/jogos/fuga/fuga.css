@@ -19,3 +19,9 @@
 }
 .ldj-fuga__ator.is-ice { filter: drop-shadow(0 0 6px #ff3d5a); }
 .ldj-fuga__teclas { margin: 0; text-align: center; font: 800 .9rem var(--lk-letra); color: var(--lk-ciano); }
+/* porta trancada (D): só abre com o cartão clonado (K) */
+.ldj-fuga__casa.is-porta { background: rgba(255, 181, 71, .3); box-shadow: inset 0 0 0 3px rgba(255, 181, 71, .8); }
+.ldj-fuga__casa.is-porta-aberta { background: rgba(255, 181, 71, .1); box-shadow: inset 0 0 0 1px rgba(255, 181, 71, .45); }
+.ldj-fuga__ator.is-chave { filter: drop-shadow(0 0 6px var(--lk-ambar)); animation: ld-chave-pulsa 1.2s ease-in-out infinite; }
+@keyframes ld-chave-pulsa { 50% { transform: scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .ldj-fuga__ator.is-chave { animation: none; } }

@@ -2,7 +2,9 @@
 // o mapa (paredes #, saída S, início P). O ICE anda pela rota dele um passo por
 // turno e enxerga as casas à frente (até `visao`, parede corta). O jogador anda
 // uma casa por vez (setas/WASD/direcional ou tocando na casa vizinha) — parar
-// também é jogada. Terminar o turno na vista do ICE = pego. Chegou na saída = venceu.
+// também é jogada. Terminar o turno na vista de um ICE = pego. Chegou na saída = venceu.
+// Níveis maiores: vários ICE (`rotas`, cada um com a sua ronda) e a chave K
+// (cartão clonado) que abre as portas D — sem ela, porta é parede.
 // Níveis em dados.js. onFim({ ok, flags, ... }).
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { FUGAS, SPRITES } from './dados'
@@ -14,14 +16,16 @@ import './fuga.css'
 const DIR = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1], w: [-1, 0], s: [1, 0], a: [0, -1], d: [0, 1], W: [-1, 0], S: [1, 0], A: [0, -1], D: [0, 1] }
 
 function lerMapa(linhas) {
-  let inicio = null, saida = null
-  const paredes = new Set()
+  let inicio = null, saida = null, chave = null
+  const paredes = new Set(), portas = new Set()
   linhas.forEach((l, r) => [...l].forEach((ch, c) => {
     if (ch === '#') paredes.add(`${r},${c}`)
     if (ch === 'P') inicio = [r, c]
     if (ch === 'S') saida = [r, c]
+    if (ch === 'K') chave = [r, c]
+    if (ch === 'D') portas.add(`${r},${c}`)
   }))
-  return { paredes, inicio, saida, linhas: linhas.length, colunas: linhas[0].length }
+  return { paredes, portas, chave, inicio, saida, linhas: linhas.length, colunas: linhas[0].length }
 }
 
 export default function Fuga({ t, caso: casoId, onFim }) {
@@ -32,12 +36,18 @@ export default function Fuga({ t, caso: casoId, onFim }) {
   const [eu, setEu] = useState(mapa.inicio)
   const [turno, setTurno] = useState(0)
   const [fim, setFim] = useState(null) // 'ok' | 'pego'
+  const [chave, setChave] = useState(false)
+  const rotas = nivel.rotas || [nivel.rota]
+  const bloqueado = k => mapa.paredes.has(k) || (!chave && mapa.portas.has(k))
 
-  const iceEm = n => nivel.rota[n % nivel.rota.length]
-  const direcaoIce = n => { const a = iceEm(n), b = iceEm(n + 1); return [Math.sign(b[0] - a[0]), Math.sign(b[1] - a[1])] }
+  const iceEm = (rota, n) => rota[n % rota.length]
+  const direcaoIce = (rota, n) => { const a = iceEm(rota, n), b = iceEm(rota, n + 1); return [Math.sign(b[0] - a[0]), Math.sign(b[1] - a[1])] }
   const vista = useCallback(n => {
-    const [r, c] = iceEm(n); const [dr, dc] = direcaoIce(n); const v = new Set([`${r},${c}`])
-    for (let k = 1; k <= nivel.visao; k++) { const p = `${r + dr * k},${c + dc * k}`; if (mapa.paredes.has(p)) break; v.add(p) }
+    const v = new Set()
+    rotas.forEach(rota => {
+      const [r, c] = iceEm(rota, n); const [dr, dc] = direcaoIce(rota, n); v.add(`${r},${c}`)
+      for (let k = 1; k <= nivel.visao; k++) { const p = `${r + dr * k},${c + dc * k}`; if (mapa.paredes.has(p) || mapa.portas.has(p)) break; v.add(p) }
+    })
     return v
   }, [nivel, mapa]) // eslint-disable-line react-hooks/exhaustive-deps
   const visto = vista(turno)
@@ -45,13 +55,14 @@ export default function Fuga({ t, caso: casoId, onFim }) {
   const andar = useCallback((dr, dc) => {
     if (fim) return
     const [r, c] = eu; const nr = r + dr, nc = c + dc
-    if (nr < 0 || nc < 0 || nr >= mapa.linhas || nc >= mapa.colunas || mapa.paredes.has(`${nr},${nc}`)) return
+    if (nr < 0 || nc < 0 || nr >= mapa.linhas || nc >= mapa.colunas || bloqueado(`${nr},${nc}`)) return
     somEscolha()
     const prox = turno + 1
     setEu([nr, nc]); setTurno(prox)
+    if (mapa.chave && nr === mapa.chave[0] && nc === mapa.chave[1]) setChave(true)
     if (nr === mapa.saida[0] && nc === mapa.saida[1]) { setFim('ok'); return }
     if (vista(prox).has(`${nr},${nc}`)) setFim('pego')
-  }, [eu, turno, fim, mapa, vista])
+  }, [eu, turno, fim, mapa, vista, chave])  // eslint-disable-line react-hooks/exhaustive-deps
 
   // teclado/controle: setas/WASD andam (Espaço = ficar parado um turno)
   useEffect(() => {
@@ -65,15 +76,14 @@ export default function Fuga({ t, caso: casoId, onFim }) {
     return () => window.removeEventListener('keydown', h, true)
   }, [andar, fim])
 
-  const reiniciar = () => { setEu(mapa.inicio); setTurno(0); setFim(null) }
-  const [ir, ic] = iceEm(turno)
+  const reiniciar = () => { setEu(mapa.inicio); setTurno(0); setFim(null); setChave(false) }
   const celulas = []
   for (let r = 0; r < mapa.linhas; r++) for (let c = 0; c < mapa.colunas; c++) {
     const k = `${r},${c}`
     const vizinha = Math.abs(r - eu[0]) + Math.abs(c - eu[1]) === 1
     celulas.push(
-      <button key={k} type="button" tabIndex={-1} disabled={!vizinha || mapa.paredes.has(k) || Boolean(fim)}
-        className={`ldj-fuga__casa${mapa.paredes.has(k) ? ' is-parede' : ''}${visto.has(k) ? ' is-vista' : ''}${vizinha ? ' is-vizinha' : ''}${r === mapa.saida[0] && c === mapa.saida[1] ? ' is-saida' : ''}`}
+      <button key={k} type="button" tabIndex={-1} disabled={!vizinha || bloqueado(k) || Boolean(fim)}
+        className={`ldj-fuga__casa${mapa.paredes.has(k) ? ' is-parede' : ''}${mapa.portas.has(k) ? (chave ? ' is-porta-aberta' : ' is-porta') : ''}${visto.has(k) ? ' is-vista' : ''}${vizinha ? ' is-vizinha' : ''}${r === mapa.saida[0] && c === mapa.saida[1] ? ' is-saida' : ''}`}
         onClick={() => andar(r - eu[0], c - eu[1])} aria-label={vizinha ? G('ir') : undefined} />
     )
   }
@@ -88,7 +98,8 @@ export default function Fuga({ t, caso: casoId, onFim }) {
       <div className="ldj-fuga__mapa" style={{ '--colunas': mapa.colunas, '--linhas': mapa.linhas, backgroundImage: `url(${fundo})` }}>
         {celulas}
         <img className="ldj-fuga__ator" src={SPRITES.heroi} alt="" style={{ '--r': eu[0], '--c': eu[1] }} />
-        <img className="ldj-fuga__ator is-ice" src={SPRITES.ice} alt="" style={{ '--r': ir, '--c': ic }} />
+        {mapa.chave && !chave && <img className="ldj-fuga__ator is-chave" src={SPRITES.chave} alt="" style={{ '--r': mapa.chave[0], '--c': mapa.chave[1] }} />}
+        {rotas.map((rota, i) => { const [r, c] = iceEm(rota, turno); return <img key={i} className="ldj-fuga__ator is-ice" src={SPRITES.ice} alt="" style={{ '--r': r, '--c': c }} /> })}
       </div>
       <p className="ldj-fuga__teclas">{G('teclas')}</p>
       <div className="ldj__acoes">

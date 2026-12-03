@@ -3,7 +3,9 @@
     "id": "1.fio.1",
     "title": "A Costura",
     "capitulo": "Fio Solto · A Costura",
-    "ensina": [11],
+    "ensina": [
+      11
+    ],
     "text": [
       "A primeira luz zumbe igual fio desencapado. Você segue o zumbido e o chão some de novo.",
       "Dessa vez você cai devagar. Cai pra baixo da praça.",
@@ -18,8 +20,22 @@
       "Vou te falar uma coisa: quem enxerga o remendo nunca mais acredita no tecido."
     ],
     "choices": [
-      { "id": "A", "label": "Puxar a costura da parede pra ver o que tem atrás", "next_scene": "1.fio.2", "flags_set": ["FIO_PUXOU"] },
-      { "id": "B", "label": "Falar com o velho de pixels sentado no lixo", "next_scene": "1.fio.2", "flags_set": ["FIO_BYTE"] }
+      {
+        "id": "A",
+        "label": "Puxar a costura da parede pra ver o que tem atrás",
+        "next_scene": "1.fio.2",
+        "flags_set": [
+          "FIO_PUXOU"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Falar com o velho de pixels sentado no lixo",
+        "next_scene": "1.fio.2",
+        "flags_set": [
+          "FIO_BYTE"
+        ]
+      }
     ]
   },
   {
@@ -39,8 +55,23 @@
       "[SEU BYTE] \"Tudo que o Patch vende, ele cobra duas vezes.\""
     ],
     "choices": [
-      { "id": "A", "label": "Comprar o exploit do Patch", "custa": 15, "da": ["exploit"], "next_scene": "1.fio.3", "flags_set": ["FIO_COMPROU"] },
-      { "id": "B", "label": "\"Eu mesmo abro a minha porta.\"", "next_scene": "1.fio.3" }
+      {
+        "id": "A",
+        "label": "Comprar o exploit do Patch",
+        "custa": 15,
+        "da": [
+          "exploit"
+        ],
+        "next_scene": "1.fio.3",
+        "flags_set": [
+          "FIO_COMPROU"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "\"Eu mesmo abro a minha porta.\"",
+        "next_scene": "1.fio.3"
+      }
     ]
   },
   {
@@ -56,7 +87,16 @@
       "*Então muda a história.*"
     ],
     "choices": [
-      { "id": "A", "label": "Descosturar a página", "jogo": { "tipo": "descosturar", "id": "predio" }, "next_scene": "1.fio.4", "next_falha": "1.fio.3b" }
+      {
+        "id": "A",
+        "label": "Descosturar a página",
+        "jogo": {
+          "tipo": "descosturar",
+          "id": "predio"
+        },
+        "next_scene": "1.fio.4",
+        "next_falha": "1.fio.3b"
+      }
     ]
   },
   {
@@ -70,13 +110,19 @@
       "Na centésima, o fio vem na sua mão sem rasgar nada."
     ],
     "choices": [
-      { "id": "A", "label": "Voltar pro prédio, agora pelo subsolo", "next_scene": "1.fio.4" }
+      {
+        "id": "A",
+        "label": "Voltar pro prédio, agora pelo subsolo",
+        "next_scene": "1.fio.4"
+      }
     ]
   },
   {
     "id": "1.fio.4",
     "title": "A Porta do Servidor",
-    "ensina": [12],
+    "ensina": [
+      12
+    ],
     "text": [
       "No fundo do prédio tem uma porta que não tem fechadura. Tem energia. Sem energia, ela é parede.",
       "O painel do lado está todo descosturado: placas de cabo viradas pra todo lado, como se alguém tivesse embaralhado de propósito.",
@@ -85,8 +131,30 @@
       "{item:exploit} No bolso, o exploit do Patch esquenta. Ele disse que abria sem energia. Ele também disse que cobra depois."
     ],
     "choices": [
-      { "id": "A", "label": "Religar a energia na mão", "jogo": { "tipo": "rede", "id": "energia" }, "next_scene": "1.fio.5", "next_falha": "1.fio.5" },
-      { "id": "B", "label": "Usar o exploit do Patch", "requer": { "item": "exploit" }, "gasta": ["exploit"], "next_scene": "1.fio.5", "flags_set": ["FIO_DEVE_PATCH"] }
+      {
+        "id": "A",
+        "label": "Religar a energia na mão",
+        "jogo": {
+          "tipo": "rede",
+          "id": "energia"
+        },
+        "next_scene": "1.fio.5",
+        "next_falha": "1.fio.5"
+      },
+      {
+        "id": "B",
+        "label": "Usar o exploit do Patch",
+        "requer": {
+          "item": "exploit"
+        },
+        "gasta": [
+          "exploit"
+        ],
+        "next_scene": "1.fio.5",
+        "flags_set": [
+          "FIO_DEVE_PATCH"
+        ]
+      }
     ]
   },
   {
@@ -100,7 +168,16 @@
       "*Eu tô na lista.*"
     ],
     "choices": [
-      { "id": "A", "label": "Atravessar sem deixar rastro", "jogo": { "tipo": "fuga", "id": "servidor" }, "next_scene": "1.fio.6", "next_falha": "1.fio.6" }
+      {
+        "id": "A",
+        "label": "Atravessar sem deixar rastro",
+        "jogo": {
+          "tipo": "fuga",
+          "id": "servidor"
+        },
+        "next_scene": "1.fio.6",
+        "next_falha": "1.fio.6"
+      }
     ]
   },
   {
@@ -116,7 +193,421 @@
       "[SISTEMA] \"Você descostura bem. A gente precisa de gente que vê a linha. Meio-dia. — K.\""
     ],
     "choices": [
-      { "id": "A", "label": "Ir no endereço ao meio-dia", "luta": 5, "next_scene": "2.1", "flags_set": ["FIO_RANKED"] }
+      {
+        "id": "A",
+        "label": "Ir no endereço ao meio-dia",
+        "luta": 5,
+        "next_scene": "2.fio.1",
+        "flags_set": [
+          "FIO_RANKED"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2.fio.1",
+    "title": "O Bug no Canto do Olho",
+    "capitulo": "Fio Solto · O Ferro-Velho",
+    "text": [
+      "Você não vai no endereço. Endereço é coisa de quem confia.",
+      "Volta pro ferro-velho, senta num avatar sem textura e espera. Se alguém te quer, que venha onde você enxerga a costura.",
+      "---",
+      "Meio-dia em ponto, um pixel no canto do seu olho começa a piscar. Depois dois. Depois uma frase inteira, escrita de trás pra frente na sua vista.",
+      "[KAEDA] \"Esperto. Não foi no endereço. Mas deixou a porta dos fundos do seu HUD aberta.\"",
+      "Uma mulher de capuz desce a pilha de sucata como quem desce escada de casa. Seu Byte nem levanta a cabeça.",
+      "[SEU BYTE] \"Kaeda. Ainda viva.\"",
+      "[KAEDA] \"Ainda inteiro, velho.\"",
+      "---",
+      "Ela te olha de cima a baixo. Não o avatar. A costura dele.",
+      "[KAEDA] \"Dizem que você vê o LDI por dentro. Prova. Abre um furo no arquivo do MDI, aqui, agora, sem disparar nada.\"",
+      "*Ela quer ver se eu sou útil ou só barulhento.*"
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Abrir o furo no arquivo do MDI",
+        "next_scene": "2.fio.2",
+        "jogo": {
+          "tipo": "rede",
+          "id": "mdi"
+        },
+        "next_falha": "2.fio.1b"
+      }
+    ]
+  },
+  {
+    "id": "2.fio.1b",
+    "title": "Furo Torto",
+    "text": [
+      "A energia acende metade do caminho e para. Um alarme de nível baixo pisca em algum servidor do MDI.",
+      "Seu Byte estala os dedos de pixel e termina por você, resmungando.",
+      "[SEU BYTE] \"Ansioso. Sempre ansioso. A costura não gosta de pressa.\"",
+      "Kaeda não ri. Mas também não vai embora. Pra ela isso já é um sim."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Ler o que saiu pelo furo",
+        "next_scene": "2.fio.2"
+      }
+    ]
+  },
+  {
+    "id": "2.fio.2",
+    "title": "Metade de um Exploit",
+    "text": [
+      "{flag:FIO_FURO_MDI} O furo abre limpo. Por ele escorre uma planilha que ninguém devia ver: contas marcadas pra coleta, com nome, horário e um carimbo no canto. YOHUALTICIT.",
+      "[KAEDA] \"O LDI não perde jogador. Coleta. A gente chama de Eco quem o sistema não consegue ler direito. Você é um. Por isso o seu nome estava naquela lista.\"",
+      "[KAEDA] \"Quem assina a coleta é o Engenheiro de Integridade. Ninguém sabe a cara dele. Todo mundo sabe o que ele apaga.\"",
+      "---",
+      "{flag:FIO_DEVE_PATCH} Você tira do bolso o resto do exploit do Patch. Só metade funciona: ele te vendeu um código partido ao meio, de propósito, pra você voltar.",
+      "Seu Byte cheira o código como quem cheira leite.",
+      "[SEU BYTE] \"Isso aqui é costura minha. Eu escrevi esse exploit há dez anos, antes de me esquecerem aqui. A outra metade tá no fundo do ferro-velho, no baú. Embaixo da prensa.\"",
+      "[KAEDA] \"Exploit inteiro abre qualquer coisa?\"",
+      "[SEU BYTE] \"Exploit inteiro abre até quem não devia ser aberto.\""
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Descer até o baú, embaixo da prensa",
+        "next_scene": "2.fio.3",
+        "jogo": {
+          "tipo": "descosturar",
+          "id": "ferro"
+        },
+        "next_falha": "2.fio.2b"
+      }
+    ]
+  },
+  {
+    "id": "2.fio.2b",
+    "title": "Dente da Prensa",
+    "text": [
+      "A prensa fecha um quadro antes do que você calculou. Você sente o ferro raspar o pixel do ombro e um pedaço da sua textura fica lá dentro, prensado.",
+      "Seu Byte te puxa pela gola, de novo. Na mão dele, a outra metade do exploit, toda amassada.",
+      "[SEU BYTE] \"Peguei. Você distraiu ela. É uma estratégia também, se você contar pra ninguém.\""
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Juntar as duas metades",
+        "next_scene": "2.fio.3",
+        "flags_set": [
+          "FIO_ARRANHADO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2.fio.3",
+    "title": "O Backup do Velho",
+    "text": [
+      "As duas metades não colam. Você tenta três vezes. Na terceira o código cospe faísca e Seu Byte tira da sua mão.",
+      "[SEU BYTE] \"Eu costuro. Mas pra costurar eu preciso das minhas mãos de verdade, e as minhas mãos estão num backup.\"",
+      "[SEU BYTE] \"Quando me esqueceram, alguém vendeu o meu avatar original na feira. Quem comprou foi o Mascate. Ele guarda tudo que o LDI joga fora e vende de volta pro LDI.\"",
+      "---",
+      "O Mascate tem um depósito atrás da feira. Três ICE de aluguel fazendo ronda, porta trancada a cartão.",
+      "[MASCATE] \"O backup do velho? Tá comigo, tá à venda, e não tá barato. Sessenta. Pagou, levou. Não pagou, nem pensa.\"",
+      "Você fecha o olho e vê a ronda inteira como linha de código: onde cada ICE vai estar daqui a três passos.",
+      "[SISTEMA] \"HABILIDADE: ANDAR SEM RASTRO.\"",
+      "Ele não sabe que você enxerga a costura do depósito dele."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Entrar no depósito do Mascate sem ser visto",
+        "next_scene": "3.fio.1",
+        "jogo": {
+          "tipo": "fuga",
+          "id": "mascate"
+        },
+        "next_falha": "2.fio.3b"
+      },
+      {
+        "id": "B",
+        "label": "Pagar os sessenta",
+        "next_scene": "3.fio.1",
+        "custa": 60,
+        "flags_set": [
+          "FIO_PAGOU_MASCATE"
+        ]
+      }
+    ],
+    "ensina": [
+      13
+    ]
+  },
+  {
+    "id": "2.fio.3b",
+    "title": "Pego no Corredor",
+    "text": [
+      "Um ICE vira a esquina na hora errada e a luz vermelha te pega de corpo inteiro.",
+      "O Mascate aparece com um sorriso de quem já sabia.",
+      "[MASCATE] \"Roubar de mim é caro também. Agora o preço é outro: você me deve um favor. E favor do Mascate se cobra na hora pior.\"",
+      "Ele joga o backup no seu peito. Você vai sair devendo, mas vai sair."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Levar o backup pro Seu Byte",
+        "next_scene": "3.fio.1",
+        "flags_set": [
+          "FIO_DEVE_MASCATE"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "3.fio.1",
+    "title": "Mãos de Verdade",
+    "capitulo": "Fio Solto · A Coleta",
+    "text": [
+      "Seu Byte instala o próprio backup sentado no lixo, de olho fechado. O avatar dele ganha textura do pé pra cima: sapato, calça de prega, crachá velho de desenvolvedor.",
+      "No crachá tem um sol estilizado. Yohualticit.",
+      "[SEU BYTE] \"Eu era NPC de teste deles. O Engenheiro me escreveu. Depois me esqueceu aqui, junto com o resto do que não deu lucro.\"",
+      "---",
+      "Ele costura as duas metades do exploit em três segundos. O chip fecha com uma linha ciano no meio, igual cicatriz.",
+      "[SEU BYTE] \"Exploit inteiro. Abre o NULL_ENTITY por dentro. Mas pra entrar no NULL você precisa estar no terminal do Engenheiro, no prédio da Yohualticit.\"",
+      "[KAEDA] \"Dia 12 a coleta roda. O prédio fica cheio de ICE e vazio de gente. É a nossa noite.\"",
+      "Primeiro passo: apagar as câmeras do andar sem apagar o prédio inteiro."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Religar a rede das câmeras pro lado errado",
+        "next_scene": "3.fio.2",
+        "jogo": {
+          "tipo": "rede",
+          "id": "cameras"
+        },
+        "next_falha": "3.fio.2"
+      }
+    ]
+  },
+  {
+    "id": "3.fio.2",
+    "title": "Andar da Coleta",
+    "text": [
+      "{flag:FIO_CAMERAS} As câmeras do andar piscam e ficam mostrando o corredor vazio de cinco minutos atrás. Gravação velha rodando em loop.",
+      "Você olha pro prédio e ele vira página. Seis quadros: recepção, catraca, corredor, escritório, servidores, a sala do Engenheiro.",
+      "Segurança que não sai do lugar. Câmera presa na parede. Drone fazendo ronda. Um cartão esquecido no lugar errado.",
+      "*Ninguém conserta o que não vê. Eu vejo tudo.*"
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Descosturar o andar",
+        "next_scene": "3.fio.3",
+        "jogo": {
+          "tipo": "descosturar",
+          "id": "yohu"
+        },
+        "next_falha": "3.fio.3b"
+      }
+    ]
+  },
+  {
+    "id": "3.fio.3b",
+    "title": "Costura Aparente",
+    "text": [
+      "Um ponto da costura fica à mostra. O drone para no ar, gira, e passa a luz vermelha em cima de você.",
+      "Você corre pro poço do elevador e desce dois andares no cabo. O drone fica lá em cima, procurando um bug que já não está.",
+      "Mas o ICE do cofre agora sabe que tem alguém no prédio."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Entrar no cofre mesmo assim",
+        "next_scene": "3.fio.3",
+        "flags_set": [
+          "FIO_VISTO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "3.fio.3",
+    "title": "Os Anéis do Cofre",
+    "text": [
+      "O terminal do Engenheiro fica no centro do andar, dentro de três anéis de corredor. Cada anel tem a sua aranha vermelha, e cada aranha tem o seu leque de vista.",
+      "{flag:FIO_VISTO} Uma delas está mais rápida que as outras. Foi avisada.",
+      "O cartão que abre as portas de dentro está no anel do meio. Claro que está.",
+      "[KAEDA] \"Tá vendo a ronda?\"",
+      "Você está vendo a ronda. Você está vendo o código da ronda."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Atravessar os anéis",
+        "next_scene": "3.fio.4",
+        "jogo": {
+          "tipo": "fuga",
+          "id": "cofre"
+        },
+        "next_falha": "3.fio.4b"
+      }
+    ]
+  },
+  {
+    "id": "3.fio.4",
+    "title": "O Engenheiro",
+    "text": [
+      "Você senta na cadeira do Engenheiro. O terminal ainda está quente.",
+      "Antes de você encostar no teclado, a tela acende sozinha. Um homem de terno, sem pressa, olhando pra você através do vidro.",
+      "[ENGENHEIRO] \"O bug que eu não consigo fechar. E você trouxe o meu NPC de teste de volta. Que gentil.\"",
+      "[ENGENHEIRO] \"Você tem 72 horas antes de eu reescrever o ferro-velho, o velho e você. Aproveita.\"",
+      "---",
+      "A tela apaga. Do reflexo preto dela sai uma sombra com o seu formato, de guarda levantada."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Lutar com a Sombra Digital",
+        "next_scene": "4.fio.1",
+        "luta": 7
+      }
+    ]
+  },
+  {
+    "id": "3.fio.4b",
+    "title": "Leque Vermelho",
+    "text": [
+      "A aranha do anel de dentro vira e você está no meio do leque dela.",
+      "Alarme. Portas fechando. Você se joga por cima do terminal e ele acende com o Engenheiro do outro lado do vidro.",
+      "[ENGENHEIRO] \"72 horas, bug. Depois eu reescrevo tudo.\"",
+      "Uma sombra com o seu formato levanta a guarda."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Lutar com a Sombra Digital",
+        "next_scene": "4.fio.1",
+        "luta": 7,
+        "flags_set": [
+          "FIO_VISTO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "4.fio.1",
+    "title": "O Preço da Costura",
+    "capitulo": "Fio Solto · Reescrever",
+    "text": [
+      "De volta ao ferro-velho. Kaeda andando de um lado pro outro. Seu Byte sentado, olhando o exploit inteiro na palma da mão.",
+      "[SEU BYTE] \"Tem uma coisa que eu não contei.\"",
+      "[SEU BYTE] \"O exploit abre o NULL_ENTITY por dentro. Quem entra, reescreve ele. Mas quem entra também fica escrito lá. Sua conta vira a costura nova.\"",
+      "[KAEDA] \"Ele perde a conta?\"",
+      "[SEU BYTE] \"Perde o LDI. Inteiro. Nunca mais loga. Mas todo mundo que o NULL apagou volta.\"",
+      "---",
+      "Kaeda olha pra você. Pela primeira vez ela não tem plano.",
+      "[KAEDA] \"Tem outro jeito. A gente luta com ele lá fora, na arena, do jeito normal. Ninguém paga nada além de hematoma.\"",
+      "*Do jeito normal o Engenheiro remenda e começa de novo amanhã.*"
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Entrar no código do NULL_ENTITY e reescrever",
+        "next_scene": "4.fio.2",
+        "jogo": {
+          "tipo": "descosturar",
+          "id": "null"
+        },
+        "next_falha": "4.fio.2b",
+        "flags_set": [
+          "FIO_ENTROU"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Lutar com ele lá fora, do jeito normal",
+        "next_scene": "4.fio.remendo",
+        "luta": 8,
+        "next_falha": "4.2_derrota"
+      }
+    ]
+  },
+  {
+    "id": "4.fio.2b",
+    "title": "Costura Rasgada",
+    "text": [
+      "Um olho vermelho te acha no meio da página e o código do NULL te cospe pra fora feito espinho.",
+      "Você cai no meio da arena principal, de pé, sem conta reescrita e sem exploit. Ele está lá. Esperando.",
+      "[NULL_ENTITY] \"V0CÊ T3NT0U ENTR4R. 4G0R4 S41.\""
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Lutar",
+        "next_scene": "4.fio.remendo",
+        "luta": 8,
+        "next_falha": "4.2_derrota"
+      }
+    ]
+  },
+  {
+    "id": "4.fio.2",
+    "title": "Reescrito",
+    "text": [
+      "A página do NULL roda limpa até o centro. O núcleo vermelho acorrentado. Você encosta o exploit nele e ele para de bater.",
+      "Por um segundo o LDI inteiro fica em silêncio. Três bilhões de jogadores sentem um soluço no chão e não sabem por quê.",
+      "---",
+      "Você reescreve.",
+      "Não é código. É costura. Ponto por ponto, você desfaz o que o Engenheiro escreveu e devolve cada conta pro lugar. Cada Eco. Cada gaveta.",
+      "No último ponto, a linha ciano sai do núcleo e entra em você. Seu nome some da lista de jogadores.",
+      "[SISTEMA] \"CONTA: REESCRITA.\""
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Acordar",
+        "next_scene": "4.fio.fim"
+      }
+    ]
+  },
+  {
+    "id": "4.fio.fim",
+    "title": "Fio Solto",
+    "destaque": true,
+    "text": [
+      "Você acorda no quarto de três por três, em Marelia. O SBI no criado-mudo, apagado. Não liga mais. Nunca mais vai ligar.",
+      "No celular, uma mensagem de um número que não existe:",
+      "[KAEDA] \"Voltaram todos. Quatrocentos e doze. O Engenheiro sumiu do prédio, do sistema e do mapa. O NULL agora é só um nome num log.\"",
+      "[KAEDA] \"O velho guardou um backup seu. Diz que costura não se joga fora.\"",
+      "---",
+      "Você olha pela janela. Marelia continua igual, cobrando luz, água e aluguel.",
+      "Mas lá dentro, em algum ferro-velho embaixo de uma praça morta, tem um avatar sem textura sentado no lixo, esperando.",
+      "Fio solto é assim. Ninguém corta. Só fica ali, esperando alguém puxar.",
+      "[SISTEMA] \"FIO SOLTO · REESCRITO.\""
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Ver a sua jornada",
+        "next_scene": "fim:reescrito"
+      }
+    ]
+  },
+  {
+    "id": "4.fio.remendo",
+    "title": "Remendo",
+    "destaque": true,
+    "text": [
+      "NULL_ENTITY cai no meio da arena e se desfaz em pixel vermelho.",
+      "A plateia grita o seu nome errado. Você levanta o braço do jeito certo.",
+      "---",
+      "Três dias depois, Seu Byte te mostra o log: o NULL voltou. Menor, mais lento, com outro nome. O Engenheiro remendou.",
+      "[SEU BYTE] \"Remendo não é derrota, menino. É só costura que alguém vai ter que desfazer de novo.\"",
+      "Ele guarda o exploit inteiro numa caixa de sapato, embaixo do lixo.",
+      "[SEU BYTE] \"Quando você tiver coragem de pagar, ele tá aqui.\"",
+      "[SISTEMA] \"FIO SOLTO · REMENDO.\""
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Ver a sua jornada",
+        "next_scene": "fim:remendado"
+      }
     ]
   }
 ]

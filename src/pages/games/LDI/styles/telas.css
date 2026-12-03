@@ -106,3 +106,6 @@ html.ld-teclado .ld-rodape__btn:focus img { filter: drop-shadow(0 0 6px var(--lk
 /* finais próprios do Faro: caso encerrado (vitória) e caso arquivado (âmbar, não é derrota) */
 .ld-fim__titulo.is-encerrado { color: var(--lk-ciano, #22e3f5); }
 .ld-fim__titulo.is-arquivado { color: var(--lk-ambar, #ffb547); }
+/* finais próprios do Fio Solto: reescrito (ciano, pagou com a conta) e remendo (âmbar) */
+.ld-fim__titulo.is-reescrito { color: var(--lk-ciano, #22e3f5); }
+.ld-fim__titulo.is-remendado { color: var(--lk-ambar, #ffb547); }
