@@ -136,6 +136,7 @@
 @media (min-width: 900px) {
   .ld-titulo { inset-inline: 0; }
   .ld-capa { width: clamp(440px, calc((100dvh - 24px) * .66), 680px); }
+  .ld-capa__cabeca { padding-inline: 54px; }
   .ld-sumario { width: min(760px, 100%); }
   .ld-sumario__grade { flex-shrink: 0; min-height: min-content; }
 }
