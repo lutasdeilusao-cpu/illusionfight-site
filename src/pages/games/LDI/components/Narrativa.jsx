@@ -72,7 +72,7 @@ export const arteDe = nome => ARTES[`../arte/${nome}.webp`] || null
 const LETRAS_POR_TEMPO = 200
 // No último quadro, a escolha nunca abre antes de FIM_MIN: chegar no fim não quer dizer que terminou de ler.
 const FIM_MIN = 5000
-export default function Narrativa({ cenaId, linhas, veia, habilidades = [], nome, flags, tempo = 5000, pausado = false, onPronto }) {
+export default function Narrativa({ cenaId, linhas, veia, habilidades = [], nome, flags, tempo = 5000, pausado = false, onPronto, onContagem }) {
   // A lista de habilidades entra pela chave, não pela referência: aprender no
   // meio da cena não pode reiniciar o texto.
   const chaveHabs = habilidades.join(',')
@@ -141,9 +141,25 @@ export default function Narrativa({ cenaId, linhas, veia, habilidades = [], nome
   useEffect(() => {
     if (acabou) { if (!avisou.current) { avisou.current = true; onPronto?.() } return }
     if (manual || pausado) { fimEm.current = noFim && !manual ? null : fimEm.current; return }
-    const t = setTimeout(() => (noFim ? setAcabou(true) : setVistos(v => v + 1)), dur)
-    return () => clearTimeout(t)
-  }, [vistos, acabou, dur, onPronto, manual, pausado]) // eslint-disable-line react-hooks/exhaustive-deps
+    const terminaEm = performance.now() + dur
+    let timer
+    const contar = () => {
+      const restante = terminaEm - performance.now()
+      if (restante <= 0) {
+        if (noFim) setAcabou(true)
+        else setVistos(v => v + 1)
+        return
+      }
+      const segundos = Math.ceil(restante / 1000)
+      onContagem?.(segundos)
+      timer = setTimeout(contar, Math.ceil(restante - (segundos - 1) * 1000))
+    }
+    contar()
+    return () => {
+      clearTimeout(timer)
+      onContagem?.(null)
+    }
+  }, [vistos, acabou, dur, noFim, onPronto, onContagem, manual, pausado])
 
   // Câmera que acompanha a leitura: o quadro novo entra pelo topo e, se for
   // mais alto que a tela (arte grande + balões), a página desce suave até o fim

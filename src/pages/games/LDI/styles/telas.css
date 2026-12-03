@@ -66,10 +66,17 @@ html:has(.ld-rodape) { scroll-padding-bottom: calc(104px + env(safe-area-inset-b
 .ld-rodape {
   position: fixed; z-index: 40; left: var(--app-gutter); right: var(--app-gutter); bottom: 0;
   display: flex; align-items: center; justify-content: space-around; gap: 6px;
-  padding: 10px 14px calc(8px + env(safe-area-inset-bottom, 0px));
+  padding: 4px 14px calc(14px + env(safe-area-inset-bottom, 0px));
   background: linear-gradient(180deg, rgba(4, 5, 11, .2), rgba(4, 5, 11, .96) 30%);
   border-top: 0 solid transparent; border-width: 18px 18px 0;
   border-image: url('../assets/ui/barra.webp') 40 60 0 fill / 18px 18px 0 stretch;
+}
+.ld-rodape__contagem {
+  position: absolute; bottom: calc(100% + 8px); right: 14px;
+  display: grid; place-items: center; min-width: 32px; min-height: 32px; padding: 0 6px;
+  border: 1px solid var(--lk-ambar); border-radius: 50%;
+  background: #04050b; color: var(--lk-ambar); font: 800 1.05rem var(--lk-letra);
+  font-variant-numeric: tabular-nums; pointer-events: none;
 }
 .ld-rodape__btn {
   display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 64px; min-height: 52px; padding: 2px 6px;
