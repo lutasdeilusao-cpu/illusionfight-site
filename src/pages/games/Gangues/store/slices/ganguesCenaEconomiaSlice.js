@@ -10,6 +10,11 @@ import { repMarcosCruzados } from '../../data/ganguesLoadout.js'
 let storySaveTimer = null
 let storySavePendente = null
 let pendenteDesde = 0
+// Gravações saem EM FILA (uma só por vez, lendo o estado na hora de enviar): duas
+// em paralelo podiam chegar fora de ordem e a mais velha sobrescrevia a nova
+// (vencer o chefe grava o chefe e o domínio do bairro; o domínio sumia).
+let filaSave = Promise.resolve()
+let imediataMarcada = false
 // Com ações seguidas (farm, luta) o debounce sozinho nunca grava: no máximo
 // ESPERA_MAX_MS entre a 1ª ação pendente e a gravação.
 const ESPERA_MAX_MS = 2000
@@ -58,14 +63,22 @@ export default function createGanguesCenaEconomiaSlice(set, get) {
       if (!saveId) return
       ligarSaida()
       clearTimeout(storySaveTimer)
+      const ler = () => {
+        const { gangName, storyProgress, cenaProgresso, grana, rep, campaignClears, eventCharacterIds, inventario, equipamentos } = get()
+        return { gangName, storyProgress, cenaProgresso, grana, rep, campaignClears, eventCharacterIds, inventario, equipamentos }
+      }
       const gravar = (saindo = false) => {
         storySavePendente = null
         pendenteDesde = 0
-        const { gangName, storyProgress, cenaProgresso, grana, rep, campaignClears, eventCharacterIds, inventario, equipamentos } = get()
-        return salvarProgressoHistoria(saveId, { gangName, storyProgress, cenaProgresso, grana, rep, campaignClears, eventCharacterIds, inventario, equipamentos }, saindo)
+        if (saindo) return salvarProgressoHistoria(saveId, ler(), true)
+        filaSave = filaSave.then(() => salvarProgressoHistoria(saveId, ler())).catch(() => {})
+        return filaSave
       }
-      if (agora) gravar()
-      else {
+      if (agora) {
+        // Pedidos imediatos no mesmo instante (ex.: chefe + domínio) viram uma gravação só, com o estado final.
+        storySavePendente = gravar
+        if (!imediataMarcada) { imediataMarcada = true; queueMicrotask(() => { imediataMarcada = false; if (storySavePendente) storySavePendente() }) }
+      } else {
         if (!pendenteDesde) pendenteDesde = Date.now()
         storySavePendente = gravar
         if (Date.now() - pendenteDesde >= ESPERA_MAX_MS) gravar()
