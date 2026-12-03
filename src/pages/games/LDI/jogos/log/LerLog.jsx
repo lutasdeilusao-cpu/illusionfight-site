@@ -16,6 +16,7 @@ export default function LerLog({ t, caso: casoId, onFim }) {
   const G = (k, o) => t(`games.ldi.jogos.log.${k}`, o)
   const [marcadas, setMarcadas] = useState([])
   const [resultado, setResultado] = useState(null) // { certas, erradas }
+  if (import.meta.env.DEV) window.__ldjLog = caso // só no dev, pro robô de QA
   const tortas = caso.linhas.map((l, i) => (l.torta ? i : -1)).filter(i => i >= 0)
   useEffect(() => { const tm = setTimeout(() => focarPrimeiro('.ldj-log__linha'), 300); return () => clearTimeout(tm) }, [])
 

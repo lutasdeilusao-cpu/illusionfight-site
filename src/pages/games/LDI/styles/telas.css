@@ -103,3 +103,6 @@ html.ld-teclado .ld-rodape__btn:focus img { filter: drop-shadow(0 0 6px var(--lk
   text-shadow: 0 0 8px color-mix(in srgb, var(--quem, #9fb3c8) 55%, transparent);
 }
 .ld-quadro .ld-bloco--fala:has(.ld-bloco__nome) { margin-top: 44px !important; }
+/* finais próprios do Faro: caso encerrado (vitória) e caso arquivado (âmbar, não é derrota) */
+.ld-fim__titulo.is-encerrado { color: var(--lk-ciano, #22e3f5); }
+.ld-fim__titulo.is-arquivado { color: var(--lk-ambar, #ffb547); }

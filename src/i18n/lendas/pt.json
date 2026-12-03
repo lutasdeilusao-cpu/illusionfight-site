@@ -26,7 +26,9 @@
         "status_fork": "Saiu do jogo",
         "guest_titulo": "Jogando sem conta",
         "guest_desc": "Sem conta, a jornada vive só nesta aba: recarregou ou fechou, perdeu. Com uma conta grátis, ela fica salva e você continua de onde parou.",
-        "guest_criar_conta": "Criar conta grátis"
+        "guest_criar_conta": "Criar conta grátis",
+        "status_encerrado": "encerrado",
+        "status_arquivado": "arquivado"
       },
       "jogo": {
         "ato": "Ato {n}",
@@ -80,7 +82,11 @@
         "derrota_texto": "Dessa vez o sistema venceu. A jornada acaba aqui, mas toda Veia tem outro caminho.",
         "fork_titulo": "Você saiu do jogo",
         "fork_texto": "Você recusou a Kaeda e voltou pro Mundo de Realidade. Às vezes, não entrar também é escolha.",
-        "habilidades": "{n} de 3 habilidades"
+        "habilidades": "{n} de 3 habilidades",
+        "encerrado_titulo": "Caso Encerrado",
+        "encerrado_texto": "O fio vermelho fechou. O Engenheiro caiu com prova na mão, e os Ecos do depósito voltaram pra casa.",
+        "arquivado_titulo": "Caso Arquivado",
+        "arquivado_texto": "Faltou prova. O Engenheiro sumiu, o depósito virou barro. Caso arquivado não é caso perdido: é caso esperando quem tenha paciência."
       },
       "veias": {
         "1": {
@@ -552,7 +558,248 @@
           },
           "lupa": "Mova a lupa (setas, WASD ou analógico) · Enter ou A examina",
           "recomecar": "Recomeçar o caso",
-          "fechar_assim": "Fechar assim mesmo"
+          "fechar_assim": "Fechar assim mesmo",
+          "ir_para": "Ir para: {lugar}",
+          "abrigo": {
+            "titulo": "O Abrigo Invadido",
+            "intro": "Quatro cômodos. Alguém entrou essa noite. Ande pela casa: quem entra sempre esquece alguma coisa.",
+            "comodo": {
+              "sala": "Sala",
+              "corredor": "Corredor",
+              "quarto": "Quarto da Kaeda",
+              "deposito": "Depósito"
+            },
+            "obj": {
+              "pegada": {
+                "nome": "Pegada no mapa",
+                "pista": "Bota de barro em cima do mapa da cidade. Bota da Kaeda: ela pisou quando chegou e viu a porta aberta."
+              },
+              "alfinete": {
+                "nome": "Alfinete com canto de foto",
+                "pista": "Tinha uma foto aqui. Arrancaram com pressa, ficou o canto. Mas o canto é velho: isso foi semana passada."
+              },
+              "pastel": {
+                "nome": "Pastel mordido",
+                "pista": "Ainda morno. É do Dentinho, que come de madrugada. Ele dormiu aqui e não ouviu nada."
+              },
+              "rastreador": {
+                "nome": "Chip com luz vermelha",
+                "pista": "Rastreador, grudado embaixo da mesa. Alguém quer saber tudo que se fala nessa sala."
+              },
+              "caneca": {
+                "nome": "Xícara com batom",
+                "pista": "Batom rosa na borda. A Kaeda não usa batom."
+              },
+              "cigarro": {
+                "nome": "Cinzeiro de punho",
+                "pista": "Cigarro de dados apagado. É da Kaeda. Ela fuma quando pensa demais."
+              },
+              "fechadura": {
+                "nome": "Fechadura arranhada",
+                "pista": "A saída de emergência foi forçada. Os arranhões estão do lado de DENTRO."
+              },
+              "chaveiro": {
+                "nome": "Chaveiro holográfico",
+                "pista": "Caído no chão do depósito. Abre portas de servidor. Alguém largou na pressa."
+              },
+              "bilhete": {
+                "nome": "Bilhete com um olho",
+                "pista": "Um olho desenhado e mais nada. É a assinatura do Vigia, o usuário 47."
+              },
+              "sobretudo": {
+                "nome": "Pedaço de sobretudo",
+                "pista": "Tecido bege preso num prego do corredor. Rasgou de quem passou rente à parede."
+              },
+              "cabo": {
+                "nome": "Cabo do servidor",
+                "pista": "Arrancado do servidor ainda faísca. Copiaram os logs e saíram sem desligar direito."
+              },
+              "tenis": {
+                "nome": "Tênis com barro laranja",
+                "pista": "Barro laranja. Em Marelia virtual só tem barro assim num lugar: o Depósito da Coleta."
+              }
+            },
+            "deducao": {
+              "0": "Não entraram pra roubar: entraram pra deixar um rastreador. Ordem do Vigia.",
+              "1": "Quem entrou era de casa: batom na xícara, sobretudo bege no prego. A Vera.",
+              "2": "Saiu forçando a porta dos fundos por dentro, e veio do Depósito da Coleta.",
+              "3": "Levou os logs: cabo arrancado e o chaveiro que abre o servidor."
+            }
+          },
+          "leste": {
+            "titulo": "Os Escritórios da Arena Leste",
+            "intro": "Quatro salas atrás da arquibancada. Quinze minutos. Ninguém pode saber que você passou.",
+            "comodo": {
+              "recepcao": "Recepção",
+              "corredor": "Corredor",
+              "escritorio": "Escritório do Gerente",
+              "seguranca": "Segurança"
+            },
+            "obj": {
+              "ingresso": {
+                "nome": "Ingresso rasgado",
+                "pista": "Luta do 47. Três horários impressos um por cima do outro."
+              },
+              "cartao": {
+                "nome": "Cartão de acesso rachado",
+                "pista": "Igual ao da Vera. Todo mundo aqui entra com cartão emprestado."
+              },
+              "copo": {
+                "nome": "Copo de energético",
+                "pista": "Digital de gordura. Alguém comeu e trabalhou aqui de madrugada. Normal em arena."
+              },
+              "caderno": {
+                "nome": "Caderninho com um olho",
+                "pista": "Datas e valores. Do lado de cada um, o olho do Vigia. É uma conta de pagamento."
+              },
+              "lente": {
+                "nome": "Lente de câmera quebrada",
+                "pista": "A câmera do corredor. Quebraram de fora pra dentro, com uma pancada só."
+              },
+              "envelope": {
+                "nome": "Envelope de moedas",
+                "pista": "Crédito limpo, contado em pilhas. Quem recebe assim não pode declarar."
+              },
+              "pendrive": {
+                "nome": "Pendrive sem etiqueta",
+                "pista": "Arrancaram a etiqueta. Dentro, só um endereço de envio automático."
+              },
+              "foto_aperto": {
+                "nome": "Foto do aperto de mão",
+                "pista": "O gerente e um homem de terno. O rosto do de terno foi riscado com caneta."
+              },
+              "luva": {
+                "nome": "Luva com chip na costura",
+                "pista": "Um chip costurado na luva. Quem luta com ela manda a luta pra outro lugar."
+              },
+              "chave_vermelha": {
+                "nome": "Chave vermelha",
+                "pista": "Do armário de limpeza. Ninguém esconde nada lá: o cheiro denuncia."
+              },
+              "pager": {
+                "nome": "Pager piscando",
+                "pista": "Mensagem curta, toda noite às 03:47: \"entregue\"."
+              },
+              "caneca_sol": {
+                "nome": "Caneca com um sol",
+                "pista": "O sol estilizado da Yohualticit. Brinde de quem paga as contas."
+              }
+            },
+            "deducao": {
+              "0": "As lutas do 47 eram reprogramadas pela luva com chip.",
+              "1": "O gerente recebe do Vigia: caderninho e envelope batem.",
+              "2": "O homem de terno da foto trabalha na Yohualticit.",
+              "3": "Tudo que é coletado vai sozinho pra um endereço às 03:47."
+            }
+          },
+          "deposito": {
+            "titulo": "O Depósito da Coleta",
+            "intro": "Pátio, galpão e o corredor de servidores. O holofote passa de dois em dois minutos. Vá até o cofre.",
+            "comodo": {
+              "patio": "Pátio",
+              "galpao": "Galpão",
+              "servidores": "Corredor de Servidores"
+            },
+            "obj": {
+              "pegada_barro": {
+                "nome": "Pegada no barro",
+                "pista": "Tênis pequeno. O Dentinho, de novo? Ele entrega coisa pra todo mundo."
+              },
+              "cadeado": {
+                "nome": "Cadeado arrombado",
+                "pista": "Cortado com força bruta. Não foi chave, foi braço."
+              },
+              "etiqueta": {
+                "nome": "Etiqueta de caixa",
+                "pista": "Um número de conta e uma palavra: ECO."
+              },
+              "botao_sobretudo": {
+                "nome": "Botão bege",
+                "pista": "Caiu de um sobretudo. Você já viu esse botão."
+              },
+              "cigarro_pixel": {
+                "nome": "Cigarro de pixel",
+                "pista": "Ainda brilha. Igual os da Kaeda... ou de qualquer um que fuma dado."
+              },
+              "pe_de_cabra": {
+                "nome": "Pé de cabra azul",
+                "pista": "Tinta azul descascando. Usaram faz pouco, ainda está quente."
+              },
+              "lamina": {
+                "nome": "Lâmina de servidor",
+                "pista": "Puxada pra fora, faiscando. Alguém tentou desligar alguma coisa e desistiu."
+              },
+              "prancheta": {
+                "nome": "Prancheta",
+                "pista": "Lista de entrega. Presa no clipe, a metade de uma foto."
+              },
+              "drone": {
+                "nome": "Drone caído",
+                "pista": "Segurança do depósito. Derrubado por alguém que sabia onde bater."
+              },
+              "cubo": {
+                "nome": "Cubo de dados",
+                "pista": "Brilha por dentro. Tem uma conta inteira aqui. Tem uma pessoa aqui."
+              },
+              "foto_metade": {
+                "nome": "Metade da foto",
+                "pista": "A outra metade do homem de terno. Junta com a sua e é um rosto inteiro."
+              },
+              "botao_emergencia": {
+                "nome": "Botão de emergência",
+                "pista": "Tampa levantada. Ninguém apertou. Ainda."
+              }
+            },
+            "deducao": {
+              "0": "Os cubos são contas de Ecos coletadas. Gente guardada em caixa.",
+              "1": "A outra metade da foto: o rosto do Engenheiro.",
+              "2": "Alguém arrombou o caminho antes de você, com pé de cabra."
+            }
+          },
+          "mural": {
+            "titulo": "O Mural",
+            "intro": "Tudo desde o cubo 47 pregado na parede. Ligue o que prova. Prova que não fecha vira desculpa.",
+            "obj": {
+              "polaroid": {
+                "nome": "A foto inteira",
+                "pista": "As duas metades coladas. O homem de terno tem rosto agora."
+              },
+              "mapa": {
+                "nome": "Mapa da rota",
+                "pista": "Cubo 47, abrigo, Arena Leste, depósito. Tudo na mesma linha."
+              },
+              "log": {
+                "nome": "Log das 03:47",
+                "pista": "Todas as linhas tortas, de todos os registros, na mesma hora."
+              },
+              "chave": {
+                "nome": "Chave do cofre",
+                "pista": "A chave do cofre do gerente, presa num cartão."
+              },
+              "cracha": {
+                "nome": "Crachá da Yohualticit",
+                "pista": "Engenheiro de Integridade. Sem nome. Com foto."
+              },
+              "carretel": {
+                "nome": "Carretel de fio",
+                "pista": "Fio vermelho. Não prova nada sozinho. Mas segura tudo."
+              },
+              "envelope": {
+                "nome": "Envelope de moedas",
+                "pista": "O pagamento do Vigia pro gerente."
+              },
+              "cubo": {
+                "nome": "Cubo de dados",
+                "pista": "Uma conta coletada. Alguém dentro."
+              }
+            },
+            "deducao": {
+              "0": "O rosto da foto é o do crachá: o Engenheiro.",
+              "1": "Toda coleta saiu às 03:47 e seguiu a mesma rota.",
+              "2": "O dinheiro do cofre pagou pra arena olhar pro lado.",
+              "3": "As contas coletadas são gente."
+            }
+          }
         },
         "tipos": {
           "investigacao": "Investigação",
@@ -623,13 +870,28 @@
             "desconectou": "DESCONECTOU",
             "copiou": "COPIOU DADOS DE {lugar}",
             "aviso": "RECEBEU AVISO DE COLETA",
-            "marcada": "CONTA {lugar} MARCADA P/ COLETA"
+            "marcada": "CONTA {lugar} MARCADA P/ COLETA",
+            "remarcada": "LUTA DE {lugar} REMARCADA",
+            "luta": "LUTA {lugar}",
+            "enviou": "ENVIOU ARQUIVO P/ {lugar}"
           },
           "cubo47": {
             "titulo": "O Log do Cubo 47",
             "cabeca": "MDI · registro de acesso · cubo 47",
             "intro": "É chato. É muito chato. No meio do chato tem linha torta. Marque as que não batem.",
             "achou": "Uma credencial que não existe entrou às 03:47 e copiou tudo. E o aviso chegou com ele desconectado."
+          },
+          "abrigo": {
+            "titulo": "A Porta do Abrigo",
+            "cabeca": "abrigo · registro da porta de manutenção",
+            "intro": "Cada vez que alguém passa a palma, a porta anota. Marque o que não bate.",
+            "achou": "A Vera desconectou às 23:30 e mesmo assim entrou às 03:47, copiou o servidor e saiu pelos fundos."
+          },
+          "leste": {
+            "titulo": "As Lutas da Arena Leste",
+            "cabeca": "Arena Leste · agenda de lutas · dia 12",
+            "intro": "Luta marcada, luta lutada. Menos algumas. Marque as tortas.",
+            "achou": "As lutas do 47 foram remarcadas duas vezes, e às 03:47 tudo foi enviado pro Depósito da Coleta."
           }
         },
         "descosturar": {

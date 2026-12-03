@@ -5,10 +5,14 @@
 // Fase 2 — Quadro: as pistas achadas viram cartões; ligar duas com o fio
 // vermelho testa uma dedução. Par certo = dedução (flag); par errado = a
 // pista esfria (o caso aguenta `erros` ligações erradas).
+// Caso com `comodos`: vários cômodos ligados por portas (setas desenhadas com o
+// nome do destino); anda-se de um pro outro e as pistas de todos vão pro mesmo
+// quadro. Caso sem `comodos` é um cômodo só (fundo/objetos no próprio caso).
 // Termina com onFim({ ok, flags, itens, pistas }). Toque, teclado e controle.
 import { useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { CASOS } from './casos'
+import setaPorta from '../../assets/ui/porta-seta.webp'
 import Panorama from '../comum/Panorama'
 import { focarPrimeiro, useModoControle } from '../../controle/lendasControle'
 import { somEscolha } from '../../batalha/som'
@@ -18,6 +22,13 @@ const chave = (a, b) => [a, b].sort().join('+')
 
 export default function Investigacao({ t, caso: casoId, onFim }) {
   const caso = CASOS[casoId]
+  const comodos = useMemo(() => caso.comodos || { unico: { fundo: caso.fundo, proporcao: caso.proporcao, objetos: caso.objetos, portas: [] } }, [caso])
+  const todos = useMemo(() => Object.values(comodos).flatMap(c => c.objetos), [comodos])
+  const [onde, setOnde] = useState(caso.inicio || 'unico')
+  const [chega, setChega] = useState(null) // de que lado da sala você entra (0 = esquerda, 1 = direita)
+  const aqui = comodos[onde]
+  // só no dev: o robô de QA lê as deduções certas daqui (nunca vai pro build)
+  if (import.meta.env.DEV) window.__ldjCaso = caso
   const modo = useModoControle()
   const T = (k, o) => t(`games.ldi.jogos.investigacao.${casoId}.${k}`, o)
   const G = (k, o) => t(`games.ldi.jogos.investigacao.${k}`, o)
@@ -56,11 +67,11 @@ export default function Investigacao({ t, caso: casoId, onFim }) {
     onFim({
       ok,
       flags: feitas.map(i => caso.deducoes[i].flag),
-      itens: caso.objetos.filter(o => o.item && achados.includes(o.id)).map(o => o.item),
+      itens: todos.filter(o => o.item && achados.includes(o.id)).map(o => o.item),
       pistas: feitas.map(i => T(`deducao.${i}`)),
     })
   }
-  const recomecar = () => { setFase('vasculhar'); setAchados([]); setAberto(null); setSel(null); setFeitas([]); setTentadas([]); setErros(0) }
+  const recomecar = () => { setOnde(caso.inicio || 'unico'); setChega(null); setFase('vasculhar'); setAchados([]); setAberto(null); setSel(null); setFeitas([]); setTentadas([]); setErros(0) }
   const esfriou = erros >= caso.erros
   const tudo = feitas.length === caso.deducoes.length
 
@@ -71,19 +82,27 @@ export default function Investigacao({ t, caso: casoId, onFim }) {
           <small>{G('rotulo')}</small>
           <h2>{T('titulo')}</h2>
         </div>
-        <span className="ldj__placar">{fase === 'vasculhar' ? G('achados', { n: achados.length, total: caso.objetos.length }) : G('deducoes', { n: feitas.length, total: caso.deducoes.length })}</span>
+        <span className="ldj__placar">{fase === 'vasculhar' ? G('achados', { n: achados.length, total: todos.length }) : G('deducoes', { n: feitas.length, total: caso.deducoes.length })}</span>
       </header>
 
       {fase === 'vasculhar' && (
         <>
           <p className="ldj__dica">{T('intro')}</p>
           {/* cenário grande: arrasta de um lado pro outro (dedo, mouse, setas) */}
-          <Panorama proporcao={caso.proporcao} rotulo={T('titulo')}>
-            <img className="ldj-invest__fundo" src={caso.fundo} alt="" draggable="false" />
-            {caso.objetos.map(o => (
+          {caso.comodos && <p className="ldj-invest__comodo">{T(`comodo.${onde}`)}</p>}
+          <Panorama key={onde} proporcao={aqui.proporcao} inicio={chega ?? aqui.inicio ?? 0.5} rotulo={T('titulo')}>
+            <img className="ldj-invest__fundo" src={aqui.fundo} alt="" draggable="false" />
+            {aqui.objetos.map(o => (
               <button key={o.id} type="button" tabIndex={-1} className={`ldj-invest__obj${achados.includes(o.id) ? ' is-visto' : ''}`}
                 style={{ left: `${o.x}%`, top: `${o.y}%`, width: `${o.w}%` }} onClick={() => examinar(o)} aria-label={T(`obj.${o.id}.nome`)}>
                 <img src={o.arte} alt="" draggable="false" />
+              </button>
+            ))}
+            {(aqui.portas || []).map(p => (
+              <button key={p.para} type="button" tabIndex={-1} className="ldj-invest__porta" style={{ left: `${p.x}%`, top: `${p.y}%` }}
+                onClick={() => { somEscolha(); setChega(p.chega ?? null); setOnde(p.para) }} aria-label={G('ir_para', { lugar: T(`comodo.${p.para}`) })}>
+                <img src={setaPorta} alt="" draggable="false" style={p.giro ? { transform: `rotate(${p.giro}deg)` } : undefined} />
+                <span>{T(`comodo.${p.para}`)}</span>
               </button>
             ))}
           </Panorama>
@@ -99,11 +118,11 @@ export default function Investigacao({ t, caso: casoId, onFim }) {
           <p className="ldj__dica">{esfriou ? G('esfriou') : tudo ? G('tudo') : G('quadro_dica')}</p>
           <div className="ldj-invest__quadro">
             {achados.map(id => {
-              const o = caso.objetos.find(x => x.id === id)
+              const o = todos.find(x => x.id === id)
               const usado = feitas.some(i => caso.deducoes[i].pistas.includes(id))
               return (
                 <button key={id} type="button" disabled={esfriou || tudo}
-                  className={`ldj-invest__cartao${sel === id ? ' is-sel' : ''}${usado ? ' is-ligado' : ''}`} onClick={() => ligar(id)}>
+                  data-pista={id} className={`ldj-invest__cartao${sel === id ? ' is-sel' : ''}${usado ? ' is-ligado' : ''}`} onClick={() => ligar(id)}>
                   <img src={o.arte} alt="" draggable="false" />
                   <b>{T(`obj.${id}.nome`)}</b>
                   <small>{T(`obj.${id}.pista`)}</small>

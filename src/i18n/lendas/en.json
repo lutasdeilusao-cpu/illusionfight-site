@@ -26,7 +26,9 @@
         "status_fork": "Walked away",
         "guest_titulo": "Playing without an account",
         "guest_desc": "Without an account, the journey only lives in this tab: reload or close it and it is gone. With a free account it stays saved and you pick up where you left off.",
-        "guest_criar_conta": "Create a free account"
+        "guest_criar_conta": "Create a free account",
+        "status_encerrado": "case closed",
+        "status_arquivado": "case filed"
       },
       "jogo": {
         "ato": "Act {n}",
@@ -80,7 +82,11 @@
         "derrota_texto": "This time the system won. The journey ends here, but every Vein has another path.",
         "fork_titulo": "You walked away",
         "fork_texto": "You turned Kaeda down and went back to the World of Reality. Sometimes not going in is a choice too.",
-        "habilidades": "{n} of 3 skills"
+        "habilidades": "{n} of 3 skills",
+        "encerrado_titulo": "Case Closed",
+        "encerrado_texto": "The red string closed. The Engineer fell with proof in hand, and the Echoes from the depot went home.",
+        "arquivado_titulo": "Case Filed",
+        "arquivado_texto": "Not enough proof. The Engineer vanished, the depot turned to clay. A filed case isn't a lost case: it's waiting for someone patient."
       },
       "veias": {
         "1": {
@@ -552,7 +558,248 @@
           },
           "lupa": "Move the magnifier (arrows, WASD or stick) · Enter or A examines",
           "recomecar": "Restart the case",
-          "fechar_assim": "Close it anyway"
+          "fechar_assim": "Close it anyway",
+          "ir_para": "Go to: {lugar}",
+          "abrigo": {
+            "titulo": "The Broken-Into Hideout",
+            "intro": "Four rooms. Someone got in tonight. Walk the house: whoever comes in always forgets something.",
+            "comodo": {
+              "sala": "Living room",
+              "corredor": "Hallway",
+              "quarto": "Kaeda's room",
+              "deposito": "Storage"
+            },
+            "obj": {
+              "pegada": {
+                "nome": "Footprint on the map",
+                "pista": "Muddy boot on the city map. Kaeda's boot: she stepped on it when she arrived and saw the door open."
+              },
+              "alfinete": {
+                "nome": "Pin with a photo corner",
+                "pista": "There was a photo here. Ripped off in a hurry, the corner stayed. But the corner is old: that was last week."
+              },
+              "pastel": {
+                "nome": "Bitten pastel",
+                "pista": "Still warm. It's Dentinho's, he eats at dawn. He slept here and heard nothing."
+              },
+              "rastreador": {
+                "nome": "Chip with a red light",
+                "pista": "A tracker, stuck under the table. Someone wants to hear everything said in this room."
+              },
+              "caneca": {
+                "nome": "Cup with lipstick",
+                "pista": "Pink lipstick on the rim. Kaeda doesn't wear lipstick."
+              },
+              "cigarro": {
+                "nome": "Fist ashtray",
+                "pista": "A put-out data cigarette. Kaeda's. She smokes when she thinks too much."
+              },
+              "fechadura": {
+                "nome": "Scratched lock",
+                "pista": "The emergency exit was forced. The scratches are on the INSIDE."
+              },
+              "chaveiro": {
+                "nome": "Holographic key fob",
+                "pista": "Dropped on the storage floor. Opens server doors. Someone left it in a hurry."
+              },
+              "bilhete": {
+                "nome": "Note with an eye",
+                "pista": "A drawn eye and nothing else. It's the Watcher's signature, user 47."
+              },
+              "sobretudo": {
+                "nome": "Piece of trench coat",
+                "pista": "Beige fabric caught on a hallway nail. Torn from someone who brushed the wall."
+              },
+              "cabo": {
+                "nome": "Server cable",
+                "pista": "Yanked from the server, still sparking. They copied the logs and left without shutting it down."
+              },
+              "tenis": {
+                "nome": "Sneaker with orange clay",
+                "pista": "Orange clay. In virtual Marelia there's clay like that in one place only: the Collection Depot."
+              }
+            },
+            "deducao": {
+              "0": "They didn't come in to steal: they came to plant a tracker. The Watcher's orders.",
+              "1": "Whoever came in was family: lipstick on the cup, beige trench coat on the nail. Vera.",
+              "2": "Left forcing the back door from inside, and came from the Collection Depot.",
+              "3": "Took the logs: cable yanked and the fob that opens the server."
+            }
+          },
+          "leste": {
+            "titulo": "The East Arena Offices",
+            "intro": "Four rooms behind the stands. Fifteen minutes. Nobody can know you were here.",
+            "comodo": {
+              "recepcao": "Reception",
+              "corredor": "Hallway",
+              "escritorio": "Manager's Office",
+              "seguranca": "Security"
+            },
+            "obj": {
+              "ingresso": {
+                "nome": "Torn ticket",
+                "pista": "47's fight. Three times printed one over the other."
+              },
+              "cartao": {
+                "nome": "Cracked access card",
+                "pista": "Just like Vera's. Everyone here gets in with a borrowed card."
+              },
+              "copo": {
+                "nome": "Energy drink cup",
+                "pista": "A greasy fingerprint. Someone ate and worked here at dawn. Normal in an arena."
+              },
+              "caderno": {
+                "nome": "Notebook with an eye",
+                "pista": "Dates and amounts. Next to each, the Watcher's eye. It's a payment ledger."
+              },
+              "lente": {
+                "nome": "Broken camera lens",
+                "pista": "The hallway camera. Broken from outside in, with a single blow."
+              },
+              "envelope": {
+                "nome": "Envelope of coins",
+                "pista": "Clean credit, counted in stacks. Whoever gets paid like this can't declare it."
+              },
+              "pendrive": {
+                "nome": "Unlabeled stick",
+                "pista": "Label ripped off. Inside, just an auto-send address."
+              },
+              "foto_aperto": {
+                "nome": "Handshake photo",
+                "pista": "The manager and a man in a suit. The suit's face scratched out with a pen."
+              },
+              "luva": {
+                "nome": "Glove with a chip in the seam",
+                "pista": "A chip sewn into the glove. Whoever fights with it sends the fight somewhere else."
+              },
+              "chave_vermelha": {
+                "nome": "Red key",
+                "pista": "From the cleaning closet. Nobody hides anything there: the smell gives it away."
+              },
+              "pager": {
+                "nome": "Blinking pager",
+                "pista": "A short message, every night at 03:47: \"delivered\"."
+              },
+              "caneca_sol": {
+                "nome": "Mug with a sun",
+                "pista": "Yohualticit's stylized sun. A gift from whoever pays the bills."
+              }
+            },
+            "deducao": {
+              "0": "47's fights were reprogrammed through the chipped glove.",
+              "1": "The manager gets paid by the Watcher: ledger and envelope match.",
+              "2": "The man in the suit in the photo works for Yohualticit.",
+              "3": "Everything collected goes on its own to one address at 03:47."
+            }
+          },
+          "deposito": {
+            "titulo": "The Collection Depot",
+            "intro": "Yard, warehouse and the server corridor. The floodlight passes every two minutes. Get to the vault.",
+            "comodo": {
+              "patio": "Yard",
+              "galpao": "Warehouse",
+              "servidores": "Server Corridor"
+            },
+            "obj": {
+              "pegada_barro": {
+                "nome": "Print in the clay",
+                "pista": "A small sneaker. Dentinho again? He delivers stuff for everyone."
+              },
+              "cadeado": {
+                "nome": "Broken padlock",
+                "pista": "Cut with brute force. Not a key, an arm."
+              },
+              "etiqueta": {
+                "nome": "Crate tag",
+                "pista": "An account number and one word: ECHO."
+              },
+              "botao_sobretudo": {
+                "nome": "Beige button",
+                "pista": "Fell off a trench coat. You've seen this button before."
+              },
+              "cigarro_pixel": {
+                "nome": "Pixel cigarette",
+                "pista": "Still glowing. Like Kaeda's... or anyone who smokes data."
+              },
+              "pe_de_cabra": {
+                "nome": "Blue crowbar",
+                "pista": "Peeling blue paint. Used recently, still warm."
+              },
+              "lamina": {
+                "nome": "Server blade",
+                "pista": "Pulled out, sparking. Someone tried to shut something down and gave up."
+              },
+              "prancheta": {
+                "nome": "Clipboard",
+                "pista": "A delivery list. Held in the clip, half a photo."
+              },
+              "drone": {
+                "nome": "Fallen drone",
+                "pista": "Depot security. Taken down by someone who knew where to hit."
+              },
+              "cubo": {
+                "nome": "Data cube",
+                "pista": "Glowing inside. There's a whole account in here. There's a person in here."
+              },
+              "foto_metade": {
+                "nome": "Half of the photo",
+                "pista": "The other half of the man in the suit. Put it with yours and it's a whole face."
+              },
+              "botao_emergencia": {
+                "nome": "Emergency button",
+                "pista": "Cover flipped up. Nobody pressed it. Yet."
+              }
+            },
+            "deducao": {
+              "0": "The cubes are collected Echo accounts. People stored in boxes.",
+              "1": "The other half of the photo: the Engineer's face.",
+              "2": "Someone broke the way open before you, with a crowbar."
+            }
+          },
+          "mural": {
+            "titulo": "The Wall",
+            "intro": "Everything since cube 47 pinned to the wall. Connect what proves it. Proof that doesn't close becomes an excuse.",
+            "obj": {
+              "polaroid": {
+                "nome": "The whole photo",
+                "pista": "Both halves glued. The man in the suit has a face now."
+              },
+              "mapa": {
+                "nome": "Route map",
+                "pista": "Cube 47, hideout, East Arena, depot. All on the same line."
+              },
+              "log": {
+                "nome": "The 03:47 log",
+                "pista": "Every crooked line, from every log, at the same hour."
+              },
+              "chave": {
+                "nome": "Safe key",
+                "pista": "The key to the manager's safe, taped to a card."
+              },
+              "cracha": {
+                "nome": "Yohualticit badge",
+                "pista": "Integrity Engineer. No name. With a photo."
+              },
+              "carretel": {
+                "nome": "Spool of string",
+                "pista": "Red string. Proves nothing alone. But holds everything."
+              },
+              "envelope": {
+                "nome": "Envelope of coins",
+                "pista": "The Watcher's payment to the manager."
+              },
+              "cubo": {
+                "nome": "Data cube",
+                "pista": "A collected account. Someone inside."
+              }
+            },
+            "deducao": {
+              "0": "The face in the photo is the one on the badge: the Engineer.",
+              "1": "Every collection left at 03:47 and followed the same route.",
+              "2": "The money in the safe paid the arena to look away.",
+              "3": "The collected accounts are people."
+            }
+          }
         },
         "tipos": {
           "investigacao": "Investigation",
@@ -623,13 +870,28 @@
             "desconectou": "DISCONNECTED",
             "copiou": "COPIED DATA FROM {lugar}",
             "aviso": "RECEIVED COLLECTION NOTICE",
-            "marcada": "ACCOUNT {lugar} FLAGGED FOR COLLECTION"
+            "marcada": "ACCOUNT {lugar} FLAGGED FOR COLLECTION",
+            "remarcada": "FIGHT {lugar} RESCHEDULED",
+            "luta": "FIGHT {lugar}",
+            "enviou": "SENT FILE TO {lugar}"
           },
           "cubo47": {
             "titulo": "The Cube 47 Log",
             "cabeca": "MDI · access log · cube 47",
             "intro": "It's boring. Very boring. In the middle of the boring there's a crooked line. Mark the ones that don't add up.",
             "achou": "A credential that doesn't exist came in at 03:47 and copied everything. And the notice arrived while he was offline."
+          },
+          "abrigo": {
+            "titulo": "The Hideout Door",
+            "cabeca": "hideout · maintenance door log",
+            "intro": "Every time someone presses a palm, the door writes it down. Mark what doesn't add up.",
+            "achou": "Vera disconnected at 23:30 and still came in at 03:47, copied the server and left through the back."
+          },
+          "leste": {
+            "titulo": "The East Arena Fights",
+            "cabeca": "East Arena · fight schedule · day 12",
+            "intro": "Fight booked, fight fought. Except some. Mark the crooked ones.",
+            "achou": "47's fights were rescheduled twice, and at 03:47 everything was sent to the Collection Depot."
           }
         },
         "descosturar": {

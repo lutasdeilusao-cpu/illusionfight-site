@@ -263,13 +263,441 @@
           "tipo": "investigacao",
           "id": "cartorio"
         },
-        "next_scene": "2.1",
-        "next_falha": "2.1"
+        "next_scene": "2.faro.1",
+        "next_falha": "2.faro.1"
       },
       {
         "id": "B",
         "label": "Ir no endereço ao meio-dia",
-        "next_scene": "2.1"
+        "next_scene": "2.faro.1"
+      }
+    ]
+  },
+  {
+    "id": "2.faro.1",
+    "title": "A Porta Arrombada",
+    "capitulo": "Faro · O Abrigo",
+    "text": [
+      "O endereço dá numa estação de metrô que o LDI esqueceu de apagar. Escada rolante parada, catraca enferrujada, cheiro de óleo e de cabo queimado.",
+      "No fim da plataforma, uma porta de manutenção. Aberta. Ninguém deixa porta assim aberta de propósito.",
+      "---",
+      "Lá dentro, uma mulher de capuz está de pé no meio da sala, parada igual estátua. Não se vira quando você entra.",
+      "[KAEDA] \"Não pisa no mapa.\"",
+      "Você olha pro chão. Tem um mapa de papel rasgado, e em cima dele uma bota de barro.",
+      "[KAEDA] \"Meu nome é Kaeda. Eu te chamei porque você repara. Essa noite alguém entrou no meu abrigo, e eu não reparei.\"",
+      "---",
+      "Ela finalmente olha pra você. Olho de quem dormiu pouco e confia em menos ainda.",
+      "[KAEDA] \"Somos quatro na Organização. Eu, a Vera, o Dentinho e um terminal velho. Um de nós abriu a porta.\"",
+      "[KAEDA] \"Você tem até o café esfriar. Me diz quem.\"",
+      "Regra de rua: quem chega primeiro na cena é suspeito também. Ela sabe disso. Você também."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Vasculhar o abrigo, cômodo por cômodo",
+        "next_scene": "2.faro.2",
+        "jogo": {
+          "tipo": "investigacao",
+          "id": "abrigo"
+        },
+        "next_falha": "2.faro.2b"
+      },
+      {
+        "id": "B",
+        "label": "\"Primeiro me diz onde você estava ontem.\"",
+        "next_scene": "2.faro.1b",
+        "flags_set": [
+          "FARO_DESCONFIOU"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2.faro.1b",
+    "title": "Pergunta Certa",
+    "text": [
+      "Kaeda ri pelo nariz. Não é graça. É respeito.",
+      "[KAEDA] \"Na Arena Leste. Assistindo um tal de usuário 47 não aparecer na luta dele pela terceira vez.\"",
+      "Ela joga um cartão de catraca na mesa. Hora de entrada, hora de saída. Bate.",
+      "[KAEDA] \"Satisfeito? Agora vai olhar a minha casa.\""
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Vasculhar o abrigo, cômodo por cômodo",
+        "next_scene": "2.faro.2",
+        "jogo": {
+          "tipo": "investigacao",
+          "id": "abrigo"
+        },
+        "next_falha": "2.faro.2b"
+      }
+    ]
+  },
+  {
+    "id": "2.faro.2",
+    "title": "Quem Abriu",
+    "text": [
+      "Você volta pra sala com o quadro na cabeça. Kaeda não pergunta. Espera.",
+      "{flag:FARO_RASTREADOR} \"Não entraram pra roubar. Entraram pra deixar.\" Você mostra o chip preto de luz vermelha. Embaixo do mapa. O bilhete com o olho desenhado é a assinatura de quem manda: o Vigia.",
+      "{flag:FARO_VERA} \"Batom na xícara, pedaço de sobretudo bege no prego da porta dos fundos. Quem entrou conhecia a casa e não teve pressa de sair.\"",
+      "{flag:FARO_SAIDA} \"Saiu pelos fundos. A fechadura foi forçada por DENTRO. E o tênis com barro laranja: só tem barro assim no Depósito da Coleta.\"",
+      "{flag:FARO_COPIA} \"E levou os logs. Cabo do servidor puxado, chaveiro holográfico esquecido do lado. Copiou e foi embora.\"",
+      "---",
+      "Kaeda senta devagar no sofá rasgado.",
+      "[KAEDA] \"A Vera.\"",
+      "Não é pergunta. É o som de alguém enterrando uma coisa viva.",
+      "[KAEDA] \"Ela tá na feira agora. Vendendo o que roubou de mim, provavelmente.\""
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Ler o registro da porta antes de ir atrás dela",
+        "next_scene": "2.faro.3",
+        "jogo": {
+          "tipo": "log",
+          "id": "abrigo"
+        },
+        "next_falha": "2.faro.3"
+      },
+      {
+        "id": "B",
+        "label": "Ir atrás da Vera agora",
+        "next_scene": "2.faro.3"
+      }
+    ]
+  },
+  {
+    "id": "2.faro.2b",
+    "title": "Olho Torto",
+    "text": [
+      "Você olha tudo e não vê nada. Acontece. Acontece com os melhores, e os melhores não contam pra ninguém.",
+      "Kaeda pega o chaveiro holográfico do chão do depósito sem dizer palavra.",
+      "[KAEDA] \"É da Vera. Ela nunca larga isso.\"",
+      "Ela não te culpa. Mas também não te olha. É pior."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Ir atrás da Vera",
+        "next_scene": "2.faro.3",
+        "flags_set": [
+          "FARO_VERA"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2.faro.3",
+    "title": "Sobretudo",
+    "text": [
+      "A Vera está na feira, numa barraca de capa de celular que vende tudo menos capa de celular. Sobretudo bege, rasgado na barra. Batom do mesmo tom da xícara.",
+      "{flag:FARO_LEU_PORTA} O registro da porta te deu a hora exata: 03:47. A mesma hora torta do cubo 47. Quem mexe nas duas portas é a mesma mão.",
+      "[VERA] \"Kaeda mandou o cachorro novo?\"",
+      "Você não responde. Só põe o chaveiro dela em cima do balcão. E espera.",
+      "---",
+      "Ela aguenta onze segundos. Você conta.",
+      "[VERA] \"Ele paga em crédito limpo. O Vigia. Pagou pra eu deixar um chip e trazer os logs. Só isso.\"",
+      "[VERA] \"Você acha que eu queria? A minha conta tá marcada pra coleta. Ele disse que tira o meu nome da lista.\"",
+      "Ela empurra um cartão de acesso rachado pelo balcão.",
+      "[VERA] \"Escritório da Arena Leste. Ele recebe lá. Dia 12. Se você é tão bom de olho, vai lá e olha.\"",
+      "---",
+      "Na volta, Kaeda escuta tudo encostada na catraca da estação.",
+      "[KAEDA] \"Eu não sei o que você é ainda. Sei o que você faz. E é disso que eu preciso.\"",
+      "[KAEDA] \"A gente chama de Eco quem o sistema não consegue ler direito. Você é um. Por isso ele te quer na coleta.\""
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "\"Me põe na Organização.\"",
+        "next_scene": "3.faro.1",
+        "flags_set": [
+          "FARO_ORG"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "\"Eu trabalho sozinho. Mas te conto o que eu achar.\"",
+        "next_scene": "3.faro.1",
+        "flags_set": [
+          "FARO_SOZINHO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "3.faro.1",
+    "title": "Dia 12",
+    "capitulo": "Faro · A Coleta",
+    "text": [
+      "Dia 12. A Arena Leste ferve: ranked de rank alto, telão rachado, cambista vendendo ingresso de luta que já começou.",
+      "Ninguém olha pra trás das arquibancadas. É justamente lá que você vai.",
+      "{flag:FARO_ORG} Kaeda fala no seu ouvido pelo SBI, baixinho: \"Tô com a câmera da catraca. Tem quinze minutos antes da troca de turno.\"",
+      "{flag:FARO_SOZINHO} Ninguém no ouvido. Só o seu relógio e o barulho da torcida. Do jeito que você gosta.",
+      "---",
+      "O corredor dos escritórios tem quatro portas e uma câmera quebrada. Alguém quebrou de propósito. Alguém que não queria ser visto entrando aqui.",
+      "*O lugar mais limpo é onde a sujeira foi escondida com mais cuidado.*"
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Entrar com o crachá da Arena Leste",
+        "next_scene": "3.faro.2",
+        "requer": {
+          "item": "cracha_leste"
+        },
+        "jogo": {
+          "tipo": "investigacao",
+          "id": "leste"
+        },
+        "next_falha": "3.faro.2b"
+      },
+      {
+        "id": "B",
+        "label": "Entrar com o cartão rachado da Vera",
+        "next_scene": "3.faro.2",
+        "jogo": {
+          "tipo": "investigacao",
+          "id": "leste"
+        },
+        "next_falha": "3.faro.2b"
+      }
+    ]
+  },
+  {
+    "id": "3.faro.2",
+    "title": "O Gerente",
+    "text": [
+      "Você sai dos escritórios com os bolsos cheios e o coração na boca.",
+      "{flag:FARO_REPROGRAMADA} As lutas do 47 não eram perdidas. Eram reprogramadas. O ingresso da luta dele tem três horários diferentes impressos um por cima do outro.",
+      "{flag:FARO_PROPINA} O envelope de moedas e o cofre aberto: o gerente da arena recebe pra olhar pro outro lado.",
+      "Gente mente. Dinheiro só anda. E sempre anda pro mesmo lado.",
+      "[SISTEMA] \"HABILIDADE: SEGUIR O DINHEIRO.\"",
+      "{flag:FARO_SOL} A caneca com o sol. A foto de dois homens apertando a mão, um rosto riscado. O homem de terno trabalha na Yohualticit.",
+      "{flag:FARO_DEPOSITO} O pager piscando e o chaveiro vermelho: as lutas reprogramadas mandam tudo pra um endereço. O Depósito da Coleta.",
+      "---",
+      "Na sala de segurança, o gravador ainda está rodando. Alguém esqueceu de apagar a noite de ontem.",
+      "Ou não esqueceu. Deixou pra você achar. Quem deixa rastro de propósito quer que você vá aonde ele quer."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Ler o log das lutas da Arena Leste",
+        "next_scene": "3.faro.3",
+        "jogo": {
+          "tipo": "log",
+          "id": "leste"
+        },
+        "next_falha": "3.faro.3"
+      },
+      {
+        "id": "B",
+        "label": "Ir direto pro Depósito da Coleta",
+        "next_scene": "3.faro.3"
+      }
+    ],
+    "ensina": [
+      33
+    ]
+  },
+  {
+    "id": "3.faro.2b",
+    "title": "Troca de Turno",
+    "text": [
+      "A troca de turno chega antes de você terminar. Passos no corredor, rádio chiando.",
+      "Você sai pela janela do escritório com metade do que precisava, e uma coisa só que importa: no pager do gerente piscava um endereço.",
+      "O Depósito da Coleta."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Ir pro Depósito da Coleta",
+        "next_scene": "3.faro.3",
+        "flags_set": [
+          "FARO_DEPOSITO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "3.faro.3",
+    "title": "Barro Laranja",
+    "text": [
+      "{flag:FARO_LEU_LESTE} No log da arena, a linha torta tinha nome: toda luta reprogramada terminava com um arquivo enviado pro mesmo lugar, às 03:47.",
+      "O Depósito da Coleta fica na beira do LDI, onde o mapa acaba e o chão vira barro laranja. O mesmo barro do tênis no abrigo.",
+      "Galpão grande, cerca de arame, holofote que varre o pátio de dois em dois minutos.",
+      "---",
+      "Lá dentro, caixas de dados empilhadas até o teto. Cada caixa brilha um pouco. Cada brilho é uma conta coletada. Gente.",
+      "E no fundo, um corredor de servidores que zune como colmeia.",
+      "[SISTEMA] \"ZONA RESTRITA · YOHUALTICIT · COLETA EM ANDAMENTO\""
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Investigar o depósito até o cofre",
+        "next_scene": "3.faro.4",
+        "jogo": {
+          "tipo": "investigacao",
+          "id": "deposito"
+        },
+        "next_falha": "3.faro.4b"
+      }
+    ]
+  },
+  {
+    "id": "3.faro.4",
+    "title": "O Cofre",
+    "text": [
+      "O cofre no fim do corredor de servidores tem um cadeado de dados e um nome no registro de quem abre: Engenheiro de Integridade.",
+      "{flag:FARO_ECOS} Os cubos de dados são contas de Ecos. Gente igual você, guardada em caixa.",
+      "{flag:FARO_ROSTO} E a outra metade da foto estava aqui, numa prancheta. O homem de terno, inteiro agora. O rosto do Engenheiro.",
+      "{flag:FARO_ARROMBOU} O pé de cabra com tinta azul e o cadeado arrombado: a Vera esteve aqui antes de você. Deixou o caminho aberto. Talvez de propósito.",
+      "---",
+      "Uma luz acende no fim do corredor. Um holograma de terno, sem pressa.",
+      "[ENGENHEIRO] \"O detetive. A Kaeda sempre teve bom gosto pra gente teimosa.\"",
+      "[ENGENHEIRO] \"Você tem 72 horas antes de eu apagar este depósito, o abrigo e todo mundo que você conhece. Use bem.\"",
+      "O holograma some. No lugar dele, uma sombra com o seu formato levanta a guarda."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Lutar com a Sombra Digital",
+        "next_scene": "4.faro.1",
+        "luta": 7
+      }
+    ]
+  },
+  {
+    "id": "3.faro.4b",
+    "title": "Holofote",
+    "text": [
+      "O holofote te pega no meio do galpão. Alarme. Drone de segurança.",
+      "Você corre pro corredor de servidores com o que conseguiu agarrar, e lá no fundo um holograma de terno te espera.",
+      "[ENGENHEIRO] \"72 horas, detetive. Depois eu apago tudo.\"",
+      "Uma sombra com o seu formato levanta a guarda."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Lutar com a Sombra Digital",
+        "next_scene": "4.faro.1",
+        "luta": 7
+      }
+    ]
+  },
+  {
+    "id": "4.faro.1",
+    "title": "Setenta e Duas Horas",
+    "capitulo": "Faro · O Dossiê",
+    "text": [
+      "Você volta pro abrigo com a Sombra ainda doendo nos braços.",
+      "Kaeda já limpou a parede da sala inteira. Cortiça do chão ao teto. Um carretel de fio vermelho em cima da mesa.",
+      "[KAEDA] \"Tudo que você achou desde o cubo 47. Prega aí. Liga.\"",
+      "[KAEDA] \"Se o mural fechar, a gente leva pra imprensa do MDR e ele cai. Se não fechar, a gente só tem uma briga.\"",
+      "---",
+      "Regra de rua que a Delegada te ensinou sem ensinar: prova não é o que você sabe. É o que você consegue mostrar pra quem não quer acreditar."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Montar o mural",
+        "next_scene": "4.faro.2",
+        "jogo": {
+          "tipo": "investigacao",
+          "id": "mural"
+        },
+        "next_falha": "4.faro.2b"
+      }
+    ]
+  },
+  {
+    "id": "4.faro.2",
+    "title": "O Fio Fecha",
+    "text": [
+      "O fio vermelho vai do cubo 47 até o cofre do depósito sem soltar em lugar nenhum.",
+      "A foto inteira no meio. O rosto do Engenheiro. O log das 03:47. O envelope do gerente. Os cubos com gente dentro.",
+      "Kaeda olha muito tempo. Depois tira uma foto do mural com o SBI e manda pra alguém.",
+      "[KAEDA] \"Saiu. Em uma hora tá no MDR inteiro.\"",
+      "---",
+      "O SBI vibra. Uma luta marcada no seu nome que você não marcou. Arena principal. Agora.",
+      "[SISTEMA] \"DESAFIANTE: NULL_ENTITY.\"",
+      "[KAEDA] \"Ele não tem mais nada a perder. Nem você. Vai.\""
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Entrar na arena com o caso fechado",
+        "next_scene": "4.faro.fim",
+        "luta": 8,
+        "flags_set": [
+          "FARO_ENCERRADO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "4.faro.2b",
+    "title": "Fio Solto no Mural",
+    "text": [
+      "O fio vermelho para no meio. Tem buraco entre o cubo 47 e o cofre, e buraco é onde advogado mora.",
+      "Kaeda não manda nada pra imprensa. Só desliga o terminal.",
+      "[KAEDA] \"Sem prova, ele vira vítima. A gente vira os hackers que invadiram a Yohualticit.\"",
+      "---",
+      "O SBI vibra. Luta marcada no seu nome. Arena principal. Agora.",
+      "[SISTEMA] \"DESAFIANTE: NULL_ENTITY.\""
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Entrar na arena sem o caso fechado",
+        "next_scene": "4.faro.arquivado",
+        "luta": 8,
+        "next_falha": "4.faro.arquivado"
+      }
+    ]
+  },
+  {
+    "id": "4.faro.fim",
+    "title": "Caso Encerrado",
+    "destaque": true,
+    "text": [
+      "NULL_ENTITY cai no meio da arena e se desfaz em linha de log.",
+      "Lá fora, no MDR, a manchete já roda: a Yohualticit coletava contas de jogador. Com nome, foto e horário.",
+      "O Engenheiro de Integridade não aparece mais em lugar nenhum. A Delegada manda uma mensagem só: \"Caso encerrado. Bom trabalho, menino.\"",
+      "---",
+      "{flag:FARO_ECOS} Os cubos do depósito se abrem um por um. Gente voltando pra conta. Gente que nem sabia que tinha sumido.",
+      "Kaeda prega no mural uma última coisa: o seu crachá velho do cubo 47.",
+      "[KAEDA] \"Pra lembrar de onde começou.\"",
+      "Você era o que reparava. Agora é o que todo mundo repara.",
+      "[SISTEMA] \"FARO · CASO ENCERRADO.\""
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Ver a sua jornada",
+        "next_scene": "fim:encerrado"
+      }
+    ]
+  },
+  {
+    "id": "4.faro.arquivado",
+    "title": "Caso Arquivado",
+    "destaque": true,
+    "text": [
+      "Você sai da arena de pé, ou quase. NULL_ENTITY some. O Engenheiro, não.",
+      "No dia seguinte, o depósito é só um terreno de barro laranja. Ninguém lembra que havia um galpão ali.",
+      "A Delegada guarda o seu mural numa pasta e a pasta numa gaveta do Cartório Fantasma.",
+      "[DELEGADA] \"Caso arquivado não é caso perdido. É caso esperando quem tenha paciência.\"",
+      "---",
+      "Kaeda já está desenhando outro mapa no chão do abrigo.",
+      "[KAEDA] \"De novo. Do começo. Agora você sabe onde olhar.\"",
+      "[SISTEMA] \"FARO · CASO ARQUIVADO.\""
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Ver a sua jornada",
+        "next_scene": "fim:arquivado"
       }
     ]
   }
