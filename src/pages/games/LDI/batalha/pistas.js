@@ -8,20 +8,30 @@ export const PRIMEIRA_NOTA = MUSICA.entrada / MUSICA.velocidade
 export const VOO = 1.65
 export const TOLERANCIA = 0.112
 const FOLGA_ADIANTADA = 0.045
+export const DIAMETRO_NOTA = 39
+const MARGEM_CONTATO = 6
 export const PERFEITO = 0.038
 export const ALERTA = 0.22
 export const CENTRO_ALVO = 100 / (1 + TOLERANCIA / VOO)
 export const MEIA_FAIXA = CENTRO_ALVO * TOLERANCIA / VOO
-// Intervalo positivo significa que a nota ainda está chegando.
-export function notaNoTempo(intervalo) {
-  return intervalo >= -TOLERANCIA && intervalo <= TOLERANCIA + FOLGA_ADIANTADA
+export function limiteAdiantado(voo, curso) {
+  if (!curso?.height) return TOLERANCIA + FOLGA_ADIANTADA
+  const raio = Math.min(DIAMETRO_NOTA, curso.width * 0.76) / 2
+  const folga = (raio + MARGEM_CONTATO) / curso.height * 100
+  return TOLERANCIA + Math.max(FOLGA_ADIANTADA, (voo - TOLERANCIA) * folga / (CENTRO_ALVO - MEIA_FAIXA))
 }
 
-export function faseDaNota(intervalo) {
+// Intervalo positivo significa que a nota ainda está chegando.
+export function notaNoTempo(intervalo, adiantado = TOLERANCIA + FOLGA_ADIANTADA) {
+  return intervalo >= -TOLERANCIA && intervalo <= adiantado
+}
+
+export function faseDaNota(intervalo, adiantado) {
   const distancia = Math.abs(intervalo)
   if (distancia <= PERFEITO) return 'verde'
-  if (notaNoTempo(intervalo)) return 'amarelo'
-  if (distancia <= ALERTA) return 'vermelho'
+  if (notaNoTempo(intervalo, adiantado)) return 'amarelo'
+  const alerta = intervalo > 0 ? Math.max(ALERTA, adiantado + 0.06) : ALERTA
+  if (distancia <= alerta) return 'vermelho'
   return undefined
 }
 
