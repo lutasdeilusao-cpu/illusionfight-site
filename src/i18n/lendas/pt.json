@@ -398,6 +398,10 @@
         "cracha_leste": {
           "nome": "Crachá da Arena Leste",
           "desc": "Passe de lutador ranked. Abre a catraca da Arena Leste."
+        },
+        "exploit": {
+          "nome": "Exploit do Patch",
+          "desc": "Abre porta de servidor sem energia. O Patch cobra depois."
         }
       },
       "jogos": {
@@ -521,13 +525,18 @@
               "2": "A Delegada esteve aqui antes de você. E escondeu a outra metade."
             }
           },
-          "lupa": "Mova a lupa (setas, WASD ou analógico) · Enter ou A examina"
+          "lupa": "Mova a lupa (setas, WASD ou analógico) · Enter ou A examina",
+          "recomecar": "Recomeçar o caso",
+          "fechar_assim": "Fechar assim mesmo"
         },
         "tipos": {
           "investigacao": "Investigação",
           "rastro": "Rastro",
           "diferencas": "Diferenças",
-          "log": "Log"
+          "log": "Log",
+          "descosturar": "Descosturar",
+          "rede": "Rede",
+          "fuga": "Sem Rastro"
         },
         "lab": "Laboratório de jogos",
         "lab_venceu": "venceu",
@@ -594,13 +603,72 @@
             "intro": "É chato. É muito chato. No meio do chato tem linha torta. Marque as que não batem.",
             "achou": "Uma credencial que não existe entrou às 03:47 e copiou tudo. E o aviso chegou com ele desconectado."
           }
+        },
+        "descosturar": {
+          "rotulo": "Fio Solto · Descosturar",
+          "rastro": "Rastro {n}/{max}",
+          "colar": "Toque no quadro onde colar: {el}",
+          "colar_em": "Colar no quadro {n}",
+          "margem": "Margem da página (fora da história)",
+          "reiniciar": "Costurar de novo",
+          "rodar": "Rodar a página",
+          "tentar": "Tentar de novo",
+          "continuar": "Continuar",
+          "ice": "O ICE seguiu o seu rastro. Desconectado.",
+          "predio": {
+            "titulo": "O Prédio da Coleta",
+            "intro": "Você vê a página como código. Recorte o que atrapalha, cole onde precisa e rode a página.",
+            "venceu": "A página roda limpa: você chega no terminal sem ninguém ver.",
+            "el": {
+              "vigia": "Vigia",
+              "cartao": "Cartão de acesso",
+              "camera": "Câmera",
+              "cabo": "Cabo"
+            },
+            "pego": {
+              "vigia": "O vigia te viu nesse quadro. Recorte ele dali.",
+              "camera": "A câmera te filmou passando."
+            },
+            "trava": {
+              "q3": "A porta não abre sem o cartão nesse quadro."
+            },
+            "fixo": {}
+          }
+        },
+        "rede": {
+          "rotulo": "Fio Solto · Rede",
+          "giros": "Giros {n}/{max}",
+          "placa": "Placa {n}",
+          "reiniciar": "Recomeçar",
+          "continuar": "Continuar",
+          "ice": "Giros demais. O ICE notou o movimento.",
+          "energia": {
+            "titulo": "A Energia da Porta",
+            "intro": "Gire as placas até a energia do núcleo chegar na porta.",
+            "venceu": "O cabo acende de ponta a ponta. A trava solta com um clique."
+          }
+        },
+        "fuga": {
+          "rotulo": "Fio Solto · Sem Rastro",
+          "turno": "Turno {n}",
+          "ir": "Andar pra cá",
+          "pego": "O ICE te viu. Volta pro começo.",
+          "teclas": "Setas/WASD andam · Espaço espera um turno · ou toque na casa vizinha",
+          "tentar": "Tentar de novo",
+          "continuar": "Continuar",
+          "servidor": {
+            "titulo": "Andar Sem Rastro",
+            "intro": "Chegue na saída verde sem terminar o turno na vista vermelha do ICE.",
+            "venceu": "Você sai do servidor e o ICE nem percebeu."
+          }
         }
       },
       "pausa": {
         "titulo": "Pausa",
         "continuar": "Continuar",
         "auto_on": "Vitória auto: ligada",
-        "auto_off": "Vitória auto: desligada"
+        "auto_off": "Vitória auto: desligada",
+        "menu": "Menu"
       },
       "opcoes": {
         "titulo": "Opções",

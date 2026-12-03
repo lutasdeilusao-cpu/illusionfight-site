@@ -1,5 +1,6 @@
 import { createPortal } from 'react-dom'
 import { motion } from 'framer-motion'
+import { emblemaDe } from '../data/emblemas'
 import { veiaPorId, romano } from '../data/veias'
 import { habilidadesDaVeia } from '../data/habilidades'
 
@@ -13,13 +14,13 @@ export default function Diario({ t, save, onFechar }) {
       <motion.aside className="ld-diario__painel" initial={{ x: 40 }} animate={{ x: 0 }} onClick={e => e.stopPropagation()}>
         <header className="ld-diario__topo">
           <h2>{t('games.ldi.diario.titulo')}</h2>
-          <button type="button" className="ld-diario__fechar" onClick={onFechar}>{t('games.ldi.diario.fechar')}</button>
+          <button type="button" className="lk-botao lk-botao--papel ld-diario__fechar" onClick={onFechar}>{t('games.ldi.diario.fechar')}</button>
         </header>
 
-        <p className="if-eyebrow">{t('games.ldi.veia_termo')} <small>{t('games.ldi.veia_explica')}</small></p>
+        <p className="ld-rotulo">{t('games.ldi.veia_termo')} <small>{t('games.ldi.veia_explica')}</small></p>
         {veia ? (
           <div className="ld-diario__veia" style={{ '--veia-cor': veia.cor }}>
-            <span className="ld-diario__veia-icone">{veia.icone}</span>
+            <img className="ld-diario__emblema" src={emblemaDe(veia.id)} alt="" />
             <div>
               <b>{t(`games.ldi.veias.${veia.id}.nome`)}</b>
               <small>{t(`games.ldi.veias.${veia.id}.area`)}</small>
@@ -40,12 +41,12 @@ export default function Diario({ t, save, onFechar }) {
 
         {save.pistas.length > 0 && (
           <>
-            <p className="if-eyebrow">{t('games.ldi.diario.pistas')}</p>
+            <p className="ld-rotulo">{t('games.ldi.diario.pistas')}</p>
             <ul className="ld-diario__pistas">{save.pistas.map((p, i) => <li key={i}>{p}</li>)}</ul>
           </>
         )}
 
-        <p className="if-eyebrow">{t('games.ldi.diario.escolhas')}</p>
+        <p className="ld-rotulo">{t('games.ldi.diario.escolhas')}</p>
         {!save.diario.length && <p className="ld-diario__vazio">{t('games.ldi.diario.vazio')}</p>}
         {atos.map(a => (
           <section key={a} className="ld-diario__ato">

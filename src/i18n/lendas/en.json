@@ -398,6 +398,10 @@
         "cracha_leste": {
           "nome": "East Arena badge",
           "desc": "Ranked fighter pass. Opens the East Arena turnstile."
+        },
+        "exploit": {
+          "nome": "Patch's exploit",
+          "desc": "Opens a server door without power. Patch charges later."
         }
       },
       "jogos": {
@@ -521,13 +525,18 @@
               "2": "The Delegada was here before you. And she hid the other half."
             }
           },
-          "lupa": "Move the magnifier (arrows, WASD or stick) · Enter or A examines"
+          "lupa": "Move the magnifier (arrows, WASD or stick) · Enter or A examines",
+          "recomecar": "Restart the case",
+          "fechar_assim": "Close it anyway"
         },
         "tipos": {
           "investigacao": "Investigation",
           "rastro": "Trail",
           "diferencas": "Differences",
-          "log": "Log"
+          "log": "Log",
+          "descosturar": "Unstitch",
+          "rede": "Network",
+          "fuga": "No Trace"
         },
         "lab": "Games lab",
         "lab_venceu": "won",
@@ -594,13 +603,72 @@
             "intro": "It's boring. Very boring. In the middle of the boring there's a crooked line. Mark the ones that don't add up.",
             "achou": "A credential that doesn't exist came in at 03:47 and copied everything. And the notice arrived while he was offline."
           }
+        },
+        "descosturar": {
+          "rotulo": "Loose Wire · Unstitch",
+          "rastro": "Trace {n}/{max}",
+          "colar": "Tap the panel to paste: {el}",
+          "colar_em": "Paste into panel {n}",
+          "margem": "Page margin (outside the story)",
+          "reiniciar": "Stitch again",
+          "rodar": "Run the page",
+          "tentar": "Try again",
+          "continuar": "Continue",
+          "ice": "The ICE followed your trace. Disconnected.",
+          "predio": {
+            "titulo": "The Collection Building",
+            "intro": "You see the page as code. Cut what is in the way, paste it where it helps, and run the page.",
+            "venceu": "The page runs clean: you reach the terminal unseen.",
+            "el": {
+              "vigia": "Guard",
+              "cartao": "Access card",
+              "camera": "Camera",
+              "cabo": "Cable"
+            },
+            "pego": {
+              "vigia": "The guard saw you in that panel. Cut him out.",
+              "camera": "The camera filmed you passing."
+            },
+            "trava": {
+              "q3": "The door won't open without the card in that panel."
+            },
+            "fixo": {}
+          }
+        },
+        "rede": {
+          "rotulo": "Loose Wire · Network",
+          "giros": "Turns {n}/{max}",
+          "placa": "Tile {n}",
+          "reiniciar": "Restart",
+          "continuar": "Continue",
+          "ice": "Too many turns. The ICE noticed.",
+          "energia": {
+            "titulo": "The Door Power",
+            "intro": "Rotate the tiles until the core power reaches the door.",
+            "venceu": "The cable lights up end to end. The lock releases with a click."
+          }
+        },
+        "fuga": {
+          "rotulo": "Loose Wire · No Trace",
+          "turno": "Turn {n}",
+          "ir": "Move here",
+          "pego": "The ICE saw you. Back to the start.",
+          "teclas": "Arrows/WASD move · Space waits a turn · or tap the next square",
+          "tentar": "Try again",
+          "continuar": "Continue",
+          "servidor": {
+            "titulo": "Walk Without a Trace",
+            "intro": "Reach the green exit without ending your turn in the ICE's red sight.",
+            "venceu": "You leave the server and the ICE didn't even notice."
+          }
         }
       },
       "pausa": {
         "titulo": "Pause",
         "continuar": "Continue",
         "auto_on": "Auto win: on",
-        "auto_off": "Auto win: off"
+        "auto_off": "Auto win: off",
+        "menu": "Menu"
       },
       "opcoes": {
         "titulo": "Options",

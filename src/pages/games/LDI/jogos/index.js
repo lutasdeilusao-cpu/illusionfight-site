@@ -5,12 +5,18 @@ import Investigacao from './investigacao/Investigacao'
 import Rastro from './rastro/Rastro'
 import Diferencas from './diferencas/Diferencas'
 import LerLog from './log/LerLog'
+import Descosturar from './descosturar/Descosturar'
+import Rede from './rede/Rede'
+import Fuga from './fuga/Fuga'
 
 export const JOGOS = {
   investigacao: Investigacao,
   rastro: Rastro,
   diferencas: Diferencas,
   log: LerLog,
+  descosturar: Descosturar,
+  rede: Rede,
+  fuga: Fuga,
 }
 
 // Todos os casos jogáveis, na ordem do laboratório (/games/ldi/jogos).
@@ -21,4 +27,7 @@ export const CATALOGO = [
   { tipo: 'log', id: 'cubo47', veia: 3 },
   { tipo: 'investigacao', id: 'vestiario', veia: 3 },
   { tipo: 'investigacao', id: 'cartorio', veia: 3 },
+  { tipo: 'descosturar', id: 'predio', veia: 1 },
+  { tipo: 'rede', id: 'energia', veia: 1 },
+  { tipo: 'fuga', id: 'servidor', veia: 1 },
 ]
