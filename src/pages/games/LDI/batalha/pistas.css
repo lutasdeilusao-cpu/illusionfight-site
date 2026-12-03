@@ -103,21 +103,8 @@
 
 .lp-vida { display: grid; flex: 1; min-width: 0; gap: 3px; font-size: .78rem; }
 .lp-vida--inimigo { text-align: right; }
-.lp-vida progress {
-  appearance: none;
-  width: 100%;
-  height: 9px;
-  border: none;
-  accent-color: var(--lp-cyan);
-  background: #20283a;
-}
-.lp-vida--inimigo progress { accent-color: var(--lp-red); }
-.lp-vida progress::-webkit-progress-bar { background: #20283a; }
-.lp-vida progress::-webkit-progress-value { background: var(--lp-cyan); }
-.lp-vida--inimigo progress::-webkit-progress-value { background: var(--lp-red); }
-
 .lp-ringue {
-  height: clamp(260px, calc(100dvh - 245px), 700px);
+  height: clamp(260px, calc(100dvh - 251px), 700px);
   display: flex;
   flex-direction: column;
   overflow: hidden;
