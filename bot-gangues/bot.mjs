@@ -805,8 +805,25 @@ let farmFalhas = 0
 
 let curaBloqueadaAte = 0, proxLoja = 0, proxLojinha = 0, bolsaEm = -99
 const CAOS = Number(process.env.CAOS || 0)
+// Montar a gangue (Isaias: "é crítico do jogo"): cada bairro dominado abre 1 vaga no elenco
+// (2 + dominados, até 10 — getGanguesRosterLimitComHistoria). Com vaga sobrando, sai do bairro
+// pelo menu, recruta no lobby (o jogo já põe o recruta na tropa) e volta pro bairro.
+async function vagasNoElenco() {
+  return page.evaluate(() => { const s = window.__ganguesStore.getState(); const dom = Object.values(s.storyProgress || {}).filter(t => t?.chefe).length; return Math.min(10, 2 + Math.min(7, dom)) - (s.roster || []).length })
+}
+async function recrutarSePrecisa() {
+  const vagas = await vagasNoElenco().catch(() => 0)
+  if (vagas <= 0) return
+  marco(`elenco com ${vagas} vaga(s) — indo recrutar`)
+  for (let i = 0; i < 6 && await vis('.gang-world-player'); i++) { await page.keyboard.press('m'); await sleep(600); await click('.gang-menu__lista li:last-child button'); await sleep(1500) }
+  foiLobby = false
+  await entrarNaPista()
+  const st = await page.evaluate(() => { const s = window.__ganguesStore.getState(); return { elenco: s.roster.length, tropa: s.activeParty.length } }).catch(() => ({}))
+  marco(`depois do recrutamento: elenco ${st.elenco}, tropa ${st.tropa}`)
+}
 let caos = null
 async function jogar() {
+  await recrutarSePrecisa()
   // SO=<ponto>: faz só esse ponto e encerra (ex.: MUNDO=pista SO=informante — o Duda libera o chefe da Feira)
   if (process.env.CHECKLIST) { await page.keyboard.press('m'); await sleep(800); await shot('checklist'); await page.keyboard.press('Escape'); await sleep(300) }
   if (process.env.SO) { const r = await fazer(process.env.SO); marco('SO ' + process.env.SO + ': ' + r); if (process.env.FOTO) { await sleep(1500); await shot('rua') } if (process.env.CHECKLIST) { await sleep(1500); await click('.gang-cena-meta-btn'); await sleep(900); await shot('checklist_rua') } return true }
@@ -900,7 +917,7 @@ const TELAS = [
     const cls = await atual.getAttribute('class', { timeout: 2000 }).catch(() => null); if (cls === null) return
     if (cls.includes('--selected')) await click('.gang-recruit__arrow--right'); else await atual.click({ timeout: 3000 }).catch(() => {})
   }],
-  ['recrutar-vaga', '.gang-new-sheet', async () => { marco('recrutando membro novo (vaga livre)'); await click('.gang-new-sheet') }],
+  ['recrutar-vaga', '.gang-roster-carousel__recrutar, .gang-new-sheet', async () => { marco('recrutando membro novo (vaga livre)'); await click('.gang-roster-carousel__recrutar, .gang-new-sheet') }],  // o botão mudou no redesign do lobby
   ['lobby', '.gang-lobby-brigar', async () => { await click('.gang-lobby-brigar') }],
   ['modos', '.gang-modes-card--historia', async () => { await click('.gang-modes-dif-btn--facil'); await sleep(300); await click('.gang-modes-card--historia') }],
   ['mapa-confirma', '.gang-world__pergunta-acoes', async () => { await click('.gang-world__pergunta-acoes button:not(.is-nao)') }],
