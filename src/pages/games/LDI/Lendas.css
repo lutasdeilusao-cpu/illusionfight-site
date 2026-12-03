@@ -284,3 +284,13 @@ html.ld-teclado .ld-escolha:focus, html.ld-teclado .ld-decisao__ok:focus, html.l
 html.ld-teclado .ld-reler:focus, html.ld-teclado .ld-barra__btn:focus, html.ld-teclado .ld-diario__fechar:focus {
   outline: 2px solid var(--if-amber, #f59e0b); outline-offset: 3px; box-shadow: 0 0 18px rgba(245, 158, 11, .45);
 }
+
+@media (min-width: 900px) {
+  /* A revista tem sua própria largura, independente do modo de leitura do portal. */
+  html:has(#main-content :is(.ld-titulo, .ld-page)) { --app-w: 760px; }
+  body:has(#main-content .ld-page)::before {
+    inset: -32px;
+    background: url('./assets/ui/titulo-fundo.webp') center / cover no-repeat;
+    filter: blur(22px) brightness(.38) saturate(1.2);
+  }
+}

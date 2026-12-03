@@ -1,6 +1,5 @@
 /* Título do Lendas (Lobby.jsx) = uma REVISTA: a capa e, virando, o sumário.
-   Mobile only: ocupa a coluna do jogo (presa em --app-gutter), com safe area
-   leve em volta e tudo centralizado. Moldura, selo e balão são arte. */
+   A revista fica centralizada e o fundo preenche a tela no desktop. */
 .ld-titulo {
   position: fixed; inset: 0 var(--app-gutter); z-index: 60; overflow: hidden;
   display: flex; align-items: center; justify-content: safe center;
@@ -133,3 +132,10 @@
   background: url('../assets/ui/ico-botao.webp') center / contain no-repeat; color: #ff6b8a; font: 800 1.1rem var(--lk-letra);
 }
 @media (prefers-reduced-motion: reduce) { .ld-capa__balao { animation: none; } }
+
+@media (min-width: 900px) {
+  .ld-titulo { inset-inline: 0; }
+  .ld-capa { width: clamp(440px, calc((100dvh - 24px) * .66), 680px); }
+  .ld-sumario { width: min(760px, 100%); }
+  .ld-sumario__grade { flex-shrink: 0; min-height: min-content; }
+}

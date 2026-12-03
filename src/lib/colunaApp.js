@@ -1,14 +1,22 @@
-// --app-gutter no CSS usa 100vw, que no desktop INCLUI a barra de rolagem —
-// a moldura saía ~8px maior de cada lado e todo overlay fixo (navbar, Rádio
-// Nina, avisos) ficava mais estreito que a coluna. Aqui medimos a largura
-// real sem a barra (clientWidth) e sobrescrevemos a variável.
+// Overlays fixos acompanham a coluna real, sem contar a barra de rolagem.
+const raiz = document.documentElement
+const app = document.getElementById('root')
+let ultimaLargura
+let ultimaColuna
+
 function medir() {
-  const raiz = document.documentElement
-  const larguraApp = parseFloat(getComputedStyle(raiz).getPropertyValue('--app-w')) || 480
-  const util = raiz.clientWidth
-  raiz.style.setProperty('--app-gutter', `${Math.max(0, (util - larguraApp) / 2)}px`)
-  raiz.style.setProperty('--app-vw', `${Math.min(util, larguraApp)}px`)
+  const largura = raiz.clientWidth
+  const coluna = app.clientWidth
+  if (largura === ultimaLargura && coluna === ultimaColuna) return
+  ultimaLargura = largura
+  ultimaColuna = coluna
+  raiz.style.setProperty('--app-gutter', `${Math.max(0, (largura - coluna) / 2)}px`)
+  raiz.style.setProperty('--app-vw', `${coluna}px`)
 }
+
 medir()
 window.addEventListener('resize', medir)
-new ResizeObserver(medir).observe(document.documentElement)
+// A rota pode mudar a largura da coluna sem redimensionar a janela.
+const observador = new ResizeObserver(medir)
+observador.observe(raiz)
+observador.observe(app)
