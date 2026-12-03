@@ -13,7 +13,7 @@ import '../styles/opcoes.css'
 // tudo que antes ficava espalhado pela página — diário, bolso (PV, grana,
 // poções e o ponto de recuperação), tempo do quadro, vitória automática e sair.
 // O pé da página fica livre: nada cobre a leitura.
-export default function MenuPausa({ t, bolso, onBolso, tempo, onTempo, auto, onAuto, onDiario, onOpcoes, onSair, onFechar }) {
+export default function MenuPausa({ t, bolso, onBolso, tempo, onTempo, auto, onAuto, onDiario, onOpcoes, onSair, onFechar, onVoltarEscolha }) {
   const { pv, grana, pocoes } = bolso || {}
   const cheio = pv >= PV_MAX
   // seletor nasce no Continuar; Esc/B fecha
@@ -29,6 +29,7 @@ export default function MenuPausa({ t, bolso, onBolso, tempo, onTempo, auto, onA
       <motion.div className="lk-painel ld-pausa__caixa" initial={{ scale: 0.92, rotate: -1.5 }} animate={{ scale: 1, rotate: 0 }} onClick={e => e.stopPropagation()}>
         <h2 className="ld-pausa__titulo">{t('games.ldi.pausa.titulo')}</h2>
         <button type="button" className="lk-botao lk-botao--principal ld-pausa__continuar" onClick={onFechar}>{t('games.ldi.pausa.continuar')}</button>
+        {onVoltarEscolha && <button type="button" className="lk-botao lk-botao--papel" onClick={onVoltarEscolha}>{t('games.ldi.jogo.voltar_escolha')}</button>}
         {onDiario && <button type="button" className="lk-botao lk-botao--papel" onClick={onDiario}><img src={icoDiario} alt="" />{t('games.ldi.jogo.diario')}</button>}
 
         {bolso && (

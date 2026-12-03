@@ -11,6 +11,7 @@ const SAVE_VAZIO = {
   id: null, nome: '', veia: null, habilidades: [], cena: '1.1', ato: 1,
   flags: {}, pistas: [], diario: [], status: 'ativo',
 }
+const FLAG_RETORNO = '__retorno_escolha'
 const COLUNAS = 'id,nome,veia,habilidades,cena,ato,flags,pistas,diario,status,atualizado_em'
 
 export const useLendasStore = create((set, get) => ({
@@ -20,6 +21,9 @@ export const useLendasStore = create((set, get) => ({
   cena: null,
   escolhas: [],
   aprendeu: null,
+  ultimaEscolha: null,
+  escolhaPendente: null,
+  jornada: null,
 
   async iniciar(locale) {
     const cenas = await carregarCenas(locale)
@@ -28,11 +32,16 @@ export const useLendasStore = create((set, get) => ({
   },
 
   novoJogo(nome, userId) {
-    set({ save: { ...SAVE_VAZIO, nome: nome.trim() }, userId, cena: null, aprendeu: null })
+    set({ save: { ...SAVE_VAZIO, nome: nome.trim() }, userId, cena: null, aprendeu: null, ultimaEscolha: null, escolhaPendente: null, jornada: {} })
   },
 
   carregar(linha, userId) {
-    set({ save: { ...SAVE_VAZIO, ...linha }, userId, cena: null, aprendeu: null })
+    const { [FLAG_RETORNO]: ultimaEscolha, ...flags } = linha.flags || {}
+    set({
+      save: { ...SAVE_VAZIO, ...linha, flags }, userId, cena: null, aprendeu: null,
+      ultimaEscolha: ultimaEscolha?.estado?.cena ? ultimaEscolha : null,
+      escolhaPendente: null, jornada: {},
+    })
   },
 
   irPara(id) {
@@ -43,16 +52,45 @@ export const useLendasStore = create((set, get) => ({
     set({ save: novo, cena, escolhas: avaliarEscolhas(cena, novo), aprendeu })
   },
 
+  prepararEscolha(contexto) {
+    const { save, escolhas, escolhaPendente } = get()
+    if (escolhaPendente) return false
+    const temAlternativa = escolhas.filter(ch => ch.disponivel).length > 1
+    set({
+      escolhaPendente: {
+        retorno: temAlternativa ? { estado: save, contexto } : null,
+      },
+    })
+    return true
+  },
+
+  cancelarEscolha: () => set({ escolhaPendente: null }),
+
+  voltarEscolha() {
+    const { save, cenas, ultimaEscolha, escolhaPendente } = get()
+    const cena = cenas?.get(ultimaEscolha?.estado.cena)
+    if (!cena || escolhaPendente) return null
+    const restaurado = { ...ultimaEscolha.estado, id: save.id }
+    set({
+      save: restaurado, cena, escolhas: avaliarEscolhas(cena, restaurado),
+      aprendeu: null, ultimaEscolha: null,
+    })
+    get().salvar()
+    return ultimaEscolha.contexto || {}
+  },
+
   // Escolha feita (ou jogo terminado, com `falhou`).
   escolher(escolha, falhou = false) {
-    const { save, cena } = get()
+    const { save, cena, escolhaPendente, ultimaEscolha } = get()
     const destino = falhou && escolha.next_falha ? escolha.next_falha : escolha.next_scene
     const novo = aplicarEscolha(save, cena, escolha)
     const fim = fimDe(destino)
+    const retorno = escolhaPendente?.retorno || ultimaEscolha
+    const decisao = { ultimaEscolha: retorno, escolhaPendente: null }
     if (fim) {
-      set({ save: { ...novo, status: fim }, escolhas: [] })
+      set({ ...decisao, save: { ...novo, status: fim }, escolhas: [] })
     } else {
-      set({ save: novo })
+      set({ ...decisao, save: novo })
       get().irPara(destino)
     }
     get().salvar()
@@ -85,23 +123,25 @@ export const useLendasStore = create((set, get) => ({
   // Os saves entram em fila: o 1º insert precisa devolver o id antes do
   // próximo virar update, senão a mesma jornada vira duas linhas.
   salvar() {
-    fila = fila.then(() => gravar(get, set))
+    const { jornada } = get()
+    fila = fila.then(() => get().jornada === jornada ? gravar(get, set) : undefined)
     return fila
   },
 }))
 
 let fila = Promise.resolve()
 async function gravar(get, set) {
-  const { save, userId } = get()
+  const { save, userId, ultimaEscolha, jornada } = get()
   if (!userId) return
   const { id, ...dados } = save
-  const linha = { ...dados, user_id: userId, atualizado_em: new Date().toISOString() }
+  const flags = ultimaEscolha ? { ...dados.flags, [FLAG_RETORNO]: ultimaEscolha } : dados.flags
+  const linha = { ...dados, flags, user_id: userId, atualizado_em: new Date().toISOString() }
   const q = id
     ? supabase.from('lendas_saves').update(linha).eq('id', id).select('id').maybeSingle()
     : supabase.from('lendas_saves').insert(linha).select('id').maybeSingle()
   const { data, error } = await q
   if (error) { console.error('[LDI] save falhou:', error); return }
-  if (!id && data?.id) set(s => ({ save: { ...s.save, id: data.id } }))
+  if (!id && data?.id && get().jornada === jornada) set(s => ({ save: { ...s.save, id: data.id } }))
 }
 
 export async function listarSaves(userId) {

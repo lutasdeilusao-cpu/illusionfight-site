@@ -74,7 +74,7 @@ function linhaNaAreaDeLeitura(linha) {
 }
 
 // O último quadro começa a contar quando a última fala terminou de aparecer.
-export default function Narrativa({ cenaId, linhas, veia, habilidades = [], nome, flags, tempo = 5000, pausado = false, onPronto, onContagem }) {
+export default function Narrativa({ cenaId, linhas, veia, habilidades = [], nome, flags, tempo = 5000, pausado = false, paginaRevelada = false, onPronto, onContagem }) {
   // A lista de habilidades entra pela chave, não pela referência: aprender no
   // meio da cena não pode reiniciar o texto.
   const chaveHabs = habilidades.join(',')
@@ -91,7 +91,7 @@ export default function Narrativa({ cenaId, linhas, veia, habilidades = [], nome
       }))
       .filter(q => q.arte || q.blocos.length)
   }, [cenaId, linhas, veia, chaveHabs, nome]) // eslint-disable-line react-hooks/exhaustive-deps
-  const [vistos, setVistos] = useState(1)
+  const [vistos, setVistos] = useState(() => paginaRevelada ? quadros.length : 1)
   const [acabou, setAcabou] = useState(false)
   const [ultimaLinhaVisivel, setUltimaLinhaVisivel] = useState(false)
   const ultimaLinha = useRef(null)
@@ -102,11 +102,11 @@ export default function Narrativa({ cenaId, linhas, veia, habilidades = [], nome
     if (!manual && !pausado && !noFim) setVistos(v => v + 1)
   }
   const ultimo = useRef(null)
-  const avisou = useRef(false)
+  const avisou = useRef(paginaRevelada)
   // Quem rola a página com o dedo (ou a roda do mouse) quer ler no próprio ritmo:
   // a página inteira aparece de uma vez, o relógio some, nada rola sozinho, e a
   // escolha só abre quando ele tocar no botão no fim da página.
-  const [manual, setManual] = useState(false)
+  const [manual, setManual] = useState(paginaRevelada)
   const pausadoRef = useRef(pausado); pausadoRef.current = pausado
   useEffect(() => {
     const montou = Date.now()
@@ -207,7 +207,7 @@ export default function Narrativa({ cenaId, linhas, veia, habilidades = [], nome
       {!acabou && !manual && !pausado && !aguardandoUltimaLinha && <span key={`${vistos}-${tempo}`} className="ld-relogio" style={{ '--dur': `${tempo}ms` }} aria-hidden="true" />}
       {quadros.slice(0, vistos).map((q, i) => (
         <motion.figure key={i} ref={i === vistos - 1 ? ultimo : null} className={`ld-quadro${q.arte ? ' tem-arte' : ''}`}
-          initial={{ opacity: 0, y: 26, rotate: i % 2 ? 1.4 : -1.4, scale: 0.96 }} animate={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
+          initial={!paginaRevelada && { opacity: 0, y: 26, rotate: i % 2 ? 1.4 : -1.4, scale: 0.96 }} animate={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
           transition={{ type: 'spring', stiffness: 260, damping: 22 }}>
           {q.arte && (
             <div className="ld-quadro__moldura">
@@ -223,7 +223,7 @@ export default function Narrativa({ cenaId, linhas, veia, habilidades = [], nome
               )}
               <motion.div className={`ld-bloco ld-bloco--${b.tipo}${b.tipo === 'fala' && gritada(b.texto) ? ' is-grito' : ''}`}
                 ref={i === quadros.length - 1 && j === q.blocos.length - 1 ? ultimaLinha : null}
-                initial={{ opacity: 0, y: 6, scale: 0.92 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.3, delay: 0.25 + j * 0.22 }}>
+                initial={!paginaRevelada && { opacity: 0, y: 6, scale: 0.92 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.3, delay: 0.25 + j * 0.22 }}>
                 {b.nome && <span className="ld-bloco__nome" style={{ '--quem': b.cor }}>{b.nome}</span>}
                 <p>{comItalico(b.texto)}</p>
               </motion.div>
