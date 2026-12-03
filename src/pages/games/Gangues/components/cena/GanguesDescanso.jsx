@@ -183,7 +183,8 @@ export default function GanguesDescanso({ poi, cena, onClose }) {
 
   const escolhas = []
   if (!res?.ok) {
-    if (!semGrana) escolhas.push({ id: 'descansar', label: t('games.gangues.cena.descanso_curar', { grana: custo }), variante: 'go', onClick: () => descansar(false) })
+    // Descanso comum só cura quem está de pé: com a tropa toda caída ele cobraria sem curar ninguém.
+    if (!semGrana && info.feridoVivos) escolhas.push({ id: 'descansar', label: t('games.gangues.cena.descanso_curar', { grana: custo }), variante: 'go', onClick: () => descansar(false) })
     if (info.temCaido && !semGranaCaidos) escolhas.push({ id: 'descansar_caidos', label: t('games.gangues.cena.descanso_curar_caidos', { grana: custoCaidos }), variante: 'go', onClick: () => descansar(true) })
     if (info.temStatus && store.grana >= custoCompleto) escolhas.push({ id: 'descansar_completo', label: t('games.gangues.cena.descanso_completo', { grana: custoCompleto }), variante: 'go', onClick: () => descansar(true, true) })
     if (poi.fiadoFavor && info.feridoTodos && semGranaCaidos) {
