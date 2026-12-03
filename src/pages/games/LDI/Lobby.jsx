@@ -13,6 +13,7 @@ import { useLendasStore, listarSaves, apagarSave } from './store/useLendasStore'
 import { veiaPorId, romano } from './data/veias'
 import { useModoControle, useNavegacaoLendas, focarPrimeiro } from './controle/lendasControle'
 import fundo from './assets/ui/titulo-fundo.webp'
+import Opcoes from './components/Opcoes'
 import { arteDe } from './components/Narrativa'
 import './Lendas.css'
 import './styles/kit.css'
@@ -31,6 +32,7 @@ export default function Lobby() {
   const [nome, setNome] = useState('')
   // 'aperte' (a capa) → 'menu' (o sumário) → 'nome' | 'jornadas'
   const [tela, setTela] = useState('aperte')
+  const [opcoes, setOpcoes] = useState(false)
   useNavegacaoLendas()
 
   useEffect(() => { setReaderMode(true); return () => setReaderMode(false) }, [setReaderMode])
@@ -57,12 +59,12 @@ export default function Lobby() {
   }, [tela, carregando])
   useEffect(() => {
     const h = e => {
-      if (e.key !== 'Escape' || tela === 'aperte' || tela === 'menu') return
+      if (e.key !== 'Escape' || tela === 'aperte' || tela === 'menu' || opcoes) return
       e.preventDefault(); setTela('menu')
     }
     window.addEventListener('keydown', h)
     return () => window.removeEventListener('keydown', h)
-  }, [tela])
+  }, [tela, opcoes])
 
   const ultima = saves.find(s => s.status === 'ativo')
   const comecar = e => {
@@ -111,6 +113,7 @@ export default function Lobby() {
                 {ultima && quadro('continuar', arteDe(`${ultima.cena}-1`) || arteDe('1.1-1'), `${t('games.ldi.lobby.continuar')} · ${ultima.nome}`, () => continuar(ultima), ' ld-sq--grande')}
                 {quadro('nova-jornada', arteDe('1.veia-1'), t('games.ldi.lobby.novo'), () => setTela('nome'), ultima ? '' : ' ld-sq--grande')}
                 {user && quadro('jornadas', arteDe('1.1b-1'), t('games.ldi.lobby.suas'), () => setTela('jornadas'))}
+                {quadro('opcoes', null, t('games.ldi.opcoes.titulo'), () => setOpcoes(true), ' ld-sq--legenda')}
                 {quadro('sair', null, t('games.ldi.titulo_tela.sair'), () => navigate('/games'), ' ld-sq--legenda')}
               </div>
             )}
@@ -157,6 +160,7 @@ export default function Lobby() {
           </motion.section>
         )}
       </AnimatePresence>
+      <AnimatePresence>{opcoes && <Opcoes key="opcoes" t={t} onFechar={() => setOpcoes(false)} />}</AnimatePresence>
     </div>
   )
 }

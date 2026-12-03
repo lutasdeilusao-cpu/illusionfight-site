@@ -3,7 +3,9 @@
     "id": "1.faro.1",
     "title": "O Rastro",
     "capitulo": "Faro · O Rastro",
-    "ensina": [31],
+    "ensina": [
+      31
+    ],
     "text": [
       "Você segue a terceira luz e ela não te leva pra lugar nenhum.",
       "Te deixa num beco do LDI, na beira da praça, e apaga. Simples assim. Sem tutorial, sem voz, sem seta no chão.",
@@ -20,8 +22,32 @@
       "Quem repara vive mais. Quem repara demais, às vezes, vive menos. Guarda as duas coisas."
     ],
     "choices": [
-      { "id": "A", "label": "Seguir as pegadas antes que sequem", "next_scene": "1.faro.2", "flags_set": ["FARO_PEGADAS"] },
-      { "id": "B", "label": "Fotografar tudo primeiro e depois seguir", "next_scene": "1.faro.2", "flags_set": ["FARO_FOTOGRAFOU"] }
+      {
+        "id": "A",
+        "label": "Seguir as pegadas antes que sequem",
+        "next_scene": "1.faro.2",
+        "flags_set": [
+          "FARO_PEGADAS"
+        ],
+        "jogo": {
+          "tipo": "rastro",
+          "id": "beco"
+        },
+        "next_falha": "1.faro.2"
+      },
+      {
+        "id": "B",
+        "label": "Fotografar tudo primeiro e depois seguir",
+        "next_scene": "1.faro.2",
+        "flags_set": [
+          "FARO_FOTOGRAFOU"
+        ],
+        "jogo": {
+          "tipo": "rastro",
+          "id": "beco"
+        },
+        "next_falha": "1.faro.2"
+      }
     ]
   },
   {
@@ -40,8 +66,21 @@
       "*Ignorada também.*"
     ],
     "choices": [
-      { "id": "A", "label": "Investigar o cômodo", "jogo": { "tipo": "investigacao", "id": "cubo47" }, "next_scene": "1.faro.3", "next_falha": "1.faro.3b" },
-      { "id": "B", "label": "Não mexer em nada. Esperar quem aparecer", "next_scene": "1.faro.3b" }
+      {
+        "id": "A",
+        "label": "Investigar o cômodo",
+        "jogo": {
+          "tipo": "investigacao",
+          "id": "cubo47"
+        },
+        "next_scene": "1.faro.3",
+        "next_falha": "1.faro.3b"
+      },
+      {
+        "id": "B",
+        "label": "Não mexer em nada. Esperar quem aparecer",
+        "next_scene": "1.faro.3b"
+      }
     ]
   },
   {
@@ -63,8 +102,22 @@
       "Regra de rua que ela te dá de graça: *quem some quieto, sumiram com ele.*"
     ],
     "choices": [
-      { "id": "A", "label": "Mostrar a metade da foto", "requer": { "item": "foto_rasgada" }, "next_scene": "1.faro.4", "flags_set": ["FARO_MOSTROU_FOTO"] },
-      { "id": "B", "label": "\"Me ensina a achar essa gente.\"", "next_scene": "1.faro.4" }
+      {
+        "id": "A",
+        "label": "Mostrar a metade da foto",
+        "requer": {
+          "item": "foto_rasgada"
+        },
+        "next_scene": "1.faro.4",
+        "flags_set": [
+          "FARO_MOSTROU_FOTO"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "\"Me ensina a achar essa gente.\"",
+        "next_scene": "1.faro.4"
+      }
     ]
   },
   {
@@ -80,13 +133,19 @@
       "[DELEGADA] \"O dono desse cubo é o quarto que some esse mês. Se quiser aprender a ver, vem comigo. Se não quiser, a porta tá aberta. Literalmente.\""
     ],
     "choices": [
-      { "id": "A", "label": "Ir com ela", "next_scene": "1.faro.4" }
+      {
+        "id": "A",
+        "label": "Ir com ela",
+        "next_scene": "1.faro.4"
+      }
     ]
   },
   {
     "id": "1.faro.4",
     "title": "O Cartório Fantasma",
-    "ensina": [32],
+    "ensina": [
+      32
+    ],
     "text": [
       "Ela te leva pro lugar mais feio do LDI.",
       "Um prédio do MDI que ninguém visita: o Cartório. É pra onde vão as contas apagadas. Corredor de gaveta até onde a vista alcança, e cada gaveta é uma pessoa que um dia logou e nunca mais.",
@@ -102,9 +161,53 @@
       "[DELEGADA] \"Eu te ensino a achar gente. Mas pra continuar existindo aqui, você vai ter que brigar pelo menos uma vez.\""
     ],
     "choices": [
-      { "id": "A", "label": "Usar o crachá da Arena Leste pra entrar numa ranked", "requer": { "item": "cracha_leste" }, "gasta": ["cracha_leste"], "next_scene": "1.faro.5a" },
-      { "id": "B", "label": "Pagar a inscrição de uma ranked qualquer", "custa": 15, "next_scene": "1.faro.5a" },
-      { "id": "C", "label": "Ler os logs do cubo 47 a noite inteira", "next_scene": "1.faro.5", "flags_set": ["FARO_LEU_LOGS"] }
+      {
+        "id": "A",
+        "label": "Usar o crachá da Arena Leste pra entrar numa ranked",
+        "requer": {
+          "item": "cracha_leste"
+        },
+        "gasta": [
+          "cracha_leste"
+        ],
+        "next_scene": "1.faro.5a"
+      },
+      {
+        "id": "B",
+        "label": "Pagar a inscrição de uma ranked qualquer",
+        "custa": 15,
+        "next_scene": "1.faro.5a"
+      },
+      {
+        "id": "D",
+        "label": "Voltar ao cubo 47: alguém pode ter mexido",
+        "jogo": {
+          "tipo": "diferencas",
+          "id": "cubo47"
+        },
+        "next_scene": "1.faro.4",
+        "next_falha": "1.faro.4",
+        "someQuandoFlag": [
+          "FARO_MEXERAM",
+          "FARO_VOLTOU_CUBO"
+        ],
+        "flags_set": [
+          "FARO_VOLTOU_CUBO"
+        ]
+      },
+      {
+        "id": "C",
+        "label": "Ler os logs do cubo 47 a noite inteira",
+        "next_scene": "1.faro.5",
+        "flags_set": [
+          "FARO_LEU_LOGS"
+        ],
+        "jogo": {
+          "tipo": "log",
+          "id": "cubo47"
+        },
+        "next_falha": "1.faro.5"
+      }
     ]
   },
   {
@@ -119,7 +222,20 @@
       "Ninguém sumido apareceu na arena. Mas um vigia da Arena Leste olhou pro seu crachá tempo demais. E, quando você se virou, ele não estava mais lá."
     ],
     "choices": [
-      { "id": "A", "label": "Voltar pro Cartório", "luta": 5, "next_scene": "1.faro.5", "flags_set": ["FARO_RANKED"] }
+      {
+        "id": "A",
+        "label": "Vasculhar o vestiário antes de sair",
+        "luta": 5,
+        "jogo": {
+          "tipo": "investigacao",
+          "id": "vestiario"
+        },
+        "next_scene": "1.faro.5",
+        "next_falha": "1.faro.5",
+        "flags_set": [
+          "FARO_RANKED"
+        ]
+      }
     ]
   },
   {
@@ -140,7 +256,21 @@
       "[DELEGADA] \"Vai. Gente que assina com uma letra só ou é muito perigosa ou é muito útil. Descobre qual.\""
     ],
     "choices": [
-      { "id": "A", "label": "Ir no endereço ao meio-dia", "next_scene": "2.1" }
+      {
+        "id": "A",
+        "label": "Antes do meio-dia: a gaveta do 47 no Cartório",
+        "jogo": {
+          "tipo": "investigacao",
+          "id": "cartorio"
+        },
+        "next_scene": "2.1",
+        "next_falha": "2.1"
+      },
+      {
+        "id": "B",
+        "label": "Ir no endereço ao meio-dia",
+        "next_scene": "2.1"
+      }
     ]
   }
 ]

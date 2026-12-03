@@ -144,7 +144,17 @@ export default function Narrativa({ cenaId, linhas, veia, habilidades = [], nome
     return () => clearTimeout(t)
   }, [vistos, acabou, dur, onPronto, manual, pausado]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  useEffect(() => { if (vistos > 1 && !manual) ultimo.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }, [vistos]) // eslint-disable-line react-hooks/exhaustive-deps
+  // Câmera que acompanha a leitura: o quadro novo entra pelo topo e, se for
+  // mais alto que a tela (arte grande + balões), a página desce suave até o fim
+  // dele no meio do tempo de leitura — os balões de baixo nunca ficam fora da vista.
+  useEffect(() => {
+    if (manual || pausado) return
+    const q = ultimo.current; if (!q) return
+    if (vistos > 1) q.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    if (q.getBoundingClientRect().height <= window.innerHeight * 0.8) return
+    const tm = setTimeout(() => q.scrollIntoView({ behavior: 'smooth', block: 'end' }), Math.max(1200, dur * 0.4))
+    return () => clearTimeout(tm)
+  }, [vistos, pausado]) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className="ld-narrativa" onClick={avancar}>

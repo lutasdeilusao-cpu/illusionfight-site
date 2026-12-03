@@ -374,9 +374,9 @@
       },
       "bolso": {
         "titulo": "Recovery point",
-        "recuperar": "Full recovery · 💰 {n}",
+        "recuperar": "Full recovery · $ {n}",
         "usar": "Use potion · +{n} HP",
-        "comprar": "Buy potion · 💰 {n}",
+        "comprar": "Buy potion · $ {n}",
         "fechar": "Close",
         "premio": "Fight loot",
         "ganhou_grana": "+{n} cash in your pocket",
@@ -450,8 +450,180 @@
               "2": "There's a ranked match at the East Arena on the 12th. That's where he shows up."
             }
           },
-          "arraste": "← drag to look around the room →"
+          "arraste": "← drag to look around the room →",
+          "vestiario": {
+            "titulo": "The East Arena Locker Room",
+            "intro": "After the fights, the locker room is empty. Almost empty.",
+            "obj": {
+              "visor": {
+                "nome": "Cracked visor",
+                "pista": "The SBI screen cracked from the inside out. They ripped the goggles off his face."
+              },
+              "chave": {
+                "nome": "Locker key",
+                "pista": "The key to locker 47. It was on the floor, not in the lock."
+              },
+              "lata": {
+                "nome": "Crushed can",
+                "pista": "Energy drink crushed with one hand. Nervous people squeeze the can."
+              },
+              "moletom": {
+                "nome": "Hoodie on the hook",
+                "pista": "His hoodie is still here. Nobody leaves without a hoodie in the Marelia cold."
+              },
+              "cracha_vigia": {
+                "nome": "Guard badge",
+                "pista": "East Arena guard badge. Guards don't go into the fighters' locker room."
+              },
+              "bilhete": {
+                "nome": "Burned note",
+                "pista": "Half burned. Only one piece left: \"...03:47...\"."
+              }
+            },
+            "deducao": {
+              "0": "The guard opened 47's locker with his key.",
+              "1": "He didn't walk out: he was taken by force, without his goggles or his hoodie.",
+              "2": "Someone waited here nervously and burned the 03:47 message."
+            }
+          },
+          "cartorio": {
+            "titulo": "47's Drawer",
+            "intro": "The Ghost Registry. Cube 47's drawer is open. It wasn't me.",
+            "obj": {
+              "pasta": {
+                "nome": "Open file",
+                "pista": "47's file, open and copied. The hologram still glows."
+              },
+              "foto_metade": {
+                "nome": "The other half",
+                "pista": "The other half of the photo: the face of the man in the suit, half in shadow."
+              },
+              "digitais": {
+                "nome": "Prints on the handle",
+                "pista": "Cyan powder on the handle: someone touched this drawer today."
+              },
+              "carimbo": {
+                "nome": "Fresh stamp",
+                "pista": "The ink is still wet. The stamp says DELETED, with tomorrow's date."
+              },
+              "leitor": {
+                "nome": "Cut reader",
+                "pista": "The card reader's wire was cut. They got in without leaving a record."
+              },
+              "oculos": {
+                "nome": "Glasses on a cord",
+                "pista": "Reading glasses hanging on a cord. I know these glasses."
+              }
+            },
+            "deducao": {
+              "0": "They got in by cutting the reader so there would be no trail.",
+              "1": "47's account will be deleted tomorrow. Someone already stamped it.",
+              "2": "The Delegada was here before you. And she hid the other half."
+            }
+          },
+          "lupa": "Move the magnifier (arrows, WASD or stick) · Enter or A examines"
+        },
+        "tipos": {
+          "investigacao": "Investigation",
+          "rastro": "Trail",
+          "diferencas": "Differences",
+          "log": "Log"
+        },
+        "lab": "Games lab",
+        "lab_venceu": "won",
+        "lab_perdeu": "didn't close",
+        "rastro": {
+          "rotulo": "Nose · Trail",
+          "frio": "Trail: {n}",
+          "esfriou": "The trail dried up. You lost it.",
+          "seguir": "Follow this trail",
+          "continuar": "Continue",
+          "beco": {
+            "titulo": "The Wet Trail",
+            "intro": "Only one trail has wet footprints. The dry ones belong to other people. Tap the right trail at each junction.",
+            "achou": "The wet footprints end at a lit door. This is where he went in.",
+            "beco": {
+              "b1": "Dead end. Dry prints: a delivery guy.",
+              "b2": "It hits a wall. These prints are from yesterday.",
+              "b3": "Back to the square. Tourist trail.",
+              "b4": "Locked service stairs. Not this way.",
+              "b5": "A dumpster and nothing else. Cat prints, too."
+            }
+          }
+        },
+        "diferencas": {
+          "rotulo": "Nose · Differences",
+          "placar": "{n}/{total} · tries {c}",
+          "nada": "Nothing changed there.",
+          "espiar": "Hold: see before",
+          "pista": "Hint (costs a try)",
+          "esfriou": "Out of tries. Close it with what you found.",
+          "continuar": "Continue",
+          "cubo47": {
+            "titulo": "Someone Was Here",
+            "intro": "You came back to cube 47. Hold the button to remember how it was and tap what changed.",
+            "achou": "Someone came back to the cube after you. And didn't want to be noticed.",
+            "ponto": {
+              "0": "The screen now shows a red warning.",
+              "1": "The drawer was opened and searched.",
+              "2": "The pillow is on the floor: they looked under it.",
+              "3": "The window is cracked: someone came in or out through it.",
+              "4": "A hook was ripped off the wall."
+            }
+          }
+        },
+        "log": {
+          "rotulo": "Nose · Log",
+          "marcadas": "Marked: {n}",
+          "quase": "{n} of {total} crooked lines, {e} marked by mistake.",
+          "analisar": "Analyze",
+          "continuar": "Continue",
+          "acao": {
+            "saiu": "LEFT {lugar}",
+            "entrou": "ENTERED {lugar}",
+            "catraca": "TURNSTILE {lugar}",
+            "porta": "DOOR {lugar}",
+            "desconectou": "DISCONNECTED",
+            "copiou": "COPIED DATA FROM {lugar}",
+            "aviso": "RECEIVED COLLECTION NOTICE",
+            "marcada": "ACCOUNT {lugar} FLAGGED FOR COLLECTION"
+          },
+          "cubo47": {
+            "titulo": "The Cube 47 Log",
+            "cabeca": "MDI · access log · cube 47",
+            "intro": "It's boring. Very boring. In the middle of the boring there's a crooked line. Mark the ones that don't add up.",
+            "achou": "A credential that doesn't exist came in at 03:47 and copied everything. And the notice arrived while he was offline."
+          }
         }
+      },
+      "pausa": {
+        "titulo": "Pause",
+        "continuar": "Continue",
+        "auto_on": "Auto win: on",
+        "auto_off": "Auto win: off"
+      },
+      "opcoes": {
+        "titulo": "Options",
+        "som": "Sound",
+        "efeitos": "Effects",
+        "musica": "Music",
+        "mudo": "Mute",
+        "leitura": "Reading",
+        "texto": "Text size",
+        "tempo": "Panel time",
+        "jogo": "Game",
+        "auto": "Auto win",
+        "idioma": "Language",
+        "controles": "Controls",
+        "jogando_com": "Playing with",
+        "modo_toque": "Touch",
+        "modo_teclado": "Keyboard",
+        "modo_mouse": "Mouse",
+        "modo_controle": "Controller",
+        "teclas_toque": "Tap to advance the panel and choose. ☰ opens the menu.",
+        "teclas_teclado": "Space/Enter advance · arrows choose · 1–9 direct choice · Tab diary · M or Esc menu · A auto win",
+        "teclas_controle": "A advances and confirms · B back · d-pad chooses · Y diary · Start menu · X auto win",
+        "voltar": "Back"
       }
     }
   }

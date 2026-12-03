@@ -57,20 +57,8 @@ html.ld-teclado .ld-escolha-overlay .ld-escolha:focus { outline: none; border-im
 .ld-escolha-overlay .ld-escolha.is-trancada .ld-escolha__texto, .ld-escolha-overlay .ld-escolha.is-trancada .ld-escolha__requer, .ld-escolha-overlay .ld-escolha.is-trancada .ld-escolha__dica { color: #b9c7d3; }
 .ld-reler.lk-botao { margin-top: 4px; }
 
-/* Tempo do quadro e bolso: botões-ícone desenhados no pé da página */
-.ld-tempo, .ld-bolso {
-  background: none !important; box-shadow: none !important; clip-path: none !important;
-  border: 10px solid transparent !important; border-image: url('../assets/ui/ico-botao.webp') 40 fill / 10px stretch !important;
-  color: var(--lk-papel-letra) !important; font: 800 .9rem var(--lk-letra) !important; text-transform: uppercase;
-}
-.ld-bolso { align-items: center; }
-.ld-bolso b { color: var(--lk-papel-letra); }
-.ld-bolso__ico { width: 26px; height: 26px; object-fit: contain; }
-.ld-bolso-painel.lk-painel { display: flex; flex-direction: column; gap: 10px; width: min(380px, 100%); }
-.ld-bolso-painel__linha { font: 800 1.15rem var(--lk-letra); }
-
-/* Diário e bolso: quadros desenhados no meio da tela (regra crítica: centralizado) */
-.ld-diario, .ld-bolso-overlay {
+/* Diário e menu de pausa: quadros desenhados no meio da tela (regra crítica: centralizado) */
+.ld-diario, .ld-pausa {
   display: flex !important; flex-direction: column; align-items: center !important; justify-content: safe center !important;
   padding: var(--lk-safe) !important;
 }
@@ -87,17 +75,23 @@ html.ld-teclado .ld-escolha-overlay .ld-escolha:focus { outline: none; border-im
 }
 .ld-fim { min-height: 100dvh; align-items: center; justify-content: safe center !important; padding: var(--lk-safe); }
 
-/* Pé da página: faixa desenhada (a barra, espelhada) com o tempo à esquerda e
-   o bolso à direita. A leitura reserva esse espaço embaixo, então nenhum
-   quadro/legenda fica escondido atrás dos botões. */
-.ld-page { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important; }
-html:has(.ld-page) { scroll-padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)); }
-.ld-page::after {
-  content: ''; position: fixed; left: var(--app-gutter); right: var(--app-gutter); bottom: 0; z-index: 29; pointer-events: none;
-  height: calc(78px + env(safe-area-inset-bottom, 0px));
-  border: 0 solid transparent; border-width: 22px 22px 0;
-  border-image: url('../assets/ui/barra.webp') 50 60 0 fill / 22px 22px 0 stretch;
-  transform: scaleY(-1);
-}
-.ld-tempo-zona { bottom: env(safe-area-inset-bottom, 0px) !important; padding: 12px 10px 12px 12px !important; }
-.ld-bolso { bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important; }
+/* Barra de cima: ato à esquerda, Veia no meio, ☰ à direita */
+.ld-barra { justify-content: space-between; }
+.ld-barra__veia-nome { flex: 1; text-align: center; font: 800 .95rem var(--lk-letra); letter-spacing: .06em; text-transform: uppercase; color: var(--veia-cor, var(--lk-ambar)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Menu de pausa (☰): tudo num quadro só, o pé da página fica livre */
+.ld-pausa__caixa { width: 100%; max-width: 440px; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 8px; }
+.ld-pausa__titulo { margin: 0 0 4px; text-align: center; font: 800 1.7rem var(--lk-letra); text-transform: uppercase; letter-spacing: .08em; color: var(--lk-ciano); text-shadow: 2px 2px 0 var(--lk-roxo); }
+.ld-pausa__bolso { display: flex; flex-direction: column; gap: 8px; padding: 6px 0; }
+.ld-pausa__linha { margin: 0; display: flex; align-items: center; justify-content: center; gap: 14px; font: 800 1.15rem var(--lk-letra); }
+.ld-pausa__linha img { width: 30px; height: 30px; object-fit: contain; }
+.ld-pausa__pv { height: 10px; background: #1b1e31; border: 2px solid #000; }
+.ld-pausa__pv i { display: block; height: 100%; width: calc(var(--v) * 100%); background: linear-gradient(90deg, #ff3d5a, #ffb547); }
+.ld-pausa__dupla { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ld-pausa__dupla .lk-botao { font-size: .95rem; }
+.ld-pausa .lk-botao.is-on { border-image-source: url('../assets/ui/botao.webp'); border-image-slice: 34 fill; color: var(--lk-tinta); }
+
+/* Qualquer largura (celular, desktop, Steam): a leitura é uma coluna de revista
+   centralizada e o quadro inteiro sempre cabe na altura da tela (nunca estica nem corta). */
+.ld-livro { width: 100%; max-width: 640px; margin-inline: auto; }
+.ld-quadro.tem-arte .ld-quadro__moldura { max-height: 72dvh; max-width: 100%; width: auto; aspect-ratio: 4 / 5; justify-self: center; }

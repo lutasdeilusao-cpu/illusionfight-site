@@ -6,6 +6,19 @@ const CHAVE_MUDO = 'ldi-luta-mudo'
 let ctx = null
 let master = null
 let mudo = (() => { try { return localStorage.getItem(CHAVE_MUDO) === '1' } catch { return false } })()
+// Volume dos efeitos e da música (0–1), escolhidos nas Opções e lembrados no aparelho.
+const lerVol = (k, p) => { try { const v = Number(localStorage.getItem(k)); return Number.isFinite(v) && localStorage.getItem(k) !== null ? v : p } catch { return p } }
+let volEfeitos = lerVol('ldi-vol-efeitos', 1)
+let volMusica = lerVol('ldi-vol-musica', 1)
+const ganhoMaster = () => (mudo ? 0 : 0.7 * volEfeitos)
+export const volumes = () => ({ efeitos: volEfeitos, musica: volMusica })
+export function mudarVolume(qual, v) {
+  const n = Math.max(0, Math.min(1, v))
+  if (qual === 'efeitos') volEfeitos = n; else volMusica = n
+  try { localStorage.setItem(qual === 'efeitos' ? 'ldi-vol-efeitos' : 'ldi-vol-musica', String(n)) } catch { /* sem storage */ }
+  if (master) master.gain.value = ganhoMaster()
+  if (faixa) faixa.volume = 0.6 * volMusica
+}
 
 // Precisa nascer num toque do jogador (o navegador bloqueia áudio antes disso).
 export function ligarSom() {
@@ -14,7 +27,7 @@ export function ligarSom() {
     if (!AC) return
     ctx = new AC()
     master = ctx.createGain()
-    master.gain.value = mudo ? 0 : 0.7
+    master.gain.value = ganhoMaster()
     master.connect(ctx.destination)
     carregarAmostras()
   }
@@ -25,7 +38,7 @@ export const estaMudo = () => mudo
 export function alternarMudo() {
   mudo = !mudo
   try { localStorage.setItem(CHAVE_MUDO, mudo ? '1' : '0') } catch { /* sem storage */ }
-  if (master) master.gain.value = mudo ? 0 : 0.7
+  if (master) master.gain.value = ganhoMaster()
   if (faixa) faixa.muted = mudo
   return mudo
 }
@@ -39,7 +52,7 @@ export function tocarMusica(url, velocidade = 1, adiado = false) {
   faixa = new Audio(url)
   faixa.preload = 'auto'
   faixa.playbackRate = velocidade
-  faixa.volume = 0.6
+  faixa.volume = 0.6 * volMusica
   faixa.muted = mudo
   if (adiado) faixa.load()
   else faixa.play().catch(() => {})

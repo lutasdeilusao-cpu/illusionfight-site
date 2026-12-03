@@ -11,10 +11,13 @@
   overscroll-behavior: none;
 }
 
-/* a revista: capa e sumário têm o mesmo tamanho de página, centralizados */
+/* a revista: capa e sumário têm o mesmo tamanho de página, centralizados.
+   Em tela larga (desktop/Steam) a revista mantém a proporção de capa e o resto
+   da tela é a mesma arte, desfocada — a arte nunca estica nem corta. */
+.ld-titulo::before { content: ''; position: absolute; inset: -40px; pointer-events: none; background: var(--titulo-fundo) center / cover no-repeat; filter: blur(22px) brightness(.35) saturate(1.2); }
 .ld-capa, .ld-sumario {
-  position: relative;
-  width: 100%; height: 100%; max-height: 900px;
+  position: relative; z-index: 1;
+  width: min(100%, calc((100dvh - 20px) * .6)); height: 100%; max-height: 1100px;
   transform-origin: left center;
   container-type: inline-size;
 }

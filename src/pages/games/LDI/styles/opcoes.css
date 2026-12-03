@@ -1,0 +1,51 @@
+/* Opções e menu de pausa: fundo ilustrado (protagonista no telhado) e o painel
+   no meio; deslizante, chave e abas são arte (assets/ui/). Centralizado. */
+.ld-opcoes, .ld-pausa {
+  position: fixed; inset: 0 var(--app-gutter); z-index: 1190; overflow-y: auto; overscroll-behavior: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: safe center; padding: var(--lk-safe);
+  background: linear-gradient(rgba(4, 5, 11, .45), rgba(4, 5, 11, .65)), url('../assets/ui/menu-fundo.webp') center / cover no-repeat, #04050b;
+}
+.ld-op { width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 6px; }
+.ld-op__titulo { margin: 0 0 2px; text-align: center; font: 800 1.8rem var(--lk-letra); text-transform: uppercase; letter-spacing: .08em; color: var(--lk-ciano); text-shadow: 2px 2px 0 var(--lk-roxo); }
+.ld-op__secao { margin: 8px 0 0; font: 800 .85rem var(--lk-letra); letter-spacing: .2em; text-transform: uppercase; color: var(--lk-ambar); }
+.ld-op__linha { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 10px; min-height: 48px; }
+.ld-op__ico { width: 34px; height: 34px; object-fit: contain; }
+.ld-op__rotulo { font: 800 1.05rem var(--lk-letra); color: var(--lk-papel-letra); }
+.ld-op__controle { display: flex; justify-content: flex-end; min-width: 0; }
+.ld-op__modo { font: 800 1rem var(--lk-letra); color: var(--lk-ambar); text-transform: uppercase; }
+.ld-op__teclas { margin: 0; font: 700 .85rem/1.4 var(--lk-letra); color: #b9c7d3; }
+
+/* deslizante: trilho vazio desenhado + trilho cheio recortado pelo valor + bolinha */
+.ld-op__trilho {
+  position: relative; display: block; width: 150px; height: 26px;
+  background: url('../assets/ui/trilho.webp') center / 100% 100% no-repeat;
+}
+.ld-op__trilho::before {
+  content: ''; position: absolute; inset: 0; background: url('../assets/ui/trilho-cheio.webp') left center / 150px 100% no-repeat;
+  clip-path: inset(0 calc((1 - var(--v)) * 100%) 0 0);
+}
+.ld-op__trilho input { position: absolute; inset: -8px 0; width: 100%; height: calc(100% + 16px); margin: 0; appearance: none; -webkit-appearance: none; background: none; cursor: pointer; }
+.ld-op__trilho input::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; border: 0; background: url('../assets/ui/bolinha.webp') center / contain no-repeat; }
+.ld-op__trilho input::-moz-range-thumb { width: 30px; height: 30px; border: 0; background: url('../assets/ui/bolinha.webp') center / contain no-repeat; }
+.ld-op__trilho input:disabled { opacity: .4; cursor: not-allowed; }
+html.ld-teclado .ld-op__trilho:focus-within { filter: drop-shadow(0 0 6px var(--lk-ambar)); }
+.ld-op__trilho input:focus { outline: none; }
+
+/* chave liga/desliga desenhada */
+.ld-op__chave { width: 70px; height: 34px; padding: 0; border: 0; background: none; cursor: pointer; }
+.ld-op__chave img { width: 100%; height: 100%; object-fit: contain; }
+html.ld-teclado .ld-op__chave:focus { outline: none; filter: drop-shadow(0 0 6px var(--lk-ambar)); }
+
+/* abas (3s/5s/8s, 100/125/150%, PT/EN/ES) desenhadas */
+.ld-op__abas { display: flex; gap: 4px; }
+.ld-op__aba {
+  min-width: 48px; height: 38px; padding: 0 6px; border: 0; cursor: pointer;
+  background: url('../assets/ui/aba.webp') center / 100% 100% no-repeat; color: var(--lk-papel-letra);
+  font: 800 .95rem var(--lk-letra);
+}
+.ld-op__aba.is-on { background-image: url('../assets/ui/aba-on.webp'); color: var(--lk-tinta); }
+html.ld-teclado .ld-op__aba:focus { outline: none; filter: drop-shadow(0 0 6px var(--lk-ambar)); }
+
+/* tamanho do texto da história (Opções → Leitura) */
+html.ld-texto-125 .ld-quadro .ld-bloco p, html.ld-texto-125 .ld-escolha__texto { font-size: 1.34rem !important; }
+html.ld-texto-150 .ld-quadro .ld-bloco p, html.ld-texto-150 .ld-escolha__texto { font-size: 1.6rem !important; }

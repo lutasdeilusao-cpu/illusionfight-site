@@ -374,9 +374,9 @@
       },
       "bolso": {
         "titulo": "Ponto de recuperação",
-        "recuperar": "Recuperar tudo · 💰 {n}",
+        "recuperar": "Recuperar tudo · $ {n}",
         "usar": "Usar poção · +{n} PV",
-        "comprar": "Comprar poção · 💰 {n}",
+        "comprar": "Comprar poção · $ {n}",
         "fechar": "Fechar",
         "premio": "Espólio da luta",
         "ganhou_grana": "+{n} de grana no bolso",
@@ -450,8 +450,180 @@
               "2": "Dia 12 tem ranked na Arena Leste. É lá que ele aparece."
             }
           },
-          "arraste": "← arraste pra olhar o cômodo →"
+          "arraste": "← arraste pra olhar o cômodo →",
+          "vestiario": {
+            "titulo": "O Vestiário da Arena Leste",
+            "intro": "Depois das lutas, o vestiário fica vazio. Quase vazio.",
+            "obj": {
+              "visor": {
+                "nome": "Visor rachado",
+                "pista": "A tela do SBI rachou de dentro pra fora. Arrancaram o óculos da cara dele."
+              },
+              "chave": {
+                "nome": "Chave do armário",
+                "pista": "Chave do armário 47. Estava no chão, não na fechadura."
+              },
+              "lata": {
+                "nome": "Lata amassada",
+                "pista": "Energético amassado com uma mão só. Gente nervosa aperta a lata."
+              },
+              "moletom": {
+                "nome": "Moletom no gancho",
+                "pista": "O moletom dele ainda está aqui. Ninguém sai sem moletom no frio de Marelia."
+              },
+              "cracha_vigia": {
+                "nome": "Crachá de vigia",
+                "pista": "Crachá de vigia da Arena Leste. Vigia não entra no vestiário dos lutadores."
+              },
+              "bilhete": {
+                "nome": "Bilhete queimado",
+                "pista": "Queimado pela metade. Sobrou só um pedaço: \"...03:47...\"."
+              }
+            },
+            "deducao": {
+              "0": "O vigia abriu o armário do 47 com a chave dele.",
+              "1": "Ele não saiu andando: foi levado à força, sem o óculos e sem o moletom.",
+              "2": "Alguém esperou nervoso aqui e queimou o recado das 03:47."
+            }
+          },
+          "cartorio": {
+            "titulo": "A Gaveta do 47",
+            "intro": "O Cartório Fantasma. A gaveta do cubo 47 está aberta. Não fui eu.",
+            "obj": {
+              "pasta": {
+                "nome": "Ficha aberta",
+                "pista": "A ficha do 47, aberta e copiada. O holograma ainda brilha."
+              },
+              "foto_metade": {
+                "nome": "A outra metade",
+                "pista": "A outra metade da foto: o rosto do homem de terno, meio na sombra."
+              },
+              "digitais": {
+                "nome": "Digitais na alça",
+                "pista": "Pó ciano na alça: alguém mexeu nessa gaveta hoje."
+              },
+              "carimbo": {
+                "nome": "Carimbo fresco",
+                "pista": "Tinta ainda molhada. O carimbo diz APAGADO, com a data de amanhã."
+              },
+              "leitor": {
+                "nome": "Leitor cortado",
+                "pista": "O fio do leitor de cartão foi cortado. Entraram sem deixar registro."
+              },
+              "oculos": {
+                "nome": "Óculos no cordão",
+                "pista": "Óculos de leitura pendurados num cordão. Eu conheço esses óculos."
+              }
+            },
+            "deducao": {
+              "0": "Entraram cortando o leitor pra não deixar rastro.",
+              "1": "A conta do 47 vai ser apagada amanhã. Alguém já carimbou.",
+              "2": "A Delegada esteve aqui antes de você. E escondeu a outra metade."
+            }
+          },
+          "lupa": "Mova a lupa (setas, WASD ou analógico) · Enter ou A examina"
+        },
+        "tipos": {
+          "investigacao": "Investigação",
+          "rastro": "Rastro",
+          "diferencas": "Diferenças",
+          "log": "Log"
+        },
+        "lab": "Laboratório de jogos",
+        "lab_venceu": "venceu",
+        "lab_perdeu": "não fechou",
+        "rastro": {
+          "rotulo": "Faro · Rastro",
+          "frio": "Rastro: {n}",
+          "esfriou": "O rastro secou. Você perdeu a pista.",
+          "seguir": "Seguir esta trilha",
+          "continuar": "Continuar",
+          "beco": {
+            "titulo": "O Rastro Molhado",
+            "intro": "Só uma trilha tem pegada molhada. As secas são de outra gente. Toque na trilha certa em cada cruzamento.",
+            "achou": "As pegadas molhadas terminam numa porta acesa. Foi aqui que ele entrou.",
+            "beco": {
+              "b1": "Beco sem saída. Pegada seca: era um entregador.",
+              "b2": "Dá num muro. Essas pegadas são de ontem.",
+              "b3": "Volta pra praça. Rastro de turista.",
+              "b4": "Escada de serviço trancada. Não foi por aqui.",
+              "b5": "Lixeira e mais nada. Pegada de gato, inclusive."
+            }
+          }
+        },
+        "diferencas": {
+          "rotulo": "Faro · Diferenças",
+          "placar": "{n}/{total} · chances {c}",
+          "nada": "Nada mudou aí.",
+          "espiar": "Segure: ver o antes",
+          "pista": "Dica (gasta chance)",
+          "esfriou": "Acabaram as chances. Fecha com o que achou.",
+          "continuar": "Continuar",
+          "cubo47": {
+            "titulo": "Alguém Mexeu Aqui",
+            "intro": "Você voltou ao cubo 47. Segure o botão pra lembrar como estava e toque no que mudou.",
+            "achou": "Alguém voltou ao cubo depois de você. E não queria ser notado.",
+            "ponto": {
+              "0": "A tela agora mostra um aviso vermelho.",
+              "1": "A gaveta foi aberta e revirada.",
+              "2": "O travesseiro foi pro chão: procuraram embaixo dele.",
+              "3": "A janela está rachada: entraram ou saíram por ela.",
+              "4": "Um gancho foi arrancado da parede."
+            }
+          }
+        },
+        "log": {
+          "rotulo": "Faro · Log",
+          "marcadas": "Marcadas: {n}",
+          "quase": "{n} de {total} linhas tortas, {e} marcadas por engano.",
+          "analisar": "Analisar",
+          "continuar": "Continuar",
+          "acao": {
+            "saiu": "SAIU DE {lugar}",
+            "entrou": "ENTROU EM {lugar}",
+            "catraca": "CATRACA {lugar}",
+            "porta": "PORTA {lugar}",
+            "desconectou": "DESCONECTOU",
+            "copiou": "COPIOU DADOS DE {lugar}",
+            "aviso": "RECEBEU AVISO DE COLETA",
+            "marcada": "CONTA {lugar} MARCADA P/ COLETA"
+          },
+          "cubo47": {
+            "titulo": "O Log do Cubo 47",
+            "cabeca": "MDI · registro de acesso · cubo 47",
+            "intro": "É chato. É muito chato. No meio do chato tem linha torta. Marque as que não batem.",
+            "achou": "Uma credencial que não existe entrou às 03:47 e copiou tudo. E o aviso chegou com ele desconectado."
+          }
         }
+      },
+      "pausa": {
+        "titulo": "Pausa",
+        "continuar": "Continuar",
+        "auto_on": "Vitória auto: ligada",
+        "auto_off": "Vitória auto: desligada"
+      },
+      "opcoes": {
+        "titulo": "Opções",
+        "som": "Som",
+        "efeitos": "Efeitos",
+        "musica": "Música",
+        "mudo": "Sem som",
+        "leitura": "Leitura",
+        "texto": "Tamanho do texto",
+        "tempo": "Tempo do quadro",
+        "jogo": "Jogo",
+        "auto": "Vitória automática",
+        "idioma": "Idioma",
+        "controles": "Controles",
+        "jogando_com": "Jogando com",
+        "modo_toque": "Toque",
+        "modo_teclado": "Teclado",
+        "modo_mouse": "Mouse",
+        "modo_controle": "Controle",
+        "teclas_toque": "Toque pra avançar o quadro e escolher. ☰ abre o menu.",
+        "teclas_teclado": "Espaço/Enter avança · setas escolhem · 1–9 escolha direta · Tab diário · M ou Esc menu · A vitória automática",
+        "teclas_controle": "A avança e confirma · B volta · direcional escolhe · Y diário · Start menu · X vitória automática",
+        "voltar": "Voltar"
       }
     }
   }

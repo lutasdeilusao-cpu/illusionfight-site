@@ -57,6 +57,7 @@ const ArenaTestbed = lazyWithReload(() => import('./pages/lab/Prototype/ArenaTes
 const LDILobby = lazyWithReload(() => import('./pages/games/LDI/Lobby'))
 const LDIGame = lazyWithReload(() => import('./pages/games/LDI/Game'))
 const LDIBatalhaLab = lazyWithReload(() => import('./pages/games/LDI/batalha/BatalhaLab'))
+const LDIJogosLab = lazyWithReload(() => import('./pages/games/LDI/jogos/JogosLab'))
 const JackCandy = lazyWithReload(() => import('./pages/games/JackCandy/JackCandy'))
 const GanguesRoute = lazyWithReload(() => import('./pages/games/Gangues/GanguesRoute'))
 const ArenaTaticsRoute = lazyWithReload(() => import('./pages/games/ArenaTatics/ArenaTaticsRoute'))
@@ -221,6 +222,7 @@ export default function App() {
         <Route path="/games/ldi" element={<GameSessionRoute gameId="lendas_ldi" gameName="Lendas do LDI" category="ldi"><LDILobby /></GameSessionRoute>} />
         <Route path="/games/ldi/game" element={<GameSessionRoute gameId="lendas_ldi" gameName="Lendas do LDI" category="ldi"><LDIGame /></GameSessionRoute>} />
         <Route path="/games/ldi/luta" element={<LDIBatalhaLab />} />
+        <Route path="/games/ldi/jogos" element={<LDIJogosLab />} />
         <Route path="/games/ldi/pentagrama" element={<Navigate to="/games/ldi/luta" replace />} />
         <Route path="/games/jackcandy" element={<SoAdmin><GameSessionRoute gameId="jack_dream_beer" gameName="Jack Dream Beer" category="ldi"><JackCandy /></GameSessionRoute></SoAdmin>} />
         <Route path="/games/minigames" element={<SoAdmin><GameSessionRoute gameId="minigames" gameName="MiniGames" category="ldi"><MiniGames /></GameSessionRoute></SoAdmin>} />

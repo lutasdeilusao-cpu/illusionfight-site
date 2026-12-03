@@ -1,0 +1,24 @@
+// Registro dos jogos do Lendas: uma escolha com `jogo: { tipo, id }` abre o
+// componente do tipo com o caso `id`. Todo jogo recebe { t, caso, onFim } e
+// termina com onFim({ ok, flags, itens, pistas }). Jogo novo = uma linha aqui.
+import Investigacao from './investigacao/Investigacao'
+import Rastro from './rastro/Rastro'
+import Diferencas from './diferencas/Diferencas'
+import LerLog from './log/LerLog'
+
+export const JOGOS = {
+  investigacao: Investigacao,
+  rastro: Rastro,
+  diferencas: Diferencas,
+  log: LerLog,
+}
+
+// Todos os casos jogáveis, na ordem do laboratório (/games/ldi/jogos).
+export const CATALOGO = [
+  { tipo: 'rastro', id: 'beco', veia: 3 },
+  { tipo: 'investigacao', id: 'cubo47', veia: 3 },
+  { tipo: 'diferencas', id: 'cubo47', veia: 3 },
+  { tipo: 'log', id: 'cubo47', veia: 3 },
+  { tipo: 'investigacao', id: 'vestiario', veia: 3 },
+  { tipo: 'investigacao', id: 'cartorio', veia: 3 },
+]

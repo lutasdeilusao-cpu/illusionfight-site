@@ -1,0 +1,17 @@
+/* Seguir o rastro (Rastro.jsx): pegadas e marcadores por cima do mapa. */
+.ldj-rastro__pe, .ldj-rastro__trilha img { position: absolute; width: 4.6%; min-width: 34px; pointer-events: none; }
+.ldj-rastro__pe { transform-origin: center; }
+.ldj-rastro__pe.is-andado { opacity: .9; filter: drop-shadow(0 0 4px rgba(34, 227, 245, .8)); }
+.ldj-rastro__trilha {
+  position: absolute; width: 6.5%; min-width: 48px; aspect-ratio: 1; padding: 0; border: 0; background: none; cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+.ldj-rastro__trilha img { left: 50%; top: 50%; width: 80%; min-width: 0; margin: -40% 0 0 -40%; transition: transform .15s; }
+@media (hover: hover) { .ldj-rastro__trilha:hover img { filter: drop-shadow(0 0 6px var(--lk-ambar)); } }
+.ldj-rastro__trilha:focus-visible img, html.ld-teclado .ldj-rastro__trilha:focus img { filter: drop-shadow(0 0 6px var(--lk-ambar)) drop-shadow(0 0 12px var(--lk-ambar)); }
+.ldj-rastro__trilha:focus { outline: none; }
+.ldj-rastro__aqui, .ldj-rastro__destino { position: absolute; width: 7%; min-width: 46px; transform: translate(-50%, -50%); pointer-events: none; }
+.ldj-rastro__aqui { animation: ld-rastro-pulsa 1s ease-in-out infinite; }
+.ldj-rastro__destino { opacity: .55; filter: hue-rotate(140deg); }
+@keyframes ld-rastro-pulsa { 50% { transform: translate(-50%, -50%) scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .ldj-rastro__aqui { animation: none; } }
