@@ -1,5 +1,6 @@
 {
   "watch": {
+    "autoplay": "Reprodução automática",
     "meta": "Watch — Vídeos de Lutas de Ilusão",
     "description": "Assista a cenas do quadrinho Lutas de Ilusão.",
     "play": "Assistir",

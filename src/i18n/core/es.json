@@ -1,5 +1,6 @@
 {
   "watch": {
+    "autoplay": "Reproducción automática",
     "meta": "Watch — Videos de Luchas de Ilusión",
     "description": "Mira escenas del cómic Luchas de Ilusión.",
     "play": "Reproducir",

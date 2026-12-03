@@ -1,44 +1,68 @@
-.watch-page {
-  max-width: 1080px;
-  min-height: 75vh;
-  margin-inline: auto;
-  padding: calc(48px + 2rem) 1rem 3rem;
+html:has(.watch-page) {
+  scroll-snap-type: y proximity;
+  scroll-padding-top: 58px;
 }
 
-.watch-page__topo {
-  display: grid;
-  gap: .45rem;
-  padding: 1.1rem 0 1.45rem;
-  border-bottom: 1px solid var(--border-subtle);
-  margin-bottom: 1.25rem;
+.watch-page {
+  position: relative;
+  isolation: isolate;
+  min-height: 75vh;
+  padding: 4.2rem 1rem 3rem;
+  background: #080d12;
 }
+
+.watch-page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgb(8 13 18 / .44), #080d12 74%),
+    url('../../../assets/images/banners/watch-palco.webp') center top / cover no-repeat;
+}
+
+.watch-page__layout { max-width: 430px; margin-inline: auto; }
+.watch-page__topo { display: grid; justify-items: start; gap: .55rem; margin-bottom: 1.15rem; }
 
 .watch-page__topo h1 {
   color: var(--text-primary);
-  font: 700 clamp(3.7rem, 8vw, 6.4rem)/.84 var(--font-display);
+  font: 700 clamp(3rem, 7.5vw, 6rem)/.84 var(--font-display);
   letter-spacing: -.065em;
 }
 
-.watch-page__topo p { color: var(--text-secondary); }
+.watch-page__topo p { color: #c5d7de; max-width: 22rem; font-size: .95rem; }
 
-.watch-feed {
-  display: grid;
-  gap: 1.2rem;
-  grid-template-columns: minmax(0, 1fr);
-  list-style: none;
+.watch-page__autoplay {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 44px;
+  padding-inline: .7rem;
+  border: 1px solid #527786;
+  background: #0d1b22;
+  color: #f0f5f7;
+  cursor: pointer;
+  font: 600 .88rem var(--font-body);
 }
+
+.watch-page__autoplay-luz { width: .55rem; height: .55rem; border-radius: 50%; background: #69808b; }
+.watch-page__autoplay[aria-pressed="true"] .watch-page__autoplay-luz { background: #53e2f6; }
+
+.watch-feed { display: grid; gap: 1rem; list-style: none; }
 
 .watch-video {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  scroll-snap-align: start;
   border: 1px solid var(--border-subtle);
   background: var(--bg-secondary);
 }
 
 .watch-video__tela {
   position: relative;
-  aspect-ratio: 9 / 15;
+  aspect-ratio: 9 / 16;
+  max-height: max(220px, calc(100svh - 150px));
   background: #06090c;
 }
 
@@ -95,6 +119,18 @@
 .watch-page__fim { display: flex; justify-content: center; margin-top: 1.7rem; }
 
 @media (min-width: 900px) {
-  .watch-page { padding-inline: 2rem; }
-  .watch-feed { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .watch-page { padding: 5rem 2rem 3rem; }
+  .watch-page::before {
+    background: linear-gradient(90deg, rgb(8 13 18 / .68), rgb(8 13 18 / .57) 50%, rgb(8 13 18 / .42)),
+      url('../../../assets/images/banners/watch-palco.webp') center / cover no-repeat;
+  }
+  .watch-page__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(300px, calc((100svh - 150px) * .5625), 430px) minmax(0, 1fr);
+    gap: clamp(1.4rem, 4vw, 4rem);
+    max-width: 1150px;
+    align-items: start;
+  }
+  .watch-page__topo { position: sticky; top: 6rem; padding-top: 1rem; }
+  .watch-page__topo p { font-size: 1rem; }
 }
