@@ -56,3 +56,6 @@ docs/Historias/Illusion-Fight-Todas-as-Historias.md
 deploy-saida.log
 bot-gangues/saves/
 bot-gangues/out/
+
+# saída do QA de caos do Lendas (prints e relatórios)
+qa-caos/

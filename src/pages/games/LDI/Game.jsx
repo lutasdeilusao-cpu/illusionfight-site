@@ -126,15 +126,16 @@ export default function Game() {
   }, [aprendeu, limparAprendeu])
 
   useEffect(() => {
-    if (['vitoria', 'encerrado', 'reescrito', 'remendado', 'campeao', 'depe'].includes(save.status)) registrarEvento('lendas_act', 'Completou o Act 1 em Lendas do LDI', 1)
+    if (['vitoria', 'encerrado', 'reescrito', 'remendado', 'campeao', 'depe', 'rico', 'golpe', 'queimado', 'lenda', 'chiado'].includes(save.status)) registrarEvento('lendas_act', 'Completou o Act 1 em Lendas do LDI', 1)
   }, [save.status]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Acabou de contar a página: as escolhas abrem no centro da tela.
   // `abrir` falso: o leitor está rolando sozinho; a escolha espera o botão no fim da página.
   const onPronto = useCallback((abrir = true) => {
     setPronto(true)
-    if (abrir) setEscolhaAberta(true)
-    // a rolagem automática leva até o fim: o botão da escolha fica no meio da tela, acima da faixa do pé
+    if (!abrir) return // o leitor assumiu: nada rola sozinho, ele chega no botão da escolha no dedo
+    setEscolhaAberta(true)
+    // na leitura automática a câmera leva até o fim: o botão da escolha fica no meio da tela
     setTimeout(() => document.querySelector('.ld-abrir-escolha')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 120)
   }, [])
   // Escolha com `luta` (id do inimigo da campanha) abre a luta rítmica
@@ -233,7 +234,7 @@ export default function Game() {
     if (k === 'Enter' || k === ' ') {
       e.preventDefault()
       if (pronto) setEscolhaAberta(true)
-      else document.querySelector('.ld-narrativa')?.click()
+      else window.dispatchEvent(new Event('ld:avancar'))
     }
   }
   useEffect(() => {

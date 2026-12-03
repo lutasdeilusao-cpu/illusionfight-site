@@ -1,0 +1,30 @@
+/* O Rolo (Rolo.jsx): bolso no alto, barracas em lista, cada troca é um botão
+   "dá → recebe" desenhado com os itens. */
+.ldj-rolo__bolso {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px; width: 100%; padding: 6px 10px;
+  border: 12px solid transparent; border-image: url('../../assets/ui/legenda.webp') 34 fill / 12px stretch; color: var(--lk-tinta);
+}
+.ldj-rolo__alvo { margin-left: auto; display: flex; align-items: center; gap: 4px; font: 800 .8rem var(--lk-letra); text-transform: uppercase; letter-spacing: .06em; }
+.ldj-rolo__item { width: 38px; height: 38px; object-fit: contain; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .6)); }
+.ldj-rolo__grana { display: inline-flex; align-items: center; gap: 2px; font: 800 1rem var(--lk-letra); }
+.ldj-rolo__grana img { width: 22px; height: 22px; object-fit: contain; }
+
+.ldj-rolo__feira { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.ldj-rolo__barraca {
+  display: flex; gap: 8px; align-items: center; padding: 6px;
+  border: 14px solid transparent; border-image: url('../../assets/ui/quadro.webp') 70 fill / 14px stretch;
+}
+.ldj-rolo__rosto { flex: none; width: 72px; height: 72px; object-fit: contain; }
+.ldj-rolo__ofertas { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ldj-rolo__ofertas h3 { margin: 0; font: 800 .95rem var(--lk-letra); text-transform: uppercase; color: var(--lk-ambar); letter-spacing: .05em; }
+.ldj-rolo__troca {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; min-height: 48px; padding: 2px 10px;
+  border: 10px solid transparent; border-image: url('../../assets/ui/botao-escuro.webp') 30 fill / 10px stretch; background: none; color: #e7f3f8; cursor: pointer;
+}
+.ldj-rolo__troca.is-pode { border-image-source: url('../../assets/ui/botao.webp'); color: var(--lk-tinta); }
+.ldj-rolo__troca.is-feita { opacity: .35; text-decoration: line-through; }
+.ldj-rolo__troca:focus-visible, html.ld-teclado .ldj-rolo__troca:focus { outline: none; border-image-source: url('../../assets/ui/botao-foco.webp'); }
+.ldj-rolo__lado { display: flex; align-items: center; gap: 2px; }
+.ldj-rolo__seta { font: 800 1.3rem var(--lk-letra); color: var(--lk-ambar); }
+.ldj-rolo__feira { padding: 6px; background: linear-gradient(rgba(5, 8, 16, .55), rgba(5, 8, 16, .55)), url('./arte/feira.webp') center / cover; }
+.ldj-rolo__troca.is-pode .ldj-rolo__seta { color: var(--lk-tinta); }

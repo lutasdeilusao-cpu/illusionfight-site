@@ -1,0 +1,494 @@
+[
+  {
+    "id": "1.cao.1",
+    "title": "La Feria Que Camina",
+    "capitulo": "Caô · La Feria del Trueque",
+    "ensina": [
+      41
+    ],
+    "text": [
+      "La cuarta luz no brilla. Habla. Un murmullo de gente regateando, riendo, maldiciendo, todo al mismo tiempo.",
+      "Sigues la conversación y te lleva detrás de la Plaza Muerta, donde ayer no había nada.",
+      "Hoy hay una feria entera.",
+      "---",
+      "La Feria del Trueque cambia de lugar cada noche. Un puesto de fruta al lado de uno de cartuchos piratas, un revendedor al lado de un predicador, y todo el mundo debiéndole algo a alguien.",
+      "Te quedas cerca. Te ríes del chiste correcto. Te apoyas en un puesto y la gente empieza a hablar sola.",
+      "[SISTEMA] \"HABILIDAD: OÍR LA PLAZA.\"",
+      "---",
+      "En el centro de la feria, sentada en una silla de playa como si fuera trono, una señora con lentes de cadenita lo anota todo en una libretita.",
+      "[CELESTE] \"Cara nueva. Las caras nuevas siempre necesitan algo.\"",
+      "[CELESTE] \"El ranked kill de hoy vende entradas a precio de oro. Tú no tienes oro. Tienes treinta. Te presto los treinta.\"",
+      "[CELESTE] \"Intereses de feria, corazón. Antes de que salga el sol me traes una entrada. O me traes el doble.\""
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Tomar los treinta y hacer el trueque",
+        "next_scene": "1.cao.2",
+        "jogo": {
+          "tipo": "rolo",
+          "id": "ingresso"
+        },
+        "next_falha": "1.cao.1b"
+      }
+    ]
+  },
+  {
+    "id": "1.cao.1b",
+    "title": "Sol en la Cara",
+    "text": [
+      "Sale el sol y tienes una caja de mangos y cara de haber perdido la noche.",
+      "Doña Celeste se ríe. Lo anota. Te da una entrada arrugada.",
+      "[CELESTE] \"Ahora me debes el doble del doble. La feria te da la bienvenida, corazón.\""
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Guardar la entrada y la deuda",
+        "next_scene": "1.cao.2",
+        "flags_set": [
+          "CAO_DEVE_CELESTE"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1.cao.2",
+    "title": "Untar la Mano",
+    "ensina": [
+      42
+    ],
+    "text": [
+      "{flag:CAO_INGRESSO} Llegas a la puerta del ranked con la entrada brillando en la mano. Celeste no lo podía creer. Lo anotó igual.",
+      "En la puerta, un guardia del tamaño de un refrigerador, palillo en la comisura de la boca.",
+      "[PORTEIRO] \"Entrada de novato no entra a pelea de rango alto. Regla de la casa.\"",
+      "Las reglas de la casa siempre tienen precio. El truco es saber si el precio es dinero, plática o respeto.",
+      "[SISTEMA] \"HABILIDAD: UNTAR LA MANO.\""
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Platicar con el guardia",
+        "next_scene": "1.cao.3",
+        "jogo": {
+          "tipo": "labia",
+          "id": "porteiro"
+        },
+        "next_falha": "1.cao.2b"
+      },
+      {
+        "id": "B",
+        "label": "Untarle la mano con veinte",
+        "next_scene": "1.cao.3",
+        "custa": 20,
+        "flags_set": [
+          "CAO_SUBORNOU"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1.cao.2b",
+    "title": "Plática Quemada",
+    "text": [
+      "El guardia cierra la cara del todo. Conoces esa cara: es la cara de quien se va a acordar de ti.",
+      "Pero acepta los veinte que le pasas en medio del apretón de manos.",
+      "[PORTEIRO] \"Entra. Y desaparece de mi vista.\""
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Entrar",
+        "next_scene": "1.cao.3",
+        "flags_set": [
+          "CAO_PORTEIRO_BRAVO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1.cao.3",
+    "title": "Ranked Kill",
+    "luta": "GhostPulse",
+    "text": [
+      "Ganas la pelea por la que nadie apostó. Quien apostó fuiste tú.",
+      "{flag:CAO_PORTEIRO} A la salida, el guardia te da una palmadita en la espalda. Ahora tienes un amigo de doscientos kilos.",
+      "En el celular, un mensaje sin remitente:",
+      "[SISTEMA] \"Hablas bien. Necesitamos a alguien que hable bien. Mediodía. — K.\""
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Ir a la dirección al mediodía",
+        "next_scene": "2.cao.1",
+        "luta": 5,
+        "flags_set": [
+          "CAO_RANKED"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2.cao.1",
+    "title": "La Cartera Equivocada",
+    "capitulo": "Caô · La Deuda",
+    "ensina": [
+      43
+    ],
+    "text": [
+      "Camino a la dirección, una mujer encapuchada choca contigo. Mano ligera, costumbre vieja: cuando te das cuenta, su cartera ya está en tu bolsillo.",
+      "Dos cuadras después, la misma mujer está apoyada en el poste de la dirección. Esperándote.",
+      "[KAEDA] \"Devuélvela.\"",
+      "No está enojada. Te está evaluando. Lo ves en cómo sostiene el celular: lo sabía. Te dejó tomarla.",
+      "[SISTEMA] \"HABILIDAD: LEER LA MENTIRA.\"",
+      "---",
+      "Devuelves la cartera con una reverencia de teatro. Ella se ríe. Corto, sin querer.",
+      "[KAEDA] \"Me llamo Kaeda. Eres un Eco: el sistema no te lee bien. Y lo que no lee, lo recolecta. Quien firma la recolección es el Ingeniero de Integridad.\"",
+      "[KAEDA] \"Necesito saber quién le paga. Gente como tú descubre eso en una noche de feria.\""
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "\"La que sabe todo en la feria es Celeste.\"",
+        "next_scene": "2.cao.2"
+      }
+    ]
+  },
+  {
+    "id": "2.cao.2",
+    "title": "Intereses de Feria",
+    "text": [
+      "Doña Celeste abre la libreta antes de que abras la boca.",
+      "[CELESTE] \"¿Viniste a pagarme o a pedirme? Porque si viniste a pedir, primero paga.\"",
+      "{flag:CAO_DEVE_CELESTE} La deuda se duplicó. Dos veces. Te muestra la cuenta con el dedo mojado.",
+      "[CELESTE] \"Hay una forma de dejarla en cero. Hace años que busco un disco de vinilo, el primero de mi marido. Tráemelo y me olvido de que existes.\"",
+      "[CELESTE] \"Y a lo mejor hasta te digo un nombre.\"",
+      "El disco está en algún lugar de la feria. La feria entera, en una sola noche."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Hacer el trueque del disco",
+        "next_scene": "2.cao.3",
+        "jogo": {
+          "tipo": "rolo",
+          "id": "vinil"
+        },
+        "next_falha": "2.cao.2b"
+      }
+    ]
+  },
+  {
+    "id": "2.cao.2b",
+    "title": "Disco Rayado",
+    "text": [
+      "Encuentras el disco al final de la noche, pero rayado, en el puesto de alguien que vende todo roto.",
+      "Celeste levanta el disco contra la luz un minuto entero. Después lo guarda.",
+      "[CELESTE] \"Rayado como él. Sirve.\""
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Pedir el nombre",
+        "next_scene": "2.cao.3",
+        "flags_set": [
+          "CAO_DISCO_RISCADO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2.cao.3",
+    "title": "Un Nombre",
+    "text": [
+      "Celeste guarda el disco en el regazo. Por primera vez, no anota nada.",
+      "[CELESTE] \"Un nombre es lo más caro de la feria, corazón. Un nombre no se cambia. Se gana.\"",
+      "Se cruza de brazos. Ahora es plática. Y Celeste se ha comido a gente mejor que tú en el desayuno."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Ganarse el nombre",
+        "next_scene": "3.cao.1",
+        "jogo": {
+          "tipo": "labia",
+          "id": "celeste"
+        },
+        "next_falha": "3.cao.1"
+      }
+    ]
+  },
+  {
+    "id": "3.cao.1",
+    "title": "Kronos",
+    "capitulo": "Caô · La Puerta Principal",
+    "text": [
+      "{flag:CAO_NOME} Celeste habla bajito, mirando a los lados: \"Quien le paga al Ingeniero firma con un reloj de arena. Le dicen Kronos. Y el expediente de todo lo que pagó está en la bóveda de Yohualticit.\"",
+      "Kaeda lo escucha todo apoyada en un puesto de cartuchos.",
+      "[KAEDA] \"Nadie invade Yohualticit.\"",
+      "Sonríes.",
+      "*Nadie invade. Pero cualquiera entra por la puerta principal, si va de uniforme.*",
+      "---",
+      "Día 12. El uniforme del equipo de limpieza de Yohualticit está en la feria. Claro que sí. Todo pasa por la feria.",
+      "El problema es que quien tiene el uniforme es el Mascate del sombrero, y el Mascate le ve la cara a todo el mundo."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Hacer el trueque del uniforme",
+        "next_scene": "3.cao.2",
+        "jogo": {
+          "tipo": "rolo",
+          "id": "uniforme"
+        },
+        "next_falha": "3.cao.2b"
+      }
+    ]
+  },
+  {
+    "id": "3.cao.2b",
+    "title": "Uniforme Apretado",
+    "text": [
+      "El uniforme que consigues es dos tallas más chico y tiene la manga quemada.",
+      "Sirve. Caminas de lado, con los hombros caídos, y así es exactamente como camina el personal de limpieza en un edificio de vidrio."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Entrar a la recepción",
+        "next_scene": "3.cao.2",
+        "flags_set": [
+          "CAO_UNIFORME_RUIM"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "3.cao.2",
+    "title": "La Recepción",
+    "text": [
+      "La recepción de Yohualticit es mármol, vidrio y un sol dorado en la pared.",
+      "Detrás del mostrador, con gafete nuevo y sonrisa vieja: el Mascate.",
+      "[MASCATE] \"Mira quién vino a trapear. Vendí el uniforme y el aviso, amigo. Saben que vienes.\"",
+      "Toma el teléfono de seguridad. Despacio. Con ganas de negociar.",
+      "Ahora son tú y él, y quien parpadee primero pierde."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Enredar al Mascate",
+        "next_scene": "3.cao.3",
+        "jogo": {
+          "tipo": "labia",
+          "id": "mascate"
+        },
+        "next_falha": "3.cao.3b"
+      }
+    ]
+  },
+  {
+    "id": "3.cao.3b",
+    "title": "Por la Escalera de Servicio",
+    "text": [
+      "El Mascate aprieta el botón. Tú ya vas corriendo por la escalera de servicio con una cubeta en la mano.",
+      "Llegas a la bóveda sudando, pero llegas. Seguridad llega dos minutos después. Dos minutos es mucho en tu oficio."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Abrir la bóveda",
+        "next_scene": "3.cao.3",
+        "flags_set": [
+          "CAO_CORRENDO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "3.cao.3",
+    "title": "El Expediente",
+    "text": [
+      "{flag:CAO_ENROLOU} El Mascate suelta el teléfono y te da su gafete. No sabe bien por qué. Tú sí.",
+      "La bóveda abre con el gafete. Adentro, una memoria negra con franja roja. El expediente de Kronos.",
+      "Todos los monitores del piso se encienden al mismo tiempo. Un hombre de traje, sin prisa.",
+      "[ENGENHEIRO] \"Un vendedor. Qué raro. ¿Cuánto cuestas tú?\"",
+      "[ENGENHEIRO] \"Piénsalo en las próximas 72 horas. Voy a estar comprando.\"",
+      "---",
+      "Del reflejo negro de los monitores sale una sombra con tu forma, con la guardia arriba."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Pelear con la Sombra Digital",
+        "next_scene": "4.cao.1",
+        "luta": 7,
+        "da": [
+          "dossie"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "4.cao.1",
+    "title": "La Subasta",
+    "capitulo": "Caô · La Subasta",
+    "text": [
+      "Toda la feria sabe que tienes el expediente. Toda la feria lo sabe todo.",
+      "La noche siguiente, Celeste arma una subasta en medio de la feria. Silla de playa, libreta, micrófono de karaoke.",
+      "En la primera fila, un hombre de traje que no debería estar en una feria: el Ingeniero, en persona. Ofrece una fortuna. Cuenta limpia, rango alto, vida resuelta.",
+      "Al fondo, Kaeda. No ofrece nada. Solo mira.",
+      "---",
+      "Puedes vender. Salir con la vida resuelta y la feria entera debiéndote favores.",
+      "O puedes dar el golpe en tu propia subasta: venderle al Ingeniero una memoria falsa mientras Kaeda manda la verdadera al mundo entero.",
+      "En los dos casos, vas a tener que convencer al hombre más desconfiado del LDI."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Venderle el expediente al Ingeniero",
+        "next_scene": "4.cao.2a",
+        "jogo": {
+          "tipo": "labia",
+          "id": "engenheiro"
+        },
+        "next_falha": "4.cao.2c",
+        "flags_set": [
+          "CAO_VENDEU"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Dar el golpe en la subasta",
+        "next_scene": "4.cao.2b",
+        "jogo": {
+          "tipo": "labia",
+          "id": "engenheiro"
+        },
+        "next_falha": "4.cao.2c",
+        "flags_set": [
+          "CAO_GOLPE"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "4.cao.2a",
+    "title": "Vendido",
+    "text": [
+      "El Ingeniero paga. Una transferencia que hace vibrar tu SBI como nunca lo sentiste.",
+      "Guarda la memoria en el bolsillo del traje y sonríe.",
+      "[ENGENHEIRO] \"Trato hecho. Ahora NULL va a buscar el resto: a ti.\"",
+      "El suelo de la feria tiembla. Los focos parpadean. De entre los puestos, una cosa roja de píxel roto levanta la cabeza."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Pelear por tu propio dinero",
+        "next_scene": "4.cao.rico",
+        "luta": 8,
+        "next_falha": "4.2_derrota"
+      }
+    ]
+  },
+  {
+    "id": "4.cao.2b",
+    "title": "El Golpe",
+    "text": [
+      "El Ingeniero paga por la memoria falsa. Mientras la revisa, la pantalla de la feria se enciende: Kaeda subió el expediente verdadero, en vivo.",
+      "Nombre, monto, reloj de arena. Kronos. Toda la feria lo lee. Todo el LDI lo lee.",
+      "[ENGENHEIRO] \"...\"",
+      "Por primera vez pierde la calma. El suelo tiembla. De entre los puestos, NULL_ENTITY levanta la cabeza, enviado a borrarte en vivo."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Pelear frente a la feria",
+        "next_scene": "4.cao.golpe",
+        "luta": 8,
+        "next_falha": "4.2_derrota"
+      }
+    ]
+  },
+  {
+    "id": "4.cao.2c",
+    "title": "Contacto Quemado",
+    "text": [
+      "El Ingeniero sonríe en medio de tu frase. Te leyó. Nadie te lee.",
+      "[ENGENHEIRO] \"Buen vendedor. Mal actor.\"",
+      "Chasquea los dedos y la feria se apaga. De la oscuridad, NULL_ENTITY."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Pelear en la oscuridad",
+        "next_scene": "4.cao.queimado",
+        "luta": 8,
+        "next_falha": "4.2_derrota"
+      }
+    ]
+  },
+  {
+    "id": "4.cao.rico",
+    "title": "Vida Resuelta",
+    "destaque": true,
+    "text": [
+      "NULL_ENTITY se deshace entre los puestos. El dinero sigue en tu cuenta.",
+      "Compras la silla de playa de Celeste, el puesto del Mascate y media feria. Todo el mundo te debe un favor.",
+      "---",
+      "Kaeda ya no te busca. Un día, en un puesto de cartuchos, ves su capucha de lejos. Ella voltea la cara.",
+      "El Ingeniero sigue por ahí, con Kronos pagando la cuenta. La recolección sigue. Pero no contigo.",
+      "[CELESTE] \"Rico es quien no debe nada. Tú te debes a ti, corazón.\"",
+      "[SISTEMA] \"CAÔ · VIDA RESUELTA.\""
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Ver tu jornada",
+        "next_scene": "fim:rico"
+      }
+    ]
+  },
+  {
+    "id": "4.cao.golpe",
+    "title": "El Golpe del Siglo",
+    "destaque": true,
+    "text": [
+      "NULL_ENTITY cae en medio de la feria, en vivo, y la feria entera grita a la vez.",
+      "El Ingeniero sale por atrás con una memoria llena de canciones de karaoke. Kronos pierde el reloj de arena y el anonimato el mismo día.",
+      "---",
+      "Kaeda se sienta en la silla de playa de Celeste, que la dejó vacía a propósito.",
+      "[KAEDA] \"Podías haberte resuelto la vida.\"",
+      "Te encoges de hombros.",
+      "*La vida me la resuelvo mañana. Un golpe de este tamaño solo se da una vez.*",
+      "Celeste arranca la hoja de tu deuda y escribe otra: \"me debe una historia\".",
+      "[SISTEMA] \"CAÔ · EL GOLPE DEL SIGLO.\""
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Ver tu jornada",
+        "next_scene": "fim:golpe"
+      }
+    ]
+  },
+  {
+    "id": "4.cao.queimado",
+    "title": "Contacto Quemado",
+    "destaque": true,
+    "text": [
+      "Sales de la pelea con vida. La feria, no tanto: al día siguiente no aparece en ningún lugar de Marelia.",
+      "El Ingeniero se llevó el expediente. Celeste cerró la libreta. Nadie contesta tus llamadas.",
+      "---",
+      "Pero una feria es una feria. Una semana después, detrás de otra plaza muerta, abre un puesto nuevo. Y el primer cliente eres tú.",
+      "[CELESTE] \"Cara conocida. Las caras conocidas siempre necesitan algo.\"",
+      "[SISTEMA] \"CAÔ · CONTACTO QUEMADO.\""
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Ver tu jornada",
+        "next_scene": "fim:queimado"
+      }
+    ]
+  }
+]

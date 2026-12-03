@@ -32,7 +32,12 @@
         "status_reescrito": "rewritten",
         "status_remendado": "patched",
         "status_campeao": "people's champion",
-        "status_depe": "still standing"
+        "status_depe": "still standing",
+        "status_rico": "life set",
+        "status_golpe": "con of the century",
+        "status_queimado": "burned contact",
+        "status_lenda": "radio legend",
+        "status_chiado": "just static"
       },
       "jogo": {
         "ato": "Act {n}",
@@ -98,7 +103,17 @@
         "campeao_titulo": "People's Champion",
         "campeao_texto": "You knocked out NULL_ENTITY live while the collection list played on the big screen. The Master got his account back.",
         "depe_titulo": "Still Standing",
-        "depe_texto": "Nobody fell and the Engineer cut the signal. But three billion saw a nobody take NULL to the end."
+        "depe_texto": "Nobody fell and the Engineer cut the signal. But three billion saw a nobody take NULL to the end.",
+        "rico_titulo": "Life Set",
+        "rico_texto": "You sold the Engineer to the highest bidder and walked away with your life set. The collection goes on; just not with you.",
+        "golpe_titulo": "The Con of the Century",
+        "golpe_texto": "You conned your own auction: the Engineer bought karaoke and Kronos fell live.",
+        "queimado_titulo": "Burned Contact",
+        "queimado_texto": "The Engineer read you and took the dossier. But a market is a market: another one always opens.",
+        "lenda_titulo": "Radio Legend",
+        "lenda_texto": "You put the voices trapped in NULL on air. The whole LDI heard, and nobody who is heard can be erased.",
+        "chiado_titulo": "Just Static",
+        "chiado_texto": "You won, but the voices stayed trapped. The tower keeps listening every night."
       },
       "veias": {
         "1": {
@@ -476,6 +491,14 @@
         "cinturao": {
           "nome": "The Master's Belt",
           "desc": "Master Pé-de-Cabra's neighborhood belt. Earns respect with the gangs."
+        },
+        "dossie": {
+          "nome": "Kronos's Dossier",
+          "desc": "Black drive with a red stripe: everything Kronos paid the Engineer."
+        },
+        "radio_pilha": {
+          "nome": "Battery radio",
+          "desc": "A gift from the Late Night Voice. Picks up frequencies that don't exist."
         }
       },
       "jogos": {
@@ -1260,6 +1283,287 @@
             "intro": "The ICE hits faster and faster. Raising your guard too early burns the breath you'll need at the end.",
             "venceu": "Ninety seconds. The door is dented, you aren't.",
             "perdeu": "The door gave in before the copy finished."
+          }
+        },
+        "rolo": {
+          "rotulo": "Caô · The Swap",
+          "horas": "Night: {n}h",
+          "bolso": "Your pocket",
+          "alvo": "Needs:",
+          "falta": "You don't have what this trade asks for.",
+          "recomecar": "Restart the night",
+          "tentar": "Try another night",
+          "continuar": "Continue",
+          "item": {
+            "manga": "Crate of mangoes",
+            "radio": "Car radio",
+            "cartucho": "Bootleg cartridge",
+            "tenis": "Boxed sneakers",
+            "corrente": "Gold chain",
+            "ingresso": "Ranked ticket",
+            "uniforme": "Yohualticit uniform",
+            "cracha": "Cloned badge",
+            "energetico": "Crate of energy drinks",
+            "vinil": "Vinyl record",
+            "cafe": "Bag of coffee",
+            "dossie": "Dossier"
+          },
+          "ingresso": {
+            "titulo": "Thirty Into a Ticket",
+            "intro": "Five hours of market until sunrise. Trade what you have for what someone wants more. The ranked ticket ends the swap.",
+            "venceu": "The scalper hands you the ticket and even apologizes for the price.",
+            "perdeu": "The sun comes up and the ticket ended up in someone else's pocket.",
+            "barraca": {
+              "fruta": "Zé the Fruit Man",
+              "eletronica": "Rusty, the Repair Guy",
+              "jogos": "Vera of the Cartridges",
+              "tenis": "Marquinho of the Sneakers",
+              "joias": "Dona Gold",
+              "cambista": "The Scalper"
+            }
+          },
+          "vinil": {
+            "titulo": "Celeste's Record",
+            "intro": "Twenty in your pocket and six hours of market. The record exists; someone will only trade it for the right thing.",
+            "venceu": "The record is in your hand, worn sleeve and all.",
+            "perdeu": "The market closes and the record ended up in another swap.",
+            "barraca": {
+              "fruta": "Zé the Fruit Man",
+              "eletronica": "Rusty, the Repair Guy",
+              "jogos": "Vera of the Cartridges",
+              "tenis": "Marquinho of the Sneakers",
+              "joias": "Dona Gold",
+              "cambista": "The Scalper"
+            }
+          },
+          "uniforme": {
+            "titulo": "The Cleaning Uniform",
+            "intro": "Forty in your pocket, nine hours. There are two ways to the uniform and one of them is the Mascate's trap.",
+            "venceu": "Uniform folded under your arm. Nobody looks twice at the cleaning crew.",
+            "perdeu": "The uniform was sold to someone else. All that's left is one two sizes too small.",
+            "barraca": {
+              "fruta": "Zé the Fruit Man",
+              "eletronica": "Rusty, the Repair Guy",
+              "jogos": "Vera of the Cartridges",
+              "tenis": "The Mascate's Stall",
+              "joias": "Dona Gold",
+              "cambista": "The Scalper"
+            }
+          }
+        },
+        "labia": {
+          "rotulo": "Caô · Smooth Talk",
+          "paciencia": "Patience {n}",
+          "leia": "Read the face and pick the tone before time runs out.",
+          "demorou": "You stayed quiet too long.",
+          "comecar": "Start talking",
+          "tentar": "Try again",
+          "continuar": "Continue",
+          "cara": {
+            "desconfiado": "suspicious",
+            "calmo": "calm",
+            "irritado": "annoyed",
+            "rindo": "laughing",
+            "convencido": "convinced"
+          },
+          "tom": {
+            "verdade": "Truth",
+            "elogio": "Flattery",
+            "piada": "Joke",
+            "ameaca": "Threat",
+            "proposta": "Offer"
+          },
+          "porteiro": {
+            "titulo": "The Bouncer",
+            "intro": "He's suspicious of everything. Word at the market is a bouncer only opens up for whoever makes him laugh.",
+            "venceu": "He takes the toothpick out and lifts the rope: \"Go on, funny guy.\"",
+            "perdeu": "He crosses his arms. The conversation is over.",
+            "frase": {
+              "verdade": "\"I'll win this fight. You'll want to say you let me in.\"",
+              "elogio": "\"Nice suit. Tight, but nice.\"",
+              "piada": "\"Relax, I just came to see if the fight is as ugly as you.\"",
+              "ameaca": "\"Celeste knows I'm here.\"",
+              "proposta": "\"Let me in and half the bet is yours.\""
+            },
+            "reage": {
+              "calmo": "\"Hm. Go on.\"",
+              "rindo": "He laughs, the toothpick bouncing in his mouth.",
+              "convencido": "\"Fine, fine. Go in.\"",
+              "desconfiado": "\"...Hm. Keep going.\""
+            },
+            "errou": {
+              "verdade": "\"Everybody says that.\"",
+              "elogio": "\"No suck-ups.\"",
+              "piada": "\"Funny guy.\"",
+              "ameaca": "\"Threats at my door? Really?\"",
+              "proposta": "\"Trying to buy me, huh?\""
+            }
+          },
+          "celeste": {
+            "titulo": "The Name",
+            "intro": "Celeste has sniffed out lies her whole life. When suspicious, she only respects the truth; the rest you'll read on her face.",
+            "venceu": "She closes the notebook: \"I like you. I'll tell you.\"",
+            "perdeu": "\"Come back when you learn how to talk to me, sweetheart.\"",
+            "frase": {
+              "verdade": "\"I need that name to save people who don't even know they're in danger.\"",
+              "elogio": "\"This market only exists because you hold it together.\"",
+              "piada": "\"If you don't tell me, I'll have to ask the Mascate. Imagine the interest.\"",
+              "ameaca": "\"If the collection reaches the market, the notebook goes with it.\"",
+              "proposta": "\"Give me the name and my debt turns into a favor. Yours.\""
+            },
+            "reage": {
+              "calmo": "She takes off her glasses and wipes them slowly.",
+              "rindo": "She laughs, showing a gold tooth.",
+              "convencido": "\"Come closer. Quietly.\"",
+              "desconfiado": "\"...Go on. But careful.\""
+            },
+            "errou": {
+              "verdade": "\"A truth that's too pretty is a well-ironed lie.\"",
+              "elogio": "\"I charge interest on flattery.\"",
+              "piada": "\"Cute doesn't pay debts.\"",
+              "ameaca": "\"Are you threatening me, sweetheart? At my market?\"",
+              "proposta": "\"Offers come after I trust you.\""
+            }
+          },
+          "mascate": {
+            "titulo": "The Mascate at the Desk",
+            "intro": "The Mascate only listens when he's afraid of losing something. And he has the phone in his hand.",
+            "venceu": "He puts the phone down and hands you the badge without really knowing why.",
+            "perdeu": "He presses the security button, smiling.",
+            "frase": {
+              "verdade": "\"They'll erase you along with me. You know too much.\"",
+              "elogio": "\"You're the best salesman this market ever had.\"",
+              "piada": "\"Reception uniform? Who sold you that, the Mascate?\"",
+              "ameaca": "\"Celeste knows who sold you that badge.\"",
+              "proposta": "\"Help me and the dossier gets a copy with your name in the right place.\""
+            },
+            "reage": {
+              "calmo": "He moves the phone away from his ear.",
+              "rindo": "He laughs, nervously.",
+              "convencido": "\"...Take it. Get out before I regret it.\"",
+              "desconfiado": "\"Fine. Talk fast.\""
+            },
+            "errou": {
+              "verdade": "\"Truth doesn't pay my bills.\"",
+              "elogio": "\"A con artist's suck-up is a con artist too.\"",
+              "piada": "\"Funny. Calling security.\"",
+              "ameaca": "\"Oh yeah? I'm the one with the phone.\"",
+              "proposta": "\"I've been offered more.\""
+            }
+          },
+          "engenheiro": {
+            "titulo": "The Auction",
+            "intro": "The most suspicious man in the LDI. Little patience, little time. One wrong sentence and he reads you whole.",
+            "venceu": "The Engineer shakes your hand. He believes it. For the first time, he believes someone.",
+            "perdeu": "\"Good salesperson. Bad actor.\"",
+            "frase": {
+              "verdade": "\"The dossier is real. That's why it's expensive.\"",
+              "elogio": "\"Nobody in the LDI would have done what you did. That has a price.\"",
+              "piada": "\"Go ahead and check. I wouldn't trust me either.\"",
+              "ameaca": "\"If you don't buy it, someone else will. And publish it.\"",
+              "proposta": "\"Close now and you'll never hear from me again.\""
+            },
+            "reage": {
+              "calmo": "He crosses his legs and waits.",
+              "rindo": "Half a smile. The first one.",
+              "convencido": "\"Deal.\"",
+              "desconfiado": "\"Go on.\""
+            },
+            "errou": {
+              "verdade": "\"Truth is whatever I decide it is.\"",
+              "elogio": "\"Flattery is the language of those with nothing.\"",
+              "piada": "\"We're not at a market.\"",
+              "ameaca": "\"You're in no position to threaten.\"",
+              "proposta": "\"Too soon.\""
+            }
+          }
+        },
+        "sintonizar": {
+          "rotulo": "Estática · Tune In",
+          "antena": "Antenna {n}/{total}",
+          "tentativas": "Tries {n}",
+          "triangular": "The lines cross somewhere. Tap the map where the voice is.",
+          "longe": "Just static here. Not this spot.",
+          "dial": "Tuning",
+          "teclas": "Drag the dial · ←/→ or d-pad turn it",
+          "tentar": "Tune again",
+          "continuar": "Continue",
+          "menino": {
+            "titulo": "Crying in the Static",
+            "dica": {
+              "0": "Tower antenna: turn the dial until the static turns into crying. Hold the clean signal.",
+              "1": "Hill antenna: now the second one. With both, you'll know where it's from."
+            },
+            "voz": {
+              "0": "\"...mom?...\"",
+              "1": "\"...it's dark here...\""
+            },
+            "venceu": "The crying comes from an alley halfway up the hill. Run.",
+            "perdeu": "The signal fades. The crying gets quieter, and farther away."
+          },
+          "coleta": {
+            "titulo": "Where the Echoes Go",
+            "dica": {
+              "0": "Tower antenna, with the new tube: the signal is narrower.",
+              "1": "Hill antenna.",
+              "2": "Lowland antenna. Three lines, one place."
+            },
+            "voz": {
+              "0": "\"...get me out of here...\"",
+              "1": "\"...orange clay...\"",
+              "2": "\"...the gate closes at three...\""
+            },
+            "venceu": "The three lines meet at a warehouse at the edge of the map. The Collection Depot.",
+            "perdeu": "The echoes fade into the static before you find the place."
+          }
+        },
+        "separar": {
+          "rotulo": "Estática · Separate the Voices",
+          "placar": "Voices {n}/{total} · {s}s",
+          "freq": "Frequency",
+          "fase": "Phase",
+          "teclas": "Drag the bars · ↑/↓ picks · ←/→ turns",
+          "tentar": "Listen again",
+          "continuar": "Continue",
+          "voz": {
+            "titulo": "The Voice in the Static",
+            "intro": "There's a voice under the static. Turn both knobs until the noise wave disappears and only the voice remains.",
+            "ruido": {
+              "0": "The whole studio's static is on top of her."
+            },
+            "venceu": "The voice comes out clean: hoarse, calm, calling you.",
+            "perdeu": "The static swallows the voice."
+          },
+          "fita": {
+            "titulo": "The Unlabeled Tape",
+            "intro": "Two layers of noise on top of the recording. One at a time.",
+            "ruido": {
+              "0": "First layer: the old tape's hiss.",
+              "1": "Second layer: the interference from the night it was recorded."
+            },
+            "venceu": "Under it all, a man's voice, calm, in no hurry.",
+            "perdeu": "The tape tangles and the rest becomes noise."
+          },
+          "ronda": {
+            "titulo": "The Patrol's Voices",
+            "intro": "On the radio, the patrol and the servers talk at the same time. Separate them to know who's where.",
+            "ruido": {
+              "0": "The hum of the servers.",
+              "1": "The radio of the guard in hallway two."
+            },
+            "venceu": "You hear the whole patrol. Hallway three is empty. Now.",
+            "perdeu": "The voices tangle and one of them stops talking. They heard you."
+          },
+          "presos": {
+            "titulo": "Who Is Trapped",
+            "intro": "Inside NULL, three layers of static on top of the voices of everyone it erased.",
+            "ruido": {
+              "0": "First layer: NULL's code.",
+              "1": "Second: the collection's static.",
+              "2": "The last: the silence the Engineer put over everything."
+            },
+            "venceu": "Hundreds of voices, clean. The tower is ready to put them on air.",
+            "perdeu": "The voices tangle into a single hiss."
           }
         }
       },

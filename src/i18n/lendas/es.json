@@ -32,7 +32,12 @@
         "status_reescrito": "reescrito",
         "status_remendado": "remiendo",
         "status_campeao": "campeón del pueblo",
-        "status_depe": "de pie"
+        "status_depe": "de pie",
+        "status_rico": "vida resuelta",
+        "status_golpe": "golpe del siglo",
+        "status_queimado": "contacto quemado",
+        "status_lenda": "leyenda de la radio",
+        "status_chiado": "solo estática"
       },
       "jogo": {
         "ato": "Acto {n}",
@@ -98,7 +103,17 @@
         "campeao_titulo": "Campeón del Pueblo",
         "campeao_texto": "Noqueaste a NULL_ENTITY en vivo mientras la lista de la recolección pasaba en la pantalla gigante. El Maestro recuperó su cuenta.",
         "depe_titulo": "De Pie",
-        "depe_texto": "Nadie cayó y el Ingeniero cortó la señal. Pero tres mil millones vieron a un nadie aguantar a NULL hasta el final."
+        "depe_texto": "Nadie cayó y el Ingeniero cortó la señal. Pero tres mil millones vieron a un nadie aguantar a NULL hasta el final.",
+        "rico_titulo": "Vida Resuelta",
+        "rico_texto": "Le vendiste el Ingeniero al mejor postor y saliste con la vida resuelta. La recolección sigue; solo que no contigo.",
+        "golpe_titulo": "El Golpe del Siglo",
+        "golpe_texto": "Le diste el golpe a tu propia subasta: el Ingeniero compró karaoke y Kronos cayó en vivo.",
+        "queimado_titulo": "Contacto Quemado",
+        "queimado_texto": "El Ingeniero te leyó y se llevó el expediente. Pero una feria es una feria: siempre abre otra.",
+        "lenda_titulo": "Leyenda de la Radio",
+        "lenda_texto": "Pusiste al aire las voces atrapadas en NULL. Todo el LDI las oyó, y a quien se oye no se le puede borrar.",
+        "chiado_titulo": "Solo Estática",
+        "chiado_texto": "Ganaste, pero las voces se quedaron atrapadas. La torre sigue escuchando cada madrugada."
       },
       "veias": {
         "1": {
@@ -476,6 +491,14 @@
         "cinturao": {
           "nome": "Cinturón del Maestro",
           "desc": "Cinturón de barrio del Maestro Pé-de-Cabra. Gana el respeto de las pandillas."
+        },
+        "dossie": {
+          "nome": "Expediente de Kronos",
+          "desc": "Memoria negra con franja roja: todo lo que Kronos le pagó al Ingeniero."
+        },
+        "radio_pilha": {
+          "nome": "Radio de pilas",
+          "desc": "Regalo de la Voz de la Madrugada. Agarra frecuencias que no existen."
         }
       },
       "jogos": {
@@ -1260,6 +1283,287 @@
             "intro": "El ICE golpea cada vez más rápido. Subir la guardia demasiado pronto gasta el aire que vas a necesitar al final.",
             "venceu": "Noventa segundos. La puerta se abolló, tú no.",
             "perdeu": "La puerta cedió antes de que terminara la copia."
+          }
+        },
+        "rolo": {
+          "rotulo": "Caô · El Trueque",
+          "horas": "Noche: {n}h",
+          "bolso": "Tu bolsillo",
+          "alvo": "Necesita:",
+          "falta": "No tienes lo que pide este trueque.",
+          "recomecar": "Reiniciar la noche",
+          "tentar": "Intentar otra noche",
+          "continuar": "Continuar",
+          "item": {
+            "manga": "Caja de mangos",
+            "radio": "Radio de coche",
+            "cartucho": "Cartucho pirata",
+            "tenis": "Tenis en caja",
+            "corrente": "Cadena dorada",
+            "ingresso": "Entrada del ranked",
+            "uniforme": "Uniforme de Yohualticit",
+            "cracha": "Gafete clonado",
+            "energetico": "Caja de energizantes",
+            "vinil": "Disco de vinilo",
+            "cafe": "Bolsa de café",
+            "dossie": "Expediente"
+          },
+          "ingresso": {
+            "titulo": "Treinta en Una Entrada",
+            "intro": "Cinco horas de feria hasta que salga el sol. Cambia lo que tienes por lo que alguien quiere más. La entrada del ranked termina el trueque.",
+            "venceu": "El revendedor te da la entrada y hasta se disculpa por el precio.",
+            "perdeu": "Sale el sol y la entrada terminó en el bolsillo de otro.",
+            "barraca": {
+              "fruta": "Don Zé de la Fruta",
+              "eletronica": "Óxido, el del Arreglo",
+              "jogos": "Vera de los Cartuchos",
+              "tenis": "Marquinho de los Tenis",
+              "joias": "Doña Oro",
+              "cambista": "El Revendedor"
+            }
+          },
+          "vinil": {
+            "titulo": "El Disco de Celeste",
+            "intro": "Veinte en el bolsillo y seis horas de feria. El disco existe; alguien solo lo cambia por la cosa correcta.",
+            "venceu": "El disco está en tu mano, con la funda gastada y todo.",
+            "perdeu": "La feria cierra y el disco terminó en otro trueque.",
+            "barraca": {
+              "fruta": "Don Zé de la Fruta",
+              "eletronica": "Óxido, el del Arreglo",
+              "jogos": "Vera de los Cartuchos",
+              "tenis": "Marquinho de los Tenis",
+              "joias": "Doña Oro",
+              "cambista": "El Revendedor"
+            }
+          },
+          "uniforme": {
+            "titulo": "El Uniforme de Limpieza",
+            "intro": "Cuarenta en el bolsillo, nueve horas. Hay dos caminos al uniforme y uno de ellos es trampa del Mascate.",
+            "venceu": "Uniforme doblado bajo el brazo. Nadie mira dos veces al personal de limpieza.",
+            "perdeu": "El uniforme se lo vendieron a otro. Solo quedó uno dos tallas más chico.",
+            "barraca": {
+              "fruta": "Don Zé de la Fruta",
+              "eletronica": "Óxido, el del Arreglo",
+              "jogos": "Vera de los Cartuchos",
+              "tenis": "El Puesto del Mascate",
+              "joias": "Doña Oro",
+              "cambista": "El Revendedor"
+            }
+          }
+        },
+        "labia": {
+          "rotulo": "Caô · Labia",
+          "paciencia": "Paciencia {n}",
+          "leia": "Lee la cara y escoge el tono antes de que se acabe el tiempo.",
+          "demorou": "Te quedaste sin hablar demasiado tiempo.",
+          "comecar": "Sacar plática",
+          "tentar": "Intentar de nuevo",
+          "continuar": "Continuar",
+          "cara": {
+            "desconfiado": "desconfiado",
+            "calmo": "tranquilo",
+            "irritado": "molesto",
+            "rindo": "riendo",
+            "convencido": "convencido"
+          },
+          "tom": {
+            "verdade": "Verdad",
+            "elogio": "Elogio",
+            "piada": "Chiste",
+            "ameaca": "Amenaza",
+            "proposta": "Propuesta"
+          },
+          "porteiro": {
+            "titulo": "El Guardia",
+            "intro": "Desconfía de todo. En la feria dicen que el guardia solo abre para quien lo hace reír.",
+            "venceu": "Se saca el palillo y levanta la cuerda: \"Pasa, payaso.\"",
+            "perdeu": "Se cruza de brazos. Se acabó la plática.",
+            "frase": {
+              "verdade": "\"Voy a ganar esta pelea. Vas a querer decir que me dejaste entrar.\"",
+              "elogio": "\"Bonito traje. Apretado, pero bonito.\"",
+              "piada": "\"Tranquilo, solo vine a ver si la pelea es tan fea como tú.\"",
+              "ameaca": "\"Celeste sabe que estoy aquí.\"",
+              "proposta": "\"Déjame entrar y la mitad de la apuesta es tuya.\""
+            },
+            "reage": {
+              "calmo": "\"Hm. Sigue.\"",
+              "rindo": "Se ríe con el palillo brincando en la boca.",
+              "convencido": "\"Ya, ya. Entra.\"",
+              "desconfiado": "\"...Hm. Continúa.\""
+            },
+            "errou": {
+              "verdade": "\"Eso dicen todos.\"",
+              "elogio": "\"Lambiscones no entran.\"",
+              "piada": "\"Chistosito.\"",
+              "ameaca": "\"¿Amenazas en mi puerta? ¿En serio?\"",
+              "proposta": "\"¿Me estás comprando o qué?\""
+            }
+          },
+          "celeste": {
+            "titulo": "El Nombre",
+            "intro": "Celeste olfateó mentiras toda la vida. Desconfiada, solo respeta la verdad; lo demás lo descubres en su cara.",
+            "venceu": "Cierra la libreta: \"Me caíste bien. Te lo voy a decir.\"",
+            "perdeu": "\"Vuelve cuando aprendas a hablarme, corazón.\"",
+            "frase": {
+              "verdade": "\"Necesito ese nombre para salvar a gente que ni sabe que está en peligro.\"",
+              "elogio": "\"La feria solo existe porque usted la sostiene.\"",
+              "piada": "\"Si no me lo dice, tendré que preguntarle al Mascate. Imagínese los intereses.\"",
+              "ameaca": "\"Si la recolección llega a la feria, la libreta se va con ella.\"",
+              "proposta": "\"Deme el nombre y mi deuda se vuelve un favor. Suyo.\""
+            },
+            "reage": {
+              "calmo": "Se quita los lentes y los limpia despacio.",
+              "rindo": "Se ríe, mostrando un diente de oro.",
+              "convencido": "\"Acércate. Bajito.\"",
+              "desconfiado": "\"...Sigue. Pero con cuidado.\""
+            },
+            "errou": {
+              "verdade": "\"Una verdad demasiado bonita es una mentira bien planchada.\"",
+              "elogio": "\"Los elogios los cobro con intereses.\"",
+              "piada": "\"Las gracias no pagan deudas.\"",
+              "ameaca": "\"¿Me estás amenazando, corazón? ¿En mi feria?\"",
+              "proposta": "\"Las propuestas se hacen cuando ya confío.\""
+            }
+          },
+          "mascate": {
+            "titulo": "El Mascate en la Recepción",
+            "intro": "El Mascate solo escucha cuando tiene miedo de perder algo. Y tiene el teléfono en la mano.",
+            "venceu": "Suelta el teléfono y te pasa el gafete sin saber bien por qué.",
+            "perdeu": "Aprieta el botón de seguridad, sonriendo.",
+            "frase": {
+              "verdade": "\"Te van a borrar junto conmigo. Sabes demasiado.\"",
+              "elogio": "\"Eres el mejor vendedor que ha tenido esta feria.\"",
+              "piada": "\"¿Uniforme de recepción? ¿Quién te lo vendió, el Mascate?\"",
+              "ameaca": "\"Celeste sabe quién te vendió ese gafete.\"",
+              "proposta": "\"Ayúdame y el expediente tiene una copia con tu nombre en el lugar correcto.\""
+            },
+            "reage": {
+              "calmo": "Se aleja el teléfono del oído.",
+              "rindo": "Se ríe de nervios.",
+              "convencido": "\"...Tómalo. Lárgate antes de que me arrepienta.\"",
+              "desconfiado": "\"Va. Habla rápido.\""
+            },
+            "errou": {
+              "verdade": "\"La verdad no me paga las cuentas.\"",
+              "elogio": "\"El lambiscón de un tramposo también es tramposo.\"",
+              "piada": "\"Qué gracioso. Llamo a seguridad.\"",
+              "ameaca": "\"¿Ah, sí? El del teléfono soy yo.\"",
+              "proposta": "\"Me han ofrecido más.\""
+            }
+          },
+          "engenheiro": {
+            "titulo": "La Subasta",
+            "intro": "El hombre más desconfiado del LDI. Poca paciencia, poco tiempo. Una frase equivocada y te lee entero.",
+            "venceu": "El Ingeniero te da la mano. Se lo cree. Por primera vez, le cree a alguien.",
+            "perdeu": "\"Buen vendedor. Mal actor.\"",
+            "frase": {
+              "verdade": "\"El expediente es real. Por eso es caro.\"",
+              "elogio": "\"Nadie en el LDI haría lo que usted hizo. Eso tiene precio.\"",
+              "piada": "\"Revíselo. Yo tampoco confiaría en mí.\"",
+              "ameaca": "\"Si usted no lo compra, alguien lo compra. Y lo publica.\"",
+              "proposta": "\"Cierre ahora y nunca más sabrá de mí.\""
+            },
+            "reage": {
+              "calmo": "Cruza las piernas y espera.",
+              "rindo": "Media sonrisa. La primera.",
+              "convencido": "\"Trato hecho.\"",
+              "desconfiado": "\"Prosiga.\""
+            },
+            "errou": {
+              "verdade": "\"La verdad es lo que yo decido que sea.\"",
+              "elogio": "\"La adulación es el idioma de quien no tiene nada.\"",
+              "piada": "\"No estamos en una feria.\"",
+              "ameaca": "\"No estás en posición de amenazar.\"",
+              "proposta": "\"Demasiado pronto.\""
+            }
+          }
+        },
+        "sintonizar": {
+          "rotulo": "Estática · Sintonizar",
+          "antena": "Antena {n}/{total}",
+          "tentativas": "Intentos {n}",
+          "triangular": "Las líneas se cruzan en algún lugar. Toca el mapa donde está la voz.",
+          "longe": "Aquí solo hay estática. No es este lugar.",
+          "dial": "Sintonía",
+          "teclas": "Arrastra el dial · ←/→ o cruceta lo giran",
+          "tentar": "Sintonizar de nuevo",
+          "continuar": "Continuar",
+          "menino": {
+            "titulo": "El Llanto en la Estática",
+            "dica": {
+              "0": "Antena de la torre: gira el dial hasta que la estática se vuelva llanto. Mantén la señal limpia.",
+              "1": "Antena del cerro: ahora la segunda. Con las dos, sabrás de dónde viene."
+            },
+            "voz": {
+              "0": "\"...¿mamá?...\"",
+              "1": "\"...aquí está oscuro...\""
+            },
+            "venceu": "El llanto viene de un callejón a media subida del cerro. Corre.",
+            "perdeu": "La señal se va. El llanto se oye más bajo, y más lejos."
+          },
+          "coleta": {
+            "titulo": "A Dónde Van los Ecos",
+            "dica": {
+              "0": "Antena de la torre, con el bulbo nuevo: la señal es más estrecha.",
+              "1": "Antena del cerro.",
+              "2": "Antena de la parte baja. Tres líneas, un lugar."
+            },
+            "voz": {
+              "0": "\"...sáquenme de aquí...\"",
+              "1": "\"...barro naranja...\"",
+              "2": "\"...el portón cierra a las tres...\""
+            },
+            "venceu": "Las tres líneas se juntan en un galpón al borde del mapa. El Depósito de la Recolección.",
+            "perdeu": "Los ecos se pierden en la estática antes de que encuentres el lugar."
+          }
+        },
+        "separar": {
+          "rotulo": "Estática · Separar las Voces",
+          "placar": "Voces {n}/{total} · {s}s",
+          "freq": "Frecuencia",
+          "fase": "Fase",
+          "teclas": "Arrastra las barras · ↑/↓ escoge · ←/→ gira",
+          "tentar": "Escuchar de nuevo",
+          "continuar": "Continuar",
+          "voz": {
+            "titulo": "La Voz en la Estática",
+            "intro": "Hay una voz debajo de la estática. Gira las dos perillas hasta que la onda de ruido desaparezca y solo quede la voz.",
+            "ruido": {
+              "0": "La estática de todo el estudio está encima de ella."
+            },
+            "venceu": "La voz sale limpia: ronca, tranquila, llamándote.",
+            "perdeu": "La estática se traga la voz."
+          },
+          "fita": {
+            "titulo": "La Cinta Sin Etiqueta",
+            "intro": "Dos capas de ruido encima de la grabación. Una a la vez.",
+            "ruido": {
+              "0": "Primera capa: el siseo de la cinta vieja.",
+              "1": "Segunda capa: la interferencia de la noche en que grabaron."
+            },
+            "venceu": "Debajo de todo, una voz de hombre, tranquila, sin prisa.",
+            "perdeu": "La cinta se enreda y el resto se vuelve ruido."
+          },
+          "ronda": {
+            "titulo": "Las Voces de la Ronda",
+            "intro": "En la radio, la ronda y los servidores hablan al mismo tiempo. Sepáralos para saber quién está dónde.",
+            "ruido": {
+              "0": "El zumbido de los servidores.",
+              "1": "La radio del guardia del pasillo dos."
+            },
+            "venceu": "Oyes toda la ronda. El pasillo tres está vacío. Ahora.",
+            "perdeu": "Las voces se enredan y una deja de hablar. Te oyeron."
+          },
+          "presos": {
+            "titulo": "Quién Está Atrapado",
+            "intro": "Dentro de NULL, tres capas de estática encima de las voces de todos los que borró.",
+            "ruido": {
+              "0": "La primera capa: el código de NULL.",
+              "1": "La segunda: la estática de la recolección.",
+              "2": "La última: el silencio que el Ingeniero puso encima de todo."
+            },
+            "venceu": "Cientos de voces, limpias. La torre está lista para mandarlas al aire.",
+            "perdeu": "Las voces se enredan en un solo siseo."
           }
         }
       },

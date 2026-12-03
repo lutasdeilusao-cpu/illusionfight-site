@@ -18,5 +18,8 @@ export const CORES = {
   MASCATE: '#e0b04a',
   PENHA: '#d98ad6',
   RAINHA: '#ffcf3d',
+  CELESTE: '#f0a3ff',
+  PORTEIRO: '#b0b8c4',
+  VOZ: '#7ff0c8',
 }
 export const corDe = chave => CORES[chave] || '#9fb3c8'

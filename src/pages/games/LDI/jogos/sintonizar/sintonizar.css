@@ -1,0 +1,20 @@
+/* Sintonizar (Sintonizar.jsx): o rádio em cima (onda + dial + força do sinal),
+   o mapa embaixo com as antenas e as linhas de onde a voz vem. */
+.ldj-sint__radio { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.ldj-sint__onda { width: 100%; height: 90px; border: 12px solid transparent; border-image: url('../../assets/ui/quadro.webp') 70 fill / 12px stretch; background: #050a12; }
+.ldj-sint__dial { position: relative; width: 100%; aspect-ratio: 3 / 1; background: center / contain no-repeat; cursor: ew-resize; touch-action: none; }
+.ldj-sint__dial:focus-visible, html.ld-teclado .ldj-sint__dial:focus { outline: none; filter: drop-shadow(0 0 8px var(--lk-ambar)); }
+.ldj-sint__agulha { position: absolute; top: 23%; bottom: 36%; width: 4px; margin-left: -2px; background: #ff3d5a; box-shadow: 0 0 8px #ff3d5a; pointer-events: none; }
+.ldj-sint__forca { height: 10px; border-radius: 5px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+.ldj-sint__forca i { display: block; height: 100%; width: calc(var(--v) * 100%); background: linear-gradient(90deg, var(--lk-ambar), var(--lk-ciano)); }
+.ldj-sint__teclas { margin: 0; text-align: center; font: 800 .85rem var(--lk-letra); color: var(--lk-ciano); }
+.ldj-sint__mapa { cursor: crosshair; }
+.ldj-sint__linhas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ldj-sint__linhas line { stroke: #22e3f5; stroke-dasharray: 12 7; vector-effect: non-scaling-stroke; stroke-width: 3; filter: drop-shadow(0 0 3px #22e3f5); }
+.ldj-sint__antena, .ldj-sint__achou { position: absolute; width: 7%; min-width: 40px; transform: translate(-50%, -80%); pointer-events: none; }
+.ldj-sint__antena.is-agora { filter: drop-shadow(0 0 8px var(--lk-ambar)); }
+.ldj-sint__antena.is-ok { filter: drop-shadow(0 0 8px var(--lk-ciano)); }
+.ldj-sint__achou { transform: translate(-50%, -50%); animation: ld-sint-pulsa 1s ease-in-out infinite; }
+.ldj-sint__erro { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border: 3px solid #ff3d5a; border-radius: 50%; pointer-events: none; }
+@keyframes ld-sint-pulsa { 50% { transform: translate(-50%, -50%) scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .ldj-sint__achou { animation: none; } }

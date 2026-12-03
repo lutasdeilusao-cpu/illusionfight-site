@@ -32,7 +32,12 @@
         "status_reescrito": "reescrito",
         "status_remendado": "remendo",
         "status_campeao": "campeão do povo",
-        "status_depe": "de pé"
+        "status_depe": "de pé",
+        "status_rico": "vida feita",
+        "status_golpe": "golpe do século",
+        "status_queimado": "contato queimado",
+        "status_lenda": "lenda do rádio",
+        "status_chiado": "só chiado"
       },
       "jogo": {
         "ato": "Ato {n}",
@@ -98,7 +103,17 @@
         "campeao_titulo": "Campeão do Povo",
         "campeao_texto": "Você derrubou o NULL_ENTITY ao vivo enquanto a lista da coleta passava no telão. O Mestre ganhou a conta de volta.",
         "depe_titulo": "De Pé",
-        "depe_texto": "Ninguém caiu e o Engenheiro cortou o sinal. Mas três bilhões viram um ninguém aguentar o NULL até o fim."
+        "depe_texto": "Ninguém caiu e o Engenheiro cortou o sinal. Mas três bilhões viram um ninguém aguentar o NULL até o fim.",
+        "rico_titulo": "Vida Feita",
+        "rico_texto": "Você vendeu o Engenheiro pra quem pagava mais e saiu com a vida feita. A coleta continua; só não com você.",
+        "golpe_titulo": "O Golpe do Século",
+        "golpe_texto": "Você deu o golpe no próprio leilão: o Engenheiro comprou karaokê e Kronos caiu ao vivo.",
+        "queimado_titulo": "Contato Queimado",
+        "queimado_texto": "O Engenheiro te leu e levou o dossiê. Mas feira é feira: sempre abre outra.",
+        "lenda_titulo": "Lenda do Rádio",
+        "lenda_texto": "Você pôs no ar as vozes presas no NULL. O LDI inteiro ouviu, e ninguém que é ouvido pode ser apagado.",
+        "chiado_titulo": "Só Chiado",
+        "chiado_texto": "Você venceu, mas as vozes ficaram presas. A torre continua escutando toda madrugada."
       },
       "veias": {
         "1": {
@@ -476,6 +491,14 @@
         "cinturao": {
           "nome": "Cinturão do Mestre",
           "desc": "Cinturão de bairro do Mestre Pé-de-Cabra. Abre respeito com as gangues."
+        },
+        "dossie": {
+          "nome": "Dossiê de Kronos",
+          "desc": "Pendrive preto de faixa vermelha: tudo que Kronos pagou ao Engenheiro."
+        },
+        "radio_pilha": {
+          "nome": "Rádio de pilha",
+          "desc": "Presente da Voz da Madrugada. Pega frequência que não existe."
         }
       },
       "jogos": {
@@ -1260,6 +1283,287 @@
             "intro": "O ICE bate cada vez mais rápido. Levantar a guarda cedo demais gasta o fôlego que você vai precisar no fim.",
             "venceu": "Noventa segundos. A porta amassou, você não.",
             "perdeu": "A porta cedeu antes da cópia terminar."
+          }
+        },
+        "rolo": {
+          "rotulo": "Caô · O Rolo",
+          "horas": "Noite: {n}h",
+          "bolso": "Seu bolso",
+          "alvo": "Precisa:",
+          "falta": "Você não tem o que essa troca pede.",
+          "recomecar": "Recomeçar a noite",
+          "tentar": "Tentar outra noite",
+          "continuar": "Continuar",
+          "item": {
+            "manga": "Caixa de manga",
+            "radio": "Rádio de carro",
+            "cartucho": "Cartucho pirata",
+            "tenis": "Tênis na caixa",
+            "corrente": "Corrente dourada",
+            "ingresso": "Ingresso do ranked",
+            "uniforme": "Uniforme da Yohualticit",
+            "cracha": "Crachá clonado",
+            "energetico": "Caixa de energético",
+            "vinil": "Disco de vinil",
+            "cafe": "Saco de café",
+            "dossie": "Dossiê"
+          },
+          "ingresso": {
+            "titulo": "Trinta Viram Ingresso",
+            "intro": "Cinco horas de feira até o sol. Troque o que tem pelo que alguém quer mais. O ingresso do ranked é o fim do rolo.",
+            "venceu": "O cambista te entrega o ingresso e ainda pede desculpa pelo preço.",
+            "perdeu": "O sol nasce e o ingresso ficou no bolso de outro.",
+            "barraca": {
+              "fruta": "Seu Zé da Fruta",
+              "eletronica": "Ferrugem, o do Conserto",
+              "jogos": "Vera dos Cartuchos",
+              "tenis": "Marquinho do Tênis",
+              "joias": "Dona Ouro",
+              "cambista": "O Cambista"
+            }
+          },
+          "vinil": {
+            "titulo": "O Disco da Celeste",
+            "intro": "Vinte no bolso e seis horas de feira. O disco existe; alguém só troca ele pela coisa certa.",
+            "venceu": "O disco está na sua mão, capa gasta e tudo.",
+            "perdeu": "A feira fecha e o disco foi parar em outro rolo.",
+            "barraca": {
+              "fruta": "Seu Zé da Fruta",
+              "eletronica": "Ferrugem, o do Conserto",
+              "jogos": "Vera dos Cartuchos",
+              "tenis": "Marquinho do Tênis",
+              "joias": "Dona Ouro",
+              "cambista": "O Cambista"
+            }
+          },
+          "uniforme": {
+            "titulo": "O Uniforme da Limpeza",
+            "intro": "Quarenta no bolso, nove horas. Tem dois jeitos de chegar no uniforme e um deles é armadilha do Mascate.",
+            "venceu": "Uniforme dobrado debaixo do braço. Ninguém olha duas vezes pra quem limpa.",
+            "perdeu": "O uniforme foi vendido pra outro. Sobrou um dois números menor.",
+            "barraca": {
+              "fruta": "Seu Zé da Fruta",
+              "eletronica": "Ferrugem, o do Conserto",
+              "jogos": "Vera dos Cartuchos",
+              "tenis": "Banca do Mascate",
+              "joias": "Dona Ouro",
+              "cambista": "O Cambista"
+            }
+          }
+        },
+        "labia": {
+          "rotulo": "Caô · Lábia",
+          "paciencia": "Paciência {n}",
+          "leia": "Leia a cara e escolha o tom antes do tempo acabar.",
+          "demorou": "Ficou calado tempo demais.",
+          "comecar": "Puxar conversa",
+          "tentar": "Puxar de novo",
+          "continuar": "Continuar",
+          "cara": {
+            "desconfiado": "desconfiado",
+            "calmo": "calmo",
+            "irritado": "irritado",
+            "rindo": "rindo",
+            "convencido": "convencido"
+          },
+          "tom": {
+            "verdade": "Verdade",
+            "elogio": "Elogio",
+            "piada": "Piada",
+            "ameaca": "Ameaça",
+            "proposta": "Proposta"
+          },
+          "porteiro": {
+            "titulo": "O Leão de Chácara",
+            "intro": "Ele está desconfiado de tudo. Dizem na feira que porteiro só abre pra quem faz ele rir.",
+            "venceu": "Ele tira o palito da boca e abre a corda: \"Passa, comédia.\"",
+            "perdeu": "Ele cruza os braços. A conversa acabou.",
+            "frase": {
+              "verdade": "\"Eu ganho essa luta. Você vai querer dizer que deixou eu entrar.\"",
+              "elogio": "\"Terno bonito. Apertado, mas bonito.\"",
+              "piada": "\"Calma, eu só vim ver se a luta é tão feia quanto você.\"",
+              "ameaca": "\"A Celeste sabe que eu tô aqui.\"",
+              "proposta": "\"Me deixa entrar e metade da aposta é sua.\""
+            },
+            "reage": {
+              "calmo": "\"Hm. Fala mais.\"",
+              "rindo": "Ele ri com o palito pulando na boca.",
+              "convencido": "\"Tá bom, tá bom. Entra.\"",
+              "desconfiado": "\"...Hm. Continua.\""
+            },
+            "errou": {
+              "verdade": "\"Todo mundo diz isso.\"",
+              "elogio": "\"Puxa-saco não entra.\"",
+              "piada": "\"Engraçadinho.\"",
+              "ameaca": "\"Ameaça na minha porta? Sério?\"",
+              "proposta": "\"Tá me comprando, é?\""
+            }
+          },
+          "celeste": {
+            "titulo": "O Nome",
+            "intro": "A Celeste farejou mentira a vida inteira. Desconfiada, ela só respeita a verdade; o resto você descobre na cara dela.",
+            "venceu": "Ela fecha o caderninho: \"Gostei de você. Vou te contar.\"",
+            "perdeu": "\"Volta quando aprender a falar comigo, meu bem.\"",
+            "frase": {
+              "verdade": "\"Eu preciso desse nome pra salvar gente que nem sabe que tá em perigo.\"",
+              "elogio": "\"A feira só existe porque a senhora segura ela.\"",
+              "piada": "\"Se a senhora não me contar, vou ter que perguntar pro Mascate. Imagina o juro.\"",
+              "ameaca": "\"Se a coleta chegar na feira, o caderninho vai junto.\"",
+              "proposta": "\"Me dá o nome e a minha dívida vira favor. Seu.\""
+            },
+            "reage": {
+              "calmo": "Ela tira os óculos e limpa devagar.",
+              "rindo": "Ela ri, mostrando o dente de ouro.",
+              "convencido": "\"Chega mais perto. Baixinho.\"",
+              "desconfiado": "\"...Continua. Mas cuidado.\""
+            },
+            "errou": {
+              "verdade": "\"Verdade bonita demais é mentira bem passada.\"",
+              "elogio": "\"Elogio eu cobro juros.\"",
+              "piada": "\"Gracinha não paga dívida.\"",
+              "ameaca": "\"Você tá me ameaçando, meu bem? Na minha feira?\"",
+              "proposta": "\"Proposta se faz depois que eu confio.\""
+            }
+          },
+          "mascate": {
+            "titulo": "O Mascate na Recepção",
+            "intro": "O Mascate só escuta quando tem medo de perder alguma coisa. E ele está com o telefone na mão.",
+            "venceu": "Ele larga o telefone e te passa o crachá sem saber direito por quê.",
+            "perdeu": "Ele aperta o botão da segurança, sorrindo.",
+            "frase": {
+              "verdade": "\"Eles vão te apagar junto comigo. Você sabe demais.\"",
+              "elogio": "\"Você é o melhor vendedor que essa feira já teve.\"",
+              "piada": "\"Uniforme de recepção? Te vendeu quem, o Mascate?\"",
+              "ameaca": "\"A Celeste sabe quem te vendeu esse crachá.\"",
+              "proposta": "\"Me ajuda e o dossiê tem uma cópia com o seu nome no lugar certo.\""
+            },
+            "reage": {
+              "calmo": "Ele afasta o telefone do ouvido.",
+              "rindo": "Ele ri de nervoso.",
+              "convencido": "\"...Pega. Some daqui antes que eu me arrependa.\"",
+              "desconfiado": "\"Tá. Fala rápido.\""
+            },
+            "errou": {
+              "verdade": "\"Verdade não paga as minhas contas.\"",
+              "elogio": "\"Puxa-saco de malandro é malandro também.\"",
+              "piada": "\"Engraçado. Liga pra segurança.\"",
+              "ameaca": "\"Ah, é? Quem tem o telefone sou eu.\"",
+              "proposta": "\"Já me ofereceram mais.\""
+            }
+          },
+          "engenheiro": {
+            "titulo": "O Leilão",
+            "intro": "O homem mais desconfiado do LDI. Pouca paciência, pouco tempo. Uma frase errada e ele te lê inteiro.",
+            "venceu": "O Engenheiro aperta a sua mão. Ele acredita. Pela primeira vez, ele acredita em alguém.",
+            "perdeu": "\"Bom vendedor. Mau ator.\"",
+            "frase": {
+              "verdade": "\"O dossiê é verdadeiro. Por isso custa caro.\"",
+              "elogio": "\"Ninguém no LDI faria o que o senhor fez. Isso tem preço.\"",
+              "piada": "\"Pode conferir. Eu também não confiaria em mim.\"",
+              "ameaca": "\"Se o senhor não comprar, alguém compra. E publica.\"",
+              "proposta": "\"Fecha agora e o senhor nunca mais ouve falar de mim.\""
+            },
+            "reage": {
+              "calmo": "Ele cruza as pernas e espera.",
+              "rindo": "Um meio sorriso. O primeiro.",
+              "convencido": "\"Negócio fechado.\"",
+              "desconfiado": "\"Prossiga.\""
+            },
+            "errou": {
+              "verdade": "\"Verdade é o que eu decido que é.\"",
+              "elogio": "\"Lisonja é o idioma de quem não tem nada.\"",
+              "piada": "\"Não estamos numa feira.\"",
+              "ameaca": "\"Você não está em posição de ameaçar.\"",
+              "proposta": "\"Cedo demais.\""
+            }
+          }
+        },
+        "sintonizar": {
+          "rotulo": "Estática · Sintonizar",
+          "antena": "Antena {n}/{total}",
+          "tentativas": "Tentativas {n}",
+          "triangular": "As linhas se cruzam em algum lugar. Toque no mapa onde a voz está.",
+          "longe": "Só chiado aqui. Não é esse lugar.",
+          "dial": "Sintonia",
+          "teclas": "Arraste o dial · ←/→ ou direcional giram",
+          "tentar": "Sintonizar de novo",
+          "continuar": "Continuar",
+          "menino": {
+            "titulo": "O Choro no Chiado",
+            "dica": {
+              "0": "Antena da torre: gire o dial até o chiado virar choro. Segure o sinal limpo.",
+              "1": "Antena do morro: agora a segunda. Com as duas, você sabe de onde vem."
+            },
+            "voz": {
+              "0": "\"...mãe?...\"",
+              "1": "\"...tá escuro aqui...\""
+            },
+            "venceu": "O choro vem de um beco no meio do morro. Corre.",
+            "perdeu": "O sinal some. O choro fica mais baixo, e mais longe."
+          },
+          "coleta": {
+            "titulo": "Pra Onde Vão os Ecos",
+            "dica": {
+              "0": "Antena da torre, com a válvula nova: o sinal é mais estreito.",
+              "1": "Antena do morro.",
+              "2": "Antena da baixada. Três linhas, um lugar."
+            },
+            "voz": {
+              "0": "\"...me tira daqui...\"",
+              "1": "\"...barro laranja...\"",
+              "2": "\"...o portão fecha às três...\""
+            },
+            "venceu": "As três linhas batem num galpão na beira do mapa. O Depósito da Coleta.",
+            "perdeu": "Os ecos somem no meio do chiado antes de você achar o lugar."
+          }
+        },
+        "separar": {
+          "rotulo": "Estática · Separar as Vozes",
+          "placar": "Vozes {n}/{total} · {s}s",
+          "freq": "Frequência",
+          "fase": "Fase",
+          "teclas": "Arraste as barras · ↑/↓ escolhe · ←/→ gira",
+          "tentar": "Ouvir de novo",
+          "continuar": "Continuar",
+          "voz": {
+            "titulo": "A Voz no Chiado",
+            "intro": "Tem uma voz por baixo do chiado. Gire os dois botões até a onda de ruído sumir e só a voz ficar.",
+            "ruido": {
+              "0": "O chiado do estúdio inteiro está em cima dela."
+            },
+            "venceu": "A voz sai limpa: rouca, calma, chamando você.",
+            "perdeu": "O chiado engole a voz."
+          },
+          "fita": {
+            "titulo": "A Fita Sem Etiqueta",
+            "intro": "Duas camadas de ruído em cima da gravação. Uma de cada vez.",
+            "ruido": {
+              "0": "Primeira camada: o chiado da fita velha.",
+              "1": "Segunda camada: a interferência da noite em que gravaram."
+            },
+            "venceu": "Por baixo de tudo, uma voz de homem, calma, sem pressa.",
+            "perdeu": "A fita enrosca e o resto vira barulho."
+          },
+          "ronda": {
+            "titulo": "As Vozes da Ronda",
+            "intro": "No rádio, a ronda e os servidores falam ao mesmo tempo. Separe pra saber quem está onde.",
+            "ruido": {
+              "0": "O zumbido dos servidores.",
+              "1": "O rádio do segurança do corredor dois."
+            },
+            "venceu": "Você ouve a ronda inteira. Corredor três está vazio. Agora.",
+            "perdeu": "As vozes se embolam e uma delas para de falar. Te ouviram."
+          },
+          "presos": {
+            "titulo": "Quem Está Preso",
+            "intro": "Dentro do NULL, três camadas de chiado em cima das vozes de todo mundo que ele apagou.",
+            "ruido": {
+              "0": "A primeira camada: o código do NULL.",
+              "1": "A segunda: a estática da coleta.",
+              "2": "A última: o silêncio que o Engenheiro pôs em cima de tudo."
+            },
+            "venceu": "Centenas de vozes, limpas. A torre está pronta pra mandar pro ar.",
+            "perdeu": "As vozes se embolam num chiado só."
           }
         }
       },
