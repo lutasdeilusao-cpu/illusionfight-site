@@ -18,10 +18,14 @@ import { ligarSom, somPagina } from './batalha/som'
 import { useNavegacaoLendas, focarPrimeiro } from './controle/lendasControle'
 import { usePreferencias, mudarPref, proximo, TEMPOS } from './controle/preferencias'
 import Opcoes from './components/Opcoes'
-import icoMenu from './assets/ui/icone-pausa.webp'
+import { emblemaDe } from './data/emblemas'
+import icoDiario from './assets/ui/icone-diario.webp'
+import icoBolso from './assets/ui/icone-bolso.webp'
+import icoMenu from './assets/ui/menu-bolinha.webp'
 import './Lendas.css'
 import './styles/kit.css'
 import './styles/jogo.css'
+import './styles/telas.css'
 
 // Encontro aleatório: de vez em quando, numa escolha comum, alguém te pega de surpresa.
 // Chance por escolha, com folga mínima de cenas entre um e outro; o inimigo sai da faixa
@@ -227,10 +231,24 @@ export default function Game() {
       <header className="ld-barra">
         <span className="ld-barra__ato">{t('games.ldi.jogo.ato', { n: romano(save.ato) })}</span>
         {veia && <span className="ld-barra__veia-nome">{t(`games.ldi.veias.${veia.id}.nome`)} · {save.habilidades.length}/3</span>}
-        <button type="button" className="ld-barra__btn ld-barra__ico ld-barra__menu" data-qa="menu" onClick={() => setMenu(true)} aria-label={t('games.ldi.pausa.titulo')} title={t('games.ldi.pausa.titulo')}>
-          <img src={icoMenu} alt="" />
-        </button>
       </header>
+      {/* Menu: bolinha flutuante com o hambúrguer, sempre à vista durante a leitura */}
+      {/* Rodapé de navegação: sempre à vista; some só em cena especial (capítulo, VS, luta, jogo) */}
+      {!(luta || jogo || capitulo) && (
+        <nav className="ld-rodape" aria-label={t('games.ldi.pausa.titulo')}>
+          <button type="button" className="ld-rodape__btn" data-qa="diario" onClick={() => setDiario(true)}>
+            <img src={icoDiario} alt="" /><span>{t('games.ldi.jogo.diario')}</span>
+          </button>
+          {save.veia && (
+            <button type="button" className="ld-rodape__btn ld-rodape__bolso" data-qa="bolso" onClick={() => setMenu(true)}>
+              <img src={icoBolso} alt="" /><span>❤ {bolsoDe(save).pv} · $ {bolsoDe(save).grana}</span>
+            </button>
+          )}
+          <button type="button" className="ld-rodape__btn ld-rodape__menu" data-qa="menu" onClick={() => setMenu(true)}>
+            <img src={icoMenu} alt="" /><span>{t('games.ldi.pausa.menu')}</span>
+          </button>
+        </nav>
+      )}
 
       {/* Cada cena é uma página: a anterior vira (dobra pela esquerda) e a nova aparece embaixo. */}
       <div className="ld-livro">
@@ -240,7 +258,7 @@ export default function Game() {
         exit={{ rotateY: -115, opacity: 0.2, transition: { duration: 0.55, ease: [0.55, 0, 0.75, 0.3] } }}>
         {cena.luta
           ? <p className="ld-cena__luta"><span>{t('games.ldi.jogo.luta')}</span>{cena.luta}</p>
-          : <p className="if-eyebrow">{cena.capitulo || t('games.ldi.jogo.ato', { n: romano(save.ato) })}</p>}
+          : <p className="ld-rotulo">{cena.capitulo || t('games.ldi.jogo.ato', { n: romano(save.ato) })}</p>}
         <h1 className={`ld-cena__titulo${cena.destaque ? ' is-destaque' : ''}`}>{cena.title}</h1>
         <Narrativa cenaId={cena.id} tempo={tempoQuadro * 1000} pausado={Boolean(luta || capitulo || jogo || menu || opcoes)} linhas={cena.text} veia={save.veia} habilidades={save.habilidades} nome={save.nome} flags={save.flags} onPronto={onPronto} />
         {pronto
@@ -275,7 +293,7 @@ export default function Game() {
         )}
         {aprendeu && veia && (
           <motion.div key="aprendeu" className="ld-aprendeu" initial={{ y: -30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ opacity: 0 }} onClick={limparAprendeu}>
-            <small>{veia.icone} {t('games.ldi.jogo.aprendeu')}</small>
+            <small><img className="ld-emblema-mini" src={emblemaDe(veia.id)} alt="" /> {t('games.ldi.jogo.aprendeu')}</small>
             <b>{t(`games.ldi.habilidades.${aprendeu}.nome`)}</b>
             <span>{t(`games.ldi.habilidades.${aprendeu}.desc`)}</span>
           </motion.div>
@@ -328,15 +346,17 @@ function Fim({ t, save, onSair }) {
   const s = save.status
   return (
     <div className="ld-page ld-fim" style={veia ? { '--veia-cor': veia.cor } : undefined}>
-      <p className="if-eyebrow">{t('games.ldi.fim.jornada')} · {save.nome}</p>
+      <div className="lk-painel ld-fim__caixa">
+      <p className="ld-rotulo">{t('games.ldi.fim.jornada')} · {save.nome}</p>
       <h1 className={`ld-fim__titulo is-${s}`}>{t(`games.ldi.fim.${s}_titulo`)}</h1>
       <p className="ld-fim__texto">{t(`games.ldi.fim.${s}_texto`)}</p>
       {veia && (
-        <p className="ld-fim__veia">{veia.icone} {t(`games.ldi.veias.${veia.id}.nome`)} · {t('games.ldi.fim.habilidades', { n: save.habilidades.length })}</p>
+        <p className="ld-fim__veia"><img className="ld-emblema-mini" src={emblemaDe(veia.id)} alt="" /> {t(`games.ldi.veias.${veia.id}.nome`)} · {t('games.ldi.fim.habilidades', { n: save.habilidades.length })}</p>
       )}
       <p className="ld-fim__decisoes">{t('games.ldi.fim.decisoes', { n: save.diario.length })}</p>
       <p className="ld-fim__replay">{t('games.ldi.fim.replay')}</p>
-      <button type="button" className="if-btn if-btn--primary" onClick={onSair}>{t('games.ldi.fim.lobby')}</button>
+      <button type="button" className="lk-botao lk-botao--principal" onClick={onSair}>{t('games.ldi.fim.lobby')}</button>
+      </div>
     </div>
   )
 }

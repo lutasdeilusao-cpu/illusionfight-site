@@ -1,3 +1,4 @@
+import { corDe } from '../data/personagens'
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import ONOMATOPEIAS from '../data/onomatopeias.json'
@@ -14,7 +15,7 @@ import ONOMATOPEIAS from '../data/onomatopeias.json'
 // Linha que começa com {veia:N} só aparece pra quem segue a Veia N;
 // com {hab:ID}, só pra quem já sabe aquela habilidade.
 // {nome} vira o nome do jogador; *assim* vira pensamento (itálico).
-const NOMES = { NEOGUIDE: 'NeoGuide', STORMBYTE: 'StormByte_91' }
+const NOMES = { NEOGUIDE: 'NeoGuide', STORMBYTE: 'StormByte_91', 'SEU BYTE': 'Seu Byte' }
 
 function nomeDe(bruto) {
   if (NOMES[bruto]) return NOMES[bruto]
@@ -29,7 +30,7 @@ export function lerLinha(linha) {
   if (m) {
     return m[1] === 'SISTEMA'
       ? { tipo: 'sistema', texto: semAspas(m[2]) }
-      : { tipo: 'fala', nome: nomeDe(m[1]), texto: semAspas(m[2]) }
+      : { tipo: 'fala', nome: nomeDe(m[1]), cor: corDe(m[1]), texto: semAspas(m[2]) }
   }
   if (/^["“]/.test(linha)) return { tipo: 'fala', texto: semAspas(linha) }
   if (/^\*[^*]+\*$/.test(linha.trim())) return { tipo: 'pensa', texto: linha.trim().slice(1, -1) }
@@ -178,7 +179,7 @@ export default function Narrativa({ cenaId, linhas, veia, habilidades = [], nome
               )}
               <motion.div className={`ld-bloco ld-bloco--${b.tipo}${b.tipo === 'fala' && gritada(b.texto) ? ' is-grito' : ''}`}
                 initial={{ opacity: 0, y: 6, scale: 0.92 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.3, delay: 0.25 + j * 0.22 }}>
-                {b.nome && <span className="ld-bloco__nome">{b.nome}</span>}
+                {b.nome && <span className="ld-bloco__nome" style={{ '--quem': b.cor }}>{b.nome}</span>}
                 <p>{comItalico(b.texto)}</p>
               </motion.div>
             </Fragment>

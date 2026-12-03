@@ -60,6 +60,7 @@ export default function Investigacao({ t, caso: casoId, onFim }) {
       pistas: feitas.map(i => T(`deducao.${i}`)),
     })
   }
+  const recomecar = () => { setFase('vasculhar'); setAchados([]); setAberto(null); setSel(null); setFeitas([]); setTentadas([]); setErros(0) }
   const esfriou = erros >= caso.erros
   const tudo = feitas.length === caso.deducoes.length
 
@@ -117,7 +118,8 @@ export default function Investigacao({ t, caso: casoId, onFim }) {
           )}
           <div className="ldj__acoes">
             {!esfriou && !tudo && <button type="button" className="lk-botao" onClick={() => setFase('vasculhar')}>{G('voltar_comodo')}</button>}
-            <button type="button" className="lk-botao lk-botao--principal" onClick={fechar}>{G('fechar_caso')}</button>
+            {(esfriou || feitas.length < caso.minimo) && <button type="button" className="lk-botao lk-botao--papel" onClick={recomecar}>{G('recomecar')}</button>}
+            <button type="button" className="lk-botao lk-botao--principal" onClick={fechar}>{G(feitas.length < caso.minimo ? 'fechar_assim' : 'fechar_caso')}</button>
           </div>
         </>
       )}

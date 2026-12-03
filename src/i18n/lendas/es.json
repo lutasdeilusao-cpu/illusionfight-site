@@ -398,6 +398,10 @@
         "cracha_leste": {
           "nome": "Credencial de la Arena Este",
           "desc": "Pase de luchador ranked. Abre el torniquete de la Arena Este."
+        },
+        "exploit": {
+          "nome": "Exploit de Patch",
+          "desc": "Abre puerta de servidor sin energía. Patch cobra después."
         }
       },
       "jogos": {
@@ -521,13 +525,18 @@
               "2": "La Delegada estuvo aquí antes que tú. Y escondió la otra mitad."
             }
           },
-          "lupa": "Mueve la lupa (flechas, WASD o analógico) · Enter o A examina"
+          "lupa": "Mueve la lupa (flechas, WASD o analógico) · Enter o A examina",
+          "recomecar": "Reiniciar el caso",
+          "fechar_assim": "Cerrar así"
         },
         "tipos": {
           "investigacao": "Investigación",
           "rastro": "Rastro",
           "diferencas": "Diferencias",
-          "log": "Log"
+          "log": "Log",
+          "descosturar": "Descoser",
+          "rede": "Red",
+          "fuga": "Sin Rastro"
         },
         "lab": "Laboratorio de juegos",
         "lab_venceu": "ganó",
@@ -594,13 +603,72 @@
             "intro": "Es aburrido. Muy aburrido. En medio de lo aburrido hay una línea torcida. Marca las que no cuadran.",
             "achou": "Una credencial que no existe entró a las 03:47 y copió todo. Y el aviso llegó con él desconectado."
           }
+        },
+        "descosturar": {
+          "rotulo": "Cable Suelto · Descoser",
+          "rastro": "Rastro {n}/{max}",
+          "colar": "Toca el cuadro donde pegar: {el}",
+          "colar_em": "Pegar en el cuadro {n}",
+          "margem": "Margen de la página (fuera de la historia)",
+          "reiniciar": "Coser de nuevo",
+          "rodar": "Correr la página",
+          "tentar": "Intentar de nuevo",
+          "continuar": "Continuar",
+          "ice": "El ICE siguió tu rastro. Desconectado.",
+          "predio": {
+            "titulo": "El Edificio de la Recolección",
+            "intro": "Ves la página como código. Recorta lo que estorba, pégalo donde sirve y corre la página.",
+            "venceu": "La página corre limpia: llegas a la terminal sin que nadie te vea.",
+            "el": {
+              "vigia": "Guardia",
+              "cartao": "Tarjeta de acceso",
+              "camera": "Cámara",
+              "cabo": "Cable"
+            },
+            "pego": {
+              "vigia": "El guardia te vio en ese cuadro. Recórtalo de ahí.",
+              "camera": "La cámara te grabó pasando."
+            },
+            "trava": {
+              "q3": "La puerta no abre sin la tarjeta en ese cuadro."
+            },
+            "fixo": {}
+          }
+        },
+        "rede": {
+          "rotulo": "Cable Suelto · Red",
+          "giros": "Giros {n}/{max}",
+          "placa": "Placa {n}",
+          "reiniciar": "Reiniciar",
+          "continuar": "Continuar",
+          "ice": "Demasiados giros. El ICE lo notó.",
+          "energia": {
+            "titulo": "La Energía de la Puerta",
+            "intro": "Gira las placas hasta que la energía del núcleo llegue a la puerta.",
+            "venceu": "El cable se enciende de punta a punta. El seguro se suelta con un clic."
+          }
+        },
+        "fuga": {
+          "rotulo": "Cable Suelto · Sin Rastro",
+          "turno": "Turno {n}",
+          "ir": "Moverse aquí",
+          "pego": "El ICE te vio. Vuelves al inicio.",
+          "teclas": "Flechas/WASD mueven · Espacio espera un turno · o toca la casilla vecina",
+          "tentar": "Intentar de nuevo",
+          "continuar": "Continuar",
+          "servidor": {
+            "titulo": "Andar Sin Rastro",
+            "intro": "Llega a la salida verde sin terminar el turno en la vista roja del ICE.",
+            "venceu": "Sales del servidor y el ICE ni lo notó."
+          }
         }
       },
       "pausa": {
         "titulo": "Pausa",
         "continuar": "Continuar",
         "auto_on": "Victoria auto: activada",
-        "auto_off": "Victoria auto: desactivada"
+        "auto_off": "Victoria auto: desactivada",
+        "menu": "Menú"
       },
       "opcoes": {
         "titulo": "Opciones",

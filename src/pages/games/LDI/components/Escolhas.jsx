@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { veiaPorId } from '../data/veias'
+import { emblemaDe } from '../data/emblemas'
 import { habilidadePorId } from '../data/habilidades'
 import { somEscolha } from '../batalha/som'
 
@@ -51,7 +52,7 @@ function Cartao({ t, ch, i, veiaJogador, escolhida, onClick }) {
         style={veia ? { '--veia-cor': veia.cor } : undefined}>
         <span className="ld-escolha__n">{String(i + 1).padStart(2, '0')}</span>
         <span className="ld-escolha__corpo">
-          {ch.veia && <span className="ld-escolha__veia">{veia.icone} {t(`games.ldi.veias.${ch.veia}.nome`)} · {t(`games.ldi.veias.${ch.veia}.area`)}</span>}
+          {ch.veia && <span className="ld-escolha__veia"><img className="ld-emblema-mini" src={emblemaDe(ch.veia)} alt="" /> {t(`games.ldi.veias.${ch.veia}.nome`)} · {t(`games.ldi.veias.${ch.veia}.area`)}</span>}
           <span className="ld-escolha__texto">{ch.label}</span>
           {ch.motivo && <Trava t={t} hab={ch.motivo} veiaJogador={veiaJogador} />}
           {ch.motivoItem && <span className="ld-escolha__requer">{t('games.ldi.jogo.requer_item', { item: t(`games.ldi.itens.${ch.motivoItem}.nome`) })}</span>}
@@ -90,11 +91,11 @@ function Decisao({ t, ch, onConfirmar, onVoltar }) {
   return (
     <motion.div className="ld-decisao" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
       style={veia ? { '--veia-cor': veia.cor } : undefined}>
-      <motion.div className="ld-decisao__card" initial={{ scale: 0.94, y: 16 }} animate={{ scale: 1, y: 0 }}>
-        <p className="if-eyebrow">{t('games.ldi.decisao.eyebrow')}</p>
+      <motion.div className="ld-decisao__card lk-painel" initial={{ scale: 0.94, y: 16 }} animate={{ scale: 1, y: 0 }}>
+        <p className="ld-rotulo">{t('games.ldi.decisao.eyebrow')}</p>
         {veia && (
           <>
-            <span className="ld-decisao__icone">{veia.icone}</span>
+            <img className="ld-decisao__emblema" src={emblemaDe(veia.id)} alt="" />
             <h2 className="ld-decisao__veia">{t(`games.ldi.veias.${ch.veia}.nome`)}</h2>
             <p className="ld-decisao__area">{t(`games.ldi.veias.${ch.veia}.area`)}</p>
             <p className="ld-decisao__desc">{t(`games.ldi.veias.${ch.veia}.desc`)}</p>
@@ -102,8 +103,8 @@ function Decisao({ t, ch, onConfirmar, onVoltar }) {
         )}
         <p className="ld-decisao__escolha">“{ch.label}”</p>
         <p className="ld-decisao__aviso">{t('games.ldi.decisao.aviso')}</p>
-        <button type="button" className="if-btn ld-decisao__ok" onClick={onConfirmar}>{t('games.ldi.decisao.confirmar')}</button>
-        <button type="button" className="ld-decisao__voltar" onClick={onVoltar}>{t('games.ldi.decisao.voltar')}</button>
+        <button type="button" className="lk-botao lk-botao--principal ld-decisao__ok" onClick={onConfirmar}>{t('games.ldi.decisao.confirmar')}</button>
+        <button type="button" className="lk-botao lk-botao--papel ld-decisao__voltar" onClick={onVoltar}>{t('games.ldi.decisao.voltar')}</button>
       </motion.div>
     </motion.div>
   )

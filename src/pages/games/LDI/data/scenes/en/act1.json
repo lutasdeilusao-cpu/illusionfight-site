@@ -135,7 +135,7 @@
         "label": "Follow the loose wire in the code",
         "veia": 1,
         "decisao": true,
-        "next_scene": "1.3"
+        "next_scene": "1.fio.1"
       },
       {
         "id": "B",
