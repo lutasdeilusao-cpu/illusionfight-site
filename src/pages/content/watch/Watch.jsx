@@ -121,8 +121,8 @@ export default function Watch() {
             <p>{t('watch.description')}</p>
           </header>
           <div className="watch-page__controles">
-            <button type="button" className="watch-page__autoplay" aria-pressed={auto} onClick={mudarAutoplay}>
-              <span className="watch-page__autoplay-luz" aria-hidden="true" /> {t('watch.autoplay')}
+            <button type="button" className="watch-page__autoplay" aria-label={t('watch.autoplay')} aria-pressed={auto} onClick={mudarAutoplay}>
+              <span className="watch-page__autoplay-luz" aria-hidden="true" /> Autoplay
             </button>
             <button type="button" className="watch-page__som" aria-pressed={som} onClick={mudarSom}>
               <span aria-hidden="true">{som ? '🔊' : '🔇'}</span> {t(som ? 'watch.mute' : 'watch.unmute')}
