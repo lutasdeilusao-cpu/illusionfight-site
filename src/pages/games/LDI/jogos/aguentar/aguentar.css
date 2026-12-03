@@ -1,0 +1,12 @@
+/* Aguentar (Aguentar.jsx): a academia, o saco que cresce vindo na sua direção e o fôlego. */
+.ldj-agu__sala { position: relative; width: 100%; aspect-ratio: 4 / 5; max-height: 56dvh; overflow: hidden; background-size: cover; background-position: center;
+  border: 12px solid transparent; border-image: url('../../assets/ui/quadro.webp') 70 / 12px stretch; }
+.ldj-agu__saco { position: absolute; left: 50%; top: 0; height: calc(55% + var(--f) * 40%); transform: translateX(-50%) rotate(calc((1 - var(--f)) * -14deg)); transform-origin: top center; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .7)); pointer-events: none; }
+.ldj-agu__sala.is-tomou { animation: ld-agu-tomou .26s; }
+.ldj-agu__sala.is-bloqueou { animation: ld-agu-bloq .26s; }
+@keyframes ld-agu-tomou { 30% { box-shadow: inset 0 0 0 999px rgba(255, 61, 90, .35); transform: translateX(-6px); } }
+@keyframes ld-agu-bloq { 30% { box-shadow: inset 0 0 0 999px rgba(34, 227, 245, .25); } }
+.ldj-agu__folego { position: absolute; left: 8%; right: 8%; bottom: 10px; height: 14px; background: url('../../assets/ui/trilho.webp') center / 100% 100% no-repeat; }
+.ldj-agu__folego i { position: absolute; inset: 2px 3px; background: linear-gradient(90deg, var(--lk-ciano), var(--lk-ambar)); clip-path: inset(0 calc((1 - var(--v)) * 100%) 0 0); }
+.ldj-agu__guarda { min-height: 72px; touch-action: none; user-select: none; -webkit-user-select: none; }
+.ldj-agu__guarda.is-on { transform: translateY(3px) scale(.98); filter: drop-shadow(0 0 10px var(--lk-ciano)); }

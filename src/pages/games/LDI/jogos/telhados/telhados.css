@@ -1,0 +1,29 @@
+/* Telhados (Telhados.jsx): cena lateral com fundo que corre; metade de cima
+   = pular, metade de baixo = rolar (toque). Sprites são arte. */
+.ldj-tel__alcance { width: 100%; height: 12px; position: relative; background: url('../../assets/ui/trilho.webp') center / 100% 100% no-repeat; }
+.ldj-tel__alcance i { position: absolute; inset: 2px 3px; background: linear-gradient(90deg, var(--lk-ambar), var(--lk-ciano)); clip-path: inset(0 calc((1 - var(--v)) * 100%) 0 0); transition: clip-path .2s; }
+.ldj-tel__cena {
+  position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; touch-action: none; user-select: none;
+  background-size: auto 100%; background-repeat: repeat-x;
+  border: 12px solid transparent; border-image: url('../../assets/ui/quadro.webp') 70 / 12px stretch;
+}
+.ldj-tel__zona { position: absolute; left: 0; right: 0; z-index: 5; height: 50%; padding: 0; border: 0; background: none; cursor: pointer; }
+.ldj-tel__zona.is-cima { top: 0; }
+.ldj-tel__zona.is-baixo { bottom: 0; }
+.ldj-tel__zona:focus { outline: none; }
+/* chão = a linha dos telhados no terço de baixo */
+.ldj-tel__heroi { position: absolute; z-index: 3; left: 22%; bottom: 39%; height: 30%; transform: translateX(-50%); transition: bottom .12s, height .12s; filter: drop-shadow(0 0 6px var(--lk-ciano)); pointer-events: none; }
+.ldj-tel__heroi.is-pular { bottom: 60%; }
+.ldj-tel__heroi.is-rolar { height: 17%; }
+.ldj-tel__obs { position: absolute; z-index: 2; bottom: 39%; width: 15%; transform: translateX(-50%); pointer-events: none; }
+.ldj-tel__obs img { display: block; width: 100%; height: auto; }
+.ldj-tel__obs.is-varal { bottom: 55%; width: 24%; }
+.ldj-tel__obs.is-vao { bottom: 30%; }
+.ldj-tel__obs.is-ok img { opacity: .35; }
+.ldj-tel__obs.is-bateu img { filter: drop-shadow(0 0 8px #ff3d5a) saturate(1.6); }
+/* anel do ritmo: fecha até encostar no obstáculo na hora de agir */
+.ldj-tel__anel {
+  position: absolute; left: 50%; top: 50%; width: calc(40px + var(--f) * 120px); aspect-ratio: 1; transform: translate(-50%, -50%);
+  border: 3px solid var(--lk-ambar); border-radius: 50%; box-shadow: 0 0 10px var(--lk-ambar);
+}
+.ldj-tel__teclas { margin: 0; text-align: center; font: 800 .9rem var(--lk-letra); color: var(--lk-ciano); }

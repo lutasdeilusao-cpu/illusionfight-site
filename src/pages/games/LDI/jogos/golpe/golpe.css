@@ -1,0 +1,15 @@
+/* Ler o golpe (LerGolpe.jsx): o lutador no centro, o prazo em cima e as três respostas embaixo (dedão). */
+.ldj-golpe__arena { position: relative; width: 100%; aspect-ratio: 4 / 5; max-height: 52dvh; display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(circle at 50% 60%, rgba(255, 61, 90, .18), transparent 60%), var(--lk-reticula), #07080f;
+  border: 12px solid transparent; border-image: url('../../assets/ui/quadro.webp') 70 / 12px stretch; }
+.ldj-golpe__lutador { height: 92%; width: auto; object-fit: contain; filter: drop-shadow(0 0 10px rgba(255, 61, 90, .5)); }
+.ldj-golpe__prazo { position: absolute; z-index: 2; top: 6px; left: 8%; right: 8%; height: 12px; background: url('../../assets/ui/trilho.webp') center / 100% 100% no-repeat; }
+.ldj-golpe__prazo i { position: absolute; inset: 2px 3px; background: linear-gradient(90deg, #ff3d5a, var(--lk-ambar)); clip-path: inset(0 calc((1 - var(--v)) * 100%) 0 0); }
+.ldj-golpe__retorno {
+  margin: 0; padding: 30px 40px; text-align: center; font: 800 1.4rem/1.1 var(--lk-letra); text-transform: uppercase; color: var(--lk-tinta);
+  background: url('../../assets/ui/balao-grito.webp') center / 100% 100% no-repeat;
+}
+.ldj-golpe__retorno:not(.is-ok) { filter: hue-rotate(-30deg) saturate(1.4); }
+.ldj-golpe__respostas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; }
+.ldj-golpe__respostas .lk-botao { flex-direction: column; gap: 2px; font-size: .95rem; min-height: 64px; }
+.ldj-golpe__num { display: grid; place-items: center; width: 24px; height: 24px; background: url('../../assets/ui/selo.webp') center / contain no-repeat; color: var(--lk-tinta); font: 800 .8rem var(--lk-letra); }

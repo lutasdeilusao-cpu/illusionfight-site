@@ -537,7 +537,10 @@
           "log": "Log",
           "descosturar": "Unstitch",
           "rede": "Network",
-          "fuga": "No Trace"
+          "fuga": "No Trace",
+          "telhados": "Rooftops",
+          "golpe": "Read the Strike",
+          "aguentar": "Take It"
         },
         "lab": "Games lab",
         "lab_venceu": "won",
@@ -661,6 +664,61 @@
             "titulo": "Walk Without a Trace",
             "intro": "Reach the green exit without ending your turn in the ICE's red sight.",
             "venceu": "You leave the server and the ICE didn't even notice."
+          }
+        },
+        "telhados": {
+          "rotulo": "Canvas · Rooftops",
+          "folego": "Breath {n}",
+          "pronto": "Tap, or press ↑ / A, to start running.",
+          "instrucao": "Jump the tank and the gap (tap top, ↑, A). Roll under the clothesline (tap bottom, ↓).",
+          "perdeu": "Out of breath. He vanished among the antennas.",
+          "pular": "Jump",
+          "rolar": "Roll",
+          "teclas": "↑/W/A jump · ↓/S roll · tap top or bottom",
+          "comecar": "Run",
+          "tentar": "Try again",
+          "continuar": "Continue",
+          "perseguicao": {
+            "titulo": "After StormByte",
+            "venceu": "You catch him on the last roof. He throws the belt back."
+          }
+        },
+        "golpe": {
+          "rotulo": "Canvas · Read the Strike",
+          "placar": "{n}/{total} · can take {e}",
+          "leia": "Read the body and answer before the strike leaves.",
+          "perdeu": "He read you first. Again.",
+          "resp_alto": "High block",
+          "resp_baixo": "Low block",
+          "resp_esperar": "Wait",
+          "acertou_soco": "Blocked the punch!",
+          "acertou_chute": "Stopped the kick!",
+          "acertou_finta": "A feint! Counter!",
+          "errou_soco": "It was a punch. Hit.",
+          "errou_chute": "It was a kick. Hit.",
+          "errou_finta": "A feint. You moved first.",
+          "comecar": "Start",
+          "tentar": "Try again",
+          "continuar": "Continue",
+          "storm": {
+            "titulo": "StormByte's Recording",
+            "intro": "Shoulder dropping = punch (high). Hip turning = kick (low). Moves everything with the foot planted = feint (wait).",
+            "venceu": "You read StormByte before he even knows what he will do."
+          }
+        },
+        "aguentar": {
+          "rotulo": "Canvas · Take It",
+          "vida": "Can take {n}",
+          "instrucao": "Hold your guard at the moment of impact. Holding tires you: let go between hits.",
+          "perdeu": "The bag won. Breathe and come back.",
+          "comecar": "Start",
+          "guarda": "Hold guard",
+          "tentar": "Try again",
+          "continuar": "Continue",
+          "saco": {
+            "titulo": "The Master's Bag",
+            "intro": "Hold the button (or Space/A) only when the bag hits.",
+            "venceu": "The Master nods. In Master language, that's a hug."
           }
         }
       },

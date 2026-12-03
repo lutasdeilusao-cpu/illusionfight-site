@@ -142,7 +142,7 @@
         "label": "Follow the arena noise",
         "veia": 2,
         "decisao": true,
-        "next_scene": "1.3"
+        "next_scene": "1.lona.1"
       },
       {
         "id": "C",

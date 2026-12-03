@@ -8,6 +8,7 @@ export const CORES = {
   STORMBYTE: '#ff5a6e',
   'SEU BYTE': '#5be38f',
   PATCH: '#ff4fd8',
+  MESTRE: '#ff8a3d',
   ENGENHEIRO: '#e8e8e8',
   NULL_ENTITY: '#ff3d3d',
   VENDEDOR: '#c9a26b',

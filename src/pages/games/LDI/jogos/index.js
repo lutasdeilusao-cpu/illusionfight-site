@@ -8,6 +8,9 @@ import LerLog from './log/LerLog'
 import Descosturar from './descosturar/Descosturar'
 import Rede from './rede/Rede'
 import Fuga from './fuga/Fuga'
+import Telhados from './telhados/Telhados'
+import LerGolpe from './golpe/LerGolpe'
+import Aguentar from './aguentar/Aguentar'
 
 export const JOGOS = {
   investigacao: Investigacao,
@@ -17,6 +20,9 @@ export const JOGOS = {
   descosturar: Descosturar,
   rede: Rede,
   fuga: Fuga,
+  telhados: Telhados,
+  golpe: LerGolpe,
+  aguentar: Aguentar,
 }
 
 // Todos os casos jogáveis, na ordem do laboratório (/games/ldi/jogos).
@@ -30,4 +36,7 @@ export const CATALOGO = [
   { tipo: 'descosturar', id: 'predio', veia: 1 },
   { tipo: 'rede', id: 'energia', veia: 1 },
   { tipo: 'fuga', id: 'servidor', veia: 1 },
+  { tipo: 'aguentar', id: 'saco', veia: 2 },
+  { tipo: 'telhados', id: 'perseguicao', veia: 2 },
+  { tipo: 'golpe', id: 'storm', veia: 2 },
 ]
