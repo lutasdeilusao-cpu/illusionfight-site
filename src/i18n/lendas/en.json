@@ -671,6 +671,7 @@
         "menu": "Menu"
       },
       "opcoes": {
+        "radio": "Nina Radio",
         "titulo": "Options",
         "som": "Sound",
         "efeitos": "Effects",
