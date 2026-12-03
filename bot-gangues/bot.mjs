@@ -53,11 +53,23 @@ const MUNDOS = {
     REP: {},
     FARM: ['rinha_trilho', 'folgado_5', 'folgado_4', 'folgado_3', 'folgado_2', 'folgado_1'],
   },
+  // Vila (data/cenas/vila/*.js, território 4): prédio vertical. Térreo livre; o Bloco A
+  // abre batendo o Cadeado e cada andar abre batendo quem segura o patamar (subida pela
+  // escada; o elevador é atalho opcional). Chefe Ferrugem na cobertura (10º andar).
+  vila: {
+    label: /vila/i, tunel: '__sem_tunel', tunelAberto: '__nunca', fimLojas: '__nunca', inicio: 'guarita',
+    descanso: 'birosca_vila', descanso2: 'dona_neide_descanso', posMuro: '__nunca', agiota: 'aluguel_vencido',
+    lojaAntes: 'brecho', lojaDepois: 'brecho', ferreiro: 'oficina_zelador',
+    ORDEM: ['guarita', 'portaria_fuga_1', 'varal_patio', 'cadeado', 'andar_1', 'andar_2', 'trinco', 'apto_302', 'andar_4', 'dona_neide', 'condominio', 'andar_6', 'apto_604', 'bloco_inteiro', 'goteira', 'chave_mestra', 'caixa_dagua', '__chefe'],
+    NIVEL: { guarita: 47, portaria_fuga_1: 48, cadeado: 49, andar_1: 50, andar_2: 51, trinco: 52, andar_4: 53, condominio: 54, andar_6: 55, bloco_inteiro: 56, goteira: 57, chave_mestra: 58, __chefe: 59 },
+    REP: {},
+    FARM: ['rinha_laje', 'andar_2', 'andar_1', 'portaria_fuga_1', 'guarita'],
+  },
 }
 const CFG = MUNDOS[MUNDO]
 // Nome do mundo e do chefe pro relatório e pros marcos (antes o relatório dizia sempre Pista/Carvão).
-const NOME_MUNDO = { pista: 'Pista', feira: 'Feira', baixada: 'Baixada' }[MUNDO] || MUNDO
-const CHEFE = { pista: 'Carvão', feira: 'Cobrador', baixada: 'Fura-Bucho' }[MUNDO] || 'do mundo'
+const NOME_MUNDO = { pista: 'Pista', feira: 'Feira', baixada: 'Baixada', vila: 'Vila' }[MUNDO] || MUNDO
+const CHEFE = { pista: 'Carvão', feira: 'Cobrador', baixada: 'Fura-Bucho', vila: 'Ferrugem' }[MUNDO] || 'do mundo'
 const hora = () => new Date().toISOString().slice(11, 19)
 const note = (m) => { const l = `[${hora()}] ${m}`; console.log(l); log.push(l) }
 const marco = (m) => { marcos.push({ t: Math.round((Date.now() - T0) / 1000), m, v: typeof tempoVideo === 'function' ? tempoVideo() : '' }); note('★ ' + m); try { fs.writeFileSync(OUT + '/CAPITULOS.txt', marcos.map(x => `${x.v} ${x.m}`).join('\n')) } catch {} }
@@ -260,6 +272,9 @@ const ESCOLHA = {
   __chefe: [/encar|briga|bora|cola|parte/i],
   pensao: [[/Recuperar com o caído/i, /Descansar/i], /Só quer|informa/i], pensao_2: [[/Recuperar com o caído/i, /Descansar/i], /Só quer|informa/i],
   banca_turco: [/n[ãa]o paga|nem/i], favor_devedor: [/convenc|papo|conversa/i], radio: [/entrega|consert/i], radio_pirata: [/escut|ouv/i],
+  // Vila
+  birosca_vila: [[/Recuperar com o caído/i, /Descansar/i], /Só quer|informa/i], dona_neide_descanso: [[/Recuperar com o caído/i, /Descansar/i], /Só quer|informa/i],
+  aluguel_vencido: [/paga/i], dona_neide: [/pega/i], informante_morro: [/recebe|recado/i], vizinho: [/ouve|escut/i],
 }
 const FALTA_ITEM = { radio: [15, 3, 'balanca'] }
 async function tratarModal() {

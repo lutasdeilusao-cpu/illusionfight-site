@@ -85,10 +85,12 @@ export const POIS_VILA = [
   },
   {
     // A Rinha da Laje — o farm da Vila (rinha infinita, igual as outras).
+    // Aberta desde a chegada: quem vem da Baixada abaixo da guarita tem onde subir.
     id: 'rinha_laje',
     tipo: 'treta',
     opcional: true,
     repetivel: true,
+    visivel: true,
     i18n: 'games.gangues.cena.vila.rinha_laje',
     rinhaInfinita: true,
     semGrana: true,
