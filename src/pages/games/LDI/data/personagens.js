@@ -16,5 +16,7 @@ export const CORES = {
   VERA: '#ff7aa8',
   DENTINHO: '#7fd4ff',
   MASCATE: '#e0b04a',
+  PENHA: '#d98ad6',
+  RAINHA: '#ffcf3d',
 }
 export const corDe = chave => CORES[chave] || '#9fb3c8'

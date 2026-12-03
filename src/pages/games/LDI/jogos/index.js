@@ -52,4 +52,12 @@ export const CATALOGO = [
   { tipo: 'aguentar', id: 'saco', veia: 2 },
   { tipo: 'telhados', id: 'perseguicao', veia: 2 },
   { tipo: 'golpe', id: 'storm', veia: 2 },
+  { tipo: 'golpe', id: 'kaeda', veia: 2 },
+  { tipo: 'telhados', id: 'mercado', veia: 2 },
+  { tipo: 'aguentar', id: 'rua', veia: 2 },
+  { tipo: 'golpe', id: 'chefe', veia: 2 },
+  { tipo: 'telhados', id: 'arena', veia: 2 },
+  { tipo: 'golpe', id: 'vigia', veia: 2 },
+  { tipo: 'aguentar', id: 'cabine', veia: 2 },
+  { tipo: 'golpe', id: 'null', veia: 2 },
 ]

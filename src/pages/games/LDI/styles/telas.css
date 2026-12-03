@@ -109,3 +109,6 @@ html.ld-teclado .ld-rodape__btn:focus img { filter: drop-shadow(0 0 6px var(--lk
 /* finais próprios do Fio Solto: reescrito (ciano, pagou com a conta) e remendo (âmbar) */
 .ld-fim__titulo.is-reescrito { color: var(--lk-ciano, #22e3f5); }
 .ld-fim__titulo.is-remendado { color: var(--lk-ambar, #ffb547); }
+/* finais próprios da Lona: campeão do povo (âmbar) e de pé (ciano) */
+.ld-fim__titulo.is-campeao { color: var(--lk-ambar, #ffb547); }
+.ld-fim__titulo.is-depe { color: var(--lk-ciano, #22e3f5); }
