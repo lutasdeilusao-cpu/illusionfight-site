@@ -6,11 +6,15 @@ import { ALERTA, BATIDA, CENTRO_ALVO, cargaInimiga, criarNotas, DIAMETRO_NOTA, D
 import arena from './sprites/arena-registro.webp'
 import { Cartela, Faiscas, Impacto, Lutadores, precarregarImpacto } from './ImpactoPistas'
 import luta from '../assets/ui/icone-luta.webp'
+import somIcone from '../assets/ui/op-efeitos.webp'
+import mudoIcone from '../assets/ui/op-mudo.webp'
 import botao from './sprites/botao-fliperama.webp'
 import icoSoco from './sprites/nota-soco.webp'
 import icoChute from './sprites/nota-chute.webp'
 import icoDefesa from './sprites/nota-defesa.webp'
 import './pistas.css'
+import './visualPistas.css'
+import { BOTOES_PISTAS, ROTULOS_PISTAS, useGamepadPistas } from './controlePistas'
 
 const ICONES = { soco: icoSoco, chute: icoChute, defesa: icoDefesa }
 
@@ -47,6 +51,7 @@ export default function PistasLab() {
   const [partida, setPartida] = useState(null)
   const [, setQuadro] = useState(0)
   const [mudo, setMudo] = useState(estaMudo)
+  const raiz = useRef(null)
   const estado = useRef(null)
   const curso = useRef(null)
   const dimensao = useRef(null)
@@ -289,6 +294,46 @@ export default function PistasLab() {
     return () => window.removeEventListener('keydown', tecla)
   }, [partida])
 
+  function escolherPoder(valor) {
+    setPoder(valor)
+    if (estado.current) estado.current.poderEscolhido = valor
+  }
+
+  function navegarGamepad(botao) {
+    const jogo = estado.current
+    if (jogo && !jogo.resultado) {
+      const pista = BOTOES_PISTAS[jogo.ficha.pistas].indexOf(botao)
+      if (pista >= 0) tocar(pista)
+      if (botao === 4 || botao === 5) acionarPoder()
+      if (botao === 9) sair()
+      if ((botao === 14 || botao === 15) && nivelJogador >= 2 && tempoAtual(jogo) >= jogo.poderAte) {
+        escolherPoder(poder === 'impulso' ? 'barreira' : 'impulso')
+      }
+      return
+    }
+    if (!raiz.current) return
+    const painel = raiz.current.querySelector(jogo ? '.lp-resultado__cartao' : '.lp-menu')
+    if (!painel) return
+    const acoes = [...painel.querySelectorAll('button:not([disabled])')]
+    if (jogo) acoes.push(raiz.current.querySelector('.lp-voltar'))
+    else acoes.unshift(raiz.current.querySelector('.lp-som'))
+    const foco = document.activeElement
+    const atual = acoes.indexOf(foco)
+    if (botao === 0) {
+      const acao = acoes[atual] || painel.querySelector('.lp-primario')
+      acao?.click()
+    }
+    if ((botao === 1 || botao === 9) && jogo) sair()
+    if (botao >= 12 && botao <= 15) {
+      const passo = botao === 12 || botao === 14 ? -1 : 1
+      const indice = atual < 0 ? acoes.indexOf(painel.querySelector('.lp-primario')) : atual + passo
+      acoes[(indice + acoes.length) % acoes.length]?.focus({ preventScroll: true })
+    }
+  }
+
+  const gamepad = useGamepadPistas(navegarGamepad)
+  const rotulos = gamepad ? BOTOES_PISTAS[duelo.pistas].map(i => ROTULOS_PISTAS[gamepad][i]) : duelo.teclas
+
   const aviso = partida?.aviso && partida.tempo - partida.aviso.hora < 0.44 ? partida.aviso : null
   const resultado = partida?.resultado
   const poderAtivo = Boolean(partida && !resultado && partida.tempo < partida.poderAte)
@@ -301,30 +346,33 @@ export default function PistasLab() {
   const rajadaAtiva = partida?.rajadas.some(n => partida.tempo >= n.hora - 0.8 && partida.tempo <= n.hora + BATIDA + TOLERANCIA)
   const poderPronto = !resultado && carga === CARGA_MAX && !poderAtivo && partida?.notas.some(n => !n.resolvida)
   return (
-    <main className="lp-page" style={{ '--lp-arena': `url("${arena}")` }}>
+    <main className="lp-page" ref={raiz} data-gamepad={gamepad || undefined} style={{ '--lp-arena': `url("${arena}")` }}>
       <header className="lp-header">
-        <div>
+        <div className="lp-marca">
           <p>Lendas do LDI</p>
           <h1>{texto('titulo')}</h1>
         </div>
-        <button type="button" className="lp-secundario" aria-pressed={!mudo} onClick={() => setMudo(alternarMudo())}>
+        <button type="button" className="lp-secundario lp-som" aria-pressed={!mudo} onClick={() => setMudo(alternarMudo())}>
+          <img src={mudo ? mudoIcone : somIcone} alt="" />
           {texto(mudo ? 'ligar_som' : 'mutar')}
         </button>
       </header>
       {!partida ? (
         <section className="lp-menu">
-          <img src={luta} alt="" />
+          <img className="lp-menu__icone" src={luta} alt="" />
           <p>{texto('instrucoes')}</p>
           <div className="lp-legenda">{Object.entries(ICONES).map(([tipo, icone]) => <span key={tipo}><img src={icone} alt="" />{texto(tipo)}</span>)}</div>
           <div className="lp-niveis">
             {DUELOS.map((ficha, i) => (
-              <button key={ficha.pistas} type="button" aria-pressed={i === nivel} onClick={() => setNivel(i)}>
-                <b>{ficha.pistas}</b> {texto('pistas')}
+              <button key={ficha.pistas} type="button" aria-pressed={i === nivel} data-nivel={ficha.velocidade} onClick={() => setNivel(i)}>
+                <b>{ficha.pistas}</b> <span>{texto('pistas')}</span>
               </button>
             ))}
           </div>
-          <h2>{adversario}</h2>
-          <p className="lp-nivel-atual">{t('games.ldi.pistas.nivel', { n: nivelJogador })} · {texto(duelo.velocidade)}</p>
+          <div className="lp-selecao">
+            <h2>{adversario}</h2>
+            <p className="lp-nivel-atual">{t('games.ldi.pistas.nivel', { n: nivelJogador })} · {texto(duelo.velocidade)}</p>
+          </div>
           <button type="button" className="lp-primario" onClick={() => iniciar()}>{texto('lutar')}</button>
         </section>
       ) : (
@@ -342,7 +390,7 @@ export default function PistasLab() {
               {aviso ? texto(aviso.chave) : rajadaAtiva ? texto('rajada_alerta') : partida.tempo < PRIMEIRA_NOTA && !notaNoTempo(PRIMEIRA_NOTA - partida.tempo, limiteAdiantado(duelo.voo, dimensao.current)) ? texto('prepare') : ''}
             </div>
             {duelo.inimigo === 9 && <Lutadores partida={partida} />}
-            {aviso?.efeito && <Impacto key={aviso.id} aviso={aviso} />}
+            {!resultado && aviso?.efeito && <Impacto key={aviso.id} aviso={aviso} />}
             {poderAtivo && !cenaPoder && (
               <div className="lp-meta-combo" data-hyper={comboPoder >= HYPER}>
                 <span>{metaPoder
@@ -358,7 +406,7 @@ export default function PistasLab() {
                 )}
               </div>
             )}
-            {partida.combo > 0 && !cenaPoder && (
+            {!resultado && partida.combo > 0 && !cenaPoder && (
               <div className="lp-combo" key={partida.combo}>
                 <Cartela tipo="hit" />
                 <b>×{partida.combo}</b>
@@ -385,7 +433,7 @@ export default function PistasLab() {
                 const notas = resultado || cenaPoder ? [] : partida.notas.filter(n => n.pista === pista && !n.resolvida && n.hora - partida.tempo <= n.voo)
                 const fase = (notas[0] && faseDaNota(notas[0].hora - partida.tempo, limiteAdiantado(notas[0].voo, dimensao.current))) || (aviso?.pista === pista ? aviso.fase : undefined)
                 return (
-                  <button type="button" key={tecla} className="lp-pista" aria-label={`${texto('pista')} ${pista + 1} (${tecla})`} disabled={Boolean(resultado || cenaPoder)}
+                  <button type="button" key={tecla} className="lp-pista" aria-label={`${texto('pista')} ${pista + 1} (${rotulos[pista]})`} disabled={Boolean(resultado || cenaPoder)}
                     data-fase={fase}
                     onPointerDown={e => { if (e.button === 0) { e.preventDefault(); tocar(pista) } }}
                     onClick={e => { if (e.detail === 0) tocar(pista) }}>
@@ -401,47 +449,49 @@ export default function PistasLab() {
                         </span>
                       ))}
                     </span>
-                    <span className="lp-tecla" aria-hidden="true"><span className="lp-arcade"><b>{tecla}</b><span>{pista + 1}</span></span></span>
+                    <span className="lp-tecla" aria-hidden="true"><span className="lp-arcade"><b>{rotulos[pista]}</b><span>{pista + 1}</span></span></span>
                   </button>
                 )
               })}
               {poderPronto && (
                 <button type="button" className="lp-acionar" onClick={acionarPoder} aria-keyshortcuts="P"
                   aria-label={texto('poder_acionar')}>
-                  <span aria-hidden="true">⚡</span> {texto(partida.poderEscolhido)} <kbd aria-hidden="true">P</kbd>
+                  <span aria-hidden="true">⚡</span> {texto(partida.poderEscolhido)} <kbd aria-hidden="true">{gamepad === 'ps' ? 'L1 / R1' : gamepad ? 'LB / RB' : 'P'}</kbd>
                 </button>
               )}
             </div>
             {resultado && (
               <section className="lp-resultado" aria-live="polite">
-                {resultado !== 'tempo' && <Cartela tipo="ko" />}
-                <h2>{texto(resultado)}</h2>
-                <p>{partida.acertos} {texto('acertos')} · {partida.erros} {texto('erros')}</p>
-                {partida.subiu && <p className="lp-subiu">{t('games.ldi.pistas.nivel_subiu', { n: partida.subiu })}{partida.subiu === 2 ? ` · ${texto('barreira_liberada')}` : ''}</p>}
-                <p>{texto('melhor_combo')} ×{partida.melhor}</p>
-                {resultado === 'vitoria' && nivel < DUELOS.length - 1 && (
-                  <button type="button" className="lp-primario" onClick={() => iniciar(nivel + 1)}>{texto('proximo')}</button>
-                )}
-                <button type="button" className={resultado === 'vitoria' && nivel < DUELOS.length - 1 ? 'lp-secundario' : 'lp-primario'} onClick={() => iniciar()}>{texto('repetir')}</button>
+                <div className="lp-resultado__cartao" data-resultado={resultado}>
+                  {resultado !== 'tempo' && <Cartela tipo="ko" />}
+                  <h2>{texto(resultado)}</h2>
+                  <dl className="lp-resultado__numeros">
+                    <div><dt>{texto('acertos')}</dt><dd>{partida.acertos}</dd></div>
+                    <div><dt>{texto('erros')}</dt><dd>{partida.erros}</dd></div>
+                    <div><dt>{texto('melhor_combo')}</dt><dd>×{partida.melhor}</dd></div>
+                  </dl>
+                  {partida.subiu && <p className="lp-subiu">{t('games.ldi.pistas.nivel_subiu', { n: partida.subiu })}{partida.subiu === 2 ? ` · ${texto('barreira_liberada')}` : ''}</p>}
+                  {resultado === 'vitoria' && nivel < DUELOS.length - 1 && (
+                    <button type="button" className="lp-primario" onClick={() => iniciar(nivel + 1)}>{texto('proximo')}</button>
+                  )}
+                  <button type="button" className={resultado === 'vitoria' && nivel < DUELOS.length - 1 ? 'lp-secundario' : 'lp-primario'} onClick={() => iniciar()}>{texto('repetir')}</button>
+                </div>
               </section>
             )}
           </div>
-          <div className="lp-poder" data-pronto={poderPronto} data-ativo={poderAtivo}>
+          {!resultado && <div className="lp-poder" data-pronto={poderPronto} data-ativo={poderAtivo}>
             <div className="lp-carga">
               <span aria-live="polite">{texto(cenaPoder ? partida.poderAtivo : poderAtivo ? (partida.poderAtivo === 'barreira' ? 'barreira_ativa' : 'poder_ativo') : poderPronto ? 'poder_pronto' : 'poder_carga')}</span>
               <progress value={carga} max={CARGA_MAX} aria-label={texto('poder_carga')} />
             </div>
             {nivelJogador >= 2 && (
               <select aria-label={texto('escolher_poder')} value={poder} disabled={Boolean(poderAtivo || resultado)}
-                onChange={e => {
-                  setPoder(e.target.value)
-                  partida.poderEscolhido = e.target.value
-                }}>
+                onChange={e => escolherPoder(e.target.value)}>
                 <option value="impulso">{texto('impulso')}</option>
                 <option value="barreira">{texto('barreira')}</option>
               </select>
             )}
-          </div>
+          </div>}
           <button type="button" className="lp-secundario lp-voltar" onClick={sair}>{texto('escolher')}</button>
         </>
       )}
