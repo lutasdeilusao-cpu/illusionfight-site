@@ -8,6 +8,7 @@ const QUADROS = ['0% 0%', '100% 0%', '0% 100%', '100% 100%']
 const PARTICULAS = [
   [-35, -24, -35], [-12, -43, 25], [16, -37, 55], [39, -17, -18],
   [30, 14, 56], [-26, 19, -28], [4, 32, 32],
+  [-57, -9, -18], [61, 3, 35], [25, -53, -67], [-33, -44, 58], [45, 32, -38],
 ]
 
 function quadro(atlas, coluna = 0, linha = 0, linhas = 3) {
@@ -27,10 +28,12 @@ function etapa(tempo) {
   return tempo < 0.04 ? 0 : tempo < 0.16 ? 1 : 2
 }
 
-export function Faiscas({ tipo }) {
+export function Faiscas({ tipo, y, icone }) {
   return (
-    <span className={`lp-faiscas lp-faiscas--${tipo}`} aria-hidden="true">
-      {PARTICULAS.map(([x, y, rotacao]) => (
+    <span className={`lp-faiscas lp-faiscas--${tipo}${icone ? ' lp-explosao-nota' : ''}`}
+      style={icone ? { '--lp-impacto-y': `${y}%` } : undefined} aria-hidden="true">
+      {icone && <><span className="lp-onda" /><img src={icone} alt="" /></>}
+      {(icone ? PARTICULAS : PARTICULAS.slice(0, 7)).map(([x, y, rotacao]) => (
         <i key={x} style={{ '--dx': `${x}px`, '--dy': `${y}px`, '--giro': `${rotacao}deg` }} />
       ))}
     </span>

@@ -220,13 +220,14 @@
 .lp-pista:active .lp-arcade { transform: translateY(2px) scale(.93); }
 .lp-arcade > span { display: none; }
 .lp-nota {
+  box-sizing: border-box;
   position: absolute;
   top: var(--lp-y);
   left: 50%;
   transform: translate(-50%, -50%);
   display: grid;
   place-items: center;
-  width: min(76%, 39px);
+  width: min(76%, var(--lp-diametro-nota));
   aspect-ratio: 1;
   border: 2px solid #ffe2a2;
   border-radius: 50%;
