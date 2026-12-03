@@ -15,6 +15,9 @@ import './pistas.css'
 const ICONES = { soco: icoSoco, chute: icoChute, defesa: icoDefesa }
 
 const CARGA_MAX = 100
+const MARCOS_PODER = [4, 5, 6]
+const HYPER = MARCOS_PODER.at(-1)
+const BONUS_HYPER = 2 * BATIDA
 const DURACAO_PODER = 8 * BATIDA
 const DANO_BASE = 12
 
@@ -95,7 +98,7 @@ export default function PistasLab() {
       ataque: null, danoJogador: -Infinity, danoRobo: -Infinity, cenaPoder: null,
       poderEscolhido: poder, poderAtivo: null, rajadas: notas.filter(n => n.rajada && (n.id - 100) % 3 === 0),
       acertos: 0, erros: 0, combo: 0, melhor: 0, resultado: null, aviso: null,
-      carga: 0, comboPoder: 0, poderAte: 0, reentradaAte: 0, fim: FIM_DA_FAIXA,
+      carga: 0, comboPoder: 0, hyperNota: null, poderAte: 0, reentradaAte: 0, fim: FIM_DA_FAIXA,
     }
     estado.current = jogo
     setNivel(indice)
@@ -202,6 +205,7 @@ export default function PistasLab() {
     if (!reentrada) return
     jogo.carga = 0
     jogo.comboPoder = 0
+    jogo.hyperNota = null
     jogo.aviso = null
     jogo.tempo = tempo
     jogo.reentradaAte = reentrada.entrada
@@ -236,8 +240,14 @@ export default function PistasLab() {
     jogo.melhor = Math.max(jogo.melhor, jogo.combo)
     const fase = faseDaNota(nota.hora - tempo, limiteAdiantado(nota.voo, dimensao.current))
     const poderAtivo = tempo < jogo.poderAte && nota.hora < jogo.poderAte
-    if (poderAtivo) jogo.comboPoder++
-    else jogo.carga = Math.min(CARGA_MAX, jogo.carga + (fase === 'verde' ? 15 : 10))
+    if (poderAtivo) {
+      jogo.comboPoder++
+      if (jogo.comboPoder === HYPER && jogo.hyperNota === null) {
+        jogo.hyperNota = nota.id
+        jogo.poderAte += BONUS_HYPER
+        somSuperSolta(0.75)
+      }
+    } else jogo.carga = Math.min(CARGA_MAX, jogo.carga + (fase === 'verde' ? 15 : 10))
     jogo.aviso = { chave: nota.defesa ? 'defendeu' : nota.tipo === 'chute' ? 'chutou' : 'golpe', hora: tempo, pista, fase, id: nota.id, tipo: nota.tipo,
       y: posicaoDaNota(nota.hora - tempo, nota.voo), efeito: nota.defesa ? 'defesa' : nota.tipo }
     if (nota.defesa) somBloqueio(true)
@@ -278,6 +288,9 @@ export default function PistasLab() {
   const aviso = partida?.aviso && partida.tempo - partida.aviso.hora < 0.44 ? partida.aviso : null
   const resultado = partida?.resultado
   const poderAtivo = Boolean(partida && !resultado && partida.tempo < partida.poderAte)
+  const comboPoder = partida?.comboPoder ?? 0
+  const metaPoder = MARCOS_PODER.find(meta => comboPoder < meta)
+  const marcoPoder = MARCOS_PODER.includes(comboPoder)
   const carga = poderAtivo ? Math.min(CARGA_MAX, CARGA_MAX * (partida.poderAte - partida.tempo) / DURACAO_PODER) : partida?.carga
   const cenaPoder = partida?.cenaPoder
   const cargaRobo = partida ? cargaInimiga(partida.rajadas, partida.tempo) : 0
@@ -326,9 +339,21 @@ export default function PistasLab() {
             </div>
             {duelo.inimigo === 9 && <Lutadores partida={partida} />}
             {aviso?.efeito && <Impacto key={aviso.id} aviso={aviso} />}
-            {poderAtivo && partida.comboPoder >= 2
-              ? <b className="lp-combo lp-combo--poder">{t('games.ldi.pistas.combo_poder', { n: partida.comboPoder })}</b>
-              : aviso?.efeito && partida.combo >= 3 && <b className="lp-combo">×{partida.combo}</b>}
+            {poderAtivo && !cenaPoder && (
+              <div className="lp-meta-combo" data-hyper={comboPoder >= HYPER}>
+                <span>{metaPoder
+                  ? t('games.ldi.pistas.meta_combo', { n: metaPoder })
+                  : t('games.ldi.pistas.combo_poder', { n: comboPoder })}</span>
+                {metaPoder && <b>{comboPoder}/{metaPoder}</b>}
+                {marcoPoder && (
+                  <strong key={comboPoder} className="lp-marco-combo" role="status">
+                    {comboPoder === HYPER ? texto('hyper_combo') : `×${comboPoder}`}
+                    {comboPoder === HYPER && partida.hyperNota === partida.aviso?.id && <small>{texto('hyper_bonus')}</small>}
+                  </strong>
+                )}
+              </div>
+            )}
+            {!poderAtivo && aviso?.efeito && partida.combo >= 3 && <b className="lp-combo">×{partida.combo}</b>}
             {cenaPoder && (
               <div className="lp-corte-poder" role="status">
                 <div>
