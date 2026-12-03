@@ -230,7 +230,7 @@
         "titulo": "Rhythm Duel",
         "mutar": "Sound on",
         "ligar_som": "Sound off",
-        "instrucoes": "Tap the lane when the note crosses the line. ✦ Strike. ◆ Guard.",
+        "instrucoes": "Tap when the center of the note enters the lit band. ✦ Strike. ◆ Guard.",
         "pistas": "lanes",
         "pista": "Lane",
         "lutar": "Fight",

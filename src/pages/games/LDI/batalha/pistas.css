@@ -114,6 +114,31 @@
   flex-direction: column;
   overflow: hidden;
 }
+.lp-ringue--treino {
+  background: radial-gradient(ellipse at 50% 18%, #183b54 0%, #111423 47%, #0b0d19 100%);
+}
+.lp-lutadores {
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  height: clamp(88px, 23dvh, 175px);
+  flex: none;
+  border-bottom: 1px solid #537695;
+  background: linear-gradient(0deg, #17365177, transparent 42%);
+}
+.lp-sprite {
+  width: min(50%, clamp(88px, 23dvh, 175px));
+  aspect-ratio: 1;
+  background-size: 200% 200%;
+  background-repeat: no-repeat;
+}
+.lp-sprite:first-child[data-quadro="2"] { transform: translateX(6%); }
+.lp-sprite + .lp-sprite {
+  margin-left: clamp(-58px, -13vw, -32px);
+  transform: scale(.82);
+  transform-origin: center bottom;
+}
+.lp-sprite:last-child[data-quadro="2"] { transform: translateX(-6%) scale(.82); }
 .lp-ringue--dano { box-shadow: inset 0 0 50px #fa245662; }
 .lp-feedback {
   display: grid;
@@ -152,12 +177,18 @@
 .lp-curso { position: relative; pointer-events: none; }
 .lp-alvo {
   position: absolute;
-  bottom: 0;
+  box-sizing: border-box;
+  top: var(--lp-alvo-inicio);
   left: 0;
   right: 0;
-  height: 3px;
-  background: #d6f9ff;
-  box-shadow: 0 0 12px var(--lp-cyan);
+  height: var(--lp-alvo-altura);
+  border-block: 2px solid #a3faff;
+  background: #58deff46;
+  box-shadow: 0 0 12px #7ff5ff60;
+}
+.lp-pista:has(.lp-nota--valida) .lp-alvo {
+  background: #b0f5ffb0;
+  box-shadow: 0 0 18px var(--lp-cyan);
 }
 .lp-tecla {
   display: grid;
@@ -183,6 +214,10 @@
   box-shadow: 0 0 13px #ffb24874;
   color: #fff1c5;
   font-size: 1.15rem;
+}
+.lp-nota--valida {
+  outline: 2px solid white;
+  outline-offset: 2px;
 }
 .lp-nota--defesa {
   border-color: #8ff5ff;

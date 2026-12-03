@@ -230,7 +230,7 @@
         "titulo": "Duelo de Ritmo",
         "mutar": "Sonido activado",
         "ligar_som": "Sonido desactivado",
-        "instrucoes": "Toca el carril cuando la nota cruce la línea. ✦ Ataca. ◆ Defiende.",
+        "instrucoes": "Toca cuando el centro de la nota entre en la franja iluminada. ✦ Ataca. ◆ Defiende.",
         "pistas": "carriles",
         "pista": "Carril",
         "lutar": "Luchar",

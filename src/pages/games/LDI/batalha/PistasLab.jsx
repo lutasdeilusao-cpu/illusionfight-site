@@ -2,10 +2,35 @@ import { useEffect, useRef, useState } from 'react'
 import { useLanguage } from '../../../../context/LanguageContext'
 import { useReader } from '../../../../context/ReaderContext'
 import { alternarMudo, estaMudo, ligarSom, pararMusica, somApanhou, somBatida, somBloqueio, somGolpe, somNocaute, tocarMusica } from './som'
-import { BATIDA, criarNotas, DUELOS, FIM_DA_FAIXA, MUSICA, PRIMEIRA_NOTA, TOLERANCIA, VIDA, VOO } from './pistas'
+import { BATIDA, CENTRO_ALVO, criarNotas, DUELOS, FIM_DA_FAIXA, MEIA_FAIXA, MUSICA, PRIMEIRA_NOTA, TOLERANCIA, VIDA, VOO } from './pistas'
 import arena from '../arte/1.3d-luta-1.webp'
 import luta from '../assets/ui/icone-luta.webp'
+import atleta from './sprites/protagonista-soco.webp'
+import bot from './sprites/bot-neoguide-soco.webp'
 import './pistas.css'
+
+const POSICOES = ['0% 0%', '100% 0%', '0% 100%', '100% 100%']
+
+function quadroSoco(tempo) {
+  if (tempo >= -0.18 && tempo < 0) return 1
+  if (tempo >= 0 && tempo < 0.11) return 2
+  if (tempo >= 0.11 && tempo < 0.25) return 3
+  return 0
+}
+
+function Lutadores({ partida }) {
+  const { tempo, soco, defesas } = partida
+  const nota = defesas.find(n => tempo >= n.hora - 0.18 && tempo < n.hora + 0.25)
+  const quadros = [quadroSoco(tempo - soco), nota ? quadroSoco(tempo - nota.hora) : 0]
+  return (
+    <div className="lp-lutadores" aria-hidden="true">
+      {[atleta, bot].map((imagem, i) => (
+        <div key={imagem} className="lp-sprite" data-quadro={quadros[i]}
+          style={{ backgroundImage: `url("${imagem}")`, backgroundPosition: POSICOES[quadros[i]] }} />
+      ))}
+    </div>
+  )
+}
 
 function Barra({ texto, vida, total, inimigo }) {
   return (
@@ -45,9 +70,10 @@ export default function PistasLab() {
     ligarSom()
     const audio = tocarMusica(MUSICA.url, MUSICA.velocidade)
     const inicio = performance.now()
+    const notas = criarNotas(ficha)
     const jogo = {
       audio, avancouEm: inicio, tempoAudio: 0, tempo: 0, batidaAnterior: -1, relogioLocal: null,
-      notas: criarNotas(ficha), ficha, vida: VIDA, inimigo: ficha.vida,
+      notas, defesas: notas.filter(n => n.defesa), ficha, vida: VIDA, inimigo: ficha.vida, soco: -Infinity,
       acertos: 0, erros: 0, combo: 0, melhor: 0, resultado: null, aviso: null,
     }
     estado.current = jogo
@@ -124,6 +150,7 @@ export default function PistasLab() {
     jogo.aviso = { chave: nota.defesa ? 'defendeu' : 'golpe', hora: tempo, pista }
     if (nota.defesa) somBloqueio(true)
     else {
+      jogo.soco = tempo + 0.04
       jogo.inimigo = Math.max(0, jogo.inimigo - 12)
       somGolpe('soco')
     }
@@ -177,11 +204,16 @@ export default function PistasLab() {
             <Barra texto={texto('voce')} vida={partida.vida} total={VIDA} />
             <Barra texto={adversario} vida={partida.inimigo} total={duelo.vida} inimigo />
           </div>
-          <div className={`lp-ringue${aviso?.chave === 'apanhou' ? ' lp-ringue--dano' : ''}`}>
+          <div className={`lp-ringue${duelo.inimigo === 9 ? ' lp-ringue--treino' : ''}${aviso?.chave === 'apanhou' ? ' lp-ringue--dano' : ''}`}>
             <div className="lp-feedback" data-efeito={aviso?.chave}>
               {aviso ? texto(aviso.chave) : partida.tempo < PRIMEIRA_NOTA - TOLERANCIA ? texto('prepare') : partida.combo > 1 ? `×${partida.combo}` : ''}
             </div>
-            <div className="lp-trilhos" style={{ '--lp-pistas': duelo.pistas }}>
+            {duelo.inimigo === 9 && <Lutadores partida={partida} />}
+            <div className="lp-trilhos" style={{
+              '--lp-pistas': duelo.pistas,
+              '--lp-alvo-inicio': `${CENTRO_ALVO - MEIA_FAIXA}%`,
+              '--lp-alvo-altura': `${2 * MEIA_FAIXA}%`,
+            }}>
               {duelo.teclas.map((tecla, pista) => (
                 <button type="button" key={tecla} className="lp-pista" aria-label={`${texto('pista')} ${pista + 1} (${tecla})`} disabled={Boolean(resultado)}
                   data-acesa={aviso?.pista === pista && (aviso.chave === 'golpe' || aviso.chave === 'defendeu')}
@@ -190,8 +222,8 @@ export default function PistasLab() {
                   <span className="lp-curso" aria-hidden="true">
                     <span className="lp-alvo" />
                     {!resultado && partida.notas.filter(n => n.pista === pista && !n.resolvida && n.hora - partida.tempo <= VOO).map(n => (
-                      <span key={n.id} className={`lp-nota${n.defesa ? ' lp-nota--defesa' : ''}`}
-                        style={{ '--lp-y': `${Math.min(100, 100 * (1 - (n.hora - partida.tempo) / VOO))}%` }}>
+                      <span key={n.id} className={`lp-nota${n.defesa ? ' lp-nota--defesa' : ''}${Math.abs(n.hora - partida.tempo) <= TOLERANCIA ? ' lp-nota--valida' : ''}`}
+                        style={{ '--lp-y': `${CENTRO_ALVO * (1 - (n.hora - partida.tempo) / VOO)}%` }}>
                         {n.defesa ? '◆' : '✦'}
                       </span>
                     ))}
