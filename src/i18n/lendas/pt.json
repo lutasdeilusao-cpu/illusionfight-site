@@ -46,7 +46,13 @@
         "encontro_grito": "EMBOSCADA!",
         "encontro_titulo": "Encontro no caminho",
         "encontro_ganhou": "Você venceu! Sua próxima luta já começa com meia energia.",
-        "encontro_perdeu": "Escapou por pouco. A história segue."
+        "encontro_perdeu": "Escapou por pouco. A história segue.",
+        "auto_on": "Auto",
+        "auto_off": "Lutar",
+        "auto_venceu": "Vitória automática",
+        "auto_dica": "Luta pulada: ligue/desligue a vitória automática",
+        "requer_item": "🔒 Precisa de: {item}",
+        "requer_grana": "🔒 Precisa de $ {n}"
       },
       "decisao": {
         "eyebrow": "Decisão",
@@ -375,6 +381,77 @@
         "premio": "Espólio da luta",
         "ganhou_grana": "+{n} de grana no bolso",
         "ganhou_pocao": "Achou uma poção"
+      },
+      "titulo_tela": {
+        "toque": "Toque pra começar",
+        "aperte": "Aperte qualquer botão",
+        "sair": "Sair",
+        "guest": "Sem conta, a jornada vive só nesta aba.",
+        "gratis": "GRÁTIS",
+        "sumario": "Sumário"
+      },
+      "itens": {
+        "foto_rasgada": {
+          "nome": "Metade de uma foto",
+          "desc": "Um homem de terno, rasgado no meio. Alguém levou a outra metade."
+        },
+        "cracha_leste": {
+          "nome": "Crachá da Arena Leste",
+          "desc": "Passe de lutador ranked. Abre a catraca da Arena Leste."
+        }
+      },
+      "jogos": {
+        "investigacao": {
+          "rotulo": "Faro · Investigação",
+          "achados": "Pistas {n}/{total}",
+          "deducoes": "Deduções {n}/{total}",
+          "ir_quadro": "Montar o quadro",
+          "quadro_dica": "Toque em duas pistas pra ligar com o fio vermelho. Se fechar, vira dedução.",
+          "esfriou": "O caso esfriou. Fecha com o que você tem.",
+          "tudo": "Tudo ligado. O caso fala sozinho.",
+          "ja_ligou": "Essa você já tentou.",
+          "nao_fecha": "Não fecha. A pista esfriou um pouco.",
+          "voltar_comodo": "Voltar ao cômodo",
+          "fechar_caso": "Fechar o caso",
+          "anotar": "Anotar",
+          "item_bolso": "Foi pro bolso: {item}",
+          "cubo47": {
+            "titulo": "O Cubo 47",
+            "intro": "O dono saiu há pouco. Olhe tudo: o que está fora do lugar conta a história.",
+            "obj": {
+              "tenis": {
+                "nome": "Tênis molhado",
+                "pista": "Encharcado. No LDI não chove: essa água veio de fora, do MDR."
+              },
+              "quadro": {
+                "nome": "Foto rasgada",
+                "pista": "Um homem de terno. Alguém arrancou a outra metade com pressa."
+              },
+              "caneca": {
+                "nome": "Café quente",
+                "pista": "Ainda solta fumaça. Ele saiu faz minutos, não horas."
+              },
+              "cracha": {
+                "nome": "Crachá da Arena Leste",
+                "pista": "Passe de lutador ranked, pendurado no gancho. Ele lutava."
+              },
+              "calendario": {
+                "nome": "Calendário",
+                "pista": "Um dia circulado de vermelho: o 12."
+              },
+              "display": {
+                "nome": "Display de alerta",
+                "pista": "Aviso do sistema: \"conta marcada para coleta\"."
+              }
+            },
+            "deducao": {
+              "0": "Ele recebeu o aviso e fugiu na hora: o café nem esfriou.",
+              "1": "Alguém de fora, de terno, veio buscar a outra metade da foto.",
+              "2": "Dia 12 tem ranked na Arena Leste. É lá que ele aparece."
+            }
+          },
+          "arraste": "← arraste pra olhar o cômodo →"
+        }
       }
     }
   }

@@ -1,0 +1,143 @@
+// Jogo de investigação do Faro (point & click + quadro de pistas).
+// Fase 1 — Vasculhar: o cômodo é uma ilustração; os objetos recortados ficam
+// por cima, discretos (sem brilho até o cursor/seletor chegar perto). Tocar
+// num objeto abre a pista dele (e às vezes um item vai pro bolso).
+// Fase 2 — Quadro: as pistas achadas viram cartões; ligar duas com o fio
+// vermelho testa uma dedução. Par certo = dedução (flag); par errado = a
+// pista esfria (o caso aguenta `erros` ligações erradas).
+// Termina com onFim({ ok, flags, itens, pistas }). Toque, teclado e controle.
+import { useEffect, useMemo, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { CASOS } from './casos'
+import { focarPrimeiro } from '../../controle/lendasControle'
+import { somEscolha } from '../../batalha/som'
+import './investigacao.css'
+
+const chave = (a, b) => [a, b].sort().join('+')
+
+export default function Investigacao({ t, caso: casoId, onFim }) {
+  const caso = CASOS[casoId]
+  const T = (k, o) => t(`games.ldi.jogos.investigacao.${casoId}.${k}`, o)
+  const G = (k, o) => t(`games.ldi.jogos.investigacao.${k}`, o)
+  const [fase, setFase] = useState('vasculhar')
+  const [achados, setAchados] = useState([])
+  const [aberto, setAberto] = useState(null) // objeto com a pista na tela
+  const [sel, setSel] = useState(null) // 1º cartão escolhido no quadro
+  const [feitas, setFeitas] = useState([]) // deduções acertadas (índices)
+  const [tentadas, setTentadas] = useState([])
+  const [erros, setErros] = useState(0)
+  const [aviso, setAviso] = useState(null)
+  const porPar = useMemo(() => new Map(caso.deducoes.map((d, i) => [chave(...d.pistas), i])), [caso])
+
+  // seletor nasce no primeiro botão de cada fase / ao fechar a pista
+  useEffect(() => { const tm = setTimeout(() => focarPrimeiro(aberto ? '.ldj-pista button' : null), 250); return () => clearTimeout(tm) }, [fase, aberto])
+  useEffect(() => { if (!aviso) return; const tm = setTimeout(() => setAviso(null), 2200); return () => clearTimeout(tm) }, [aviso])
+
+  const examinar = o => {
+    somEscolha()
+    if (!achados.includes(o.id)) setAchados(a => [...a, o.id])
+    setAberto(o)
+  }
+  const ligar = id => {
+    if (!sel) { setSel(id); return }
+    if (sel === id) { setSel(null); return }
+    const k = chave(sel, id)
+    setSel(null)
+    if (tentadas.includes(k)) { setAviso(G('ja_ligou')); return }
+    setTentadas(l => [...l, k])
+    const i = porPar.get(k)
+    if (i !== undefined) { somEscolha(); setFeitas(f => [...f, i]) } // a dedução aparece no quadro; sem aviso repetido
+    else { setErros(e => e + 1); setAviso(G('nao_fecha')) }
+  }
+  const fechar = () => {
+    const ok = feitas.length >= caso.minimo
+    onFim({
+      ok,
+      flags: feitas.map(i => caso.deducoes[i].flag),
+      itens: caso.objetos.filter(o => o.item && achados.includes(o.id)).map(o => o.item),
+      pistas: feitas.map(i => T(`deducao.${i}`)),
+    })
+  }
+  const esfriou = erros >= caso.erros
+  const tudo = feitas.length === caso.deducoes.length
+
+  return (
+    <div className="ldj ldj-invest" role="dialog" aria-label={T('titulo')}>
+      <header className="ldj__topo">
+        <div>
+          <small>{G('rotulo')}</small>
+          <h2>{T('titulo')}</h2>
+        </div>
+        <span className="ldj__placar">{fase === 'vasculhar' ? G('achados', { n: achados.length, total: caso.objetos.length }) : G('deducoes', { n: feitas.length, total: caso.deducoes.length })}</span>
+      </header>
+
+      {fase === 'vasculhar' && (
+        <>
+          <p className="ldj__dica">{T('intro')}</p>
+          {/* celular em pé: o cômodo ocupa metade da tela e arrasta pro lado; nasce no meio */}
+          <div className="ldj-invest__rolo" ref={el => { if (el && !el.dataset.c) { el.dataset.c = 1; requestAnimationFrame(() => { el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2 }) } }}>
+          <div className="ldj-invest__cena" style={{ aspectRatio: caso.proporcao }}>
+            <img className="ldj-invest__fundo" src={caso.fundo} alt="" draggable="false" />
+            {caso.objetos.map(o => (
+              <button key={o.id} type="button" className={`ldj-invest__obj${achados.includes(o.id) ? ' is-visto' : ''}`}
+                style={{ left: `${o.x}%`, top: `${o.y}%`, width: `${o.w}%` }} onClick={() => examinar(o)} aria-label={T(`obj.${o.id}.nome`)}>
+                <img src={o.arte} alt="" draggable="false" />
+              </button>
+            ))}
+          </div>
+          </div>
+          <p className="ldj-invest__arraste">{G('arraste')}</p>
+          <div className="ldj__acoes">
+            <button type="button" className="lk-botao lk-botao--principal" disabled={achados.length < 2} onClick={() => setFase('quadro')}>{G('ir_quadro')}</button>
+          </div>
+        </>
+      )}
+
+      {fase === 'quadro' && (
+        <>
+          <p className="ldj__dica">{esfriou ? G('esfriou') : tudo ? G('tudo') : G('quadro_dica')}</p>
+          <div className="ldj-invest__quadro">
+            {achados.map(id => {
+              const o = caso.objetos.find(x => x.id === id)
+              const usado = feitas.some(i => caso.deducoes[i].pistas.includes(id))
+              return (
+                <button key={id} type="button" disabled={esfriou || tudo}
+                  className={`ldj-invest__cartao${sel === id ? ' is-sel' : ''}${usado ? ' is-ligado' : ''}`} onClick={() => ligar(id)}>
+                  <img src={o.arte} alt="" draggable="false" />
+                  <b>{T(`obj.${id}.nome`)}</b>
+                  <small>{T(`obj.${id}.pista`)}</small>
+                </button>
+              )
+            })}
+          </div>
+          {feitas.length > 0 && (
+            <ul className="ldj-invest__deducoes">
+              {feitas.map(i => <li key={i}>{T(`deducao.${i}`)}</li>)}
+            </ul>
+          )}
+          <div className="ldj__acoes">
+            {!esfriou && !tudo && <button type="button" className="lk-botao" onClick={() => setFase('vasculhar')}>{G('voltar_comodo')}</button>}
+            <button type="button" className="lk-botao lk-botao--principal" onClick={fechar}>{G('fechar_caso')}</button>
+          </div>
+        </>
+      )}
+
+      <AnimatePresence>
+        {aberto && (
+          <motion.div key="pista" className="ldj-pista" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setAberto(null)}>
+            <motion.div className="lk-painel ldj-pista__caixa" initial={{ scale: 0.9, rotate: -2 }} animate={{ scale: 1, rotate: 0 }} onClick={e => e.stopPropagation()}>
+              <img src={aberto.arte} alt="" />
+              <b>{T(`obj.${aberto.id}.nome`)}</b>
+              <p>{T(`obj.${aberto.id}.pista`)}</p>
+              {aberto.item && <small className="ldj-pista__item">{G('item_bolso', { item: t(`games.ldi.itens.${aberto.item}.nome`) })}</small>}
+              <button type="button" className="lk-botao" onClick={() => setAberto(null)}>{G('anotar')}</button>
+            </motion.div>
+          </motion.div>
+        )}
+        {aviso && (
+          <motion.p key="aviso" className="ldj__aviso" initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ opacity: 0 }}>{aviso}</motion.p>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}

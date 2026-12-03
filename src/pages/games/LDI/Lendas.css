@@ -13,6 +13,7 @@
 /* Barra do topo */
 .ld-barra { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: -16px -16px 0; padding: 10px 16px; background: var(--if-glass); backdrop-filter: var(--if-blur); border-bottom: 1px solid var(--if-hair); }
 .ld-barra__btn { padding: 6px 10px; cursor: pointer; border: 1px solid var(--if-hair-strong); background: transparent; color: var(--text-secondary); font: 700 0.62rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; }
+.ld-barra__auto.is-on { border-color: var(--veia-cor, #22d3ee); color: var(--veia-cor, #22d3ee); }
 .ld-barra__veia { color: var(--veia-cor); border-color: color-mix(in srgb, var(--veia-cor) 50%, transparent); }
 .ld-barra__ato { font: 800 0.6rem var(--font-mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-secondary); }
 
@@ -277,3 +278,9 @@ body:has(.ld-pagina) .scroll-top-btn { visibility: hidden; pointer-events: none;
 .ld-bolso-painel { width: 100%; display: flex; flex-direction: column; gap: 10px; padding: 16px; }
 .ld-bolso-painel__linha { margin: 0; font: 800 0.9rem var(--font-mono); color: var(--if-ink); }
 .ld-bolso-painel .if-btn:disabled { opacity: 0.4; cursor: default; }
+
+/* Teclado/controle (controle/lendasControle.js): o selecionado acende. */
+html.ld-teclado .ld-escolha:focus, html.ld-teclado .ld-decisao__ok:focus, html.ld-teclado .ld-decisao__voltar:focus,
+html.ld-teclado .ld-reler:focus, html.ld-teclado .ld-barra__btn:focus, html.ld-teclado .ld-diario__fechar:focus {
+  outline: 2px solid var(--if-amber, #f59e0b); outline-offset: 3px; box-shadow: 0 0 18px rgba(245, 158, 11, .45);
+}

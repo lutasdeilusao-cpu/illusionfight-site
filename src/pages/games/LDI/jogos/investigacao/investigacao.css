@@ -1,0 +1,68 @@
+/* Jogos do Lendas (jogos/): moldura comum .ldj + investigação do Faro.
+   Mobile only (presa na coluna), dark, tudo centralizado; cartão, bilhete e
+   quadro são arte (assets/ui/). */
+.ldj {
+  position: fixed; inset: 0 var(--app-gutter); z-index: 1200; overflow-y: auto; overscroll-behavior: none;
+  display: flex; flex-direction: column; justify-content: safe center; gap: 12px;
+  padding: var(--lk-safe);
+  background: var(--lk-reticula), radial-gradient(circle at 50% 0, rgba(255, 181, 71, .12), transparent 55%), #05060c;
+  color: var(--lk-papel-letra);
+}
+.ldj__topo { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; width: 100%; }
+.ldj__topo small { font: 800 .8rem var(--lk-letra); letter-spacing: .2em; text-transform: uppercase; color: var(--lk-ambar); }
+.ldj__topo h2 { margin: 2px 0 0; font: 800 1.8rem/1 var(--lk-letra); text-transform: uppercase; color: var(--lk-ciano); text-shadow: 2px 2px 0 var(--lk-roxo); }
+.ldj__placar { font: 800 .95rem var(--lk-letra); color: #cfe9f2; white-space: nowrap; }
+.ldj__dica { margin: 0; width: 100%; font: 800 1.05rem/1.35 var(--lk-letra); color: #b9c7d3; }
+.ldj__acoes { display: flex; gap: 8px; width: 100%; }
+.ldj__aviso {
+  position: fixed; left: calc(var(--app-gutter) + 12px); right: calc(var(--app-gutter) + 12px); top: max(12px, env(safe-area-inset-top, 0px)); z-index: 3; margin: 0;
+  padding: 0 6px; border: 14px solid transparent; border-image: url('../../assets/ui/legenda.webp') 34 fill / 14px stretch;
+  color: var(--lk-tinta); font: 800 1rem/1.3 var(--lk-letra); text-align: center;
+}
+
+/* Fase 1: o cômodo — panorama na altura útil, arrasta pro lado (nasce no meio) */
+.ldj-invest__rolo { width: 100%; overflow-x: auto; overflow-y: hidden; overscroll-behavior: contain; scrollbar-width: none; }
+.ldj-invest__rolo::-webkit-scrollbar { display: none; }
+.ldj-invest__cena { position: relative; height: min(52dvh, 460px); width: auto; overflow: hidden; border: 12px solid transparent; border-image: url('../../assets/ui/quadro.webp') 70 / 12px stretch; }
+.ldj-invest__arraste { margin: 0; text-align: center; font: 800 .95rem var(--lk-letra); color: var(--lk-ciano); letter-spacing: .06em; text-transform: uppercase; }
+.ldj-invest__fundo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ldj-invest__obj { position: absolute; padding: 0; border: 0; background: none; cursor: zoom-in; transition: transform .15s, filter .15s; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .6)); }
+.ldj-invest__obj::before { content: ''; position: absolute; inset: -12px; } /* alvo de toque maior que o desenho */
+.ldj-invest__obj img { display: block; width: 100%; height: auto; pointer-events: none; }
+@media (hover: hover) { .ldj-invest__obj:hover { transform: scale(1.12); filter: drop-shadow(0 0 6px var(--lk-ambar)) drop-shadow(0 0 14px rgba(255, 181, 71, .6)); } }
+.ldj-invest__obj:focus-visible, html.ld-teclado .ldj-invest__obj:focus { outline: none; transform: scale(1.12); filter: drop-shadow(0 0 6px var(--lk-ambar)) drop-shadow(0 0 14px rgba(255, 181, 71, .6)); }
+.ldj-invest__obj.is-visto::after { content: ''; position: absolute; right: -10px; top: -10px; width: 22px; height: 22px; background: url('../../assets/ui/selo.webp') center / contain no-repeat; }
+
+/* a pista aberta: cartão desenhado no meio da tela */
+.ldj-pista { position: fixed; inset: 0 var(--app-gutter); z-index: 2; display: flex; align-items: center; justify-content: safe center; flex-direction: column; padding: var(--lk-safe); background: rgba(0, 0, 0, .65); overscroll-behavior: none; }
+.ldj-pista__caixa { width: 100%; max-width: 380px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.ldj-pista__caixa img { width: 120px; height: 120px; object-fit: contain; }
+.ldj-pista__caixa b { font: 800 1.3rem var(--lk-letra); text-transform: uppercase; color: var(--lk-ambar); }
+.ldj-pista__caixa p { margin: 0; font: 800 1.1rem/1.4 var(--lk-letra); }
+.ldj-pista__item { font: 800 .9rem var(--lk-letra); color: var(--lk-ciano); text-transform: uppercase; letter-spacing: .08em; }
+
+/* Fase 2: o quadro de pistas — cartões desenhados presos com alfinete */
+.ldj-invest__quadro { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+.ldj-invest__cartao {
+  /* o texto mora dentro da área escura do cartão desenhado (sem a moldura clara) */
+  position: relative; aspect-ratio: 360 / 373; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 14% 13% 11%; cursor: pointer; text-align: center;
+  background: url('../../assets/ui/cartao.webp') center / 100% 100% no-repeat; border: 0; color: var(--lk-papel-letra);
+  transform: rotate(-1deg); transition: transform .12s;
+}
+.ldj-invest__cartao:nth-child(even) { transform: rotate(1.2deg); }
+.ldj-invest__cartao img { height: 46px; width: auto; max-width: 60%; object-fit: contain; flex: none; }
+.ldj-invest__cartao b { font: 800 .9rem/1 var(--lk-letra); text-transform: uppercase; color: var(--lk-ambar); }
+.ldj-invest__cartao small { font: 800 .74rem/1.15 var(--lk-letra); color: #cfe9f2; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.ldj-invest__cartao::after { content: ''; position: absolute; inset: 4px; border: 22px solid transparent; border-image: url('../../assets/ui/selecao.webp') 70 / 22px stretch; opacity: 0; transition: opacity .12s; pointer-events: none; }
+.ldj-invest__cartao.is-sel::after, html.ld-teclado .ldj-invest__cartao:focus::after { opacity: 1; }
+.ldj-invest__cartao.is-sel, html.ld-teclado .ldj-invest__cartao:focus { outline: none; transform: scale(1.04); }
+.ldj-invest__cartao.is-ligado b { color: #ff5a6e; } /* ligado por fio: o nome fica vermelho */
+.ldj-invest__cartao:disabled { cursor: default; }
+/* deduções: bilhetes desenhados com o alfinete e o fio vermelho */
+.ldj-invest__deducoes { width: 100%; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.ldj-invest__deducoes li {
+  padding: 0 6px 0 44px; min-height: 64px; display: flex; align-items: center;
+  border: 16px solid transparent; border-image: url('../../assets/ui/bilhete.webp') 40 40 40 110 fill / 16px 16px 16px 44px stretch;
+  font: 800 1rem/1.3 var(--lk-letra); color: var(--lk-papel-letra);
+}

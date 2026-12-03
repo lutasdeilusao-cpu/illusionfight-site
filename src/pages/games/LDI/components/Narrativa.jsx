@@ -42,14 +42,18 @@ function gritada(texto) {
   return /!\s*$/.test(texto) && (/!!/.test(texto) || (letras.length > 3 && letras === letras.toUpperCase()))
 }
 
-function prepararLinhas(linhas, { veia, habilidades, nome }) {
+// {flag:X} = só pra quem tem a flag X (dedução, escolha feita); {item:X} = só com o item no bolso.
+function prepararLinhas(linhas, { veia, habilidades, nome, flags = {} }) {
   return linhas
     .filter(l => {
-      const m = l.match(/^\{(veia|hab):(\d+)\}/)
+      const m = l.match(/^\{(veia|hab|flag|item):([\w.]+)\}/)
       if (!m) return true
-      return m[1] === 'veia' ? Number(m[2]) === veia : habilidades.includes(Number(m[2]))
+      if (m[1] === 'veia') return Number(m[2]) === veia
+      if (m[1] === 'hab') return habilidades.includes(Number(m[2]))
+      if (m[1] === 'flag') return Boolean(flags[m[2]])
+      return (flags.itens || []).includes(m[2])
     })
-    .map(l => l.replace(/^\{(veia|hab):\d+\}\s*/, '').replaceAll('{nome}', nome || ''))
+    .map(l => l.replace(/^\{(veia|hab|flag|item):[\w.]+\}\s*/, '').replaceAll('{nome}', nome || ''))
 }
 
 // *trecho* → <em>trecho</em>
@@ -67,7 +71,7 @@ export const arteDe = nome => ARTES[`../arte/${nome}.webp`] || null
 const LETRAS_POR_TEMPO = 200
 // No último quadro, a escolha nunca abre antes de FIM_MIN: chegar no fim não quer dizer que terminou de ler.
 const FIM_MIN = 5000
-export default function Narrativa({ cenaId, linhas, veia, habilidades = [], nome, tempo = 5000, pausado = false, onPronto }) {
+export default function Narrativa({ cenaId, linhas, veia, habilidades = [], nome, flags, tempo = 5000, pausado = false, onPronto }) {
   // A lista de habilidades entra pela chave, não pela referência: aprender no
   // meio da cena não pode reiniciar o texto.
   const chaveHabs = habilidades.join(',')
@@ -80,7 +84,7 @@ export default function Narrativa({ cenaId, linhas, veia, habilidades = [], nome
         // trecho longo tem uma 2ª arte no meio do texto (arte/<cena>-<n>b.webp)
         arte2: arteDe(`${cenaId}-${i + 1}b`),
         onoma: ONOMATOPEIAS[`${cenaId}-${i + 1}`] || null,
-        blocos: prepararLinhas(t, { veia, habilidades, nome }).map(lerLinha),
+        blocos: prepararLinhas(t, { veia, habilidades, nome, flags }).map(lerLinha),
       }))
       .filter(q => q.arte || q.blocos.length)
   }, [cenaId, linhas, veia, chaveHabs, nome]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -113,7 +117,7 @@ export default function Narrativa({ cenaId, linhas, veia, habilidades = [], nome
     const inicio = e => { y0 = e.touches[0].clientY }
     const move = e => { if (y0 !== null && Math.abs(e.touches[0].clientY - y0) > 24) soltar() }
     const roda = e => { if (Math.abs(e.deltaY) > 4) soltar() }
-    const tecla = e => { if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'End', 'Home'].includes(e.key)) soltar() }
+    const tecla = e => { if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'End', 'Home'].includes(e.key)) soltar() }
     window.addEventListener('touchstart', inicio, { passive: true })
     window.addEventListener('touchmove', move, { passive: true })
     window.addEventListener('wheel', roda, { passive: true })

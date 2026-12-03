@@ -1,0 +1,91 @@
+/* Kit de interface do Lendas — TUDO É ARTE (assets/ui/, geradas no ChatGPT
+   com fundo transparente, no estilo dos quadros: tinta, retícula, ciano, roxo,
+   âmbar). O CSS só posiciona e anima; borda, moldura e balão vêm da arte em
+   9-slice (border-image), que estica sem deformar os cantos.
+   Peças: quadro (painel), legenda (narração), botao/-foco/-apertado/-escuro,
+   balao-fala/-grito/-pensamento + rabo-fala/-pensamento, bilhete, cartao,
+   barra, ico-botao/-foco, selo, selecao, canto-pagina, seta-esq/-dir.
+   Letra do LDI: Barlow Condensed ExtraBold (OFL). Mundo dark, mobile only. */
+@font-face { font-family: 'Barlow Condensed LDI'; src: url('/fonts/BarlowCondensed-ExtraBold.ttf') format('truetype'); font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Barlow Condensed LDI'; src: url('/fonts/BarlowCondensed-ExtraBoldItalic.ttf') format('truetype'); font-weight: 800; font-style: italic; font-display: swap; }
+
+:root {
+  --lk-tinta: #0a0a10;
+  --lk-papel: #1b1e31; /* "papel" do mundo dark: ardósia escura, nunca creme */
+  --lk-papel-letra: #eef6fb;
+  --lk-calha: #2a2f4a;
+  --lk-ambar: #ffb547;
+  --lk-ciano: #22e3f5;
+  --lk-roxo: #7b2cff;
+  --lk-letra: 'Barlow Condensed LDI', 'Barlow Condensed', var(--font-display);
+  --lk-reticula: radial-gradient(circle, rgba(255, 255, 255, .07) 1px, transparent 1.4px) 0 0 / 5px 5px;
+  --lk-safe: max(10px, env(safe-area-inset-top, 0px)) max(10px, env(safe-area-inset-right, 0px)) max(10px, env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px));
+}
+
+/* QUADRO (painel/modal) */
+.lk-painel {
+  position: relative;
+  padding: 4px 8px;
+  border: 30px solid transparent;
+  border-image: url('../assets/ui/quadro.webp') 70 fill / 30px stretch;
+  background: none;
+  color: var(--lk-papel-letra);
+}
+
+/* BOTÃO = legenda âmbar desenhada; aceso = brilho ciano com riscos; apertado = afundado */
+.lk-botao {
+  position: relative;
+  display: flex; align-items: center; justify-content: center; gap: .55rem;
+  width: 100%; min-height: 54px; padding: 0 8px;
+  border: 16px solid transparent;
+  border-image: url('../assets/ui/botao.webp') 34 fill / 16px stretch;
+  background: none;
+  color: var(--lk-tinta);
+  font: 800 1.12rem/1.1 var(--lk-letra); text-transform: uppercase; letter-spacing: .03em;
+  cursor: pointer;
+  transition: transform .12s cubic-bezier(.3, 1.6, .5, 1);
+}
+.lk-botao img { width: 28px; height: 28px; object-fit: contain; }
+.lk-botao--papel { border-image-source: url('../assets/ui/botao-escuro.webp'); border-image-slice: 30 fill; color: var(--lk-papel-letra); }
+@media (hover: hover) { .lk-botao:hover:not(:disabled) { border-image: url('../assets/ui/botao-foco.webp') 64 fill / 24px / 8px stretch; color: var(--lk-tinta); transform: scale(1.03); } }
+.lk-botao:focus-visible, html.ld-teclado .lk-botao:focus { outline: none !important; border-image: url('../assets/ui/botao-foco.webp') 64 fill / 24px / 8px stretch; color: var(--lk-tinta); transform: scale(1.03); }
+.lk-botao:active:not(:disabled) { border-image: url('../assets/ui/botao-apertado.webp') 34 fill / 16px stretch; transform: translateY(2px); }
+.lk-botao:disabled { border-image-source: url('../assets/ui/botao-escuro.webp'); border-image-slice: 30 fill; color: #7d8496; cursor: not-allowed; opacity: .75; }
+.lk-botao--principal { font-size: 1.3rem; min-height: 60px; }
+
+/* A HISTÓRIA: legenda e balões desenhados (sai o CSS antigo de borda/clip-path) */
+.ld-quadro .ld-bloco p, .ld-escolha__texto { font-family: var(--lk-letra) !important; font-weight: 800 !important; letter-spacing: .01em; }
+.ld-quadro .ld-bloco--narra {
+  padding: 0 4px !important; background: none !important; box-shadow: none !important;
+  border: 14px solid transparent !important; border-image: url('../assets/ui/legenda.webp') 34 fill / 14px stretch !important;
+}
+.ld-quadro .ld-bloco--narra p { font-size: 1.08rem !important; color: var(--lk-tinta) !important; }
+.ld-quadro .ld-bloco--narra em { color: var(--lk-tinta) !important; }
+.ld-quadro .ld-bloco--fala {
+  padding: 0 10px !important; background: none !important; box-shadow: none !important; border-radius: 0 !important; clip-path: none !important;
+  border: 30px solid transparent !important; border-image: url('../assets/ui/balao-fala.webp') 110 fill / 30px stretch !important;
+}
+.ld-quadro .ld-bloco--fala::before {
+  content: '' !important; position: absolute; top: -50px; left: 18%; width: 40px; height: 32px;
+  background: url('../assets/ui/rabo-fala.webp') center / contain no-repeat !important; border: 0 !important; clip-path: none !important;
+  transform: scaleY(-1);
+}
+.ld-quadro .ld-bloco--fala:nth-child(even)::before { left: auto; right: 18%; transform: scale(-1, -1); }
+.ld-quadro .ld-bloco--fala p { font-size: 1.12rem !important; color: var(--lk-tinta) !important; }
+.ld-quadro .ld-bloco--fala.is-grito {
+  padding: 6px 20px !important; filter: none !important;
+  border: 44px solid transparent !important; border-image: url('../assets/ui/balao-grito.webp') 150 fill / 44px stretch !important;
+}
+.ld-quadro .ld-bloco--fala.is-grito::before { display: none !important; }
+.ld-quadro .ld-bloco--pensa {
+  padding: 2px 12px !important; background: none !important; box-shadow: none !important; border-radius: 0 !important;
+  border: 36px solid transparent !important; border-image: url('../assets/ui/balao-pensamento.webp') 130 fill / 36px stretch !important;
+}
+.ld-quadro .ld-bloco--pensa::before {
+  content: '' !important; position: absolute; top: -56px; left: 24%; width: 48px; height: 42px; border: 0 !important; border-radius: 0 !important;
+  background: url('../assets/ui/rabo-pensamento.webp') center / contain no-repeat !important; transform: scaleY(-1);
+}
+.ld-quadro .ld-bloco--pensa::after { display: none !important; }
+.ld-quadro .ld-bloco--pensa p, .ld-quadro .ld-bloco--pensa em { font-size: 1.08rem !important; color: var(--lk-tinta) !important; }
+
+@media (prefers-reduced-motion: reduce) { .lk-botao { transition: none; } }

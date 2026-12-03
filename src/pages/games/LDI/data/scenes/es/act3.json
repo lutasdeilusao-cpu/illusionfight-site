@@ -68,8 +68,6 @@
       {
         "id": "C",
         "label": "Montar un archivo corrupto desde la terminal",
-        "isPuzzle": true,
-        "puzzleType": "terminal",
         "flags_set": [
           "DIA8_PUZZLE"
         ],
@@ -203,8 +201,6 @@
       {
         "id": "C",
         "label": "Decodificar una señal interceptada.",
-        "isPuzzle": true,
-        "puzzleType": "decoder",
         "flags_set": [
           "DIA9_PUZZLE"
         ],
@@ -383,13 +379,10 @@
       {
         "id": "A",
         "label": "Cruzar entre las cámaras",
-        "isPuzzle": true,
-        "puzzleType": "stealth",
         "flags_set": [
           "PUZZLE_TERMINAL_OK"
         ],
-        "next_scene": "3.4_puzzle_ok",
-        "next_falha": "3.4_puzzle_fail"
+        "next_scene": "3.4_puzzle_ok"
       },
       {
         "id": "B",
