@@ -56,7 +56,7 @@ export default function createGanguesStorySlice(set, get) {
           : { ...atual, pontos: atual.pontos.includes(noId) ? atual.pontos : [...atual.pontos, noId] }
         return { storyProgress: { ...state.storyProgress, [territorioId]: prox } }
       })
-      get()._persistStory()
+      get()._persistStory(isChefe)
     },
 
     // Reaproveitamento entre territórios: falar com um informante num bairro

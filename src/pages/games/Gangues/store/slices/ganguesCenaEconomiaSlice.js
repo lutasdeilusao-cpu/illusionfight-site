@@ -8,6 +8,17 @@ import { repMarcosCruzados } from '../../data/ganguesLoadout.js'
 // Debounce dos writes de progresso do modo história: várias ações batem em
 // sequência (marcar POI + grana + rep) e não faz sentido um upsert por campo.
 let storySaveTimer = null
+let storySavePendente = null
+// Página sumindo (fechar aba, trocar de app, bloquear o celular): grava na hora
+// o que estava esperando o debounce, senão a última ação se perde.
+let saidaLigada = false
+const ligarSaida = () => {
+  if (saidaLigada || typeof document === 'undefined') return
+  saidaLigada = true
+  const descarregar = () => { if (storySavePendente) { clearTimeout(storySaveTimer); const f = storySavePendente; storySavePendente = null; f(true) } }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') descarregar() })
+  window.addEventListener('pagehide', descarregar)
+}
 
 export default function createGanguesCenaEconomiaSlice(set, get) {
   return {
@@ -39,13 +50,15 @@ export default function createGanguesCenaEconomiaSlice(set, get) {
     _persistStory: (agora = false) => {
       const saveId = get()._saveId
       if (!saveId) return
+      ligarSaida()
       clearTimeout(storySaveTimer)
-      const gravar = () => {
+      const gravar = (saindo = false) => {
+        storySavePendente = null
         const { gangName, storyProgress, cenaProgresso, grana, rep, campaignClears, eventCharacterIds, inventario, equipamentos } = get()
-        salvarProgressoHistoria(saveId, { gangName, storyProgress, cenaProgresso, grana, rep, campaignClears, eventCharacterIds, inventario, equipamentos })
+        return salvarProgressoHistoria(saveId, { gangName, storyProgress, cenaProgresso, grana, rep, campaignClears, eventCharacterIds, inventario, equipamentos }, saindo)
       }
       if (agora) gravar()
-      else storySaveTimer = setTimeout(gravar, 800)
+      else { storySavePendente = gravar; storySaveTimer = setTimeout(() => gravar(), 800) }
     },
 
     _persistCena: () => get()._persistStory(),
