@@ -33,7 +33,8 @@ export default function createGanguesCenaProgressoSlice(set, get) {
         const atual = state.cenaProgresso[cenaId] || { resolvidos: {}, revelados: {}, boss: false }
         return { cenaProgresso: { ...state.cenaProgresso, [cenaId]: { ...atual, boss: true } } }
       })
-      get()._persistCena()
+      // Chefe vencido é o marco mais importante do save: grava na hora, sem debounce.
+      get()._persistStory(true)
     },
 
     // posicao: { x, y, local? } — `local` guarda em qual prédio/cômodo o jogador
@@ -78,7 +79,7 @@ export default function createGanguesCenaProgressoSlice(set, get) {
         const pontos = Array.from(new Set([...(atual.pontos || []), ...pontoIds]))
         return { storyProgress: { ...state.storyProgress, [territorioId]: { pontos, chefe: true } } }
       })
-      get()._persistStory()
+      get()._persistStory(true)
     },
   }
 }

@@ -1,5 +1,5 @@
 import { getGanguesEquip } from '../data/ganguesEquip.js'
-import { supabase } from '../../../../lib/supabase'
+import { supabase, atualizarSaindo } from '../../../../lib/supabase'
 
 /** Lista os saves (gangues) do usuário logado, mais antigo primeiro (Save 1, Save 2...). */
 export async function listarSaves(userId) {
@@ -52,24 +52,27 @@ export async function carregarProgressoHistoria(saveId) {
   }
 }
 
-/** Salva (update) o progresso do save aberto no momento. */
-export async function salvarProgressoHistoria(saveId, progresso) {
+const corpoDoSave = ({ gangName, storyProgress, cenaProgresso, grana, rep, campaignClears, eventCharacterIds, inventario, equipamentos }) => ({
+  gang_name: gangName || '',
+  story_progress: storyProgress || {},
+  cena_progresso: cenaProgresso || {},
+  grana: grana || 0,
+  rep: rep || 0,
+  campaign_clears: campaignClears || 0,
+  event_character_ids: eventCharacterIds || [],
+  inventario: inventario || {},
+  equipamentos: Array.isArray(equipamentos) ? equipamentos : [],
+  atualizada_em: new Date().toISOString(),
+})
+
+/** Salva (update) o progresso do save aberto no momento.
+ *  `saindo` = a página está fechando: manda síncrono com keepalive. */
+export async function salvarProgressoHistoria(saveId, progresso, saindo = false) {
   if (!saveId) return false
-  const { gangName, storyProgress, cenaProgresso, grana, rep, campaignClears, eventCharacterIds, inventario, equipamentos } = progresso
+  if (saindo) return atualizarSaindo('gangues_saves', saveId, corpoDoSave(progresso))
   const { error } = await supabase
     .from('gangues_saves')
-    .update({
-      gang_name: gangName || '',
-      story_progress: storyProgress || {},
-      cena_progresso: cenaProgresso || {},
-      grana: grana || 0,
-      rep: rep || 0,
-      campaign_clears: campaignClears || 0,
-      event_character_ids: eventCharacterIds || [],
-      inventario: inventario || {},
-      equipamentos: Array.isArray(equipamentos) ? equipamentos : [],
-      atualizada_em: new Date().toISOString(),
-    })
+    .update(corpoDoSave(progresso))
     .eq('id', saveId)
   if (error) { console.error('[GANGUES] Falha ao salvar progresso:', error.message); return false }
   return true
