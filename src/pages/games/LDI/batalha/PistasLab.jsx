@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLanguage } from '../../../../context/LanguageContext'
 import { useReader } from '../../../../context/ReaderContext'
-import { alternarMudo, estaMudo, ligarSom, pararMusica, somApanhou, somBatida, somBloqueio, somGolpe, somNocaute, somSuperSolta, tocarMusica } from './som'
-import { ALERTA, BATIDA, CENTRO_ALVO, criarNotas, DUELOS, faseDaNota, FIM_DA_FAIXA, MEIA_FAIXA, MUSICA, PRIMEIRA_NOTA, TOLERANCIA, VIDA, VOO } from './pistas'
-import arena from '../arte/1.3d-luta-1.webp'
+import { alternarMudo, estaMudo, ligarSom, pararMusica, somApanhou, somBatida, somBloqueio, somGolpe, somNocaute, somPoder, somSuperSolta, tocarMusica } from './som'
+import { ALERTA, BATIDA, CENTRO_ALVO, cargaInimiga, criarNotas, DUELOS, faseDaNota, FIM_DA_FAIXA, MEIA_FAIXA, MUSICA, posicaoDaNota, PRIMEIRA_NOTA, TOLERANCIA, VIDA } from './pistas'
+import arena from './sprites/arena-registro.webp'
+import { Faiscas, Impacto, Lutadores } from './ImpactoPistas'
 import luta from '../assets/ui/icone-luta.webp'
-import atleta from './sprites/protagonista-soco.webp'
-import bot from './sprites/bot-neoguide-soco.webp'
 import botao from './sprites/botao-fliperama.webp'
 import icoSoco from './sprites/nota-soco.webp'
 import icoChute from './sprites/nota-chute.webp'
@@ -19,27 +18,12 @@ const CARGA_MAX = 100
 const DURACAO_PODER = 8 * BATIDA
 const DANO_BASE = 12
 
-const POSICOES = ['0% 0%', '100% 0%', '0% 100%', '100% 100%']
+const CORTE_PODER_MS = 900
+const CHAVE_NIVEL = 'ldi-pistas-nivel'
 
-function quadroSoco(tempo) {
-  if (tempo >= -0.18 && tempo < 0) return 1
-  if (tempo >= 0 && tempo < 0.11) return 2
-  if (tempo >= 0.11 && tempo < 0.25) return 3
-  return 0
-}
-
-function Lutadores({ partida }) {
-  const { tempo, soco, defesas } = partida
-  const nota = defesas.find(n => tempo >= n.hora - 0.18 && tempo < n.hora + 0.25)
-  const quadros = [quadroSoco(tempo - soco), nota ? quadroSoco(tempo - nota.hora) : 0]
-  return (
-    <div className="lp-lutadores" aria-hidden="true">
-      {[atleta, bot].map((imagem, i) => (
-        <div key={imagem} className="lp-sprite" data-quadro={quadros[i]}
-          style={{ backgroundImage: `url("${imagem}")`, backgroundPosition: POSICOES[quadros[i]] }} />
-      ))}
-    </div>
-  )
+function lerNivel() {
+  try { return Math.min(3, Math.max(1, parseInt(localStorage.getItem(CHAVE_NIVEL), 10) || 1)) }
+  catch { return 1 }
 }
 
 function Barra({ texto, vida, total, inimigo }) {
@@ -55,6 +39,8 @@ export default function PistasLab() {
   const { t } = useLanguage()
   const { setReaderMode } = useReader()
   const [nivel, setNivel] = useState(0)
+  const [nivelJogador, setNivelJogador] = useState(lerNivel)
+  const [poder, setPoder] = useState('impulso')
   const [partida, setPartida] = useState(null)
   const [, setQuadro] = useState(0)
   const [mudo, setMudo] = useState(estaMudo)
@@ -71,7 +57,15 @@ export default function PistasLab() {
   function encerrar(jogo, resultado) {
     jogo.resultado = resultado
     pararMusica()
-    if (resultado === 'vitoria') somNocaute()
+    if (resultado === 'vitoria') {
+      somNocaute()
+      if (jogo.indice + 1 === jogo.nivelJogador && jogo.nivelJogador < DUELOS.length) {
+        const novoNivel = jogo.nivelJogador + 1
+        jogo.subiu = novoNivel
+        setNivelJogador(novoNivel)
+        try { localStorage.setItem(CHAVE_NIVEL, String(novoNivel)) } catch { /* armazenamento indisponível */ }
+      }
+    }
     setQuadro(q => q + 1)
   }
 
@@ -84,7 +78,9 @@ export default function PistasLab() {
     const notas = criarNotas(ficha)
     const jogo = {
       audio, avancouEm: inicio, tempoAudio: 0, tempo: 0, batidaAnterior: -1, relogioLocal: null,
-      notas, defesas: notas.filter(n => n.defesa), ficha, vida: VIDA, inimigo: ficha.vida, soco: -Infinity,
+      notas, defesas: notas.filter(n => n.defesa), ficha, indice, nivelJogador, vida: VIDA, inimigo: ficha.vida,
+      ataque: null, danoJogador: -Infinity, danoRobo: -Infinity, cenaPoder: null,
+      poderEscolhido: poder, poderAtivo: null, rajadas: notas.filter(n => n.rajada && (n.id - 100) % 3 === 0),
       acertos: 0, erros: 0, combo: 0, melhor: 0, resultado: null, aviso: null, carga: 0, poderAte: 0,
     }
     estado.current = jogo
@@ -105,10 +101,14 @@ export default function PistasLab() {
     jogo.combo = 0
     jogo.aviso = {
       chave: cedo ? 'cedo' : nota.defesa ? 'apanhou' : 'perdeu_golpe',
-      hora: tempo, pista: nota.pista, fase: 'vermelho',
+      hora: tempo, pista: nota.pista, fase: 'vermelho', id: nota.id,
     }
     if (nota.defesa) {
-      jogo.vida = Math.max(0, jogo.vida - jogo.ficha.dano)
+      const base = jogo.ficha.dano + (nota.rajada ? 4 : 0)
+      const dano = jogo.poderAtivo === 'barreira' && tempo < jogo.poderAte ? Math.ceil(base / 2) : base
+      jogo.vida = Math.max(0, jogo.vida - dano)
+      jogo.danoJogador = tempo
+      Object.assign(jogo.aviso, { efeito: 'dano', dano })
       somApanhou()
     }
   }
@@ -118,7 +118,19 @@ export default function PistasLab() {
     let raf
     function atualizar(agora) {
       if (estado.current !== partida || partida.resultado) return
-      const { audio } = partida
+      const { audio, cenaPoder } = partida
+      if (cenaPoder) {
+        if (agora < cenaPoder.fim) {
+          raf = requestAnimationFrame(atualizar)
+          return
+        }
+        partida.cenaPoder = null
+        partida.avancouEm = agora
+        if (partida.relogioLocal !== null) partida.relogioLocal = agora - partida.tempo * 1000
+        else audio.play().catch(() => {
+          if (estado.current === partida && !partida.resultado) partida.relogioLocal = performance.now() - partida.tempo * 1000
+        })
+      }
       if (partida.relogioLocal === null) {
         const tempo = audio.currentTime / MUSICA.velocidade
         if (tempo > partida.tempoAudio) {
@@ -137,6 +149,11 @@ export default function PistasLab() {
           partida.batidaAnterior = batida
           somBatida(batida)
         }
+      }
+      const rajada = partida.rajadas.find(n => !n.anunciada && partida.tempo >= n.hora - 0.8 && partida.tempo < n.hora)
+      if (rajada) {
+        rajada.anunciada = true
+        somPoder()
       }
       for (const nota of partida.notas) {
         if (nota.resolvida || partida.tempo <= nota.hora + TOLERANCIA) continue
@@ -162,16 +179,20 @@ export default function PistasLab() {
 
   function acionarPoder() {
     const jogo = estado.current
-    if (!jogo || jogo.resultado || jogo.carga < CARGA_MAX) return
+    if (!jogo || jogo.resultado || jogo.cenaPoder || jogo.carga < CARGA_MAX) return
     jogo.carga = 0
-    jogo.poderAte = tempoAtual(jogo) + DURACAO_PODER
+    jogo.tempo = tempoAtual(jogo)
+    jogo.poderAtivo = jogo.poderEscolhido
+    jogo.poderAte = jogo.tempo + DURACAO_PODER
+    jogo.cenaPoder = { fim: performance.now() + CORTE_PODER_MS }
+    jogo.audio.pause()
     somSuperSolta(1)
     setQuadro(q => q + 1)
   }
 
   function tocar(pista) {
     const jogo = estado.current
-    if (!jogo || jogo.resultado) return
+    if (!jogo || jogo.resultado || jogo.cenaPoder) return
     const tempo = tempoAtual(jogo)
     const nota = jogo.notas.find(n => !n.resolvida && n.pista === pista && Math.abs(n.hora - tempo) <= TOLERANCIA)
     if (!nota) {
@@ -191,11 +212,15 @@ export default function PistasLab() {
     const fase = faseDaNota(nota.hora - tempo)
     const poderAtivo = tempo < jogo.poderAte
     if (!poderAtivo) jogo.carga = Math.min(CARGA_MAX, jogo.carga + (fase === 'verde' ? 15 : 10))
-    jogo.aviso = { chave: nota.defesa ? 'defendeu' : nota.tipo === 'chute' ? 'chutou' : 'golpe', hora: tempo, pista, fase }
+    jogo.aviso = { chave: nota.defesa ? 'defendeu' : nota.tipo === 'chute' ? 'chutou' : 'golpe', hora: tempo, pista, fase, id: nota.id, efeito: nota.defesa ? 'defesa' : nota.tipo }
     if (nota.defesa) somBloqueio(true)
     else {
-      if (nota.tipo === 'soco') jogo.soco = tempo + 0.04
-      jogo.inimigo = Math.max(0, jogo.inimigo - DANO_BASE * (poderAtivo ? 2 : 1))
+      const tipo = nota.tipo === 'soco' && jogo.combo % 2 === 0 ? 'cruzado' : nota.tipo
+      const dano = DANO_BASE * (poderAtivo && jogo.poderAtivo === 'impulso' ? 2 : 1)
+      jogo.ataque = { tipo, hora: tempo }
+      jogo.danoRobo = tempo + 0.035
+      jogo.inimigo = Math.max(0, jogo.inimigo - dano)
+      Object.assign(jogo.aviso, { efeito: tipo, dano })
       somGolpe(nota.tipo)
     }
     if (jogo.inimigo === 0) encerrar(jogo, 'vitoria')
@@ -225,6 +250,9 @@ export default function PistasLab() {
   const resultado = partida?.resultado
   const poderAtivo = Boolean(partida && !resultado && partida.tempo < partida.poderAte)
   const carga = poderAtivo ? Math.min(CARGA_MAX, CARGA_MAX * (partida.poderAte - partida.tempo) / DURACAO_PODER) : partida?.carga
+  const cenaPoder = partida?.cenaPoder
+  const cargaRobo = partida ? cargaInimiga(duelo, partida.tempo) : 0
+  const rajadaAtiva = partida?.rajadas.some(n => partida.tempo >= n.hora - 0.8 && partida.tempo <= n.hora + BATIDA + TOLERANCIA)
   const poderPronto = !resultado && carga === CARGA_MAX && !poderAtivo
   return (
     <main className="lp-page" style={{ '--lp-arena': `url("${arena}")` }}>
@@ -250,6 +278,7 @@ export default function PistasLab() {
             ))}
           </div>
           <h2>{adversario}</h2>
+          <p className="lp-nivel-atual">{t('games.ldi.pistas.nivel', { n: nivelJogador })} · {texto(duelo.velocidade)}</p>
           <button type="button" className="lp-primario" onClick={() => iniciar()}>{texto('lutar')}</button>
         </section>
       ) : (
@@ -258,11 +287,23 @@ export default function PistasLab() {
             <Barra texto={texto('voce')} vida={partida.vida} total={VIDA} />
             <Barra texto={adversario} vida={partida.inimigo} total={duelo.vida} inimigo />
           </div>
-          <div data-poder={poderAtivo} className={`lp-ringue${duelo.inimigo === 9 ? ' lp-ringue--treino' : ''}${aviso?.chave === 'apanhou' ? ' lp-ringue--dano' : ''}`}>
+          <div className="lp-rajada" data-rajada={rajadaAtiva}>
+            <span aria-live="polite">{texto(rajadaAtiva ? 'rajada_alerta' : 'carga_rival')}</span>
+            <progress value={cargaRobo} max={100} aria-label={texto('carga_rival')} />
+          </div>
+          <div data-poder={poderAtivo} data-corte={Boolean(cenaPoder)} className={`lp-ringue${duelo.inimigo === 9 ? ' lp-ringue--treino' : ''}${aviso?.chave === 'apanhou' ? ' lp-ringue--dano' : ''}`}>
             <div className="lp-feedback" data-efeito={aviso?.chave}>
-              {aviso ? texto(aviso.chave) : partida.tempo < PRIMEIRA_NOTA - TOLERANCIA ? texto('prepare') : partida.combo > 1 ? `×${partida.combo}` : ''}
+              {aviso ? texto(aviso.chave) : rajadaAtiva ? texto('rajada_alerta') : partida.tempo < PRIMEIRA_NOTA - TOLERANCIA ? texto('prepare') : partida.combo > 1 ? `×${partida.combo}` : ''}
             </div>
             {duelo.inimigo === 9 && <Lutadores partida={partida} />}
+            {aviso?.efeito && <Impacto key={aviso.id} aviso={aviso} />}
+            {aviso?.efeito && partida.combo >= 3 && <b className="lp-combo" key={partida.combo}>×{partida.combo}</b>}
+            {cenaPoder && (
+              <div className="lp-corte-poder" role="status">
+                <strong>{texto(partida.poderAtivo)}</strong>
+                <Faiscas tipo="poder" />
+              </div>
+            )}
             <div className="lp-trilhos" style={{
               '--lp-botao': `url("${botao}")`,
               '--lp-pistas': duelo.pistas,
@@ -270,18 +311,19 @@ export default function PistasLab() {
               '--lp-alvo-altura': `${2 * MEIA_FAIXA}%`,
             }}>
               {duelo.teclas.map((tecla, pista) => {
-                const notas = resultado ? [] : partida.notas.filter(n => n.pista === pista && !n.resolvida && n.hora - partida.tempo <= VOO)
+                const notas = resultado ? [] : partida.notas.filter(n => n.pista === pista && !n.resolvida && n.hora - partida.tempo <= n.voo)
                 const fase = faseDaNota((notas[0]?.hora ?? Infinity) - partida.tempo) || (aviso?.pista === pista ? aviso.fase : undefined)
                 return (
-                  <button type="button" key={tecla} className="lp-pista" aria-label={`${texto('pista')} ${pista + 1} (${tecla})`} disabled={Boolean(resultado)}
+                  <button type="button" key={tecla} className="lp-pista" aria-label={`${texto('pista')} ${pista + 1} (${tecla})`} disabled={Boolean(resultado || cenaPoder)}
                     data-fase={fase}
                     onPointerDown={e => { if (e.button === 0) { e.preventDefault(); tocar(pista) } }}
                     onClick={e => { if (e.detail === 0) tocar(pista) }}>
                     <span className="lp-curso" aria-hidden="true">
                       <span className="lp-alvo" />
+                      {aviso?.pista === pista && aviso.efeito && <Faiscas key={aviso.id} tipo={aviso.efeito} />}
                       {notas.map(n => (
-                        <span key={n.id} className={`lp-nota lp-nota--${n.tipo}${Math.abs(n.hora - partida.tempo) <= TOLERANCIA ? ' lp-nota--valida' : ''}`}
-                          style={{ '--lp-y': `${CENTRO_ALVO * (1 - (n.hora - partida.tempo) / VOO)}%` }}>
+                        <span key={n.id} className={`lp-nota lp-nota--${n.tipo}${n.rajada ? ' lp-nota--rajada' : ''}${Math.abs(n.hora - partida.tempo) <= TOLERANCIA ? ' lp-nota--valida' : ''}`}
+                          style={{ '--lp-y': `${posicaoDaNota(n.hora - partida.tempo, n.voo)}%` }}>
                           <img src={ICONES[n.tipo]} alt="" />
                         </span>
                       ))}
@@ -295,6 +337,7 @@ export default function PistasLab() {
               <section className="lp-resultado" aria-live="polite">
                 <h2>{texto(resultado)}</h2>
                 <p>{partida.acertos} {texto('acertos')} · {partida.erros} {texto('erros')}</p>
+                {partida.subiu && <p className="lp-subiu">{t('games.ldi.pistas.nivel_subiu', { n: partida.subiu })}{partida.subiu === 2 ? ` · ${texto('barreira_liberada')}` : ''}</p>}
                 <p>{texto('melhor_combo')} ×{partida.melhor}</p>
                 {resultado === 'vitoria' && nivel < DUELOS.length - 1 && (
                   <button type="button" className="lp-primario" onClick={() => iniciar(nivel + 1)}>{texto('proximo')}</button>
@@ -305,9 +348,19 @@ export default function PistasLab() {
           </div>
           <div className="lp-poder" data-pronto={poderPronto} data-ativo={poderAtivo}>
             <div className="lp-carga">
-              <span aria-live="polite">{texto(poderAtivo ? 'poder_ativo' : poderPronto ? 'poder_pronto' : 'poder_carga')}</span>
+              <span aria-live="polite">{texto(cenaPoder ? partida.poderAtivo : poderAtivo ? (partida.poderAtivo === 'barreira' ? 'barreira_ativa' : 'poder_ativo') : poderPronto ? 'poder_pronto' : 'poder_carga')}</span>
               <progress value={carga} max={CARGA_MAX} aria-label={texto('poder_carga')} />
             </div>
+            {nivelJogador >= 2 && (
+              <select aria-label={texto('escolher_poder')} value={poder} disabled={Boolean(poderAtivo || resultado)}
+                onChange={e => {
+                  setPoder(e.target.value)
+                  partida.poderEscolhido = e.target.value
+                }}>
+                <option value="impulso">{texto('impulso')}</option>
+                <option value="barreira">{texto('barreira')}</option>
+              </select>
+            )}
             <button type="button" className="lp-secundario lp-acionar" disabled={!poderPronto} onClick={acionarPoder} aria-keyshortcuts="P">
               {texto('poder_acionar')} <kbd aria-hidden="true">P</kbd>
             </button>
