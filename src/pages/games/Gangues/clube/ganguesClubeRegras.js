@@ -48,7 +48,8 @@ export function gerarBandoClube({ enemiesData, ronda = GANGUES_CLUBE_RONDAS_TOTA
     return bag.splice(Math.floor(Math.random() * bag.length), 1)[0]
   }
   const bando = partes.map(pontos => {
-    const molde = enemiesData.find(e => e.id === sortear())
+    const id = sortear()
+    const molde = enemiesData.find(e => e.id === id)
     return molde ? escalarInimigo(molde, pontos) : null
   }).filter(Boolean)
   if (!bando.length) return null
