@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useLanguage } from '../../../../context/LanguageContext'
 import { useReader } from '../../../../context/ReaderContext'
 import { alternarMudo, estaMudo, ligarSom, pararMusica, somApanhou, somBatida, somBloqueio, somGolpe, somNocaute, somPoder, somSuperSolta, tocarMusica } from './som'
-import { ALERTA, BATIDA, CENTRO_ALVO, cargaInimiga, criarNotas, DUELOS, faseDaNota, FIM_DA_FAIXA, MEIA_FAIXA, MUSICA, posicaoDaNota, PRIMEIRA_NOTA, TOLERANCIA, VIDA } from './pistas'
+import { ALERTA, BATIDA, CENTRO_ALVO, cargaInimiga, criarNotas, DUELOS, faseDaNota, FIM_DA_FAIXA, MEIA_FAIXA, MUSICA, notaNoTempo, posicaoDaNota, PRIMEIRA_NOTA, TOLERANCIA, VIDA } from './pistas'
 import arena from './sprites/arena-registro.webp'
 import { Faiscas, Impacto, Lutadores } from './ImpactoPistas'
 import luta from '../assets/ui/icone-luta.webp'
@@ -194,7 +194,7 @@ export default function PistasLab() {
     const jogo = estado.current
     if (!jogo || jogo.resultado || jogo.cenaPoder) return
     const tempo = tempoAtual(jogo)
-    const nota = jogo.notas.find(n => !n.resolvida && n.pista === pista && Math.abs(n.hora - tempo) <= TOLERANCIA)
+    const nota = jogo.notas.find(n => !n.resolvida && n.pista === pista && notaNoTempo(n.hora - tempo))
     if (!nota) {
       const ultimasDaPista = jogo.notas.filter(n => n.pista === pista)
       if (ultimasDaPista.some(n => n.passou && tempo - n.hora <= ALERTA)) return
@@ -293,7 +293,7 @@ export default function PistasLab() {
           </div>
           <div data-poder={poderAtivo} data-corte={Boolean(cenaPoder)} className={`lp-ringue${duelo.inimigo === 9 ? ' lp-ringue--treino' : ''}${aviso?.chave === 'apanhou' ? ' lp-ringue--dano' : ''}`}>
             <div className="lp-feedback" data-efeito={aviso?.chave}>
-              {aviso ? texto(aviso.chave) : rajadaAtiva ? texto('rajada_alerta') : partida.tempo < PRIMEIRA_NOTA - TOLERANCIA ? texto('prepare') : partida.combo > 1 ? `×${partida.combo}` : ''}
+              {aviso ? texto(aviso.chave) : rajadaAtiva ? texto('rajada_alerta') : partida.tempo < PRIMEIRA_NOTA && !notaNoTempo(PRIMEIRA_NOTA - partida.tempo) ? texto('prepare') : partida.combo > 1 ? `×${partida.combo}` : ''}
             </div>
             {duelo.inimigo === 9 && <Lutadores partida={partida} />}
             {aviso?.efeito && <Impacto key={aviso.id} aviso={aviso} />}
@@ -322,7 +322,7 @@ export default function PistasLab() {
                       <span className="lp-alvo" />
                       {aviso?.pista === pista && aviso.efeito && <Faiscas key={aviso.id} tipo={aviso.efeito} />}
                       {notas.map(n => (
-                        <span key={n.id} className={`lp-nota lp-nota--${n.tipo}${n.rajada ? ' lp-nota--rajada' : ''}${Math.abs(n.hora - partida.tempo) <= TOLERANCIA ? ' lp-nota--valida' : ''}`}
+                        <span key={n.id} className={`lp-nota lp-nota--${n.tipo}${n.rajada ? ' lp-nota--rajada' : ''}${notaNoTempo(n.hora - partida.tempo) ? ' lp-nota--valida' : ''}`}
                           style={{ '--lp-y': `${posicaoDaNota(n.hora - partida.tempo, n.voo)}%` }}>
                           <img src={ICONES[n.tipo]} alt="" />
                         </span>
