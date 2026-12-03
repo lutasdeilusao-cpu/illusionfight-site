@@ -28,9 +28,7 @@
         "guest_desc": "Without an account, the journey only lives in this tab: reload or close it and it is gone. With a free account it stays saved and you pick up where you left off.",
         "guest_criar_conta": "Create a free account",
         "status_encerrado": "case closed",
-        "status_arquivado": "case filed",
-        "status_reescrito": "rewritten",
-        "status_remendado": "patched"
+        "status_arquivado": "case filed"
       },
       "jogo": {
         "ato": "Act {n}",
@@ -88,11 +86,7 @@
         "encerrado_titulo": "Case Closed",
         "encerrado_texto": "The red string closed. The Engineer fell with proof in hand, and the Echoes from the depot went home.",
         "arquivado_titulo": "Case Filed",
-        "arquivado_texto": "Not enough proof. The Engineer vanished, the depot turned to clay. A filed case isn't a lost case: it's waiting for someone patient.",
-        "reescrito_titulo": "Rewritten",
-        "reescrito_texto": "You rewrote NULL_ENTITY from the inside and paid with your account. Everyone it erased came back. You never log in again.",
-        "remendado_titulo": "Patch-Up",
-        "remendado_texto": "You beat NULL out there, the normal way. The Engineer patched it and NULL came back smaller. The exploit waits in a shoebox."
+        "arquivado_texto": "Not enough proof. The Engineer vanished, the depot turned to clay. A filed case isn't a lost case: it's waiting for someone patient."
       },
       "veias": {
         "1": {
@@ -1008,80 +1002,6 @@
               "q3": "The door won't open without the card in that panel."
             },
             "fixo": {}
-          },
-          "ferro": {
-            "titulo": "The Bottom of the Junkyard",
-            "intro": "Six panels to the chest. The press won't move: someone has to switch it off.",
-            "venceu": "The page runs clean and the chest opens: the other half of the exploit.",
-            "el": {
-              "cao": "Robot dog",
-              "prensa": "Press",
-              "alavanca": "Lever",
-              "chave": "Corrupted master key",
-              "sucata": "Scrap"
-            },
-            "pego": {
-              "cao": "The robot dog sniffed you out in this panel.",
-              "prensa": "The press shut with you in the middle."
-            },
-            "trava": {
-              "q4": "The gate won't open without the master key in this panel."
-            },
-            "fixo": {
-              "prensa": "The press is too heavy to cut out. Switch it off."
-            }
-          },
-          "yohu": {
-            "titulo": "The Collection Floor",
-            "intro": "A guard who won't leave, a camera bolted to the wall, a drone on patrol. Cut, paste, switch off.",
-            "venceu": "The page runs clean to the Engineer's room.",
-            "el": {
-              "seguranca": "Guard",
-              "alarme": "Fire alarm",
-              "cracha": "Cloned badge",
-              "camera": "Camera",
-              "curto": "Short circuit",
-              "drone": "Drone"
-            },
-            "pego": {
-              "seguranca": "The guard asked for your badge.",
-              "camera": "The camera filmed you walking by.",
-              "drone": "The drone ran its light over you."
-            },
-            "trava": {
-              "q2": "The turnstile won't turn without the badge in this panel."
-            },
-            "fixo": {
-              "seguranca": "You can't cut out a guard. But a fire alarm gets anyone out of their chair.",
-              "camera": "The camera is bolted to the wall. A short circuit kills it."
-            }
-          },
-          "null": {
-            "titulo": "Inside NULL_ENTITY",
-            "intro": "His page is made of eyes. Take the exploit to the core; the code lines blind the rooted eyes.",
-            "venceu": "The core stops beating. Now you rewrite.",
-            "el": {
-              "exploit": "Whole exploit",
-              "olho1": "Red eye",
-              "olho2": "Red eye",
-              "olho3": "Loose eye",
-              "linha_a": "Line of code",
-              "linha_b": "Line of code",
-              "espelho": "Mirror"
-            },
-            "pego": {
-              "olho1": "A red eye saw you.",
-              "olho2": "A red eye saw you.",
-              "olho3": "The loose eye found you.",
-              "espelho": "The mirror showed you to NULL."
-            },
-            "trava": {
-              "q6": "The core only opens with the exploit in this panel."
-            },
-            "fixo": {
-              "olho1": "This eye is NULL's root. A line of code blinds it.",
-              "olho2": "This eye is NULL's root. A line of code blinds it."
-            }
           }
         },
         "rede": {
@@ -1095,16 +1015,6 @@
             "titulo": "The Door Power",
             "intro": "Rotate the tiles until the core power reaches the door.",
             "venceu": "The cable lights up end to end. The lock releases with a click."
-          },
-          "mdi": {
-            "titulo": "The Hole in the MDI",
-            "intro": "Turn the tiles until the power reaches the MDI archive. Kaeda is watching.",
-            "venceu": "The hole opens clean. No alarm."
-          },
-          "cameras": {
-            "titulo": "The Floor Cameras",
-            "intro": "Bring power to the camera panel and they'll start showing an empty hallway.",
-            "venceu": "The cameras go into a loop. The floor is yours."
           }
         },
         "fuga": {
@@ -1119,16 +1029,6 @@
             "titulo": "Walk Without a Trace",
             "intro": "Reach the green exit without ending your turn in the ICE's red sight.",
             "venceu": "You leave the server and the ICE didn't even notice."
-          },
-          "mascate": {
-            "titulo": "The Mascate's Warehouse",
-            "intro": "Three rented ICE. Grab the card (gold) to open the doors and reach the green exit.",
-            "venceu": "You walk out with the old man's backup under your arm."
-          },
-          "cofre": {
-            "titulo": "The Vault Rings",
-            "intro": "Four ICE, three rings. The card is in the middle ring; the terminal, behind the last door.",
-            "venceu": "You reach the Engineer's terminal without lighting a single fan."
           }
         },
         "telhados": {
