@@ -1,6 +1,7 @@
 html:has(.watch-page) {
-  scroll-snap-type: y proximity;
-  scroll-padding-top: 106px;
+  --watch-topo: 106px;
+  scroll-snap-type: y mandatory;
+  scroll-padding-top: var(--watch-topo);
 }
 
 body:has(.watch-page) { overflow-x: clip; }
@@ -9,7 +10,7 @@ body:has(.watch-page) { overflow-x: clip; }
   position: relative;
   isolation: isolate;
   min-height: 75vh;
-  padding: 4.2rem 1rem 3rem;
+  padding: 48px 1rem 3rem;
   background: #080d12;
 }
 
@@ -50,18 +51,23 @@ body:has(.watch-page) { overflow-x: clip; }
 .watch-page__autoplay-luz { width: .55rem; height: .55rem; border-radius: 50%; background: #69808b; }
 .watch-page__autoplay[aria-pressed="true"] .watch-page__autoplay-luz { background: #53e2f6; }
 
-.watch-page__intro { display: contents; }
-.watch-page__controles {
+.watch-page__intro {
   position: sticky;
   z-index: 4;
   top: 48px;
   display: flex;
-  flex-wrap: wrap;
-  gap: .45rem;
-  margin-bottom: .6rem;
-  padding-block: .25rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: .35rem;
+  min-height: 52px;
+  margin-bottom: 6px;
   background: #080d12;
 }
+
+.watch-page__topo { margin: 0; }
+.watch-page__topo h1 { font-size: 1.75rem; }
+.watch-page__topo p { display: none; }
+.watch-page__controles { display: flex; gap: .35rem; }
 
 .watch-page__som[aria-pressed="true"] { border-color: #53e2f6; }
 .watch-page__rolagem { position: relative; }
@@ -82,18 +88,19 @@ body:has(.watch-page) { overflow-x: clip; }
 .watch-feed { display: grid; gap: 1rem; list-style: none; }
 
 .watch-video {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: minmax(200px, 1fr) auto;
+  height: max(400px, calc(100svh - var(--watch-topo) - 10px));
   min-width: 0;
   scroll-snap-align: start;
+  scroll-snap-stop: always;
   border: 1px solid var(--border-subtle);
   background: var(--bg-secondary);
 }
 
 .watch-video__tela {
   position: relative;
-  aspect-ratio: 9 / 16;
-  max-height: max(220px, calc(100svh - 150px));
+  min-height: 0;
   background: #06090c;
 }
 
@@ -147,25 +154,28 @@ body:has(.watch-page) { overflow-x: clip; }
   cursor: pointer;
 }
 .watch-video__acoes :is(a, button):hover { color: var(--text-primary); }
-.watch-page__fim { display: flex; justify-content: center; margin-top: 1.7rem; }
+.watch-page__fim { display: flex; justify-content: center; margin-top: 1.7rem; scroll-snap-align: end; }
+html:has(.watch-page) .footer { scroll-snap-align: start; }
 
 @media (min-width: 900px) {
-  .watch-page { padding: 5rem 2rem 3rem; }
+  html:has(.watch-page) { --watch-topo: 58px; }
+  .watch-page { padding: var(--watch-topo) 2rem 3rem; }
   .watch-page::before {
     background: linear-gradient(90deg, rgb(8 13 18 / .68), rgb(8 13 18 / .57) 50%, rgb(8 13 18 / .42)),
       url('../../../assets/images/banners/watch-palco.webp') center / cover no-repeat;
   }
   .watch-page__layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(300px, calc((100svh - 150px) * .5625), 430px) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) clamp(290px, calc((100svh - 215px) * .5625), 430px) minmax(0, 1fr);
     gap: clamp(1.4rem, 4vw, 4rem);
     max-width: 1150px;
     align-items: start;
   }
-  html:has(.watch-page) { scroll-padding-top: 58px; }
-  .watch-page__intro { display: block; position: sticky; top: 6rem; padding-top: 1rem; }
-  .watch-page__controles { position: static; background: transparent; }
-  .watch-page__topo p { font-size: 1rem; }
+  .watch-page__intro { display: block; top: 6rem; padding-top: 1rem; background: transparent; }
+  .watch-page__topo { margin-bottom: 1.15rem; }
+  .watch-page__topo h1 { font-size: clamp(3rem, 7.5vw, 6rem); }
+  .watch-page__topo p { display: block; font-size: 1rem; }
+  .watch-page__controles { flex-wrap: wrap; }
 }
 
 @media (max-width: 479px) {
