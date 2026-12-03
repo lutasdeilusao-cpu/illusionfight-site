@@ -26,6 +26,61 @@ import cCarimbo from './arte/cartorio-carimbo.webp'
 import cLeitor from './arte/cartorio-leitor.webp'
 import cOculos from './arte/cartorio-oculos.webp'
 
+import ab_sala from './arte/abrigo-sala.webp'
+import ab_corredor from './arte/abrigo-corredor.webp'
+import ab_quarto from './arte/abrigo-quarto.webp'
+import ab_deposito from './arte/abrigo-deposito.webp'
+import ab_pegada from './arte/abrigo-pegada.webp'
+import ab_alfinete from './arte/abrigo-alfinete.webp'
+import ab_pastel from './arte/abrigo-pastel.webp'
+import ab_rastreador from './arte/abrigo-rastreador.webp'
+import ab_caneca from './arte/abrigo-caneca.webp'
+import ab_cigarro from './arte/abrigo-cigarro.webp'
+import ab_fechadura from './arte/abrigo-fechadura.webp'
+import ab_chaveiro from './arte/abrigo-chaveiro.webp'
+import ab_bilhete from './arte/abrigo-bilhete.webp'
+import ab_sobretudo from './arte/abrigo-sobretudo.webp'
+import ab_cabo from './arte/abrigo-cabo.webp'
+import ab_tenis from './arte/abrigo-tenis.webp'
+import le_recepcao from './arte/leste-recepcao.webp'
+import le_corredor from './arte/leste-corredor.webp'
+import le_escritorio from './arte/leste-escritorio.webp'
+import le_seguranca from './arte/leste-seguranca.webp'
+import le_ingresso from './arte/leste-ingresso.webp'
+import le_cartao from './arte/leste-cartao.webp'
+import le_copo from './arte/leste-copo.webp'
+import le_caderno from './arte/leste-caderno.webp'
+import le_lente from './arte/leste-lente.webp'
+import le_envelope from './arte/leste-envelope.webp'
+import le_pendrive from './arte/leste-pendrive.webp'
+import le_foto_aperto from './arte/leste-foto_aperto.webp'
+import le_luva from './arte/leste-luva.webp'
+import le_chave_vermelha from './arte/leste-chave_vermelha.webp'
+import le_pager from './arte/leste-pager.webp'
+import le_caneca_sol from './arte/leste-caneca_sol.webp'
+import de_patio from './arte/deposito-patio.webp'
+import de_galpao from './arte/deposito-galpao.webp'
+import de_servidores from './arte/deposito-servidores.webp'
+import de_pegada_barro from './arte/deposito-pegada_barro.webp'
+import de_cadeado from './arte/deposito-cadeado.webp'
+import de_etiqueta from './arte/deposito-etiqueta.webp'
+import de_botao_sobretudo from './arte/deposito-botao_sobretudo.webp'
+import de_cigarro_pixel from './arte/deposito-cigarro_pixel.webp'
+import de_pe_de_cabra from './arte/deposito-pe_de_cabra.webp'
+import de_lamina from './arte/deposito-lamina.webp'
+import de_prancheta from './arte/deposito-prancheta.webp'
+import de_drone from './arte/deposito-drone.webp'
+import de_cubo from './arte/deposito-cubo.webp'
+import de_foto_metade from './arte/deposito-foto_metade.webp'
+import de_botao_emergencia from './arte/deposito-botao_emergencia.webp'
+import mu_fundo from './arte/mural.webp'
+import mu_polaroid from './arte/mural-polaroid.webp'
+import mu_mapa from './arte/mural-mapa.webp'
+import mu_log from './arte/mural-log.webp'
+import mu_chave from './arte/mural-chave.webp'
+import mu_cracha from './arte/mural-cracha.webp'
+import mu_carretel from './arte/mural-carretel.webp'
+
 export const CASOS = {
   cubo47: {
     fundo: fundoCubo47,
@@ -85,6 +140,184 @@ export const CASOS = {
       { pistas: ['foto_metade', 'oculos'], flag: 'FARO_DELEGADA_SABE' },
     ],
     minimo: 2,
+    erros: 3,
+  },
+  // Ato II do Faro: o abrigo da Kaeda invadido. Vários cômodos ligados por
+  // portas; `chega` = de que lado (0–1) a câmera abre quando você entra.
+  abrigo: {
+    inicio: 'sala',
+    comodos: {
+      sala: {
+        fundo: ab_sala, proporcao: 2, inicio: 0.3,
+        objetos: [
+          { id: 'pegada', arte: ab_pegada, x: 28, y: 76, w: 7 },
+          { id: 'alfinete', arte: ab_alfinete, x: 69, y: 26, w: 4 },
+          { id: 'pastel', arte: ab_pastel, x: 30.5, y: 45.5, w: 3 },
+          { id: 'rastreador', arte: ab_rastreador, x: 49, y: 64, w: 3.2 },
+          { id: 'caneca', arte: ab_caneca, x: 58, y: 53, w: 2.8 },
+        ],
+        portas: [{ para: 'corredor', x: 93, y: 62, chega: 0 }],
+      },
+      corredor: {
+        fundo: ab_corredor, proporcao: 2,
+        objetos: [
+          { id: 'sobretudo', arte: ab_sobretudo, x: 78, y: 38, w: 4 },
+          { id: 'tenis', arte: ab_tenis, x: 62, y: 80, w: 5 },
+        ],
+        portas: [
+          { para: 'sala', x: 9, y: 62, chega: 1 },
+          { para: 'quarto', x: 53, y: 64, chega: 0 },
+          { para: 'deposito', x: 92, y: 60, chega: 0 },
+        ],
+      },
+      quarto: {
+        fundo: ab_quarto, proporcao: 2,
+        objetos: [
+          { id: 'bilhete', arte: ab_bilhete, x: 46, y: 51, w: 4 },
+          { id: 'cigarro', arte: ab_cigarro, x: 86, y: 49, w: 4.5 },
+        ],
+        portas: [{ para: 'corredor', x: 7, y: 62, chega: 0.5 }],
+      },
+      deposito: {
+        fundo: ab_deposito, proporcao: 2,
+        objetos: [
+          { id: 'fechadura', arte: ab_fechadura, x: 92, y: 45, w: 4 },
+          { id: 'chaveiro', arte: ab_chaveiro, x: 47, y: 86, w: 3.5 },
+          { id: 'cabo', arte: ab_cabo, x: 64, y: 62, w: 5 },
+        ],
+        portas: [{ para: 'corredor', x: 9, y: 62, chega: 1 }],
+      },
+    },
+    deducoes: [
+      { pistas: ['rastreador', 'bilhete'], flag: 'FARO_RASTREADOR' },
+      { pistas: ['caneca', 'sobretudo'], flag: 'FARO_VERA' },
+      { pistas: ['fechadura', 'tenis'], flag: 'FARO_SAIDA' },
+      { pistas: ['cabo', 'chaveiro'], flag: 'FARO_COPIA' },
+    ],
+    minimo: 2,
+    erros: 4,
+  },
+  // Ato III do Faro: os escritórios atrás da arquibancada da Arena Leste
+  leste: {
+    inicio: 'recepcao',
+    comodos: {
+      recepcao: {
+        fundo: le_recepcao, proporcao: 2, inicio: 0.2,
+        objetos: [
+          { id: 'ingresso', arte: le_ingresso, x: 40, y: 50, w: 4 },
+          { id: 'cartao', arte: le_cartao, x: 10, y: 78, w: 4 },
+          { id: 'copo', arte: le_copo, x: 63, y: 47, w: 2.4 },
+        ],
+        portas: [{ para: 'corredor', x: 90, y: 58, chega: 0 }],
+      },
+      corredor: {
+        fundo: le_corredor, proporcao: 2,
+        objetos: [
+          { id: 'lente', arte: le_lente, x: 27, y: 82, w: 4 },
+          { id: 'chave_vermelha', arte: le_chave_vermelha, x: 22, y: 48, w: 2.6 },
+          { id: 'pendrive', arte: le_pendrive, x: 34, y: 62, w: 3 },
+        ],
+        portas: [
+          { para: 'recepcao', x: 10, y: 60, chega: 1 },
+          { para: 'escritorio', x: 55, y: 62, chega: 0 },
+          { para: 'seguranca', x: 92, y: 62, chega: 0 },
+        ],
+      },
+      escritorio: {
+        fundo: le_escritorio, proporcao: 2,
+        objetos: [
+          { id: 'envelope', arte: le_envelope, x: 18.5, y: 32, w: 5 },
+          { id: 'caderno', arte: le_caderno, x: 46, y: 57, w: 4 },
+          { id: 'foto_aperto', arte: le_foto_aperto, x: 36, y: 30, w: 3.6 },
+          { id: 'caneca_sol', arte: le_caneca_sol, x: 73, y: 58, w: 3 },
+        ],
+        portas: [{ para: 'corredor', x: 6, y: 58, chega: 0.5 }],
+      },
+      seguranca: {
+        fundo: le_seguranca, proporcao: 2,
+        objetos: [
+          { id: 'luva', arte: le_luva, x: 52, y: 62, w: 5 },
+          { id: 'pager', arte: le_pager, x: 86, y: 60, w: 3.4 },
+        ],
+        portas: [{ para: 'corredor', x: 12, y: 60, chega: 1 }],
+      },
+    },
+    deducoes: [
+      { pistas: ['ingresso', 'luva'], flag: 'FARO_REPROGRAMADA' },
+      { pistas: ['caderno', 'envelope'], flag: 'FARO_PROPINA' },
+      { pistas: ['foto_aperto', 'caneca_sol'], flag: 'FARO_SOL' },
+      { pistas: ['pager', 'pendrive'], flag: 'FARO_DEPOSITO' },
+    ],
+    minimo: 2,
+    erros: 4,
+  },
+  // Ato III do Faro: o Depósito da Coleta, do pátio até o cofre dos servidores
+  deposito: {
+    inicio: 'patio',
+    comodos: {
+      patio: {
+        fundo: de_patio, proporcao: 2, inicio: 0.2,
+        objetos: [
+          { id: 'pegada_barro', arte: de_pegada_barro, x: 40, y: 76, w: 6 },
+          { id: 'cadeado', arte: de_cadeado, x: 6, y: 44, w: 5 },
+          { id: 'botao_sobretudo', arte: de_botao_sobretudo, x: 62, y: 72, w: 2.4 },
+          { id: 'cigarro_pixel', arte: de_cigarro_pixel, x: 24, y: 68, w: 4 },
+        ],
+        portas: [{ para: 'galpao', x: 86, y: 58, chega: 0 }],
+      },
+      galpao: {
+        fundo: de_galpao, proporcao: 1870 / 841,
+        objetos: [
+          { id: 'etiqueta', arte: de_etiqueta, x: 33, y: 36, w: 3.4 },
+          { id: 'pe_de_cabra', arte: de_pe_de_cabra, x: 52, y: 74, w: 5 },
+          { id: 'drone', arte: de_drone, x: 70, y: 80, w: 6 },
+          { id: 'prancheta', arte: de_prancheta, x: 22, y: 58, w: 3.4 },
+        ],
+        portas: [
+          { para: 'patio', x: 7, y: 58, chega: 1 },
+          { para: 'servidores', x: 91, y: 58, chega: 0 },
+        ],
+      },
+      servidores: {
+        fundo: de_servidores, proporcao: 2172 / 724,
+        objetos: [
+          { id: 'lamina', arte: de_lamina, x: 24, y: 46, w: 5 },
+          { id: 'cubo', arte: de_cubo, x: 58, y: 58, w: 3 },
+          { id: 'foto_metade', arte: de_foto_metade, x: 74, y: 62, w: 3 },
+          { id: 'botao_emergencia', arte: de_botao_emergencia, x: 87, y: 52, w: 3 },
+        ],
+        portas: [{ para: 'galpao', x: 4, y: 60, chega: 1 }],
+      },
+    },
+    deducoes: [
+      { pistas: ['cubo', 'etiqueta'], flag: 'FARO_ECOS' },
+      { pistas: ['foto_metade', 'prancheta'], flag: 'FARO_ROSTO' },
+      { pistas: ['pe_de_cabra', 'cadeado'], flag: 'FARO_ARROMBOU' },
+    ],
+    minimo: 2,
+    erros: 4,
+  },
+  // Ato IV do Faro: o mural final. Pra fechar o caso precisa ligar as 4 provas
+  mural: {
+    fundo: mu_fundo,
+    proporcao: 1672 / 941,
+    objetos: [
+          { id: 'polaroid', arte: mu_polaroid, x: 27, y: 9, w: 9 },
+          { id: 'mapa', arte: mu_mapa, x: 40, y: 31, w: 10 },
+          { id: 'log', arte: mu_log, x: 53, y: 8, w: 8 },
+          { id: 'chave', arte: mu_chave, x: 65, y: 30, w: 7 },
+          { id: 'cracha', arte: mu_cracha, x: 80, y: 9, w: 7.5 },
+          { id: 'envelope', arte: le_envelope, x: 26, y: 39, w: 8 },
+          { id: 'cubo', arte: de_cubo, x: 80, y: 37, w: 6.5 },
+          { id: 'carretel', arte: mu_carretel, x: 22, y: 57, w: 5 },
+    ],
+    deducoes: [
+      { pistas: ['polaroid', 'cracha'], flag: 'FARO_PROVA_ROSTO' },
+      { pistas: ['log', 'mapa'], flag: 'FARO_PROVA_ROTA' },
+      { pistas: ['envelope', 'chave'], flag: 'FARO_PROVA_DINHEIRO' },
+      { pistas: ['cubo', 'log'], flag: 'FARO_PROVA_GENTE' },
+    ],
+    minimo: 3,
     erros: 3,
   },
 }

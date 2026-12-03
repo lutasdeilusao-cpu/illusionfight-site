@@ -13,5 +13,7 @@ export const CORES = {
   NULL_ENTITY: '#ff3d3d',
   VENDEDOR: '#c9a26b',
   COMERCIANTE: '#c9a26b',
+  VERA: '#ff7aa8',
+  DENTINHO: '#7fd4ff',
 }
 export const corDe = chave => CORES[chave] || '#9fb3c8'

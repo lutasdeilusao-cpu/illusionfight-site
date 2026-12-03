@@ -17,4 +17,33 @@ export const LOGS = {
       { hora: '06:00', id: 'SIS-01', acao: 'marcada', lugar: 'U-4471' },
     ],
   },
+  // Ato II: a porta do abrigo. Quem entrou com a credencial da Vera às 03:47
+  abrigo: {
+    flags: ['FARO_LEU_PORTA'],
+    linhas: [
+      { hora: '20:05', id: 'KAEDA', acao: 'saiu', lugar: 'ABRIGO' },
+      { hora: '20:40', id: 'DENTINHO', acao: 'entrou', lugar: 'DEPOSITO' },
+      { hora: '22:15', id: 'DENTINHO', acao: 'saiu', lugar: 'DEPOSITO' },
+      { hora: '23:30', id: 'VERA', acao: 'desconectou' },
+      { hora: '03:47', id: 'VERA', acao: 'entrou', lugar: 'ABRIGO', torta: true },
+      { hora: '03:52', id: 'VERA', acao: 'copiou', lugar: 'SERVIDOR', torta: true },
+      { hora: '04:10', id: 'VERA', acao: 'saiu', lugar: 'SAIDA FUNDOS', torta: true },
+      { hora: '05:30', id: 'KAEDA', acao: 'entrou', lugar: 'ABRIGO' },
+    ],
+  },
+  // Ato III: as lutas da Arena Leste. As reprogramadas mandam tudo pro depósito
+  leste: {
+    flags: ['FARO_LEU_LESTE'],
+    linhas: [
+      { hora: '19:00', id: 'ARENA-L', acao: 'luta', lugar: 'STORMBYTE_91' },
+      { hora: '19:30', id: 'ARENA-L', acao: 'luta', lugar: 'GHOSTPULSE' },
+      { hora: '20:14', id: 'GERENTE', acao: 'porta', lugar: 'COFRE' },
+      { hora: '21:00', id: 'U-4471', acao: 'remarcada', lugar: 'LUTA 3', torta: true },
+      { hora: '21:00', id: 'ARENA-L', acao: 'luta', lugar: 'IRONVEIL' },
+      { hora: '22:45', id: 'U-4471', acao: 'remarcada', lugar: 'LUTA 7', torta: true },
+      { hora: '23:10', id: 'GERENTE', acao: 'saiu', lugar: 'ESCRITORIO' },
+      { hora: '03:47', id: 'K-0000', acao: 'enviou', lugar: 'DEPOSITO COLETA', torta: true },
+      { hora: '06:00', id: 'SIS-01', acao: 'marcada', lugar: 'U-4471' },
+    ],
+  },
 }
