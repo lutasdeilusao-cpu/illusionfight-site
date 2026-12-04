@@ -12,12 +12,18 @@ import {
 import { CIDADES, IDS_CIDADES, ITENS, LOCAIS_DAS_ROTAS, ROTAS, SERVICOS } from './world'
 import { linguagem } from './text'
 import MapaSvg from './MapaSvg'
+import { arteJack } from './arte'
 import useEntradaPreview from './useEntradaPreview'
 import useJornada, { SLOT_ACELERADO } from './useJornada'
 import './JackPreview.css'
 
 const TELAS = ['mapa', 'viagem', 'atividades', 'bolsa', 'diario', 'menu']
 const LOJAS = { paje: ['fermentador', 'mochila'], guiche: ['engradado'], porto: ['sobretudo'] }
+
+function IconeRecurso({ moeda }) {
+  const imagem = arteJack(`icone-${moeda}`)
+  return imagem ? <img className="jdb-preview-recurso" src={imagem} alt="" width="20" height="20" /> : null
+}
 
 function duracao(segundos) {
   return `${Math.floor(segundos / 60)}:${String(segundos % 60).padStart(2, '0')}`
@@ -55,6 +61,9 @@ export default function JackPreview() {
   const noite = eNoite(segundos)
   const objetivo = tarefaAtual(estado)
   const acaoLocal = interacaoLocal(estado)
+  const capa = arteJack('abertura')
+  const interior = arteJack(`local-${local}`)
+  const retrato = arteJack({ paje: 'retrato-paje', torre: 'retrato-analista', ilha: 'retrato-kronos' }[local] ?? 'retrato-jack')
   const viajar = id => {
     agir('viajar', id)
     agir('tela', 'mapa')
@@ -140,7 +149,9 @@ export default function JackPreview() {
         )}
         {tela === 'titulo' && (
           <section className="jdb-preview-capa">
-            <MapaSvg estado={novaPartida()} noite nomeLocal={nomeLocal} t={t} selecionar={() => {}} />
+            {capa
+              ? <img className="jdb-preview-capa-arte" src={capa} alt="" />
+              : <MapaSvg estado={novaPartida()} noite nomeLocal={nomeLocal} t={t} selecionar={() => {}} />}
             <div className="jdb-preview-conteudo">
               <p>{t('premissa')}</p>
               <div className="jdb-preview-acoes">
@@ -160,8 +171,8 @@ export default function JackPreview() {
         {ativo && (
           <>
             <div className="jdb-preview-status">
-              <div><strong>{t('cerveja')} {saldo.cerveja}</strong><small>+{taxaDeProducao(estado)} {t('producao')}</small></div>
-              <div><strong>{t('notas')} {saldo.notas}</strong><small>{t('fragmentos')} {saldo.fragmentos} · {t('material')} {saldo.material}</small></div>
+              <div><strong><IconeRecurso moeda="cerveja" />{t('cerveja')} {saldo.cerveja}</strong><small>+{taxaDeProducao(estado)} {t('producao')}</small></div>
+              <div><strong><IconeRecurso moeda="notas" />{t('notas')} {saldo.notas}</strong><small>{t('fragmentos')} {saldo.fragmentos} · {t('material')} {saldo.material}</small></div>
               <div><strong>{t(noite ? 'noite' : 'dia')}</strong><small>{duracao(proximoHorario(segundos))}</small></div>
             </div>
             <nav className="jdb-preview-nav" aria-label={t('mapa')}>
@@ -193,8 +204,11 @@ export default function JackPreview() {
               <button type="button" aria-expanded={mostrarDica} onClick={() => setMostrarDica(valor => !valor)}>{t('botaoDica')}</button>
               {mostrarDica && <p>{dica(objetivo)}</p>}
               <hr />
-              <h2>{nomeLocal(local)}</h2>
-              <p>{descricao(local)}</p>
+              <div className="jdb-preview-retrato">
+                {retrato && <img src={retrato} alt="" width="64" height="64" />}
+                <div><h2>{nomeLocal(local)}</h2><p>{descricao(local)}</p></div>
+              </div>
+              {interior && <img className="jdb-preview-interior" src={interior} alt="" />}
               {acaoLocal && (
                 <button type="button" className="jdb-preview-principal" onClick={() => agir('interagir')}>
                   {nomeObjetivo(acaoLocal, t)}
@@ -280,6 +294,7 @@ export default function JackPreview() {
 
         {tela === 'final' && (
           <section className="jdb-preview-painel jdb-preview-conteudo jdb-preview-final">
+            {arteJack('final') && <img className="jdb-preview-capa-arte" src={arteJack('final')} alt="" />}
             <h2>{t('final')}</h2><p>{t('epilogo')}</p>
             <p>{t('concluidas')}: {Object.values(estado.concluidas).reduce((total, rodadas) => total + rodadas, 0)}</p>
             <p>{t('tempo')}: {duracao(segundos)}</p>

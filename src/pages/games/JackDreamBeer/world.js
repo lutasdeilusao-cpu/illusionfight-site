@@ -2,15 +2,15 @@ export const IDS_CIDADES = ['marelia', 'auranis', 'karnazar']
 
 export const CIDADES = {
   marelia: {
-    pontos: [[78, 255], [191, 187], [303, 256], [309, 119], [430, 186]],
+    pontos: [[79, 278], [166, 166], [300, 274], [308, 148], [432, 146]],
     locais: ['paje', 'onibus', 'boteco', 'oficina', 'estacao'],
   },
   auranis: {
-    pontos: [[100, 241], [246, 158], [403, 222]],
+    pontos: [[112, 241], [254, 162], [457, 216]],
     locais: ['cais', 'guiche', 'torre'],
   },
   karnazar: {
-    pontos: [[85, 245], [207, 149], [335, 248], [439, 142]],
+    pontos: [[118, 251], [194, 91], [372, 247], [429, 102]],
     locais: ['porto', 'observatorio', 'embarcadouro', 'ilha'],
   },
 }

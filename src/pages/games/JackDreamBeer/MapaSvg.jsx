@@ -1,3 +1,4 @@
+import { arteJack } from './arte'
 import { localDisponivel } from './engine'
 import { CIDADES } from './world'
 
@@ -19,20 +20,29 @@ const CENA = {
 export default function MapaSvg({ estado, noite, nomeLocal, t, selecionar }) {
   const cidade = CIDADES[estado.cidade]
   const arte = CENA[estado.cidade]
+  const imagem = arteJack(`${estado.cidade}-${noite ? 'noite' : 'dia'}`) ?? arteJack(`${estado.cidade}-dia`)
+  const sprite = imagem && arteJack('jack-idle')
+  const pontoJack = cidade.pontos[cidade.locais.indexOf(estado.local)]
   const trajeto = cidade.pontos.map(([x, y]) => `${x},${y}`).join(' ')
   return (
-    <svg className="jdb-preview-svg" viewBox="0 0 512 344" aria-label={`${t(estado.cidade)} · ${t(noite ? 'noite' : 'dia')}`}>
-      <rect width="512" height="344" fill={noite ? '#111827' : arte.ceu} />
-      <circle cx="414" cy="64" r="28" fill={noite ? '#d4ddf0' : arte.luz} opacity=".62" />
-      <path d="M0 180L46 132 106 176 169 115 222 161 273 98 330 169 392 130 452 174 512 112V344H0Z" fill={arte.longe} />
-      <path d={arte.linha} fill={arte.perto} />
-      <path d="M0 238L98 228 177 250 256 224 337 248 435 230 512 248V344H0Z" fill={arte.agua} />
-      <path d="M0 307L131 287H242L342 300H512M31 329H174M361 320H458M344 270H476" fill="none" stroke={arte.luz} opacity=".23" strokeWidth="3" />
-      {[108, 132, 193, 254, 275, 339, 418, 440].map((x, i) => (
-        <rect key={x} x={x} y={174 + (i % 3) * 12} width="7" height="13" rx="1" fill={arte.luz} opacity={noite ? '.78' : '.34'} />
-      ))}
-      <polyline points={trajeto} fill="none" stroke="#0d121d" strokeWidth="20" strokeLinejoin="round" />
-      <polyline points={trajeto} fill="none" stroke={arte.luz} strokeWidth="2" strokeDasharray="6 9" opacity=".64" />
+    <svg className="jdb-preview-svg" data-raster={!!imagem} viewBox="0 0 512 344" aria-label={`${t(estado.cidade)} · ${t(noite ? 'noite' : 'dia')}`}>
+      {imagem ? (
+        <image href={imagem} width="512" height="344" preserveAspectRatio="none" />
+      ) : (
+        <>
+          <rect width="512" height="344" fill={noite ? '#111827' : arte.ceu} />
+          <circle cx="414" cy="64" r="28" fill={noite ? '#d4ddf0' : arte.luz} opacity=".62" />
+          <path d="M0 180L46 132 106 176 169 115 222 161 273 98 330 169 392 130 452 174 512 112V344H0Z" fill={arte.longe} />
+          <path d={arte.linha} fill={arte.perto} />
+          <path d="M0 238L98 228 177 250 256 224 337 248 435 230 512 248V344H0Z" fill={arte.agua} />
+          <path d="M0 307L131 287H242L342 300H512M31 329H174M361 320H458M344 270H476" fill="none" stroke={arte.luz} opacity=".23" strokeWidth="3" />
+          {[108, 132, 193, 254, 275, 339, 418, 440].map((x, i) => (
+            <rect key={x} x={x} y={174 + (i % 3) * 12} width="7" height="13" rx="1" fill={arte.luz} opacity={noite ? '.78' : '.34'} />
+          ))}
+          <polyline points={trajeto} fill="none" stroke="#0d121d" strokeWidth="20" strokeLinejoin="round" />
+          <polyline points={trajeto} fill="none" stroke={arte.luz} strokeWidth="2" strokeDasharray="6 9" opacity=".64" />
+        </>
+      )}
       {cidade.locais.map((id, index) => {
         const [x, y] = cidade.pontos[index]
         const bloqueado = !localDisponivel(estado, id)
@@ -42,14 +52,20 @@ export default function MapaSvg({ estado, noite, nomeLocal, t, selecionar }) {
           <g key={id} className="jdb-preview-marcador" transform={`translate(${x} ${y})`}
             onClick={bloqueado ? undefined : () => selecionar(id)} data-bloqueado={bloqueado}
             aria-hidden="true">
-            <circle r="24" fill={iluminar ? '#b7783d' : '#161b2a'} stroke={ativo || iluminar ? '#ffe0a0' : '#8393ab'}
-              strokeWidth={ativo ? 4 : 2} opacity={bloqueado ? '.62' : '1'} />
+            <circle r="28" fill="transparent" />
+            <circle r={imagem ? 15 : 24} fill={iluminar ? '#b7783d' : '#161b2a'}
+              stroke={ativo || iluminar ? '#ffe0a0' : '#8393ab'}
+              strokeWidth={ativo ? 3 : 2} opacity={bloqueado ? '.72' : '.94'} />
             <path d="M-9 6V-5L0-12 9-5V6H3V-1H-3V6Z" fill={ativo ? '#ffe0a0' : '#d2d9e6'} />
-            {ativo && <path d="M-7-34H7L0-25Z" fill="#ffe0a0" />}
-            <text y="45" textAnchor="middle">{nomeLocal(id)}</text>
+            {ativo && <path d="M-7-29H7L0-20Z" fill="#ffe0a0" />}
+            <text y={imagem ? 34 : 45} textAnchor="middle">{nomeLocal(id)}</text>
           </g>
         )
       })}
+      {sprite && pontoJack && (
+        <image className="jdb-preview-sprite" href={sprite}
+          x={pontoJack[0] + 17} y={pontoJack[1] - 34} width="24" height="44" aria-hidden="true" />
+      )}
       <path d="M17 17H42M17 17V37M495 17H470M495 17V37M17 327H42M17 327V307M495 327H470M495 327V307" stroke={arte.luz} opacity=".55" />
     </svg>
   )
