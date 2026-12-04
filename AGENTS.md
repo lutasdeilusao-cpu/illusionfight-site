@@ -39,8 +39,12 @@ No exceptions. Every modification to any game file:
    cd .gh-pages-worktree                       # se não existir: git worktree add .gh-pages-worktree gh-pages
    git fetch origin gh-pages && git reset --hard origin/gh-pages
    cp -r ../dist/. .                           # copia por cima: os assets da versão anterior FICAM (aba aberta com a versão velha ainda pede eles)
+   # 🔴 NÃO SUBIR LIXO (Isaias, 04/12/2026): sem limpeza o gh-pages chegou a 1,19 GB (limite do Pages = 1 GB,
+   # deploy de 10 min). O gh-pages-limpar.py abaixo é obrigatório em todo deploy.
    git add -A
    git status --short | grep '^D'              # não pode ter nada apagado; se tiver: git checkout HEAD -- <arquivo>
+   python3 ../scripts/gh-pages-limpar.py --apagar   # tira de assets/ o lixo de builds velhos que nada usa (mantém as abas dos 3 últimos deploys)
+   git add -A                                  # agora só podem aparecer apagados dentro de assets/
    GRAPHIFY_SKIP_HOOK=1 git commit -m "Deploy vX.Y.Z"
    git push origin HEAD:gh-pages
    ```
