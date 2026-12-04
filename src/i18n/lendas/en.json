@@ -51,6 +51,8 @@
         "vs_grito": "FIGHT!",
         "tempo_quadro": "Panel: {s}s",
         "encontro_grito": "AMBUSH!",
+        "refazer_titulo": "Not yet",
+        "refazer": "You can't move on without solving this. Again, from the top.",
         "encontro_titulo": "Run-in on the way",
         "encontro_ganhou": "You won! Your next fight starts with half energy.",
         "encontro_perdeu": "Barely got away. The story goes on.",
@@ -747,6 +749,7 @@
             "intro": "He left with coffee in hand, sneakers soaked with water from outside and the East Arena badge lanyard. The footprints are all the same: notice what was left on the ground at each exit. Hurry, the water dries.",
             "procure": "The footprints end here. He went in somewhere. Tap whatever could be a way in.",
             "chegou": "End of the footprints.",
+            "perdeu": "If you go on like this, you arrive late: someone ransacks cube 47 first and one proof of the case is gone for good. Or start over.",
             "achou": "The little service door lights up under your hand. This is where he went in.",
             "pista": {
               "cafe": {

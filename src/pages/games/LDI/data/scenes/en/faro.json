@@ -33,7 +33,7 @@
           "tipo": "rastro",
           "id": "beco"
         },
-        "next_falha": "1.faro.2"
+        "next_falha": "1.faro.2b"
       },
       {
         "id": "B",
@@ -46,7 +46,7 @@
           "tipo": "rastro",
           "id": "beco"
         },
-        "next_falha": "1.faro.2"
+        "next_falha": "1.faro.2b"
       }
     ]
   },
@@ -80,6 +80,49 @@
         "id": "B",
         "label": "Touch nothing. Wait for whoever shows up",
         "next_scene": "1.faro.3b"
+      }
+    ]
+  },
+  {
+    "id": "1.faro.2b",
+    "title": "Too Late",
+    "text": [
+      "The water dried before you figured out the way.",
+      "All that's left is asking. You ask the battery-stall guy, the woman at the clothesline, the kid selling pirated skins. Anyone see a soaked guy? Coffee in hand?",
+      "They did. Everyone did. Nobody knows where he went.",
+      "---",
+      "Half an hour later you find the door. Cube 47.",
+      "Open. Wide open. Drawer on the floor, mattress flipped.",
+      "Someone got here before you and knew what they were looking for.",
+      "*Show up late, you get what's left.*",
+      "[SISTEMA] \"YOU LOST THE TRAIL. A clue from cube 47 was taken, and that proof will be missing from the case wall.\"",
+      "---",
+      "The mug that should be on the table isn't. Just a coffee ring on the wood.",
+      "[NEOGUIDE] \"Cube 47 user: status UNKNOWN. I recommend not entering someone else's property.\"",
+      "Recommendation noted.",
+      "*Ignored, too.*"
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Investigate what's left",
+        "jogo": {
+          "tipo": "investigacao",
+          "id": "cubo47"
+        },
+        "next_scene": "1.faro.3",
+        "next_falha": "1.faro.3b",
+        "flags_set": [
+          "FARO_ATRASADO"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Touch nothing. Wait for whoever shows up",
+        "next_scene": "1.faro.3b",
+        "flags_set": [
+          "FARO_ATRASADO"
+        ]
       }
     ]
   },

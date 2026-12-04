@@ -88,7 +88,7 @@ export const CASOS = {
     objetos: [
       { id: 'tenis', arte: tenis, x: 35, y: 74, w: 7 },
       { id: 'quadro', arte: quadro, x: 70, y: 28, w: 6, item: 'foto_rasgada' },
-      { id: 'caneca', arte: caneca, x: 45, y: 34.5, w: 3.4 },
+      { id: 'caneca', arte: caneca, x: 45, y: 34.5, w: 3.4, semFlag: 'FARO_ATRASADO' }, // chegou atrasado: levaram o café
       { id: 'cracha', arte: cracha, x: 78.5, y: 18.5, w: 3.6, item: 'cracha_leste' },
       { id: 'calendario', arte: calendario, x: 79, y: 42, w: 5 },
       { id: 'display', arte: display, x: 31, y: 35.5, w: 4.6 },
@@ -308,7 +308,7 @@ export const CASOS = {
           { id: 'chave', arte: mu_chave, x: 65, y: 30, w: 7 },
           { id: 'cracha', arte: mu_cracha, x: 80, y: 9, w: 7.5 },
           { id: 'envelope', arte: le_envelope, x: 26, y: 39, w: 8 },
-          { id: 'cubo', arte: de_cubo, x: 80, y: 37, w: 6.5 },
+          { id: 'cubo', arte: de_cubo, x: 80, y: 37, w: 6.5, semFlag: 'FARO_ATRASADO' }, // perdeu o rastro: sem a prova do cubo 47
           { id: 'carretel', arte: mu_carretel, x: 22, y: 57, w: 5 },
     ],
     deducoes: [

@@ -63,5 +63,6 @@ export const RASTROS = {
     frio: 3, // erros (trilha errada ou trilha que secou) até o rastro esfriar
     seca: 14, // segundos até as pegadas de um cruzamento secarem
     flags: ['FARO_ACHOU_PORTA'],
+    flagsFalha: ['FARO_ATRASADO'], // perdeu: chega tarde (1.faro.2b), cubo revirado, uma prova a menos no mural
   },
 }

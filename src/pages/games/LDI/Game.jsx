@@ -223,8 +223,14 @@ export default function Game() {
     return () => clearTimeout(timer)
   }, [luta, autoVitoria]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Desafio sem caminho próprio pra quem perde (next_falha ausente ou igual ao
+  // next_scene) é obrigatório: perdeu, recomeça do zero até vencer (Isaias,
+  // 04/12/2026: "se não, não existe motivo para o desafio existir").
+  const [refazer, setRefazer] = useState(0)
+  useEffect(() => { if (!refazer) return; const tm = setTimeout(() => setRefazer(0), 3200); return () => clearTimeout(tm) }, [refazer])
   const fimJogo = res => {
     const ch = jogo
+    if (!res.ok && (!ch.next_falha || ch.next_falha === ch.next_scene)) { setJogo({ ...ch }); setRefazer(n => n + 1); return }
     setJogo(null)
     ganhar(res)
     escolher(ch, !res.ok)
@@ -405,7 +411,15 @@ export default function Game() {
             }} onResultado={fimLuta} />
         </div>
       )}
-      {jogo && JOGOS[jogo.jogo?.tipo] && (() => { const Jogo = JOGOS[jogo.jogo.tipo]; return <Jogo t={t} caso={jogo.jogo.id} onFim={fimJogo} /> })()}
+      {jogo && JOGOS[jogo.jogo?.tipo] && (() => { const Jogo = JOGOS[jogo.jogo.tipo]; return <Jogo key={refazer ? `r${refazer}` : 'j'} t={t} caso={jogo.jogo.id} onFim={fimJogo} /> })()}
+      <AnimatePresence>
+        {refazer > 0 && jogo && (
+          <motion.div key={`refazer${refazer}`} className="ld-aprendeu ld-aprendeu--refazer" initial={{ y: -30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setRefazer(0)}>
+            <small>{t('games.ldi.jogo.refazer_titulo')}</small>
+            <b>{t('games.ldi.jogo.refazer')}</b>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   )
 }

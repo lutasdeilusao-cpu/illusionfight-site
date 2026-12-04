@@ -16,12 +16,24 @@ import setaPorta from '../../assets/ui/porta-seta.webp'
 import Panorama from '../comum/Panorama'
 import { focarPrimeiro, useModoControle } from '../../controle/lendasControle'
 import { somEscolha } from '../../batalha/som'
+import { useLendasStore } from '../../store/useLendasStore'
 import './investigacao.css'
 
 const chave = (a, b) => [a, b].sort().join('+')
 
 export default function Investigacao({ t, caso: casoId, onFim }) {
-  const caso = CASOS[casoId]
+  // objeto com `semFlag` some quando o save tem essa flag (ex.: perdeu o rastro,
+  // chegou atrasado: alguém levou a pista); dedução que usava ele sai junto
+  const flagsSave = useLendasStore(s => s.save?.flags)
+  const caso = useMemo(() => {
+    const base = CASOS[casoId]
+    const fora = new Set()
+    const filtra = objs => objs.filter(o => { const sai = o.semFlag && flagsSave?.[o.semFlag]; if (sai) fora.add(o.id); return !sai })
+    const comodos = base.comodos && Object.fromEntries(Object.entries(base.comodos).map(([k, c]) => [k, { ...c, objetos: filtra(c.objetos) }]))
+    const objetos = base.objetos && filtra(base.objetos)
+    if (!fora.size) return base
+    return { ...base, comodos, objetos, deducoes: base.deducoes.filter(d => !d.pistas.some(p => fora.has(p))) }
+  }, [casoId]) // eslint-disable-line react-hooks/exhaustive-deps
   const comodos = useMemo(() => caso.comodos || { unico: { fundo: caso.fundo, proporcao: caso.proporcao, objetos: caso.objetos, portas: [] } }, [caso])
   const todos = useMemo(() => Object.values(comodos).flatMap(c => c.objetos), [comodos])
   const [onde, setOnde] = useState(caso.inicio || 'unico')

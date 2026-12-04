@@ -51,6 +51,8 @@
         "vs_grito": "¡PELEA!",
         "tempo_quadro": "Viñeta: {s}s",
         "encontro_grito": "¡EMBOSCADA!",
+        "refazer_titulo": "Todavía no",
+        "refazer": "Sin resolver esto no hay cómo seguir. Otra vez, desde el principio.",
         "encontro_titulo": "Encuentro en el camino",
         "encontro_ganhou": "¡Ganaste! Tu próxima pelea empieza con media energía.",
         "encontro_perdeu": "Escapaste por poco. La historia sigue.",
@@ -747,6 +749,7 @@
             "intro": "Salió con café en la mano, zapatillas empapadas de agua de afuera y el cordón del gafete de la Arena Este. Las huellas son todas iguales: fíjate en lo que quedó en el suelo de cada salida. Rápido, el agua se seca.",
             "procure": "Las huellas terminan aquí. Entró por algún lado. Toca lo que pueda ser una entrada.",
             "chegou": "Fin de las huellas.",
+            "perdeu": "Si sigues así, llegas tarde: alguien revuelve el cubo 47 antes y una prueba del caso desaparece para siempre. O empieza de nuevo.",
             "achou": "La puertita de servicio se enciende bajo tu mano. Por aquí entró.",
             "pista": {
               "cafe": {
