@@ -2244,3 +2244,12 @@
   font-size: 0.65rem;
   color: #666;
 }
+
+.jdc-teste-menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  margin: 1.5rem 0;
+}

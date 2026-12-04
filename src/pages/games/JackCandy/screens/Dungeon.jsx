@@ -170,7 +170,7 @@ export default function Dungeon({ dungeonId }) {
         return novo
       })
     }
-    const interval = setInterval(tick, INTERVALO)
+    const interval = setInterval(tick, INTERVALO / store.velocidade)
     return () => { clearInterval(interval); stopRef.current = true }
   }, [])
 
@@ -179,6 +179,7 @@ export default function Dungeon({ dungeonId }) {
     if (fase !== 'combat') return
     if (dungeon?.mecanica === 'fuga') return
     stopRef.current = false
+    let bossTimeout
 
     const tick = () => {
       if (stopRef.current) return
@@ -197,7 +198,9 @@ export default function Dungeon({ dungeonId }) {
           addOnomatopeia('SLY...', 'hit')
           setLog(l => [...l, `🥷 passou sem ser visto. (-1 inimigo)`])
           if (inimigosRef.current <= 0) {
+            stopRef.current = true
             finalizarDungeon(dungeon, 3)
+            irParaVitoriaOuAuto()
           }
           return
         } else {
@@ -230,7 +233,7 @@ export default function Dungeon({ dungeonId }) {
           stopRef.current = true
           setLog(l => [...l, `💥 derrubou! (${atq} vs ${def})`, `✅ todos derrubados!`])
           if (dungeon?.boss) {
-            setTimeout(() => bossBattle(dungeon), 1000)
+            bossTimeout = setTimeout(() => bossBattle(dungeon), 1000 / store.velocidade)
           } else {
             store.setHpAtual(hpRef.current)
             finalizarDungeon(dungeon)
@@ -269,8 +272,12 @@ export default function Dungeon({ dungeonId }) {
       setLog(l => [...l, `❌ errou. (${atq} vs ${def})`, `⚔️ ataque inimigo! (-${dmgFinal} HP)`])
     }
 
-    const interval = setInterval(tick, INTERVALO)
-    return () => { clearInterval(interval); stopRef.current = true }
+    const interval = setInterval(tick, INTERVALO / store.velocidade)
+    return () => {
+      clearInterval(interval)
+      clearTimeout(bossTimeout)
+      stopRef.current = true
+    }
   }, [fase, stealthMode, stealthDetectado])
 
   // Auto-mode: HP recovery on death
@@ -284,7 +291,7 @@ export default function Dungeon({ dungeonId }) {
       } else {
         store.setHpAtual(Math.min(s.hpMax, s.hpAtual + 2))
       }
-    }, 2000)
+    }, 2000 / store.velocidade)
     return () => clearInterval(id)
   }, [store.autoMode.ativo, fase])
 
@@ -381,7 +388,11 @@ export default function Dungeon({ dungeonId }) {
       <div className="jdc-dungeon jdc-dungeon-center">
         <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring' }}>
           <div className="jdc-dungeon-end-icon jdc-dungeon-end-icon--victory">✅</div>
-          <p className="jack-text jack-text--amber jdc-dungeon-end-title">{t('games.jackcandy.dungeon_completo', { nome: dungeon?.nome || 'Dungeon' })}</p>
+          <p className="jack-text jack-text--amber jdc-dungeon-end-title">
+            {dungeonId === 'ilha_privada'
+              ? t('games.jackcandy.sonho_completo')
+              : t('games.jackcandy.dungeon_completo', { nome: dungeon.nome })}
+          </p>
           <p className="jack-text">
             🍺 +{dungeon?.mecanica === 'stealth' && !stealthDetectado ? Math.floor((dungeon?.infinito ? dropCapState : dungeon?.dropCap || 0) * 3) : (dungeon?.infinito ? dropCapState : dungeon?.dropCap || 0)} {t('games.jackcandy.dungeon_cervejas')}
             {dungeon?.dropNotas > 0 ? ` · 💵 ${dungeon?.dropNotas} ${t('games.jackcandy.dungeon_notas')}` : ''}

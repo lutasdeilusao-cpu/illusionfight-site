@@ -42,7 +42,7 @@ export default function Descanso() {
         return novo
       })
     }
-    const interval = setInterval(tick, 400)
+    const interval = setInterval(tick, 400 / store.velocidade)
     return () => { clearInterval(interval); stopRef.current = true }
   }, [])
 

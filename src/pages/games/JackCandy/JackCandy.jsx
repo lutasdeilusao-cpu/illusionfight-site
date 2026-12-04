@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../../../context/AuthContext'
+import { ehAdminReal } from '../../../config/launch'
 import { useReader } from '../../../context/ReaderContext'
 import { useJackStore } from './store/useJackStore'
 import { useLanguage } from '../../../context/LanguageContext'
@@ -26,7 +27,9 @@ import '../../../components/Puzzles/Puzzles.css'
 import './JackCandy.css'
 
 export default function JackCandy() {
-  const { user } = useAuth()
+  const { user, perfil } = useAuth()
+  const podeTestar = ehAdminReal(user?.email, perfil)
+  const [velocidadeTeste, setVelocidadeTeste] = useState(12)
   const { t } = useLanguage()
   const { setReaderMode } = useReader()
   const store = useJackStore()
@@ -46,25 +49,15 @@ export default function JackCandy() {
     store.loadAllSlots(user.id).then(setSlotsData)
   }, [user])
 
-  const handleStart = useCallback(async (slotNum, slotData) => {
-    if (!user) {
-      useJackStore.setState({
-        cervejas: 0, cervejasPorSegundo: 1, cervejasTotais: 0,
-        fragmentos: 0, notas: 0,
-        hpAtual: 20, hpMax: 20, nivel: 1, xp: 0,
-        fase: 'intro', flags: {}, dungeonsCompletas: [],
-        inventario: [], equipado: { arma: null, armadura: null, acessorio: null },
-        tempoJogo: 0, titleDone: false, monologoAtual: null,
-        cidadeAtual: 'marelia', periodo: 'DIA',
-        medidorPrimordial: 0, aliadoAtual: null,
-        casoAtivo: null, pistasColetadas: [], suspeitos: [],
-        locaisVisitados: [], acusacoesErradas: 0, casosResolvidos: [],
-        _userId: null, _slot: 'guest',
-      })
-      setCurrentSlot('guest')
+  const handleStart = useCallback(async (slotNum, slotData, velocidade = 1) => {
+    if (!user || slotNum === 'teste') {
+      const slot = slotNum === 'teste' ? 'teste' : 'guest'
+      useJackStore.getState().iniciarSessao(slot, null, velocidade)
+      setCurrentSlot(slot)
       setLoaded(true)
       return
     }
+    useJackStore.getState().iniciarSessao(slotNum, user.id)
     if (slotData) {
       // Continua save existente
       const state = {
@@ -81,25 +74,12 @@ export default function JackCandy() {
         casoAtivo: slotData.caso_ativo ?? null, pistasColetadas: slotData.pistas_coletadas ?? [],
         suspeitos: slotData.suspeitos ?? [], locaisVisitados: slotData.locais_visitados ?? [],
         acusacoesErradas: slotData.acusacoes_erradas ?? 0, casosResolvidos: slotData.casos_resolvidos ?? [],
-        _userId: user.id, _slot: slotNum,
+        comprou: slotData.comprou ?? [],
       }
       if (state.fase?.startsWith('dungeon_') || state.fase === 'dungeon_select' || state.fase?.startsWith('interior_')) {
         state.fase = 'vila'
       }
       useJackStore.setState(state)
-    } else {
-      // Novo jogo
-      useJackStore.setState({
-        cervejas: 0, cervejasPorSegundo: 1, cervejasTotais: 0, fragmentos: 0, notas: 0,
-        hpAtual: 20, hpMax: 20, nivel: 1, xp: 0,
-        fase: 'intro', flags: {}, dungeonsCompletas: [],
-        inventario: [], equipado: { arma: null, armadura: null, acessorio: null },
-        tempoJogo: 0, titleDone: false, monologoAtual: null,
-        cidadeAtual: 'marelia', periodo: 'DIA', medidorPrimordial: 0, aliadoAtual: null,
-        casoAtivo: null, pistasColetadas: [], suspeitos: [], locaisVisitados: [],
-        acusacoesErradas: 0, casosResolvidos: [],
-        _userId: user.id, _slot: slotNum,
-      })
     }
     setCurrentSlot(slotNum)
     setLoaded(true)
@@ -115,14 +95,15 @@ export default function JackCandy() {
   // Intervals — rodam com slot ativo (logado ou guest)
   useEffect(() => {
     if (!currentSlot) return
+    const velocidade = useJackStore.getState().velocidade
     const t1 = setInterval(() => {
       const s = useJackStore.getState()
-      if (s._slot) s.tick()
+      if (s._slot === currentSlot) s.tick(velocidade)
     }, 1000)
     const t2 = setInterval(() => {
       const s = useJackStore.getState()
-      if (s._slot) s.regenHp()
-    }, 10000)
+      if (s._slot === currentSlot) s.regenHp()
+    }, 10000 / velocidade)
     return () => { clearInterval(t1); clearInterval(t2) }
   }, [currentSlot])
 
@@ -149,6 +130,7 @@ export default function JackCandy() {
     if (store.flags.TIRA_CONFIA && store.flags.ESCURO_VISITADO && !store.flags.ILHA_PRIVADA_LIBERADA) {
       store.setFlag('ILHA_PRIVADA_LIBERADA')
     }
+    if (store.flags.ESCURO_VISITADO && !store.flags.VIRAN_APROVOU) store.setFlag('VIRAN_APROVOU')
   }, [store.dungeonsCompletas, store.flags, store.nivel])
 
   useEffect(() => {
@@ -179,6 +161,18 @@ export default function JackCandy() {
             </div>
           )}
           <MainMenu slotsData={slotsData} onStart={handleStart} onDeleteSlot={handleDeleteSlot} />
+          {podeTestar && (
+            <div className="jdc-teste-menu">
+              <label htmlFor="jack-velocidade">{t('games.jackcandy.teste_velocidade')}</label>
+              <select id="jack-velocidade" className="jack-btn" value={velocidadeTeste}
+                onChange={event => setVelocidadeTeste(Number(event.target.value))}>
+                {[1, 4, 12].map(valor => <option key={valor} value={valor}>{valor}×</option>)}
+              </select>
+              <button className="jack-btn" onClick={() => handleStart('teste', null, velocidadeTeste)}>
+                {t('games.jackcandy.teste_iniciar')}
+              </button>
+            </div>
+          )}
         </div>
       </div>
     )
@@ -202,7 +196,10 @@ export default function JackCandy() {
 
   return (
     <div className="jack-body">
-      <StatusBar />
+      <StatusBar onSairTeste={() => {
+        useJackStore.getState().iniciarSessao(null, null)
+        setCurrentSlot(null)
+      }} />
       <div className="jack-content" style={{ paddingTop: isDungeon ? '4rem' : '6rem' }}>
         {fase === 'intro' && <Intro />}
         {fase === 'vila' && <Vila />}
