@@ -30,10 +30,10 @@ export const RASTROS = {
     proporcao: 2172 / 724,
     inicio: 'p', destino: 'd',
     nos: [
-      { id: 'p', x: 11, y: 46 }, { id: 'j1', x: 26, y: 48 }, { id: 'j2', x: 36, y: 53 }, { id: 'j3', x: 45.5, y: 57 },
-      { id: 'j4', x: 45, y: 34 }, { id: 'j5', x: 58, y: 32 }, { id: 'j6', x: 70, y: 36 }, { id: 'j7', x: 71, y: 60 }, { id: 'd', x: 77, y: 61 },
-      { id: 'b1', x: 48.5, y: 86 }, { id: 'b2', x: 10, y: 84 }, { id: 'b3', x: 57, y: 61 }, { id: 'b4', x: 4.5, y: 14 }, { id: 'b5', x: 55.5, y: 8 },
-      { id: 'b6', x: 37, y: 21 }, { id: 'b7', x: 35, y: 71 }, { id: 'b8', x: 27.5, y: 20 }, { id: 'b9', x: 87, y: 35 },
+      { id: 'p', x: 11, y: 46 }, { id: 'j1', x: 26, y: 48 }, { id: 'j2', x: 37, y: 56 }, { id: 'j3', x: 45.5, y: 57 },
+      { id: 'j4', x: 45, y: 34 }, { id: 'j5', x: 55.5, y: 26 }, { id: 'j6', x: 70, y: 36 }, { id: 'j7', x: 71, y: 63.5 }, { id: 'd', x: 77, y: 61 },
+      { id: 'b1', x: 49.5, y: 84 }, { id: 'b2', x: 5.5, y: 82 }, { id: 'b3', x: 51.5, y: 67 }, { id: 'b4', x: 6.3, y: 22 }, { id: 'b5', x: 60.2, y: 11 },
+      { id: 'b6', x: 37, y: 21 }, { id: 'b7', x: 31.5, y: 69 }, { id: 'b8', x: 28.5, y: 23 }, { id: 'b9', x: 86.5, y: 38 },
     ],
     trilhas: [
       { de: 'p', para: 'j1', certa: true, pista: P('cafe', cafe) },
@@ -56,9 +56,9 @@ export const RASTROS = {
     ],
     entradas: [
       { id: 'servico', x: 80.2, y: 56, w: 3.4, certa: true },
-      { id: 'janela', x: 80.5, y: 83.5, w: 3.5 },
-      { id: 'bueiro', x: 69.5, y: 34, w: 3 },
-      { id: 'aco', x: 88, y: 28, w: 3 },
+      { id: 'janela', x: 79.3, y: 83.7, w: 3.5 },
+      { id: 'bueiro', x: 69.5, y: 35, w: 3 },
+      { id: 'aco', x: 94.3, y: 26, w: 2.6 },
     ],
     frio: 3, // erros (trilha errada ou trilha que secou) até o rastro esfriar
     seca: 14, // segundos até as pegadas de um cruzamento secarem

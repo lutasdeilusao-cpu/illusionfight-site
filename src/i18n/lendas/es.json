@@ -812,14 +812,14 @@
             "entrada": {
               "alcapao": "Trampilla de sótano. Cerrada por fuera, con polvo encima.",
               "escada": "Escalera de incendios. Óxido intacto: nadie subió.",
-              "aco": "Puerta de acero enrollable. Candado viejo, sin marcas de mano.",
+              "aco": "Puerta trasera. Candado viejo, sin marcas de mano.",
               "bueiro": "Tapa de alcantarilla. Demasiado pesada para quien lleva café.",
               "janela": "Ventana del sótano. Telaraña entera."
             },
             "entrada_nome": {
               "alcapao": "Trampilla",
               "escada": "Escalera de incendios",
-              "aco": "Puerta de acero",
+              "aco": "Puerta trasera",
               "bueiro": "Alcantarilla",
               "servico": "Puerta de servicio",
               "janela": "Ventana del sótano"
