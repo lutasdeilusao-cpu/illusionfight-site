@@ -1598,6 +1598,13 @@
         "teclas_teclado": "Espaço/Enter avança · setas escolhem · 1–9 escolha direta · Tab diário · M ou Esc menu · A vitória automática",
         "teclas_controle": "A avança e confirma · B volta · direcional escolhe · Y diário · Start menu · X vitória automática",
         "voltar": "Voltar"
+      },
+      "facil": {
+        "titulo": "Essa tá pesada",
+        "texto": "Você caiu duas vezes nessa luta. Quer tentar no modo facilitado? Notas mais lentas, rival com menos vida e golpe mais fraco. Fica anotado na sua jornada.",
+        "aceitar": "Facilitar a luta",
+        "recusar": "Tentar do jeito normal",
+        "marca": "Usou batalha facilitada"
       }
     }
   }

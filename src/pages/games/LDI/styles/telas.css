@@ -117,3 +117,6 @@ html.ld-teclado .ld-rodape__btn:focus img { filter: drop-shadow(0 0 6px var(--lk
 .ld-fim__titulo.is-golpe { color: var(--lk-ciano, #22e3f5); }
 .ld-fim__titulo.is-queimado, .ld-fim__titulo.is-chiado { color: #b9c7d3; }
 .ld-fim__titulo.is-lenda { color: #7ff0c8; }
+/* batalha facilitada: a oferta (usa a janela da pausa) e a marca no diário e no fim da jornada */
+.ld-facil__texto { margin: 0; text-align: center; font: 800 1.05rem/1.4 var(--lk-letra); color: #cfe0ea; }
+.ld-diario__facil, .ld-fim__facil { margin: 4px 0; font: 800 .85rem var(--lk-letra); letter-spacing: .08em; text-transform: uppercase; color: var(--lk-ambar); }
