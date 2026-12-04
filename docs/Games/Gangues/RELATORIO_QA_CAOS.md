@@ -161,3 +161,31 @@ O bot pegou o recado do Alto no Morro e recrutou a vaga nova (elenco de 7; na lu
 | bot | Diálogo de fuga mudou de texto ("Fugir pra rua") | Aprendido |
 
 Métricas em `bot-gangues/out/metricas_rodada_0303_alto/`.
+
+## Laje (mundo 7, o final) — 04/12/2026 08:22 → 09:46, O Retalho vencido — JOGO ZERADO
+
+Antes de subir, o bot pegou o recado da Laje no Alto e cortou na porrada as 6 linhas do Retalho (uma em cada bairro), então o Retalho veio sem bônus. Jogou no Médio: a Laje não abre no Fácil (design: "sobe pro Médio no mínimo").
+
+| Medida | Valor | Meta |
+|---|---|---|
+| Tempo ativo do bot | ~70 min (linhas ~6 + 51 + 13) | — |
+| Desses, travado | ~20 min (bot não via a sala de costura de dentro da birosca) | — |
+| Tempo de jogo limpo estimado | **~50 min** | 90–150 ⚠️ rápido — e devia ser o MAIS longo |
+| Lutas | ~73 (perdeu 4× a revanche do Fura-Bucho) | — |
+| Nível | 86 → 97 (o Retalho é 100) | ✅ |
+| Topo | fase 1 (A Costura), fase 2 (A Colcha) e o Retalho, todos de primeira | ⚠️ fácil |
+| Clube | perdeu 1 vez (dívida 1.000 → 1.900), depois quitou tudo numa vitória | design ✅ |
+
+**Balanceamento — proposta, não aplicada:** o GDD pede a Laje como o território mais longo e o chefe mais épico do jogo ("três fases de batalha pesada"), mas o bot passou o topo inteiro de primeira em ~3 min. A rua foi a parte dura (Fura-Bucho barrou 4 vezes); da sala de costura pra cima, nada barrou. Sugestão: subir as fases do Retalho (`fase_costura` 340 → ~400, `fase_colcha` 430 → ~520) e o Retalho final, e/ou dar um degrau a mais nas salas 4–6 (Tesoura, Corte Certo, Contador). Cortar as 6 linhas deixou o Retalho sem nenhum bônus — talvez cada linha cortada devesse custar mais.
+
+**Problemas achados:**
+
+| Onde | O que | Feito |
+|---|---|---|
+| jogo | nenhum bug do jogo na Laje | — |
+| bot | Ficava em vai-e-vem entre mapa e modos: escolhia sempre Fácil, e a Laje bloqueia o Fácil (design) | Na Laje escolhe Médio |
+| bot | Decidia o próximo passo dentro da birosca e não via a porta da sala de costura → pulava as 6 salas e farmava pro chefe | De dentro de um interior, pergunta à rua se a porta abre |
+| bot | Tela final "Marélia não se costura" contou como "tela sem saída" | Falso alarme: é o fim do jogo, funciona |
+| caos | "Descanso não curou" com 78 de grana (a cura com caído custa 180) | Falso alarme: faltou grana |
+
+Métricas em `bot-gangues/out/metricas_rodada_0304_laje/`.
