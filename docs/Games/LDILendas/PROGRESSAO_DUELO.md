@@ -6,7 +6,7 @@ A rota alternativa apresenta as nove fichas em sequência. Cada vitória abre o 
 
 | Duelo | ID | Oponente | Pistas | Queda comum | HP | Dano base rival | Música | Padrão |
 |---:|---:|---|---:|---:|---:|---:|---:|---|
-| 1 | 9 | Bot de Treino | 2 | 2,65 s | 84 | 6 | 1 | Ensina uma nota de cada vez, sem rajada. |
+| 1 | 9 | Bot de Treino | 2 | 2,65 s | 60 | 6 | 1 | Ensina uma nota de cada vez, sem rajada. |
 | 2 | 1 | Saco de Pancada | 2 | 2,33 s | 120 | 8 | 1 | Alterna golpes espaçados e defesa, sem rajada. |
 | 3 | 2 | StormByte_91 no beco | 2 | 2,04 s | 144 | 10 | 2 | Introduz rajadas com intervalos largos. |
 | 4 | 3 | Lutadora sem Nome | 3 | 1,87 s | 168 | 12 | 3 | Abre a terceira pista e alterna chutes. |
@@ -85,3 +85,7 @@ A versão fica local para revisão. A QA de campanha com vitória automática de
 ### Verificado nesta entrega
 
 O build passou. No navegador local, conferi a vitória automática, o tutorial por toque com a nota congelada, a vitória sobre StormByte pelo teclado e a derrota para NULL_ENTITY com confirmação por gamepad simulado. A derrota abriu a cena esperada e aplicou a regra de PV do bolso. A revisão ainda deve cobrir a campanha inteira nas cinco Veias, com encontros aleatórios, salvamento e controle físico.
+
+## Ajuste após a revisão do tutorial
+
+O Bot de Treino tem dois trechos de oito batidas e 60 PV. A última nota chega por volta de 21 segundos no relógio da faixa. O duelo termina em nocaute quando um dos lados perde todo o HP ou em tempo esgotado quando todas as notas foram resolvidas. O fim da faixa fica como limite de segurança. A pausa das quatro notas guiadas continua contando apenas o tempo de execução da música.

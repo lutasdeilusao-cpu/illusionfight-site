@@ -47,7 +47,7 @@ const BOTOES = { 2: ['F', 'J'], 3: ['F', 'J', 'K'], 4: ['D', 'F', 'J', 'K'] }
 
 const ETAPAS = [
   {
-    inimigo: 9, musica: 1, pistas: 2, voo: 2.65, vida: 84, dano: 6, rajadas: [],
+    inimigo: 9, musica: 1, pistas: 2, voo: 2.65, compassos: 2, vida: 60, dano: 6, rajadas: [],
     frases: [
       [[0, 0], [2, 1], [4, 0, 'd'], [6, 0]],
       [[0, 1], [2, 0], [4, 1, 'd'], [6, 1, 'c']],
@@ -111,17 +111,17 @@ const ETAPAS = [
   },
 ]
 
-export const DUELOS = ETAPAS.map(({ musica: faixa, ...ficha }) => {
+export const DUELOS = ETAPAS.map(({ musica: faixa, compassos = COMPASSOS, ...ficha }) => {
   const { musica, bpm } = INIMIGOS.find(i => i.id === (faixa ?? ficha.inimigo))
   const batida = 60 / bpm
   const primeira = musica.entrada / musica.velocidade
   const velocidade = ficha.pistas === 2 ? 'lenta' : ficha.pistas === 3 ? 'media' : 'rapida'
-  return { ...ficha, musica, batida, primeira, velocidade, teclas: BOTOES[ficha.pistas], fim: primeira + COMPASSOS * 8 * batida }
+  return { ...ficha, musica, batida, primeira, velocidade, compassos, teclas: BOTOES[ficha.pistas], fim: primeira + compassos * 8 * batida }
 })
 
 export function criarNotas(duelo) {
-  const notas = Array.from({ length: COMPASSOS }, (_, bloco) =>
-    duelo.frases[bloco < 2 ? 0 : 1].map(([batida, pista, tipo], i) => ({
+  const notas = Array.from({ length: duelo.compassos }, (_, bloco) =>
+    duelo.frases[bloco < Math.min(2, duelo.compassos - 1) ? 0 : 1].map(([batida, pista, tipo], i) => ({
       id: bloco * 16 + i,
       batida: bloco * 8 + batida,
       pista,
