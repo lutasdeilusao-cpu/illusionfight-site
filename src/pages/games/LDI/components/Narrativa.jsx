@@ -105,6 +105,8 @@ export default function Narrativa({ cenaId, linhas, veia, habilidades = [], nome
   // sozinho, e a escolha só abre quando ele tocar no botão no fim da página.
   // Toque em botão (menu, rodapé, escolha) não conta: é comando, não leitura.
   const [manual, setManual] = useState(paginaRevelada)
+  // quadro mais alto que a tela: enquanto a câmera ainda tem parada pra fazer, o relógio do quadro não corre
+  const [descendo, setDescendo] = useState(false)
   const pausadoRef = useRef(pausado); pausadoRef.current = pausado
   // Enter/Espaço/A do controle pede o próximo quadro (comando; toque na tela não avança)
   useEffect(() => {
@@ -155,7 +157,7 @@ export default function Narrativa({ cenaId, linhas, veia, habilidades = [], nome
         // Desce em passos: a última linha inteira na tela vira o topo da próxima
         // vista, então quem está lendo nunca perde o fio (e a arte que carregou
         // no meio do caminho só muda o tamanho do passo).
-        if (agora - ultimoAjuste >= 1300) {
+        if (agora - ultimoAjuste >= (ultimoAjuste === -Infinity ? 0 : tempo)) {
           ultimoAjuste = agora
           const recuo = parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom) || 0
           const altura = window.innerHeight - recuo
@@ -170,14 +172,14 @@ export default function Narrativa({ cenaId, linhas, veia, habilidades = [], nome
     }
     quadroAnimacao = requestAnimationFrame(esperarLinha)
     return () => cancelAnimationFrame(quadroAnimacao)
-  }, [aguardandoUltimaLinha, manual, pausado])
+  }, [aguardandoUltimaLinha, manual, pausado, tempo])
 
   // Avisa que a página acabou UMA vez só. Durante a virada da página, esta Narrativa
   // ainda está montada recebendo o texto da cena nova; sem a trava, ela avisava de novo
   // e a escolha da página nova abria antes de qualquer quadro.
   useEffect(() => {
     if (acabou) { if (!avisou.current) { avisou.current = true; onPronto?.() } return }
-    if (manual || pausado || aguardandoUltimaLinha) return
+    if (manual || pausado || aguardandoUltimaLinha || descendo) return
     const terminaEm = performance.now() + tempo
     let timer
     const contar = () => {
@@ -200,7 +202,7 @@ export default function Narrativa({ cenaId, linhas, veia, habilidades = [], nome
       clearTimeout(timer)
       onContagem?.(null)
     }
-  }, [vistos, acabou, tempo, noFim, onPronto, onContagem, manual, pausado, aguardandoUltimaLinha, temUltimaLinha])
+  }, [vistos, acabou, tempo, noFim, onPronto, onContagem, manual, pausado, aguardandoUltimaLinha, temUltimaLinha, descendo])
 
   // Câmera que acompanha a leitura. Quadro novo entra com a última fala do
   // quadro anterior ainda à vista no alto (âncora pra não se perder). Quadro mais
@@ -221,20 +223,26 @@ export default function Narrativa({ cenaId, linhas, veia, habilidades = [], nome
       const ancoraAlta = ancora && topoDoc(q) - topoDoc(ancora) > altura * 0.45
       rolarPara(ancoraAlta ? topoDoc(q) - altura * 0.2 : alvo)
     }
-    if (temUltimaLinha) return
+    if (temUltimaLinha) { setDescendo(false); return }
+    // Cada parada da câmera fica na tela o tempo inteiro do quadro; só depois da
+    // última parada o relógio do quadro corre e o próximo quadro entra.
+    setDescendo(true)
     const passos = []
+    const cabe = () => q.getBoundingClientRect().bottom <= altura - 8
     const passo = () => {
+      if (cabe()) { setDescendo(false); return }
       const fundo = q.getBoundingClientRect().bottom
-      if (fundo <= altura - 8) return
       const linhas = [...q.querySelectorAll('.ld-bloco')]
       // a próxima linha a ficar no topo é a última que ainda está inteira na tela
       const ultimaInteira = linhas.filter(l => l.getBoundingClientRect().bottom <= altura).pop()
       const desce = ultimaInteira ? Math.max(80, ultimaInteira.getBoundingClientRect().top - 12) : altura * 0.7
       window.scrollBy({ top: Math.min(desce, fundo - altura + 24), behavior: 'smooth' })
-      passos.push(setTimeout(passo, Math.max(1400, tempo * 0.35)))
+      // assentou a rolagem: se foi a última parada, o relógio do quadro já conta o tempo dela
+      passos.push(setTimeout(() => { if (cabe()) setDescendo(false); else passos.push(setTimeout(passo, Math.max(0, tempo - 700))) }, 700))
     }
-    passos.push(setTimeout(passo, Math.max(1400, tempo * 0.4)))
-    return () => passos.forEach(clearTimeout)
+    // espera o quadro assentar (arte carregando) antes de medir
+    passos.push(setTimeout(() => { if (cabe()) setDescendo(false); else passos.push(setTimeout(passo, Math.max(0, tempo - 700))) }, 700))
+    return () => { passos.forEach(clearTimeout); setDescendo(false) }
   }, [vistos, pausado, manual, tempo, temUltimaLinha])
 
   return (
