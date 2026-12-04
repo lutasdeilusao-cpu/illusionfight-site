@@ -76,6 +76,31 @@ Métricas arquivadas em `bot-gangues/out/metricas_rodada_0303_xp_novo/`.
 
 Métricas arquivadas em `bot-gangues/out/metricas_rodada_0303_r3_completa/`.
 
-## Vila (mundo 4) — próximo
+## Vila (mundo 4) — 03/12/2026 19:20 → 22:15, Ferrugem vencido
 
-Preparado: o bot conhece a Vila (ordem dos andares, níveis, escolhas, descanso, loja, ferreiro); a **Rinha da Laje** abre desde a chegada (mesmo problema que travou a Baixada). Teste continuando do save pós-Baixada (`CONTINUAR=1 MUNDOS=vila`).
+Continuando do save pós-Baixada (tropa de 5: o jogo exigiu o recrutamento na entrada).
+
+| Medida | Valor | Meta |
+|---|---|---|
+| Tempo até o Ferrugem (2ª tentativa) | 144 min | 90–150 ✅ |
+| Desses, tempo perdido com o bot preso | ~35 min (lutas "empacadas" de 5 min e a janela "Reputação 300 → Pegar") | — |
+| Tempo de jogo limpo estimado | **~110 min** | 90–150 ✅ |
+| Lutas | 107 (20 derrotas) | — |
+| Nível | 45 → 59 | Ferrugem 59 ✅ |
+| Rinha da Laje | 74 lutas, ~7 por nível | ~10–12 ✅ (um pouco mais rápida) |
+| Clube | dívida chegou a 9.400 (2 ajeites) e uma vitória quitou tudo | design ✅ |
+
+O bot subiu todos os andares (guarita → portaria → varal → cadeado → andar 1, 2 → trinco → andar 4, 6 → bloco inteiro → goteira → chave mestra → caixa d'água → Ferrugem) sem travar em escada nem elevador.
+
+**Balanceamento:** dentro da meta, nenhum ajuste.
+
+**Problemas achados (nenhum do jogo publicado):**
+
+| Onde | O que | Feito |
+|---|---|---|
+| LDI Controller (outra sessão, não publicado) | O botão flutuante "📱 Celular como controle" cobre o "Segue na quebrada" do resultado da luta: dá pra ficar preso na tela de vitória | Escondido só no bot; **corrigir no componente antes de publicar** |
+| bot | Não sabia apertar "Pegar" no prêmio de reputação | Ensinado |
+| bot | Acusava "descanso não curou" quando só havia grana pro Descansar comum (que cura quem está de pé, não o caído) | Agora mede a vida somada da tropa |
+| bot | O resumo de métricas só conhecia 3 mundos | Conhece os 7 |
+
+Métricas arquivadas em `bot-gangues/out/metricas_rodada_0303_vila/`.

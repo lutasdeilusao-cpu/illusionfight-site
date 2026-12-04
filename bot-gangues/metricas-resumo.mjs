@@ -4,7 +4,7 @@ import { fileURLToPath } from 'url'
 import fs from 'node:fs'
 import path from 'node:path'
 const OUT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), 'out')
-const MUNDOS = ['pista', 'feira', 'baixada']
+const MUNDOS = ['pista', 'feira', 'baixada', 'vila', 'morro', 'alto', 'laje']
 const min = s => (s / 60).toFixed(1)
 const md = (cab, linhas) => [`| ${cab.join(' | ')} |`, `|${cab.map(() => '---').join('|')}|`, ...linhas.map(l => `| ${l.join(' | ')} |`)].join('\n')
 const media = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0
