@@ -56,6 +56,14 @@ const MUNDOS = {
   // Vila (data/cenas/vila/*.js, território 4): prédio vertical. Térreo livre; o Bloco A
   // abre batendo o Cadeado e cada andar abre batendo quem segura o patamar (subida pela
   // escada; o elevador é atalho opcional). Chefe Ferrugem na cobertura (10º andar).
+  morro: {
+    label: /morro/i, tunel: '__sem_tunel', tunelAberto: '__nunca', fimLojas: '__nunca', inicio: 'escadaria',
+    descanso: 'birosca_morro', descanso2: 'birosca_morro', posMuro: '__nunca', agiota: 'fiado_da_zefa',
+    lojaAntes: 'venda', lojaDepois: 'venda', ferreiro: 'serralheria_morro',
+    ORDEM: ['escadaria','cupim','morador','laje_nova','posto_rojao','segunda_mae','creche','escadaria_inteira','ultima_escada','conta_do_morro','__chefe'],
+    NIVEL: { escadaria: 60, cupim: 61, laje_nova: 63, posto_rojao: 65, segunda_mae: 66, escadaria_inteira: 68, ultima_escada: 69, conta_do_morro: 70, __chefe: 72 },
+    REP: {}, FARM: ['rinha_morro','laje_nova','escadaria'],
+  },
   vila: {
     label: /vila/i, tunel: '__sem_tunel', tunelAberto: '__nunca', fimLojas: '__nunca', inicio: 'guarita',
     descanso: 'birosca_vila', descanso2: 'dona_neide_descanso', posMuro: '__nunca', agiota: 'aluguel_vencido',
@@ -68,8 +76,8 @@ const MUNDOS = {
 }
 const CFG = MUNDOS[MUNDO]
 // Nome do mundo e do chefe pro relatório e pros marcos (antes o relatório dizia sempre Pista/Carvão).
-const NOME_MUNDO = { pista: 'Pista', feira: 'Feira', baixada: 'Baixada', vila: 'Vila' }[MUNDO] || MUNDO
-const CHEFE = { pista: 'Carvão', feira: 'Cobrador', baixada: 'Fura-Bucho', vila: 'Ferrugem' }[MUNDO] || 'do mundo'
+const NOME_MUNDO = { pista: 'Pista', feira: 'Feira', baixada: 'Baixada', vila: 'Vila', morro: 'Morro' }[MUNDO] || MUNDO
+const CHEFE = { pista: 'Carvão', feira: 'Cobrador', baixada: 'Fura-Bucho', vila: 'Ferrugem', morro: 'A Fera' }[MUNDO] || 'do mundo'
 const hora = () => new Date().toISOString().slice(11, 19)
 const note = (m) => { const l = `[${hora()}] ${m}`; console.log(l); log.push(l) }
 const marco = (m) => { marcos.push({ t: Math.round((Date.now() - T0) / 1000), m, v: typeof tempoVideo === 'function' ? tempoVideo() : '' }); note('★ ' + m); try { fs.writeFileSync(OUT + '/CAPITULOS.txt', marcos.map(x => `${x.v} ${x.m}`).join('\n')) } catch {} }
@@ -283,9 +291,13 @@ const ESCOLHA = {
   // Vila
   birosca_vila: [[/Recuperar com o caído/i, /Descansar/i], /Só quer|informa/i], dona_neide_descanso: [[/Recuperar com o caído/i, /Descansar/i], /Só quer|informa/i],
   aluguel_vencido: [/paga/i], dona_neide: [/pega/i], informante_morro: [/recebe|recado/i], vizinho: [/ouve|escut/i],
+  aval_morro_pista: [/paga/i], aval_morro_feira: [/entrega/i], aval_morro_baixada: [/entrega/i],
+  morador: [/ouve/i], creche: [/ouve/i], informante_alto: [/recebe/i], birosca_morro: [[/Recuperar com o caído/i, /Descansar/i], /Só quer|informa/i],
 }
 const FALTA_ITEM = { radio: [15, 3, 'balanca'] }
 async function tratarModal() {
+  // Janela por cima do relatório (subiu de nível, prêmio de reputação): fecha antes, senão o clique no relatório bate nela.
+  if (await vis('.gang-progression-prompt__confirm')) { await click('.gang-progression-prompt__confirm'); return 'levelup' }
   if (await vis('.gang-dados-rodada__ok')) { await click('.gang-dados-rodada__ok'); return 'combate' }
   // Rinha: a luta segue sozinha no automático; de 10 em 10 s confere o nível e, batida a meta, sai pelo "Sair da rinha".
   if (rinhaMeta && /^rinha/.test(objetivo || '')) {
@@ -306,7 +318,6 @@ async function tratarModal() {
   if (await vis('.gang-tip-overlay')) { if (!(await click('.gang-tip-overlay .gang-dlg-skip'))) await click('.gang-tip-next'); return 'tutorial' }
   if (await vis('.gang-dlg-skip')) { await click('.gang-dlg-skip'); return 'dialogo' }
   if (await vis('.gang-multidao-prompt-btn')) { await click(MULTIDAO ? '.gang-multidao-prompt-btn--sim' : '.gang-multidao-prompt-btn:not(.gang-multidao-prompt-btn--sim)'); if (MULTIDAO) marco('briga em multidão: aceitou'); return 'multidao' }
-  if (await vis('.gang-progression-prompt__confirm')) { await click('.gang-progression-prompt__confirm'); return 'levelup' }
   if (await vis('.gang-report-primary')) {
     const s = await estado().catch(() => null)
     if (s?.boss) return 'fim'
@@ -671,7 +682,7 @@ async function irAte(alvoId) {
     await andarCaminho(r.moves.slice(0, 40))
     await sleep(60)
     const pos = await page.evaluate(() => window.__botPos())
-    if (pos && ultimaPos && pos.x === ultimaPos.x && pos.y === ultimaPos.y) { if (++semProgresso > 15) { await shot('preso_' + alvoId); return { erro: 'preso andando até ' + alvoId } } } else semProgresso = 0
+    if (pos && ultimaPos && pos.x === ultimaPos.x && pos.y === ultimaPos.y) { if (++semProgresso === 8) { for (const k of ['ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowUp']) { await page.keyboard.down(k); await sleep(450); await page.keyboard.up(k); const p2 = await page.evaluate(() => window.__botPos()); if (p2 && (p2.x !== pos.x || p2.y !== pos.y)) { note(`desgrudou com ${k} (${pos.x},${pos.y} → ${p2.x},${p2.y}) indo até ${alvoId}`); semProgresso = 0; break } } if (semProgresso) await bug('preso', `boneco não anda pra lado nenhum em ${pos.x},${pos.y} (indo até ${alvoId})`) } if (semProgresso > 15) { await shot('preso_' + alvoId); return { erro: 'preso andando até ' + alvoId } } } else semProgresso = 0
     ultimaPos = pos
   }
   return { erro: 'desistiu de ' + alvoId }

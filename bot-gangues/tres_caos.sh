@@ -9,6 +9,11 @@ OUT=bot-gangues/out; R=$OUT/QA_CAOS.md; SLOT="${SLOT:-Bonde Caos}"; CAOS="${CAOS
 mkdir -p $OUT/metricas_antigas; mv -n $OUT/metricas_*.jsonl $OUT/metricas_antigas/ 2>/dev/null
 [ -z "$CONTINUAR" ] && echo "# QA de caos — 3 mundos do zero — $SLOT, CAOS=$CAOS ($(date '+%d/%m %H:%M'))" > $R
 for M in ${MUNDOS:-pista feira baixada vila}; do
+  # Morro: os portões da escadaria pedem o aval dos bairros de baixo (recado na Vila + pedágio/válvulas/poções).
+  if [ "$M" = morro ]; then for P in vila:informante_morro pista:aval_morro_pista feira:aval_morro_feira baixada:aval_morro_baixada; do
+    SLOT="$SLOT" MUNDO=${P%%:*} SO=${P#*:} HEADLESS=1 ESPERA=500 node bot-gangues/bot.mjs >> $OUT/caos_morro_avais.txt 2>&1
+    echo "- morro: aval ${P#*:} → $(grep -o "SO ${P#*:}: .*" $OUT/caos_morro_avais.txt | tail -1)" >> $R
+  done; fi
   for t in 1 2 3; do
     ini=$(date +%s)
     CAOS=$CAOS SLOT="$SLOT" MUNDO=$M HEADLESS=1 ESPERA=500 FIM=1000 LIMITE=28800000 node bot-gangues/bot.mjs > $OUT/caos_$M.txt 2>&1

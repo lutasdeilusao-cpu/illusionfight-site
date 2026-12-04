@@ -35,7 +35,7 @@ function fixo(id, pontos, enemy, extra) {
 export const POIS_MORRO = [
   // ══ A SUBIDA (portao.precisa) ═══════════════════════════════════════
   treta('escadaria', 60, MORRO_POOL_ESCADA, 0.3, { visivel: true, enemy: 1313, revela: ['cupim'] }),
-  fixo('cupim', 61, 1313, { revela: ['laje_nova', 'rinha_morro'] }),
+  fixo('cupim', 61, 1313, { revela: ['laje_nova'] }),
   treta('laje_nova', 63, MORRO_POOL_MEIO, 0.4, { enemy: 1214, revela: ['posto_rojao'] }),
   fixo('posto_rojao', 65, 1409, { revela: ['segunda_mae'] }),
   fixo('segunda_mae', 66, 1459, { recompensa: { rep: 7, item: 41, qtd: 2 }, revela: ['escadaria_inteira'] }),
@@ -58,7 +58,9 @@ export const POIS_MORRO = [
     escolhas: [{ id: 'ouvir' }],
   },
   {
+    // Aberta desde a chegada: quem vem da Vila abaixo da escadaria tem onde subir.
     id: 'rinha_morro',
+    visivel: true,
     tipo: 'treta',
     opcional: true,
     repetivel: true,
