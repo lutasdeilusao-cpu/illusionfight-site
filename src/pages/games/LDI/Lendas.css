@@ -256,3 +256,8 @@ html.ld-teclado .ld-escolha:focus, html.ld-teclado .ld-decisao__ok:focus, html.l
     filter: blur(22px) brightness(.38) saturate(1.2);
   }
 }
+
+/* Luta (duelo de pistas) por cima da história: tela cheia, nada da página atrás,
+   o duelo centralizado no meio da tela. */
+.ld-luta { position: fixed; inset: 0 var(--app-gutter); z-index: 40; overflow-y: auto; overscroll-behavior: none;
+  background: var(--if-panel-flat); display: flex; flex-direction: column; justify-content: safe center; }

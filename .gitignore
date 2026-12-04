@@ -59,3 +59,5 @@ bot-gangues/out/
 
 # saída do QA de caos do Lendas (prints e relatórios)
 qa-caos/
+gameplay-lendas/
+.claude/settings.local.json
