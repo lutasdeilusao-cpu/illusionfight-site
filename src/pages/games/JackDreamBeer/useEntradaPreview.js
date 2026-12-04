@@ -13,7 +13,8 @@ export default function useEntradaPreview(container) {
       lista[indice < 0 ? 0 : (indice + passo + lista.length) % lista.length].focus()
     }
     const teclado = evento => {
-      if (!container.current?.contains(document.activeElement) || evento.altKey || evento.ctrlKey || evento.metaKey) return
+      const focoDaPagina = document.activeElement === document.body || container.current?.contains(document.activeElement)
+      if (!focoDaPagina || evento.altKey || evento.ctrlKey || evento.metaKey) return
       if (evento.key === 'Escape') {
         const voltar = container.current?.querySelector('[data-jdb-voltar]')
         if (voltar) {
