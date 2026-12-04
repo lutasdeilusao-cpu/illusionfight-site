@@ -3,6 +3,7 @@ import { CIDADES, ITENS, ROTAS, SERVICOS } from './world.js'
 const DIA = 180
 const CICLO = 300
 const MAX_AUSENCIA = 8 * 60 * 60
+export const PRIMEIRA_CERVEJA = 2
 export const VELOCIDADES = [1, 4, 12, 30]
 
 export function novaPartida() {
@@ -62,6 +63,8 @@ export function destinoLiberado(estado, cidade) {
 
 export function localDisponivel(estado, local) {
   if (local === 'onibus') return !!estado.flags.bengala
+  if (local === 'boteco') return !!estado.concluidas.onibus
+  if (local === 'oficina') return !!estado.flags.visitouCais
   if (local === 'estacao') return !!estado.flags.caisAberto
   if (['guiche', 'torre'].includes(local)) return !!estado.flags.sinal
   if (local === 'ilha') return !!estado.flags.ilhaAberta
@@ -139,7 +142,7 @@ function concluirRodada(estado, id) {
 }
 
 export function avancar(estado, intervalo) {
-  if (estado.tela === 'titulo' || !Number.isFinite(intervalo) || intervalo <= 0) return estado
+  if (['titulo', 'intro'].includes(estado.tela) || !Number.isFinite(intervalo) || intervalo <= 0) return estado
   const fim = estado.segundos + Math.min(MAX_AUSENCIA, Math.floor(intervalo))
   let atual = estado
   while (atual.segundos < fim) {
@@ -210,7 +213,12 @@ export function reduzir(estado, acao) {
   const { id } = acao
 
   switch (acao.tipo) {
-    case 'comecar': return { ...novaPartida(), tela: 'mapa' }
+    case 'comecar': return { ...novaPartida(), tela: 'intro' }
+    case 'concluirIntro': return estado.tela === 'intro' ? { ...base, tela: 'producao' } : estado
+    case 'sairParaRua':
+      return estado.tela === 'producao' && estado.saldo.cerveja >= PRIMEIRA_CERVEJA
+        ? { ...base, tela: 'mapa' }
+        : estado
     case 'titulo': return { ...base, tela: 'titulo' }
     case 'continuar': return { ...base, tela: estado.concluidas.ilha ? 'final' : 'mapa' }
     case 'tela': return { ...base, tela: id }
