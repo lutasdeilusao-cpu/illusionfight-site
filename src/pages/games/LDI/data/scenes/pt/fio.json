@@ -138,8 +138,7 @@
           "tipo": "rede",
           "id": "energia"
         },
-        "next_scene": "1.fio.5",
-        "next_falha": "1.fio.5"
+        "next_scene": "1.fio.5"
       },
       {
         "id": "B",
@@ -516,7 +515,8 @@
         "next_falha": "4.fio.2b",
         "flags_set": [
           "FIO_ENTROU"
-        ]
+        ],
+        "final_bom": true
       },
       {
         "id": "B",

@@ -261,3 +261,12 @@ html.ld-teclado .ld-escolha:focus, html.ld-teclado .ld-decisao__ok:focus, html.l
    o duelo centralizado no meio da tela. */
 .ld-luta { position: fixed; inset: 0 var(--app-gutter); z-index: 40; overflow-y: auto; overscroll-behavior: none;
   background: var(--if-panel-flat); display: flex; flex-direction: column; justify-content: safe center; }
+
+/* Perdeu um desafio que tem consequência: avisa o preço e conta os deslizes */
+.ld-deslize { position: fixed; inset: 0 var(--app-gutter); z-index: 1100; display: flex; align-items: safe center; justify-content: center; padding: 16px; background: rgba(4, 6, 12, .78); }
+.ld-deslize__caixa { width: min(440px, 100%); display: flex; flex-direction: column; gap: 10px; padding: 20px; text-align: center; }
+.ld-deslize__caixa small { font-family: var(--lk-titulo, inherit); letter-spacing: .14em; text-transform: uppercase; color: var(--lk-ambar, var(--if-amber)); }
+.ld-deslize__caixa p { margin: 0; line-height: 1.4; }
+.ld-deslize__caixa b { color: var(--lk-ciano, var(--if-cyan)); }
+.ld-deslize__caixa b.is-ruim { color: #ff5d6c; }
+.ld-deslize__acoes { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }

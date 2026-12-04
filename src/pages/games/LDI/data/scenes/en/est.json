@@ -70,8 +70,7 @@
         "jogo": {
           "tipo": "sintonizar",
           "id": "menino"
-        },
-        "next_falha": "1.est.3"
+        }
       }
     ]
   },
@@ -293,7 +292,8 @@
           "tipo": "separar",
           "id": "presos"
         },
-        "next_falha": "4.est.2b"
+        "next_falha": "4.est.2b",
+        "final_bom": true
       }
     ]
   },
