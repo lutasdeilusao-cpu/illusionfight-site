@@ -199,7 +199,8 @@
         "next_scene": "2.fio.1",
         "flags_set": [
           "FIO_RANKED"
-        ]
+        ],
+        "nivel": 2
       }
     ]
   },
@@ -463,7 +464,8 @@
         "id": "A",
         "label": "Fight the Digital Shadow",
         "next_scene": "4.fio.1",
-        "luta": 7
+        "luta": 7,
+        "nivel": 4
       }
     ]
   },
@@ -484,7 +486,8 @@
         "luta": 7,
         "flags_set": [
           "FIO_VISTO"
-        ]
+        ],
+        "nivel": 4
       }
     ]
   },
@@ -523,7 +526,8 @@
         "label": "Fight him out there, the normal way",
         "next_scene": "4.fio.remendo",
         "luta": 8,
-        "next_falha": "4.2_derrota"
+        "next_falha": "4.2_derrota",
+        "nivel": 6
       }
     ]
   },
@@ -541,7 +545,8 @@
         "label": "Fight",
         "next_scene": "4.fio.remendo",
         "luta": 8,
-        "next_falha": "4.2_derrota"
+        "next_falha": "4.2_derrota",
+        "nivel": 6
       }
     ]
   },

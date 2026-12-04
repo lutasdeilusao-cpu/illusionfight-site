@@ -161,7 +161,8 @@
         "next_scene": "2.lona.1",
         "flags_set": [
           "LONA_REVANCHE"
-        ]
+        ],
+        "nivel": 2
       }
     ]
   },
@@ -300,7 +301,8 @@
         "id": "A",
         "label": "Llevarle el cinturón al Maestro",
         "next_scene": "2.lona.4",
-        "luta": 5
+        "luta": 5,
+        "nivel": 3
       }
     ]
   },
@@ -347,7 +349,8 @@
         "luta": 4,
         "flags_set": [
           "LONA_STORM_AMIGO"
-        ]
+        ],
+        "nivel": 2
       }
     ]
   },
@@ -476,7 +479,8 @@
         "id": "A",
         "label": "Pelear con la Sombra Digital",
         "next_scene": "4.lona.1",
-        "luta": 7
+        "luta": 7,
+        "nivel": 4
       }
     ]
   },
@@ -497,7 +501,8 @@
         "luta": 7,
         "flags_set": [
           "LONA_METADE"
-        ]
+        ],
+        "nivel": 4
       }
     ]
   },
@@ -544,7 +549,8 @@
         "label": "Pelear en vivo",
         "next_scene": "4.lona.fim",
         "luta": 8,
-        "next_falha": "4.2_derrota"
+        "next_falha": "4.2_derrota",
+        "nivel": 6
       }
     ]
   },
@@ -562,7 +568,8 @@
         "label": "Pelear en vivo",
         "next_scene": "4.lona.depe",
         "luta": 8,
-        "next_falha": "4.2_derrota"
+        "next_falha": "4.2_derrota",
+        "nivel": 6
       }
     ]
   },

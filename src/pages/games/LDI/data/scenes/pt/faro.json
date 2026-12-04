@@ -279,7 +279,8 @@
         "next_falha": "1.faro.5",
         "flags_set": [
           "FARO_RANKED"
-        ]
+        ],
+        "nivel": 2
       }
     ]
   },
@@ -608,7 +609,8 @@
         "id": "A",
         "label": "Lutar com a Sombra Digital",
         "next_scene": "4.faro.1",
-        "luta": 7
+        "luta": 7,
+        "nivel": 4
       }
     ]
   },
@@ -626,7 +628,8 @@
         "id": "A",
         "label": "Lutar com a Sombra Digital",
         "next_scene": "4.faro.1",
-        "luta": 7
+        "luta": 7,
+        "nivel": 4
       }
     ]
   },
@@ -677,7 +680,8 @@
         "luta": 8,
         "flags_set": [
           "FARO_ENCERRADO"
-        ]
+        ],
+        "nivel": 6
       }
     ]
   },
@@ -698,7 +702,8 @@
         "label": "Entrar na arena sem o caso fechado",
         "next_scene": "4.faro.arquivado",
         "luta": 8,
-        "next_falha": "4.faro.arquivado"
+        "next_falha": "4.faro.arquivado",
+        "nivel": 6
       }
     ]
   },

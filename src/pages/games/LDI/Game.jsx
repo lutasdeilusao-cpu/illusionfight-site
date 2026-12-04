@@ -40,8 +40,13 @@ const BONUS_ENCONTRO = 50
 // uma versão mais leve do duelo (notas mais lentas, rival com menos vida e
 // golpe mais fraco, sem rajadas). Aceitou, fica a marca BATALHA_FACILITADA no save.
 const DERROTAS_PRA_OFERECER = 2
-const fichaDe = (id, encontro, facil) => {
-  const base = DUELOS.find(i => i.inimigo === id)
+// `nivel` na escolha: o rival (cara, música, arena) é o da `luta`, mas a
+// dificuldade (pistas, velocidade, vida, golpes) vem da etapa `nivel` — assim
+// cada Veia sobe do fácil ao difícil sem trocar quem você enfrenta.
+const fichaDe = (id, encontro, facil, nivel) => {
+  const rival = DUELOS.find(i => i.inimigo === id)
+  const molde = nivel ? DUELOS.find(i => i.inimigo === nivel) : null
+  const base = molde ? { ...molde, inimigo: rival.inimigo, musica: rival.musica, batida: rival.batida, primeira: rival.primeira, fim: rival.primeira + molde.compassos * 8 * rival.batida } : rival
   const ficha = encontro ? { ...base, vida: Math.round(base.vida / 2) } : base
   return facil ? { ...ficha, voo: ficha.voo * 1.35, vida: Math.round(ficha.vida * 0.6), dano: Math.max(1, Math.round(ficha.dano * 0.5)), rajadas: [] } : ficha
 }
@@ -408,7 +413,7 @@ export default function Game() {
       )}
       {luta && !luta.vs && !luta.oferta && !autoVitoria && (
         <div className="ld-luta">
-          <PistasLab key={`${luta.tentativa}-${luta.facil ? 'f' : 'n'}`} ficha={fichaDe(luta.escolha.luta, luta.encontro, luta.facil)}
+          <PistasLab key={`${luta.tentativa}-${luta.facil ? 'f' : 'n'}`} ficha={fichaDe(luta.escolha.luta, luta.encontro, luta.facil, luta.escolha.nivel)}
             vidaMaxima={PV_MAX} tutorial={luta.escolha.luta === TUTORIAL.id} podeBarreira={Boolean(save.veia)} energiaInicial={luta.encontro ? 0 : bonusEnergia} vidaInicial={luta.escolha.luta === TUTORIAL.id ? PV_MAX : bolsoDe(save).pv}
             onSair={() => {
               if (luta.abertura) navigate('/games/ldi')
