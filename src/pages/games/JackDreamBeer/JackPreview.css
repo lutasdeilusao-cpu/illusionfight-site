@@ -271,3 +271,115 @@
     padding: 1rem;
   }
 }
+
+.jdb-preview-capa-arte {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 512 / 344;
+  object-fit: cover;
+}
+
+.jdb-preview-retrato {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  margin-bottom: .75rem;
+}
+
+.jdb-preview-retrato img {
+  flex: 0 0 64px;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
+.jdb-preview {
+  --jdb-gold: #ffe4ab;
+}
+
+.jdb-preview-nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.jdb-preview button,
+.jdb-preview a {
+  background: #092c36;
+  border: 9px solid transparent;
+  border-image: url('./arte/botao-normal.webp') 20 22 fill / 9px stretch;
+  padding: .15rem .25rem;
+}
+
+.jdb-preview button:enabled:hover,
+.jdb-preview a:hover,
+.jdb-preview button[aria-pressed="true"],
+.jdb-preview button.jdb-preview-principal {
+  background: #e9bd79;
+  border-image-source: url('./arte/botao-foco.webp');
+  color: #171c29;
+}
+
+.jdb-preview button:enabled:active {
+  background: #092c36;
+  border-image-source: url('./arte/botao-pressionado.webp');
+  color: var(--jdb-paper);
+}
+
+.jdb-preview button:disabled {
+  border-image-source: url('./arte/botao-bloqueado.webp');
+  opacity: .78;
+}
+
+.jdb-preview-painel,
+.jdb-preview-capa,
+.jdb-preview-status {
+  background: #102630;
+  border: 9px solid transparent;
+  border-image: url('./arte/painel.webp') 15 fill / 9px stretch;
+}
+
+.jdb-preview-recurso {
+  margin-inline-end: .35em;
+  vertical-align: middle;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.jdb-preview-sprite {
+  pointer-events: none;
+  image-rendering: pixelated;
+  transition: x .32s ease-out, y .32s ease-out;
+  filter: drop-shadow(0 1px 1px #080b18);
+}
+
+.jdb-preview-interior {
+  display: block;
+  width: 100%;
+  margin: 0 0 .85rem;
+}
+
+.jdb-preview-final .jdb-preview-capa-arte {
+  margin-bottom: .8rem;
+  animation: jdb-preview-escurecer 3.5s ease-out forwards;
+}
+
+@keyframes jdb-preview-escurecer {
+  0%, 35% { opacity: 1; }
+  100% { opacity: .42; }
+}
+
+@media (min-width: 800px) {
+  .jdb-preview-nav {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jdb-preview-sprite {
+    transition: none;
+  }
+
+  .jdb-preview-final .jdb-preview-capa-arte {
+    animation: none;
+  }
+}
