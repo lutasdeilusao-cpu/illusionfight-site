@@ -2253,3 +2253,27 @@
   gap: .75rem;
   margin: 1.5rem 0;
 }
+
+.jdc-conteudo-dungeon {
+  padding-top: 4rem;
+}
+
+.jdc-conteudo-jogo {
+  padding-top: 6rem;
+}
+
+@media (max-width: 600px) {
+  .jdc-statusbar-row:first-child,
+  .jdc-sb-nav {
+    flex-wrap: wrap;
+  }
+
+  .jdc-sb-btn {
+    min-height: 2rem;
+  }
+
+  .jdc-conteudo-dungeon,
+  .jdc-conteudo-jogo {
+    padding-top: 8rem;
+  }
+}

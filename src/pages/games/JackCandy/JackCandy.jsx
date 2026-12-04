@@ -200,7 +200,7 @@ export default function JackCandy() {
         useJackStore.getState().iniciarSessao(null, null)
         setCurrentSlot(null)
       }} />
-      <div className="jack-content" style={{ paddingTop: isDungeon ? '4rem' : '6rem' }}>
+      <div className={isDungeon ? "jack-content jdc-conteudo-dungeon" : "jack-content jdc-conteudo-jogo"}>
         {fase === 'intro' && <Intro />}
         {fase === 'vila' && <Vila />}
         {fase === 'descanso' && <Descanso />}
