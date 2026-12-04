@@ -67,9 +67,10 @@ html.ld-teclado .ld-escolha-overlay .ld-escolha:focus { outline: none; border-im
   background: none !important; border: 30px solid transparent !important; border-image: url('../assets/ui/quadro.webp') 70 fill / 30px stretch !important;
   padding: 0 6px !important;
 }
-.ld-diario__topo h2 { font: 800 1.5rem var(--lk-letra) !important; color: var(--lk-ciano); }
+.ld-diario__topo { display: flex !important; align-items: center; justify-content: space-between; gap: 10px; }
+.ld-diario__topo h2 { flex: 1; min-width: 0; font: 800 1.5rem var(--lk-letra) !important; color: var(--lk-ciano); }
 .ld-diario__fechar {
-  min-height: 44px; padding: 0 10px !important; background: none !important; color: var(--lk-papel-letra) !important;
+  flex: none; width: auto !important; min-height: 44px; padding: 0 10px !important; background: none !important; color: var(--lk-papel-letra) !important;
   border: 12px solid transparent !important; border-image: url('../assets/ui/botao-escuro.webp') 30 fill / 12px stretch !important;
   font: 800 .95rem var(--lk-letra) !important;
 }

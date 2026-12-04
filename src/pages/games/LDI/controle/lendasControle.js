@@ -10,6 +10,7 @@
 //   funciona no controle.
 // • Setas pulam pro botão mais próximo naquela direção, dentro da camada da
 //   frente (decisão > pausa > diário > escolha > página).
+import { ehPlaystation } from '../batalha/controlePistas'
 import { useEffect, useSyncExternalStore } from 'react'
 
 const ouvintes = new Set()
@@ -85,7 +86,34 @@ export function focarPrimeiro(preferido) {
 
 // Hook global: setas andam pelos botões da camada da frente. Na página da
 // história sem nada aberto as setas ficam com a leitura (rolar).
+// Janelas que pedem uma resposta: se o seletor ficou solto fora delas (foco na
+// página), o primeiro Enter/Espaço/A só devolve o seletor pro primeiro botão
+// da janela, nunca age no que está por trás.
+const JANELAS = '.ld-decisao, .ld-pausa, .ld-opcoes, .ld-diario, .ld-escolha-overlay, .ld-bolso-overlay, .ldj-pista, .ld-sumario'
 export function useNavegacaoLendas() {
+  useEffect(() => {
+    const devolver = e => {
+      if (e.key !== 'Enter' && e.key !== ' ') return
+      const raiz = camadaDoTopo()
+      if (!raiz.matches?.(JANELAS) || raiz.contains(document.activeElement)) return
+      const lista = focaveis(raiz)
+      if (!lista.length) return
+      e.preventDefault(); e.stopPropagation()
+      lista[0].focus()
+    }
+    window.addEventListener('keydown', devolver, true)
+    // no teclado/controle, a seleção mora dentro da janela aberta: se o botão
+    // selecionado sumir (a escolha fechou e voltou, o painel trocou), o
+    // navegador solta o foco na página sem avisar; aqui ele volta pra janela.
+    const guarda = setInterval(() => {
+      if (atual !== 'teclado' && atual !== 'controle') return
+      const raiz = camadaDoTopo()
+      if (!raiz.matches?.(JANELAS) || raiz.contains(document.activeElement)) return
+      const lista = focaveis(raiz)
+      if (lista.length) lista[0].focus({ preventScroll: true })
+    }, 400)
+    return () => { window.removeEventListener('keydown', devolver, true); clearInterval(guarda) }
+  }, [])
   useEffect(() => {
     const tecla = e => {
       if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return
@@ -131,7 +159,7 @@ function lerControles() {
   const agora = new Set()
   for (const gp of pads) {
     if (!gp) continue
-    if (gp.buttons.some(b => b.pressed)) definirMarca(/054c|playstation|dualsense|dualshock|wireless controller/i.test(gp.id) ? 'ps' : 'xbox')
+    if (gp.buttons.some(b => b.pressed)) definirMarca(ehPlaystation(gp.id) ? 'ps' : 'xbox')
     gp.buttons.forEach((b, i) => { if (b.pressed && BOTAO_TECLA[i]) agora.add(BOTAO_TECLA[i]) })
     const [x = 0, y = 0] = gp.axes
     if (x < -ZONA_MORTA) agora.add('ArrowLeft'); if (x > ZONA_MORTA) agora.add('ArrowRight')
@@ -154,5 +182,11 @@ if (typeof window !== 'undefined' && !window.__ldLendasControle) {
     const alvo = e.target?.closest?.('button:not([disabled]), a[href], [role="button"]')
     if (alvo && alvo !== document.activeElement && alvo.closest('.ld-page, .ld-lobby, .ld-titulo, .ld-escolha-overlay, .ld-decisao, .ld-pausa, .ld-opcoes, .ld-diario')) alvo.focus({ preventScroll: true })
   }, true)
-  window.addEventListener('gamepadconnected', () => { if (!laco) laco = requestAnimationFrame(lerControles) })
+  // o evento de controle conectado sai uma vez por página: se o jogador já usou o
+  // controle no site antes de abrir o Lendas, ele passou. Então o Lendas também
+  // procura controle ao carregar e de segundo em segundo.
+  const ligarLeitura = () => { if (!laco && (navigator.getGamepads?.() || []).some(Boolean)) laco = requestAnimationFrame(lerControles) }
+  window.addEventListener('gamepadconnected', ligarLeitura)
+  ligarLeitura()
+  setInterval(ligarLeitura, 1000)
 }

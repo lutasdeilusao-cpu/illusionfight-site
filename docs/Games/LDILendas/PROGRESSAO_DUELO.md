@@ -86,6 +86,21 @@ A versão fica local para revisão. A QA de campanha com vitória automática de
 
 O build passou. No navegador local, conferi a vitória automática, o tutorial por toque com a nota congelada, a vitória sobre StormByte pelo teclado e a derrota para NULL_ENTITY com confirmação por gamepad simulado. A derrota abriu a cena esperada e aplicou a regra de PV do bolso. A revisão ainda deve cobrir a campanha inteira nas cinco Veias, com encontros aleatórios, salvamento e controle físico.
 
+## Revisão da integração (Claude)
+
+Conferido no navegador local, em cima do commit 15b72c012:
+
+- Nenhum arquivo do combate antigo continua importado. As chaves de texto do tutorial existem em pt, en e es.
+- Vitória automática ligada: a história passa direto pela luta tutorial e chega na Encruzilhada, sem erro.
+- Vitória automática desligada: o duelo abre na luta tutorial. Com controle, A no menu aperta "Lutar", as pistas respondem e o duelo termina com o cartão de resultado e "Continuar".
+- **Corrigido:** o controle do Xbox aparecia como PlayStation (□ ○ no lugar de X B), porque o nome dele também tem "Wireless Controller". Agora `ehPlaystation` (em `controlePistas.js`, usado também por `controle/lendasControle.js`) confere Xbox (nome ou fabricante 045e) antes do PlayStation (054c).
+- **Para decidir:** no Bot de Treino as notas acabam por volta dos 20 s, mas a luta só termina por tempo esgotado aos ~61 s. São uns 40 s de pistas vazias. Ou a luta acaba quando as notas acabam, ou o tutorial ganha notas até o fim.
+- Próximo passo da QA: passada de caos com a vitória automática desligada (`--auto 0`) em toque no celular, mouse, só teclado e só controle, nas cinco Veias, jogando as lutas de verdade.
+
+
 ## Ajuste após a revisão do tutorial
 
 O Bot de Treino tem dois trechos de oito batidas e 60 PV. A última nota chega por volta de 21 segundos no relógio da faixa. O duelo termina em nocaute quando um dos lados perde todo o HP ou em tempo esgotado quando todas as notas foram resolvidas. O fim da faixa fica como limite de segurança. A pausa das quatro notas guiadas continua contando apenas o tempo de execução da música.
+- **Corrigido (QA de teclado):** o menu do duelo e o cartão de resultado abriam sem nada selecionado, e o Enter não fazia nada: quem joga só no teclado ficava preso no "Lutar". Agora o `PistasLab` seleciona o botão principal (Lutar / Continuar) quando esses painéis aparecem.
+- **Batalha facilitada (Claude, pedido do Isaias):** depois de 2 derrotas na mesma luta, o `Game.jsx` oferece a versão facilitada da ficha (`voo` ×1,35, vida do rival ×0,6, dano ×0,5, sem rajadas) e marca `BATALHA_FACILITADA` no save. A vitória automática ficou só no servidor de desenvolvimento.
+- **Para decidir (QA):** o Bot de Treino tem 8 notas. Quem acerta as 4 guiadas e erra 3 das outras não consegue mais o nocaute e fica esperando o tempo esgotar com as pistas vazias. Na QA isso virou derrota em série no tutorial. Sugestão: o tutorial não ter derrota por tempo (ou repetir as frases até o nocaute).

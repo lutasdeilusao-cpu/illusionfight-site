@@ -70,6 +70,17 @@ export default function PistasLab({
   const [, setQuadro] = useState(0)
   const [mudo, setMudo] = useState(estaMudo)
   const raiz = useRef(null)
+  // teclado/controle: menu do duelo e cartão de resultado abrem com o botão
+  // principal selecionado (Lutar / Continuar); sem isso o Enter não faz nada
+  useEffect(() => {
+    const id = setInterval(() => {
+      const r = raiz.current; if (!r) return
+      const painel = r.querySelector('.lp-resultado__cartao, .lp-menu')
+      if (!painel || painel.contains(document.activeElement)) return
+      painel.querySelector('.lp-primario')?.focus({ preventScroll: true })
+    }, 300)
+    return () => clearInterval(id)
+  }, [])
   const estado = useRef(null)
   const curso = useRef(null)
   const dimensao = useRef(null)

@@ -11,11 +11,23 @@ node scripts/qa/lendas-caos.mjs                          # 10 min, celular, seme
 node scripts/qa/lendas-caos.mjs --minutos 30 --tela desktop
 node scripts/qa/lendas-caos.mjs --veia 4                 # força a Veia na Encruzilhada (1 Fio, 2 Lona, 3 Faro, 4 Caô, 5 Estática)
 node scripts/qa/lendas-caos.mjs --semente 4821           # repete exatamente o mesmo caos de uma rodada anterior
+node scripts/qa/lendas-caos.mjs --tela desktop --entrada teclado    # joga só com teclas
+node scripts/qa/lendas-caos.mjs --tela desktop --entrada controle   # joga só com um controle virtual
 ```
 
 Usa o Chrome instalado (`channel: 'chrome'`). Para outro executável: `QA_CHROME=/caminho/do/chrome`.
 
 Saída em `qa-caos/<data>-s<semente>/` (fora do git): `relatorio.md` com cada achado, a cena em que aconteceu, os últimos 15 passos até ele e um print.
+
+## Passada completa
+
+Primeiro o celular inteiro (toque, Veias 1 a 5); depois o desktop inteiro: mouse, só teclado e só controle, as 5 Veias em cada.
+
+## Entradas
+
+- `toque` (padrão): toque no celular, mouse no desktop.
+- `teclado`: só teclas (setas, Enter, Espaço, números, Tab, M, Esc, PageUp/PageDown).
+- `controle`: liga um controle virtual na API de gamepad do navegador e aperta só os botões dele (A, B, X, Y, Start, direcional), pelo mesmo caminho de um controle de verdade.
 
 ## O que o robô faz (sorteado a cada passo, com pesos)
 
@@ -41,7 +53,10 @@ A vitória automática das lutas fica ligada e o tempo do quadro em 3 s, pra o c
 - **sobreposicao**: dois painéis abertos ao mesmo tempo (menu + escolha, opções + pista...);
 - **texto-cru**: chave de tradução aparecendo no lugar do texto (`games.ldi...`);
 - **sem-saida**: nenhum botão clicável na tela e não é um final;
-- **travado**: nada mudou na tela por 45 s.
+- **travado**: nada mudou na tela por 45 s;
+- **sem-foco** (teclado/controle): painel aberto sem nenhum botão selecionado — quem joga sem mouse fica sem saída.
+
+Antes de anotar, ele confere de novo 1,5 s depois (o que é animação passa sozinho). A capa do capítulo, a tela de VS e a trava de girar o aparelho não contam como problema. Se o navegador voltar pra fora do Lendas, ele entra de novo. O relatório lista as cenas por onde passou e é gravado a cada achado.
 
 Achado repetido aparece uma vez só por rodada.
 

@@ -36,13 +36,18 @@ const ENCONTRO_CHANCE = 0.12
 const ENCONTRO_FOLGA = 4
 const ENCONTRO_POR_ATO = { 1: [1, 2], 2: [2, 3, 4], 3: [4, 5, 6], 4: [6, 7] }
 const BONUS_ENCONTRO = 50
-const fichaDe = (id, encontro) => {
+// Batalha facilitada: depois de perder a mesma luta 2 vezes, o jogo oferece
+// uma versão mais leve do duelo (notas mais lentas, rival com menos vida e
+// golpe mais fraco, sem rajadas). Aceitou, fica a marca BATALHA_FACILITADA no save.
+const DERROTAS_PRA_OFERECER = 2
+const fichaDe = (id, encontro, facil) => {
   const base = DUELOS.find(i => i.inimigo === id)
-  return encontro ? { ...base, vida: Math.round(base.vida / 2) } : base
+  const ficha = encontro ? { ...base, vida: Math.round(base.vida / 2) } : base
+  return facil ? { ...ficha, voo: ficha.voo * 1.35, vida: Math.round(ficha.vida * 0.6), dano: Math.max(1, Math.round(ficha.dano * 0.5)), rajadas: [] } : ficha
 }
-// Com vitória automática, a luta é pulada e conta
-// como vencida (a splash VS ainda aparece). Ligada por padrão; desliga nas
-// Opções ou no menu de pausa (controle/preferencias.js; o bot de QA usa a mesma chave).
+// Vitória automática: só existe no servidor de desenvolvimento (atalho pra
+// navegar a história e pros robôs de QA). No jogo publicado ela não existe.
+const VITORIA_AUTO_DISPONIVEL = import.meta.env.DEV
 
 export default function Game() {
   const { t, locale } = useLanguage()
@@ -66,9 +71,10 @@ export default function Game() {
   // Tempo do quadro e vitória automática: preferências do aparelho (Opções / pausa).
   const prefs = usePreferencias()
   const tempoQuadro = prefs.tempo
-  const autoVitoria = prefs.auto
+  const autoVitoria = VITORIA_AUTO_DISPONIVEL && prefs.auto
+  const derrotas = useRef({}) // luta (id do rival) → quantas vezes perdeu nesta sessão
   const trocarTempo = () => mudarPref('tempo', proximo(TEMPOS, prefs.tempo))
-  const trocarAuto = () => mudarPref('auto', !prefs.auto)
+  const trocarAuto = () => { if (VITORIA_AUTO_DISPONIVEL) mudarPref('auto', !prefs.auto) }
   const [opcoes, setOpcoes] = useState(false)
   const [vencidaEm, setVencidaEm] = useState(null) // cena cuja luta de abertura já foi vencida
   const [capitulo, setCapitulo] = useState(null)
@@ -185,6 +191,8 @@ export default function Game() {
   }
   const fimLuta = (resultado, vida) => {
     fecharBolso(resultado, vida)
+    const id = luta.escolha.luta
+    if (resultado !== 'vitoria' && !luta.encontro) derrotas.current[id] = (derrotas.current[id] || 0) + 1
     if (luta.encontro) {
       setLuta(null)
       if (resultado === 'vitoria') setBonusEnergia(BONUS_ENCONTRO)
@@ -197,15 +205,20 @@ export default function Game() {
     if (resultado === 'vitoria' && luta.abertura) { setLuta(null); setVencidaEm(cena.id) }
     else if (resultado === 'vitoria') { setLuta(null); escolher(ch) }
     else if (ch.next_falha) { setLuta(null); escolher(ch, true) }
-    else setLuta(l => ({ ...l, tentativa: l.tentativa + 1 }))
+    else setLuta(l => ({ ...l, tentativa: l.tentativa + 1, oferta: !l.facil && !l.recusou && derrotas.current[id] >= DERROTAS_PRA_OFERECER }))
   }
+  useEffect(() => { if (!luta?.oferta) return; const tm = setTimeout(() => focarPrimeiro('.ld-facil .ld-pausa__continuar'), 200); return () => clearTimeout(tm) }, [luta?.oferta])
+  // luta começou (inclusive encontro aleatório): diário e menu fecham, nada fica aberto por baixo do duelo
+  useEffect(() => { if (luta) { setDiario(false); setMenu(false); setOpcoes(false) } }, [Boolean(luta)]) // eslint-disable-line react-hooks/exhaustive-deps
+  const aceitarFacil = () => { ganhar({ flags: ['BATALHA_FACILITADA'], itens: [], pistas: [] }); setLuta(l => ({ ...l, facil: true, oferta: false })) }
+  const recusarFacil = () => setLuta(l => ({ ...l, recusou: true, oferta: false }))
   useEffect(() => {
     if (!luta?.vs) return
     const timer = setTimeout(() => {
       if (autoVitoria) {
         setAvisoPremio(t('games.ldi.jogo.auto_venceu'))
         fimLuta('vitoria', bolsoDe(save).pv)
-      } else setLuta(atual => ({ ...atual, vs: false }))
+      } else setLuta(atual => ({ ...atual, vs: false, oferta: !atual.encontro && !atual.facil && !atual.recusou && (derrotas.current[atual.escolha.luta] || 0) >= DERROTAS_PRA_OFERECER }))
     }, autoVitoria ? 1100 : 1900)
     return () => clearTimeout(timer)
   }, [luta, autoVitoria]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -221,19 +234,22 @@ export default function Game() {
   // avança o quadro e, no fim da página, abre a escolha; 1–9 escolhe direto;
   // Tab/Y abre e fecha o diário; Esc/B fecha o que estiver na frente (diário,
   // escolha = reler a página); A (tecla) liga/desliga a vitória automática.
+  // menu e diário abrem sozinhos na tela: a escolha aberta fecha (o botão do fim da página reabre) e o menu fecha o diário
+  const abrirMenu = () => { setEscolhaAberta(false); setDiario(false); setMenu(true) }
+  const abrirDiario = () => { setEscolhaAberta(false); setDiario(true) }
   const teclaRef = useRef(null)
   teclaRef.current = e => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.target?.matches?.('input, textarea')) return
     if (luta || jogo || document.querySelector('.ld-decisao')) return
     const k = e.key
     if (menu || opcoes) return
-    if (k === 'm' || k === 'M') { e.preventDefault(); setMenu(true); return }
-    if (k === 'Tab') { e.preventDefault(); setDiario(d => !d); return }
+    if (k === 'm' || k === 'M') { e.preventDefault(); abrirMenu(); return }
+    if (k === 'Tab') { e.preventDefault(); if (diario) setDiario(false); else abrirDiario(); return }
     if (diario) { if (k === 'Escape') { e.preventDefault(); setDiario(false) } return }
     if (capitulo && (k === 'Enter' || k === ' ' || k === 'Escape')) { e.preventDefault(); setCapitulo(null); return }
-    if (k === 'a' || k === 'A') { trocarAuto(); return }
+    if (VITORIA_AUTO_DISPONIVEL && (k === 'a' || k === 'A')) { trocarAuto(); return }
     const aberta = pronto && escolhaAberta && escolhas.length > 0
-    if (k === 'Escape' && !aberta) { e.preventDefault(); setMenu(true); return }
+    if (k === 'Escape' && !aberta) { e.preventDefault(); abrirMenu(); return }
     if (aberta) {
       if (k === 'Escape') { e.preventDefault(); setEscolhaAberta(false); return }
       const n = Number(k)
@@ -278,15 +294,15 @@ export default function Game() {
           {segundos !== null && !diario && !menu && !opcoes && (
             <span className="ld-rodape__contagem" aria-hidden="true">{segundos}</span>
           )}
-          <button type="button" className="ld-rodape__btn" data-qa="diario" onClick={() => setDiario(true)}>
+          <button type="button" className="ld-rodape__btn" data-qa="diario" onClick={abrirDiario}>
             <img src={icoDiario} alt="" /><span>{t('games.ldi.jogo.diario')}</span>
           </button>
           {save.veia && (
-            <button type="button" className="ld-rodape__btn ld-rodape__bolso" data-qa="bolso" onClick={() => setMenu(true)}>
+            <button type="button" className="ld-rodape__btn ld-rodape__bolso" data-qa="bolso" onClick={abrirMenu}>
               <img src={icoBolso} alt="" /><span>❤ {bolsoDe(save).pv} · $ {bolsoDe(save).grana}</span>
             </button>
           )}
-          <button type="button" className="ld-rodape__btn ld-rodape__menu" data-qa="menu" onClick={() => setMenu(true)}>
+          <button type="button" className="ld-rodape__btn ld-rodape__menu" data-qa="menu" onClick={abrirMenu}>
             <img src={icoMenu} alt="" /><span>{t('games.ldi.pausa.menu')}</span>
           </button>
         </nav>
@@ -302,7 +318,7 @@ export default function Game() {
           ? <p className="ld-cena__luta"><span>{t('games.ldi.jogo.luta')}</span>{cena.luta}</p>
           : <p className="ld-rotulo">{cena.capitulo || t('games.ldi.jogo.ato', { n: romano(save.ato) })}</p>}
         <h1 className={`ld-cena__titulo${cena.destaque ? ' is-destaque' : ''}`}>{cena.title}</h1>
-        <Narrativa paginaRevelada={paginaRevelada} cenaId={cena.id} tempo={tempoQuadro * 1000} pausado={Boolean(luta || capitulo || jogo || menu || opcoes)} linhas={cena.text} veia={save.veia} habilidades={save.habilidades} nome={save.nome} flags={save.flags} onPronto={onPronto} onContagem={setSegundos} />
+        <Narrativa paginaRevelada={paginaRevelada} cenaId={cena.id} tempo={tempoQuadro * 1000} pausado={Boolean(luta || capitulo || jogo || menu || opcoes || diario)} linhas={cena.text} veia={save.veia} habilidades={save.habilidades} nome={save.nome} flags={save.flags} onPronto={onPronto} onContagem={setSegundos} />
         {pronto
           ? <button type="button" className="lk-botao lk-botao--principal ld-abrir-escolha" onClick={() => setEscolhaAberta(true)}>{t('games.ldi.jogo.abrir_escolha')}</button>
           : <p className="ld-cena__toque">{t('games.ldi.jogo.continuar')}</p>}
@@ -343,7 +359,7 @@ export default function Game() {
         {diario && <Diario key="diario" t={t} save={save} onFechar={() => setDiario(false)} />}
         {menu && (
           <MenuPausa key="menu" t={t} bolso={save.veia ? bolsoDe(save) : null} onBolso={m => mudarBolso({ ...bolsoDe(save), ...m })}
-            tempo={tempoQuadro} onTempo={trocarTempo} auto={autoVitoria} onAuto={trocarAuto}
+            tempo={tempoQuadro} onTempo={trocarTempo} auto={autoVitoria} onAuto={VITORIA_AUTO_DISPONIVEL ? trocarAuto : null}
             onVoltarEscolha={ultimaEscolha && onVoltarEscolha} onDiario={() => { setMenu(false); setDiario(true) }} onOpcoes={() => { setMenu(false); setOpcoes(true) }} onSair={() => navigate('/games/ldi')} onFechar={() => setMenu(false)} />
         )}
         {opcoes && <Opcoes key="opcoes" t={t} onFechar={() => setOpcoes(false)} />}
@@ -368,9 +384,20 @@ export default function Game() {
         )}
       </AnimatePresence>
 
-      {luta && !luta.vs && !autoVitoria && (
+      {/* perdeu a mesma luta 2 vezes: oferece a batalha facilitada (fica marcado na jornada) */}
+      {luta?.oferta && (
+        <div className="ld-pausa ld-facil" role="dialog" aria-label={t('games.ldi.facil.titulo')}>
+          <div className="lk-painel ld-pausa__caixa">
+            <h2 className="ld-pausa__titulo">{t('games.ldi.facil.titulo')}</h2>
+            <p className="ld-facil__texto">{t('games.ldi.facil.texto')}</p>
+            <button type="button" className="lk-botao lk-botao--principal ld-pausa__continuar" onClick={aceitarFacil}>{t('games.ldi.facil.aceitar')}</button>
+            <button type="button" className="lk-botao lk-botao--papel" onClick={recusarFacil}>{t('games.ldi.facil.recusar')}</button>
+          </div>
+        </div>
+      )}
+      {luta && !luta.vs && !luta.oferta && !autoVitoria && (
         <div className="ld-luta">
-          <PistasLab key={luta.tentativa} ficha={fichaDe(luta.escolha.luta, luta.encontro)}
+          <PistasLab key={`${luta.tentativa}-${luta.facil ? 'f' : 'n'}`} ficha={fichaDe(luta.escolha.luta, luta.encontro, luta.facil)}
             vidaMaxima={PV_MAX} tutorial={luta.escolha.luta === TUTORIAL.id} podeBarreira={Boolean(save.veia)} energiaInicial={luta.encontro ? 0 : bonusEnergia} vidaInicial={luta.escolha.luta === TUTORIAL.id ? PV_MAX : bolsoDe(save).pv}
             onSair={() => {
               if (luta.abertura) navigate('/games/ldi')
@@ -396,6 +423,7 @@ function Fim({ t, save, onSair, onVoltarEscolha }) {
         <p className="ld-fim__veia"><img className="ld-emblema-mini" src={emblemaDe(veia.id)} alt="" /> {t(`games.ldi.veias.${veia.id}.nome`)} · {t('games.ldi.fim.habilidades', { n: save.habilidades.length })}</p>
       )}
       <p className="ld-fim__decisoes">{t('games.ldi.fim.decisoes', { n: save.diario.length })}</p>
+      {save.flags?.BATALHA_FACILITADA && <p className="ld-fim__facil">{t('games.ldi.facil.marca')}</p>}
       {onVoltarEscolha && <button type="button" className="lk-botao lk-botao--papel" onClick={onVoltarEscolha}>{t('games.ldi.jogo.voltar_escolha')}</button>}
       <p className="ld-fim__replay">{t('games.ldi.fim.replay')}</p>
       <button type="button" className="lk-botao lk-botao--principal" onClick={onSair}>{t('games.ldi.fim.lobby')}</button>

@@ -9,6 +9,10 @@ export const ROTULOS_PISTAS = {
 
 const ZONA = 0.6
 
+// "Wireless Controller" também aparece no nome do controle do Xbox: o Xbox
+// (nome ou fabricante 045e) é conferido antes do PlayStation (fabricante 054c).
+export const ehPlaystation = id => !/xbox|045e/i.test(id) && /054c|playstation|dualsense|dualshock|wireless controller/i.test(id)
+
 export function useGamepadPistas(aoBotao) {
   const evento = useRef(aoBotao)
   evento.current = aoBotao
@@ -25,7 +29,7 @@ export function useGamepadPistas(aoBotao) {
       let detectada = null
       for (const pad of pads || []) {
         if (!pad || pad.mapping !== 'standard') continue
-        const ps = /054c|playstation|dualsense|dualshock|wireless controller/i.test(pad.id)
+        const ps = ehPlaystation(pad.id)
         pad.buttons.forEach((botao, i) => { if (botao.pressed) agora.add(i) })
         if (pad.axes[0] <= -ZONA) agora.add(14)
         if (pad.axes[0] >= ZONA) agora.add(15)

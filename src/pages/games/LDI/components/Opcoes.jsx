@@ -19,7 +19,7 @@ import chaveOff from '../assets/ui/chave-off.webp'
 import '../styles/opcoes.css'
 
 // Opções do Lendas, como menu de jogo: som (efeitos, música, mudo), leitura
-// (tamanho do texto, tempo do quadro), jogo (vitória automática, idioma) e
+// (tamanho do texto, tempo do quadro), jogo (idioma; vitória automática só no dev) e
 // controles (dispositivo detectado + teclas). Tudo é preferência do aparelho.
 // Abre da tela de título e do menu de pausa. Esc/B volta.
 export default function Opcoes({ t, onFechar }) {
@@ -74,7 +74,7 @@ export default function Opcoes({ t, onFechar }) {
         {linha(icoVelocidade, O('tempo'), abas(TEMPOS, prefs.tempo, v => `${v}s`, v => mudarPref('tempo', v)))}
 
         <h3 className="ld-op__secao">{O('jogo')}</h3>
-        {linha(icoLuta, O('auto'), chave(prefs.auto, () => mudarPref('auto', !prefs.auto), O('auto')))}
+        {import.meta.env.DEV && linha(icoLuta, O('auto'), chave(prefs.auto, () => mudarPref('auto', !prefs.auto), O('auto')))}
         {linha(icoIdioma, O('idioma'), abas(['pt', 'en', 'es'], locale, v => v.toUpperCase(), v => changeLocale(v)))}
 
         <h3 className="ld-op__secao">{O('controles')}</h3>

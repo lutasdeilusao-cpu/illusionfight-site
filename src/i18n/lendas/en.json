@@ -1598,6 +1598,13 @@
         "teclas_teclado": "Space/Enter advance · arrows choose · 1–9 direct choice · Tab diary · M or Esc menu · A auto win",
         "teclas_controle": "A advances and confirms · B back · d-pad chooses · Y diary · Start menu · X auto win",
         "voltar": "Back"
+      },
+      "facil": {
+        "titulo": "This one's rough",
+        "texto": "You went down twice in this fight. Want to try it in easy mode? Slower notes, a rival with less life and weaker hits. It gets noted in your journey.",
+        "aceitar": "Make the fight easier",
+        "recusar": "Try it the normal way",
+        "marca": "Used easy battle"
       }
     }
   }

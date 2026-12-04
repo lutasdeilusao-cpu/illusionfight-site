@@ -1,4 +1,6 @@
+import { useEffect } from 'react'
 import { createPortal } from 'react-dom'
+import { focarPrimeiro } from '../controle/lendasControle'
 import { motion } from 'framer-motion'
 import { emblemaDe } from '../data/emblemas'
 import { veiaPorId, romano } from '../data/veias'
@@ -9,6 +11,8 @@ import { habilidadesDaVeia } from '../data/habilidades'
 export default function Diario({ t, save, onFechar }) {
   const veia = veiaPorId(save.veia)
   const atos = [...new Set(save.diario.map(d => d.ato))]
+  // teclado/controle: o seletor nasce no Fechar
+  useEffect(() => { const tm = setTimeout(() => focarPrimeiro('.ld-diario__fechar'), 150); return () => clearTimeout(tm) }, [])
   return createPortal(
     <motion.div className="ld-diario" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onFechar}>
       <motion.aside className="ld-diario__painel" initial={{ x: 40 }} animate={{ x: 0 }} onClick={e => e.stopPropagation()}>
@@ -46,6 +50,7 @@ export default function Diario({ t, save, onFechar }) {
           </>
         )}
 
+        {save.flags?.BATALHA_FACILITADA && <p className="ld-diario__facil">{t('games.ldi.facil.marca')}</p>}
         <p className="ld-rotulo">{t('games.ldi.diario.escolhas')}</p>
         {!save.diario.length && <p className="ld-diario__vazio">{t('games.ldi.diario.vazio')}</p>}
         {atos.map(a => (
