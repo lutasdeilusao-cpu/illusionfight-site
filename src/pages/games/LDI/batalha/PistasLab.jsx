@@ -76,7 +76,8 @@ export default function PistasLab({
     const id = setInterval(() => {
       const r = raiz.current; if (!r) return
       const painel = r.querySelector('.lp-resultado__cartao, .lp-menu')
-      if (!painel || painel.contains(document.activeElement)) return
+      // o Som e o Voltar ficam fora do painel mas fazem parte da navegação
+      if (!painel || painel.contains(document.activeElement) || document.activeElement?.matches?.('.lp-som, .lp-voltar')) return
       painel.querySelector('.lp-primario')?.focus({ preventScroll: true })
     }, 300)
     return () => clearInterval(id)
@@ -293,8 +294,9 @@ export default function PistasLab({
       const ultimasDaPista = jogo.notas.filter(n => n.pista === pista)
       if (ultimasDaPista.some(n => n.passou && tempo - n.hora <= ALERTA)) return
       const perdida = ultimasDaPista.find(n => !n.resolvida)
-      if (!perdida) return
-      errar(jogo, perdida, tempo, tempo < perdida.hora)
+      // apertar antes da nota chegar não pune: só não conta
+      if (!perdida || tempo < perdida.hora) return
+      errar(jogo, perdida, tempo)
       if (jogo.vida === 0) encerrar(jogo, 'derrota')
       else setQuadro(q => q + 1)
       return
