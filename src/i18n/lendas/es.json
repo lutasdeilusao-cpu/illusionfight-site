@@ -6,9 +6,6 @@
       "veia_termo": "Vena",
       "veia_explica": "(tu línea de conocimiento)",
       "lobby": {
-        "desc": "Un librojuego en el Mundo de Ilusiones. Caes en el LDI sin nombre, sin rango y sin nadie. Lo que eliges decide en quién te conviertes ahí dentro.",
-        "veias_titulo": "Las 5 Venas",
-        "veias_desc": "Al empezar la jornada se encienden cinco luces. La que sigas decide lo que ves, qué puertas se abren y qué final te espera. ¿Jugaste una? Vuelve y sigue otra.",
         "novo": "NUEVA JORNADA",
         "nome_label": "¿Cómo te llaman en el LDI?",
         "nome_placeholder": "Tu nombre de jugador",
@@ -24,8 +21,6 @@
         "status_vitoria": "Ganada",
         "status_derrota": "Derrota",
         "status_fork": "Se retiró",
-        "guest_titulo": "Jugando sin cuenta",
-        "guest_desc": "Sin cuenta, la jornada solo vive en esta pestaña: si recargas o cierras, se pierde. Con una cuenta gratis queda guardada y sigues donde la dejaste.",
         "guest_criar_conta": "Crear cuenta gratis",
         "status_encerrado": "caso cerrado",
         "status_arquivado": "caso archivado",
@@ -59,10 +54,7 @@
         "encontro_titulo": "Encuentro en el camino",
         "encontro_ganhou": "¡Ganaste! Tu próxima pelea empieza con media energía.",
         "encontro_perdeu": "Escapaste por poco. La historia sigue.",
-        "auto_on": "Auto",
-        "auto_off": "Pelear",
         "auto_venceu": "Victoria automática",
-        "auto_dica": "Pelea saltada: activa/desactiva la victoria automática",
         "requer_item": "🔒 Necesita: {item}",
         "requer_grana": "🔒 Necesita $ {n}"
       },
@@ -140,40 +132,6 @@
           "nome": "Estática",
           "area": "Sintonía",
           "desc": "Hay alguien al otro lado de la señal. Oyes el ruido detrás del MDI: los ecos, las voces antiguas, lo que el sistema intenta callar."
-        }
-      },
-      "puzzle": {
-        "dificuldade": "Dificultad",
-        "pular": "Rendirse",
-        "ok": "Resuelto",
-        "falha": "No salió",
-        "continuar": "Continuar",
-        "tipos": {
-          "sliding": {
-            "titulo": "Ordenar Datos",
-            "desc": "Desliza los bloques para rearmar el archivo.",
-            "pista": "Un archivo rearmado del terminal."
-          },
-          "decoder": {
-            "titulo": "Decodificar Señal",
-            "desc": "Sintoniza la frecuencia correcta.",
-            "pista": "Una señal decodificada de la Organización."
-          },
-          "simon": {
-            "titulo": "Secuencia de Acceso",
-            "desc": "Repite la secuencia de seguridad.",
-            "pista": "Un código de acceso."
-          },
-          "wire": {
-            "titulo": "Cortar Cables",
-            "desc": "Corta los cables correctos en el orden correcto.",
-            "pista": "Un circuito desarmado."
-          },
-          "stealth": {
-            "titulo": "Ruta Sigilosa",
-            "desc": "Cruza sin que te vean las cámaras.",
-            "pista": "Los datos del empleado."
-          }
         }
       },
       "habilidades": {
@@ -307,17 +265,10 @@
       },
       "batalha": {
         "lab": "Laboratorio",
-        "titulo": "Pelea rítmica",
         "restrito": "Área de prueba, solo para admin.",
         "oponente": "Elige la pelea",
         "lutar": "Pelear",
-        "voce": "Tú",
         "sair": "Salir",
-        "energia": "energía {n}",
-        "vitoria": "Ganaste",
-        "derrota": "Caíste",
-        "de_novo": "Otra vez",
-        "som": "Activar o desactivar el sonido",
         "inimigos": {
           "1": {
             "nome": "Saco de Boxeo",
@@ -357,113 +308,15 @@
           }
         },
         "ritmo": {
-          "perfeito": "¡Perfecto!",
-          "bom": "Bien",
-          "raspou": "Casi",
-          "errou": "Fallaste",
-          "apanhou": "¡Te dieron!",
-          "combo": "{n} de combo",
-          "melhor_combo": "Mejor combo: {n}",
-          "legenda": "👊 lados · 🦶 abajo · 💥 centro arriba · ✋ bloquea · 💨 esquiva en el centro",
-          "titulo": "Pelea rítmica",
-          "como": "Las notas vienen de lejos, creciendo. Toca cuando el anillo las toque. El puñetazo viene por los lados, la patada desde abajo, el cabezazo sale del centro hacia arriba. ✋ y 💨 son golpes de él: toca a tiempo para bloquear o esquivar, si no, te pegan.",
-          "desviou": "¡Esquivaste!",
-          "continuar": "Continuar",
-          "pow": "¡PUM!",
-          "fora_da_hora": "¡Fuera de tiempo!",
-          "poderes": {
-            "rajada": {
-              "nome": "Ráfaga",
-              "desc": "4 golpes a tiempo. Daño."
-            },
-            "folego": {
-              "nome": "Aliento",
-              "desc": "Respira y vuelve. Recupera vida."
-            },
-            "geloNegro": {
-              "nome": "Hielo Negro",
-              "desc": "Lo congela: un rato sin atacar, y daño."
-            },
-            "choque": {
-              "nome": "Choque",
-              "desc": "Redoble de 6. Daño fuerte."
-            },
-            "furia": {
-              "nome": "Furia",
-              "desc": "Redoble de 7, el más difícil. Daño brutal."
-            }
-          },
-          "super_pct": "Súper {n}%",
-          "creditos3d": "Modelos 3D: RobotExpressive de Tomás Laulhé (CC0), Boxing Glove de J-Toastie, Sneakers de Poly by Google, Robot Arm de Yali Izzo (CC-BY 3.0), Boots de Isa Lousberg (CC0). · Adventurer de Quaternius (CC0).",
-          "super_dele": "¡Súper de él! Defiende",
-          "super_dele_nome": "Súper de él",
-          "defendeu_pct": "Defendiste {n}%",
-          "tempo_acabou": "¡La música terminó — se acabó el tiempo!",
-          "carregando": "Preparando la pelea...",
           "tutorial": {
-            "cartoes": [
-              {
-                "titulo": "Aquí pelear es ritmo",
-                "texto": "En la arena del LDI no aprietas un botón de golpe. Tocas al ritmo de la música. Cada golpe es una nota."
-              },
-              {
-                "titulo": "La nota viene hacia ti",
-                "texto": "Nace pequeña en el pecho del rival y vuela creciendo hasta su lugar en la pantalla."
-              },
-              {
-                "titulo": "Toca cuando el anillo la toque",
-                "texto": "Alrededor de la nota hay un anillo. Cuando se cierra sobre ella, es el momento. Antes no cuenta. Tranquilo."
-              },
-              {
-                "titulo": "Azul es tuyo, rojo es de él",
-                "texto": "Nota AZUL es tu golpe: aciertas y él lo recibe. Nota ROJA es su golpe: toca para defenderte o lo recibes tú."
-              }
-            ],
-            "entendi": "Entendido",
-            "agora": "¡AHORA!",
-            "cedo": "¡Muy pronto! Espera el anillo.",
-            "ataque": {
-              "titulo": "Ese es TU ataque",
-              "antes": "Nota azul: es tu puñetazo. Espera... todavía no. Mira cómo se cierra el anillo.",
-              "agora": "El anillo se cerró. ¡Toca el puñetazo!"
-            },
-            "chute": {
-              "titulo": "Esa es una PATADA",
-              "antes": "La patada viene por abajo. También es tuya (azul). Espera el anillo.",
-              "agora": "¡Toca la patada!"
-            },
-            "defesa": {
-              "titulo": "Esa es una DEFENSA",
-              "antes": "La nota roja es SU golpe que viene. Si la dejas pasar, te pegan. Espera...",
-              "agora": "¡Toca para frenar su golpe!"
-            },
-            "cabecada": {
-              "titulo": "Ese es un CABEZAZO",
-              "antes": "El cabezazo sale del centro y sube. Es tuyo. Espera que llegue a su lugar.",
-              "agora": "¡Toca el cabezazo!"
-            },
-            "virada": {
-              "titulo": "Este es el REDOBLE del súper",
-              "antes": "Las notas doradas cargan tu súper. Una por vez, a tiempo.",
-              "agora": "¡Toca la dorada! Cada acierto hace el golpe más fuerte."
-            },
-            "sozinho": {
-              "titulo": "Ahora te toca a ti",
-              "texto": "Azul golpeas, rojo defiendes. Siempre cuando el anillo se cierre."
-            },
-            "super": {
-              "titulo": "¡Energía llena!",
-              "texto": "Acertar llena tu barra. Llena, aparecen tus poderes aquí abajo. Elige uno para soltar el SÚPER."
-            }
+            "agora": "¡AHORA!"
           }
         }
       },
       "bolso": {
-        "titulo": "Punto de recuperación",
         "recuperar": "Recuperar todo · $ {n}",
         "usar": "Usar poción · +{n} PV",
         "comprar": "Comprar poción · $ {n}",
-        "fechar": "Cerrar",
         "premio": "Botín de la pelea",
         "ganhou_grana": "+{n} de dinero en el bolsillo",
         "ganhou_pocao": "Encontraste una poción"

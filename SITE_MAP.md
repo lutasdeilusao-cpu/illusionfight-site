@@ -134,7 +134,7 @@ Componentes montados globalmente por `App.jsx`: `AnalyticsPageView`, `AfinidadeT
 | `/games/ldi` | Título do Lendas do LDI (capa da revista → sumário, com Rádio Nina nas opções) | `src/pages/games/LDI/Lobby.jsx` | gratuito |
 | `/games/ldi/game` | História LDI (cenas, escolhas, diário, jogos das Veias, vitória automática e fim) | `src/pages/games/LDI/Game.jsx` | gratuito |
 | `/games/ldi/luta/pistas` | Teste de duelos rítmicos de 2, 3 e 4 pistas | `src/pages/games/LDI/batalha/PistasLab.jsx` | Link direto, fora do sitemap |
-| `/games/ldi/luta` | Laboratório da luta rítmica (`/games/ldi/pentagrama` redireciona pra cá) | `src/pages/games/LDI/batalha/BatalhaLab.jsx` | Só admin (a própria página confere; no dev abre para todos) |
+| `/games/ldi/luta` | Laboratório da luta rítmica | `src/pages/games/LDI/batalha/BatalhaLab.jsx` | Só admin (a própria página confere; no dev abre para todos) |
 | `/games/ldi/jogos` | Laboratório dos jogos do Lendas (todos os jogos das Veias, direto) | `src/pages/games/LDI/jogos/JogosLab.jsx` | Só admin (no dev abre para todos) |
 | `/games/jackcandy` | Jack Dream Beer | `src/pages/games/JackCandy/JackCandy.jsx` | só admin (fora do catálogo) |
 | `/games/minigames` | Coleção MiniGames | `src/pages/games/MiniGames/MiniGames.jsx` | só admin (fora do catálogo) |

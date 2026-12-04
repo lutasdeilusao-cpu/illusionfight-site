@@ -227,7 +227,6 @@ export default function App() {
         <Route path="/games/ldi/luta/pistas" element={<LDIPistas />} />
         <Route path="/games/ldi/luta" element={<LDIBatalhaLab />} />
         <Route path="/games/ldi/jogos" element={<LDIJogosLab />} />
-        <Route path="/games/ldi/pentagrama" element={<Navigate to="/games/ldi/luta" replace />} />
         <Route path="/games/jackcandy" element={<SoAdmin><GameSessionRoute gameId="jack_dream_beer" gameName="Jack Dream Beer" category="ldi"><JackCandy /></GameSessionRoute></SoAdmin>} />
         <Route path="/games/minigames" element={<SoAdmin><GameSessionRoute gameId="minigames" gameName="MiniGames" category="ldi"><MiniGames /></GameSessionRoute></SoAdmin>} />
         <Route path="/games/ldi-gangues" element={<GameSessionRoute gameId="gangues" gameName="LDI Gangues" category="ldi"><GanguesRoute /></GameSessionRoute>} />
