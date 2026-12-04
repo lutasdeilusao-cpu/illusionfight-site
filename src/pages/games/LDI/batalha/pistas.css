@@ -140,7 +140,8 @@
 .lp-trilhos {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(var(--lp-pistas), minmax(0, 1fr));
+  grid-template-columns: repeat(var(--lp-pistas), minmax(0, 92px));
+  justify-content: center;
   flex: 1;
   min-height: 0;
 }
@@ -159,7 +160,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 .lp-pista:nth-child(even) { background: #172c436e; }
-.lp-pista:last-child { border-right: 0; }
+.lp-pista:first-child { border-left: 1px solid #6896c254; }
 .lp-pista[data-fase='vermelho'] { --lp-sinal: #ff647f; }
 .lp-pista[data-fase='amarelo'] { --lp-sinal: #ffda62; }
 .lp-pista[data-fase='verde'] { --lp-sinal: #70ffa5; }
