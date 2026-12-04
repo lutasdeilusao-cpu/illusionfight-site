@@ -5,6 +5,7 @@
 // crachá, água de fora...) — o Faro examina e segue o que bate com o suspeito.
 // As pegadas secam da última pra primeira: secou tudo, o rastro esfria um ponto
 // e as saídas viram só marca apagada. Trilha errada = beco sem saída (esfria).
+// Acertou um cruzamento, as tentativas voltam cheias (Isaias, 04/12/2026).
 // No fim não tem porta marcada: você toca nas entradas possíveis (alçapão,
 // escada, grade...) até a certa acender. onFim({ ok, flags, ... }).
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -66,7 +67,7 @@ export default function Rastro({ t, caso: casoId, onFim }) {
 
   useEffect(() => { if (lendo) { const tm = setTimeout(() => focarPrimeiro('.ldj-pista button'), 200); return () => clearTimeout(tm) } }, [lendo])
 
-  const examinar = p => { somEscolha(); setLendo(p); setVistas(v => (v.includes(p.id) ? v : [...v, p.id])) }
+  const examinar = (p, chave) => { somEscolha(); setLendo(p); setVistas(v => (v.includes(chave) ? v : [...v, chave])) }
 
   const seguir = s => {
     if (fase !== 'rastro') return
@@ -77,6 +78,7 @@ export default function Rastro({ t, caso: casoId, onFim }) {
       if (n <= 0) { setFase('fim'); setOk(false) }
       return
     }
+    setFrio(caso.frio) // acertou o cruzamento: as tentativas voltam cheias
     setFeito(f => [...f, s.alvo]); setAqui(s.alvo)
     if (s.alvo === caso.destino) { setFase('entrada'); setAviso(T('chegou')) }
   }
@@ -116,13 +118,17 @@ export default function Rastro({ t, caso: casoId, onFim }) {
           </button>
         )))}
         {/* o que ficou no chão perto de cada saída */}
-        {fase === 'rastro' && saidas.filter(s => s.pista).map(s => (
-          <button key={`p-${s.pista.id}`} type="button" tabIndex={-1} className={`ldj-rastro__objeto${vistas.includes(s.pista.id) ? ' is-visto' : ''}`}
-            onClick={() => examinar(s.pista)} aria-label={T(`pista.${s.pista.id}.nome`)}
-            style={{ left: `${nos[aqui].x + (nos[s.alvo].x - nos[aqui].x) * 0.36}%`, top: `${nos[aqui].y + (nos[s.alvo].y - nos[aqui].y) * 0.36}%` }}>
-            <img src={s.pista.arte} alt="" draggable="false" />
-          </button>
-        ))}
+        {/* fica do lado da trilha (não em cima das pegadas) e some depois de anotado */}
+        {fase === 'rastro' && saidas.filter(s => s.pista && !vistas.includes(`${aqui}>${s.alvo}`)).map(s => {
+          const a = nos[aqui], b = nos[s.alvo], dx = (b.x - a.x) * caso.proporcao, dy = b.y - a.y, n = Math.hypot(dx, dy) || 1
+          return (
+            <button key={`p-${s.alvo}`} type="button" tabIndex={-1} className="ldj-rastro__objeto"
+              onClick={() => examinar(s.pista, `${aqui}>${s.alvo}`)} aria-label={T(`pista.${s.pista.id}.nome`)}
+              style={{ left: `${a.x + (b.x - a.x) * 0.4 - (dy / n) * 2.2}%`, top: `${a.y + dy * 0.4 + (dx / n) * 6.6}%` }}>
+              <img src={s.pista.arte} alt="" draggable="false" />
+            </button>
+          )
+        })}
         {/* no fim: entradas possíveis, nenhuma marcada */}
         {fase !== 'rastro' && caso.entradas.map(e => (
           <button key={e.id} type="button" tabIndex={-1} className={`ldj-rastro__entrada${tentadas.includes(e.id) ? ' is-tentada' : ''}${ok && e.certa ? ' is-acesa' : ''}`}
