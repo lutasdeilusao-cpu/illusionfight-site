@@ -92,7 +92,7 @@ export default function Rastro({ t, caso: casoId, onFim }) {
 
   const reiniciar = () => { setAqui(caso.inicio); setFeito([caso.inicio]); setFrio(caso.frio); setVistas([]); setTentadas([]); setFase('rastro'); setOk(null); setSeco(0) }
   const visiveis = Math.ceil(PES * (1 - seco)) // seca da última pra primeira
-  const dica = fase === 'fim' ? (ok ? T('achou') : G('esfriou')) : fase === 'entrada' ? T('procure') : T('intro')
+  const dica = fase === 'fim' ? (ok ? T('achou') : `${G('esfriou')} ${T('perdeu')}`) : fase === 'entrada' ? T('procure') : T('intro')
 
   return (
     <div className="ldj ldj-rastro" role="dialog" aria-label={T('titulo')}>
@@ -141,7 +141,7 @@ export default function Rastro({ t, caso: casoId, onFim }) {
 
       <div className="ldj__acoes">
         {fase === 'fim' && !ok && <button type="button" className="lk-botao lk-botao--papel" onClick={reiniciar}>{G('tentar')}</button>}
-        {fase === 'fim' && <button type="button" className="lk-botao lk-botao--principal" onClick={() => onFim({ ok, flags: ok ? caso.flags : [], itens: [], pistas: ok ? [T('achou')] : [] })}>{G('continuar')}</button>}
+        {fase === 'fim' && <button type="button" className="lk-botao lk-botao--principal" onClick={() => onFim({ ok, flags: ok ? caso.flags : (caso.flagsFalha || []), itens: [], pistas: ok ? [T('achou')] : [] })}>{G('continuar')}</button>}
       </div>
 
       <AnimatePresence>

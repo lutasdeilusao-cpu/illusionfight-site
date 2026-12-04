@@ -51,6 +51,8 @@
         "vs_grito": "LUTA!",
         "tempo_quadro": "Quadro: {s}s",
         "encontro_grito": "EMBOSCADA!",
+        "refazer_titulo": "Ainda não",
+        "refazer": "Sem resolver isso não tem como seguir. De novo, do começo.",
         "encontro_titulo": "Encontro no caminho",
         "encontro_ganhou": "Você venceu! Sua próxima luta já começa com meia energia.",
         "encontro_perdeu": "Escapou por pouco. A história segue.",
@@ -747,6 +749,7 @@
             "intro": "Ele saiu com café na mão, tênis encharcado de água de fora e o cordão do crachá da Arena Leste. As pegadas são todas iguais: repare no que ficou no chão de cada saída. Rápido, a água seca.",
             "procure": "As pegadas acabam aqui. Ele entrou em algum lugar. Toque no que pode ser entrada.",
             "chegou": "Fim das pegadas.",
+            "perdeu": "Se continuar assim, você chega atrasado: alguém revira o cubo 47 antes e uma prova do caso some pra sempre. Ou começa de novo.",
             "achou": "A portinha de serviço acende debaixo da sua mão. Foi por aqui que ele entrou.",
             "pista": {
               "cafe": {

@@ -33,7 +33,7 @@
           "tipo": "rastro",
           "id": "beco"
         },
-        "next_falha": "1.faro.2"
+        "next_falha": "1.faro.2b"
       },
       {
         "id": "B",
@@ -46,7 +46,7 @@
           "tipo": "rastro",
           "id": "beco"
         },
-        "next_falha": "1.faro.2"
+        "next_falha": "1.faro.2b"
       }
     ]
   },
@@ -80,6 +80,49 @@
         "id": "B",
         "label": "Não mexer em nada. Esperar quem aparecer",
         "next_scene": "1.faro.3b"
+      }
+    ]
+  },
+  {
+    "id": "1.faro.2b",
+    "title": "Chegou Tarde",
+    "text": [
+      "A água secou antes de você entender o caminho.",
+      "Sobra perguntar. Você pergunta pro cara da barraca de bateria, pra mulher do varal, pro moleque que vende skin pirata. Alguém viu um sujeito molhado? Café na mão?",
+      "Viram. Todo mundo viu. Ninguém sabe pra onde.",
+      "---",
+      "Meia hora depois você acha a porta. Cubo 47.",
+      "Aberta. Escancarada. Gaveta no chão, colchão virado.",
+      "Alguém chegou antes de você e sabia o que estava procurando.",
+      "*Quem chega tarde pega o que sobrou.*",
+      "[SISTEMA] \"VOCÊ PERDEU O RASTRO. Uma pista do cubo 47 foi levada, e essa prova vai faltar no mural do caso.\"",
+      "---",
+      "A caneca que devia estar na mesa não está. Só o anel de café na madeira.",
+      "[NEOGUIDE] \"Usuário do cubo 47: status DESCONHECIDO. Recomendo não entrar em propriedade alheia.\"",
+      "Recomendação anotada.",
+      "*Ignorada também.*"
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Investigar o que sobrou",
+        "jogo": {
+          "tipo": "investigacao",
+          "id": "cubo47"
+        },
+        "next_scene": "1.faro.3",
+        "next_falha": "1.faro.3b",
+        "flags_set": [
+          "FARO_ATRASADO"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "Não mexer em nada. Esperar quem aparecer",
+        "next_scene": "1.faro.3b",
+        "flags_set": [
+          "FARO_ATRASADO"
+        ]
       }
     ]
   },

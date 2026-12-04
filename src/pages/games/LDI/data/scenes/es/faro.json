@@ -33,7 +33,7 @@
           "tipo": "rastro",
           "id": "beco"
         },
-        "next_falha": "1.faro.2"
+        "next_falha": "1.faro.2b"
       },
       {
         "id": "B",
@@ -46,7 +46,7 @@
           "tipo": "rastro",
           "id": "beco"
         },
-        "next_falha": "1.faro.2"
+        "next_falha": "1.faro.2b"
       }
     ]
   },
@@ -80,6 +80,49 @@
         "id": "B",
         "label": "No tocar nada. Esperar a quien aparezca",
         "next_scene": "1.faro.3b"
+      }
+    ]
+  },
+  {
+    "id": "1.faro.2b",
+    "title": "Llegaste Tarde",
+    "text": [
+      "El agua se secó antes de que entendieras el camino.",
+      "Solo queda preguntar. Le preguntas al del puesto de baterías, a la mujer del tendedero, al chico que vende skins piratas. ¿Alguien vio a un tipo empapado? ¿Café en la mano?",
+      "Lo vieron. Todos lo vieron. Nadie sabe adónde fue.",
+      "---",
+      "Media hora después encuentras la puerta. Cubo 47.",
+      "Abierta. De par en par. Cajón en el suelo, colchón dado vuelta.",
+      "Alguien llegó antes que tú y sabía lo que buscaba.",
+      "*Quien llega tarde se lleva lo que sobra.*",
+      "[SISTEMA] \"PERDISTE EL RASTRO. Se llevaron una pista del cubo 47, y esa prueba va a faltar en el mural del caso.\"",
+      "---",
+      "La taza que debía estar en la mesa no está. Solo el aro de café en la madera.",
+      "[NEOGUIDE] \"Usuario del cubo 47: estado DESCONOCIDO. Recomiendo no entrar en propiedad ajena.\"",
+      "Recomendación anotada.",
+      "*Ignorada también.*"
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Investigar lo que quedó",
+        "jogo": {
+          "tipo": "investigacao",
+          "id": "cubo47"
+        },
+        "next_scene": "1.faro.3",
+        "next_falha": "1.faro.3b",
+        "flags_set": [
+          "FARO_ATRASADO"
+        ]
+      },
+      {
+        "id": "B",
+        "label": "No tocar nada. Esperar a quien aparezca",
+        "next_scene": "1.faro.3b",
+        "flags_set": [
+          "FARO_ATRASADO"
+        ]
       }
     ]
   },
