@@ -368,7 +368,7 @@
         "gangues_tag1": "RPG de pandillas",
         "gangues_tag2": "7 territorios",
         "gangues_tag3": "Peleas en grupo",
-        "lendas": "Tu cuerpo es un pentagrama. Elige tu Vena, toma tus decisiones y pelea al ritmo, golpe a golpe.",
+        "lendas": "Una novela gráfica interactiva: elige tu Vena, toma tus decisiones y pelea al ritmo, golpe a golpe.",
         "veias": {
           "1": "Cable Suelto",
           "2": "Lona",
@@ -1332,7 +1332,7 @@
     "game_trumps": "LDI Trumps",
     "game_trumps_desc": "Cartas coleccionables, tu propio mazo, contra la computadora o en línea.",
     "game_ldi": "LDI Leyendas",
-    "game_ldi_desc": "RPG narrativo: elige tu Vena y pelea en el pentagrama, al ritmo.",
+    "game_ldi_desc": "RPG narrativo: elige tu Vena y pelea al ritmo.",
     "game_gangues": "LDI Pandillas",
     "game_gangues_desc": "Arma tu pandilla y toma los barrios de Marélia, pelea a pelea.",
     "game_jack": "Jack Dream Beer",

@@ -368,7 +368,7 @@
         "gangues_tag1": "RPG de gangue",
         "gangues_tag2": "7 territórios",
         "gangues_tag3": "Briga em multidão",
-        "lendas": "Seu corpo é um pentagrama. Escolha sua Veia, faça suas escolhas e lute no ritmo, golpe a golpe.",
+        "lendas": "Uma graphic novel interativa: escolha sua Veia, faça suas escolhas e lute no ritmo, golpe a golpe.",
         "veias": {
           "1": "Fio Solto",
           "2": "Lona",
@@ -1332,7 +1332,7 @@
     "game_trumps": "LDI Super Trunfo",
     "game_trumps_desc": "Cartas colecionáveis, deck próprio, contra o computador ou online.",
     "game_ldi": "LDI Lendas",
-    "game_ldi_desc": "RPG narrativo: escolha sua Veia e lute no pentagrama, no ritmo.",
+    "game_ldi_desc": "RPG narrativo: escolha sua Veia e lute no ritmo.",
     "game_gangues": "LDI Gangues",
     "game_gangues_desc": "Monte a gangue e tome os bairros de Marélia, briga a briga.",
     "game_jack": "Jack Dream Beer",

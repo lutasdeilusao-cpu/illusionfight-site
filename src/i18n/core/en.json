@@ -368,7 +368,7 @@
         "gangues_tag1": "Gang RPG",
         "gangues_tag2": "7 territories",
         "gangues_tag3": "Brawls",
-        "lendas": "Your body is a pentagram. Pick your Vein, make your choices and fight on the beat, strike by strike.",
+        "lendas": "An interactive graphic novel: pick your Vein, make your choices and fight on the beat, strike by strike.",
         "veias": {
           "1": "Loose Wire",
           "2": "Canvas",
@@ -1332,7 +1332,7 @@
     "game_trumps": "LDI Trumps",
     "game_trumps_desc": "Collectible cards, your own deck, against the computer or online.",
     "game_ldi": "LDI Legends",
-    "game_ldi_desc": "Narrative RPG: pick your Vein and fight on the pentagram, on the beat.",
+    "game_ldi_desc": "Narrative RPG: pick your Vein and fight on the beat.",
     "game_gangues": "LDI Gangs",
     "game_gangues_desc": "Build your gang and take Marélia block by block, fight by fight.",
     "game_jack": "Jack Dream Beer",

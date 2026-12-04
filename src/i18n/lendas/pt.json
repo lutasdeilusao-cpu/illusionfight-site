@@ -6,9 +6,6 @@
       "veia_termo": "Veia",
       "veia_explica": "(a sua linha de conhecimento)",
       "lobby": {
-        "desc": "Um livro-jogo no Mundo de Ilusões. Você cai no LDI sem nome, sem rank e sem ninguém. O que você escolhe decide quem você vira lá dentro.",
-        "veias_titulo": "As 5 Veias",
-        "veias_desc": "No começo da jornada, cinco luzes acendem. A que você seguir decide o que você enxerga, que portas abrem e que fim te espera. Jogou uma? Volta e segue outra.",
         "novo": "NOVA JORNADA",
         "nome_label": "Como te chamam no LDI?",
         "nome_placeholder": "Seu nome de jogador",
@@ -24,8 +21,6 @@
         "status_vitoria": "Vencida",
         "status_derrota": "Derrota",
         "status_fork": "Saiu do jogo",
-        "guest_titulo": "Jogando sem conta",
-        "guest_desc": "Sem conta, a jornada vive só nesta aba: recarregou ou fechou, perdeu. Com uma conta grátis, ela fica salva e você continua de onde parou.",
         "guest_criar_conta": "Criar conta grátis",
         "status_encerrado": "encerrado",
         "status_arquivado": "arquivado",
@@ -59,10 +54,7 @@
         "encontro_titulo": "Encontro no caminho",
         "encontro_ganhou": "Você venceu! Sua próxima luta já começa com meia energia.",
         "encontro_perdeu": "Escapou por pouco. A história segue.",
-        "auto_on": "Auto",
-        "auto_off": "Lutar",
         "auto_venceu": "Vitória automática",
-        "auto_dica": "Luta pulada: ligue/desligue a vitória automática",
         "requer_item": "🔒 Precisa de: {item}",
         "requer_grana": "🔒 Precisa de $ {n}"
       },
@@ -140,40 +132,6 @@
           "nome": "Estática",
           "area": "Sintonia",
           "desc": "Tem alguém do outro lado do sinal. Você ouve o chiado por trás do MDI: os ecos, as vozes antigas, o que o sistema tenta abafar."
-        }
-      },
-      "puzzle": {
-        "dificuldade": "Dificuldade",
-        "pular": "Desistir",
-        "ok": "Resolvido",
-        "falha": "Não deu",
-        "continuar": "Continuar",
-        "tipos": {
-          "sliding": {
-            "titulo": "Organizar Dados",
-            "desc": "Deslize os blocos pra remontar o arquivo.",
-            "pista": "Um arquivo remontado do terminal."
-          },
-          "decoder": {
-            "titulo": "Decodificar Sinal",
-            "desc": "Sintonize a frequência certa.",
-            "pista": "Um sinal decodificado da Organização."
-          },
-          "simon": {
-            "titulo": "Sequência de Acesso",
-            "desc": "Repita a sequência de segurança.",
-            "pista": "Um código de acesso."
-          },
-          "wire": {
-            "titulo": "Corte de Cabos",
-            "desc": "Corte os cabos certos na ordem certa.",
-            "pista": "Um circuito desarmado."
-          },
-          "stealth": {
-            "titulo": "Rota Furtiva",
-            "desc": "Atravesse sem ser visto pelas câmeras.",
-            "pista": "Os dados do funcionário."
-          }
         }
       },
       "habilidades": {
@@ -307,17 +265,10 @@
       },
       "batalha": {
         "lab": "Laboratório",
-        "titulo": "Luta rítmica",
         "restrito": "Área de teste, só pra admin.",
         "oponente": "Escolha a luta",
         "lutar": "Lutar",
-        "voce": "Você",
         "sair": "Sair",
-        "energia": "energia {n}",
-        "vitoria": "Você venceu",
-        "derrota": "Você caiu",
-        "de_novo": "De novo",
-        "som": "Ligar ou desligar o som",
         "inimigos": {
           "1": {
             "nome": "Saco de Pancada",
@@ -357,113 +308,15 @@
           }
         },
         "ritmo": {
-          "perfeito": "Perfeito!",
-          "bom": "Bom",
-          "raspou": "Raspou",
-          "errou": "Errou",
-          "apanhou": "Apanhou!",
-          "combo": "{n} de combo",
-          "melhor_combo": "Melhor combo: {n}",
-          "legenda": "👊 lados · 🦶 embaixo · 💥 centro pra cima · ✋ defende · 💨 desvia no centro",
-          "titulo": "Luta rítmica",
-          "como": "As notas vêm de longe, crescendo. Toca quando o anel encostar nela. Soco vem pelos lados, chute vem de baixo, cabeçada sai do centro pra cima. ✋ e 💨 são golpes dele: toca na hora pra defender ou desviar, senão você apanha.",
-          "desviou": "Desviou!",
-          "continuar": "Continuar",
-          "pow": "POW!",
-          "fora_da_hora": "Fora da hora!",
-          "poderes": {
-            "rajada": {
-              "nome": "Rajada",
-              "desc": "4 golpes seguidos no tempo. Dano."
-            },
-            "folego": {
-              "nome": "Fôlego",
-              "desc": "Respira e volta. Recupera vida."
-            },
-            "geloNegro": {
-              "nome": "Gelo Negro",
-              "desc": "Congela ele: um tempo sem atacar, e dano."
-            },
-            "choque": {
-              "nome": "Choque",
-              "desc": "Virada de 6. Dano pesado."
-            },
-            "furia": {
-              "nome": "Fúria",
-              "desc": "Virada de 7, a mais difícil. Dano brutal."
-            }
-          },
-          "super_pct": "Super {n}%",
-          "creditos3d": "Modelos 3D: RobotExpressive de Tomás Laulhé (CC0), Boxing Glove de J-Toastie, Sneakers de Poly by Google, Robot Arm de Yali Izzo (CC-BY 3.0), Boots de Isa Lousberg (CC0). · Adventurer, de Quaternius (CC0).",
-          "super_dele": "Super dele! Defenda",
-          "super_dele_nome": "Super dele",
-          "defendeu_pct": "Defendeu {n}%",
-          "tempo_acabou": "A música acabou — tempo esgotado!",
-          "carregando": "Preparando a luta...",
           "tutorial": {
-            "cartoes": [
-              {
-                "titulo": "Briga aqui é ritmo",
-                "texto": "Na arena do LDI você não aperta botão de soco. Você toca no tempo da música. Cada golpe é uma nota."
-              },
-              {
-                "titulo": "A nota vem até você",
-                "texto": "Ela nasce pequena no peito do adversário e voa crescendo até o lugar dela na tela."
-              },
-              {
-                "titulo": "Toque quando o anel encostar",
-                "texto": "Em volta da nota tem um anel. Quando ele fecha em cima dela, é a hora. Antes disso o toque não vale. Calma."
-              },
-              {
-                "titulo": "Azul é seu, vermelho é dele",
-                "texto": "Nota AZUL é golpe seu: acertou, ele apanha. Nota VERMELHA é golpe dele: toque pra defender, senão você toma."
-              }
-            ],
-            "entendi": "Entendi",
-            "agora": "AGORA!",
-            "cedo": "Cedo demais! Espera o anel.",
-            "ataque": {
-              "titulo": "Isso é um ATAQUE seu",
-              "antes": "Nota azul: é o seu soco. Espera... não toca ainda. Olha o anel fechando.",
-              "agora": "O anel encostou. Toca no soco!"
-            },
-            "chute": {
-              "titulo": "Isso é um CHUTE",
-              "antes": "O chute vem por baixo. Também é seu (azul). Espera o anel fechar.",
-              "agora": "Toca no chute!"
-            },
-            "defesa": {
-              "titulo": "Isso é uma DEFESA",
-              "antes": "Nota vermelha é o golpe DELE vindo. Se você deixar passar, você apanha. Espera...",
-              "agora": "Toca pra segurar o golpe dele!"
-            },
-            "cabecada": {
-              "titulo": "Isso é uma CABEÇADA",
-              "antes": "A cabeçada sai do centro e sobe. Golpe seu. Espera chegar no lugar dela.",
-              "agora": "Toca na cabeçada!"
-            },
-            "virada": {
-              "titulo": "Essa é a VIRADA do super",
-              "antes": "As notas douradas são a carga do seu super. Uma por vez, no tempo.",
-              "agora": "Toca na dourada! Cada acerto deixa o golpe mais forte."
-            },
-            "sozinho": {
-              "titulo": "Agora é com você",
-              "texto": "Azul você bate, vermelho você defende. Sempre quando o anel encostar."
-            },
-            "super": {
-              "titulo": "Energia cheia!",
-              "texto": "Acertar enche a sua barra. Cheia, aparecem os seus poderes aqui embaixo. Escolha um pra soltar o SUPER."
-            }
+            "agora": "AGORA!"
           }
         }
       },
       "bolso": {
-        "titulo": "Ponto de recuperação",
         "recuperar": "Recuperar tudo · $ {n}",
         "usar": "Usar poção · +{n} PV",
         "comprar": "Comprar poção · $ {n}",
-        "fechar": "Fechar",
         "premio": "Espólio da luta",
         "ganhou_grana": "+{n} de grana no bolso",
         "ganhou_pocao": "Achou uma poção"

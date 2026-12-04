@@ -101,7 +101,7 @@ não sabe (uma por visita).
 capítulo na primeira vez; `luta` troca o cabeçalho pela faixa "LUTA · nome".
 
 **Escolha:** `{ id, label, next_scene, requer?: { hab }, veia?, someQuandoSabe?, decisao?,
-flags_required?, flags_set?, isPuzzle?, puzzleType?, puzzleDiff?, next_falha? }`
+flags_required?, flags_set?, jogo?, luta?, next_falha? }`
 
 - `flags_required` não cumprido = a escolha nem aparece (é evento da história,
   não caminho).
@@ -192,20 +192,13 @@ dos minijogos e cada escolha feita, separada por ato.
 
 ---
 
-## 7. Minijogos
+## 7. Jogos das Veias
 
-Três momentos do Ato III abrem um minijogo por cima da cena
-(`components/PuzzleRouter.jsx`, CSS em `components/puzzles.css`). Resolver
-grava uma pista no diário; desistir ou falhar segue pelo `next_falha` (ou pelo
-caminho normal).
-
-| Cena | `puzzleType` | Minijogo |
-|---|---|---|
-| 3.2_dia8 | `terminal` | Peças deslizantes |
-| 3.3_dia9 | `decoder` | Decodificador |
-| 3.4_puzzle | `stealth` | Rota entre câmeras |
-
-Simon Says (`simon`) e Corte de Cabos (`wire`) existem e nenhuma cena usa.
+Os 5 minijogos antigos (deslizantes, decodificador, câmeras, Simon, cabos) e o
+`PuzzleRouter` foram apagados. Cada Veia tem os seus jogos, em `jogos/`
+(registro em `jogos/index.js`, laboratório `/games/ldi/jogos`). Escolha com
+`jogo` abre o jogo por cima da cena; perdeu, segue `next_falha`. Desenho por
+Veia em `VEIAS_PERSONALIDADE.md`.
 
 ---
 
@@ -231,8 +224,7 @@ Veia/Vein/Vena; Fio Solto/Loose Wire/Cable Suelto; Lona/Canvas/Lona;
 Faro/Nose/Olfato; Caô/Hustle/Labia; Estática/Static/Estática. As 15
 habilidades também têm nome adaptado em cada idioma.
 
-**Pendências conhecidas:** os cinco minijogos ainda têm textos fixos em
-português dentro dos componentes.
+
 
 ---
 
@@ -242,147 +234,32 @@ português dentro dos componentes.
    depois dela, cenas próprias de cada Veia, com as habilidades aprendidas em
    lugares e jeitos diferentes por Veia. Habilidades novas nos Atos 2–4.
 2. **Um final por Veia.**
-3. **Batalha do pentagrama** no lugar das lutas narradas — ver §11.
+3. **Duelo de ritmo** no lugar das lutas narradas — ver §11.
 4. **Inglês e espanhol** do texto aprovado.
 
 ---
 
-## 11. Batalha do pentagrama (protótipo)
+## 11. Duelo de ritmo
 
-Laboratório em `/games/ldi/pentagrama` (só admin; no `npm run dev` abre pra
-qualquer um). Motor sem tela em `batalha/motorPentagrama.js` (todas as regras e
-números ficam no topo dele), pra o Lendas e qualquer jogo consumirem depois.
+O pentagrama e a luta 3D (arena three.js, robô animado, partículas) foram
+apagados. A luta da história é o duelo de pistas (`batalha/PistasLab.jsx`,
+regras em `batalha/pistas.js`, fichas em `DUELOS`, músicas em
+`batalha/campanha.js`). Elenco, balanceamento, inventário das lutas e batalha
+facilitada: `PROGRESSAO_DUELO.md`. Laboratórios: `/games/ldi/luta` (escolhe o
+oponente) e `/games/ldi/luta/pistas` (campanha em sequência).
 
-- **O corpo é o tabuleiro:** pentagrama com 5 pontos grandes (cabeça, mão D/E,
-  pé D/E), 4 pequenos (cotovelos e joelhos, entre a mão/pé e o centro), o
-  centro (esquiva) e a bolinha de energia em cima da cabeça (o toque vai pro
-  que estiver mais perto do dedo, bolinha ou cabeça).
-- **Combo = toque ou traço do dedão**, até 4 golpes. Tocar
-  num ponto já liga ele (arrastar também liga); tirar o dedo não fecha nada, o
-  combo continua até a batida acabar. Qualquer ponto, em qualquer ordem — só
-  não liga o mesmo ponto duas vezes seguidas (tocar de novo no último é
-  carga). Alvo generoso (34 no toque).
-- **Ataque e defesa, como porrada (não turno):** quem está atacando desenha o
-  combo; quem está defendendo escolhe até 2 pontos pra proteger, às cegas
-  (não vê os golpes, só sabe quantos vêm: um som por golpe e o aviso "ele vem
-  com N golpes"; com a habilidade de ler a origem vê de onde nasce o 1º).
-  No fim da batida compara os pontos defendidos com os atacados, membro com
-  membro, sem importar a ordem: golpe num membro defendido não dá dano, os
-  outros entram. Defendeu pelo menos um, a vez vira. Atacante parado (sem
-  golpe) perde o tempo e a vez. Vale igual pro jogador e pro inimigo.
-  O inimigo defendendo escolhe 1 ou 2 pontos no começo da batida, apostando
-  (pela `leitura` da ficha) nos membros do seu último ataque.
-- **Bloqueio:** golpe defendido não dá dano. Cotovelo/joelho defendendo mão/pé
-  do mesmo membro devolve 2 no atacante. Quem defende ganha energia pro ataque
-  que vem.
-- **Carga:** tocar de novo no último ponto do combo (ele pisca); cada 3 toques
-  sobem um nível. Carga I: até 2 golpes, energia ×1,5. Carga II: 1 golpe, ×2,2.
-- **Gravidade:** mão e pé 1; cabeça, cotovelo e joelho 2 (+carga). Levar 3+ sem
-  bloquear numa batida = **tonto**: na próxima, 1 golpe só e sem carga.
-- **Valor do golpe:** cada batida tem um golpe cheio (energia × 2,4, × carga;
-  energia 10 por batida, teto 16). Golpe ligado no beat entrega 25% dele,
-  fora do beat 10%: 4 no beat = 100%, 1 no beat + 3 fora = 55%. Cotovelo,
-  joelho e cabeça pesam um pouco mais (o multiplicador de cada ponto).
-- **Toque recusado avisa:** tocar num ponto quando não cabe mais golpe (tonto:
-  1 golpe; o máximo de 4; ou 2 na defesa) treme o tabuleiro e mostra o motivo.
-- **O jogo é tocar no beat:** cada ponto tem um anel que fecha sobre ele a
-  cada tempo do compasso. Tocar quando o anel fecha (até 18% de um tempo pra
-  cada lado) conta no tempo: ponto dourado e brilho. Fora do tempo não é erro,
-  só vale menos (10% em vez de 25%).
-- **Fantasma no ataque:** cada golpe seu aparece como fantasma no ponto, com o
-  som na hora, contra os pontos que ele já escolheu defender: azul entrou,
-  cinza entrou fora do tempo, dourado ele defendeu, tracejado ele esquivou.
-  Na defesa não tem fantasma: é às cegas.
-- **Repetição é castigada:** atacar com o mesmo combo pela 3ª vez seguida, ele
-  já leu e defende exatamente aqueles membros.
-- **Esquiva:** o centro abre raramente (~0,4 s) e é um ponto do traço; passar o
-  dedo por ele aberto, defendendo, esquiva o ataque inteiro e vira a vez.
-- **Poder (Gelo Negro):** a bolinha ⚡ em cima da cabeça enche a barra de poder
-  (embaixo da barra de sangue) a cada toque (+5) e enquanto o dedo segura —
-  tempo sem atacar. Bloquear e apanhar também enchem. A barra pulsa mais forte
-  em 50/70/90%; cheia, mostra SUPER e a sequência azul aparece NA HORA, na
-  batida em que você está (sorteada, só com trechos que não raspam em outro
-  ponto). Desenhou exata: Gelo Negro — 24 de dano, sem bloqueio, congela (tonto
-  na próxima). Na defesa, quebra o ataque dele e vira a vez. A barra zera.
-  Novos poderes entram em `PODERES`.
-- **Ritmo e orientação na hora:** cada batida é um compasso de 8 tempos com
-  bumbo forte (lento 3,4 s · normal 2,6 s · rápido 1,9 s), um som de papel na
-  virada (ataque sobe, defesa desce), a faixa grande ATAQUE/DEFESA e a borda
-  do tabuleiro pulsando 4 vezes por batida na cor do papel. Depois, um compasso
-  de **replay**: o seu pentagrama contra o dele, o passo a passo e a VIRADA
-  quando a posição troca.
-- **Som:** `batalha/somPentagrama.js` (Web Audio, sem arquivo) — compasso,
-  timbre por golpe, bloqueio, esquiva, poder, papel e o tique de cada ponto.
-- **Uma mão:** placar e replay em cima, tabuleiro na metade de baixo; Sair e
-  som no topo, longe do tabuleiro; regras em "Como joga".
-
-**Planejado:** caminho sugerido (o "combo de leitura" com bônus de fluxo, onde
-entram as Veias); visão em
-primeira pessoa (só as luvas); mais poderes; combos liberados aos poucos;
-membro machucado.
-
-### 11.2 As lutas da história
-
-Escolha com `luta: <id do inimigo>` abre a batalha do pentagrama por cima da cena
-(`Game.jsx` → `batalha/LutaPentagrama.jsx`, o mesmo componente do laboratório).
-Venceu, segue pelo `next_scene`; perdeu, vai pro `next_falha` se existir, senão
-tenta de novo. "Ler o Golpe" (23) mostra de onde nasce o 1º golpe dele.
-
-| Cena | Inimigo |
-|---|---|
-| 1.4t Treino | 1 · Saco de Pancada |
-| 1.3d-briga Primeira Luta | 2 · StormByte_91 · o beco |
-| 1.5-briga | 3 · A lutadora sem nome |
-| 1.4a-briga Revanche | 4 · StormByte_91 · a revanche |
-| 1.5a-briga, 3.2-briga | 5 · GhostPulse |
-| 3.3-briga | 6 · IronVeil |
-| 3.6-briga | 7 · Sombra Digital |
-| 4.1a-briga, 4.1d-briga | 8 · NULL_ENTITY (na 4.1d perder leva a `4.2_derrota`) |
-
-O laboratório (`/games/ldi/pentagrama`) continua: é onde se mexe na batalha.
-
-### 11.1 Campanha do pentagrama
-
-Os inimigos do Lendas em ordem de dificuldade (`batalha/campanhaPentagrama.js`).
-Cada luta define o que o inimigo faz e o kit do jogador naquela luta:
-
-| # | Inimigo | Ele | Você |
-|---|---|---|---|
-| 1 | Saco de Pancada | 1 golpe, defende 1 ponto às vezes | 2 pontos, sem poder |
-| 2 | StormByte_91 · o beco | jab-direto | 2 pontos, Gelo Negro |
-| 3 | A lutadora sem nome | mistura chute | 3 pontos, Gelo Negro |
-| 4 | StormByte_91 · a revanche | até 3 golpes, copia combo, super Choque | 3 pontos, + Choque |
-| 5 | GhostPulse | cotovelo/joelho, esquiva, super Cegueira | 4 pontos, + Cegueira |
-| 6 | IronVeil | sempre defende, bate com osso, super Gelo Negro | 4 pontos, os 3 |
-| 7 | Sombra Digital | lê repetição, esquiva, super Cegueira (5 pontos) | 4 pontos, os 3 |
-| 8 | NULL_ENTITY | tudo; super sorteado, 6 pontos | 4 pontos, os 3 |
-
-- **Poderes:** Gelo Negro (22, congela: 1 golpe na próxima), Choque (14,
-  paralisa: a próxima batida inteira parado), Cegueira (10, cega 2 batidas:
-  quem ataca chuta a defesa; quem defende não vê o anel do beat, o fantasma
-  nem quantos golpes vêm).
-- **Escolher o poder:** barra cheia, o jogo pausa inteiro e mostra os poderes do
-  kit; escolheu, a sequência aparece. Errou a sequência, ela fica pra próxima
-  batida. "Agora não" fecha; tocar na ⚡ reabre.
-- **Super do inimigo:** a barra dele enche um tanto por batida. Cheia, numa
-  batida em que ele ataca, aparece o aviso e uma sequência vermelha de 3 a 6
-  pontos diferentes: tocar todos, em qualquer ordem e fora do beat mesmo,
-  defende e a vez vira; escapou um, toma o dano e o efeito.
+---
 
 ## 12. Arquivos
 
 ```
 src/pages/games/LDI/
-├── Lobby.jsx · Game.jsx · Lendas.css
-├── components/
-│   ├── Narrativa.jsx           # as vozes do texto e a revelação
-│   ├── Escolhas.jsx            # cartões e a confirmação de decisão
-│   ├── Diario.jsx
-│   ├── PuzzleRouter.jsx · puzzles.css · Puzzle*.jsx (5 minijogos)
-├── data/
-│   ├── veias.js · habilidades.js
-│   └── scenes/<idioma>/act1–4.json
-├── batalha/                    # motorPentagrama.js · somPentagrama.js · Pentagrama.jsx · BatalhaLab.jsx · Batalha.css
+├── Lobby.jsx · Game.jsx · Lendas.css · styles/
+├── components/                 # Narrativa · Escolhas · Diario · MenuPausa · Opcoes
+├── controle/                   # toque, teclado, mouse e controle
+├── jogos/                      # os jogos de cada Veia + JogosLab
+├── data/                       # veias · habilidades · emblemas · scenes/<idioma>/*.json
+├── batalha/                    # duelo de pistas: PistasLab · pistas · campanha · som · bolso · BatalhaLab
 ├── engine/historia.js          # cenas, escolhas, habilidades
 └── store/useLendasStore.js     # estado + save em lendas_saves
 ```

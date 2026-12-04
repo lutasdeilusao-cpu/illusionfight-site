@@ -12,8 +12,6 @@
 
 /* Barra do topo */
 .ld-barra { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: -16px -16px 0; padding: 10px 16px; background: var(--if-glass); backdrop-filter: var(--if-blur); border-bottom: 1px solid var(--if-hair); }
-.ld-barra__btn { padding: 6px 10px; cursor: pointer; border: 1px solid var(--if-hair-strong); background: transparent; color: var(--text-secondary); font: 700 0.62rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; }
-.ld-barra__auto.is-on { border-color: var(--veia-cor, #22d3ee); color: var(--veia-cor, #22d3ee); }
 .ld-barra__veia { color: var(--veia-cor); border-color: color-mix(in srgb, var(--veia-cor) 50%, transparent); }
 .ld-barra__ato { font: 800 0.6rem var(--font-mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-secondary); }
 
@@ -61,7 +59,6 @@
 /* Confirmação de decisão grande */
 .ld-decisao { position: fixed; inset: 0 var(--app-gutter); z-index: 1200; display: grid; place-items: center; padding: 16px; background: rgba(0, 0, 0, 0.82); overscroll-behavior: none; touch-action: none; }
 .ld-decisao__card { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 26px 18px; text-align: center; border: 1px solid var(--veia-cor, var(--if-teal)); background: var(--if-panel); box-shadow: 0 0 60px color-mix(in srgb, var(--veia-cor, var(--if-teal)) 30%, transparent); }
-.ld-decisao__icone { font-size: 2.6rem; color: var(--veia-cor); }
 .ld-decisao__veia { margin: 0; font: 900 2rem/1 var(--font-display); text-transform: uppercase; color: var(--veia-cor); }
 .ld-decisao__area { margin: 0; font: 800 0.62rem var(--font-mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-secondary); }
 .ld-decisao__desc { margin: 0; font: 400 0.92rem/1.55 var(--font-body); color: var(--if-ink); }
@@ -88,7 +85,6 @@
 .ld-diario__fechar { cursor: pointer; padding: 6px 10px; background: none; border: 1px solid var(--if-hair-strong); color: var(--text-secondary); font: 700 0.6rem var(--font-mono); text-transform: uppercase; }
 .ld-diario small { text-transform: none; letter-spacing: 0; }
 .ld-diario__veia { display: grid; grid-template-columns: 40px 1fr; gap: 6px 10px; align-items: center; padding: 10px; border: 1px solid var(--veia-cor); }
-.ld-diario__veia-icone { font-size: 1.8rem; color: var(--veia-cor); text-align: center; }
 .ld-diario__veia b { display: block; font: 900 1rem var(--font-display); text-transform: uppercase; color: var(--veia-cor); }
 .ld-diario__veia small { font: 600 0.7rem var(--font-body); color: var(--text-secondary); }
 .ld-diario__habs { grid-column: 1 / -1; list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
@@ -104,7 +100,6 @@
 .ld-diario__vazio { margin: 0; font: 600 0.75rem var(--font-body); color: var(--text-secondary); }
 
 /* Minijogo por cima da cena */
-.ld-puzzle { position: fixed; inset: 0 var(--app-gutter); z-index: 1180; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0, 0, 0, 0.9); overscroll-behavior: none; overflow-y: auto; }
 
 /* Fim */
 .ld-fim { justify-content: center; text-align: center; }
@@ -117,31 +112,8 @@
 
 /* Lobby */
 .ld-lobby { gap: 16px; }
-.ld-lobby__titulo { margin: 0; font: 400 2.8rem/1 'Bring Race', var(--font-display); color: var(--if-teal); }
-.ld-lobby__desc { margin: 0; font: 400 0.95rem/1.55 var(--font-body); color: color-mix(in srgb, var(--if-ink) 85%, transparent); }
-.ld-lobby__cta { width: 100%; }
-.ld-lobby__novo { display: flex; flex-direction: column; gap: 10px; padding: 14px; }
-.ld-lobby__link { padding: 6px; cursor: pointer; background: none; border: 0; color: var(--text-secondary); font: 700 0.6rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.1em; }
-.ld-lobby__guest { display: flex; flex-direction: column; gap: 6px; padding: 14px; font: 500 0.82rem/1.5 var(--font-body); }
-.ld-lobby__guest p { margin: 0; color: var(--text-secondary); }
-.ld-lobby__guest a { color: var(--if-amber); font-weight: 800; }
-.ld-lobby__saves, .ld-lobby__veias { display: flex; flex-direction: column; gap: 8px; }
-.ld-lobby__vazio { margin: 0; font: 600 0.8rem var(--font-body); color: var(--text-secondary); }
-.ld-save { display: flex; align-items: center; gap: 10px; padding: 12px; border-left: 2px solid var(--veia-cor, var(--if-hair-strong)); }
-.ld-save__info { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.ld-save__info b { font: 900 1rem var(--font-display); text-transform: uppercase; }
-.ld-save__info small { font: 700 0.62rem var(--font-mono); color: var(--veia-cor, var(--text-secondary)); }
-.ld-save__status { color: var(--if-amber) !important; }
-.ld-lobby__veias ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-.ld-lobby__veias li { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 2px; text-align: center; border: 1px solid color-mix(in srgb, var(--veia-cor) 40%, transparent); }
-.ld-lobby__veias li span { font-size: 1.2rem; color: var(--veia-cor); }
-.ld-lobby__veias li b { font: 900 0.62rem var(--font-display); text-transform: uppercase; color: var(--veia-cor); }
-.ld-lobby__veias li small { font: 600 0.5rem var(--font-mono); color: var(--text-secondary); }
 
 @keyframes ld-pisca { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
-
-/* Batalha do pentagrama por cima da cena. */
-.ld-luta { position: fixed; inset: 0 var(--app-gutter); z-index: 40; overflow-y: auto; overscroll-behavior: none; background: var(--if-panel-flat); }
 
 /* GRAPHIC NOVEL — a cena é uma página de quadrinho.
    O livro guarda a perspectiva (só ele: perspectiva no .ld-page prenderia os overlays
@@ -259,10 +231,6 @@ body:has(.ld-pagina) .scroll-top-btn { visibility: hidden; pointer-events: none;
 .ld-pagina > .if-eyebrow { font-size: 0.8rem; letter-spacing: 0.3em; color: var(--veia-cor); }
 
 /* Tempo de cada quadro: botão discreto no pé da tela (alcance do dedão) + barrinha enchendo. */
-.ld-tempo-zona { position: fixed; bottom: 0; left: var(--app-gutter); z-index: 30; padding: 14px 28px 14px 12px; cursor: pointer; }
-.ld-tempo { display: block; min-height: 44px; padding: 10px 16px; cursor: pointer;
-  background: rgba(0, 0, 0, 0.7); border: 1px solid var(--if-hair-strong); color: var(--if-ink); font: 800 0.74rem var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase;
-  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%); }
 .ld-relogio { position: fixed; bottom: 0; left: var(--app-gutter); right: var(--app-gutter); z-index: 31; height: 4px; pointer-events: none;
   background: var(--veia-cor); transform-origin: left; animation: ld-relogio var(--dur) linear both; opacity: 0.85; }
 @keyframes ld-relogio { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -272,16 +240,10 @@ body:has(.ld-pagina) .scroll-top-btn { visibility: hidden; pointer-events: none;
   background: rgba(0, 0, 0, 0.7); border: 1px solid var(--if-hair-strong); color: var(--if-ink); font: 800 0.66rem var(--font-mono);
   clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%); }
 .ld-bolso b { font-weight: 800; white-space: nowrap; }
-.ld-bolso__pv { width: 40px; height: 6px; background: var(--if-hair); }
-.ld-bolso__pv i { display: block; height: 100%; width: calc(var(--v) * 100%); background: var(--if-danger); }
 .ld-bolso-overlay { position: fixed; inset: 0 var(--app-gutter); z-index: 60; display: flex; align-items: flex-end; padding: 16px; background: rgba(0, 0, 0, 0.6); overscroll-behavior: none; }
-.ld-bolso-painel { width: 100%; display: flex; flex-direction: column; gap: 10px; padding: 16px; }
-.ld-bolso-painel__linha { margin: 0; font: 800 0.9rem var(--font-mono); color: var(--if-ink); }
-.ld-bolso-painel .if-btn:disabled { opacity: 0.4; cursor: default; }
 
 /* Teclado/controle (controle/lendasControle.js): o selecionado acende. */
-html.ld-teclado .ld-escolha:focus, html.ld-teclado .ld-decisao__ok:focus, html.ld-teclado .ld-decisao__voltar:focus,
-html.ld-teclado .ld-reler:focus, html.ld-teclado .ld-barra__btn:focus, html.ld-teclado .ld-diario__fechar:focus {
+html.ld-teclado .ld-escolha:focus, html.ld-teclado .ld-decisao__ok:focus, html.ld-teclado .ld-decisao__voltar:focus, html.ld-teclado .ld-reler:focus, html.ld-teclado .ld-diario__fechar:focus {
   outline: 2px solid var(--if-amber, #f59e0b); outline-offset: 3px; box-shadow: 0 0 18px rgba(245, 158, 11, .45);
 }
 

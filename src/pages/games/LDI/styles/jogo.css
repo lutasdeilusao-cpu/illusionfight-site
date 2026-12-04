@@ -9,20 +9,6 @@
   border-image: url('../assets/ui/barra.webp') 0 60 50 fill / 0 22px 22px stretch;
 }
 .ld-barra__ato { font: 800 1rem var(--lk-letra); letter-spacing: .14em; color: var(--lk-ciano); }
-.ld-barra__dir { display: flex; gap: 6px; align-items: center; }
-.ld-barra__ico {
-  display: inline-flex; align-items: center; gap: 4px; min-height: 46px; min-width: 46px; padding: 0 8px;
-  background: none; border: 10px solid transparent;
-  border-image: url('../assets/ui/ico-botao.webp') 40 fill / 10px stretch;
-  color: var(--lk-papel-letra); font: 800 .9rem var(--lk-letra); text-transform: uppercase; letter-spacing: .04em;
-  transition: transform .12s cubic-bezier(.3, 1.6, .5, 1);
-}
-.ld-barra__ico img { width: 26px; height: 26px; object-fit: contain; }
-.ld-barra__ico small { font: inherit; white-space: nowrap; }
-.ld-barra__auto.is-on { border-image-source: url('../assets/ui/ico-botao-foco.webp'); border-image-slice: 50 fill; color: var(--lk-tinta); }
-.ld-barra__auto:not(.is-on) img { filter: grayscale(1); }
-@media (hover: hover) { .ld-barra__ico:hover { transform: scale(1.06); } }
-html.ld-teclado .ld-barra__ico:focus { outline: none; transform: scale(1.06); border-image-source: url('../assets/ui/ico-botao-foco.webp'); border-image-slice: 50 fill; color: var(--lk-tinta); }
 @media (max-width: 400px) { .ld-barra__veia small { display: none; } }
 
 /* A escolha: o último quadro (moldura desenhada), centralizado; opções = legendas desenhadas */
