@@ -812,14 +812,14 @@
             "entrada": {
               "alcapao": "Alçapão de porão. Trancado por fora, com poeira em cima.",
               "escada": "Escada de incêndio. Ferrugem intacta: ninguém subiu.",
-              "aco": "Porta de aço de enrolar. Cadeado velho, sem marca de mão.",
+              "aco": "Porta dos fundos. Cadeado velho, sem marca de mão.",
               "bueiro": "Tampa de bueiro. Pesada demais pra quem está com café na mão.",
               "janela": "Janela do subsolo. Teia de aranha inteira."
             },
             "entrada_nome": {
               "alcapao": "Alçapão",
               "escada": "Escada de incêndio",
-              "aco": "Porta de aço",
+              "aco": "Porta dos fundos",
               "bueiro": "Bueiro",
               "servico": "Porta de serviço",
               "janela": "Janela do subsolo"

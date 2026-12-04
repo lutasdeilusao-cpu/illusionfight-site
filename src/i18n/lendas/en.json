@@ -812,14 +812,14 @@
             "entrada": {
               "alcapao": "Cellar hatch. Locked from outside, dust on top.",
               "escada": "Fire escape. Untouched rust: nobody climbed.",
-              "aco": "Rolling steel door. Old padlock, no hand marks.",
+              "aco": "Back door. Old padlock, no hand marks.",
               "bueiro": "Manhole cover. Too heavy for someone holding coffee.",
               "janela": "Basement window. Spider web intact."
             },
             "entrada_nome": {
               "alcapao": "Hatch",
               "escada": "Fire escape",
-              "aco": "Steel door",
+              "aco": "Back door",
               "bueiro": "Manhole",
               "servico": "Service door",
               "janela": "Basement window"
