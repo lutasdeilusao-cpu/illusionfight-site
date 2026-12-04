@@ -33,7 +33,8 @@
           "tipo": "rastro",
           "id": "beco"
         },
-        "next_falha": "1.faro.2b"
+        "next_falha": "1.faro.2b",
+        "aviso_falha": "If you move on like this, you arrive late: someone ransacks cube 47 first and one proof of the case is gone for good."
       },
       {
         "id": "B",
@@ -46,7 +47,8 @@
           "tipo": "rastro",
           "id": "beco"
         },
-        "next_falha": "1.faro.2b"
+        "next_falha": "1.faro.2b",
+        "aviso_falha": "If you move on like this, you arrive late: someone ransacks cube 47 first and one proof of the case is gone for good."
       }
     ]
   },
@@ -649,7 +651,8 @@
           "tipo": "investigacao",
           "id": "mural"
         },
-        "next_falha": "4.faro.2b"
+        "next_falha": "4.faro.2b",
+        "final_bom": true
       }
     ]
   },

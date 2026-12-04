@@ -136,8 +136,7 @@
           "tipo": "golpe",
           "id": "storm"
         },
-        "next_scene": "1.lona.5",
-        "next_falha": "1.lona.5"
+        "next_scene": "1.lona.5"
       }
     ]
   },
@@ -524,7 +523,8 @@
           "tipo": "golpe",
           "id": "null"
         },
-        "next_falha": "4.lona.2b"
+        "next_falha": "4.lona.2b",
+        "final_bom": true
       }
     ]
   },

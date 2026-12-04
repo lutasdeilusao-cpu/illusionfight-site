@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useLanguage } from '../../../context/LanguageContext'
 import { useReader } from '../../../context/ReaderContext'
 import { useEventos } from '../../../context/EventosContext'
-import { useLendasStore } from './store/useLendasStore'
+import { useLendasStore, DESLIZES_LIMITE, deslizesDe } from './store/useLendasStore'
 import { veiaPorId, romano } from './data/veias'
 import Narrativa, { arteDe } from './components/Narrativa'
 import Escolhas from './components/Escolhas'
@@ -168,6 +168,7 @@ export default function Game() {
   const onEscolher = ch => {
     if (!prepararEscolha({ vencidaEm, bonusEnergia, cenasSemEncontro: cenasSemEncontro.current })) return
     if (ch.luta && vencidaEm !== cena.id) { ligarSom(); setEscolhaAberta(false); setLuta({ escolha: ch, tentativa: 0, vs: true }); return }
+    if (ch.jogo && ch.final_bom && ch.next_falha && deslizesDe(save) >= DESLIZES_LIMITE) { setEscolhaAberta(false); setFechado(true); escolher(ch, true); return }
     if (ch.jogo) { setEscolhaAberta(false); setJogo(ch); return }
     cenasSemEncontro.current++
     if (save.veia && !ch.luta && cenasSemEncontro.current >= ENCONTRO_FOLGA && Math.random() < ENCONTRO_CHANCE) {
@@ -227,10 +228,14 @@ export default function Game() {
   // next_scene) é obrigatório: perdeu, recomeça do zero até vencer (Isaias,
   // 04/12/2026: "se não, não existe motivo para o desafio existir").
   const [refazer, setRefazer] = useState(0)
+  const [perdeu, setPerdeu] = useState(null) // { ch, res }: perdeu um desafio que tem consequência
+  const [fechado, setFechado] = useState(false) // chegou no fim com deslizes demais
+  useEffect(() => { if (!fechado) return; const tm = setTimeout(() => setFechado(false), 5000); return () => clearTimeout(tm) }, [fechado])
   useEffect(() => { if (!refazer) return; const tm = setTimeout(() => setRefazer(0), 3200); return () => clearTimeout(tm) }, [refazer])
   const fimJogo = res => {
     const ch = jogo
-    if (!res.ok && (!ch.next_falha || ch.next_falha === ch.next_scene)) { setJogo({ ...ch }); setRefazer(n => n + 1); return }
+    if (!res.ok && !ch.next_falha) { setJogo({ ...ch }); setRefazer(n => n + 1); return }
+    if (!res.ok) { setPerdeu({ ch, res }); return }
     setJogo(null)
     ganhar(res)
     escolher(ch, !res.ok)
@@ -413,6 +418,29 @@ export default function Game() {
       )}
       {jogo && JOGOS[jogo.jogo?.tipo] && (() => { const Jogo = JOGOS[jogo.jogo.tipo]; return <Jogo key={refazer ? `r${refazer}` : 'j'} t={t} caso={jogo.jogo.id} onFim={fimJogo} /> })()}
       <AnimatePresence>
+        {perdeu && (() => {
+          const n = deslizesDe(save) + 1
+          const aviso = perdeu.ch.aviso_falha || t('games.ldi.jogo.deslize_padrao')
+          return (
+            <motion.div key="perdeu" className="ld-deslize" role="alertdialog" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+              <div className="lk-painel ld-deslize__caixa">
+                <small>{t('games.ldi.jogo.deslize_titulo')}</small>
+                <p>{aviso}</p>
+                <b className={n >= DESLIZES_LIMITE ? 'is-ruim' : ''}>{t(n >= DESLIZES_LIMITE ? 'games.ldi.jogo.deslize_fecha' : 'games.ldi.jogo.deslize_conta', { n, max: DESLIZES_LIMITE })}</b>
+                <div className="ld-deslize__acoes">
+                  <button type="button" className="lk-botao lk-botao--principal" onClick={() => { setJogo({ ...perdeu.ch }); setRefazer(r => r + 1); setPerdeu(null) }}>{t('games.ldi.jogo.deslize_tentar')}</button>
+                  <button type="button" className="lk-botao lk-botao--papel" onClick={() => { const { ch, res } = perdeu; setPerdeu(null); setJogo(null); ganhar(res); escolher(ch, true) }}>{t('games.ldi.jogo.deslize_seguir')}</button>
+                </div>
+              </div>
+            </motion.div>
+          )
+        })()}
+        {fechado && (
+          <motion.div key="fechado" className="ld-aprendeu ld-aprendeu--refazer" initial={{ y: -30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setFechado(false)}>
+            <small>{t('games.ldi.jogo.fechado_titulo')}</small>
+            <b>{t('games.ldi.jogo.fechado', { max: DESLIZES_LIMITE })}</b>
+          </motion.div>
+        )}
         {refazer > 0 && jogo && (
           <motion.div key={`refazer${refazer}`} className="ld-aprendeu ld-aprendeu--refazer" initial={{ y: -30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setRefazer(0)}>
             <small>{t('games.ldi.jogo.refazer_titulo')}</small>

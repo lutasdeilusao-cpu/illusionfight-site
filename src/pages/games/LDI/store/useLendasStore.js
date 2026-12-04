@@ -14,6 +14,12 @@ const SAVE_VAZIO = {
 const FLAG_RETORNO = '__retorno_escolha'
 const COLUNAS = 'id,nome,veia,habilidades,cena,ato,flags,pistas,diario,status,atualizado_em'
 
+// Deslizes (Isaias, 04/12/2026): todo desafio tem consequência; o jogador é
+// avisado a cada derrota e, com 3, a escolha marcada `final_bom` vai direto pro
+// caminho de derrota dela (o final ruim da Veia).
+export const DESLIZES_LIMITE = 3
+export const deslizesDe = save => save?.flags?.deslizes || 0
+
 export const useLendasStore = create((set, get) => ({
   save: SAVE_VAZIO,
   userId: null,
@@ -84,6 +90,8 @@ export const useLendasStore = create((set, get) => ({
     const { save, cena, escolhaPendente, ultimaEscolha } = get()
     const destino = falhou && escolha.next_falha ? escolha.next_falha : escolha.next_scene
     const novo = aplicarEscolha(save, cena, escolha)
+    // perdeu um desafio e seguiu assim = 1 deslize; com DESLIZES_LIMITE o final bom da Veia fecha
+    if (falhou && escolha.jogo && escolha.next_falha) novo.flags = { ...novo.flags, deslizes: (novo.flags.deslizes || 0) + 1 }
     const fim = fimDe(destino)
     const retorno = escolhaPendente?.retorno || ultimaEscolha
     const decisao = { ultimaEscolha: retorno, escolhaPendente: null }

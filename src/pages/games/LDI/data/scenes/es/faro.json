@@ -33,7 +33,8 @@
           "tipo": "rastro",
           "id": "beco"
         },
-        "next_falha": "1.faro.2b"
+        "next_falha": "1.faro.2b",
+        "aviso_falha": "Si sigues así, llegas tarde: alguien revuelve el cubo 47 antes y una prueba del caso desaparece para siempre."
       },
       {
         "id": "B",
@@ -46,7 +47,8 @@
           "tipo": "rastro",
           "id": "beco"
         },
-        "next_falha": "1.faro.2b"
+        "next_falha": "1.faro.2b",
+        "aviso_falha": "Si sigues así, llegas tarde: alguien revuelve el cubo 47 antes y una prueba del caso desaparece para siempre."
       }
     ]
   },
@@ -649,7 +651,8 @@
           "tipo": "investigacao",
           "id": "mural"
         },
-        "next_falha": "4.faro.2b"
+        "next_falha": "4.faro.2b",
+        "final_bom": true
       }
     ]
   },
