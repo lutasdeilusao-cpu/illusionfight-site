@@ -302,7 +302,8 @@
         "melhor_combo": "Best combo",
         "proximo": "Next duel",
         "repetir": "Retry duel",
-        "escolher": "Choose lanes"
+        "duelo_etapa": "Fight {n} of {total}",
+        "escolher": "Back to fight menu"
       },
       "batalha": {
         "lab": "Lab",

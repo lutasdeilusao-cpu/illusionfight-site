@@ -302,7 +302,8 @@
         "melhor_combo": "Melhor combo",
         "proximo": "Próximo duelo",
         "repetir": "Repetir duelo",
-        "escolher": "Escolher pistas"
+        "duelo_etapa": "Duelo {n} de {total}",
+        "escolher": "Voltar ao duelo"
       },
       "batalha": {
         "lab": "Laboratório",

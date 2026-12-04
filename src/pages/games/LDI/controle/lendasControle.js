@@ -38,7 +38,7 @@ export const useModoControle = () => useSyncExternalStore(assinar, modoControle,
 export const useMarcaControle = () => useSyncExternalStore(assinar, marcaControle, () => 'xbox')
 
 // ── Camadas: a navegação fica presa na da frente ──────────────────────────
-const CAMADAS = ['.ldj-pista', '.ldj', '.ld-lab', '.ld-decisao', '.ld-bolso-overlay', '.ld-pausa', '.ld-opcoes', '.ld-diario', '.ld-escolha-overlay', '.ld-sumario', '.ld-titulo', '.ld-page', '.ld-lobby']
+const CAMADAS = ['.lp-page', '.ldj-pista', '.ldj', '.ld-lab', '.ld-decisao', '.ld-bolso-overlay', '.ld-pausa', '.ld-opcoes', '.ld-diario', '.ld-escolha-overlay', '.ld-sumario', '.ld-titulo', '.ld-page', '.ld-lobby']
 export function camadaDoTopo() {
   for (const sel of CAMADAS) {
     const els = [...document.querySelectorAll(sel)]
