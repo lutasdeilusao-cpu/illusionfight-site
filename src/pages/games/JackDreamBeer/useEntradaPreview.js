@@ -4,7 +4,7 @@ export default function useEntradaPreview(container) {
   useEffect(() => {
     let quadro
     let anterior = []
-    const botoes = () => [...(container.current?.querySelectorAll('button:not(:disabled), a[href]') ?? [])]
+    const botoes = () => [...(container.current?.querySelectorAll('button:not(:disabled), a[href], [data-jdb-movimento]') ?? [])]
       .filter(elemento => elemento.getClientRects().length > 0)
     const mover = passo => {
       const lista = botoes()
@@ -14,20 +14,40 @@ export default function useEntradaPreview(container) {
     }
     const teclado = evento => {
       if (!container.current?.contains(document.activeElement) || evento.altKey || evento.ctrlKey || evento.metaKey) return
-      if (['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(evento.key)) {
+      if (evento.key === 'Escape') {
+        const voltar = container.current?.querySelector('[data-jdb-voltar]')
+        if (voltar) {
+          evento.preventDefault()
+          voltar.click()
+        }
+      }
+      if (['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(evento.key) && !evento.target.matches('input, select')) {
         evento.preventDefault()
         mover(['ArrowDown', 'ArrowRight'].includes(evento.key) ? 1 : -1)
       }
     }
     const controle = () => {
       const pad = [...(navigator.getGamepads?.() ?? [])].find(Boolean)
-      const atual = [pad?.buttons[0]?.pressed, pad?.buttons[12]?.pressed || pad?.buttons[14]?.pressed,
-        pad?.buttons[13]?.pressed || pad?.buttons[15]?.pressed]
-      if (atual[1] && !anterior[1]) mover(-1)
-      if (atual[2] && !anterior[2]) mover(1)
+      const direcoes = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']
+      const atual = [pad?.buttons[0]?.pressed, ...direcoes.map((_, indice) => pad?.buttons[12 + indice]?.pressed),
+        pad?.buttons[1]?.pressed]
+      const foco = document.activeElement
+      direcoes.forEach((tecla, indice) => {
+        if (!atual[indice + 1] || anterior[indice + 1]) return
+        const rua = foco?.closest('[data-jdb-movimento]')
+        if (rua) rua.dispatchEvent(new KeyboardEvent('keydown', { key: tecla, bubbles: true }))
+        else mover(indice % 2 === 0 ? -1 : 1)
+      })
       if (atual[0] && !anterior[0]) {
-        if (container.current?.contains(document.activeElement)) document.activeElement.click()
+        if (foco?.matches('[data-jdb-movimento], svg [role="button"]')) {
+          foco.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
+        } else if (container.current?.contains(foco)) foco.click()
         else mover(1)
+      }
+      if (atual[5] && !anterior[5]) {
+        const voltar = container.current?.querySelector('[data-jdb-voltar]')
+        if (voltar) voltar.click()
+        else container.current?.querySelector('.jdb-doca button')?.focus()
       }
       anterior = atual
       quadro = window.requestAnimationFrame(controle)
