@@ -16,6 +16,11 @@ for M in ${MUNDOS:-pista feira baixada vila}; do
   done; fi
   if [ "$M" = alto ]; then SLOT="$SLOT" MUNDO=morro SO=informante_alto HEADLESS=1 ESPERA=500 node bot-gangues/bot.mjs >> $OUT/caos_alto_avais.txt 2>&1
     echo "- alto: recado → $(grep -o "SO informante_alto: .*" $OUT/caos_alto_avais.txt | tail -1)" >> $R; fi
+  # Laje: recado no Alto e as 6 linhas do Retalho cortadas lá embaixo (como faria quem quer o chefe mais fraco).
+  if [ "$M" = laje ]; then for P in alto:informante_laje pista:linha_pista feira:linha_feira baixada:linha_baixada vila:linha_vila morro:linha_morro alto:linha_alto; do
+    SLOT="$SLOT" MUNDO=${P%%:*} SO=${P#*:} HEADLESS=1 ESPERA=500 node bot-gangues/bot.mjs >> $OUT/caos_laje_avais.txt 2>&1
+    echo "- laje: ${P#*:} → $(grep -o "SO ${P#*:}: .*" $OUT/caos_laje_avais.txt | tail -1)" >> $R
+  done; fi
   for t in 1 2 3; do
     ini=$(date +%s)
     CAOS=$CAOS SLOT="$SLOT" MUNDO=$M HEADLESS=1 ESPERA=500 FIM=1000 LIMITE=28800000 node bot-gangues/bot.mjs > $OUT/caos_$M.txt 2>&1

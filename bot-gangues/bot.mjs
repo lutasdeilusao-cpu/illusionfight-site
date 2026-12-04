@@ -56,6 +56,15 @@ const MUNDOS = {
   // Vila (data/cenas/vila/*.js, território 4): prédio vertical. Térreo livre; o Bloco A
   // abre batendo o Cadeado e cada andar abre batendo quem segura o patamar (subida pela
   // escada; o elevador é atalho opcional). Chefe Ferrugem na cobertura (10º andar).
+  // Laje (território 7, o FINAL): rua → sala de costura (6 salas) → topo (2 fases + O Retalho).
+  laje: {
+    label: /laje/i, tunel: '__sem_tunel', tunelAberto: '__nunca', fimLojas: '__nunca', inicio: 'ultima_guarda',
+    descanso: 'birosca_laje', descanso2: 'birosca_laje', posMuro: '__nunca', agiota: 'ponto_da_laje',
+    lojaAntes: 'loja_laje', lojaDepois: 'loja_laje', ferreiro: 'alfaiataria',
+    ORDEM: ['ultima_guarda','revanche_carvao','fiapo','revanche_cobrador','agulha','revanche_fura_bucho','linha_reta','revanche_ferrugem','revanche_zefa','costura_fina','tesoura','corte_certo','revanche_contador','fase_costura','fase_colcha','__chefe'],
+    NIVEL: { ultima_guarda: 86, revanche_carvao: 87, fiapo: 88, revanche_cobrador: 89, agulha: 90, revanche_fura_bucho: 91, linha_reta: 92, revanche_ferrugem: 93, revanche_zefa: 94, costura_fina: 95, tesoura: 96, corte_certo: 97, revanche_contador: 98, fase_costura: 98, fase_colcha: 99, __chefe: 100 },
+    REP: {}, FARM: ['rinha_laje_topo','ultima_guarda'],
+  },
   alto: {
     label: /alto/i, tunel: '__sem_tunel', tunelAberto: '__nunca', fimLojas: '__nunca', inicio: 'porta_aco',
     descanso: 'birosca_alto', descanso2: 'birosca_alto', posMuro: '__nunca', agiota: 'divida_do_alto',
@@ -84,8 +93,8 @@ const MUNDOS = {
 }
 const CFG = MUNDOS[MUNDO]
 // Nome do mundo e do chefe pro relatório e pros marcos (antes o relatório dizia sempre Pista/Carvão).
-const NOME_MUNDO = { pista: 'Pista', feira: 'Feira', baixada: 'Baixada', vila: 'Vila', morro: 'Morro', alto: 'Alto' }[MUNDO] || MUNDO
-const CHEFE = { pista: 'Carvão', feira: 'Cobrador', baixada: 'Fura-Bucho', vila: 'Ferrugem', morro: 'A Fera', alto: 'Contador' }[MUNDO] || 'do mundo'
+const NOME_MUNDO = { pista: 'Pista', feira: 'Feira', baixada: 'Baixada', vila: 'Vila', morro: 'Morro', alto: 'Alto', laje: 'Laje' }[MUNDO] || MUNDO
+const CHEFE = { pista: 'Carvão', feira: 'Cobrador', baixada: 'Fura-Bucho', vila: 'Ferrugem', morro: 'A Fera', alto: 'Contador', laje: 'Retalho' }[MUNDO] || 'do mundo'
 const hora = () => new Date().toISOString().slice(11, 19)
 const note = (m) => { const l = `[${hora()}] ${m}`; console.log(l); log.push(l) }
 const marco = (m) => { marcos.push({ t: Math.round((Date.now() - T0) / 1000), m, v: typeof tempoVideo === 'function' ? tempoVideo() : '' }); note('★ ' + m); try { fs.writeFileSync(OUT + '/CAPITULOS.txt', marcos.map(x => `${x.v} ${x.m}`).join('\n')) } catch {} }
@@ -211,6 +220,7 @@ async function instalarPlanejador() {
       const amb = M.montarAmbiente(CENA, local, prog, baseFeita, Boolean(prog.boss), st.storyProgress?.__flags || {})
       return { amb, prog, local, baseFeita, st }
     }
+    window.__botMontarRua = (prog, baseFeita, st) => M.montarAmbiente(CENA, null, prog, baseFeita, Boolean(prog.boss), st.storyProgress?.__flags || {})
     window.__botPos = () => { const el = document.querySelector('.gang-world-player'); return el && { x: Math.round(parseFloat(el.style.left)), y: Math.round(parseFloat(el.style.top)) } }
     const achar = (amb, id) => amb?.alvos.find(a => id === '__chefe' ? a.ehChefe : a.id === id)
     window.__botEstado = () => {
@@ -301,6 +311,8 @@ const ESCOLHA = {
   aluguel_vencido: [/paga/i], dona_neide: [/pega/i], informante_morro: [/recebe|recado/i], vizinho: [/ouve|escut/i],
   aval_morro_pista: [/paga/i], aval_morro_feira: [/entrega/i], aval_morro_baixada: [/entrega/i],
   cinco_verme: [/porrada/i], cinco_presa: [/porrada/i], cinco_engrenagem: [/porrada/i], cinco_quase: [/porrada/i], cinco_quarto: [/porrada/i], informante_laje: [/recebe/i],
+  linha_pista: [/corta/i], linha_feira: [/corta/i], linha_baixada: [/corta/i], linha_vila: [/corta/i], linha_morro: [/corta/i], linha_alto: [/corta/i],
+  birosca_laje: [[/Recuperar com o caído/i, /Descansar/i], /Só quer|informa/i],
   birosca_alto: [[/Recuperar com o caído/i, /Descansar/i], /Só quer|informa/i],
   morador: [/ouve/i], creche: [/ouve/i], informante_alto: [/recebe/i], birosca_morro: [[/Recuperar com o caído/i, /Descansar/i], /Só quer|informa/i],
 }
@@ -999,7 +1011,10 @@ async function jogar() {
       // ponto de interior: só se a porta do interior já abre (ou já está lá dentro)
       // dentro de um interior a lista só tem os alvos de lá: ponto de rua conta como visível (o irPara sai e procura)
       if (!d) return Boolean(s.local)
-      return s.local?.id === d.inter || s.alvos.some(a => a.porta === d.inter && a.estado !== 'trancado')
+      if (s.local?.id === d.inter) return true
+      // dentro de OUTRO interior (ex.: birosca depois de curar) a porta deste não está na lista: pergunta à rua
+      if (s.local) return page.evaluate(i => { const { amb, prog, baseFeita, st } = window.__botAmb(); const r = window.__botMontarRua?.(prog, baseFeita, st); return r ? r.alvos.some(a => a.ehPorta && a.interId === i && a.estado !== 'trancado') : true }, d.inter).catch(() => true)
+      return s.alvos.some(a => a.porta === d.inter && a.estado !== 'trancado')
     }
     let prox = null
     for (const id of ORDEM) { if (id === '__chefe' ? s.boss : (s.resolvidos.includes(id) || feitoLocal.has(id))) continue; if (await visivel(id)) { prox = id; break } }
@@ -1060,7 +1075,7 @@ const TELAS = [
   }],
   ['recrutar-vaga', '.gang-roster-carousel__recrutar, .gang-new-sheet', async () => { marco('recrutando membro novo (vaga livre)'); await click('.gang-roster-carousel__recrutar, .gang-new-sheet') }],  // o botão mudou no redesign do lobby
   ['lobby', '.gang-lobby-brigar', async () => { await click('.gang-lobby-brigar') }],
-  ['modos', '.gang-modes-card--historia', async () => { await click('.gang-modes-dif-btn--facil'); await sleep(300); await click('.gang-modes-card--historia') }],
+  ['modos', '.gang-modes-card--historia', async () => { await click(MUNDO === 'laje' ? '.gang-modes-dif-btn--medio' : '.gang-modes-dif-btn--facil') /* a Laje bloqueia o fácil (design) */; await sleep(300); await click('.gang-modes-card--historia') }],
   ['mapa-confirma', '.gang-world__pergunta-acoes', async () => { await click('.gang-world__pergunta-acoes button:not(.is-nao)') }],
   ['mapa', '.gang-world__map', async () => {
     // 1ª vez no mapa: passa no lobby pra ver se tem vaga de recruta (o chefe derrotado libera uma).
