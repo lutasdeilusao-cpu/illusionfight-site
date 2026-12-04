@@ -100,6 +100,16 @@ export default function JackPreview() {
     return () => setReaderMode(false)
   }, [setReaderMode])
 
+  useEffect(() => {
+    if (document.activeElement !== document.body) return
+    if (opcoes) {
+      container.current?.querySelector('.jdb-opcoes button')?.focus({ preventScroll: true })
+    } else if (tela === 'mapa') {
+      container.current?.querySelector(dentro ? '.jdb-interacao button:not(:disabled)' : '.jdb-rua')
+        ?.focus({ preventScroll: true })
+    }
+  }, [dentro, opcoes, tela])
+
   function mostrarRota(id) {
     const atividade = estado.rotas[id]
     const rodadas = estado.concluidas[id] ?? 0
