@@ -19,6 +19,7 @@ const defaultState = {
   casoAtivo: null, pistasColetadas: [], suspeitos: [],
   locaisVisitados: [], acusacoesErradas: 0, casosResolvidos: [],
   autoMode: { ativo: false, dungeonId: null },
+  velocidade: 1,
   _autoRun: 0,
   _userId: null, _slot: null, _savePending: false, _resultCard: null,
   _retornoInvestigacao: false, _localPendente: null, _casoPreview: null,
@@ -43,10 +44,15 @@ export const useJackStore = create((set, get) => {
       debouncedSave()
     },
 
-    tick: () => set(state => ({
-      cervejas: state.cervejas + state.cervejasPorSegundo,
-      cervejasTotais: state.cervejasTotais + state.cervejasPorSegundo,
-      tempoJogo: state.tempoJogo + 1,
+    iniciarSessao: (slot, userId, velocidade = 1) => {
+      clearTimeout(saveTimeout)
+      set({ ...defaultState, _slot: slot, _userId: userId, velocidade })
+    },
+
+    tick: (segundos = 1) => set(state => ({
+      cervejas: state.cervejas + state.cervejasPorSegundo * segundos,
+      cervejasTotais: state.cervejasTotais + state.cervejasPorSegundo * segundos,
+      tempoJogo: state.tempoJogo + segundos,
     })),
 
     regenHp: () => set(state => {
@@ -301,9 +307,9 @@ export const useJackStore = create((set, get) => {
 
     // === SUPABASE: source of truth ===
     saveToCloud: async (userId) => {
-      const uid = userId || get()._userId
-      if (!uid) return
       const state = get()
+      const uid = userId || state._userId
+      if (!uid || !state._userId || !Number.isInteger(state._slot)) return
       const payload = {
         user_id: uid, slot_num: state._slot || 1,
         cervejas: state.cervejas, cervejas_por_segundo: state.cervejasPorSegundo,

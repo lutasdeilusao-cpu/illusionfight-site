@@ -120,7 +120,9 @@ export default function Interior({ npcId }) {
           {npc.missoes.map((m, i) => (
             <div key={m.id} className="jdc-interior-missao">
               <span>{missaoStatus[i] === 'done' ? '✅' : missaoStatus[i] === 'open' ? '📋' : '🔒'}</span>
-              <span className="jack-text">{m.nome}</span>
+              {missaoStatus[i] === 'open' && m.flag ? (
+                <button className="jack-btn" onClick={() => store.setFlag(m.flag)}>{m.nome}</button>
+              ) : <span className="jack-text">{m.nome}</span>}
               {m.desc && <span className="jack-text--dim">{m.desc}</span>}
             </div>
           ))}

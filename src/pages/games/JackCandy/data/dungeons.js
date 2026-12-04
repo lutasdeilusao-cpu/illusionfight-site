@@ -80,15 +80,12 @@ export const DUNGEONS = {
     boss: { nome: 'Capitão Sem Nome', hp: 50, dmg: 7 },
     dropCap: 500, dropNotas: 0, dropFragmentos: 30,
     desbloqueiaFlag: 'PORTO_SECO_COMPLETO',
-    requerFlag: 'VIRAN_APROVOU',
+    requerFlag: 'RUA_BRANCA_COMPLETA',
   },
   ilha_privada: {
     id: 'ilha_privada', nome: 'Ilha Privada', desc: 'o fim do sonho. ou o começo de outra coisa.',
-    emoji: '🏝️', estagios: 2,
-    estagio1: { inimigos: 20, inimigoHp: 18, inimigoDmg: 6 },
-    estagio2: {
-      boss: { nome: 'Kronos', hp: 100, dmg: 8, mecanica: 'fase', fases: [0, 25, 50, 75], bonusDmgPorFase: 2 },
-    },
+    emoji: '🏝️', inimigos: 20, inimigoHp: 18, inimigoDmg: 6,
+    boss: { nome: 'Kronos', hp: 100, dmg: 8 },
     dropCap: 2000, dropFragmentos: 100,
     desbloqueiaFlag: 'KRONOS_DERROTADO',
     requerFlag: 'ILHA_PRIVADA_LIBERADA',

@@ -624,6 +624,11 @@
       "relatorio": "REPORT"
     },
     "jackcandy": {
+      "sonho_completo": "Jack defeated Kronos. End of the dream.",
+      "teste_velocidade": "Test speed",
+      "teste_iniciar": "Start unsaved test",
+      "teste_sair": "Exit {velocidade}× test",
+      "proxima_missao": "Next mission",
       "titulo": "JACK DREAM BEER",
       "subtitulo": "dreams have no rules. but they have beer.",
       "slot_vazio": "empty",

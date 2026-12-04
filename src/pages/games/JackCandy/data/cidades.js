@@ -45,7 +45,7 @@ export const CIDADES = {
     locais: [
       { id: 'viran', nome: 'Viran', emoji: '🥋', desc: 'Dojô de Viran', cor: '#F5A623', npc: 'viran' },
       { id: 'rua_branca', nome: 'Rua Branca', emoji: '🌨️', desc: 'Dungeon', cor: '#8B0000', dungeon: 'rua_branca' },
-      { id: 'porto_seco', nome: 'Porto Seco', emoji: '🏚️', desc: 'Dungeon', cor: '#8B0000', dungeon: 'porto_seco', requerFlag: 'VIRAN_APROVOU' },
+      { id: 'porto_seco', nome: 'Porto Seco', emoji: '🏚️', desc: 'Dungeon', cor: '#8B0000', dungeon: 'porto_seco', requerFlag: 'RUA_BRANCA_COMPLETA' },
       { id: 'escuro', nome: 'O Escuro', emoji: '🕳️', desc: 'Sala secreta', cor: '#444', interior: false, requerFlag: 'PORTO_SECO_COMPLETO' },
       { id: 'tira', nome: 'Tira', emoji: '👁️', desc: 'Observatório', cor: '#06B6D4', npc: 'tira' },
       { id: 'ilha_privada', nome: 'Ilha Privada', emoji: '🏝️', desc: 'Dungeon final', cor: '#EC4899', dungeon: 'ilha_privada', requerFlag: 'ILHA_PRIVADA_LIBERADA' },

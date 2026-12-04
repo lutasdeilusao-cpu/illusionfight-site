@@ -1,11 +1,14 @@
 import { useState, useEffect } from 'react'
 import { useAuth } from '../../../../context/AuthContext'
+import { useLanguage } from '../../../../context/LanguageContext'
 import { useJackStore } from '../store/useJackStore'
 import { CASOS } from '../data/casos'
 
-export default function StatusBar() {
+export default function StatusBar({ onSairTeste }) {
+  const { t } = useLanguage()
   const { user } = useAuth()
   const store = useJackStore()
+  const emTeste = store._slot === 'teste'
   const [saving, setSaving] = useState(false)
   const [periodoCd, setPeriodoCd] = useState(0)
 
@@ -37,9 +40,9 @@ export default function StatusBar() {
 
   useEffect(() => {
     if (periodoCd <= 0) return
-    const t = setInterval(() => setPeriodoCd(p => p - 1), 1000)
+    const t = setInterval(() => setPeriodoCd(p => p - 1), 1000 / store.velocidade)
     return () => clearInterval(t)
-  }, [periodoCd])
+  }, [periodoCd, store.velocidade])
 
   const temFragmentos = store.flags.JA_VIU_FRAGMENTOS || store.fragmentos > 0
   const mostraPrimordial = store.flags.KRONOS_VIU
@@ -92,15 +95,23 @@ export default function StatusBar() {
               {'🔥'.repeat(Math.min(store.medidorPrimordial, 10))}
             </span>
           )}
-          <button className="jdc-sb-btn jdc-sb-btn--rst" onClick={() => {
-            if (window.confirm('Resetar todo o progresso do Jack Dream Beer?')) {
-              store.reset()
-              window.location.reload()
-            }
-          }}>RST</button>
-          <button className="jdc-sb-btn jdc-sb-btn--save" onClick={handleSave} disabled={saving}>
-            {saving ? '...' : 'SAVE'}
-          </button>
+          {emTeste ? (
+            <button className="jdc-sb-btn" onClick={onSairTeste}>
+              {t('games.jackcandy.teste_sair', { velocidade: store.velocidade })}
+            </button>
+          ) : (
+            <>
+              <button className="jdc-sb-btn jdc-sb-btn--rst" onClick={() => {
+                if (window.confirm('Resetar todo o progresso do Jack Dream Beer?')) {
+                  store.reset()
+                  window.location.reload()
+                }
+              }}>RST</button>
+              <button className="jdc-sb-btn jdc-sb-btn--save" onClick={handleSave} disabled={saving}>
+                {saving ? '...' : 'SAVE'}
+              </button>
+            </>
+          )}
         </span>
       </div>
       <div className="jdc-statusbar-row">

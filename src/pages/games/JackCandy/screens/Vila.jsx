@@ -5,6 +5,7 @@ import { useJackStore } from '../store/useJackStore'
 import { NPCS } from '../data/npcs'
 import { MONOLOGUES } from '../data/monologues'
 import { getCidade, getLocaisVisiveis, getCidadeNavegacao } from '../data/cidades'
+import { DUNGEONS } from '../data/dungeons'
 import { CASOS } from '../data/casos'
 
 export default function Vila() {
@@ -64,6 +65,10 @@ export default function Vila() {
     return null
   }
   const nextId = getNextObjectiveId()
+  const primeiraMissao = cidadeId === 'marelia' && store.flags.TEM_BENGALA
+    ? [DUNGEONS.onibus, DUNGEONS.rua].find(dungeon => !store.dungeonsCompletas.includes(dungeon.id))
+    : null
+
 
   // Verificar casos disponíveis nesta cidade
   const casoDisponivel = Object.values(CASOS).find(c => {
@@ -149,6 +154,17 @@ export default function Vila() {
             </motion.button>
           )
         })()}
+
+        {primeiraMissao && (
+          <button className="jdc-vila-card jdc-vila-card--glow jdc-vila-card-full"
+            onClick={() => store.setFase('dungeon_select')}>
+            <span className="jdc-vila-card-emoji" aria-hidden="true">{primeiraMissao.emoji}</span>
+            <span className="jdc-vila-card-info">
+              <span className="jdc-vila-card-desc">{t('games.jackcandy.proxima_missao')}</span>
+              <span className="jdc-vila-card-nome">{primeiraMissao.nome}</span>
+            </span>
+          </button>
+        )}
 
         {/* Caso disponível — card destacado */}
         {casoDisponivel && (
