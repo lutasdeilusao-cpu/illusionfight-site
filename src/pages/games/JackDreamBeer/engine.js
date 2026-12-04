@@ -1,0 +1,259 @@
+import { CIDADES, ITENS, ROTAS, SERVICOS } from './world.js'
+
+const DIA = 180
+const CICLO = 300
+const MAX_AUSENCIA = 8 * 60 * 60
+export const VELOCIDADES = [1, 4, 12, 30]
+
+export function novaPartida() {
+  return {
+    segundos: 0,
+    ato: 1,
+    cidade: 'marelia',
+    local: 'paje',
+    saldo: { cerveja: 0, notas: 0, material: 0, fragmentos: 0, lente: 0 },
+    itens: {},
+    flags: {},
+    concluidas: {},
+    rotas: {},
+    eventos: [],
+    tela: 'titulo',
+    velocidade: 1,
+    erro: null,
+  }
+}
+
+export const eNoite = segundos => segundos % CICLO >= DIA
+export const proximoHorario = segundos => eNoite(segundos) ? CICLO - segundos % CICLO : DIA - segundos % CICLO
+
+function disponibilidadeNoturna(segundos, rota) {
+  return rota.noturna && !eNoite(segundos) ? segundos + proximoHorario(segundos) : segundos
+}
+
+function produzPorMinuto(estado) {
+  return estado.itens.fermentador ? 12 : 6
+}
+
+export const taxaDeProducao = produzPorMinuto
+
+function ajustarSaldo(saldo, valores, fator = 1) {
+  const atualizado = { ...saldo }
+  for (const [moeda, quantidade] of Object.entries(valores)) {
+    atualizado[moeda] += quantidade * fator
+  }
+  return atualizado
+}
+
+function podePagar(saldo, custo) {
+  return Object.entries(custo).every(([moeda, quantidade]) => saldo[moeda] >= quantidade)
+}
+
+function registrar(estado, tipo, alvo) {
+  return {
+    ...estado,
+    eventos: [{ tipo, alvo, segundos: estado.segundos }, ...estado.eventos].slice(0, 24),
+  }
+}
+
+export function destinoLiberado(estado, cidade) {
+  return cidade === 'marelia' || (cidade === 'auranis' && estado.flags.caisAberto) ||
+    (cidade === 'karnazar' && estado.ato >= 3)
+}
+
+export function localDisponivel(estado, local) {
+  if (local === 'onibus') return !!estado.flags.bengala
+  if (local === 'estacao') return !!estado.flags.caisAberto
+  if (['guiche', 'torre'].includes(local)) return !!estado.flags.sinal
+  if (local === 'ilha') return !!estado.flags.ilhaAberta
+  return true
+}
+
+export function rotaLiberada(estado, id) {
+  switch (id) {
+    case 'onibus': return !!estado.flags.bengala
+    case 'boteco': return !!estado.concluidas.onibus
+    case 'cais': return !!estado.flags.sinal
+    case 'remessa': return !!estado.concluidas.cais
+    case 'porto': return estado.ato >= 3
+    case 'caisNoite': return !!estado.flags.lenteInstalada
+    case 'rotaBoteco':
+    case 'rotaOficina': return !!estado.flags[id]
+    case 'ilha': return !!estado.flags.ilhaAberta && !estado.concluidas.ilha
+    default: return false
+  }
+}
+
+function premioDaRota(estado, id) {
+  const premio = { ...ROTAS[id].premio }
+  if (estado.itens.mochila && premio.cerveja) premio.cerveja += 4
+  if (estado.itens.engradado && id === 'remessa') premio.material += 1
+  return premio
+}
+
+function iniciarRodada(estado, id, auto) {
+  const rota = ROTAS[id]
+  if (!podePagar(estado.saldo, rota.custo)) {
+    if (!auto) return { ...estado, erro: 'saldo' }
+    return registrar({
+      ...estado,
+      rotas: { ...estado.rotas, [id]: { auto: false, estado: 'interrompida', proximo: null } },
+    }, 'interrompida', id)
+  }
+
+  const inicio = disponibilidadeNoturna(estado.segundos, rota)
+  if (inicio > estado.segundos) {
+    return {
+      ...estado,
+      rotas: { ...estado.rotas, [id]: { auto, estado: 'aguardando', proximo: inicio } },
+    }
+  }
+  const duracao = estado.itens.sobretudo && ['porto', 'ilha'].includes(id)
+    ? Math.ceil(rota.duracao * 0.75)
+    : rota.duracao
+  return {
+    ...estado,
+    saldo: ajustarSaldo(estado.saldo, rota.custo, -1),
+    rotas: { ...estado.rotas, [id]: { auto, estado: 'andamento', proximo: inicio + duracao } },
+  }
+}
+
+function concluirRodada(estado, id) {
+  const atividade = estado.rotas[id]
+  if (atividade.estado === 'aguardando') {
+    const resultado = iniciarRodada(estado, id, atividade.auto)
+    if (!resultado.erro) return resultado
+    return registrar({
+      ...estado,
+      rotas: { ...estado.rotas, [id]: { auto: false, estado: 'interrompida', proximo: null } },
+    }, 'interrompida', id)
+  }
+  const conclusoes = (estado.concluidas[id] ?? 0) + 1
+  const atualizado = registrar({
+    ...estado,
+    saldo: ajustarSaldo(estado.saldo, premioDaRota(estado, id)),
+    concluidas: { ...estado.concluidas, [id]: conclusoes },
+    rotas: { ...estado.rotas, [id]: { auto: false, estado: 'concluida', proximo: null } },
+    tela: id === 'ilha' ? 'final' : estado.tela,
+  }, 'concluida', id)
+  return atividade.auto && id !== 'ilha' ? iniciarRodada(atualizado, id, true) : atualizado
+}
+
+export function avancar(estado, intervalo) {
+  if (estado.tela === 'titulo' || !Number.isFinite(intervalo) || intervalo <= 0) return estado
+  const fim = estado.segundos + Math.min(MAX_AUSENCIA, Math.floor(intervalo))
+  let atual = estado
+  while (atual.segundos < fim) {
+    const eventos = Object.entries(atual.rotas)
+      .filter(([, rota]) => rota.proximo !== null)
+      .sort(([nomeA, a], [nomeB, b]) => a.proximo - b.proximo || nomeA.localeCompare(nomeB))
+    const proximosSegundos = Math.min(fim, eventos[0]?.[1].proximo ?? fim)
+    const produzido = Math.floor(proximosSegundos * produzPorMinuto(atual) / 60) -
+      Math.floor(atual.segundos * produzPorMinuto(atual) / 60)
+    atual = {
+      ...atual,
+      segundos: proximosSegundos,
+      saldo: ajustarSaldo(atual.saldo, { cerveja: produzido }),
+    }
+    for (const [id, rota] of eventos) {
+      if (rota.proximo === proximosSegundos) atual = concluirRodada(atual, id)
+    }
+  }
+  return atual
+}
+
+export function tarefaAtual(estado) {
+  if (!estado.flags.bengala) return 'bengala'
+  if (!estado.concluidas.onibus) return 'onibus'
+  if (!estado.concluidas.boteco) return 'boteco'
+  if (!estado.flags.caisAberto) return 'abrirCais'
+  if (!estado.flags.visitouCais) return 'visitarCais'
+  if (!estado.flags.sinal) return 'sinal'
+  if (!estado.concluidas.cais) return 'cais'
+  if (!estado.concluidas.remessa) return 'remessa'
+  if (!estado.flags.rotaBoteco && !estado.flags.rotaOficina) return 'escolherProjeto'
+  if (estado.ato < 3) return 'torre'
+  if (!estado.concluidas.porto) return 'porto'
+  if (!estado.flags.lenteInstalada) return 'observatorio'
+  if (!estado.concluidas.caisNoite) return 'caisNoite'
+  if (!estado.flags.ilhaAberta) return 'embarcadouro'
+  return estado.concluidas.ilha ? 'final' : 'ilha'
+}
+
+export function interacaoLocal(estado) {
+  const { local, flags, concluidas, ato } = estado
+  if (local === 'paje' && !flags.bengala) return 'bengala'
+  if (local === 'boteco' && concluidas.boteco && !flags.caisAberto) return 'abrirCais'
+  if (local === 'oficina' && flags.visitouCais && !flags.sinal) return 'sinal'
+  if (local === 'torre' && (flags.rotaBoteco || flags.rotaOficina) && ato < 3) return 'torre'
+  if (local === 'observatorio' && concluidas.porto && !flags.lenteInstalada) return 'observatorio'
+  if (local === 'embarcadouro' && concluidas.caisNoite && !flags.ilhaAberta) return 'embarcadouro'
+  return null
+}
+
+function interagir(estado) {
+  const id = interacaoLocal(estado)
+  const flags = {
+    bengala: 'bengala',
+    abrirCais: 'caisAberto',
+    sinal: 'sinal',
+    observatorio: 'lenteInstalada',
+    embarcadouro: 'ilhaAberta',
+  }
+  if (id === 'torre') return registrar({ ...estado, ato: 3 }, 'marco', id)
+  if (!id) return estado
+  return registrar({ ...estado, flags: { ...estado.flags, [flags[id]]: true } }, 'marco', id)
+}
+
+export function reduzir(estado, acao) {
+  if (acao.tipo === 'avancar') return avancar(estado, acao.segundos)
+  const base = { ...estado, erro: null }
+  const { id } = acao
+
+  switch (acao.tipo) {
+    case 'comecar': return { ...novaPartida(), tela: 'mapa' }
+    case 'titulo': return { ...base, tela: 'titulo' }
+    case 'continuar': return { ...base, tela: estado.concluidas.ilha ? 'final' : 'mapa' }
+    case 'tela': return { ...base, tela: id }
+    case 'velocidade': return VELOCIDADES.includes(id) ? { ...base, velocidade: id } : estado
+    case 'horario': return avancar(base, proximoHorario(base.segundos))
+    case 'interagir': return interagir(base)
+    case 'local':
+      if (!CIDADES[base.cidade].locais.includes(id) || !localDisponivel(base, id)) return estado
+      return { ...base, local: id }
+    case 'viajar':
+      if (id === base.cidade || !CIDADES[id] || !destinoLiberado(base, id)) return estado
+      return registrar({
+        ...base,
+        cidade: id,
+        local: CIDADES[id].locais[0],
+        ato: id === 'auranis' && base.flags.sinal ? Math.max(2, base.ato) : base.ato,
+        flags: { ...base.flags, visitouCais: base.flags.visitouCais || id === 'auranis' },
+      }, 'viagem', id)
+    case 'comprar': {
+      const item = ITENS[id] ?? SERVICOS[id]
+      if (!item || !podePagar(base.saldo, { [item.moeda]: item.preco })) return { ...base, erro: 'saldo' }
+      if (ITENS[id] && (item.cidade !== base.cidade || base.itens[id])) return estado
+      if (SERVICOS[id] && (base.local !== 'oficina' || base.flags.rotaBoteco || base.flags.rotaOficina)) return estado
+      const novo = { ...base, saldo: ajustarSaldo(base.saldo, { [item.moeda]: item.preco }, -1) }
+      const campo = ITENS[id] ? 'itens' : 'flags'
+      return registrar({ ...novo, [campo]: { ...base[campo], [id]: true } }, 'compra', id)
+    }
+    case 'rota':
+      if (!rotaLiberada(base, id) || base.rotas[id]?.proximo != null) return estado
+      return iniciarRodada(base, id, false)
+    case 'auto': {
+      if (!rotaLiberada(base, id) || !base.concluidas[id]) return estado
+      const rota = base.rotas[id]
+      if (rota?.auto) {
+        const atualizado = rota.estado === 'aguardando'
+          ? { auto: false, estado: 'concluida', proximo: null }
+          : { ...rota, auto: false }
+        return { ...base, rotas: { ...base.rotas, [id]: atualizado } }
+      }
+      if (Object.values(base.rotas).some(atividade => atividade.auto)) return { ...base, erro: 'limite' }
+      if (rota?.proximo != null) return { ...base, rotas: { ...base.rotas, [id]: { ...rota, auto: true } } }
+      return iniciarRodada(base, id, true)
+    }
+    default: return estado
+  }
+}
