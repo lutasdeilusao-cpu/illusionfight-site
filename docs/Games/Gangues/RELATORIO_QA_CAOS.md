@@ -130,3 +130,34 @@ Antes de subir, o bot fez a volta dos avais que abrem os 3 portões da escadaria
 | jogo | Rinha do Morro só abria depois do Cupim | Aberta desde a chegada (v10.487.30) |
 
 Métricas em `bot-gangues/out/metricas_rodada_0303_morro/`.
+
+## Alto (mundo 6) — 04/12/2026 00:55 → 03:32, O Contador vencido
+
+O bot pegou o recado do Alto no Morro e recrutou a vaga nova (elenco de 7; na luta entram no máximo 6, regra do jogo).
+
+| Medida | Valor | Meta |
+|---|---|---|
+| Tempo ativo do bot | 118 min (7 execuções) | — |
+| Desses, travado | ~55 min (os Cinco não abriam, janela "Reputação 500", menu aberto pelo caos, bilhar dessincronizado) | — |
+| Tempo de jogo limpo estimado | **~60 min** | 90–150 ⚠️ rápido |
+| Lutas | 37 (4 derrotas) | — |
+| Nível | 77 → 86 (O Contador é 85) | ✅ |
+| Os Cinco | os 5 na porrada (o Contador ganhou +5 de Porrada) | — |
+| Jogos do Contador | porrinha ganha de primeira; bilhar ganho depois que o bot passou a ler a mesa | — |
+| Clube | dívida de 1.000 quitada numa vitória | design ✅ |
+
+**Balanceamento — proposta, não aplicada:** rápido como Feira, Baixada e Morro (o Isaias aprovou o ritmo). Se quiser mais longo, subir a Roda/Formação Completa e o Contador.
+
+**Problemas achados:**
+
+| Onde | O que | Feito |
+|---|---|---|
+| **jogo** | **Os Cinco não abriam pra NENHUM jogador**: eles têm retrato (contam como personagem), mas o vigia de colisão só ligava pra quem tinha `enemy`/`revezamento`/… no topo — o botão de interagir nunca acendia e o Alto travava | Vigia usa a mesma regra de personagem — **v10.487.31, no ar** |
+| jogo | Rinha do Alto só abria depois da porta de aço | Aberta desde a chegada (v10.487.32) |
+| bot/caos | O caos clicou no seletor de idioma e a conta do bot ficou em espanhol (as escolhas do bot são em PT) | Conta de volta pra PT; caos não clica mais em idioma |
+| bot | Janela "Reputação 500" ainda prendia (clicava num botão escondido de mesmo nome) | Clica só no visível, Enter de reserva |
+| bot | Menu aberto pelo caos travava o andar | Fecha o menu antes de andar |
+| bot | Bilhar: a simulação desviava da mesa real (arrasto do mouse) | Lê as bolas no canvas pela cor antes de cada tacada |
+| bot | Diálogo de fuga mudou de texto ("Fugir pra rua") | Aprendido |
+
+Métricas em `bot-gangues/out/metricas_rodada_0303_alto/`.

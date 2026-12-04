@@ -56,6 +56,14 @@ const MUNDOS = {
   // Vila (data/cenas/vila/*.js, território 4): prédio vertical. Térreo livre; o Bloco A
   // abre batendo o Cadeado e cada andar abre batendo quem segura o patamar (subida pela
   // escada; o elevador é atalho opcional). Chefe Ferrugem na cobertura (10º andar).
+  alto: {
+    label: /alto/i, tunel: '__sem_tunel', tunelAberto: '__nunca', fimLojas: '__nunca', inicio: 'porta_aco',
+    descanso: 'birosca_alto', descanso2: 'birosca_alto', posMuro: '__nunca', agiota: 'divida_do_alto',
+    lojaAntes: 'emporio', lojaDepois: 'emporio', ferreiro: 'ferraria_alto',
+    ORDEM: ['porta_aco','sala_fechada','cinco_verme','cinco_presa','cinco_engrenagem','cinco_quase','cinco_quarto','roda','formacao_completa','mesa_dos_cinco','favor_devido','jogo_porrinha','jogo_bilhar','__chefe'],
+    NIVEL: { porta_aco: 73, sala_fechada: 74, cinco_verme: 75, cinco_presa: 76, cinco_engrenagem: 77, cinco_quase: 78, cinco_quarto: 79, roda: 80, formacao_completa: 82, favor_devido: 83, __chefe: 85 },
+    REP: {}, FARM: ['rinha_alto','sala_fechada','porta_aco'],
+  },
   morro: {
     label: /morro/i, tunel: '__sem_tunel', tunelAberto: '__nunca', fimLojas: '__nunca', inicio: 'escadaria',
     descanso: 'birosca_morro', descanso2: 'birosca_morro', posMuro: '__nunca', agiota: 'fiado_da_zefa',
@@ -76,8 +84,8 @@ const MUNDOS = {
 }
 const CFG = MUNDOS[MUNDO]
 // Nome do mundo e do chefe pro relatório e pros marcos (antes o relatório dizia sempre Pista/Carvão).
-const NOME_MUNDO = { pista: 'Pista', feira: 'Feira', baixada: 'Baixada', vila: 'Vila', morro: 'Morro' }[MUNDO] || MUNDO
-const CHEFE = { pista: 'Carvão', feira: 'Cobrador', baixada: 'Fura-Bucho', vila: 'Ferrugem', morro: 'A Fera' }[MUNDO] || 'do mundo'
+const NOME_MUNDO = { pista: 'Pista', feira: 'Feira', baixada: 'Baixada', vila: 'Vila', morro: 'Morro', alto: 'Alto' }[MUNDO] || MUNDO
+const CHEFE = { pista: 'Carvão', feira: 'Cobrador', baixada: 'Fura-Bucho', vila: 'Ferrugem', morro: 'A Fera', alto: 'Contador' }[MUNDO] || 'do mundo'
 const hora = () => new Date().toISOString().slice(11, 19)
 const note = (m) => { const l = `[${hora()}] ${m}`; console.log(l); log.push(l) }
 const marco = (m) => { marcos.push({ t: Math.round((Date.now() - T0) / 1000), m, v: typeof tempoVideo === 'function' ? tempoVideo() : '' }); note('★ ' + m); try { fs.writeFileSync(OUT + '/CAPITULOS.txt', marcos.map(x => `${x.v} ${x.m}`).join('\n')) } catch {} }
@@ -292,12 +300,15 @@ const ESCOLHA = {
   birosca_vila: [[/Recuperar com o caído/i, /Descansar/i], /Só quer|informa/i], dona_neide_descanso: [[/Recuperar com o caído/i, /Descansar/i], /Só quer|informa/i],
   aluguel_vencido: [/paga/i], dona_neide: [/pega/i], informante_morro: [/recebe|recado/i], vizinho: [/ouve|escut/i],
   aval_morro_pista: [/paga/i], aval_morro_feira: [/entrega/i], aval_morro_baixada: [/entrega/i],
+  cinco_verme: [/porrada/i], cinco_presa: [/porrada/i], cinco_engrenagem: [/porrada/i], cinco_quase: [/porrada/i], cinco_quarto: [/porrada/i], informante_laje: [/recebe/i],
+  birosca_alto: [[/Recuperar com o caído/i, /Descansar/i], /Só quer|informa/i],
   morador: [/ouve/i], creche: [/ouve/i], informante_alto: [/recebe/i], birosca_morro: [[/Recuperar com o caído/i, /Descansar/i], /Só quer|informa/i],
 }
 const FALTA_ITEM = { radio: [15, 3, 'balanca'] }
 async function tratarModal() {
+  if (await vis('.gang-menu__painel')) { await page.locator('.gang-menu__fechar').first().click({ timeout: 1500 }).catch(() => {}); return 'menu' }
   // Janela por cima do relatório (subiu de nível, prêmio de reputação): fecha antes, senão o clique no relatório bate nela.
-  if (await vis('.gang-progression-prompt__confirm')) { await click('.gang-progression-prompt__confirm'); return 'levelup' }
+  { const ok = page.locator('.gang-progression-prompt__confirm').filter({ visible: true }).last(); if (await ok.count()) { await ok.click({ timeout: 2000 }).catch(async () => { await page.keyboard.press('Enter') }); await sleep(400); return 'levelup' } }
   if (await vis('.gang-dados-rodada__ok')) { await click('.gang-dados-rodada__ok'); return 'combate' }
   // Rinha: a luta segue sozinha no automático; de 10 em 10 s confere o nível e, batida a meta, sai pelo "Sair da rinha".
   if (rinhaMeta && /^rinha/.test(objetivo || '')) {
@@ -336,6 +347,7 @@ async function tratarModal() {
   }
   if (await vis('.gloja')) { await comprar(); return 'loja' }
   if (await vis('.gang-combat')) { await lutar(); return 'combate' }
+  if (await vis('.gang-jogo')) { await jogoContador(); return 'jogo' }
   if (await vis('.gang-cena-puzzle-wrap .puzzle-decoder-range')) { await decoder(); return 'puzzle' }
   if (await vis('.gang-cena-puzzle-wrap .puzzle-stealth-grid')) { await infiltracao(); return 'puzzle' }
   if (await vis('.gang-cena-puzzle-wrap .puzzle-dpad')) { await labirinto(); return 'puzzle' }
@@ -428,7 +440,7 @@ async function lutar() {
   if (await vis('.gang-ficha-modal')) { await page.locator('.gang-ficha-modal').first().click({ position: { x: 5, y: 5 } }).catch(() => {}); await page.keyboard.press('Escape').catch(() => {}); await sleep(300); return }
   // Luta empacada (ninguém tira dano) passou de 5 min: o jogador mete o pé.
   if (!lutaDesde) lutaDesde = Date.now()
-  if (Date.now() - lutaDesde > 5 * 60e3) { const pe = page.locator('button', { hasText: /mete o p[ée]/i }).filter({ visible: true }).first(); if (await pe.count()) { await pe.click().catch(() => {}); await sleep(600); await click('button', { hasText: /sair pro menu|sim|confirm/i }); marco('luta empacada há 5 min: meteu o pé'); lutaDesde = 0; return } }
+  if (Date.now() - lutaDesde > 5 * 60e3) { const pe = page.locator('button', { hasText: /mete o p[ée]/i }).filter({ visible: true }).first(); if (await pe.count()) { await pe.click().catch(() => {}); await sleep(600); await click('button', { hasText: /fugir pra rua|sair pro menu|sim|confirm/i }); marco('luta empacada há 5 min: meteu o pé'); lutaDesde = 0; return } }
   // Resumo da rodada da multidão ("RODADA · N GOLPES" → Continuar)
   const cont = page.locator('.gang-dados-rodada__ok').filter({ visible: true }).first()
   if (await cont.count()) { await cont.click().catch(() => {}); await sleep(300); return }
@@ -551,6 +563,94 @@ async function usarBolsa() {
   return usou
 }
 // Decodificador: o alvo de cada canal fica à mostra — põe o slider nele e decodifica.
+// ---------- jogos do Contador (Alto) ----------
+// Porrinha: esconde 0 e chuta a média da mão dele. Bilhar: a física do jogo
+// (components/cena/jogos/JogoBilhar.jsx) é determinística — o bot roda a mesma
+// conta aqui, testa ângulo × força e dá a tacada que mais encaçapa.
+const BIL = { W: 300, H: 480, R: 9, BORDA: 18, CACAPA: 17, ATRITO: 0.985, PARADO: 0.05, FMAX: 16 }
+BIL.CACAPAS = [[BIL.BORDA, BIL.BORDA], [BIL.W - BIL.BORDA, BIL.BORDA], [BIL.BORDA, BIL.H / 2], [BIL.W - BIL.BORDA, BIL.H / 2], [BIL.BORDA, BIL.H - BIL.BORDA], [BIL.W - BIL.BORDA, BIL.H - BIL.BORDA]]
+BIL.INICIO = { x: BIL.W / 2, y: BIL.H - 110 }
+const bilInicio = () => [{ id: 0, ...BIL.INICIO, vx: 0, vy: 0 }, { id: 1, x: 150, y: 150, vx: 0, vy: 0 }, { id: 2, x: 150 - BIL.R - 1, y: 150 - 2 * BIL.R, vx: 0, vy: 0 }, { id: 3, x: 150 + BIL.R + 1, y: 150 - 2 * BIL.R, vx: 0, vy: 0 }]
+function bilPasso(bolas) {
+  const { R, W, H, BORDA, ATRITO, PARADO } = BIL; const caiu = []
+  for (const b of bolas) {
+    b.x += b.vx; b.y += b.vy; b.vx *= ATRITO; b.vy *= ATRITO
+    if (Math.hypot(b.vx, b.vy) < PARADO) { b.vx = 0; b.vy = 0 }
+    if (b.x < BORDA + R) { b.x = BORDA + R; b.vx = -b.vx * 0.85 }
+    if (b.x > W - BORDA - R) { b.x = W - BORDA - R; b.vx = -b.vx * 0.85 }
+    if (b.y < BORDA + R) { b.y = BORDA + R; b.vy = -b.vy * 0.85 }
+    if (b.y > H - BORDA - R) { b.y = H - BORDA - R; b.vy = -b.vy * 0.85 }
+  }
+  for (let i = 0; i < bolas.length; i++) for (let j = i + 1; j < bolas.length; j++) {
+    const a = bolas[i], b = bolas[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy)
+    if (d > 0 && d < 2 * R) {
+      const nx = dx / d, ny = dy / d, sobra = (2 * R - d) / 2
+      a.x -= nx * sobra; a.y -= ny * sobra; b.x += nx * sobra; b.y += ny * sobra
+      const va = a.vx * nx + a.vy * ny, vb = b.vx * nx + b.vy * ny
+      if (va - vb > 0) { const troca = va - vb; a.vx -= troca * nx; a.vy -= troca * ny; b.vx += troca * nx; b.vy += troca * ny }
+    }
+  }
+  for (const b of bolas) if (BIL.CACAPAS.some(([cx, cy]) => Math.hypot(b.x - cx, b.y - cy) < BIL.CACAPA)) caiu.push(b.id)
+  return caiu
+}
+function bilSimular(bolas0, vx, vy) {
+  let bolas = bolas0.map(b => ({ ...b })); bolas[0].vx = vx; bolas[0].vy = vy; let branca = false
+  for (let f = 0; f < 5000; f++) {
+    for (const id of bilPasso(bolas)) { if (id === 0) { Object.assign(bolas[0], BIL.INICIO, { vx: 0, vy: 0 }); branca = true } else bolas = bolas.filter(b => b.id !== id) }
+    if (bolas.every(b => !b.vx && !b.vy)) break
+  }
+  return { bolas, branca }
+}
+let bilEstado = null
+async function bilhar() {
+  const placar = await page.locator('.gang-jogo-bilhar .gang-jogo-placar').innerText().catch(() => '')
+  const tac = Number((placar.match(/(\d+)\s*\/\s*\d+/) || [0, 0])[1])
+  // Estado REAL da mesa: acha cada bola no canvas pela cor (a simulação sozinha desvia com o arrasto do mouse).
+  const lidas = await page.evaluate(() => {
+    const c = document.querySelector('.gang-jogo-mesa'); if (!c) return null
+    const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data
+    const cores = { 0: [244, 241, 234], 1: [245, 166, 35], 2: [255, 0, 85], 3: [24, 218, 251] }
+    const acc = {}
+    for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) {
+      const i = (y * c.width + x) * 4
+      for (const [id, [r, g, b]] of Object.entries(cores)) if (Math.abs(d[i] - r) < 14 && Math.abs(d[i + 1] - g) < 14 && Math.abs(d[i + 2] - b) < 14) { const a = acc[id] ||= { x: 0, y: 0, n: 0 }; a.x += x; a.y += y; a.n++ }
+    }
+    return Object.entries(acc).filter(([, a]) => a.n > 30).map(([id, a]) => ({ id: Number(id), x: a.x / a.n, y: a.y / a.n }))
+  }).catch(() => null)
+  if (lidas && lidas.some(b => b.id === 0)) bilEstado = lidas.sort((a, b) => a.id - b.id).map(b => ({ ...b, vx: 0, vy: 0 }))
+  else if (tac === 0 || !bilEstado) bilEstado = bilInicio()
+  let melhor = null
+  for (let a = 0; a < 360; a += 1) for (const f of [5, 7, 9, 11, 13, 16]) {
+    const vx = Math.cos(a * Math.PI / 180) * f, vy = Math.sin(a * Math.PI / 180) * f
+    const r = bilSimular(bilEstado, vx, vy)
+    const nota = (bilEstado.length - r.bolas.length) * 100 - (r.branca ? 50 : 0) - f
+    if (!melhor || nota > melhor.nota) melhor = { nota, vx, vy, r }
+  }
+  const box = await page.locator('.gang-jogo-mesa').boundingBox(); if (!box) return
+  const sx = box.width / BIL.W, sy = box.height / BIL.H
+  const x0 = box.x + box.width / 2, y0 = box.y + box.height / 2
+  await page.mouse.move(x0, y0); await page.mouse.down()
+  await page.mouse.move(x0 - melhor.vx * 6 * sx, y0 - melhor.vy * 6 * sy, { steps: 5 }); await page.mouse.up()
+  bilEstado = melhor.r.bolas
+  note(`bilhar: tacada ${tac + 1} — encaçapa ${Math.round(melhor.nota / 100)} na simulação, sobram ${bilEstado.length - 1}`)
+  await sleep(2500)
+}
+async function jogoContador() {
+  const btn = re => page.locator('.gang-jogo button', { hasText: re }).filter({ visible: true }).first()
+  if (await btn(/^Seguir$/i).count() && !(await vis('.gang-jogo-porrinha'))) { marco('ganhou o jogo do Contador'); await btn(/^Seguir$/i).click(); bilEstado = null; return }
+  if (await btn(/Jogar de novo/i).count()) { note('perdeu o jogo do Contador — de novo'); bilEstado = null; await btn(/Jogar de novo/i).click(); return }
+  if (await btn(/^Jogar$/i).count()) { await btn(/^Jogar$/i).click(); bilEstado = null; return }
+  if (await vis('.gang-jogo-bilhar')) return bilhar()
+  if (await vis('.gang-jogo-porrinha')) {
+    if (await vis('.gang-jogo-revela')) { await page.locator('.gang-jogo-revela button').click().catch(() => {}); return }
+    const ops = page.locator('.gang-jogo-porrinha .gang-jogo-opcoes')
+    const dele = ((await page.locator('.gang-jogo-placar span').nth(1).innerText().catch(() => '')).match(/\|/g) || []).length
+    await ops.nth(0).locator('button').nth(0).click().catch(() => {})
+    await ops.nth(1).locator('button').nth(Math.round(dele / 2)).click().catch(() => {})
+    await page.locator('.gang-jogo-porrinha .gang-jogo-acao').click().catch(() => {})
+  }
+}
+
 async function decoder() {
   const canais = page.locator('.gang-cena-puzzle-wrap .puzzle-decoder-canal')
   const n = await canais.count(); const alvos = []
@@ -637,7 +737,7 @@ async function simon() {
   await page.evaluate(() => { window.__botSimon.seq = [] })
   await sleep(500)
 }
-const cenaLivre = async () => (await vis('.gang-world-player')) && !(await vis('.gang-clube, .gang-clube-cena')) && !(await vis('.gang-cena-modal')) && !(await vis('.gang-dlg-skip')) && !(await vis('.gang-tip-overlay')) && !(await vis('.gang-progression-prompt'))
+const cenaLivre = async () => (await vis('.gang-world-player')) && !(await vis('.gang-menu__painel')) && !(await vis('.gang-clube, .gang-clube-cena')) && !(await vis('.gang-cena-modal')) && !(await vis('.gang-dlg-skip')) && !(await vis('.gang-tip-overlay')) && !(await vis('.gang-progression-prompt'))
 
 async function resolverModais(maxMs = 15 * 60e3) {
   const ini = Date.now(); let parado = 0, ultimo = ''
