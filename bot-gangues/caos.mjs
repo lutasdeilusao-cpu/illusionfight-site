@@ -90,7 +90,7 @@ export function criarCaos({ page, ctx, estado, note, bug, marco, shot, recuperar
         const n = await bs.count().catch(() => 0); if (!n) break
         const b = bs.nth(Math.floor(Math.random() * n))
         const txt = ((await b.innerText({ timeout: 500 }).catch(() => '')) + ' ' + ((await b.getAttribute('class').catch(() => '')) || '')).toLowerCase()
-        if (/apagar|delete|excluir|sair da conta|logout|vender|mete o p|abandon|resetar|crie|criar conta|saida|sa[ií]da|bairro|mapa|celular|controle/.test(txt)) continue
+        if (/apagar|delete|excluir|sair da conta|logout|vender|mete o p|abandon|resetar|crie|criar conta|saida|sa[ií]da|bairro|mapa|celular|controle|idioma|language|english|español|portugu|\b(pt|en|es)\b/.test(txt)) continue
         await b.click({ timeout: 800, force: Math.random() < 0.3 }).catch(() => {})
         if (Math.random() < 0.3) await b.dblclick({ timeout: 800 }).catch(() => {})
         await sleep(150 + Math.random() * 300)

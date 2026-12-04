@@ -55,7 +55,7 @@ function cinco({ id, enemy, pontos, preco }) {
 
 export const POIS_ALTO = [
   // ══ O CAMINHO (portao.precisa) ═════════════════════════════════════
-  fixo('porta_aco', 73, 1116, { visivel: true, revela: ['sala_fechada', 'rinha_alto'] }),
+  fixo('porta_aco', 73, 1116, { visivel: true, revela: ['sala_fechada'] }),
   treta('sala_fechada', 74, ALTO_POOL_ENTRADA, 0.35, { enemy: 1117, revela: ALTO_CINCO.map(c => c.id) }),
   ...ALTO_CINCO.map(cinco),
   treta('roda', 80, ALTO_POOL_RODA, 1, { enemy: 1216 }),
@@ -69,7 +69,9 @@ export const POIS_ALTO = [
 
   // ══ OPCIONAIS ═══════════════════════════════════════════════════════
   {
+    // Aberta desde a chegada: quem vem do Morro abaixo da porta de aço tem onde subir.
     id: 'rinha_alto',
+    visivel: true,
     tipo: 'treta',
     opcional: true,
     repetivel: true,

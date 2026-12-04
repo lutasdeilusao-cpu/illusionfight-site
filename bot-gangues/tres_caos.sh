@@ -14,6 +14,8 @@ for M in ${MUNDOS:-pista feira baixada vila}; do
     SLOT="$SLOT" MUNDO=${P%%:*} SO=${P#*:} HEADLESS=1 ESPERA=500 node bot-gangues/bot.mjs >> $OUT/caos_morro_avais.txt 2>&1
     echo "- morro: aval ${P#*:} → $(grep -o "SO ${P#*:}: .*" $OUT/caos_morro_avais.txt | tail -1)" >> $R
   done; fi
+  if [ "$M" = alto ]; then SLOT="$SLOT" MUNDO=morro SO=informante_alto HEADLESS=1 ESPERA=500 node bot-gangues/bot.mjs >> $OUT/caos_alto_avais.txt 2>&1
+    echo "- alto: recado → $(grep -o "SO informante_alto: .*" $OUT/caos_alto_avais.txt | tail -1)" >> $R; fi
   for t in 1 2 3; do
     ini=$(date +%s)
     CAOS=$CAOS SLOT="$SLOT" MUNDO=$M HEADLESS=1 ESPERA=500 FIM=1000 LIMITE=28800000 node bot-gangues/bot.mjs > $OUT/caos_$M.txt 2>&1
