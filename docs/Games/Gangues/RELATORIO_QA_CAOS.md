@@ -104,3 +104,29 @@ O bot subiu todos os andares (guarita → portaria → varal → cadeado → and
 | bot | O resumo de métricas só conhecia 3 mundos | Conhece os 7 |
 
 Métricas arquivadas em `bot-gangues/out/metricas_rodada_0303_vila/`.
+
+## Morro (mundo 5) — 03/12/2026 22:25 → 23:43, A Fera vencida
+
+Antes de subir, o bot fez a volta dos avais que abrem os 3 portões da escadaria: recado do Morro (Vila) → pedágio de 600 (Pista) → 3 válvulas (Feira) → 2 Poções de Osso (Baixada). Tudo de primeira. O recrutamento da vaga da Vila foi obrigatório e funcionou (tropa de 6).
+
+| Medida | Valor | Meta |
+|---|---|---|
+| Tempo ativo do bot | 75 min (3 execuções) | — |
+| Desses, bot preso | ~20 min (janela "Reputação 350" e a porta do quintal da Zefa) | — |
+| Tempo de jogo limpo estimado | **~55 min** | 90–150 ⚠️ rápido |
+| Lutas | 65 (12 derrotas, todas na Rinha) | — |
+| Nível | 60 → 69 (A Fera é 72 e caiu no nível 70) | — |
+| Rinha do Morro | 49 lutas, ~6–9 por nível | ✅ |
+| Clube | dívida de 1.000 (2 ajeites) quitada numa vitória | design ✅ |
+
+**Balanceamento — proposta, não aplicada:** o Morro ficou abaixo da meta, como a Feira e a Baixada (que o Isaias aprovou assim). A Fera caiu 2 níveis abaixo do dela. Se quiser o Morro mais longo, o ajuste seria subir A Fera e a Conta do Morro (não mexe na dívida). A volta dos avais custa bem mais pro jogador do que pro bot (comprar válvula e poção, andar por 3 bairros), então o tempo real tende a ser maior.
+
+**Problemas achados:**
+
+| Onde | O que | Feito |
+|---|---|---|
+| bot | A janela de prêmio de reputação abre por cima do relatório da luta; o bot clicava no relatório (coberto) por 6 min | Fecha as janelas de cima primeiro |
+| bot | Foi direto pro quintal da Zefa (porta fechada até vencer a Conta do Morro) e ficou parado no vão da porta | Ao ficar preso, tenta desgrudar com as setas e, se não andar, registra como bug do jogo. Ao reiniciar, fez a Conta e o chefe na hora. **A investigar:** se o boneco realmente fica preso no vão de uma porta fechada (seria bug do jogo) |
+| jogo | Rinha do Morro só abria depois do Cupim | Aberta desde a chegada (v10.487.30) |
+
+Métricas em `bot-gangues/out/metricas_rodada_0303_morro/`.
