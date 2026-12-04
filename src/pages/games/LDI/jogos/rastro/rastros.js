@@ -55,7 +55,7 @@ export const RASTROS = {
       { de: 'j7', para: 'd', certa: true, pista: P('cafe', cafe) },
     ],
     entradas: [
-      { id: 'servico', x: 78.5, y: 53, w: 3, certa: true },
+      { id: 'servico', x: 80.2, y: 56, w: 3.4, certa: true },
       { id: 'janela', x: 80.5, y: 83.5, w: 3.5 },
       { id: 'bueiro', x: 69.5, y: 34, w: 3 },
       { id: 'aco', x: 88, y: 28, w: 3 },
