@@ -232,7 +232,7 @@ export default function PistasLab({
         errar(partida, nota, partida.tempo)
         if (partida.vida === 0) break
       }
-      if (partida.vida === 0 || partida.tempo >= partida.fim) {
+      if (partida.vida === 0 || partida.notas.every(nota => nota.resolvida) || partida.tempo >= partida.fim) {
         encerrar(partida, partida.vida === 0 ? 'derrota' : 'tempo')
         return
       }
