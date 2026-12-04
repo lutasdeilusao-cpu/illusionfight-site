@@ -169,6 +169,14 @@ await ctx.addInitScript(() => {
   }, 30)
 })
 
+// LDI Controller (outra sessão, ainda não publicado): o botão flutuante "Celular como controle"
+// cobre o "Segue na quebrada" do resultado da luta no servidor local. Escondido só no bot.
+await ctx.addInitScript(() => {
+  const css = '.gcc-abrir,.gcc-pilula{display:none!important}'
+  const por = () => { const s = document.createElement('style'); s.textContent = css; (document.head || document.documentElement).appendChild(s) }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', por); else por()
+})
+
 // ---------- planejador (usa o motor de colisão do jogo) ----------
 async function instalarPlanejador() {
   await page.evaluate(async (mundo) => {
@@ -347,7 +355,7 @@ async function escolherPapo() {
     for (let k = 1; i < 0 && k < pads.length; k++) i = textos.findIndex(t => pads[k].test(t))
   }
   if (i < 0) {
-    i = textos.findIndex(t => /continua|segue|fechar|valeu|sair|bora|ok/i.test(t))
+    i = textos.findIndex(t => /continua|segue|fechar|valeu|sair|bora|ok|\bpegar$/i.test(t))
     if (i < 0) { await click('.gang-cena-modal .gdlg-close'); return }
   }
   note(`papo [${objetivo}] → "${textos[i].trim().slice(0, 50)}"`)
@@ -868,7 +876,7 @@ async function jogar() {
       const foi = await fazer(s.resolvidos.includes(CFG.posMuro) && !s.local ? CFG.descanso2 : CFG.descanso, 'descansar')
       const dep = await estado()
       if (!foi) { curaBloqueadaAte = ciclo + 4; note('não chegou no descanso') }
-      else if (dep.pvFrac <= pvAntes) { curaBloqueadaAte = ciclo + 4; await bug('cura', `descanso não curou (pv ${Math.round(pvAntes * 100)}% → ${Math.round(dep.pvFrac * 100)}%, grana ${s.grana} → ${dep.grana})`) }
+      else if (dep.pvFrac <= pvAntes && dep.membros.reduce((t, m) => t + m.pv, 0) <= s.membros.reduce((t, m) => t + m.pv, 0)) { curaBloqueadaAte = ciclo + 4; await bug('cura', `descanso não curou (pv ${Math.round(pvAntes * 100)}% → ${Math.round(dep.pvFrac * 100)}%, grana ${s.grana} → ${dep.grana})`) }
       else marco(`curou: pv ${Math.round(pvAntes * 100)}% → ${Math.round(dep.pvFrac * 100)}%`)
       continue
     }
