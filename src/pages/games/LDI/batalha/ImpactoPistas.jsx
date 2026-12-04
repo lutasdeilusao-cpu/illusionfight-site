@@ -14,7 +14,17 @@ import thwack from './sprites/tag-thwack.webp'
 import clang from './sprites/tag-clang.webp'
 import bam from './sprites/tag-bam.webp'
 import perfect from './sprites/tag-perfect.webp'
+import saco from './sprites/elenco-saco.webp'
+import storm from './sprites/elenco-storm.webp'
+import lutadora from './sprites/elenco-lutadora.webp'
+import revanche from './sprites/elenco-storm-revanche.webp'
+import ghost from './sprites/elenco-ghost.webp'
+import iron from './sprites/elenco-iron.webp'
+import sombra from './sprites/elenco-sombra.webp'
+import chefe from './sprites/elenco-null.webp'
 import './impactoPistas.css'
+
+const RIVAIS = { 1: saco, 2: storm, 3: lutadora, 4: revanche, 5: ghost, 6: iron, 7: sombra, 8: chefe, 9: guardaRobo }
 
 const CARTELAS = {
   super: [superPower, 'SUPER POWER'],
@@ -29,8 +39,8 @@ const CARTELAS = {
   perfeito: [perfect, 'PERFECT!'],
 }
 
-export function precarregarImpacto() {
-  for (const arte of [conjuracao, magias, ...Object.values(CARTELAS).map(([src]) => src)]) {
+export function precarregarImpacto(inimigo) {
+  for (const arte of [RIVAIS[inimigo], conjuracao, magias, ...Object.values(CARTELAS).map(([src]) => src)]) {
     new Image().src = arte
   }
 }
@@ -57,6 +67,12 @@ function quadro(atlas, coluna = 0, linha = 0, linhas = 3) {
 
 function pose(atlas, celular = 0) {
   return { backgroundImage: `url("${atlas}")`, backgroundPosition: QUADROS[celular], backgroundSize: '200% 200%' }
+}
+
+export function Oponente({ id }) {
+  const atlas = RIVAIS[id]
+  const estilo = id === 9 ? pose(atlas) : quadro(atlas, 0, 0, 2)
+  return <span className="lp-etapa__retrato" aria-hidden="true" style={estilo} />
 }
 
 function etapa(tempo) {
@@ -121,6 +137,9 @@ function Magias({ ataque, rajada, tempo, barreira, cenaPoder }) {
 
 export function Lutadores({ partida }) {
   const { tempo, ataque, danoJogador, danoRobo, defesas, cenaPoder } = partida
+  const id = partida.ficha.inimigo
+  const bot = id === 9
+  const atlas = RIVAIS[id]
   const ofensiva = etapa(tempo - (ataque?.hora ?? -Infinity))
   const ferida = etapa(tempo - danoJogador)
   const danoBot = etapa(tempo - danoRobo)
@@ -129,7 +148,7 @@ export function Lutadores({ partida }) {
   const etapaBot = ataqueBot ? (tempo < ataqueBot.hora ? 0 : tempo < ataqueBot.hora + 0.11 ? 1 : 2) : -1
   const tipo = ataque?.tipo
   let jogador = pose(guardaJogador)
-  let robo = pose(guardaRobo)
+  let rival = bot ? pose(atlas) : quadro(atlas, 0, 0, 2)
   if (cenaPoder) jogador = quadro(conjuracao, 0, 0, 2)
   else if (ferida >= 0 && danoJogador >= (ataque?.hora ?? -Infinity)) jogador = quadro(golpesJogador, ferida, 2)
   else if (ofensiva >= 0) {
@@ -137,19 +156,24 @@ export function Lutadores({ partida }) {
       ? pose(guardaJogador, ofensiva + 1)
       : quadro(golpesJogador, ofensiva, tipo === 'chute' ? 0 : 1)
   }
-  if (danoBot >= 0) robo = quadro(golpesRobo, danoBot, 0, 2)
+  if (danoBot >= 0) rival = bot
+    ? quadro(golpesRobo, danoBot, 0, 2)
+    : quadro(atlas, Math.min(danoBot, 1), 1, 2)
   else if (rajada) {
     const fase = tempo - rajada.hora
-    robo = quadro(conjuracao, fase < -VOO_MAGIA ? 0 : fase < -0.15 ? 1 : 2, 1, 2)
+    rival = bot
+      ? quadro(conjuracao, fase < -VOO_MAGIA ? 0 : fase < -0.15 ? 1 : 2, 1, 2)
+      : quadro(atlas, 2, fase < -VOO_MAGIA ? 1 : 0, 2)
   } else if (etapaBot >= 0) {
-    robo = ataqueBot.id % 2 === 0
+    if (bot) rival = ataqueBot.id % 2 === 0
       ? quadro(golpesRobo, etapaBot, 1, 2)
       : pose(guardaRobo, etapaBot + 1)
+    else rival = quadro(atlas, etapaBot === 0 ? 1 : etapaBot === 1 ? 2 : 0, 0, 2)
   }
   return (
-    <div className="lp-lutadores" aria-hidden="true">
+    <div className="lp-lutadores" data-inimigo={id} aria-hidden="true">
       <div className="lp-sprite" data-conjura={Boolean(cenaPoder)} data-quadro={ofensiva >= 0 ? ofensiva + 1 : 0} data-golpe={ofensiva === 1 ? tipo : undefined} style={jogador} />
-      <div className="lp-sprite" data-quadro={etapaBot >= 0 ? etapaBot + 1 : 0} style={robo} />
+      <div className="lp-sprite lp-sprite--rival" data-quadro={etapaBot >= 0 ? etapaBot + 1 : 0} style={rival} />
       <Magias ataque={ataque} rajada={rajada} tempo={tempo} cenaPoder={cenaPoder}
         barreira={partida.poderAtivo === 'barreira' && tempo < partida.poderAte} />
     </div>

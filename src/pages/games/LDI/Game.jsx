@@ -10,10 +10,11 @@ import Narrativa, { arteDe } from './components/Narrativa'
 import Escolhas from './components/Escolhas'
 import Diario from './components/Diario'
 import { JOGOS } from './jogos'
-import LutaRitmo from './batalha/LutaRitmo'
+import PistasLab from './batalha/PistasLab'
+import { DUELOS } from './batalha/pistas'
 import MenuPausa from './components/MenuPausa'
 import { bolsoDe, sortearPremio, PV_MAX, PV_DERROTA } from './batalha/bolso'
-import { INIMIGOS, TUTORIAL } from './batalha/campanha'
+import { TUTORIAL } from './batalha/campanha'
 import { ligarSom, somPagina } from './batalha/som'
 import { useNavegacaoLendas, focarPrimeiro } from './controle/lendasControle'
 import { usePreferencias, mudarPref, proximo, TEMPOS } from './controle/preferencias'
@@ -36,10 +37,10 @@ const ENCONTRO_FOLGA = 4
 const ENCONTRO_POR_ATO = { 1: [1, 2], 2: [2, 3, 4], 3: [4, 5, 6], 4: [6, 7] }
 const BONUS_ENCONTRO = 50
 const fichaDe = (id, encontro) => {
-  const base = id === TUTORIAL.id ? TUTORIAL : INIMIGOS.find(i => i.id === id)
+  const base = DUELOS.find(i => i.inimigo === id)
   return encontro ? { ...base, vida: Math.round(base.vida / 2) } : base
 }
-// Vitória automática: enquanto a batalha é repensada, a luta é pulada e conta
+// Com vitória automática, a luta é pulada e conta
 // como vencida (a splash VS ainda aparece). Ligada por padrão; desliga nas
 // Opções ou no menu de pausa (controle/preferencias.js; o bot de QA usa a mesma chave).
 
@@ -198,6 +199,17 @@ export default function Game() {
     else if (ch.next_falha) { setLuta(null); escolher(ch, true) }
     else setLuta(l => ({ ...l, tentativa: l.tentativa + 1 }))
   }
+  useEffect(() => {
+    if (!luta?.vs) return
+    const timer = setTimeout(() => {
+      if (autoVitoria) {
+        setAvisoPremio(t('games.ldi.jogo.auto_venceu'))
+        fimLuta('vitoria', bolsoDe(save).pv)
+      } else setLuta(atual => ({ ...atual, vs: false }))
+    }, autoVitoria ? 1100 : 1900)
+    return () => clearTimeout(timer)
+  }, [luta, autoVitoria]) // eslint-disable-line react-hooks/exhaustive-deps
+
   const fimJogo = res => {
     const ch = jogo
     setJogo(null)
@@ -347,11 +359,7 @@ export default function Game() {
         )}
         {/* Antes da luta: splash page de quadrinho, você contra ele. A luta carrega por baixo. */}
         {luta?.vs && (
-          <motion.div key="vs" className="ld-vs" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, scale: 1.15 }}
-            onAnimationComplete={() => setTimeout(() => {
-              if (autoVitoria) { setAvisoPremio(t('games.ldi.jogo.auto_venceu')); fimLuta('vitoria', luta.escolha.luta === TUTORIAL.id ? PV_MAX : bolsoDe(save).pv) }
-              else setLuta(l => (l ? { ...l, vs: false } : l))
-            }, autoVitoria ? 1100 : 1900)}>
+          <motion.div key="vs" className="ld-vs" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, scale: 1.15 }}>
             <motion.span className="ld-vs__voce" initial={{ x: -200 }} animate={{ x: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 20 }}>{save.nome}</motion.span>
             <motion.b className="ld-vs__x" initial={{ scale: 3, rotate: -30, opacity: 0 }} animate={{ scale: 1, rotate: -8, opacity: 1 }} transition={{ delay: 0.25, type: 'spring', stiffness: 300, damping: 12 }}>VS</motion.b>
             <motion.span className="ld-vs__ele" initial={{ x: 200 }} animate={{ x: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 20 }}>{t(`games.ldi.batalha.inimigos.${luta.escolha.luta}.nome`)}</motion.span>
@@ -360,9 +368,10 @@ export default function Game() {
         )}
       </AnimatePresence>
 
-      {luta && !autoVitoria && (
+      {luta && !luta.vs && !autoVitoria && (
         <div className="ld-luta">
-          <LutaRitmo key={luta.tentativa} t={t} ficha={fichaDe(luta.escolha.luta, luta.encontro)} energiaInicial={luta.encontro ? 0 : bonusEnergia} vidaInicial={luta.escolha.luta === TUTORIAL.id ? PV_MAX : bolsoDe(save).pv}
+          <PistasLab key={luta.tentativa} ficha={fichaDe(luta.escolha.luta, luta.encontro)}
+            vidaMaxima={PV_MAX} tutorial={luta.escolha.luta === TUTORIAL.id} podeBarreira={Boolean(save.veia)} energiaInicial={luta.encontro ? 0 : bonusEnergia} vidaInicial={luta.escolha.luta === TUTORIAL.id ? PV_MAX : bolsoDe(save).pv}
             onSair={() => {
               if (luta.abertura) navigate('/games/ldi')
               else { cancelarEscolha(); setLuta(null) }

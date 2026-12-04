@@ -48,7 +48,7 @@
   outline-offset: -4px;
 }
 
-.lp-primario, .lp-secundario, .lp-niveis button {
+.lp-primario, .lp-secundario {
   min-height: 44px;
   padding: 8px 12px;
   border: 1px solid #45617e;
@@ -89,18 +89,6 @@
 .lp-legenda img { width: 26px; height: 26px; object-fit: contain; }
 .lp-menu h2 { color: var(--lp-gold); font-size: 1.25rem; }
 
-.lp-niveis {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 5px;
-}
-
-.lp-niveis button[aria-pressed='true'] {
-  color: var(--lp-cyan);
-  border-color: var(--lp-cyan);
-  background: #162d3b;
-}
-
 .lp-vida { display: grid; flex: 1; min-width: 0; gap: 3px; font-size: .78rem; }
 .lp-vida--inimigo { text-align: right; }
 .lp-ringue {
@@ -129,12 +117,14 @@
 }
 .lp-sprite:first-child[data-golpe] { transform: translateX(11%); }
 .lp-sprite:first-child[data-golpe='chute'] { transform: translateX(16%); }
-.lp-sprite + .lp-sprite {
+.lp-sprite--rival {
   margin-left: clamp(-58px, -13vw, -32px);
-  transform: scale(.82);
+  transform: scale(var(--lp-escala-rival, .94));
   transform-origin: center bottom;
 }
-.lp-sprite:last-child[data-quadro="2"] { transform: translateX(-6%) scale(.82); }
+.lp-sprite--rival[data-quadro="2"] { transform: translateX(-6%) scale(var(--lp-escala-rival, .94)); }
+.lp-lutadores[data-inimigo="9"] { --lp-escala-rival: .82; }
+.lp-lutadores[data-inimigo="6"] { --lp-escala-rival: 1.08; }
 .lp-ringue--dano { box-shadow: inset 0 0 50px #fa245662; }
 .lp-feedback {
   display: grid;

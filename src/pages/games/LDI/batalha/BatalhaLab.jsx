@@ -2,10 +2,8 @@ import { useEffect, useState } from 'react'
 import { useLanguage } from '../../../../context/LanguageContext'
 import { useAuth } from '../../../../context/AuthContext'
 import { useReader } from '../../../../context/ReaderContext'
-import LutaRitmo from './LutaRitmo'
-import { INIMIGOS } from './campanha'
-import { ligarSom } from './som'
-import './LutaRitmo.css'
+import PistasLab from './PistasLab'
+import { DUELOS } from './pistas'
 
 // Laboratório da luta rítmica (só admin; no dev abre pra qualquer um):
 // escolhe o oponente da campanha e testa a luta dele.
@@ -20,30 +18,22 @@ export default function BatalhaLab() {
   useEffect(() => { setReaderMode(true); return () => setReaderMode(false) }, [setReaderMode])
 
   const liberado = isAdmin || import.meta.env.VITE_DEBUG === 'true'
-  if (loading && !liberado) return <div className="rt-page" />
-  if (!liberado) return <div className="rt-page"><p className="rt-legenda">{t('games.ldi.batalha.restrito')}</p></div>
+  if (loading && !liberado) return <div className="lp-page" />
+  if (!liberado) return <div className="lp-page"><p className="rt-legenda">{t('games.ldi.batalha.restrito')}</p></div>
 
-  if (lutando) return <LutaRitmo t={t} ficha={INIMIGOS[oponente]} onSair={() => setLutando(false)} />
+  if (lutando) return <PistasLab ficha={DUELOS[oponente]} tutorial={DUELOS[oponente].inimigo === 9}
+    onSair={() => setLutando(false)} onResultado={() => setLutando(false)} />
 
   return (
-    <div className="rt-page rt-menu">
-      <p className="if-eyebrow">{t('games.ldi.batalha.lab')}</p>
-      <h1 className="rt-menu__titulo">{t('games.ldi.batalha.ritmo.titulo')}</h1>
-      <p className="rt-menu__texto">{t('games.ldi.batalha.ritmo.como')}</p>
-      <p className="if-eyebrow">{t('games.ldi.batalha.oponente')}</p>
-      <ol className="rt-escada">
-        {INIMIGOS.map((ini, i) => (
-          <li key={ini.id}>
-            <button type="button" className={`rt-degrau${oponente === i ? ' is-on' : ''}`} onClick={() => setOponente(i)}>
-              <span className="rt-degrau__n">{String(i + 1).padStart(2, '0')}</span>
-              <b>{t(`games.ldi.batalha.inimigos.${ini.id}.nome`)}</b>
-              <small>{t(`games.ldi.batalha.inimigos.${ini.id}.desc`)}</small>
-            </button>
-          </li>
+    <main className="lp-page">
+      <h1>{t('games.ldi.batalha.lab')}</h1>
+      <label htmlFor="ldi-oponente">{t('games.ldi.batalha.oponente')}</label>
+      <select id="ldi-oponente" value={oponente} onChange={e => setOponente(Number(e.target.value))}>
+        {DUELOS.map((duelo, i) => (
+          <option key={duelo.inimigo} value={i}>{t(`games.ldi.batalha.inimigos.${duelo.inimigo}.nome`)}</option>
         ))}
-      </ol>
-      <p className="rt-menu__creditos">{t('games.ldi.batalha.ritmo.creditos3d')}</p>
-      <button type="button" className="rt-btn rt-menu__lutar" onClick={() => { ligarSom(); setLutando(true) }}>{t('games.ldi.batalha.lutar')}</button>
-    </div>
+      </select>
+      <button type="button" className="lp-primario" onClick={() => setLutando(true)}>{t('games.ldi.batalha.lutar')}</button>
+    </main>
   )
 }
