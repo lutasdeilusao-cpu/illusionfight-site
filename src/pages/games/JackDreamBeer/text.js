@@ -1,4 +1,15 @@
+import { DESCRICOES_MASMORRAS, TEXTOS_MASMORRAS } from './masmorras.js'
 const textos = {
+  'membro-jack': ['Jack', 'Jack', 'Jack'],
+  'membro-kim': ['Kim', 'Kim', 'Kim'],
+  'membro-nina': ['Nina', 'Nina', 'Nina'],
+  alvoDoBando: ['Alvo do gole ou do golpe especial', 'Alvo do gole ou do golpe especial', 'Alvo do gole ou do golpe especial'],
+  cargaMembro: ['Carga especial', 'Carga especial', 'Carga especial'],
+  golpeDoBando: ['Golpe do Bando', 'Golpe do Bando', 'Golpe do Bando'],
+  membrosDaMaleta: ['Maletas do bando', 'Maletas do bando', 'Maletas do bando'],
+  equipamentosMaleta: ['Itens da maleta', 'Itens da maleta', 'Itens da maleta'],
+  equipadoPorMembro: ['Equipado por {membro}.', 'Equipado por {membro}.', 'Equipado por {membro}.'],
+  equipamentoIncompativel: ['Este membro não pode usar o item.', 'Este membro não pode usar o item.', 'Este membro não pode usar o item.'],
   malandro: ['Malandro da Navalha', 'Razor Hustler', 'Malandro de la Navaja'],
   rato: ['Rato de Bueiro', 'Sewer Rat', 'Rata de Alcantarilla'],
   capanga: ['Capanga de Terno', 'Suit Goon', 'Matón de Traje'],
@@ -340,6 +351,9 @@ Object.assign(descricoes, {
   geleira: ['No fundo da geleira há um salão de baile congelado. A Rainha ainda dança lá.', 'Deep in the glacier lies a frozen ballroom. The Queen still dances there.', 'En el fondo del glaciar hay un salón congelado. La Reina aún baila allí.'],
 })
 
+Object.assign(textos, TEXTOS_MASMORRAS)
+Object.assign(descricoes, DESCRICOES_MASMORRAS)
+
 export function linguagem(locale) {
   const pos = locale === 'en' ? 1 : locale === 'es' ? 2 : 0
   return {
@@ -349,3 +363,123 @@ export function linguagem(locale) {
     nomeLocal: key => textos[{ observatorio: 'observatorioLocal', embarcadouro: 'embarcadouroLocal' }[key] ?? key]?.[pos] ?? key,
   }
 }
+
+// Marelia, 1951 — bairros, lugares, chefes e trilha (pt / en / es)
+Object.assign(textos, {
+  pista: ['A Pista', 'The Strip', 'La Pista'],
+  feira: ['A Feira', 'The Market', 'La Feria'],
+  baixada: ['A Baixada', 'The Lowlands', 'La Hondonada'],
+  vila: ['A Vila', 'The Village', 'La Villa'],
+  morro: ['O Morro', 'The Hill', 'El Cerro'],
+  alto: ['O Alto', 'The Heights', 'El Alto'],
+  laje: ['A Laje', 'The Rooftop', 'La Azotea'],
+  ultimoGole: ['Último Gole', 'Last Swig', 'Último Trago'],
+  alfaiataria: ['Alfaiataria', 'Tailor Shop', 'Sastrería'],
+  radio: ['Rádio Marelia', 'Radio Marelia', 'Radio Marelia'],
+  penhores: ['Casa de Penhores', 'Pawn Shop', 'Casa de Empeños'],
+  barbearia: ['Barbearia', 'Barbershop', 'Barbería'],
+  delegacia: ['Delegacia', 'Police Station', 'Comisaría'],
+  conjunto: ['O Conjunto', 'The Housing Block', 'El Conjunto'],
+  pensao: ['Pensão', 'Boarding House', 'Pensión'],
+  escadaria: ['A Escadaria', 'The Stairway', 'La Escalinata'],
+  capela: ['Capela', 'Chapel', 'Capilla'],
+  portaAco: ['Porta de Aço', 'Steel Door', 'Puerta de Acero'],
+  escritorio: ['Escritório do Contador', 'Accountant’s Office', 'Oficina del Contador'],
+  clube: ['Clube Campeão', 'Champion Club', 'Club Campeón'],
+  camarote: ['Camarote', 'Private Box', 'Palco'],
+  festa: ['A Festa do Rei', 'The King’s Party', 'La Fiesta del Rey'],
+  estacao: ['Estação da Baixada', 'Lowlands Station', 'Estación de la Hondonada'],
+  guiche: ['Guichê da Baixada', 'Lowlands Office', 'Oficina de la Hondonada'],
+  torre: ['Caixa d’Água', 'Water Tower', 'Tanque de Agua'],
+  porto: ['Pátio do Porto', 'Port Yard', 'Patio del Puerto'],
+  observatorioLocal: ['Mirante', 'Lookout', 'Mirador'],
+  embarcadouroLocal: ['Boca da Mina', 'Mine Mouth', 'Boca de la Mina'],
+  ilha: ['Ilha de Kronos', 'Kronos Island', 'Isla de Kronos'],
+  delegaciaTarefa: ['Delegacia', 'Police Station', 'Comisaría'],
+  livroCaixa: ['O Livro-Caixa', 'The Ledger', 'El Libro Mayor'],
+  carvao: ['Carvão', 'Coal', 'Carbón'], cobrador: ['O Cobrador', 'The Collector', 'El Cobrador'],
+  michael: ['Michael', 'Michael', 'Michael'], furaBucho: ['Fura-Bucho', 'Gutpiercer', 'Revientatripas'],
+  anderson: ['Anderson', 'Anderson', 'Anderson'], duarte: ['Comissário Duarte', 'Commissioner Duarte', 'Comisario Duarte'],
+  ferrugem: ['Ferrugem', 'Rust', 'Óxido'], zefa: ['Zefa, a Fera', 'Zefa the Beast', 'Zefa la Fiera'],
+  jason: ['Jason', 'Jason', 'Jason'], contador: ['O Contador', 'The Accountant', 'El Contador'],
+  retalho: ['O Retalho', 'The Patchwork', 'El Retazo'], rei: ['O Rei Alan', 'King Alan', 'El Rey Alan'],
+  brock: ['Brock', 'Brock', 'Brock'], cobradora: ['Cobradora da Feira', 'Market Collector', 'Cobradora de la Feria'],
+  gatoLuz: ['Gato da Luz', 'Power Thief', 'Ladrón de Luz'], vigiaFarol: ['Vigia do Farol', 'Lookout Kid', 'Vigía del Faro'],
+  sentinelaPredio: ['Sentinela do Prédio', 'Block Sentry', 'Centinela del Edificio'], policial: ['Policial Corrupto', 'Crooked Cop', 'Policía Corrupto'],
+  fogueteiro: ['Fogueteiro', 'Rocketeer', 'Cohetero'], umDosCinco: ['Um dos Cinco', 'One of the Five', 'Uno de los Cinco'],
+  costureiro: ['Costureiro do Retalho', 'Patchwork Tailor', 'Costurero del Retazo'], croupier: ['Croupier do Clube', 'Club Croupier', 'Crupier del Club'],
+  segurancaFesta: ['Segurança da Festa', 'Party Guard', 'Guardia de la Fiesta'], andre: ['André', 'André', 'André'],
+  agiota: ['Agiota', 'Loan Shark', 'Usurero'], vigia: ['Vigia do Cais', 'Wharf Watchman', 'Vigía del Muelle'],
+  barracasLona: ['Barracas de lona', 'Canvas stalls', 'Puestos de lona'], corredorPeixe: ['Corredor do peixe', 'Fish row', 'Pasillo del pescado'],
+  docaFeira: ['Doca da Feira', 'Market dock', 'Muelle de la Feria'], blocoA: ['Bloco A', 'Block A', 'Bloque A'],
+  corredorConjunto: ['Corredor do Conjunto', 'Block corridor', 'Pasillo del Conjunto'], telhadoConjunto: ['Telhado do Conjunto', 'Block roof', 'Techo del Conjunto'],
+  pePorto: ['Pé da escadaria', 'Foot of the stairs', 'Pie de la escalinata'], meioEscadaria: ['Meio da escadaria', 'Halfway up', 'Media escalinata'],
+  topoMorro: ['Topo do Morro', 'Hilltop', 'Cima del Cerro'], muroAlto: ['Muro do Alto', 'Heights wall', 'Muro del Alto'],
+  jardimMansao: ['Jardim da mansão', 'Mansion garden', 'Jardín de la mansión'], cofreContador: ['Cofre do Contador', 'Accountant’s vault', 'Caja fuerte del Contador'],
+  filaClube: ['Fila do Clube', 'Club line', 'Fila del Club'], salaoFesta: ['Salão da festa', 'Party hall', 'Salón de la fiesta'],
+  tronoRei: ['Trono do Rei', 'King’s throne', 'Trono del Rey'],
+  dadosViciados: ['Dados viciados', 'Loaded dice', 'Dados cargados'], malaFalsa: ['Mala de fundo falso', 'False-bottom case', 'Maleta de doble fondo'],
+  navalhaAlfaiate: ['Navalha de alfaiate', 'Tailor’s razor', 'Navaja de sastre'], jaquetaCouro: ['Jaqueta de couro', 'Leather jacket', 'Chaqueta de cuero'],
+  luvasVermelhas: ['Luvas vermelhas', 'Red gloves', 'Guantes rojos'], katana: ['Katana', 'Katana', 'Katana'],
+  quepe: ['Quepe', 'Police cap', 'Gorra policial'], distintivo: ['Distintivo', 'Badge', 'Placa'],
+  coleteCouro: ['Colete de couro', 'Leather vest', 'Chaleco de cuero'], portaEscudo: ['Porta-escudo', 'Door shield', 'Puerta escudo'],
+  defumador: ['Defumador', 'Smoker', 'Sahumador'], ternoVerde: ['Terno verde-garrafa', 'Bottle-green suit', 'Traje verde botella'],
+  fedoraVerde: ['Fedora verde', 'Green fedora', 'Fedora verde'], radioBolso: ['Rádio de bolso', 'Pocket radio', 'Radio de bolsillo'],
+  kim: ['Kim, o Diabo Vermelho', 'Kim, the Red Devil', 'Kim, el Diablo Rojo'], nina: ['Nina', 'Nina', 'Nina'], jack: ['Jack', 'Jack', 'Jack'],
+})
+Object.assign(descricoes, {
+  pista: ['Onde tudo começa: o Pajé, o ponto do ônibus e o Último Gole.', 'Where it all begins: the Pajé, the bus stop and the Last Swig.', 'Donde todo empieza: el Pajé, la parada y el Último Trago.'],
+  feira: ['Barracas, cais e a caderneta do Cobrador.', 'Stalls, wharf and the Collector’s ledger.', 'Puestos, muelle y la libreta del Cobrador.'],
+  baixada: ['Trilhos, porto e barbearia de navalha afiada.', 'Rails, port and a sharp-razor barbershop.', 'Vías, puerto y barbería de navaja.'],
+  vila: ['A delegacia manda na Vila. O Comissário Duarte manda na delegacia.', 'The station runs the Village. Duarte runs the station.', 'La comisaría manda en la Villa. Duarte manda en la comisaría.'],
+  morro: ['Escadaria sem fim e a Zefa no topo.', 'Endless stairs and Zefa at the top.', 'Escalinata sin fin y Zefa en la cima.'],
+  alto: ['Mansões, cofres e o livro-caixa do Rei.', 'Mansions, vaults and the King’s ledger.', 'Mansiones, cajas fuertes y el libro del Rey.'],
+  laje: ['O Clube Campeão. A festa do Rei Alan.', 'The Champion Club. King Alan’s party.', 'El Club Campeón. La fiesta del Rey Alan.'],
+  conjunto: ['Os blocos do Conjunto, guardados pela polícia do Duarte.', 'The housing blocks, guarded by Duarte’s police.', 'Los bloques, vigilados por la policía de Duarte.'],
+  escadaria: ['Mil degraus até a casa da Zefa.', 'A thousand steps to Zefa’s house.', 'Mil escalones hasta la casa de Zefa.'],
+  portaAco: ['Atrás da porta de aço, o Contador guarda o cofre do Rei.', 'Behind the steel door, the Accountant keeps the King’s vault.', 'Tras la puerta de acero, el Contador guarda la caja del Rey.'],
+  festa: ['A festa do Rei Alan no Clube Campeão. Brock guarda a porta.', 'King Alan’s party at the Champion Club. Brock guards the door.', 'La fiesta del Rey Alan en el Club Campeón. Brock guarda la puerta.'],
+  becos: ['Atrás do Último Gole, os becos de fuligem do Carvão.', 'Behind the Last Swig, Coal’s soot alleys.', 'Detrás del Último Trago, los callejones de Carbón.'],
+  ferrovia: ['Pátio de trens da Baixada. Anderson cobra pedágio na casa de máquinas.', 'Lowlands rail yard. Anderson charges a toll at the engine house.', 'Patio de trenes. Anderson cobra peaje en la casa de máquinas.'],
+  telhados: ['Pelos telhados da Vila até a caixa d’água do Ferrugem.', 'Across the Village rooftops to Rust’s water tower.', 'Por los tejados hasta el tanque de Óxido.'],
+  mina: ['A mina velha do Morro. Jason esconde o bolo roubado lá no fundo.', 'The Hill’s old mine. Jason hides the stolen cake deep inside.', 'La mina vieja. Jason esconde el pastel robado al fondo.'],
+  geleira: ['A câmara fria da Laje. O Retalho costura os rivais do Rei.', 'The Rooftop’s cold room. The Patchwork stitches the King’s men.', 'La cámara fría. El Retazo cose a los hombres del Rey.'],
+  ilha: ['Depois da festa, uma última expedição leva a Kronos.', 'After the party, one last expedition leads to Kronos.', 'Tras la fiesta, una última expedición lleva a Kronos.'],
+  delegacia: ['A Nina está cansada do Duarte. Talvez topar o Jack seja a saída.', 'Nina is tired of Duarte. Maybe joining Jack is the way out.', 'Nina está harta de Duarte. Tal vez unirse a Jack sea la salida.'],
+  escritorio: ['O livro-caixa do Rei abre a Porta de Aço.', 'The King’s ledger opens the Steel Door.', 'El libro del Rey abre la Puerta de Acero.'],
+})
+Object.assign(dicas, {
+  becos: ['Atravesse os becos atrás do Último Gole e derrube o Carvão. O Kim espera do outro lado.', 'Cross the alleys behind the Last Swig and beat Coal. Kim waits on the other side.', 'Cruza los callejones y vence a Carbón. Kim espera al otro lado.'],
+  boteco: ['Faça a entrega do Boteco. A Feira abre depois.', 'Make the Jazz Bar delivery. The Market opens after.', 'Haz la entrega del bar. La Feria abre después.'],
+  feira: ['Viaje até a Feira e derrube o Cobrador.', 'Travel to the Market and beat the Collector.', 'Viaja a la Feria y vence al Cobrador.'],
+  sinal: ['Na Oficina da Feira, conserte o sinal do Cais.', 'At the Market Workshop, fix the Wharf signal.', 'En el Taller de la Feria, repara la señal del Muelle.'],
+  cais: ['O sinal voltou. Atravesse o Cais e derrube o Michael.', 'The signal is back. Cross the Wharf and beat Michael.', 'La señal volvió. Cruza el Muelle y vence a Michael.'],
+  porto: ['A Baixada abriu. Derrube o Fura-Bucho no Pátio do Porto.', 'The Lowlands opened. Beat Gutpiercer at the Port Yard.', 'Abrió la Hondonada. Vence a Revientatripas en el Puerto.'],
+  ferrovia: ['Na Estação da Baixada, o Anderson guarda a casa de máquinas.', 'At Lowlands Station, Anderson guards the engine house.', 'En la Estación, Anderson guarda la casa de máquinas.'],
+  delegacia: ['A Vila abriu. Vá à Delegacia falar com a Nina.', 'The Village opened. Go talk to Nina at the Station.', 'Abrió la Villa. Habla con Nina en la Comisaría.'],
+  conjunto: ['Com a Nina no bando, invada o Conjunto e derrube o Duarte.', 'With Nina aboard, raid the Block and beat Duarte.', 'Con Nina, entra al Conjunto y vence a Duarte.'],
+  telhados: ['Suba os telhados até a Caixa d’Água do Ferrugem.', 'Climb the rooftops to Rust’s Water Tower.', 'Sube por los tejados hasta el tanque de Óxido.'],
+  escadaria: ['O Morro abriu. Suba a Escadaria até a Zefa.', 'The Hill opened. Climb the Stairway to Zefa.', 'Abrió el Cerro. Sube la Escalinata hasta Zefa.'],
+  mina: ['Desça a Boca da Mina e tome o bolo do Jason.', 'Go down the Mine Mouth and take Jason’s cake.', 'Baja a la mina y quítale el pastel a Jason.'],
+  livroCaixa: ['O Alto abriu. Pegue o livro-caixa no Escritório do Contador.', 'The Heights opened. Grab the ledger at the Accountant’s Office.', 'Abrió el Alto. Toma el libro en la Oficina del Contador.'],
+  portaAco: ['Com o livro-caixa, abra a Porta de Aço e derrube o Contador.', 'With the ledger, open the Steel Door and beat the Accountant.', 'Con el libro, abre la Puerta de Acero y vence al Contador.'],
+  geleira: ['A Laje abriu. No Camarote, o Retalho guarda o convite da festa.', 'The Rooftop opened. At the Box, the Patchwork holds the party invite.', 'Abrió la Azotea. En el Palco, el Retazo guarda la invitación.'],
+  festa: ['Com o convite, entre na festa do Rei Alan no Clube Campeão.', 'With the invite, crash King Alan’s party at the Champion Club.', 'Con la invitación, entra a la fiesta del Rey Alan.'],
+})
+
+Object.assign(textos, {
+  treino: ['Treino', 'Training', 'Entrenamiento'],
+  vitoriasProximo: ['Vitórias no nível mais alto para abrir o próximo', 'Wins at the top level to open the next', 'Victorias en el nivel más alto para abrir el siguiente'],
+})
+Object.assign(dicas, {
+  treino: ['Ainda é cedo para {proxima}. Farme {rota} até o nível {nivel}: junte espólio, compre e melhore o equipamento.',
+    'Too soon for {proxima}. Farm {rota} up to level {nivel}: gather loot, buy and upgrade gear.',
+    'Aún es pronto para {proxima}. Farmea {rota} hasta el nivel {nivel}: junta botín, compra y mejora el equipo.'],
+})
+Object.assign(textos, {
+  'falaLoja-penhores': ['Tudo aqui já foi de alguém. Agora pode ser seu.', 'Everything here belonged to someone. Now it can be yours.', 'Todo aquí fue de alguien. Ahora puede ser tuyo.'],
+  'falaLoja-barbearia': ['Navalha afiada corta barba e conversa fiada.', 'A sharp razor cuts beards and small talk.', 'Navaja afilada corta barbas y charlas.'],
+  'falaLoja-delegacia': ['Equipamento apreendido. Ninguém vai sentir falta.', 'Seized gear. Nobody will miss it.', 'Equipo incautado. Nadie lo echará de menos.'],
+  'falaLoja-capela': ['Até santo precisa de casaco no inverno do Morro.', 'Even saints need a coat in the Hill’s winter.', 'Hasta los santos necesitan abrigo en el Cerro.'],
+  'falaLoja-escritorio': ['O Contador vende o que o Rei não quer mais.', 'The Accountant sells what the King no longer wants.', 'El Contador vende lo que el Rey ya no quiere.'],
+})

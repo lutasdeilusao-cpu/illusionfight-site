@@ -1,18 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { supabase } from '../../../lib/supabase'
-import { avancar, novaPartida, reduzir, restaurarPercurso } from './engine'
+import { VERSAO_SAVE, avancar, migrarEstadoJack, novaPartida, reduzir, restaurarPercurso } from './engine.js'
 import { comparar } from './Vigia'
 
 const TABELA = 'jack_dream_beer_saves'
 const CAMPOS = 'slot,revision,schema_version,clock_at,state'
-const VERSAO_SAVE = 1
 export const SLOT_ACELERADO = 4
 
-function restaurar(registro) {
-  const agora = Date.now()
+export function restaurar(registro, agora = Date.now()) {
   if (!registro) return { estado: reduzir(novaPartida(), { tipo: 'comecar' }), clock: agora, revision: 0 }
-  if (registro.schema_version !== VERSAO_SAVE) throw new Error('Versão de save incompatível')
-  const salvo = registro.state
+  const salvo = migrarEstadoJack(registro.state, registro.schema_version)
   const tela = salvo.batalha ? 'batalha' : salvo.resultado ? 'resultado'
     : ['intro', 'producao'].includes(salvo.tela) ? salvo.tela : salvo.concluidas?.ilha ? 'final' : 'mapa'
   const estado = restaurarPercurso({ ...novaPartida(), ...salvo, erro: null, tela })
@@ -75,6 +72,7 @@ export default function useJornada(userId) {
     const tabela = supabase.from(TABELA)
     const operacao = sessao.revision
       ? tabela.update(dados).eq('user_id', userId).eq('slot', sessao.slot).eq('revision', sessao.revision)
+        .lte('schema_version', VERSAO_SAVE)
       : tabela.insert(dados)
     const { data, error } = await operacao.select(CAMPOS).maybeSingle()
     if (error && error.code !== '23505') {
@@ -121,6 +119,7 @@ export default function useJornada(userId) {
       setStatus('carregando')
       const { data, error } = await supabase.from(TABELA).select(CAMPOS).eq('user_id', userId).eq('slot', id).maybeSingle()
       if (error) throw error
+      if (data?.schema_version > VERSAO_SAVE) throw new Error('Versão de save incompatível')
       const sessao = restaurar(reiniciar ? null : data)
       sessao.revision = data?.revision ?? sessao.revision
       sessao.slot = id

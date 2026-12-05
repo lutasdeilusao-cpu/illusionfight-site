@@ -25,7 +25,7 @@ export default function Loja({ local, estado, t, nomeLocal, descricao, agir, vol
         )}
       </header>
       <figure className="jdb-loja-cena">
-        <img className="jdb-loja-arte" src={arteJack(`loja-${local}`)} alt="" />
+        <img className="jdb-loja-arte" src={arteJack(`loja-${local}`) ?? arteJack(`local-${local}`) ?? arteJack(`lugar-${local}`)} alt="" />
         <figcaption aria-live="polite"><Datilo texto={t(bengala ? 'falaLoja-bengala' : frase)} /></figcaption>
         <div className="jdb-loja-balcao">
           {bengala ? (

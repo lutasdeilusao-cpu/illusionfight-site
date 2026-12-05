@@ -1,13 +1,8 @@
 import { arteJack } from './arte'
-import { localDisponivel } from './engine'
-import { CIDADES, IDS_CIDADES } from './world'
+import { destinoLiberado, localDisponivel } from './engine'
+import { CIDADES, IDS_CIDADES, LOCAL_DA_TAREFA } from './world'
 import Datilo from './Datilo'
 
-const LOCAL_DA_TAREFA = {
-  bengala: 'paje', onibus: 'onibus', boteco: 'boteco', abrirCais: 'boteco', visitarCais: 'cais', sinal: 'oficina',
-  cais: 'cais', remessa: 'cais', escolherProjeto: 'oficina', torre: 'torre', porto: 'porto', observatorio: 'observatorio',
-  caisNoite: 'cais', embarcadouro: 'embarcadouro', ilha: 'ilha',
-}
 
 function agrupar(eventos) {
   const grupos = []
@@ -27,8 +22,7 @@ function agrupar(eventos) {
 export default function Diario({ estado, objetivo, nomeObjetivo, t, dica, eventoNome, duracao, nomeLocal, parado }) {
   const alvo = LOCAL_DA_TAREFA[objetivo]
   const conhecidos = IDS_CIDADES.flatMap(cidade => {
-    const visitada = cidade === estado.cidade || estado.eventos.some(e => e.tipo === 'viagem' && e.alvo === cidade) || cidade === 'marelia'
-    if (!visitada) return []
+    if (!destinoLiberado(estado, cidade)) return []
     const vista = { ...estado, cidade }
     return CIDADES[cidade].locais.filter(local => localDisponivel(vista, local))
   })
