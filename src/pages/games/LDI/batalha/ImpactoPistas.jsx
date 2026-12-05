@@ -171,10 +171,15 @@ export function Lutadores({ partida }) {
       : pose(guardaRobo, etapaBot + 1)
     else rival = quadro(atlas, etapaBot === 0 ? 1 : etapaBot === 1 ? 2 : 0, 0, 2)
   }
+  const auraJogador = Boolean(cenaPoder || tempo < partida.poderAte)
+  const auraRival = defesas.some(n => n.rajada && tempo >= n.hora - 0.8 && tempo < n.hora + 0.3)
   return (
     <div className="lp-lutadores" data-inimigo={id} aria-hidden="true">
-      <div className="lp-sprite" data-aura={Boolean(cenaPoder || tempo < partida.poderAte) || undefined} data-conjura={Boolean(cenaPoder)} data-quadro={ofensiva >= 0 ? ofensiva + 1 : 0} data-golpe={ofensiva === 1 ? tipo : undefined} style={jogador} />
-      <div className="lp-sprite lp-sprite--rival" data-aura={defesas.some(n => n.rajada && tempo >= n.hora - 0.8 && tempo < n.hora + 0.3) || undefined} data-quadro={etapaBot >= 0 ? etapaBot + 1 : 0} style={rival} />
+      <div className="lp-sprite" data-aura={auraJogador || undefined} data-conjura={Boolean(cenaPoder)} data-quadro={ofensiva >= 0 ? ofensiva + 1 : 0} data-golpe={ofensiva === 1 ? tipo : undefined} style={jogador} />
+      <div className="lp-sprite lp-sprite--rival" data-aura={auraRival || undefined} data-quadro={etapaBot >= 0 ? etapaBot + 1 : 0} style={rival} />
+      {/* aura de poder: elemento próprio ATRÁS do lutador (depois dos sprites no DOM pra não mexer no :first-child) */}
+      {auraJogador && <span className="lp-aura lp-aura--jogador" />}
+      {auraRival && <span className="lp-aura lp-aura--rival" />}
       <Magias ataque={ataque} rajada={rajada} tempo={tempo} cenaPoder={cenaPoder}
         barreira={partida.poderAtivo === 'barreira' && tempo < partida.poderAte} />
     </div>
