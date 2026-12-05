@@ -78,6 +78,11 @@ import de_cubo from './arte/deposito-cubo.webp'
 import de_foto_metade from './arte/deposito-foto_metade.webp'
 import de_botao_emergencia from './arte/deposito-botao_emergencia.webp'
 import mu_fundo from './arte/mural.webp'
+import c47_banheiro from './arte/cubo47-banheiro.webp'
+import v_chuveiros from './arte/vestiario-chuveiros.webp'
+import c_arquivo from './arte/cartorio-arquivo.webp'
+import ab_poco from './arte/abrigo-poco.webp'
+import de_pilhas from './arte/deposito-pilhas.webp'
 import mu_polaroid from './arte/mural-polaroid.webp'
 import mu_mapa from './arte/mural-mapa.webp'
 import mu_log from './arte/mural-log.webp'
@@ -104,20 +109,31 @@ import esc_deposito_servidores_rack from './arte/deposito-servidores-rack-aberto
 
 export const CASOS = {
   cubo47: {
-    fundo: fundoCubo47,
-    proporcao: 16 / 9,
-    objetos: [
-      { id: 'tenis', arte: tenis, x: 11.5, y: 70.0, w: 7, dentro: 'cama' },
-      { id: 'quadro', arte: quadro, x: 70, y: 28, w: 6, item: 'foto_rasgada' },
-      { id: 'caneca', arte: caneca, x: 45, y: 34.5, w: 3.4, semFlag: 'FARO_ATRASADO' }, // chegou atrasado: levaram o café
-      { id: 'cracha', arte: cracha, x: 51.5, y: 47.5, w: 3.6, item: 'cracha_leste', dentro: 'gaveta' },
-      { id: 'calendario', arte: calendario, x: 79, y: 42, w: 5 },
-      { id: 'display', arte: display, x: 31, y: 35.5, w: 4.6 },
-    ],
-    esconderijos: [
-      { id: 'gaveta', x: 42, y: 40, w: 16, h: 26, aberto: esc_cubo47_fundo_gaveta, ax: 42, ay: 40, aw: 16 },
-      { id: 'cama', acao: 'levantar', x: 0, y: 40, w: 30, h: 60, aberto: esc_cubo47_fundo_cama, ax: 0, ay: 40, aw: 30 },
-    ],
+    inicio: 'quarto',
+    comodos: {
+      quarto: {
+        fundo: fundoCubo47, proporcao: 16 / 9,
+        objetos: [
+          { id: 'tenis', arte: tenis, x: 11.5, y: 70.0, w: 7, dentro: 'cama' },
+          { id: 'quadro', arte: quadro, x: 70, y: 28, w: 6, item: 'foto_rasgada' },
+          { id: 'cracha', arte: cracha, x: 51.5, y: 47.5, w: 3.6, item: 'cracha_leste', dentro: 'gaveta' },
+          { id: 'calendario', arte: calendario, x: 79, y: 42, w: 5 },
+        ],
+        esconderijos: [
+          { id: 'gaveta', x: 42, y: 40, w: 16, h: 26, aberto: esc_cubo47_fundo_gaveta, ax: 42, ay: 40, aw: 16 },
+          { id: 'cama', acao: 'levantar', x: 0, y: 40, w: 30, h: 60, aberto: esc_cubo47_fundo_cama, ax: 0, ay: 40, aw: 30 },
+        ],
+        portas: [{ para: 'banheiro', x: 60, y: 62, chega: 1 }],
+      },
+      banheiro: {
+        fundo: c47_banheiro, proporcao: 2,
+        objetos: [
+          { id: 'caneca', arte: caneca, x: 15.5, y: 51, w: 3.4, semFlag: 'FARO_ATRASADO' }, // chegou atrasado: levaram o café
+          { id: 'display', arte: display, x: 76, y: 27, w: 4.6 },
+        ],
+        portas: [{ para: 'quarto', x: 94, y: 62, chega: 0.6 }],
+      },
+    },
     deducoes: [
       { pistas: ['caneca', 'display'], flag: 'FARO_FUGIU' },
       { pistas: ['tenis', 'quadro'], flag: 'FARO_TERNO' },
@@ -129,11 +145,12 @@ export const CASOS = {
   },
   // Vestiário da Arena Leste: panorama 3:1, arrasta de ponta a ponta
   vestiario: {
+    inicio: 'vestiario',
+    comodos: {
+     vestiario: {
     fundo: fundoVestiario,
     proporcao: 2172 / 724,
     objetos: [
-      { id: 'moletom', arte: vMoletom, x: 27.5, y: 24, w: 3.6 },
-      { id: 'chave', arte: vChave, x: 21, y: 80, w: 3 },
       { id: 'visor', arte: vVisor, x: 42, y: 48, w: 5 },
       { id: 'lata', arte: vLata, x: 13.3, y: 72, w: 1.8, dentro: 'armario3' },
       { id: 'cracha_vigia', arte: vCracha, x: 9.6, y: 40, w: 2.2, dentro: 'armario2' },
@@ -146,6 +163,17 @@ export const CASOS = {
       { id: 'armario3', x: 11.6, y: 10, w: 3.5, h: 76, aberto: vArm3, ax: 11.51, ay: 0, aw: 3.87 },
       { id: 'ralo', acao: 'levantar', x: 66.5, y: 80, w: 9, h: 10, aberto: vRalo, ax: 63.35, ay: 71.96, aw: 12.43 },
     ],
+    portas: [{ para: 'chuveiros', x: 80, y: 58, chega: 0 }],
+     },
+     chuveiros: {
+        fundo: v_chuveiros, proporcao: 2,
+        objetos: [
+          { id: 'moletom', arte: vMoletom, x: 35, y: 39, w: 5.4 },
+          { id: 'chave', arte: vChave, x: 52, y: 65, w: 4.5 },
+        ],
+        portas: [{ para: 'vestiario', x: 5, y: 62, chega: 0.75 }],
+     },
+    },
     deducoes: [
       { pistas: ['cracha_vigia', 'chave'], flag: 'FARO_VIGIA' },
       { pistas: ['visor', 'moletom'], flag: 'FARO_LEVADO' },
@@ -156,20 +184,33 @@ export const CASOS = {
   },
   // A gaveta do 47 no Cartório Fantasma: panorama 2:1
   cartorio: {
+    inicio: 'sala',
+    comodos: {
+     sala: {
     fundo: fundoCartorio,
     proporcao: 1774 / 887,
     objetos: [
       { id: 'pasta', arte: cPasta, x: 40, y: 49, w: 7 },
       { id: 'carimbo', arte: cCarimbo, x: 54, y: 51, w: 5 },
       { id: 'oculos', arte: cOculos, x: 23.5, y: 77.5, w: 5, dentro: 'gaveta' },
-      { id: 'digitais', arte: cDigitais, x: 84.5, y: 57, w: 5 },
-      { id: 'leitor', arte: cLeitor, x: 24.8, y: 33, w: 3.5 },
       { id: 'foto_metade', arte: cFoto, x: 4.2, y: 36.0, w: 3.6, dentro: 'arquivo' },
     ],
     esconderijos: [
       { id: 'arquivo', x: 0, y: 26, w: 12, h: 20, aberto: esc_cartorio_fundo_arquivo, ax: 0, ay: 26, aw: 12 },
       { id: 'gaveta', x: 19, y: 60, w: 14, h: 35, aberto: esc_cartorio_fundo_gaveta, ax: 19, ay: 60, aw: 14 },
     ],
+    portas: [{ para: 'arquivo', x: 50, y: 52, chega: 0.4 }],
+     },
+     // arquivo dos fundos: sala ALTA, a câmera começa no chão e sobe até a passarela
+     arquivo: {
+        fundo: c_arquivo, proporcao: 1448 / 1086, alto: 1.7, inicioY: 1,
+        objetos: [
+          { id: 'leitor', arte: cLeitor, x: 37, y: 68, w: 5.2 },
+          { id: 'digitais', arte: cDigitais, x: 66, y: 24, w: 7.5 },
+        ],
+        portas: [{ para: 'sala', x: 7, y: 62, chega: 0.5 }],
+     },
+    },
     deducoes: [
       { pistas: ['digitais', 'leitor'], flag: 'FARO_INVASAO' },
       { pistas: ['carimbo', 'pasta'], flag: 'FARO_PRAZO' },
@@ -187,15 +228,22 @@ export const CASOS = {
         fundo: ab_sala, proporcao: 2, inicio: 0.3,
         objetos: [
           { id: 'pegada', arte: ab_pegada, x: 28, y: 76, w: 7 },
-          { id: 'alfinete', arte: ab_alfinete, x: 69, y: 26, w: 4 },
-          { id: 'pastel', arte: ab_pastel, x: 30.5, y: 45.5, w: 3 },
           { id: 'rastreador', arte: ab_rastreador, x: 11.4, y: 79.0, w: 3.2, dentro: 'almofada' },
           { id: 'caneca', arte: ab_caneca, x: 58, y: 53, w: 2.8 },
         ],
         esconderijos: [
           { id: 'almofada', acao: 'levantar', x: 0, y: 58, w: 26, h: 42, aberto: esc_abrigo_sala_almofada, ax: 0, ay: 58, aw: 26 },
         ],
-        portas: [{ para: 'corredor', x: 93, y: 62, chega: 0 }],
+        portas: [{ para: 'corredor', x: 93, y: 62, chega: 0 }, { para: 'poco', x: 11, y: 52, chega: 0.5 }],
+      },
+      // poço da escada: sala ALTA, sobe até o alçapão da rua
+      poco: {
+        fundo: ab_poco, proporcao: 1448 / 1086, alto: 1.7, inicioY: 1,
+        objetos: [
+          { id: 'alfinete', arte: ab_alfinete, x: 64, y: 34, w: 6 },
+          { id: 'pastel', arte: ab_pastel, x: 24, y: 34.5, w: 4.5 },
+        ],
+        portas: [{ para: 'sala', x: 30, y: 86, chega: 0.1 }],
       },
       corredor: {
         fundo: ab_corredor, proporcao: 2,
@@ -331,9 +379,7 @@ export const CASOS = {
       galpao: {
         fundo: de_galpao, proporcao: 1870 / 841,
         objetos: [
-          { id: 'etiqueta', arte: de_etiqueta, x: 33, y: 36, w: 3.4 },
           { id: 'pe_de_cabra', arte: de_pe_de_cabra, x: 52, y: 74, w: 5 },
-          { id: 'drone', arte: de_drone, x: 70, y: 80, w: 6 },
           { id: 'prancheta', arte: de_prancheta, x: 25.8, y: 65.0, w: 3.4, dentro: 'caixote' },
         ],
         esconderijos: [
@@ -342,7 +388,17 @@ export const CASOS = {
         portas: [
           { para: 'patio', x: 7, y: 58, chega: 1 },
           { para: 'servidores', x: 91, y: 58, chega: 0 },
+          { para: 'pilhas', x: 60, y: 46, chega: 0.5 },
         ],
+      },
+      // pilhas de caixas: sala ALTA, passarela lá em cima
+      pilhas: {
+        fundo: de_pilhas, proporcao: 1448 / 1086, alto: 1.7, inicioY: 1,
+        objetos: [
+          { id: 'etiqueta', arte: de_etiqueta, x: 44, y: 23.5, w: 5.7 },
+          { id: 'drone', arte: de_drone, x: 70, y: 81, w: 8 },
+        ],
+        portas: [{ para: 'galpao', x: 60, y: 70, chega: 0.5 }],
       },
       servidores: {
         fundo: de_servidores, proporcao: 2172 / 724,
