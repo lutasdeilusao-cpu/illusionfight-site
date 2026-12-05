@@ -407,11 +407,14 @@ html:has(.jdb-preview[data-com-doca="true"]) {
 .jdb-balao {
   border-width: 14px 16px 14px 96px;
   border-image: url("./arte/ui-balao.webp") 12% 4% 12% 26% fill / 14px 16px 14px 96px stretch;
-  grid-template-columns: 1fr auto;
-  grid-template-areas: "titulo acao" "fala acao";
+  grid-template-columns: 1fr;
+  grid-template-areas: "titulo" "fala" "acao";
   min-height: 92px;
 }
-.jdb-balao-retrato { grid-area: auto; position: absolute; left: -83px; top: 1px; bottom: 1px; width: 76px; height: auto; border: 0; border-radius: 2px; object-fit: cover; object-position: 50% 22%; }
+/* ação embaixo do texto: o texto usa a largura toda e o cartão não cresce em tela estreita */
+.jdb-balao > button { justify-self: end; margin-top: .35rem; }
+/* retrato preso na moldura da arte do balão: acompanha a altura do cartão, qualquer tela */
+.jdb-balao-retrato { grid-area: auto; position: absolute; left: -83px; top: -1px; width: 76px; height: calc(100% + 2px); border: 0; border-radius: 2px; object-fit: cover; object-position: 50% 20%; }
 .jdb-balao h2 { color: #59e6ff; letter-spacing: .04em; text-transform: uppercase; font-size: .85rem; }
 .jdb-ausencia-caixa { grid-template-areas: "titulo" "ganhos" "p" "b"; grid-template-columns: 1fr; }
 
