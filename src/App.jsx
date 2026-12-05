@@ -99,6 +99,14 @@ function SoAdmin({ children }) {
   return perfil?.is_admin === true || creatorAtivo(perfil) ? children : <Navigate to="/games" replace />
 }
 
+// Só administrador (sem creator): ferramentas de teste
+function SoAdminMesmo({ children }) {
+  const { user, perfil, carregando } = useAuth()
+  if (ADMIN_EMAILS.includes(user?.email || '')) return children
+  if (carregando || (user && !perfil)) return null
+  return perfil?.is_admin === true ? children : <Navigate to="/games" replace />
+}
+
 function LegacyLivroRedirect({ to }) {
   const params = useParams()
   const target = to.replace(/:(\w+)/g, (_, k) => params[k] ?? '')
@@ -228,6 +236,8 @@ export default function App() {
         <Route path="/games/ldi" element={<GameSessionRoute gameId="lendas_ldi" gameName="Lendas do LDI" category="ldi"><LDILobby /></GameSessionRoute>} />
         <Route path="/games/ldi/game" element={<GameSessionRoute gameId="lendas_ldi" gameName="Lendas do LDI" category="ldi"><LDIGame /></GameSessionRoute>} />
         <Route path="/games/ldi/luta/pistas" element={<LDIPistas />} />
+        {/* admin: todas as lutas liberadas pra testar */}
+        <Route path="/games/ldi/luta/admin" element={<SoAdminMesmo><LDIPistas admin /></SoAdminMesmo>} />
         <Route path="/games/ldi/luta" element={<LDIBatalhaLab />} />
         <Route path="/games/ldi/jogos" element={<LDIJogosLab />} />
         {/* Jack Dream Beer: a campanha Marelia 1951 é o jogo oficial (o JackCandy antigo foi descartado em 05/12/2026) */}
