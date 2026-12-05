@@ -1,0 +1,13 @@
+.gcc-abrir, .gcc-pilula { position: fixed; right: 14px; bottom: 14px; z-index: 900; border: 1px solid #2c3e50; background: #0f1720ee; color: #cfe6f5; border-radius: 99px; padding: 8px 14px; font: 600 14px 'Barlow Condensed', system-ui, sans-serif; cursor: pointer; }
+.gcc-abrir:hover, .gcc-pilula:hover { border-color: #7fd8ff; }
+.gcc-fundo { position: fixed; inset: 0; z-index: 2000; background: #000a; display: grid; place-items: center; }
+.gcc-painel { background: #0f1720; border: 1px solid #2c3e50; border-radius: 14px; padding: 22px 26px; text-align: center; color: #e8eef5; font-family: 'Barlow Condensed', system-ui, sans-serif; max-width: 360px; }
+.gcc-painel h2 { margin: 0 0 14px; font-size: 22px; }
+.gcc-painel img, .gcc-qr-vazio { width: 280px; height: 280px; border-radius: 8px; background: #fff; display: block; margin: 0 auto; }
+.gcc-painel p { margin: 10px 0 0; font-size: 15px; color: #a9bccd; }
+.gcc-codigo b { color: #7fd8ff; letter-spacing: .03em; }
+.gcc-estado { color: #e8eef5 !important; }
+.gcc-acoes { display: flex; gap: 10px; justify-content: center; margin-top: 16px; }
+.gcc-acoes button { border: 1px solid #2c3e50; background: #18212b; color: #e8eef5; border-radius: 8px; padding: 8px 14px; font: 600 14px 'Barlow Condensed', system-ui, sans-serif; cursor: pointer; }
+/* celular ligado: nada de controle de toque sujando a tela do jogo */
+html.ldi-celular-controle .gang-world-controls { display: none !important; }

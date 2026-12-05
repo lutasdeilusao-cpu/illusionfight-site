@@ -5,6 +5,7 @@ import { useTutorialProgress } from '../../../context/TutorialProgressContext'
 import { useGanguesStore } from './store/useGanguesStore'
 import useGanguesI18n from './hooks/useGanguesI18n'
 import GanguesTrofeus from './components/GanguesTrofeus'
+import GanguesCelularControle from './components/GanguesCelularControle'
 import GanguesLobby from './screens/GanguesLobby'
 import GanguesSaveSelect from './screens/GanguesSaveSelect'
 import GanguesModes from './screens/GanguesModes'
@@ -380,6 +381,7 @@ export default function GanguesRoute() {
     <div className={`gang-page ${fase === 'lobby' ? 'gang-page--lobby' : ''}`}>
       <GuestNotice />
       {i18nReady && <GanguesTrofeus />}
+      <GanguesCelularControle />
       {fase === 'save-select' && <GanguesSaveSelect onNavigate={navegar} />}
       {fase === 'lobby' && <GanguesLobby onNavigate={navegar} />}
       {fase === 'create' && (

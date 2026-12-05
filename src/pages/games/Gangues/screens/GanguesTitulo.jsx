@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { sfx } from '../../../../lib/sfx'
 import { useModoControle } from '../hooks/ganguesControle'
 import GanguesOpcoes from '../components/GanguesOpcoes'
+import GanguesCelularControle from '../components/GanguesCelularControle'
 import fundo from '../assets/ui/titulo-fundo.webp'
 import './GanguesTitulo.css'
 
@@ -46,6 +47,7 @@ export default function GanguesTitulo({ t, lang, onJogar }) {
           <motion.nav key="menu" className="gang-titulo__menu" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
             <button type="button" className="gk-botao gang-titulo__jogar" onClick={jogar}>{t('games.gangues.titulo.jogar')}</button>
             <button type="button" className="gk-botao" onClick={() => setOpcoes(true)}>{t('games.gangues.opcoes.titulo')}</button>
+            <GanguesCelularControle noMenu />
           </motion.nav>
         )}
       </AnimatePresence>

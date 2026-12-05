@@ -1,0 +1,10 @@
+.ldicp-fundo { position: fixed; inset: 0; z-index: 5000; background: #000b; display: grid; place-items: center; }
+.ldicp { background: #0f1720; border: 1px solid #2c3e50; border-radius: 14px; padding: 22px 26px; text-align: center; color: #e8eef5; font-family: 'Barlow Condensed', system-ui, sans-serif; max-width: 360px; }
+.ldicp h2 { margin: 0 0 14px; font-size: 22px; }
+.ldicp img, .ldicp-qr-vazio { width: 280px; height: 280px; border-radius: 8px; background: #fff; display: block; margin: 0 auto; }
+.ldicp p { margin: 10px 0 0; font-size: 15px; color: #a9bccd; }
+.ldicp-link b { color: #7fd8ff; }
+.ldicp .ldicp-estado { color: #e8eef5; }
+.ldicp-acoes { display: flex; gap: 10px; justify-content: center; margin-top: 16px; }
+.ldicp-acoes button { border: 1px solid #2c3e50; background: #18212b; color: #e8eef5; border-radius: 8px; padding: 8px 14px; font: 600 15px 'Barlow Condensed', system-ui, sans-serif; cursor: pointer; }
+.ldicp-acoes button:focus-visible { outline: 3px solid #7fd8ff; outline-offset: 2px; }

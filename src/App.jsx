@@ -29,6 +29,7 @@ const ContoCapitulo = lazyWithReload(() => import('./pages/content/ContoCapitulo
 const ObraCapitulo = lazyWithReload(() => import('./pages/content/ObraCapitulo'))
 const AutorCapitulo = lazyWithReload(() => import('./pages/content/AutorCapitulo'))
 const Assinar = lazyWithReload(() => import('./pages/platform/Assinar'))
+const ControleCelular = lazyWithReload(() => import('./pages/controle/ControleCelular'))
 const Autor = lazyWithReload(() => import('./pages/site/Autor'))
 const WebshardHub = lazyWithReload(() => import('./pages/content/webshard/WebshardHub'))
 // Rota PRIVADA de revisão (set/2026) — sem link em navbar/footer/sitemap/
@@ -205,6 +206,7 @@ export default function App() {
         <Route path="/livro/contos/:historia/:cap" element={<LegacyLivroRedirect to="/historias/contos/:historia/:cap" />} />
         <Route path="/livro/:id" element={<LegacyLivroRedirect to="/historias/lutas-de-ilusao/:id" />} />
         <Route path="/assinar" element={<Assinar />} />
+        <Route path="/c/:codigo" element={<ControleCelular />} />
         <Route path="/autor" element={<Autor />} />
         <Route path="/musicas" element={<Musicas />} />
         <Route path="/watch" element={<Watch />} />

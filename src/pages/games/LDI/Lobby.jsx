@@ -12,6 +12,8 @@ import { useEventos } from '../../../context/EventosContext'
 import { useLendasStore, listarSaves, apagarSave } from './store/useLendasStore'
 import { veiaPorId, romano } from './data/veias'
 import { useModoControle, useNavegacaoLendas, focarPrimeiro } from './controle/lendasControle'
+import PainelCelular, { noComputador } from '../../../lib/ldiController/PainelCelular'
+import { useController } from '../../../lib/ldiController/host'
 import fundo from './assets/ui/titulo-fundo.webp'
 import Opcoes from './components/Opcoes'
 import { arteDe } from './components/Narrativa'
@@ -80,6 +82,9 @@ export default function Lobby() {
     if (await apagarSave(s.id)) setSaves(l => l.filter(x => x.id !== s.id))
   }
 
+  const celular = useController()
+  const [painelCelular, setPainelCelular] = useState(false)
+
   const quadro = (qa, arte, rotulo, onClick, extra = '') => (
     <button type="button" className={`ld-sq${extra}`} data-qa={qa} onClick={onClick}>
       {arte && <img src={arte} alt="" draggable="false" />}
@@ -89,6 +94,7 @@ export default function Lobby() {
 
   return (
     <div className="ld-titulo" style={{ '--titulo-fundo': `url(${fundo})` }}>
+      {painelCelular && <PainelCelular onFechar={() => setPainelCelular(false)} />}
       <AnimatePresence mode="wait">
         {tela === 'aperte' ? (
           // A CAPA da revista: cabeçalho, número, selo e o balão "aperte"
@@ -114,6 +120,7 @@ export default function Lobby() {
                 {quadro('nova-jornada', arteDe('1.veia-1'), t('games.ldi.lobby.novo'), () => setTela('nome'), ultima ? '' : ' ld-sq--grande')}
                 {user && quadro('jornadas', arteDe('1.1b-1'), t('games.ldi.lobby.suas'), () => setTela('jornadas'))}
                 {quadro('opcoes', null, t('games.ldi.opcoes.titulo'), () => setOpcoes(true), ' ld-sq--legenda')}
+                {noComputador() && quadro('celular', null, celular.ligado ? '📱 Celular conectado' : '📱 Celular como controle', () => setPainelCelular(true), ' ld-sq--legenda')}
                 {quadro('sair', null, t('games.ldi.titulo_tela.sair'), () => navigate('/games'), ' ld-sq--legenda')}
               </div>
             )}

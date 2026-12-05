@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { focarPrimeiro } from '../controle/lendasControle'
 import { PV_MAX, CUSTO_RECUPERAR, PRECO_POCAO, CURA_POCAO } from '../batalha/bolso'
@@ -17,13 +17,16 @@ import '../styles/opcoes.css'
 export default function MenuPausa({ t, bolso, onBolso, tempo, onTempo, auto, onAuto, onDiario, onOpcoes, onSair, onFechar, onVoltarEscolha }) {
   const { pv, grana, pocoes } = bolso || {}
   const cheio = pv >= PV_MAX
-  // seletor nasce no Continuar; Esc/B fecha
+  // seletor nasce no Continuar; Esc/B fecha. Só ao ABRIR (onFechar muda a
+  // cada render de quem abre e o seletor voltava pro topo sozinho)
+  const fecharRef = useRef(onFechar)
+  fecharRef.current = onFechar
   useEffect(() => {
     const tm = setTimeout(() => focarPrimeiro('.ld-pausa__continuar'), 150)
-    const h = e => { if (e.key === 'Escape' || e.key === 'm' || e.key === 'M') { e.preventDefault(); e.stopPropagation(); onFechar() } }
+    const h = e => { if (e.key === 'Escape' || e.key === 'm' || e.key === 'M') { e.preventDefault(); e.stopPropagation(); fecharRef.current() } }
     window.addEventListener('keydown', h, true)
     return () => { clearTimeout(tm); window.removeEventListener('keydown', h, true) }
-  }, [onFechar])
+  }, [])
 
   return (
     <motion.div className="ld-pausa" role="dialog" aria-label={t('games.ldi.pausa.titulo')} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onFechar}>
