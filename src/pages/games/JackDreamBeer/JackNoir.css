@@ -398,7 +398,7 @@
   grid-template-areas: "titulo acao" "fala acao";
   min-height: 92px;
 }
-.jdb-balao-retrato { position: absolute; left: -82px; top: 50%; translate: 0 -50%; width: 64px; height: 64px; border: 0; border-radius: 2px; }
+.jdb-balao-retrato { grid-area: auto; position: absolute; left: -82px; top: 50%; translate: 0 -50%; width: 64px; height: 64px; border: 0; border-radius: 2px; }
 .jdb-balao h2 { color: #59e6ff; letter-spacing: .04em; text-transform: uppercase; font-size: .85rem; }
 .jdb-ausencia-caixa { grid-template-areas: "titulo" "ganhos" "p" "b"; grid-template-columns: 1fr; }
 
@@ -604,3 +604,41 @@
 .jdb-preview button.jdb-medalha:disabled img { opacity: .35; }
 .jdb-preview .jdb-maleta-itens button[data-ativo="true"] { filter: drop-shadow(0 0 5px #59e6ff); }
 .jdb-luta { margin-block: auto; }
+
+/* ---------- Farm: nível, perigo, espólio, melhoria ---------- */
+.jdb-ticket-nivel { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem; margin-top: .35rem; font-size: .9rem; color: #e8ecff; }
+.jdb-preview .jdb-ticket-nivel button { min-width: 0; min-height: 0; padding: .1rem .45rem; font-size: .8rem; line-height: 1.2; }
+.jdb-ticket-nivel small { opacity: .6; }
+.jdb-perigo { display: inline-flex; align-items: center; gap: .25rem; color: #8dff9a; letter-spacing: -.1em; }
+.jdb-perigo small { letter-spacing: 0; font-size: .75rem; opacity: 1; }
+.jdb-perigo[data-perigo="0"] { color: #8dff9a; }
+.jdb-perigo[data-perigo="0"]::first-letter { opacity: .35; }
+.jdb-perigo[data-perigo="1"] { color: #ffe08a; }
+.jdb-perigo[data-perigo="2"] { color: #ffa45c; }
+.jdb-perigo[data-perigo="3"] { color: #ff4d6d; text-shadow: 0 0 6px #ff4d6d88; }
+.jdb-ticket-espolio { display: flex; gap: .2rem; margin-top: .3rem; }
+.jdb-ticket-espolio img { width: 22px; height: 22px; image-rendering: pixelated; }
+.jdb-luta-espolio span { color: #c8b6ff; }
+.jdb-nivel-aberto { color: var(--ciano); text-shadow: 0 0 8px #59e6ff88; }
+.jdb-mais { position: absolute; right: 2px; bottom: 0; font-size: .7rem; color: #8dff9a; text-shadow: 0 1px 0 #000, 0 0 4px #000; }
+.jdb-maleta-itens button, .jdb-maleta-espaco { position: relative; }
+.jdb-maleta-espolio { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .35rem .6rem; padding: .4rem; }
+.jdb-maleta-espolio h3 { width: 100%; text-align: center; font-size: .9rem; color: var(--ambar); }
+.jdb-maleta-espolio span { display: inline-flex; align-items: center; gap: .1rem; color: #e8ecff; font-size: .85rem; }
+.jdb-maleta-espolio img { width: 26px; height: 26px; image-rendering: pixelated; }
+.jdb-maleta-espolio p { font-size: .8rem; opacity: .75; text-align: center; }
+.jdb-melhoria { grid-column: 1 / -1; display: grid; gap: .35rem; justify-items: center; margin-top: .4rem; }
+.jdb-melhoria-custo { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; }
+.jdb-melhoria-custo span { display: inline-flex; align-items: center; gap: .1rem; font-size: .8rem; color: #8dff9a; }
+.jdb-melhoria-custo span[data-falta="true"] { color: #ff9a9a; }
+.jdb-melhoria-custo img { width: 22px; height: 22px; image-rendering: pixelated; }
+.jdb-melhoria button { display: inline-flex; align-items: center; gap: .3rem; }
+.jdb-melhoria button img { width: 18px; height: 18px; }
+.jdb-melhoria-max { color: #8dff9a; text-align: center; }
+.jdb-balao { position: relative; }
+.jdb-preview .jdb-ticket-nivel button {
+  width: 28px; height: 26px; padding: 0; display: inline-grid; place-items: center;
+  border: 2px solid var(--ciano); border-image: none; border-radius: 4px; background: #07141f; color: var(--ciano);
+  box-shadow: 0 0 6px #59e6ff55; font-size: .75rem;
+}
+.jdb-preview .jdb-ticket-nivel button:disabled { border-color: #2a3a4a; color: #2a3a4a; box-shadow: none; }

@@ -321,3 +321,52 @@ button.jdb-luta-recuar { min-height: 38px; font-size: .8em; }
 .jdb-expedicao-status progress { width: 100%; height: .5rem; accent-color: var(--ouro); }
 .jdb-bolsa-personagem dt { display: inline-flex; align-items: center; gap: .3rem; }
 .jdb-bolsa-personagem dt img { width: 16px; height: 16px; object-fit: contain; image-rendering: pixelated; }
+
+/* Em luta, nada desliza: a posição fica travada */
+.jdb-luta-palco[data-parado="true"] :is(.jdb-percurso-jack, .jdb-percurso-rival, .jdb-luta-cenario) { transition: none; }
+
+/* ---------- VFX de luta ---------- */
+.jdb-luta-palco[data-tremor="leve"] { animation: jdb-tremor-leve .22s steps(4) both; }
+.jdb-luta-palco[data-tremor="leve"][data-passo="1"] { animation-name: jdb-tremor-leve2; }
+.jdb-luta-palco[data-tremor="forte"] { animation: jdb-tremor-forte .38s steps(6) both; }
+.jdb-luta-palco[data-tremor="forte"][data-passo="1"] { animation-name: jdb-tremor-forte2; }
+@keyframes jdb-tremor-leve { 25% { translate: -3px 1px; } 50% { translate: 3px -1px; } 75% { translate: -2px 0; } }
+@keyframes jdb-tremor-leve2 { 25% { translate: -3px 1px; } 50% { translate: 3px -1px; } 75% { translate: -2px 0; } }
+@keyframes jdb-tremor-forte { 16% { translate: -7px 3px; } 33% { translate: 7px -3px; } 50% { translate: -5px 2px; } 66% { translate: 4px -2px; } 83% { translate: -2px 1px; } }
+@keyframes jdb-tremor-forte2 { 16% { translate: -7px 3px; } 33% { translate: 7px -3px; } 50% { translate: -5px 2px; } 66% { translate: 4px -2px; } 83% { translate: -2px 1px; } }
+
+.jdb-fx-impacto {
+  position: absolute; bottom: 18%; z-index: 3; width: 22%; aspect-ratio: 1; translate: -50% 0;
+  background-size: 300% 100%; background-repeat: no-repeat; image-rendering: pixelated; pointer-events: none;
+  animation: jdb-fx-quadros .3s steps(1) both;
+}
+.jdb-fx-impacto:not([style*="background-image"]) {
+  background: radial-gradient(circle, #fff 0 12%, #ffe27a 13% 26%, #ff4fd8 27% 34%, transparent 35%);
+  animation: jdb-fx-estouro .26s ease-out both;
+}
+.jdb-fx-impacto[data-especial="true"] { width: 40%; bottom: 8%; animation-duration: .45s; }
+.jdb-fx-no-jack { filter: hue-rotate(160deg) saturate(1.4); width: 16%; }
+.jdb-fx-cura { bottom: 14%; filter: none; animation-duration: .6s; }
+@keyframes jdb-fx-quadros { 0% { background-position: 0 0; } 33% { background-position: 50% 0; } 66% { background-position: 100% 0; } 100% { background-position: 100% 0; opacity: 0; } }
+@keyframes jdb-fx-estouro { from { scale: .3; opacity: 1; } to { scale: 1.3; opacity: 0; } }
+
+.jdb-fx-flash { position: absolute; inset: 0; z-index: 4; background: #fff; mix-blend-mode: overlay; pointer-events: none; animation: jdb-fx-flash .35s ease-out both; }
+@keyframes jdb-fx-flash { from { opacity: .9; } to { opacity: 0; } }
+
+.jdb-fx-espolio {
+  position: absolute; bottom: 22%; z-index: 3; width: 9%; translate: -50% 0; image-rendering: pixelated; pointer-events: none;
+  filter: drop-shadow(0 0 6px #c8b6ff);
+  animation: jdb-fx-espolio 1.1s cubic-bezier(.2, .8, .3, 1) both;
+}
+@keyframes jdb-fx-espolio { 0% { translate: -50% 30%; opacity: 0; scale: .4; } 25% { translate: -50% -60%; opacity: 1; scale: 1.15; } 70% { translate: -50% -80%; opacity: 1; scale: 1; } 100% { translate: -50% -140%; opacity: 0; } }
+
+/* rival pisca ao levar o golpe */
+.jdb-percurso-rival-sprite[data-acao="parado"], .jdb-percurso-rival-sprite[data-acao="golpe"] { animation-name: jdb-rival-golpe, jdb-rival-pisca; animation-duration: min(.55s, var(--jdb-passo-tempo)), .18s; }
+.jdb-percurso-rival-sprite[data-acao="parado"] { animation-name: jdb-rival-pisca; }
+@keyframes jdb-rival-pisca { 0%, 60% { filter: brightness(3) saturate(0) drop-shadow(0 3px 2px #03060ce6); } }
+
+.jdb-preview[data-sem-movimento="true"] :is(.jdb-luta-palco, .jdb-fx-impacto, .jdb-fx-flash, .jdb-fx-espolio) { animation: none; }
+.jdb-preview[data-sem-movimento="true"] .jdb-fx-flash { display: none; }
+@media (prefers-reduced-motion: reduce) { .jdb-luta-palco, .jdb-fx-impacto, .jdb-fx-espolio { animation: none; } .jdb-fx-flash { display: none; } }
+.jdb-luta-acerto { color: #ffe27a; text-shadow: 0 2px 0 #000, 0 0 8px #ff4fd8; font-size: 1.25rem; }
+.jdb-luta-ferida { color: #ff5a6e; text-shadow: 0 2px 0 #000; margin-top: 1.4rem; }

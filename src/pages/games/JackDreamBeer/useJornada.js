@@ -142,7 +142,7 @@ export default function useJornada(userId) {
     if (!atual.current || atual.current.conflito) return
     if (['qaBonus', 'avancar', 'velocidade', 'horario'].includes(tipo) && atual.current.slot !== SLOT_ACELERADO) return
     medirTempo()
-    aplicar({ tipo, id, segundos })
+    aplicar({ tipo, id, segundos, extra: segundos })
     if (!['tela', 'local'].includes(tipo)) salvar()
   }
 
