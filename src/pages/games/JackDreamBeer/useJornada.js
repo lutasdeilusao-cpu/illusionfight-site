@@ -12,7 +12,8 @@ function restaurar(registro) {
   if (!registro) return { estado: reduzir(novaPartida(), { tipo: 'comecar' }), clock: agora, revision: 0 }
   if (registro.schema_version !== VERSAO_SAVE) throw new Error('Versão de save incompatível')
   const salvo = registro.state
-  const tela = ['intro', 'producao'].includes(salvo.tela) ? salvo.tela : salvo.concluidas?.ilha ? 'final' : 'mapa'
+  const tela = salvo.batalha ? 'batalha' : salvo.resultado ? 'resultado'
+    : ['intro', 'producao'].includes(salvo.tela) ? salvo.tela : salvo.concluidas?.ilha ? 'final' : 'mapa'
   const estado = { ...novaPartida(), ...salvo, erro: null, tela }
   const segundos = Math.max(0, Math.floor((agora - Date.parse(registro.clock_at)) / 1000))
   return { estado: avancar(estado, segundos), clock: agora, revision: registro.revision }

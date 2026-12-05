@@ -11,6 +11,10 @@ import {
 } from './engine'
 import { CIDADES, IDS_CIDADES, ITENS, LOCAIS_DAS_ROTAS, ROTAS, SERVICOS } from './world'
 import { linguagem } from './text'
+import { Batalha, ResultadoBatalha, TipoExpedicao } from './Batalha'
+import Bolsa from './Bolsa'
+import Diario from './Diario'
+import { CONFRONTOS } from './combate'
 import MapaSvg from './MapaSvg'
 import { arteJack } from './arte'
 import useEntradaPreview from './useEntradaPreview'
@@ -68,11 +72,13 @@ export default function JackPreview() {
   }
   const container = useRef(null)
   const { tela, velocidade, segundos, cidade, local, saldo } = estado
-  const ativo = slot !== null && !['intro', 'producao'].includes(tela)
+  const ativo = slot !== null && !['intro', 'producao', 'batalha', 'resultado'].includes(tela)
   const slotNormal = [1, 2, 3].find(id => registros[id]) ?? 1
   const slotEntrada = modoQA ? SLOT_ACELERADO : slotNormal
   const entradaDoJogo = tela === 'titulo'
-  const fundo = entradaDoJogo ? arteJack('abertura') : arteJack(`${cidade}-${eNoite(segundos) ? 'noite' : 'dia'}`)
+  const rotaAtual = estado.batalha?.rota ?? estado.resultado?.rota
+  const fundoBatalha = rotaAtual ? arteJack(`luta-${rotaAtual}`) : null
+  const fundo = entradaDoJogo ? arteJack('abertura') : fundoBatalha ?? arteJack(`${cidade}-${eNoite(segundos) ? 'noite' : 'dia'}`)
   const logo = arteJack('logo')
   const sessoes = TELAS.filter(id => id === 'mapa' || id === 'menu' ||
     (id === 'viagem' && estado.flags.caisAberto) ||
@@ -104,28 +110,44 @@ export default function JackPreview() {
     if (document.activeElement !== document.body) return
     if (opcoes) {
       container.current?.querySelector('.jdb-opcoes button')?.focus({ preventScroll: true })
+    } else if (tela === 'batalha') {
+      container.current?.querySelector('.jdb-luta-acoes button:not(:disabled)')?.focus({ preventScroll: true })
     } else if (tela === 'mapa') {
       container.current?.querySelector(dentro ? '.jdb-interacao button:not(:disabled)' : '.jdb-rua')
         ?.focus({ preventScroll: true })
     }
   }, [dentro, opcoes, tela])
 
-  function mostrarRota(id) {
+  function mostrarRota(id, vitrine = false) {
     const atividade = estado.rotas[id]
     const rodadas = estado.concluidas[id] ?? 0
     const tempo = atividade?.proximo == null ? null : atividade.proximo - segundos
     const rota = ROTAS[id]
+    const imagem = arteJack(`luta-${id}`) ?? arteJack(id === 'boteco' || id === 'rotaBoteco' ? 'local-boteco' :
+      id === 'rotaOficina' ? 'local-oficina' : 'local-cais')
+    const total = tempo === null ? 0 : Math.max(1, atividade.proximo - (atividade.inicio ?? atividade.proximo - rota.duracao))
     return (
-      <article className="jdb-preview-linha" key={id}>
+      <article className={vitrine ? 'jdb-expedicao' : 'jdb-preview-linha'} key={id}>
+        {vitrine && <img className="jdb-expedicao-arte" src={imagem} alt="" /> }
         <div>
           <h3>{t(id)}</h3>
+          <TipoExpedicao id={id} t={t} valores={valores} />
           <p>{duracao(rota.duracao)} · {valores(rota.premio, t) || t('final')}</p>
-          {Object.keys(rota.custo).length > 0 && <small>− {valores(rota.custo, t)}</small>}
-          {atividade && <p>{t(atividade.estado)}{atividade.auto ? ` · ${t('automatica')}` : ''}{tempo !== null ? ` · ${duracao(tempo)}` : ''}</p>}
+          {atividade && (
+            <div className="jdb-expedicao-status">
+              <span><img src={arteJack(atividade.estado === 'concluida' ? 'estado-vitoria' : 'nav-atividades')} alt="" />{t(atividade.estado)}{atividade.auto ? ` · ${t('automatica')}` : ''}</span>
+              {tempo !== null && (
+                <>
+                  <progress max={total} value={Math.max(0, total - tempo)} aria-label={t('chegaEm')} />
+                  <span><img src={arteJack('estado-tempo')} alt="" />{duracao(tempo)}</span>
+                </>
+              )}
+            </div>
+          )}
         </div>
         {rotaLiberada(estado, id) && (
           <div className="jdb-preview-acoes">
-            <button type="button" disabled={tempo !== null} onClick={() => agir('rota', id)}>{t('iniciarRota')}</button>
+            <button type="button" disabled={tempo !== null} onClick={() => agir('rota', id)}>{t(CONFRONTOS[id] ? 'iniciarBatalha' : 'iniciarRota')}</button>
             {rodadas > 0 && id !== 'ilha' && (
               <button type="button" aria-pressed={!!atividade?.auto}
                 onClick={() => agir('auto', id)}>{t(atividade?.auto ? 'desligarAuto' : 'ligarAuto')}</button>
@@ -143,7 +165,7 @@ export default function JackPreview() {
     return (
       <article className="jdb-preview-linha" key={id}>
         <div>
-          <h3>{t(id)}</h3>
+          <h3><IconeRecurso moeda={id} /> {t(id)}</h3>
           <p>{descricao(id)}</p>
         </div>
         <button type="button" disabled={bloqueado} onClick={() => agir('comprar', id)}>
@@ -237,7 +259,7 @@ export default function JackPreview() {
                     {nomeObjetivo(acaoLocal, t)}
                   </button>
                 )}
-                {(LOCAIS_DAS_ROTAS[local] ?? []).filter(id => rotaLiberada(estado, id)).map(mostrarRota)}
+                {(LOCAIS_DAS_ROTAS[local] ?? []).filter(id => rotaLiberada(estado, id)).map(id => mostrarRota(id))}
                 {local === 'oficina' && saldo.material > 0 && (
                   <>
                     <h3>{t('projetos')}</h3>
@@ -273,7 +295,8 @@ export default function JackPreview() {
           <section className="jdb-preview-painel jdb-preview-conteudo">
             <h2>{t('viagem')}</h2>
             {IDS_CIDADES.map(id => (
-              <article className="jdb-preview-linha" key={id}>
+              <article className="jdb-expedicao" key={id}>
+                <img className="jdb-expedicao-arte" src={arteJack(`${id}-noite`)} alt="" />
                 <div><h3>{t(id)}</h3><p>{descricao(id)}</p></div>
                 <button type="button" disabled={id === cidade || !destinoLiberado(estado, id)} onClick={() => viajar(id)}>
                   {t(id === cidade ? 'aqui' : destinoLiberado(estado, id) ? 'ir' : 'bloqueado')}
@@ -286,31 +309,19 @@ export default function JackPreview() {
         {tela === 'atividades' && (
           <section className="jdb-preview-painel jdb-preview-conteudo">
             <h2>{t('atividades')}</h2>
-            {Object.keys(estado.rotas).length ? Object.keys(estado.rotas).map(mostrarRota) : <p>{t('nenhuma')}</p>}
+            {Object.keys(estado.rotas).length ? Object.keys(estado.rotas).map(id => mostrarRota(id, true)) : <p>{t('nenhuma')}</p>}
           </section>
         )}
 
-        {tela === 'bolsa' && (
-          <section className="jdb-preview-painel jdb-preview-conteudo">
-            <h2>{t('bolsa')}</h2>
-            <p>{valores(saldo, t)}</p>
-            {estado.flags.bengala && <p>{t('bengala')}</p>}
-            {Object.keys(estado.itens).map(id => <article className="jdb-preview-linha" key={id}><h3>{t(id)}</h3><p>{descricao(id)}</p></article>)}
-            {!estado.flags.bengala && <p>{t('semEquipamento')}</p>}
-          </section>
-        )}
+        {tela === 'bolsa' && <Bolsa estado={estado} t={t} descricao={descricao} agir={agir} />}
+
+        {tela === 'batalha' && estado.batalha && <Batalha batalha={estado.batalha} t={t} agir={agir} />}
+
+        {tela === 'resultado' && estado.resultado && <ResultadoBatalha resultado={estado.resultado} t={t} agir={agir} />}
 
         {tela === 'diario' && (
-          <section className="jdb-preview-painel jdb-preview-conteudo">
-            <h2>{t('diario')}</h2>
-            <h3>{nomeObjetivo(objetivo, t)}</h3>
-            <p>{dica(objetivo)}</p>
-            <ol className="jdb-preview-eventos">
-              {estado.eventos.map((evento, i) => (
-                <li key={`${evento.segundos}-${i}`}><time>{duracao(evento.segundos)}</time> {eventoNome(evento)} · {nomeObjetivo(evento.alvo, t)}</li>
-              ))}
-            </ol>
-          </section>
+          <Diario estado={estado} objetivo={objetivo} nomeObjetivo={nomeObjetivo}
+            t={t} dica={dica} eventoNome={eventoNome} duracao={duracao} />
         )}
 
         {tela === 'menu' && (

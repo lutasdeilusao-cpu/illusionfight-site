@@ -17,9 +17,9 @@ export const CIDADES = {
 
 export const ITENS = {
   fermentador: { cidade: 'marelia', moeda: 'cerveja', preco: 24 },
-  mochila: { cidade: 'marelia', moeda: 'cerveja', preco: 30 },
-  engradado: { cidade: 'auranis', moeda: 'notas', preco: 8 },
-  sobretudo: { cidade: 'karnazar', moeda: 'fragmentos', preco: 10 },
+  mochila: { cidade: 'marelia', moeda: 'cerveja', preco: 30, equipamento: true },
+  engradado: { cidade: 'auranis', moeda: 'notas', preco: 8, equipamento: true },
+  sobretudo: { cidade: 'karnazar', moeda: 'fragmentos', preco: 10, equipamento: true },
 }
 
 export const SERVICOS = {
