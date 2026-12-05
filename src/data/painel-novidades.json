@@ -1,6 +1,24 @@
 [
  {
   "data": "2026-12-02",
+  "area": "Gangues",
+  "texto": "botão de ação da luta com nome pro leitor de tela e dica do foco da Multidão própria pra teclado (pt/en/es)",
+  "versao": "10.484.2"
+ },
+ {
+  "data": "2026-12-02",
+  "area": "Gangues",
+  "texto": "faixa 'criar conta' fora da navegação do teclado/controle",
+  "versao": "10.484.1"
+ },
+ {
+  "data": "2026-12-02",
+  "area": null,
+  "texto": "Ver como Admin/Usuário no menu e na navbar (só conta admin); lista de admins num lugar só",
+  "versao": "10.484.0"
+ },
+ {
+  "data": "2026-12-02",
   "area": "Home celular",
   "texto": "redes sociais no destaque, entre os botões e as barrinhas, com o bloco de texto mais alto (LDI-38)",
   "versao": "10.483.1"
