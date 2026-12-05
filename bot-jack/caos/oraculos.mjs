@@ -3,9 +3,18 @@ import { tarefaAtual } from '../../src/pages/games/JackDreamBeer/engine.js'
 import { ITENS, MELHORIA_MAX, ROTAS, SERVICOS, custoMelhoria } from '../../src/pages/games/JackDreamBeer/world.js'
 import { MISSOES } from '../../src/pages/games/JackDreamBeer/missoes.js'
 import { NIVEL_PERSONAGEM_MAX, donoExclusivo, nivelMinimoDoItem, xpParaSubir } from '../../src/pages/games/JackDreamBeer/progressao.js'
+import { TABELA_SAVES } from '../../src/pages/games/JackDreamBeer/tempoServidor.js'
 import { BOTOES } from './entradas.mjs'
 
 const JOGO = '.jdb-preview'
+
+export function ignorarFalhaDeRede({ erro, metodo, url, tipo, trocandoDocumento }) {
+  if (erro !== 'net::ERR_ABORTED') return false
+  const { hostname, pathname } = new URL(url)
+  if (['PATCH', 'POST'].includes(metodo) && pathname === '/rest/v1/' + TABELA_SAVES) return false
+  const analytics = /(^|\.)(google-analytics\.com|analytics\.google\.com|googletagmanager\.com)$/.test(hostname)
+  return metodo === 'GET' || analytics || !['xhr', 'fetch'].includes(tipo) || trocandoDocumento
+}
 
 export async function observar(aba) {
   const atual = await aba.page.evaluate(() => ({
@@ -47,8 +56,8 @@ export async function efeito(aba) {
       Object.entries(qa.rotas).map(([id, r]) => [id, r.auto, r.estado]),
       Object.values(qa.bando.membros).map(m => [m.equipado, m.melhorias])]
     const foco = document.activeElement
-    const detalhes = [...(jogo?.querySelectorAll('input[type=checkbox], .jdb-intro-quadro img, details') ?? [])]
-      .map(el => [el.checked, el.getAttribute('src'), el.open])
+    const detalhes = [...(jogo?.querySelectorAll('input[type=checkbox], .jdb-intro-quadro img, details, .jdb-luta-alvo') ?? [])]
+      .map(el => [el.checked, el.getAttribute('src'), el.open, el.matches('select') ? el.value : null])
     return {
       efeito: JSON.stringify([location.href, jogo?.dataset.tela, controles, estado, detalhes]),
       tela: jogo?.dataset.tela,
@@ -269,7 +278,7 @@ export async function testarTab(aba, falhar, registrar) {
       return { outline: c.outlineStyle !== 'none' && parseFloat(c.outlineWidth) > 0 && c.outlineColor !== 'transparent',
         sombra: c.boxShadow, cor: c.color, fundo: c.backgroundColor, borda: c.borderColor, filtro: c.filter }
     }
-    const lista = [...escopo.querySelectorAll('button, [role="button"]')].filter(el =>
+    const lista = [...escopo.querySelectorAll('button, [role="button"], select.jdb-luta-alvo')].filter(el =>
       !el.matches(':disabled,[aria-disabled=true]') && !el.closest('[inert],[aria-hidden=true]') &&
       el.checkVisibility({ visibilityProperty: true, contentVisibilityAuto: true }))
     const focaveis = new WeakMap([...document.querySelectorAll('button, a[href], input, select, summary, [tabindex]')]

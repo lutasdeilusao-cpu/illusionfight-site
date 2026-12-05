@@ -1,3 +1,5 @@
+import { VERSAO_PERCURSO } from '../combate.js'
+import { recrutarMembro } from '../bando.js'
 import { xpParaSubir } from '../progressao.js'
 import assert from 'node:assert/strict'
 import { registerHooks } from 'node:module'
@@ -94,6 +96,29 @@ test('recruta em save adiantado e preserva travessia ativa antes da ausência', 
   assert.equal(depois.batalha.ultimo.especial, true)
   assert.equal(depois.batalha.ultimo.atacante, 'jack')
   assert.deepEqual(depois.espolio, { dente: 3 })
+})
+
+test('migra uma luta do schema 3 com um membro nocauteado e preserva o pareamento após salvar', async () => {
+  const salvo = novaPartida()
+  salvo.bando = ['kim', 'nina'].reduce(recrutarMembro, salvo.bando)
+  const partida = reduzir({ ...salvo, tela: 'mapa', flags: { bengala: true } }, { tipo: 'rota', id: 'onibus' })
+  const { inimigos, ...anterior } = partida.batalha
+  assert.deepEqual(inimigos, [])
+  partida.batalha = {
+    ...anterior, versaoPercurso: 3, vidaRival: 4, distancia: 18, passo: 14,
+    espolio: { pelo: 2 },
+    combatentes: anterior.combatentes.map(membro => membro.id === 'kim'
+      ? { ...membro, vida: 0, ko: true, golpes: 2 } : membro),
+  }
+  const { estado } = await restaurar(registro(partida, VERSAO_SAVE), agora)
+  assert.equal(estado.batalha.versaoPercurso, VERSAO_PERCURSO)
+  assert.equal(estado.batalha.inimigos.length, 2)
+  assert.equal(estado.batalha.inimigos[0].vida, 4)
+  assert.equal(estado.batalha.combatentes[0].ko, true)
+  assert.equal(estado.batalha.combatentes[0].golpes, 2)
+  assert.deepEqual(estado.batalha.espolio, { pelo: 2 })
+  const recarregada = await restaurar(registro(JSON.parse(JSON.stringify(estado)), VERSAO_SAVE), agora)
+  assert.deepEqual(recarregada.estado.batalha, estado.batalha)
 })
 
 test('save futuro é rejeitado até na reinicialização do slot, sem gravação', async () => {

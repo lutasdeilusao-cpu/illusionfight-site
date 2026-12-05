@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { avancar, novaPartida, perigo, recrutarPorMarco, reduzir, simular } from '../engine.js'
+import { avancar, bloqueioLocal, novaPartida, perigo, recrutarPorMarco, reduzir, simular } from '../engine.js'
 import { atributosMembro, donoDoItem, podeEquipar, recrutarMembro } from '../bando.js'
+import { ALBUM } from '../album.js'
 import { CONFRONTOS, criarBatalhaDeBando, filaDeTurnos, GOLE, LIMITE_PASSOS, nivelAberto, passoCombate, resumirCombate } from '../combate.js'
 import { ROTAS } from '../world.js'
 import { DIA } from '../tempo.js'
@@ -17,11 +18,15 @@ function partida(quantidade = 1, nivel = 1) {
 }
 
 function emLuta(quantidade, porMembro = {}, campos = {}) {
-  const batalha = criarBatalhaDeBando(partida(quantidade), 'onibus')
-  return {
-    ...batalha, vidaRival: 1000, distancia: 18, ...campos,
+  const estado = partida(quantidade)
+  const { rota = 'onibus', etapa = 0, ...opcoes } = campos
+  const distancia = CONFRONTOS[rota][etapa].inicio
+  let batalha = criarBatalhaDeBando(estado, rota, { anterior: { etapa, distancia, ...opcoes } })
+  batalha = passoCombate({
+    ...batalha,
     combatentes: batalha.combatentes.map(membro => ({ ...membro, ...porMembro[membro.id] })),
-  }
+  })
+  return { ...batalha, inimigos: batalha.inimigos.map(inimigo => ({ ...inimigo, vida: 1000, vidaMax: 1000 })) }
 }
 
 test('repetir a mesma saída do Boteco não cobra de novo, mesmo após a rodada terminar', () => {
@@ -64,8 +69,7 @@ test('Kim entra como Diabo depois do Carvão (Becos), Nina na Delegacia, uma vez
   assert.equal(nivelAberto(onibus, 'onibus'), 1)
   const treino = fecharRota(reduzir(onibus, { tipo: 'resultado' }), 'onibus')
   const pronto = reduzir(treino, { tipo: 'resultado' })
-  // os Becos (Carvão) pedem o bando no nível 3: farma o ônibus antes
-  pronto.bando = { ...pronto.bando, membros: { ...pronto.bando.membros, jack: { ...pronto.bando.membros.jack, nivel: 3 } } }
+  pronto.bando.membros.jack.nivel = 5
   const becos = fecharRota(pronto, 'becos')
   assert.deepEqual(becos.bando.party, ['kim', 'jack'])
   assert.equal(becos.bando.membros.kim.visual, 'diabo')
@@ -150,9 +154,10 @@ test('velocidade mantém cadência 9:6:4, Nina critica a cada quatro golpes e Ki
   let batalha = emLuta(3, { jack: tanque, kim: tanque, nina: tanque })
   assert.deepEqual(filaDeTurnos(batalha).map(t => t.id), ['nina', 'jack', 'kim'])
   const criticosNina = []
-  for (let i = 0; i < 19; i++) {
+  while (filaDeTurnos(batalha)[0].turno <= 36) {
     batalha = passoCombate(batalha)
-    if (batalha.ultimo.atacante === 'nina' && batalha.ultimo.critico) criticosNina.push(batalha.ultimo.dano)
+    criticosNina.push(...batalha.ultimo.golpes.filter(golpe => golpe.atacante === 'nina' && golpe.critico)
+      .map(golpe => golpe.dano))
   }
   assert.deepEqual(batalha.combatentes.map(m => m.golpes), [4, 6, 9])
   assert.deepEqual(criticosNina, [12, 12])
@@ -162,20 +167,110 @@ test('velocidade mantém cadência 9:6:4, Nina critica a cada quatro golpes e Ki
   assert.equal(passoCombate(emLuta(2, { kim: { vida: 14, proximoTurno: 1 } })).ultimo.dano, 7)
 })
 
-test('rival acerta o primeiro vivo e só derrota quando cai o último', () => {
-  let batalha = emLuta(3, {
-    kim: { vida: 1, defesa: 0 }, jack: { vida: 1 }, nina: { vida: 1 },
-  }, { nivel: 5 })
-  const caidos = []
-  for (let i = 0; i < 14 && resumirCombate(batalha).desfecho === null; i++) {
-    batalha = passoCombate(batalha)
-    if (batalha.ultimo.recebeu) caidos.push(batalha.ultimo.alvoJack)
-    if (caidos.length < 3) assert.equal(resumirCombate(batalha).desfecho, null)
+test('cada encontro cria um rival do mesmo bairro por membro vivo, com o chefe contra o mais forte', () => {
+  for (let n = 1; n <= 3; n++) {
+    const batalha = emLuta(n, {}, { rota: 'conjunto', etapa: CONFRONTOS.conjunto.length - 1 })
+    assert.equal(batalha.inimigos.length, n)
+    assert.equal(batalha.inimigos[0].rival, 'duarte')
+    assert.equal(batalha.inimigos[0].alvo, n > 1 ? 'kim' : 'jack')
+    assert.equal(new Set(batalha.inimigos.map(inimigo => inimigo.rival)).size, n)
+    for (const [i, inimigo] of batalha.inimigos.entries()) {
+      const membro = batalha.combatentes.find(membro => membro.id === inimigo.alvo)
+      assert.equal(membro.faixa, inimigo.faixa)
+      assert.equal(membro.alvo, inimigo.id)
+      if (i > 0) {
+        assert.equal(ALBUM[inimigo.rival.slice(1)].bairro, 'vila')
+        assert.ok(inimigo.dano < batalha.inimigos[0].dano)
+      }
+    }
   }
-  assert.deepEqual(caidos, ['kim', 'jack', 'nina'])
-  assert.ok(batalha.combatentes.every(m => m.ko))
+  const abatido = emLuta(3, { nina: { ko: true, vida: 0 } })
+  assert.equal(abatido.inimigos.length, 2)
+  assert.ok(abatido.inimigos.every(inimigo => inimigo.alvo !== 'nina'))
+})
+
+test('dano e defesa são individuais quando três pares agem no mesmo instante', () => {
+  const batalha = emLuta(3, {
+    jack: { ataque: 13, defesa: 2, proximoTurno: 1 },
+    kim: { ataque: 17, defesa: 4, proximoTurno: 1 },
+    nina: { ataque: 23, defesa: 6, proximoTurno: 1, golpes: 3 },
+  })
+  batalha.inimigos = batalha.inimigos.map(inimigo => ({ ...inimigo, dano: 10, proximoTurno: 1 }))
+  const proxima = passoCombate(batalha)
+  assert.deepEqual(proxima.ultimo.golpes.map(({ dano }) => dano), [17, 13, 46, 6, 8, 4])
+  for (const membro of proxima.combatentes) {
+    const antes = batalha.combatentes.find(aliado => aliado.id === membro.id)
+    const rival = proxima.inimigos.find(inimigo => inimigo.alvo === membro.id)
+    assert.equal(membro.vida, antes.vida - (10 - membro.defesa))
+    assert.equal(rival.vida, 1000 - membro.ataque * (membro.id === 'nina' ? 2 : 1))
+  }
+})
+
+test('quem derruba seu rival ajuda o aliado e a etapa só acaba quando cai o último inimigo', () => {
+  let batalha = emLuta(2, { kim: { proximoTurno: 1 }, jack: { proximoTurno: 3 } })
+  batalha.inimigos[0].vida = 1
+  batalha = passoCombate(batalha)
+  assert.equal(batalha.inimigos[0].vida, 0)
+  assert.equal(batalha.etapa, 0)
+  assert.equal(batalha.ultimo.derrotado, false)
+  assert.equal(batalha.combatentes[0].alvo, batalha.inimigos[1].id)
+
+  batalha.inimigos[1] = { ...batalha.inimigos[1], vida: 1, proximoTurno: 100 }
+  batalha.combatentes[1] = { ...batalha.combatentes[1], proximoTurno: 12 }
+  batalha = passoCombate(batalha)
+  assert.deepEqual(batalha.ultimo.golpes.map(({ atacante, alvo, faixa }) => [atacante, alvo, faixa]), [
+    ['kim', batalha.inimigos[1].id, 'meio'],
+  ])
+  assert.equal(batalha.etapa, 1)
+  assert.equal(batalha.ultimo.derrotado, true)
+})
+
+test('inimigos mudam de alvo após o nocaute e só vencem quando cai o último membro', () => {
+  let batalha = emLuta(3, { kim: { vida: 1 }, jack: { vida: 1 }, nina: { vida: 1 } })
+  batalha = passoCombate(passoCombate(batalha))
+  assert.equal(batalha.combatentes[0].ko, true)
+  assert.equal(batalha.inimigos[0].alvo, 'jack')
+  assert.equal(batalha.inimigos[0].faixa, 'meio')
+  assert.equal(resumirCombate(batalha).desfecho, null)
+  while (!resumirCombate(batalha).desfecho) batalha = passoCombate(batalha)
+  assert.ok(batalha.combatentes.every(membro => membro.ko))
   assert.equal(resumirCombate(batalha).desfecho, 'derrota')
   assert.equal(passoCombate(batalha), batalha)
+})
+
+test('Carvão barra a primeira travessia no nível 3 mesmo com três goles e cede depois do treino', () => {
+  const estado = partida(1, 3)
+  estado.concluidas.onibus = 1
+  assert.equal(nivelAberto(estado, 'becos'), 1)
+  const primeira = fecharRota(estado, 'becos')
+  assert.equal(primeira.resultado.desfecho, 'derrota')
+  assert.equal(primeira.resultado.distancia, CONFRONTOS.becos.at(-1).inicio)
+  assert.equal(primeira.concluidas.becos, undefined)
+  assert.equal(primeira.bando.membros.jack.xp, 0)
+  assert.equal(simular(estado, 'becos', 1).goles, 3)
+  const comPatua = packEquipamento(estado, 'jack', null, null, null, 'patua')
+  comPatua.bando.membros.jack.melhorias = {}
+  assert.equal(simular(comPatua, 'becos', 1).venceu, false)
+
+  let treino = reduzir(primeira, { tipo: 'resultado' })
+  treino = reduzir(treino, { tipo: 'auto', id: 'onibus' })
+  while (treino.bando.membros.jack.nivel < 5 && treino.rotas.onibus.auto) {
+    treino = avancar(treino, Math.min(300, treino.rotas.onibus.proximo - treino.segundos))
+  }
+  assert.equal(treino.bando.membros.jack.nivel, 5)
+  assert.equal(fecharRota(treino, 'becos').resultado.desfecho, 'vitoria')
+})
+
+test('Camarote e Ilha indicam o requisito de entrada no mapa', () => {
+  const estado = partida(3, 42)
+  assert.deepEqual(bloqueioLocal(estado, 'camarote'), { chave: 'bloqueioVitoria', alvo: 'portaAco' })
+  assert.deepEqual(bloqueioLocal(estado, 'ilha'), { chave: 'bloqueioVitoria', alvo: 'festa' })
+  estado.concluidas.portaAco = 1
+  assert.deepEqual(bloqueioLocal(estado, 'camarote'), { chave: 'bloqueioNivel', nivel: 43 })
+  estado.bando.membros.jack.nivel = 50
+  estado.concluidas.festa = 1
+  assert.equal(bloqueioLocal(estado, 'camarote'), null)
+  assert.equal(bloqueioLocal(estado, 'ilha'), null)
 })
 
 test('combo a dois, espera de dois passos e entrada antecipada do terceiro', () => {
@@ -218,7 +313,7 @@ test('a política automática carrega o combo triplo em uma travessia real', () 
   estado = packEquipamento(estado, 'jack', 'guardaChuva', null, null, 'patua')
   estado = packEquipamento(estado, 'kim', 'socoIngles', null, 'sobretudo', 'mochila')
   estado = packEquipamento(estado, 'nina', null, 'fedora', 'capa', 'lanterna')
-  let batalha = criarBatalhaDeBando(estado, 'onibus', { nivel: 7 })
+  let batalha = criarBatalhaDeBando(estado, 'onibus', { nivel: 8 })
   let houveComboTriplo = false
   while (!resumirCombate(batalha).desfecho) {
     batalha = passoCombate(batalha)
@@ -305,7 +400,7 @@ test('perigo varia com nível, formação e cerveja restante após pagar a rota'
   const trio = partida(3)
   // Relações (os números exatos mudam com o balanceamento da curva)
   assert.ok(perigo(solo, 'becos', 10) >= perigo(solo, 'becos', 1))
-  assert.ok(perigo(trio, 'becos', 4) < perigo(solo, 'becos', 4))
+  assert.ok(perigo(trio, 'becos', 1) < perigo(solo, 'becos', 1))
   const semGoles = { ...solo, saldo: { ...solo.saldo, cerveja: ROTAS.becos.custo.cerveja } }
   assert.ok(perigo(semGoles, 'becos', 3) >= perigo(solo, 'becos', 3))
 })

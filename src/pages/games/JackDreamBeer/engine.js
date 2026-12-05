@@ -1,7 +1,7 @@
 import { MASMORRAS, masmorraLiberada } from './masmorras.js'
 import { MARCOS_ALBUM, ROTAS_ALBUM, progressoMarcoAlbum, rotaAlbumLiberada } from './album.js'
 import { CONFRONTOS, DEGRAU, GOLE, criarBatalhaDeBando, fatorPremio, nivelAberto, nivelDe, nivelMinimoDaRota,
-  ordenarCombatentes, passoCombate, podeComandarCombate, resumirCombate } from './combate.js'
+  ordenarCombatentes, passoCombate, podeComandarCombate, resumirCombate, VERSAO_PERCURSO } from './combate.js'
 import { ajustarOrdemDoBando, atributosMembro, efeitosDoClima, equipados, equiparMembro, formarBando,
   itemAtivoNoBando, novoBando, podeEquipar, recrutarMembro, restricaoDeCompra } from './bando.js'
 import { CIDADES, ITENS, LOJAS, ESPOLIOS, MELHORIA_MAX, ROTAS, SERVICOS, custoMelhoria } from './world.js'
@@ -101,7 +101,7 @@ export function recrutarPorMarco(estado, rota) {
 
 export function migrarEstadoJack(salvo, schemaVersion) {
   if (![1, 2, VERSAO_SAVE].includes(schemaVersion)) throw new Error('Versão de save incompatível')
-  if (schemaVersion === VERSAO_SAVE) return paraBairros(salvo)
+  if (schemaVersion === VERSAO_SAVE) return restaurarPercurso(paraBairros(salvo))
 
   const { equipado: legado, desequipados, niveis, vitoriasNivel, ...dados } = salvo
   let estado = { ...novaPartida(), ...dados }
@@ -173,9 +173,11 @@ export function bloqueioDestino(estado, cidade) {
   const rota = ABRE_BAIRRO[cidade]
   return rota && !estado.concluidas[rota] ? vence(rota) : null
 }
-const LOCAL_APOS_ROTA = { ultimoGole: 'onibus', boteco: 'becos', escritorio: 'mina', ilha: 'festa' }
+const LOCAL_APOS_ROTA = { ultimoGole: 'onibus', boteco: 'becos', escritorio: 'mina' }
 export function bloqueioLocal(estado, local) {
   if (local === 'onibus' && !estado.flags.bengala) return exigeFlag('bengala')
+  if (local === 'camarote') return bloqueioRota(estado, 'geleira')
+  if (local === 'ilha') return bloqueioRota(estado, 'ilha')
   const rota = LOCAL_APOS_ROTA[local]
   return rota && !estado.concluidas[rota] ? vence(rota) : null
 }
@@ -456,7 +458,8 @@ function encerrarBatalha(estado, desfecho) {
 }
 
 export function restaurarPercurso(estado) {
-  if (!estado.batalha || estado.batalha.combatentes) return estado
+  if (!estado.batalha || (estado.batalha.versaoPercurso === VERSAO_PERCURSO &&
+      Array.isArray(estado.batalha.inimigos))) return estado
   return { ...estado, batalha: criarBatalhaDeBando(estado, estado.batalha.rota, { anterior: estado.batalha }) }
 }
 

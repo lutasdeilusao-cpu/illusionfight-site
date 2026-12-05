@@ -1,6 +1,7 @@
 import { chromium } from 'playwright'
 import { readFileSync } from 'node:fs'
 import { parseEnv } from 'node:util'
+import { ignorarFalhaDeRede } from './oraculos.mjs'
 import { TABELA_SAVES } from '../../src/pages/games/JackDreamBeer/tempoServidor.js'
 
 export const MOVEL = { width: 390, height: 844 }
@@ -116,10 +117,12 @@ export function criarNavegador(config, registro, denunciar) {
       })
       page.on('requestfailed', req => {
         const erro = req.failure()?.errorText || 'falha desconhecida'
-        const cancelamento = erro === 'net::ERR_ABORTED' &&
-          (!['xhr', 'fetch'].includes(req.resourceType()) || aba.navegando || aba.fechando)
-        if (page.url().includes('/login') || cancelamento ||
-          (aba.offline && /ERR_INTERNET_DISCONNECTED/.test(erro)) || metodosInjetados.has(req)) return
+        const cancelamento = ignorarFalhaDeRede({
+          erro, metodo: req.method(), url: req.url(), tipo: req.resourceType(),
+          trocandoDocumento: aba.navegando || aba.fechando,
+        })
+        if ((page.url().includes('/login') && !escrita(req)) || cancelamento ||
+          (!escrita(req) && aba.offline && /ERR_INTERNET_DISCONNECTED/.test(erro)) || metodosInjetados.has(req)) return
         void denunciar(aba, 'requisicao-falhou', 'média', `${req.method()} ${endpoint(req.url())} · ${erro}`)
       })
       page.on('response', res => {

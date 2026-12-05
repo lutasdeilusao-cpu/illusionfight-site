@@ -93,8 +93,12 @@ export default async (p, foto) => {
     const inicio = Date.now()
     let fotografou = false
     while (Date.now() - inicio < 120000) {
-      if (!fotografou && Date.now() - inicio > 2500 && (await est())?.tela === 'batalha') { await fotoMarco(`luta-${rota}`); fotografou = true }
       const e = await est()
+      if (!fotografou && e?.tela === 'batalha' && e.batalha?.inimigos?.some(inimigo => inimigo.vida > 0) &&
+          await p.locator('.jdb-percurso-rival[data-caiu="false"]').count()) {
+        await fotoMarco(`luta-${rota}`)
+        fotografou = true
+      }
       if (!e.batalha && !e.rotas[rota]?.proximo) break
       if (e.resultado) break
       await espera(500)

@@ -375,7 +375,7 @@ export default function JackPreview() {
               </div>
               <div className="jdb-hud-botoes">
                 {pip.suportado && (
-                  <button type="button" className="jdb-medalha jdb-medalha-p" data-jdb-atalho="y" aria-pressed={!!pip.janela}
+                  <button type="button" className="jdb-medalha jdb-medalha-p jdb-janela-mini" data-jdb-atalho="y" aria-pressed={!!pip.janela}
                     aria-label={t('janelaMini')} title={`${t('janelaMini')} (E / P)`} onClick={pip.alternar}>
                     <img src={arteJack('nav-mini') ?? arteJack('nav-atividades')} alt="" />
                   </button>
@@ -463,7 +463,7 @@ export default function JackPreview() {
               <>
                 <Cena key={cidade} estado={estado} noite={noite} nomeLocal={nomeLocal} t={t} destaque={destaque}
                   rodando={rodando} reduzido={preferencias.movimento} selecionar={selecionarLocal}
-                  aoEscolher={setLocalTocado} visitar={() => setDentro(true)} />
+                  aoEscolher={setLocalTocado} escolhido={localTocado} visitar={() => setDentro(true)} />
                 <div className="jdb-balao jdb-balao-rua">
                   <img className="jdb-balao-retrato" src={arteJack('retrato-jack')} alt="" />
                   <h2>{nomeLocal(localDoCartao)}</h2>
@@ -509,7 +509,7 @@ export default function JackPreview() {
         {tela === 'bolsa' && <Bolsa estado={estado} t={t} descricao={descricao} agir={agir} />}
 
         {tela === 'batalha' && estado.batalha && (
-          <Batalha batalha={estado.batalha} membros={estado.bando.membros} velocidade={velocidade} t={t} agir={agir} />
+          <Batalha batalha={estado.batalha} membros={estado.bando.membros} velocidade={velocidade} cerveja={saldo.cerveja} t={t} agir={agir} />
         )}
 
         {tela === 'resultado' && estado.resultado && <ResultadoBatalha resultado={estado.resultado} t={t} agir={agir} />}
@@ -537,7 +537,7 @@ export default function JackPreview() {
                   {t('avisos')}{avisos.permitido ? ' ✓' : ''}
                 </button>
               )}
-              {pip.suportado && <button type="button" aria-pressed={!!pip.janela} onClick={pip.alternar}>{t('janelaMini')}</button>}
+              {pip.suportado && <button type="button" className="jdb-janela-mini" aria-pressed={!!pip.janela} onClick={pip.alternar}>{t('janelaMini')}</button>}
               <button type="button" onClick={() => setOpcoes(true)}>{t('opcoes')}</button>
               <button type="button" onClick={sair}>{t('titulo')}</button>
               {acelerada && <button type="button" onClick={() => { if (window.confirm(t('confirmar'))) abrir(slot, true) }}>{t('reiniciar')}</button>}

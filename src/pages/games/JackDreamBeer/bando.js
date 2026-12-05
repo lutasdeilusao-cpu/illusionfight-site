@@ -11,8 +11,8 @@
 // Em combate.js: criarBatalhaDeBando(estado, rota, { nivel, anterior }?), passoCombate(batalha,
 // { cerveja, comando }?), resumirCombate(batalha), filaDeTurnos(batalha) e
 // podeComandarCombate(batalha, { tipo, id? }, cerveja). A ficha da luta vem de batalha.combatentes.
-// ultimo usa IDs em atacante/alvo, alvoJack indica quem sofreu dano, derrotado marca a queda do
-// rival, gole é { id, cura } e participantes lista os membros que executaram o combo.
+// ultimo.golpes registra atacante, alvo e dano de cada acerto. Derrotado encerra o encontro.
+// Gole é { id, cura } e participantes lista os membros que executaram o combo.
 // Em engine.js: migrarEstadoJack(estado, schemaVersion), recrutarPorMarco(estado, rota?),
 // simular(estado, rota, nivel?), perigo(estado, rota, nivel?) e reduzir(estado, acao).
 // simular recebe o saldo após a entrada; perigo desconta a entrada para montar a previsão do bilhete.

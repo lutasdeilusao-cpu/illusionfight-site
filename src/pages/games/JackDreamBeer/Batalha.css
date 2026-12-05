@@ -1,5 +1,5 @@
 .jdb-luta {
-  width: min(100%, 54rem);
+  width: 100%;
   margin: auto;
 }
 
@@ -60,8 +60,7 @@
   margin: 0;
   width: 100%;
   box-sizing: border-box;
-  min-height: 15rem;
-  aspect-ratio: 2 / 1;
+  height: clamp(270px, 38dvh, 324px);
   overflow: hidden;
   isolation: isolate;
   border: 1px solid var(--dourado-escuro);
@@ -72,9 +71,9 @@
 .jdb-luta-cenario {
   width: 250%;
   max-width: none;
-  height: 100%;
+  height: 54%;
   position: absolute;
-  inset: 0 auto 0 0;
+  inset: 0 auto auto 0;
   left: var(--jdb-x, 0%);
   object-fit: fill;
   image-rendering: pixelated;
@@ -83,6 +82,7 @@
 
 .jdb-luta-palco[data-transporte="true"] .jdb-luta-cenario {
   width: 100%;
+  height: 100%;
   object-fit: cover;
   animation: jdb-onibus-balanco 1.8s ease-in-out infinite alternate;
 }
@@ -111,159 +111,140 @@
 .jdb-luta-palco::after {
   content: "";
   position: absolute;
-  z-index: 0;
-  inset: 0;
-  background: linear-gradient(#080e19e6, #080e19a6 63%, #070b1326 64%, #070b138c);
+  inset: 0 0 46%;
+  background: linear-gradient(var(--noite), transparent 44%, var(--noite));
+  opacity: .55;
   pointer-events: none;
 }
 
-.jdb-luta-fichas {
-  position: relative;
+.jdb-luta-chao {
+  position: absolute;
+  inset: 36% 0 0;
+  overflow: hidden;
+  background: var(--noite) url('./arte/chao-luta.webp') 0 0 / auto 100% repeat-x;
+  image-rendering: pixelated;
+}
+
+.jdb-encontro {
+  position: absolute;
   z-index: 5;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: .75rem;
-  padding: .65rem;
-  align-items: start;
-  pointer-events: none;
-}
-
-.jdb-luta-ficha {
-  min-width: 0;
-  overflow-wrap: anywhere;
-  background: #081119ec;
-  border: 1px solid var(--if-edge);
-  padding: .35rem .45rem;
-  font-size: .82em;
-}
-
-.jdb-luta-ficha > div {
+  inset: .35rem .35rem auto;
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: .2rem .5rem;
+  column-gap: .5rem;
+  padding: .25rem .45rem;
+  border-bottom: 1px solid var(--if-edge);
+  background: var(--noite);
+  text-align: start;
+  font-size: .86em;
+  line-height: 1.15;
 }
 
-.jdb-luta-ficha[data-lado="rival"] { grid-column: 2; }
+.jdb-encontro span { color: var(--if-cyan); }
+
+.jdb-luta-rodape { margin-top: .45rem; }
 
 .jdb-luta-bando {
   display: grid;
   grid-auto-columns: minmax(0, 1fr);
   grid-auto-flow: column;
-  gap: .25rem;
-  margin-top: .35rem;
+  gap: .35rem;
 }
 
-.jdb-luta-ficha.jdb-luta-membro {
+.jdb-luta-ficha {
+  display: grid;
+  gap: .24rem;
+  min-width: 0;
+  padding: .3rem .4rem;
+  border: 1px solid var(--if-edge);
+  background: #081119ec;
+  box-shadow: inset 0 2px var(--jdb-assinatura);
+  overflow-wrap: anywhere;
+  font-size: .8em;
+  text-align: start;
+  line-height: 1.15;
+}
+
+.jdb-luta-retrato,
+.jdb-luta-condicao {
   display: flex;
   align-items: center;
-  gap: .25rem;
-  padding: .3rem;
-  box-shadow: inset 0 2px var(--jdb-assinatura);
+  flex-wrap: wrap;
+  column-gap: .3rem;
 }
 
-.jdb-luta-membro[data-selecionado="true"] {
-  border-color: var(--jdb-assinatura);
-  background: #11182a;
-}
-
-.jdb-luta-membro[data-ko="true"] {
-  --jdb-assinatura: #7d8696;
-  filter: grayscale(1);
-  opacity: .72;
-}
-
-.jdb-preview .jdb-luta-membro button.jdb-luta-alvo {
-  flex: 0 0 auto;
-  display: grid;
-  place-items: center;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  border-image: none;
-  background: none;
-  box-shadow: none;
-}
-
-.jdb-luta-alvo:focus-visible {
-  outline: 2px solid var(--jdb-assinatura);
-  outline-offset: -2px;
-}
-
-.jdb-luta-membro > .jdb-retrato-membro { flex: 0 0 auto; }
-
-.jdb-luta-membro > .jdb-luta-medidores {
-  display: grid;
-  flex: 1;
-  min-width: 0;
-  gap: 2px;
-  text-align: start;
-  line-height: 1.1;
-}
-
-.jdb-luta-medidores strong { color: var(--jdb-assinatura); }
+.jdb-luta-retrato .jdb-retrato-membro { width: 26px; flex: none; }
+.jdb-luta-retrato strong { color: var(--jdb-assinatura); }
+.jdb-luta-condicao { justify-content: space-between; }
 .jdb-luta-vida { font-variant-numeric: tabular-nums; }
+
+.jdb-luta-membro[data-selecionado="true"] { border-color: var(--jdb-assinatura); }
+.jdb-luta-membro[data-ko="true"] { --jdb-assinatura: var(--segundo); opacity: .72; }
+
+.jdb-luta-alvo {
+  min-width: 0;
+  max-width: 55%;
+  min-height: 44px;
+  padding: .2rem .4rem;
+  color-scheme: dark;
+  border: 1px solid var(--if-edge);
+  background: var(--noite);
+  color: inherit;
+  font: inherit;
+  font-size: .85em;
+}
+
 .jdb-luta-cargas { display: flex; gap: 2px; }
 .jdb-luta-cargas i { flex: 1; height: 4px; background: #2e3547; }
 .jdb-luta-cargas i[data-cheio="true"] { background: var(--jdb-assinatura); }
 
-.jdb-luta-ficha meter {
-  display: block;
-  width: 100%;
-  height: .55rem;
-  margin-top: .25rem;
-}
+.jdb-luta meter { display: block; width: 100%; height: 7px; }
+.jdb-luta meter::-webkit-meter-bar { background: #2e3547; border: 0; border-radius: 0; }
+.jdb-luta meter::-webkit-meter-optimum-value { background: var(--jdb-assinatura, #e28572); }
+.jdb-luta meter::-moz-meter-bar { background: var(--jdb-assinatura, #e28572); }
 
-.jdb-luta-ficha meter::-webkit-meter-bar {
-  background: #2e3547;
-  border: 0;
-  border-radius: 0;
-}
-
-.jdb-luta-ficha meter::-webkit-meter-optimum-value {
-  background: var(--jdb-assinatura, #e28572);
-}
-
-.jdb-luta-ficha meter::-moz-meter-bar { background: var(--jdb-assinatura, #e28572); }
-.jdb-luta-membro meter { margin: 0; height: 6px; }
-
-.jdb-luta-palco { --jdb-altura-sprite: clamp(79px, calc(23 * var(--app-vw) / 100), 113px); }
+.jdb-luta-palco { --jdb-altura-sprite: clamp(58px, 9.5dvh, 82px); }
 
 .jdb-percurso-membro,
 .jdb-percurso-rival {
   position: absolute;
-  bottom: 8%;
+  bottom: var(--jdb-profundidade, 4%);
   left: var(--jdb-x);
+  z-index: var(--jdb-z-faixa, 3);
+  height: calc(var(--jdb-altura-sprite) * var(--jdb-escala-faixa, 1) * var(--jdb-escala, 1));
   translate: -50% 0;
   aspect-ratio: 144 / 104;
-  transition: left var(--jdb-passo-tempo) linear;
+  transition: left min(.3s, var(--jdb-passo-tempo)) linear, bottom min(.27s, var(--jdb-passo-tempo)) ease-out;
 }
 
-.jdb-percurso-membro {
-  height: calc(var(--jdb-altura-sprite) * var(--jdb-escala-faixa, 1));
-  left: calc(var(--jdb-x) + var(--jdb-desvio, 0%));
-  bottom: calc(8% + var(--jdb-profundidade, 0%));
-  z-index: 3;
+.jdb-luta-palco [data-faixa="meio"] {
+  --jdb-profundidade: 26%;
+  --jdb-escala-faixa: .94;
+  --jdb-z-faixa: 2;
 }
 
-.jdb-percurso-membro[data-faixa="meio"] {
-  --jdb-desvio: -15%;
-  --jdb-profundidade: 8%;
-  --jdb-escala-faixa: .92;
-  z-index: 2;
+.jdb-luta-palco [data-faixa="tras"] {
+  --jdb-profundidade: 48%;
+  --jdb-escala-faixa: .88;
+  --jdb-z-faixa: 1;
 }
 
-.jdb-percurso-membro[data-faixa="tras"] {
-  --jdb-desvio: -29%;
-  --jdb-profundidade: 16%;
-  --jdb-escala-faixa: .84;
-  z-index: 1;
+.jdb-vida-no-palco {
+  position: absolute;
+  inset: auto auto calc(100% + 2px) 50%;
+  width: max(56%, 22px);
+  translate: -50% 0;
+  box-shadow: 0 0 0 1px var(--noite);
 }
 
-.jdb-percurso-rival {
-  height: calc(var(--jdb-altura-sprite) * var(--jdb-escala));
-  z-index: 2;
+.jdb-vida-no-palco meter { height: 5px; }
+.jdb-percurso-rival[data-caiu="true"] .jdb-vida-no-palco { visibility: hidden; }
+.jdb-percurso-rival[data-chegou="true"] { animation: jdb-rival-entrada min(.4s, var(--jdb-passo-tempo)) ease-out both; }
+
+@keyframes jdb-rival-entrada {
+  from { transform: translateX(calc(48 * var(--app-vw) / 100)); }
 }
 
 :is(.jdb-percurso-sprite, .jdb-percurso-rival-sprite) {
@@ -284,7 +265,7 @@
 }
 
 .jdb-percurso-rival-sprite > img { width: 300%; height: 100%; }
-.jdb-percurso-rival-sprite[data-acao="passo"] > img { animation: jdb-rival-passo .42s step-end infinite; }
+.jdb-percurso-rival[data-chegou="true"] .jdb-percurso-rival-sprite > img { animation: jdb-rival-passo .42s step-end infinite; }
 .jdb-percurso-rival-sprite[data-acao="golpe"] > img { animation: jdb-rival-golpe min(.55s, var(--jdb-passo-tempo)) step-end both; }
 .jdb-percurso-rival-sprite[data-acao="cair"] { animation: jdb-rival-cair min(.55s, var(--jdb-passo-tempo)) ease-out both; }
 
@@ -339,25 +320,20 @@
 }
 
 @keyframes jdb-luta-avanco {
-  32%, 48% { transform: translateX(13%); }
+  32%, 48% { transform: translateX(26%); }
 }
 
 .jdb-luta-dano {
   position: absolute;
   z-index: 5;
-  top: 35%;
-  left: var(--jdb-x);
+  top: 0;
+  left: 50%;
   translate: -50% 0;
   color: white;
   font-size: 1.25rem;
   font-weight: 800;
   text-shadow: 0 2px 4px #191016;
   animation: jdb-luta-numero .8s ease-out both;
-}
-
-.jdb-percurso-membro > .jdb-luta-dano {
-  top: 0;
-  left: 50%;
 }
 
 @keyframes jdb-luta-numero {
@@ -391,10 +367,10 @@
 .jdb-travessia-trechos li[aria-current] { color: var(--ouro); font-weight: 700; }
 .jdb-travessia-trechos img { width: 1rem; height: 1rem; object-fit: contain; image-rendering: pixelated; }
 
-button.jdb-luta-recuar { min-height: 38px; font-size: .8em; }
+button.jdb-luta-recuar { min-height: 44px; font-size: .8em; }
 
 .jdb-luta-resultado .jdb-preview-capa-arte { margin-bottom: .75rem; }
-.jdb-luta-resultado h2 { font-size: clamp(1.8rem, 6vw, 3rem); }
+.jdb-luta-resultado h2 { font-size: clamp(1.8rem, calc(6 * var(--app-vw) / 100), 3rem); }
 
 .jdb-luta-premio,
 .jdb-tipo-expedicao {
@@ -466,9 +442,6 @@ button.jdb-luta-recuar { min-height: 38px; font-size: .8em; }
 .jdb-bolsa-personagem dt { display: inline-flex; align-items: center; gap: .3rem; }
 .jdb-bolsa-personagem dt img { width: 16px; height: 16px; object-fit: contain; image-rendering: pixelated; }
 
-/* Em luta, nada desliza: a posição fica travada */
-.jdb-luta-palco[data-parado="true"] :is(.jdb-percurso-membro, .jdb-percurso-rival, .jdb-luta-cenario) { transition: none; }
-
 /* ---------- VFX de luta ---------- */
 .jdb-luta-palco[data-tremor="leve"] { animation: jdb-tremor-leve .22s steps(4) both; }
 .jdb-luta-palco[data-tremor="leve"][data-passo="1"] { animation-name: jdb-tremor-leve2; }
@@ -480,14 +453,13 @@ button.jdb-luta-recuar { min-height: 38px; font-size: .8em; }
 @keyframes jdb-tremor-forte2 { 16% { translate: -7px 3px; } 33% { translate: 7px -3px; } 50% { translate: -5px 2px; } 66% { translate: 4px -2px; } 83% { translate: -2px 1px; } }
 
 .jdb-fx-impacto {
-  position: absolute; bottom: 18%; left: var(--jdb-x); z-index: 4; width: 22%; aspect-ratio: 1; translate: -50% 0;
+  position: absolute; bottom: 15%; left: 50%; z-index: 4; width: 68%; aspect-ratio: 1; translate: -50% 0;
   background-image: url('./arte/fx-impacto.webp');
   background-size: 300% 100%; background-repeat: no-repeat; image-rendering: pixelated; pointer-events: none;
   animation: jdb-fx-quadros .3s steps(1) both;
 }
-.jdb-fx-impacto[data-efeito="especial"] { background-image: url('./arte/fx-especial.webp'); width: 40%; bottom: 8%; animation-duration: .45s; }
-.jdb-fx-impacto[data-efeito="bando"] { background-image: url('./arte/fx-bando.webp'); width: 52%; bottom: 3%; animation-duration: .55s; }
-.jdb-percurso-membro > .jdb-fx-impacto { left: 50%; bottom: 16%; width: 58%; }
+.jdb-fx-impacto[data-efeito="especial"] { background-image: url('./arte/fx-especial.webp'); width: 98%; bottom: 4%; animation-duration: .45s; }
+.jdb-fx-impacto[data-efeito="bando"] { background-image: url('./arte/fx-bando.webp'); width: 110%; bottom: 3%; animation-duration: .55s; }
 .jdb-fx-impacto[data-efeito="ferida"] { filter: hue-rotate(160deg) saturate(1.4); }
 .jdb-fx-impacto[data-efeito="cura"] { background-image: url('./arte/fx-cura.webp'); animation-duration: .6s; }
 @keyframes jdb-fx-quadros { 0% { background-position: 0 0; } 33% { background-position: 50% 0; } 66% { background-position: 100% 0; } 100% { background-position: 100% 0; opacity: 0; } }
@@ -499,7 +471,7 @@ button.jdb-luta-recuar { min-height: 38px; font-size: .8em; }
 .jdb-luta-combo {
   position: absolute;
   z-index: 5;
-  inset: auto 0 4%;
+  inset: 13% 0 auto;
   width: fit-content;
   margin-inline: auto;
   padding: .2rem .55rem;
@@ -511,7 +483,7 @@ button.jdb-luta-recuar { min-height: 38px; font-size: .8em; }
 }
 
 .jdb-fx-espolio {
-  position: absolute; bottom: 22%; left: var(--jdb-x); z-index: 5; width: 9%; translate: -50% 0; image-rendering: pixelated; pointer-events: none;
+  position: absolute; bottom: 25%; left: 50%; z-index: 5; width: 40%; translate: -50% 0; image-rendering: pixelated; pointer-events: none;
   filter: drop-shadow(0 0 6px #c8b6ff);
   animation: jdb-fx-espolio 1.1s cubic-bezier(.2, .8, .3, 1) both;
 }
@@ -524,8 +496,8 @@ button.jdb-luta-recuar { min-height: 38px; font-size: .8em; }
 .jdb-preview[data-sem-movimento="true"] :is(.jdb-luta-palco, .jdb-fx-impacto, .jdb-fx-flash, .jdb-fx-espolio) { animation: none; }
 .jdb-preview[data-sem-movimento="true"] .jdb-fx-flash { display: none; }
 @media (prefers-reduced-motion: reduce) { .jdb-luta-palco, .jdb-fx-impacto, .jdb-fx-espolio { animation: none; } .jdb-fx-flash { display: none; } }
-.jdb-luta-acerto { text-shadow: 0 2px 0 #000, 0 0 8px #ff4fd8; }
-.jdb-luta-ferida { color: #ff5a6e; text-shadow: 0 2px 0 #000; }
+.jdb-luta-dano:is([data-efeito="impacto"], [data-efeito="especial"], [data-efeito="bando"]) { text-shadow: 0 2px 0 #000, 0 0 8px #ff4fd8; }
+.jdb-luta-dano[data-efeito="ferida"] { color: #ff5a6e; text-shadow: 0 2px 0 #000; }
 
 .jdb-travessia .jdb-medalha-g small { color: var(--if-cyan); }
 
