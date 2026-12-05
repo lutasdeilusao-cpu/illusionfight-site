@@ -1499,10 +1499,12 @@
         "facil": "Fácil",
         "medio": "Medio",
         "dificil": "Difícil",
-        "facil_d": "Notas más lentas, los errores duelen menos.",
-        "medio_d": "El duelo como fue hecho. La victoria paga 1,5×.",
-        "dificil_d": "Notas más rápidas, el error duele más. La victoria paga 2,5×.",
-        "marca": "Dificultad: {{nome}}"
+        "facil_d": "Notas tranquilas. La victoria paga 1,3×.",
+        "medio_d": "Notas rápidas, el error duele. La victoria paga 2×.",
+        "dificil_d": "Para quien quiere sudar: notas muy rápidas, el error duele mucho. La victoria paga 3×.",
+        "marca": "Dificultad: {{nome}}",
+        "muito_facil": "Muy fácil",
+        "muito_facil_d": "Notas muy lentas, los errores casi no duelen. Para disfrutar la historia."
       },
       "como_jogar": {
         "titulo": "Cómo jugar",
