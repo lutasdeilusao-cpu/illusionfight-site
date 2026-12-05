@@ -8,6 +8,10 @@
 // pros objetos, então nada entrega onde estão as pistas. O cenário rola quando
 // a lupa encosta na borda. Descer além da borda de baixo leva o seletor pros
 // botões do jogo; subir de lá devolve a lupa. No toque e no mouse ela some.
+//
+// SALA ALTA (`alto` > 1): a cena tem `alto` vezes a altura da janela e rola
+// também na vertical (arraste nos dois eixos, setas de cima/baixo). `inicioY`
+// diz onde a câmera começa (0 = topo, 1 = chão).
 import { useEffect, useRef, useState } from 'react'
 import { useModoControle } from '../../controle/lendasControle'
 import setaEsq from '../../assets/ui/seta-esq.webp'
@@ -20,11 +24,12 @@ const LIMIAR = 8 // px até um toque virar arraste
 const VEL = 38, VEL_MAX = 95 // velocidade da lupa (% da altura por segundo) e com o botão segurado
 const TECLAS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1], a: [-1, 0], d: [1, 0], w: [0, -1], s: [0, 1], A: [-1, 0], D: [1, 0], W: [0, -1], S: [0, 1] }
 
-export default function Panorama({ children, proporcao, inicio = 0.5, rotulo }) {
+export default function Panorama({ children, proporcao, inicio = 0.5, inicioY = 1, alto = 1, rotulo }) {
+  const vertical = alto > 1
   const rolo = useRef(null)
   const cena = useRef(null)
   const arraste = useRef(null)
-  const [pontas, setPontas] = useState({ esq: false, dir: true })
+  const [pontas, setPontas] = useState({ esq: false, dir: true, cima: false, baixo: false })
   const modo = useModoControle()
   const virtual = modo === 'teclado' || modo === 'controle'
   const [pos, setPos] = useState({ x: 50, y: 50 })
@@ -35,16 +40,16 @@ export default function Panorama({ children, proporcao, inicio = 0.5, rotulo }) 
 
   const medir = () => {
     const el = rolo.current; if (!el) return
-    setPontas({ esq: el.scrollLeft > 4, dir: el.scrollLeft < el.scrollWidth - el.clientWidth - 4 })
+    setPontas({ esq: el.scrollLeft > 4, dir: el.scrollLeft < el.scrollWidth - el.clientWidth - 4, cima: el.scrollTop > 4, baixo: el.scrollTop < el.scrollHeight - el.clientHeight - 4 })
   }
   useEffect(() => {
     const el = rolo.current; if (!el) return
-    const centrar = () => { el.scrollLeft = (el.scrollWidth - el.clientWidth) * inicio; setPos(p => ({ ...p, x: inicio * 100 || 50 })); medir() }
+    const centrar = () => { el.scrollLeft = (el.scrollWidth - el.clientWidth) * inicio; if (vertical) el.scrollTop = (el.scrollHeight - el.clientHeight) * inicioY; setPos(p => ({ ...p, x: inicio * 100 || 50, ...(vertical ? { y: inicioY * 100 || 50 } : {}) })); medir() }
     const r = requestAnimationFrame(centrar)
     const img = el.querySelector('img'); img?.addEventListener('load', centrar, { once: true })
     window.addEventListener('resize', medir)
     return () => { cancelAnimationFrame(r); window.removeEventListener('resize', medir) }
-  }, [inicio])
+  }, [inicio, inicioY, vertical])
 
   // ── mouse virtual ──
   useEffect(() => {
@@ -60,6 +65,9 @@ export default function Panorama({ children, proporcao, inicio = 0.5, rotulo }) 
       const px = c.offsetWidth * posRef.current.x / 100
       if (px < el.scrollLeft + 40) el.scrollLeft = px - 40
       if (px > el.scrollLeft + el.clientWidth - 40) el.scrollLeft = px - el.clientWidth + 40
+      const py = c.offsetHeight * posRef.current.y / 100
+      if (py < el.scrollTop + 40) el.scrollTop = py - 40
+      if (py > el.scrollTop + el.clientHeight - 40) el.scrollTop = py - el.clientHeight + 40
     }
     const passo = t => {
       const dt = Math.min(0.05, (t - antes) / 1000); antes = t
@@ -68,7 +76,7 @@ export default function Panorama({ children, proporcao, inicio = 0.5, rotulo }) 
       if (dx || dy) {
         const vel = Math.min(VEL_MAX, VEL + (t - desde) / 18)
         setPos(p => {
-          let y = p.y + dy * vel * dt
+          let y = p.y + dy * vel * dt / alto
           const x = Math.max(0, Math.min(100, p.x + dx * vel * dt / (proporcao || 1)))
           if (y > 100) { // passou da borda de baixo: o seletor vai pros botões
             const b = acoes()?.querySelector('button:not([disabled])')
@@ -111,17 +119,17 @@ export default function Panorama({ children, proporcao, inicio = 0.5, rotulo }) 
     window.addEventListener('keyup', cima, true)
     antes = performance.now(); quadro = requestAnimationFrame(passo)
     return () => { window.removeEventListener('keydown', baixo, true); window.removeEventListener('keyup', cima, true); cancelAnimationFrame(quadro) }
-  }, [virtual, proporcao])
+  }, [virtual, proporcao, alto])
 
   const baixoPtr = e => {
     if (e.button !== undefined && e.button !== 0) return
-    arraste.current = { x: e.clientX, sl: rolo.current.scrollLeft, moveu: false, id: e.pointerId }
+    arraste.current = { x: e.clientX, y: e.clientY, sl: rolo.current.scrollLeft, st: rolo.current.scrollTop, moveu: false, id: e.pointerId }
   }
   const move = e => {
     const a = arraste.current; if (!a) return
-    const dx = e.clientX - a.x
-    if (!a.moveu && Math.abs(dx) > LIMIAR) { a.moveu = true; rolo.current.setPointerCapture?.(a.id); rolo.current.classList.add('is-arrastando') }
-    if (a.moveu) rolo.current.scrollLeft = a.sl - dx
+    const dx = e.clientX - a.x, dy = vertical ? e.clientY - a.y : 0
+    if (!a.moveu && Math.hypot(dx, dy) > LIMIAR) { a.moveu = true; rolo.current.setPointerCapture?.(a.id); rolo.current.classList.add('is-arrastando') }
+    if (a.moveu) { rolo.current.scrollLeft = a.sl - dx; if (vertical) rolo.current.scrollTop = a.st - dy }
   }
   const solta = () => {
     const a = arraste.current; arraste.current = null
@@ -129,9 +137,10 @@ export default function Panorama({ children, proporcao, inicio = 0.5, rotulo }) 
     if (a?.moveu) { const engole = ev => { ev.stopPropagation(); ev.preventDefault() }; window.addEventListener('click', engole, { capture: true, once: true }); setTimeout(() => window.removeEventListener('click', engole, true), 50) }
   }
   const passoSeta = dir => { const el = rolo.current; el.scrollBy({ left: dir * el.clientWidth * 0.6, behavior: 'smooth' }) }
+  const passoVert = dir => { const el = rolo.current; el.scrollBy({ top: dir * el.clientHeight * 0.6, behavior: 'smooth' }) }
 
   return (
-    <div className={`ldj-pano${virtual && ativo ? ' tem-lupa' : ''}`}>
+    <div className={`ldj-pano${virtual && ativo ? ' tem-lupa' : ''}${vertical ? ' is-alto' : ''}`} style={vertical ? { '--alto': alto } : undefined}>
       <div className="ldj-pano__rolo" ref={rolo} onScroll={medir} onPointerDown={baixoPtr} onPointerMove={move} onPointerUp={solta} onPointerCancel={solta} aria-label={rotulo}>
         <div className="ldj-pano__cena" ref={cena} style={{ aspectRatio: proporcao }}>
           {children}
@@ -140,6 +149,10 @@ export default function Panorama({ children, proporcao, inicio = 0.5, rotulo }) 
       </div>
       <button type="button" className="ldj-pano__seta is-esq" tabIndex={-1} aria-hidden={!pontas.esq} data-oculta={!pontas.esq} onClick={() => passoSeta(-1)}><img src={setaEsq} alt="" /></button>
       <button type="button" className="ldj-pano__seta is-dir" tabIndex={-1} aria-hidden={!pontas.dir} data-oculta={!pontas.dir} onClick={() => passoSeta(1)}><img src={setaDir} alt="" /></button>
+      {vertical && <>
+        <button type="button" className="ldj-pano__seta is-cima" tabIndex={-1} aria-hidden={!pontas.cima} data-oculta={!pontas.cima} onClick={() => passoVert(-1)}><img src={setaEsq} alt="" /></button>
+        <button type="button" className="ldj-pano__seta is-baixo" tabIndex={-1} aria-hidden={!pontas.baixo} data-oculta={!pontas.baixo} onClick={() => passoVert(1)}><img src={setaDir} alt="" /></button>
+      </>}
     </div>
   )
 }
