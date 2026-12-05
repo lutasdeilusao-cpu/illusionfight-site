@@ -500,6 +500,10 @@
           "anotar": "Take note",
           "item_bolso": "Into your pocket: {item}",
           "cubo47": {
+            "comodo": {
+              "quarto": "Cube 47",
+              "banheiro": "Bathroom"
+            },
             "titulo": "Cube 47",
             "intro": "The owner left a moment ago. Look at everything: what is out of place tells the story.",
             "obj": {
@@ -536,6 +540,10 @@
           },
           "arraste": "← drag to look around the room →",
           "vestiario": {
+            "comodo": {
+              "vestiario": "Locker Room",
+              "chuveiros": "Showers"
+            },
             "titulo": "The East Arena Locker Room",
             "intro": "After the fights, the locker room is empty. Almost empty.",
             "obj": {
@@ -574,6 +582,10 @@
             }
           },
           "cartorio": {
+            "comodo": {
+              "sala": "Drawer 47",
+              "arquivo": "Back Archive"
+            },
             "titulo": "47's Drawer",
             "intro": "The Ghost Registry. Cube 47's drawer is open. It wasn't me.",
             "obj": {
@@ -622,7 +634,8 @@
               "sala": "Living room",
               "corredor": "Hallway",
               "quarto": "Kaeda's room",
-              "deposito": "Storage"
+              "deposito": "Storage",
+              "poco": "Ladder Shaft"
             },
             "obj": {
               "pegada": {
@@ -753,7 +766,8 @@
             "comodo": {
               "patio": "Yard",
               "galpao": "Warehouse",
-              "servidores": "Server Corridor"
+              "servidores": "Server Corridor",
+              "pilhas": "Crate Stacks"
             },
             "obj": {
               "pegada_barro": {

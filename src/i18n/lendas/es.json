@@ -500,6 +500,10 @@
           "anotar": "Anotar",
           "item_bolso": "Al bolsillo: {item}",
           "cubo47": {
+            "comodo": {
+              "quarto": "Cubo 47",
+              "banheiro": "Baño"
+            },
             "titulo": "El Cubo 47",
             "intro": "El dueño salió hace poco. Míralo todo: lo que está fuera de lugar cuenta la historia.",
             "obj": {
@@ -536,6 +540,10 @@
           },
           "arraste": "← arrastra para mirar el cuarto →",
           "vestiario": {
+            "comodo": {
+              "vestiario": "Vestuario",
+              "chuveiros": "Duchas"
+            },
             "titulo": "El Vestuario de la Arena Este",
             "intro": "Después de las peleas, el vestuario queda vacío. Casi vacío.",
             "obj": {
@@ -574,6 +582,10 @@
             }
           },
           "cartorio": {
+            "comodo": {
+              "sala": "Cajón del 47",
+              "arquivo": "Archivo del Fondo"
+            },
             "titulo": "El Cajón del 47",
             "intro": "El Registro Fantasma. El cajón del cubo 47 está abierto. No fui yo.",
             "obj": {
@@ -622,7 +634,8 @@
               "sala": "Sala",
               "corredor": "Pasillo",
               "quarto": "Cuarto de Kaeda",
-              "deposito": "Depósito"
+              "deposito": "Depósito",
+              "poco": "Pozo de la Escalera"
             },
             "obj": {
               "pegada": {
@@ -753,7 +766,8 @@
             "comodo": {
               "patio": "Patio",
               "galpao": "Galpón",
-              "servidores": "Pasillo de Servidores"
+              "servidores": "Pasillo de Servidores",
+              "pilhas": "Pilas de Cajas"
             },
             "obj": {
               "pegada_barro": {

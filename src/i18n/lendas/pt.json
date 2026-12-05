@@ -500,6 +500,10 @@
           "anotar": "Anotar",
           "item_bolso": "Foi pro bolso: {item}",
           "cubo47": {
+            "comodo": {
+              "quarto": "Cubo 47",
+              "banheiro": "Banheiro"
+            },
             "titulo": "O Cubo 47",
             "intro": "O dono saiu há pouco. Olhe tudo: o que está fora do lugar conta a história.",
             "obj": {
@@ -536,6 +540,10 @@
           },
           "arraste": "← arraste pra olhar o cômodo →",
           "vestiario": {
+            "comodo": {
+              "vestiario": "Vestiário",
+              "chuveiros": "Chuveiros"
+            },
             "titulo": "O Vestiário da Arena Leste",
             "intro": "Depois das lutas, o vestiário fica vazio. Quase vazio.",
             "obj": {
@@ -574,6 +582,10 @@
             }
           },
           "cartorio": {
+            "comodo": {
+              "sala": "Gaveta do 47",
+              "arquivo": "Arquivo dos Fundos"
+            },
             "titulo": "A Gaveta do 47",
             "intro": "O Cartório Fantasma. A gaveta do cubo 47 está aberta. Não fui eu.",
             "obj": {
@@ -622,7 +634,8 @@
               "sala": "Sala",
               "corredor": "Corredor",
               "quarto": "Quarto da Kaeda",
-              "deposito": "Depósito"
+              "deposito": "Depósito",
+              "poco": "Poço da Escada"
             },
             "obj": {
               "pegada": {
@@ -753,7 +766,8 @@
             "comodo": {
               "patio": "Pátio",
               "galpao": "Galpão",
-              "servidores": "Corredor de Servidores"
+              "servidores": "Corredor de Servidores",
+              "pilhas": "Pilhas de Caixas"
             },
             "obj": {
               "pegada_barro": {
