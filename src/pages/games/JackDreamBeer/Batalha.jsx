@@ -4,6 +4,7 @@ import { sfx } from './Som'
 import { ITENS_CURA, ROTAS } from './world'
 import { CONFRONTOS, TRECHOS, encontroAtual, podeComandarCombate, trechoAtual } from './combate'
 import { AlternarCura, IconeCura, TutorialCura } from './Cura'
+import { IconeMoeda } from './IconeCerveja'
 import { XpMembro } from './Progresso'
 import './Batalha.css'
 import { FAIXAS } from './bando'
@@ -269,14 +270,15 @@ export function ResultadoBatalha({ resultado, t, agir }) {
       {Object.keys(premio).length > 0 && (
         <div className="jdb-luta-premio">
           {Object.entries(premio).map(([id, total]) => (
-            <span key={id}><img src={arteJack(`icone-${id}`)} alt="" /> +{total} {t(id)}</span>
+            <span key={id}><IconeMoeda moeda={id} t={t} /> +{total} {t(id)}</span>
           ))}
         </div>
       )}
       {resultado.espolio && Object.keys(resultado.espolio).length > 0 && (
         <div className="jdb-luta-premio jdb-luta-espolio" aria-label={t('espolio')}>
           {Object.entries(resultado.espolio).map(([id, total]) => (
-            <span key={id}><img src={arteJack(`espolio-${id}`)} alt="" /> +{total} {t(id)}</span>
+            <span key={id}>{id === 'escura' ? <IconeMoeda moeda={id} t={t} />
+              : <img src={arteJack(`espolio-${id}`)} alt="" />} +{total} {t(id)}</span>
           ))}
         </div>
       )}

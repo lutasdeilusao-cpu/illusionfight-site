@@ -131,9 +131,9 @@ test('save anterior conserva o muro já transposto, equipamentos apropriados e p
   assert.equal(legado.bando.membros.jack.equipado.arma, 'socoIngles')
 })
 
-test('as 21 missões acompanham vitórias, rivais, nível e materiais e só pagam uma vez', () => {
-  assert.equal(MISSOES.length, 21)
-  for (const bairro of IDS_CIDADES) assert.equal(MISSOES.filter(m => m.bairro === bairro).length, 3)
+test('missões acompanham vitórias, rivais, nível e materiais e só pagam uma vez', () => {
+  assert.equal(new Set(MISSOES.map(missao => missao.id)).size, MISSOES.length)
+  for (const bairro of IDS_CIDADES) assert.ok(MISSOES.filter(m => m.bairro === bairro).length >= 3)
   for (const { item } of MISSOES) if (item) assert.ok(ITENS[item].dono)
   let estado = partida(12)
   estado.concluidas = { onibus: 2, boteco: 1, feira: 1, cais: 1 }

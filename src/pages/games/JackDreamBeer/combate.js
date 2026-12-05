@@ -250,8 +250,9 @@ export function encontroAtual(batalha) {
   const d = DEGRAU[batalha.rota] ?? 0
   if (!k && !d) return base
   const { nivelVida, nivelDano } = base.rival === 'carvao' ? CURVA_CARVAO : CURVA
-  const vida = base.vida * (1 + CURVA.vida * d) * (1 + nivelVida * k)
-  const dano = base.dano * (1 + CURVA.dano * d) * (1 + nivelDano * k)
+  const pressao = k * k * Math.min(1, Math.max(0, (d - 2.5) / 4))
+  const vida = base.vida * (1 + CURVA.vida * d) * (1 + nivelVida * k + .055 * pressao)
+  const dano = base.dano * (1 + CURVA.dano * d) * (1 + nivelDano * k + .11 * pressao)
   return { ...base, vida: Math.round(vida), dano: Math.round(dano) }
 }
 
@@ -272,7 +273,7 @@ export const CARGA_ESPECIAL = 4
 export const LIMITE_PASSOS = 3000
 const LIMIAR_CURA_AUTO = .3
 const REGENERACAO_TRECHO = .1
-const CURAS_POR_PRECO = Object.keys(ITENS_CURA).sort((a, b) => ITENS_CURA[a].preco - ITENS_CURA[b].preco)
+const ORDEM_CURA_AUTO = ['cafe', 'caldo', 'ressaca']
 
 // Em 36 unidades da linha do tempo, rápida age 9 vezes, média 6 e lenta 4.
 const INTERVALO = { rapida: 4, media: 6, lenta: 9 }
@@ -308,6 +309,10 @@ export function criarBatalhaDeBando(estado, rota, { anterior, nivel = anterior?.
   const batalha = projetarJack({
     rota, percurso: true, versaoPercurso: VERSAO_PERCURSO, nivel,
     distancia, etapa, passo: anterior?.passo ?? 0, espolio: anterior?.espolio ?? {},
+    capangasDerrotados: anterior?.capangasDerrotados ?? 0,
+    nivelDoBando: anterior?.nivelDoBando ?? nivelDoBando(estado),
+    inicio: anterior?.inicio ?? estado.segundos,
+    custo: anterior?.custo ?? ROTAS[rota].custo,
     origem: anterior?.origem ?? estado.tela, proximo: anterior?.proximo ?? estado.segundos + 1,
     duracao: anterior?.duracao ?? ROTAS[rota].duracao,
     ultimo: migrarUltimo(anterior?.ultimo, rota, etapa), combatentes,
@@ -420,7 +425,7 @@ function alvoDaCura(batalha, comando, estoque) {
 }
 
 function curaAutomatica(batalha, estoque) {
-  const disponiveis = CURAS_POR_PRECO.filter(id => estoque[id] > 0)
+  const disponiveis = ORDEM_CURA_AUTO.filter(id => estoque[id] > 0)
   if (!disponiveis.length) return null
   const feridos = batalha.combatentes.filter(membro => membro.vida < membro.vidaMax * LIMIAR_CURA_AUTO)
     .sort((a, b) => a.vida / a.vidaMax - b.vida / b.vidaMax)
@@ -455,7 +460,7 @@ export function resumirCombate(batalha) {
   return {
     venceu: desfecho === 'vitoria', desfecho, vida: maxima ? vida / maxima : 0,
     espolio: batalha.espolio, distancia: batalha.distancia, passos: batalha.passo,
-    rivais: batalha.rivais ?? {},
+    rivais: batalha.rivais ?? {}, capangasDerrotados: batalha.capangasDerrotados,
   }
 }
 
@@ -519,6 +524,8 @@ function lutar(batalha, base, encontro, { vivos, prontos, antecipado, esperando,
   const derrotado = inimigos.every(inimigo => !inimigo.vida)
   const ataques = golpes.filter(acerto => acerto.lado === 'rival')
   const feridas = golpes.filter(acerto => acerto.lado === 'bando')
+  const chefe = batalha.etapa === CONFRONTOS[batalha.rota].length - 1 ? inimigos[0].id : null
+  const baixas = ataques.filter(acerto => acerto.queda && acerto.alvo !== chefe).length
   const primeiro = ataques[0] ?? feridas[0]
   const espolio = derrotado ? soltarEspolio(batalha, encontro) : batalha.espolio
   const item = ESPOLIO_DO_RIVAL[encontro.rival]
@@ -536,7 +543,7 @@ function lutar(batalha, base, encontro, { vivos, prontos, antecipado, esperando,
       ...(espolio !== batalha.espolio ? { espolio: item } : {}),
       ...(combo ? { participantes: ataques.map(acerto => acerto.atacante) } : {}),
     }),
-    espolio,
+    espolio, capangasDerrotados: (batalha.capangasDerrotados ?? 0) + baixas,
     rivais: derrotado && ROTAS_ALBUM[batalha.rota] && /^g\d+$/.test(encontro.rival)
       ? { ...batalha.rivais, [encontro.rival.slice(1)]: true } : batalha.rivais,
   }))

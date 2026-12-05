@@ -496,7 +496,7 @@ html:has(.jdb-preview[data-com-doca="true"]) {
 .jdb-hud-recursos strong { font-size: 1rem; white-space: nowrap; }
 .jdb-hud-recursos img { width: 18px; height: 18px; flex: none; }
 .jdb-preview .jdb-doca button { min-width: 0; border-width: 0; padding: 0; line-height: 1.1; }
-.jdb-doca button span { overflow-wrap: anywhere; }
+.jdb-doca button span { overflow-wrap: normal; white-space: nowrap; font-size: min(1em, calc(var(--app-vw) * 2.5 / 100)); letter-spacing: -.02em; }
 .jdb-pedestre[data-volta="true"] { transform: none; }
 .jdb-pedestre[data-vira="true"] { transform: scaleX(-1); }
 .jdb-pedestre { width: 5%; aspect-ratio: .6; }

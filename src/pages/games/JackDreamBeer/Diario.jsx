@@ -3,6 +3,7 @@ import { bloqueioLocal, destinoLiberado, localDisponivel } from './engine'
 import { CIDADES, IDS_CIDADES, LOCAL_DA_TAREFA } from './world'
 import { ALBUM, MARCOS_ALBUM, progressoMarcoAlbum } from './album'
 import { MISSOES } from './missoes'
+import { PREDIOS_CERVEJA } from './cervejas'
 import { textoBloqueio } from './text'
 import Datilo from './Datilo'
 
@@ -41,7 +42,7 @@ export default function Diario({ estado, objetivo, nomeObjetivo, t, dica, evento
       <div className="jdb-pasta-mural">
         {fotos.map(local => (
           <figure key={local} className="jdb-foto" data-alvo={local === alvo}>
-            <img src={arteJack(`lugar-${local}`)} alt="" />
+            <img src={arteJack(Object.hasOwn(PREDIOS_CERVEJA, local) ? `predio-${local}` : `lugar-${local}`) ?? arteJack('nav-mapa')} alt="" />
             <figcaption>{nomeLocal(local)}</figcaption>
           </figure>
         ))}
@@ -78,9 +79,10 @@ function Missoes({ estado, t, agir }) {
           <details key={bairro} open={bairro === estado.cidade}>
             <summary onClick={naoReverterNoDuploClique}>{t(bairro)} · {recebidas}/{doBairro.length}</summary>
             <ul>
-              {doBairro.map(({ id, tipo, alvo, total, xp, premio, item }) => {
+              {doBairro.map(({ id, tipo, alvo, total, xp, premio, item, personagem }) => {
                 const atual = progresso[id] ?? 0
-                const objetivo = t(TEXTOS_MISSAO[tipo]).replace('{total}', total)
+                const objetivo = t(personagem ? 'missaoNivelPersonagem' : TEXTOS_MISSAO[tipo]).replace('{total}', total)
+                  .replace('{membro}', personagem ? t(`membro-${personagem}`) : '')
                   .replace('{alvo}', alvo == null ? '' : t(tipo === 'rival' ? `g${alvo}` : alvo))
                 const recompensas = [`+${xp} XP`, ...valores(premio, t), ...(item ? [t(item)] : [])]
                 return (
@@ -89,7 +91,7 @@ function Missoes({ estado, t, agir }) {
                     <small>{recompensas.join(' · ')}</small>
                     {concluidas[id]
                       ? <p>{t('missaoRecebida')}</p>
-                      : <button type="button" className="jdb-preview-principal" disabled={atual < total}
+                      : <button type="button" className="jdb-preview-principal" data-jdb-receber-missao={id} disabled={atual < total}
                           onClick={() => agir('receberMissao', id)}>{t('receberMissao')}</button>}
                   </li>
                 )
