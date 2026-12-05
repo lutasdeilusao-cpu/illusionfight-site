@@ -120,7 +120,9 @@ function lugaresNasFaixas(atores, centro, lado) {
   return atores.map(ator => {
     const indice = ocupacao[ator.faixa] ?? 0
     ocupacao[ator.faixa] = indice + 1
-    return { ...ator, x: centro + indice * lado * 12 }
+    // Faixa do fundo fica um pouco mais para trás, como num beat'em up: ninguém tampa o de trás
+    const recuo = { frente: 0, meio: 7, tras: 14 }[ator.faixa] ?? 0
+    return { ...ator, x: centro + (indice * 12 + recuo) * lado }
   })
 }
 
@@ -189,7 +191,7 @@ export function Batalha({ batalha, membros, velocidade, estoque, curaAuto, nivel
           <figcaption className="jdb-chegada"><img src={arteJack('nav-viagem')} alt="" />{t('destinoViaduto')}</figcaption>
         ) : (
           <>
-            <div className="jdb-luta-chao" aria-hidden="true" />
+            <div className="jdb-luta-chao" aria-hidden="true" ref={posicionar(-camera)} />
             {!!inimigos.length && <div className="jdb-encontro">
               <strong>{t(principal.rival)}</strong>
               <span>{t('inimigosRestantes').replace('{vivos}', restantes.length).replace('{total}', inimigos.length)}</span>
