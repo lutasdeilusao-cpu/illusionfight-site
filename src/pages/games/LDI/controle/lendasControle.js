@@ -39,7 +39,7 @@ export const useModoControle = () => useSyncExternalStore(assinar, modoControle,
 export const useMarcaControle = () => useSyncExternalStore(assinar, marcaControle, () => 'xbox')
 
 // ── Camadas: a navegação fica presa na da frente ──────────────────────────
-const CAMADAS = ['.lp-page', '.ldj-pista', '.ldj', '.ld-lab', '.ld-decisao', '.ld-bolso-overlay', '.ld-pausa', '.ld-opcoes', '.ld-diario', '.ld-escolha-overlay', '.ld-sumario', '.ld-titulo', '.ld-page', '.ld-lobby']
+const CAMADAS = ['.ldicp', '.lp-page', '.ldj-pista', '.ldj', '.ld-lab', '.ld-decisao', '.ld-bolso-overlay', '.ld-pausa', '.ld-opcoes', '.ld-diario', '.ld-escolha-overlay', '.ld-sumario', '.ld-titulo', '.ld-page', '.ld-lobby']
 export function camadaDoTopo() {
   for (const sel of CAMADAS) {
     const els = [...document.querySelectorAll(sel)]
@@ -76,6 +76,18 @@ function maisPerto(atualEl, lista, dir) {
   return melhor
 }
 
+// Próximo/anterior na ordem da lista, pulando os da MESMA linha (abas lado a
+// lado ficam com ←/→); na linha achada, o mais perto na horizontal.
+const mesmaLinha = (a, b) => { const A = a.getBoundingClientRect(), B = b.getBoundingClientRect(); return Math.min(A.bottom, B.bottom) - Math.max(A.top, B.top) > Math.min(A.height, B.height) / 2 }
+function naOrdem(atualEl, lista, passo) {
+  let linha = null
+  for (let i = lista.indexOf(atualEl) + passo; i >= 0 && i < lista.length; i += passo) if (!mesmaLinha(atualEl, lista[i])) { linha = lista[i]; break }
+  if (!linha) return null
+  const a = atualEl.getBoundingClientRect(), x = a.left + a.width / 2
+  const cx = el => { const r = el.getBoundingClientRect(); return r.left + r.width / 2 }
+  return lista.filter(el => el === linha || mesmaLinha(linha, el)).reduce((m, el) => (Math.abs(cx(el) - x) < Math.abs(cx(m) - x) ? el : m))
+}
+
 /** Coloca o seletor no primeiro botão da camada da frente (ou no `preferido`). */
 export function focarPrimeiro(preferido) {
   const raiz = camadaDoTopo()
@@ -89,7 +101,7 @@ export function focarPrimeiro(preferido) {
 // Janelas que pedem uma resposta: se o seletor ficou solto fora delas (foco na
 // página), o primeiro Enter/Espaço/A só devolve o seletor pro primeiro botão
 // da janela, nunca age no que está por trás.
-const JANELAS = '.ld-decisao, .ld-pausa, .ld-opcoes, .ld-diario, .ld-escolha-overlay, .ld-bolso-overlay, .ldj-pista, .ld-sumario'
+const JANELAS = '.ldicp, .ld-decisao, .ld-pausa, .ld-opcoes, .ld-diario, .ld-escolha-overlay, .ld-bolso-overlay, .ldj-pista, .ld-sumario'
 export function useNavegacaoLendas() {
   useEffect(() => {
     const devolver = e => {
@@ -127,12 +139,40 @@ export function useNavegacaoLendas() {
       e.preventDefault()
       const el = document.activeElement
       if (!el || el === document.body || !raiz.contains(el)) { lista[0].focus(); return }
-      const prox = maisPerto(el, lista, e.key)
-      if (prox) prox.focus()
+      const vert = e.key === 'ArrowUp' || e.key === 'ArrowDown'
+      // Janela em lista (Opções, pausa, escolhas, diário): ↑/↓ seguem a ORDEM
+      // da lista, um item por vez — pela geometria pulava itens que ficam em
+      // outra coluna (Isaias, 04/12). ←/→ continuam pelo vizinho do lado.
+      let prox = vert && raiz.matches?.(JANELAS) ? naOrdem(el, lista, e.key === 'ArrowDown' ? 1 : -1) : maisPerto(el, lista, e.key)
+      // entrando numa linha de opções (100% 125% 150%, PT EN ES): cai na MARCADA
+      const grupo = vert && prox?.closest('[role="radiogroup"]')
+      if (grupo && !grupo.contains(el)) prox = grupo.querySelector('[aria-checked="true"]') || prox
+      if (prox) { prox.focus(); prox.scrollIntoView?.({ block: 'nearest' }) }
     }
     window.addEventListener('keydown', tecla)
     return () => window.removeEventListener('keydown', tecla)
   }, [])
+}
+
+// ── Leitura: controle e celular ROLAM a página ────────────────────────────
+// O navegador só rola com tecla de verdade; a tecla simulada do controle não
+// rola nada (Isaias, 04/12: "o scroll não funciona no gamepad").
+const naLeitura = () => { const r = camadaDoTopo(); return Boolean(r.matches?.('.ld-page') && !r.matches('.ld-page--menu')) }
+function alvoRolagem() {
+  for (let p = document.querySelector('.ld-page'); p; p = p.parentElement) {
+    const o = getComputedStyle(p).overflowY
+    if ((o === 'auto' || o === 'scroll') && p.scrollHeight > p.clientHeight + 4) return p
+  }
+  return document.scrollingElement || document.documentElement
+}
+/** Rola a leitura (y −1..1 por quadro de ~30 ms). */
+const rolarLeitura = (y, passo = 22) => { if (Math.abs(y) > 0.2) alvoRolagem().scrollBy({ top: Math.sign(y) * (Math.abs(y) - 0.2) / 0.8 * passo, behavior: 'instant' }) }
+if (typeof window !== 'undefined') {
+  // direcional ↑/↓ (tecla simulada) na leitura: rola um pedaço
+  window.addEventListener('keydown', e => {
+    if (e.isTrusted || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') || !naLeitura()) return
+    alvoRolagem().scrollBy({ top: (e.key === 'ArrowDown' ? 1 : -1) * innerHeight * 0.35, behavior: 'smooth' })
+  })
 }
 
 // ── Controle → teclas ─────────────────────────────────────────────────────
@@ -162,8 +202,9 @@ function lerControles() {
     if (gp.buttons.some(b => b.pressed)) definirMarca(ehPlaystation(gp.id) ? 'ps' : 'xbox')
     gp.buttons.forEach((b, i) => { if (b.pressed && BOTAO_TECLA[i]) agora.add(BOTAO_TECLA[i]) })
     const [x = 0, y = 0] = gp.axes
+    if (naLeitura()) { rolarLeitura(y, 12); if (Math.abs(y) > ZONA_MORTA) definir('controle') }
+    else if (y < -ZONA_MORTA) agora.add('ArrowUp'); else if (y > ZONA_MORTA) agora.add('ArrowDown')
     if (x < -ZONA_MORTA) agora.add('ArrowLeft'); if (x > ZONA_MORTA) agora.add('ArrowRight')
-    if (y < -ZONA_MORTA) agora.add('ArrowUp'); if (y > ZONA_MORTA) agora.add('ArrowDown')
   }
   for (const k of agora) if (!segurando.has(k)) { definir('controle'); segurando.add(k); apertar(k) }
   for (const k of [...segurando]) if (!agora.has(k)) { segurando.delete(k); enviar('keyup', k) }
@@ -190,3 +231,17 @@ if (typeof window !== 'undefined' && !window.__ldLendasControle) {
   ligarLeitura()
   setInterval(ligarLeitura, 1000)
 }
+
+// ── Celular como controle (LDI Controller, LDI-46) ────────────────────────
+// O celular entra como mais um controle: mesmos botões, analógico = setas.
+// Nos minijogos de pistas (.lp-page), igual ao controle, fica de fora.
+import { celularComoTeclas } from '../../../../lib/ldiController/celularTeclas'
+celularComoTeclas({
+  id: 'lendas',
+  botoes: { A: 'Enter', B: 'Escape', Y: 'Tab', M: 'm', X: 'a' },
+  rotulos: { A: 'Ação', B: 'Voltar', Y: 'Diário', X: 'Auto' },
+  rolar: y => { if (!naLeitura()) return false; rolarLeitura(y); return true },
+  apertar, soltar: k => enviar('keyup', k),
+  aoUsar: () => definir('controle'),
+  pausado: () => !document.querySelector('.ld-page, .ld-lobby, .ld-titulo, .ldj, .ld-lab') || Boolean(document.querySelector('.lp-page')),
+})

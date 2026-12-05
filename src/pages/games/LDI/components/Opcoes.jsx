@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { useLanguage } from '../../../../context/LanguageContext'
 import { useRadio } from '../../../../components/RadioNina/RadioNinaContext'
@@ -29,12 +29,16 @@ export default function Opcoes({ t, onFechar }) {
   const modo = useModoControle()
   const [vol, setVol] = useState(volumes)
   const [mudo, setMudo] = useState(estaMudo)
+  // só ao ABRIR: quem abre passa onFechar novo a cada render (o menu redesenha
+  // a cada 2 s com o celular ligado) e o seletor voltava pro topo sozinho
+  const fecharRef = useRef(onFechar)
+  fecharRef.current = onFechar
   useEffect(() => {
     const tm = setTimeout(() => focarPrimeiro('.ld-op input'), 150)
-    const h = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); onFechar() } }
+    const h = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); fecharRef.current() } }
     window.addEventListener('keydown', h, true)
     return () => { clearTimeout(tm); window.removeEventListener('keydown', h, true) }
-  }, [onFechar])
+  }, [])
 
   const volume = (qual, v) => { mudarVolume(qual, v); setVol(volumes()); if (qual === 'efeitos') somEscolha() }
   const linha = (ico, rotulo, controle) => (

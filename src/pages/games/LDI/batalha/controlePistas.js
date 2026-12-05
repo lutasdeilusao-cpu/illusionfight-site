@@ -1,4 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
+import { aoBotao as aoBotaoCelular, eixoCelular, useController, rotulosController } from '../../../../lib/ldiController/host'
+
+// Celular como controle (LDI Controller): os botões dele viram os mesmos
+// números do Gamepad API e o analógico vira as direções 12–15.
+const BOTAO_CELULAR = { A: 0, B: 1, X: 2, Y: 3, M: 9 }
 
 // Gamepad API - mapeamento standard (Xbox, PlayStation e controles virtuais).
 export const BOTOES_PISTAS = { 2: [2, 1], 3: [2, 0, 1], 4: [2, 0, 3, 1] }
@@ -17,14 +22,19 @@ export function useGamepadPistas(aoBotao) {
   const evento = useRef(aoBotao)
   evento.current = aoBotao
   const [marca, setMarca] = useState(null)
+  const celular = useController().ligado
+  // no duelo cada botão do celular é uma pista (as letras aparecem nas pistas)
+  useEffect(() => { rotulosController({ A: 'Pista', B: 'Pista', X: 'Pista', Y: 'Pista' }) }, [])
+  useEffect(() => aoBotaoCelular(m => {
+    if (m.t === 'btn' && m.d && BOTAO_CELULAR[m.b] !== undefined) evento.current(BOTAO_CELULAR[m.b])
+  }), [])
   useEffect(() => {
-    if (!navigator.getGamepads) return
     let raf
     let anterior = new Set()
     let ultimaMarca = null
     function ler() {
       let pads
-      try { pads = navigator.getGamepads() } catch { return }
+      try { pads = navigator.getGamepads?.() || [] } catch { return }
       const agora = new Set()
       let detectada = null
       for (const pad of pads || []) {
@@ -37,6 +47,12 @@ export function useGamepadPistas(aoBotao) {
         if (pad.axes[1] >= ZONA) agora.add(13)
         detectada = ps ? 'ps' : 'xbox'
       }
+      const cel = eixoCelular()
+      if (cel.x <= -ZONA) agora.add(14)
+      if (cel.x >= ZONA) agora.add(15)
+      if (cel.y <= -ZONA) agora.add(12)
+      if (cel.y >= ZONA) agora.add(13)
+      if (!detectada && document.documentElement.classList.contains('ldi-celular-controle')) detectada = 'xbox'
       if (detectada !== ultimaMarca) {
         ultimaMarca = detectada
         setMarca(detectada)
@@ -48,5 +64,5 @@ export function useGamepadPistas(aoBotao) {
     raf = requestAnimationFrame(ler)
     return () => cancelAnimationFrame(raf)
   }, [])
-  return marca
+  return marca || (celular ? 'xbox' : null)
 }

@@ -4,6 +4,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { STEP_MS, stepPlayer } from '../engine/ganguesCenaMotor.js'
 import { camadaDoTopo } from './useGanguesTeclado'
+import { eixoCelular } from '../../../../lib/ldiController/host'
+import { definirRuaAtiva } from './ganguesControle'
 
 const TECLAS_ANDAR = ['arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'w', 'a', 's', 'd']
 
@@ -32,6 +34,7 @@ export default function useGanguesCenaMovimento({ intro, encontro, fade, gateRef
   const [andou, setAndou] = useState(false)
   const inputRef = useRef({ x: 0, y: 0 })
   const keysRef = useTeclasDeAndar()
+  useEffect(() => { definirRuaAtiva(true); return () => definirRuaAtiva(false) }, [])
 
 
   useEffect(() => {
@@ -40,8 +43,9 @@ export default function useGanguesCenaMovimento({ intro, encontro, fade, gateRef
     const passo = () => {
       if (cancelado) return
       const k = keysRef.current
-      const ix = inputRef.current.x + (k.has('arrowright') || k.has('d') ? 1 : 0) - (k.has('arrowleft') || k.has('a') ? 1 : 0)
-      const iy = inputRef.current.y + (k.has('arrowdown') || k.has('s') ? 1 : 0) - (k.has('arrowup') || k.has('w') ? 1 : 0)
+      const cel = eixoCelular()
+      const ix = inputRef.current.x + cel.x + (k.has('arrowright') || k.has('d') ? 1 : 0) - (k.has('arrowleft') || k.has('a') ? 1 : 0)
+      const iy = inputRef.current.y + cel.y + (k.has('arrowdown') || k.has('s') ? 1 : 0) - (k.has('arrowup') || k.has('w') ? 1 : 0)
       // Congelado (Isaias, 30/09/2026): encostou na briga automática ou no
       // encontro aleatório, o boneco para na hora até a luta abrir — antes dava
       // pra seguir andando e parecia que tinha passado pelo cara.

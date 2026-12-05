@@ -115,3 +115,26 @@ if (typeof window !== 'undefined') {
   }, true)
   window.addEventListener('gamepadconnected', () => { if (!laco) laco = requestAnimationFrame(lerControles) })
 }
+
+// ── Celular como controle (LDI Controller, docs/Games/Gangues/PLANO_DESKTOP.md §7) ──
+// Os botões do celular viram as mesmas teclas do controle (A=Enter, B=Esc,
+// Y=mochila, ☰=menu). O analógico anda pelo mesmo ponto do analógico de toque
+// (useGanguesCenaMovimento); fora da rua ele vira setas pra navegar menus.
+import { celularComoTeclas } from '../../../../lib/ldiController/celularTeclas'
+import { camadaDoTopo } from './useGanguesTeclado'
+
+let naRua = false
+/** A cena da rua avisa quando está aberta (lá o analógico é vetor, não seta). */
+export function definirRuaAtiva(v) { naRua = v }
+
+celularComoTeclas({
+  id: 'gangues',
+  botoes: { A: 'Enter', B: 'Escape', Y: 'i', M: 'm', X: 'b' },
+  rotulos: { A: 'Ação', B: 'Voltar', Y: 'Mochila', X: 'Briga auto' },
+  apertar, soltar: k => enviar('keyup', k),
+  aoUsar: () => definir('controle'),
+  // na rua sem nada aberto o analógico anda (useGanguesCenaMovimento); com
+  // conversa/menu/mochila aberta ele vira seta
+  setasLigadas: () => !naRua || Boolean(camadaDoTopo()),
+  pausado: () => !document.querySelector('.gang-page'),
+})
