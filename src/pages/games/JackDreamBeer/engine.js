@@ -1,5 +1,5 @@
 import { CONFRONTOS, itemAtivo, novaBatalha, atravessar } from './combate.js'
-import { CIDADES, ITENS, ROTAS, SERVICOS } from './world.js'
+import { CIDADES, ITENS, LOJAS, ROTAS, SERVICOS } from './world.js'
 
 const DIA = 180
 const CICLO = 300
@@ -313,7 +313,7 @@ export function reduzir(estado, acao) {
     case 'comprar': {
       const item = ITENS[id] ?? SERVICOS[id]
       if (!item || !podePagar(base.saldo, { [item.moeda]: item.preco })) return { ...base, erro: 'saldo' }
-      if (ITENS[id] && (item.cidade !== base.cidade || base.itens[id])) return estado
+      if (ITENS[id] && (!base.flags.bengala || item.cidade !== base.cidade || !LOJAS[base.local]?.includes(id) || base.itens[id])) return estado
       if (SERVICOS[id] && (base.local !== 'oficina' || base.flags.rotaBoteco || base.flags.rotaOficina)) return estado
       const novo = { ...base, saldo: ajustarSaldo(base.saldo, { [item.moeda]: item.preco }, -1) }
       const campo = ITENS[id] ? 'itens' : 'flags'

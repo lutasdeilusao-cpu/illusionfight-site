@@ -22,6 +22,12 @@ export const ITENS = {
   sobretudo: { cidade: 'karnazar', moeda: 'fragmentos', preco: 10, equipamento: true },
 }
 
+export const LOJAS = {
+  paje: ['fermentador', 'mochila'],
+  guiche: ['engradado'],
+  porto: ['sobretudo'],
+}
+
 export const SERVICOS = {
   rotaBoteco: { moeda: 'material', preco: 1 },
   rotaOficina: { moeda: 'material', preco: 1 },
