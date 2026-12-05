@@ -27,6 +27,7 @@ import './Lendas.css'
 import './styles/kit.css'
 import './styles/jogo.css'
 import './styles/telas.css'
+import ComoJogar, { jaViu } from './components/ComoJogar'
 
 // Encontro aleatório: de vez em quando, numa escolha comum, alguém te pega de surpresa.
 // Chance por escolha, com folga mínima de cenas entre um e outro; o inimigo sai da faixa
@@ -84,6 +85,7 @@ export default function Game() {
   const [jogo, setJogo] = useState(null) // escolha com `jogo` (jogos/ do Lendas)
   const [luta, setLuta] = useState(null) // { escolha, tentativa, abertura, vs }
   const dificuldade = dificuldadeDe(save)
+  const [, setComoVisto] = useState(0) // fechou um "como jogar": redesenha e o jogo monta
   const [escolhaAberta, setEscolhaAberta] = useState(false)
   const [bonusEnergia, setBonusEnergia] = useState(0)
   const [avisoEncontro, setAvisoEncontro] = useState(null)
@@ -245,6 +247,11 @@ export default function Game() {
     }, autoVitoria ? 1100 : 1900)
     return () => clearTimeout(timer)
   }, [luta, autoVitoria, dificuldade]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // mecânicas do duelo que o jogador ainda não viu explicadas (entram antes da luta montar)
+  const fichaAtual = luta ? fichaDe(luta.escolha.luta, luta.encontro, luta.facil, luta.escolha.nivel, dificuldade) : null
+  const mecanicasNovas = !fichaAtual ? [] : ['duelo_poder', save.veia && 'duelo_barreira', fichaAtual.rajadas?.length && 'duelo_rajada', fichaAtual.acordes && 'duelo_acorde']
+    .filter(Boolean).filter(id => !jaViu(id))
 
   // Desafio sem caminho próprio pra quem perde (next_falha ausente ou igual ao
   // next_scene) é obrigatório: perdeu, recomeça do zero até vencer (Isaias,
@@ -443,7 +450,8 @@ export default function Game() {
           </div>
         </div>
       )}
-      {luta && dificuldade && !luta.vs && !luta.oferta && !autoVitoria && (
+      {luta && dificuldade && !luta.vs && !luta.oferta && !autoVitoria && mecanicasNovas.length > 0 && <ComoJogar ids={mecanicasNovas} onFechar={() => setComoVisto(v => v + 1)} />}
+      {luta && dificuldade && !luta.vs && !luta.oferta && !autoVitoria && mecanicasNovas.length === 0 && (
         <div className="ld-luta">
           <PistasLab key={`${luta.tentativa}-${luta.facil ? 'f' : 'n'}`} ficha={fichaDe(luta.escolha.luta, luta.encontro, luta.facil, luta.escolha.nivel, dificuldade)}
             vidaMaxima={PV_MAX} tutorial={luta.escolha.luta === TUTORIAL.id} podeBarreira={Boolean(save.veia)} energiaInicial={luta.encontro ? 0 : bonusEnergia} vidaInicial={luta.escolha.luta === TUTORIAL.id ? PV_MAX : bolsoDe(save).pv}
@@ -453,7 +461,8 @@ export default function Game() {
             }} onResultado={fimLuta} />
         </div>
       )}
-      {jogo && JOGOS[jogo.jogo?.tipo] && (() => { const Jogo = JOGOS[jogo.jogo.tipo]; return <Jogo key={refazer ? `r${refazer}` : 'j'} t={t} caso={jogo.jogo.id} onFim={fimJogo} /> })()}
+      {jogo && JOGOS[jogo.jogo?.tipo] && !jaViu(jogo.jogo.tipo) && <ComoJogar ids={jogo.jogo.tipo} onFechar={() => setComoVisto(v => v + 1)} />}
+      {jogo && JOGOS[jogo.jogo?.tipo] && jaViu(jogo.jogo.tipo) && (() => { const Jogo = JOGOS[jogo.jogo.tipo]; return <Jogo key={refazer ? `r${refazer}` : 'j'} t={t} caso={jogo.jogo.id} onFim={fimJogo} /> })()}
       <AnimatePresence>
         {perdeu && (() => {
           const n = deslizesDe(save) + 1

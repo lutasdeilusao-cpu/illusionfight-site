@@ -330,6 +330,7 @@ await tocar('[data-qa=nova-jornada]', 1200)
 await p.locator('#ld-nome').pressSequentially(NOMES[VEIA], { delay: 180 }).catch(() => {})
 await espera(900); await tocar('form button[type=submit]', 2500)
 
+let comoPrint = false
 let ultimaCena = '', parado = Date.now(), fim = false, ultimoAvanco = Date.now()
 const LIMITE = Date.now() + MAX_MIN * 60000
 while (!fim && Date.now() < LIMITE) {
@@ -340,6 +341,12 @@ while (!fim && Date.now() < LIMITE) {
   if (jogo) { await jogo(); parado = Date.now(); continue }
   if (await tem('.lp-menu')) { await duelo(); parado = Date.now(); continue }
   if (await tem('.lp-resultado')) { await espera(2000); await tocar('.lp-resultado .lp-primario, .lp-resultado button', 1500); continue }
+  // "como jogar" (1ª vez de cada jogo/mecânica): WK_PRINT_COMO=<arquivo> tira print do 1º; lê passo a passo
+  if (await tem('.ld-como')) {
+    if (process.env.WK_PRINT_COMO && !comoPrint) { comoPrint = true; await espera(800); await p.screenshot({ path: process.env.WK_PRINT_COMO }) }
+    nota('  como jogar: ' + ((await p.locator('.ld-como .ld-pausa__titulo').innerText().catch(() => '')) || ''))
+    await espera(1200); await tocar('.ld-como .ld-pausa__continuar', 600); continue
+  }
   // dificuldade da campanha (1ª luta): WK_DIF=facil|medio|dificil (padrão médio); WK_PRINT_DIF=<arquivo> tira print
   if (await tem('.ld-dificuldade')) {
     await espera(1500)

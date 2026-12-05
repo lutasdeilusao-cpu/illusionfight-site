@@ -1503,6 +1503,107 @@
         "medio_d": "The duel as designed. Wins pay 1.5×.",
         "dificil_d": "Faster notes, mistakes hurt more. Wins pay 2.5×.",
         "marca": "Difficulty: {{nome}}"
+      },
+      "como_jogar": {
+        "titulo": "How to play",
+        "proximo": "Next",
+        "comecar": "Let's go",
+        "pular": "Skip",
+        "pular_todas": "I know the game: skip all explanations",
+        "investigacao": {
+          "titulo": "Investigation",
+          "p1": "Drag the scene to look around. Objects that matter only glow when you get close: tap them to examine.",
+          "p2": "Cabinet, drawer, grate: tap to open. Sometimes a clue is hidden inside. Arrows with a name lead to another room.",
+          "p3": "Then, on the board, link two clues with the red string to test a deduction. A wrong link cools the case — think first."
+        },
+        "rastro": {
+          "titulo": "Follow the trail",
+          "p1": "Identical footprints leave every crossing: they only show where you can go. What decides is what was left on the ground near each exit.",
+          "p2": "Tap what was left on the ground to examine it and follow what matches the suspect. Footprints dry over time: dried out or wrong way, the trail cools.",
+          "p3": "At the end there's no marked door: tap the possible entrances until the right one lights up."
+        },
+        "diferencas": {
+          "titulo": "Someone messed with this",
+          "p1": "You see the room AFTER. Hold the button to peek at how it was BEFORE.",
+          "p2": "Tap where it changed. Tapping the wrong spot costs a chance."
+        },
+        "log": {
+          "titulo": "Read the log",
+          "p1": "Almost every log line is routine. Some are off: a credential that doesn't exist, an owner who was offline, a time out of order.",
+          "p2": "Mark only the off lines, then analyze. Marking an innocent line ruins the deduction."
+        },
+        "descosturar": {
+          "titulo": "Unstitch the page",
+          "p1": "You see the page as code. When it RUNS, you cross it panel by panel — and a guard or camera in the way catches you.",
+          "p2": "Before it runs, cut an element from one panel and paste it into another (or toss it in the margin). A card in the door's panel opens it.",
+          "p3": "Every cut leaves a trace. Trace full, the ICE finds you: use as few cuts as you can."
+        },
+        "rede": {
+          "titulo": "Network",
+          "p1": "Tap a tile to rotate its cable. Bring power from the core to the locked door along an unbroken path — connected tiles light up.",
+          "p2": "Every rotation leaves a trace. Go past the limit and the ICE arrives: think before you turn."
+        },
+        "fuga": {
+          "titulo": "Move without a trace",
+          "p1": "It's turn-based: you move one square (tap the next square or use the arrows) and the ICE moves one step on its patrol. Standing still counts too.",
+          "p2": "The ICE sees the squares in front of it, and walls block its view. Ending your turn in its sight = caught.",
+          "p3": "Reach the exit. Card K opens doors D — without it, a door is a wall."
+        },
+        "telhados": {
+          "titulo": "Rooftops",
+          "p1": "You run on your own. When the ring closes on the obstacle, that's the moment: water tank and gap = JUMP (tap the top, ↑). Clothesline = ROLL (tap the bottom, ↓).",
+          "p2": "Miss it or do nothing and you lose breath. Out of breath, the target gets away."
+        },
+        "golpe": {
+          "titulo": "Read the strike",
+          "p1": "Your opponent shows a pose for an instant. Shoulder dropping = punch (HIGH block). Hips turning = kick (LOW block).",
+          "p2": "Body moving with the foot planted is a feint: WAIT and counter. Every round you get less time to decide."
+        },
+        "aguentar": {
+          "titulo": "Take it",
+          "p1": "The bag swings back at you on the beat. HOLD the button (or Space) to raise your guard right at the impact.",
+          "p2": "Holding costs breath: let go between hits to recover. Out of breath, your guard drops on its own."
+        },
+        "rolo": {
+          "titulo": "The Hustle",
+          "p1": "Each stall has its own trades: what it wants and what it gives. Buy cheap here, trade high there.",
+          "p2": "Each trade costs an hour of the night and a stall won't repeat a deal. Dawn comes without what the story needs, you lose the hustle."
+        },
+        "labia": {
+          "titulo": "Smooth talk",
+          "p1": "Read the person's face (suspicious, calm, laughing, angry) and pick the TONE of your next line before time runs out.",
+          "p2": "Everyone has their own key: the right tone moves them up a step until they're convinced. Wrong or too slow, they get annoyed and patience drops.",
+          "p3": "Patience at zero = conversation burned. Notice what worked with them."
+        },
+        "sintonizar": {
+          "titulo": "Tune the echo",
+          "p1": "At each antenna, turn the dial (drag or ←/→) until the static becomes a voice: the wave on screen goes clean.",
+          "p2": "Hold the clean signal for a moment to lock the antenna. It draws on the map the line the voice comes from.",
+          "p3": "With the lines from every antenna, tap the map where they cross. Wrong spot costs an attempt."
+        },
+        "separar": {
+          "titulo": "Separate the voices",
+          "p1": "The voice arrives mixed with noise. Turn the two knobs (FREQUENCY and PHASE) until the cancelling wave matches the noise.",
+          "p2": "Hold the match for a moment to clear that noise. The signal has a timer: run out first and the voice is lost."
+        },
+        "duelo_poder": {
+          "titulo": "Power",
+          "p1": "Every hit fills the power bar at the bottom. When it's full, tap ACTIVATE POWER (or Space).",
+          "p2": "SURGE (U): for a while, every strike you land hits double. Hit notes in a row during the power to extend it."
+        },
+        "duelo_barreira": {
+          "titulo": "Barrier",
+          "p1": "Your power now has two options. BARRIER (I): for a while, every hit you take hurts half."
+        },
+        "duelo_rajada": {
+          "titulo": "Rival barrage",
+          "p1": "This rival has power too: the red bar at the top fills over time.",
+          "p2": "When RIVAL BARRAGE shows up, a fast run of defenses is coming. Block each one — any note that gets through hurts."
+        },
+        "duelo_acorde": {
+          "titulo": "Notes together",
+          "p1": "When two (or three) notes arrive together, press their keys at the same time. Any extra key outside that costs a little health."
+        }
       }
     }
   }
