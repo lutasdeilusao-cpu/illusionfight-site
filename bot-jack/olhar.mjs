@@ -13,6 +13,14 @@ await p.waitForURL(u=>!u.pathname.startsWith('/login'),{timeout:20000})
 await p.goto(BASE+'/games/jackdreambeer/preview'+(process.env.QS||'')); await p.waitForTimeout(5000)
 let n=0; const foto=async nome=>{await p.screenshot({path:OUT+(nome||('s'+(n++)))+'.png'}); }
 globalThis.p=p; globalThis.foto=foto
-const roteiro=process.argv[2]? (await import(process.argv[2])).default : async()=>{await foto('t0')}
+const roteiro = process.argv[2] ? (await import(process.argv[2])).default : async () => {
+  const encontro = p.locator('.jdb-luta-palco .jdb-encontro')
+  if (await encontro.isVisible()) {
+    console.log(await encontro.innerText())
+    await foto('batalha')
+  } else {
+    await foto('t0')
+  }
+}
 await roteiro(p,foto)
 await b.close()

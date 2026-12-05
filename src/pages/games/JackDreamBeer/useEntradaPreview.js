@@ -4,7 +4,7 @@ export default function useEntradaPreview(container) {
   useEffect(() => {
     let quadro
     let anterior = []
-    const botoes = () => [...(container.current?.querySelectorAll('button:not(:disabled), a[href], summary, [data-jdb-movimento]') ?? [])]
+    const botoes = () => [...(container.current?.querySelectorAll('button:not(:disabled), a[href], summary, select.jdb-luta-alvo, [data-jdb-movimento]') ?? [])]
       .filter(elemento => elemento.getClientRects().length > 0)
     const mover = passo => {
       const lista = botoes()
@@ -50,6 +50,9 @@ export default function useEntradaPreview(container) {
       if (atual[0] && !anterior[0]) {
         if (foco?.matches('[data-jdb-movimento], svg [role="button"]')) {
           foco.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
+        } else if (foco?.matches('select.jdb-luta-alvo')) {
+          foco.selectedIndex = (foco.selectedIndex + 1) % foco.options.length
+          foco.dispatchEvent(new Event('change', { bubbles: true }))
         } else if (container.current?.contains(foco)) foco.click()
         else mover(1)
       }

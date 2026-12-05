@@ -1,7 +1,7 @@
 import { CONFRONTOS_MASMORRAS, MASMORRAS, TRECHOS_MASMORRAS } from './masmorras.js'
-import { CONFRONTOS_ALBUM, ROTAS_ALBUM, TRECHOS_ALBUM } from './album.js'
+import { ALBUM, CONFRONTOS_ALBUM, ROTAS_ALBUM, TRECHOS_ALBUM } from './album.js'
 import { NIVEL_MURO, NIVEL_PERSONAGEM_MAX, nivelDoBando, nivelMinimoDoDegrau } from './progressao.js'
-import { ESPOLIO_DO_RIVAL, ROTAS } from './world.js'
+import { CIDADES, ESPOLIO_DO_RIVAL, LOCAL_DA_TAREFA, ROTAS } from './world.js'
 import { atributosMembro, FAIXAS } from './bando.js'
 
 export { atributosMembro, efeitosDoClima, equipados, itemAtivo, melhoria } from './bando.js'
@@ -41,7 +41,7 @@ export const CONFRONTOS = {
     { rival: 'punguista', inicio: 32, vida: 10, dano: 2, escala: .86 },
     { rival: 'malandro', inicio: 50, vida: 11, dano: 2, escala: .9 },
     { rival: 'agiota', inicio: 67, vida: 12, dano: 2, escala: .95 },
-    { rival: 'carvao', inicio: 84, vida: 20, dano: 3, escala: 1 },
+    { rival: 'carvao', inicio: 84, vida: 48, dano: 10, escala: 1 },
   ],
   ferrovia: [
     { rival: 'morcegoVapor', inicio: 14, vida: 10, dano: 2, escala: .6 },
@@ -186,6 +186,31 @@ export const TRECHOS = {
 Object.assign(CONFRONTOS, CONFRONTOS_MASMORRAS, CONFRONTOS_ALBUM)
 Object.assign(TRECHOS, TRECHOS_MASMORRAS, TRECHOS_ALBUM)
 
+const bairroDaRota = rota => MASMORRAS[rota]?.bairro ?? ROTAS_ALBUM[rota]?.bairro ??
+  Object.keys(CIDADES).find(bairro => CIDADES[bairro].locais.includes(LOCAL_DA_TAREFA[rota]))
+
+function capangasDoAlbum(encontros, bairro) {
+  return [...new Map(encontros.filter(({ rival }) => {
+    if (!/^g\d+$/.test(rival)) return false
+    const ficha = ALBUM[rival.slice(1)]
+    return ficha?.bairro === bairro && ficha.cargo !== 'general'
+  }).map(ficha => [ficha.rival, ficha])).values()]
+}
+
+const todosOsEncontros = Object.values(CONFRONTOS).flat()
+const catalogoPorBairro = Object.fromEntries(Object.keys(CIDADES).map(bairro =>
+  [bairro, capangasDoAlbum(todosOsEncontros, bairro)]))
+const catalogoPorRota = Object.fromEntries(Object.entries(CONFRONTOS).map(([rota, encontros]) => {
+  const bairro = bairroDaRota(rota)
+  const locais = capangasDoAlbum(encontros, bairro)
+  return [rota, [...locais, ...catalogoPorBairro[bairro].filter(ficha => !locais.some(local => local.rival === ficha.rival))]]
+}))
+
+// Capangas fazem menos pressão por golpe e atacam na cadência lenta.
+const CAPANGA = { vida: .6, dano: .6, intervalo: 9 }
+const VIDA_POR_TAMANHO_DO_BANDO = [1, .78, .58]
+export const VERSAO_PERCURSO = 4
+
 export function trechoAtual(rota, distancia) {
   const trechos = TRECHOS[rota]
   const indice = trechos.findLastIndex(trecho => trecho.inicio <= distancia)
@@ -215,14 +240,18 @@ export const DEGRAU = { onibus: 0, becos: .8, feira: 1.5, cais: 2.5, porto: 3.5,
   escadaria: 8, mina: 9, portaAco: 10, geleira: 11, festa: 12, ilha: 12,
   ...Object.fromEntries(Object.entries({ ...MASMORRAS, ...ROTAS_ALBUM }).map(([id, m]) => [id, m.degrau])) }
 export const CURVA = { vida: .5, dano: .18, nivelVida: .42, nivelDano: .26 }
+// Carvão exige treino na entrada. Os perigos seguintes crescem sobre uma base já alta.
+const CURVA_CARVAO = { nivelVida: .18, nivelDano: .09 }
+
 export function encontroAtual(batalha) {
-  const base = CONFRONTOS[batalha.rota][batalha.etapa]
+  const base = CONFRONTOS[batalha.rota]?.[batalha.etapa]
   if (!base) return base
   const k = (batalha.nivel ?? 1) - 1
   const d = DEGRAU[batalha.rota] ?? 0
   if (!k && !d) return base
-  const vida = base.vida * (1 + CURVA.vida * d) * (1 + CURVA.nivelVida * k)
-  const dano = base.dano * (1 + CURVA.dano * d) * (1 + CURVA.nivelDano * k)
+  const { nivelVida, nivelDano } = base.rival === 'carvao' ? CURVA_CARVAO : CURVA
+  const vida = base.vida * (1 + CURVA.vida * d) * (1 + nivelVida * k)
+  const dano = base.dano * (1 + CURVA.dano * d) * (1 + nivelDano * k)
   return { ...base, vida: Math.round(vida), dano: Math.round(dano) }
 }
 
@@ -261,29 +290,82 @@ export function criarBatalhaDeBando(estado, rota, { anterior, nivel = anterior?.
   const party = estado.bando?.party ?? ['jack']
   const combatentes = party.map((id, i) => {
     const atributos = atributosMembro(estado, id)
-    const legado = id === 'jack' ? anterior : null
-    const vida = legado?.vida ?? atributos.vida
+    const salvo = anterior?.combatentes?.find(membro => membro.id === id)
+      ?? (id === 'jack' ? anterior : null)
+    const vida = salvo?.vida ?? atributos.vida
     return {
-      ...atributos, id, faixa: FAIXAS[i], vida, vidaMax: legado?.vidaMax ?? atributos.vida,
-      ataque: legado?.ataque ?? atributos.ataque, defesa: legado?.defesa ?? atributos.defesa,
-      cura: legado?.cura ?? atributos.cura, frio: legado?.frio ?? atributos.frio,
-      emboscada: legado?.emboscada ?? atributos.emboscada,
-      carga: legado?.carga ?? 0, cargaMax: legado?.cargaMax ?? atributos.cargaMax,
-      proximoTurno: INTERVALO[atributos.velocidade], golpes: 0, ko: vida <= 0,
+      ...atributos, ...Object.fromEntries(Object.keys(atributos)
+        .filter(campo => salvo?.[campo] != null).map(campo => [campo, salvo[campo]])),
+      id, faixa: FAIXAS[i], vida, vidaMax: salvo?.vidaMax ?? atributos.vida,
+      carga: salvo?.carga ?? 0, proximoTurno: salvo?.proximoTurno ?? INTERVALO[atributos.velocidade],
+      golpes: salvo?.golpes ?? 0, ko: vida <= 0, alvo: null,
     }
   })
   const distancia = anterior?.distancia ?? 0
   const etapa = anterior?.etapa ?? CONFRONTOS[rota].filter(encontro => encontro.inicio < distancia).length
-  return projetarJack({
-    rota, percurso: true, versaoPercurso: 3, nivel,
+  const batalha = projetarJack({
+    rota, percurso: true, versaoPercurso: VERSAO_PERCURSO, nivel,
     distancia, etapa, passo: anterior?.passo ?? 0, espolio: anterior?.espolio ?? {},
     origem: anterior?.origem ?? estado.tela, proximo: anterior?.proximo ?? estado.segundos + 1,
     duracao: anterior?.duracao ?? ROTAS[rota].duracao,
     ultimo: migrarUltimo(anterior?.ultimo, rota, etapa), combatentes,
-    vidaRival: anterior?.vidaRival ?? null, proximoRival: INTERVALO.media,
-    goles: anterior?.goles ?? 0, esperaCombo: 0, dadosViciados: false, rivais: anterior?.rivais ?? {},
-    comando: anterior?.especial ? { tipo: 'especial', id: 'jack' } : null,
+    inimigos: [], vidaRival: null, proximoRival: anterior?.proximoRival ?? INTERVALO.media,
+    goles: anterior?.goles ?? 0, esperaCombo: anterior?.esperaCombo ?? 0,
+    dadosViciados: anterior?.dadosViciados ?? false, rivais: anterior?.rivais ?? {},
+    comando: anterior?.comando ?? (anterior?.especial ? { tipo: 'especial', id: 'jack' } : null),
   })
+  const encontro = encontroAtual(batalha)
+  return anterior?.vidaRival > 0 && encontro ? iniciarEncontro(batalha, encontro, anterior.vidaRival) : batalha
+}
+
+function iniciarEncontro(batalha, encontro, vidaAnterior = encontro.vida) {
+  const vivos = batalha.combatentes.filter(membro => !membro.ko)
+  if (!vivos.length) return batalha
+  const { rota, etapa } = batalha
+  const chefe = etapa === CONFRONTOS[rota].length - 1
+  const principal = chefe ? vivos.reduce((forte, membro) => membro.ataque > forte.ataque ||
+    (membro.ataque === forte.ataque && membro.defesa > forte.defesa) ? membro : forte) : vivos[etapa % vivos.length]
+  const catalogo = catalogoPorRota[rota].filter(ficha => ficha.rival !== encontro.rival)
+  const vidaPrincipal = Math.round(encontro.vida * VIDA_POR_TAMANHO_DO_BANDO[vivos.length - 1])
+  const inimigos = [principal, ...vivos.filter(membro => membro !== principal)].map((membro, i) => {
+    const capanga = i > 0
+    const ficha = capanga ? catalogo[(etapa + i - 1) % catalogo.length] : encontro
+    const vidaMax = Math.max(1, Math.round(vidaPrincipal * (capanga ? CAPANGA.vida : 1)))
+    return {
+      id: `${etapa}:${i}`, rival: ficha.rival, escala: ficha.escala, alvo: membro.id, faixa: membro.faixa,
+      vida: capanga ? vidaMax : Math.min(vidaMax, vidaAnterior), vidaMax,
+      dano: capanga ? Math.max(1, Math.round(encontro.dano * CAPANGA.dano)) : encontro.dano,
+      intervalo: capanga ? CAPANGA.intervalo : INTERVALO.media,
+      proximoTurno: batalha.proximoRival + (capanga ? CAPANGA.intervalo - INTERVALO.media : 0),
+    }
+  })
+  return aplicarAlvos({ ...batalha, inimigos })
+}
+
+function aplicarAlvos(batalha) {
+  const vivos = batalha.combatentes.filter(membro => !membro.ko)
+  const disponiveis = new Map(vivos.map(membro => [membro.id, membro]))
+  const cargaPorAlvo = Object.fromEntries(vivos.map(membro => [membro.id,
+    batalha.inimigos.filter(inimigo => inimigo.vida > 0 && inimigo.alvo === membro.id).length]))
+  const inimigos = batalha.inimigos.map(inimigo => {
+    if (!inimigo.vida) return inimigo
+    if (!vivos.length) return { ...inimigo, alvo: null }
+    const alvo = disponiveis.get(inimigo.alvo)
+    if (alvo) return inimigo.faixa === alvo.faixa ? inimigo : { ...inimigo, faixa: alvo.faixa }
+    const substituto = vivos.reduce((melhor, membro) =>
+      cargaPorAlvo[membro.id] < cargaPorAlvo[melhor.id] ? membro : melhor)
+    cargaPorAlvo[substituto.id]++
+    return { ...inimigo, alvo: substituto.id, faixa: substituto.faixa }
+  })
+  const ativos = inimigos.filter(inimigo => inimigo.vida > 0)
+  const combatentes = batalha.combatentes.map(membro => {
+    const alvo = membro.ko ? null : (ativos.find(inimigo => inimigo.id === membro.alvo && inimigo.alvo === membro.id)
+      ?? ativos.find(inimigo => inimigo.alvo === membro.id)
+      ?? ativos.find(inimigo => inimigo.id === membro.alvo) ?? ativos[0])?.id ?? null
+    return alvo === membro.alvo ? membro : { ...membro, alvo }
+  })
+  return { ...batalha, inimigos, combatentes,
+    vidaRival: ativos[0]?.vida ?? null }
 }
 
 export const novaBatalha = (estado, rota, anterior) => criarBatalhaDeBando(estado, rota, { anterior })
@@ -291,13 +373,14 @@ export const novaBatalha = (estado, rota, anterior) => criarBatalhaDeBando(estad
 function evento(dados) {
   return {
     atacante: null, alvo: null, dano: 0, recebeu: 0, alvoJack: null,
-    especial: false, combo: false, gole: null, derrotado: false, critico: false,
+    especial: false, combo: false, gole: null, derrotado: false, critico: false, golpes: [],
     ...dados,
   }
 }
 
 function migrarUltimo(ultimo, rota, etapa) {
-  if (!ultimo) return null
+  if (!ultimo || Array.isArray(ultimo.golpes)) return ultimo ?? null
+  if (ultimo.atacante || ultimo.alvoJack || ultimo.gole?.id) return evento(ultimo)
   const rival = CONFRONTOS[rota][etapa - Number(Boolean(ultimo.derrotado))]?.rival ?? null
   return evento({
     ...ultimo,
@@ -317,7 +400,7 @@ export function ordenarCombatentes(batalha, party) {
   const porId = new Map(batalha.combatentes.map(membro => [membro.id, membro]))
   const ativos = party.filter(id => porId.has(id))
   const combatentes = ativos.map((id, i) => ({ ...porId.get(id), faixa: FAIXAS[i] }))
-  return { ...batalha, combatentes }
+  return aplicarAlvos({ ...batalha, combatentes })
 }
 
 const especialPronto = membro => !membro.ko && membro.carga >= membro.cargaMax
@@ -374,53 +457,72 @@ function golpe(membro, especial, dadosViciados) {
 }
 
 function lutar(batalha, base, encontro, { vivos, prontos, antecipado, esperando, combo }) {
-  // Em caso de empate, quem está na frente age primeiro. O rival responde depois dos aliados no mesmo instante.
-  const daVez = vivos.reduce((primeiro, membro) => membro.proximoTurno < primeiro.proximoTurno ? membro : primeiro)
-  const instante = Math.min(daVez.proximoTurno, batalha.proximoRival)
-  const atacantes = combo ? prontos : antecipado ? [antecipado] : daVez.proximoTurno === instante ? [daVez] : []
-  const especial = combo || !!antecipado || (!esperando && atacantes.some(especialPronto))
-
-  let dano = 0
-  let critico = false
+  const inimigos = batalha.inimigos.map(inimigo => ({ ...inimigo }))
+  const combatentes = batalha.combatentes.map(membro => ({ ...membro }))
+  const instante = Math.min(...vivos.map(membro => membro.proximoTurno),
+    ...inimigos.filter(inimigo => inimigo.vida > 0).map(inimigo => inimigo.proximoTurno))
+  const atacantes = combo ? prontos : antecipado ? [antecipado] : vivos.filter(membro => membro.proximoTurno === instante)
+  const golpes = []
   let dadosViciados = batalha.dadosViciados
-  const atualizados = new Map()
-  for (const membro of atacantes) {
+
+  // Os aliados batem antes dos rivais que agem no mesmo instante. A ajuda chega no próximo turno.
+  for (const atacante of atacantes) {
+    const alvo = inimigos.find(inimigo => inimigo.vida && inimigo.id === atacante.alvo)
+      ?? inimigos.find(inimigo => inimigo.vida)
+    if (!alvo) break
+    const membro = combatentes.find(aliado => aliado.id === atacante.id)
+    const especial = combo || !!antecipado || (!esperando && especialPronto(membro))
     const acerto = golpe(membro, especial, dadosViciados)
-    dano += acerto.dano
-    critico ||= acerto.critico
+    const dano = combo ? Math.round(acerto.dano * 1.5) : acerto.dano
+    alvo.vida = Math.max(0, alvo.vida - dano)
     dadosViciados = acerto.dadosViciados
-    atualizados.set(membro.id, { carga: acerto.carga, golpes: acerto.golpes,
+    Object.assign(membro, { alvo: alvo.id, carga: acerto.carga, golpes: acerto.golpes,
       proximoTurno: instante + INTERVALO[membro.velocidade] })
-  }
-  if (combo) dano = Math.round(dano * 1.5)
-
-  const vidaRival = Math.max(0, batalha.vidaRival - dano)
-  const alvoJack = vivos[0]
-  const aliadoPendente = vivos.some(membro => !atualizados.has(membro.id) && membro.proximoTurno === instante)
-  const contraAtaque = vidaRival > 0 && batalha.proximoRival === instante && !aliadoPendente
-  const frio = alvoJack.frio && batalha.passo % 5 === 4 ? 1 : 0
-  const recebeu = (contraAtaque ? Math.max(1, encontro.dano + Number(alvoJack.emboscada) - alvoJack.defesa) : 0) + frio
-  if (recebeu) {
-    const vida = Math.max(0, alvoJack.vida - recebeu)
-    atualizados.set(alvoJack.id, { ...atualizados.get(alvoJack.id), vida, ko: vida === 0 })
+    golpes.push({ atacante: membro.id, alvo: alvo.id, lado: 'rival', faixa: alvo.faixa,
+      dano, especial, critico: acerto.critico, queda: alvo.vida === 0 })
   }
 
-  return projetarJack({
+  const atingirMembro = (membro, atacante, dano) => {
+    membro.vida = Math.max(0, membro.vida - dano)
+    membro.ko = membro.vida === 0
+    golpes.push({ atacante, alvo: membro.id, lado: 'bando', faixa: membro.faixa, dano })
+  }
+  for (const inimigo of inimigos) {
+    if (antecipado || combo || !inimigo.vida || inimigo.proximoTurno !== instante) continue
+    const alvo = combatentes.find(membro => membro.id === inimigo.alvo)
+    inimigo.proximoTurno += inimigo.intervalo
+    if (!alvo.ko) atingirMembro(alvo, inimigo.id, Math.max(1, inimigo.dano + Number(alvo.emboscada) - alvo.defesa))
+  }
+  if (batalha.passo % 5 === 4) {
+    for (const membro of combatentes) {
+      if (membro.frio && !membro.ko) atingirMembro(membro, null, 1)
+    }
+  }
+
+  const derrotado = inimigos.every(inimigo => !inimigo.vida)
+  const ataques = golpes.filter(acerto => acerto.lado === 'rival')
+  const feridas = golpes.filter(acerto => acerto.lado === 'bando')
+  const primeiro = ataques[0] ?? feridas[0]
+  const espolio = derrotado ? soltarEspolio(batalha, encontro) : batalha.espolio
+  const item = ESPOLIO_DO_RIVAL[encontro.rival]
+  return projetarJack(aplicarAlvos({
     ...base,
-    combatentes: batalha.combatentes.map(membro => atualizados.has(membro.id) ? { ...membro, ...atualizados.get(membro.id) } : membro),
-    vidaRival: vidaRival || null, etapa: batalha.etapa + Number(!vidaRival),
-    proximoRival: contraAtaque || !vidaRival ? instante + INTERVALO.media : batalha.proximoRival,
+    combatentes, inimigos, etapa: batalha.etapa + Number(derrotado),
+    proximoRival: derrotado ? instante + INTERVALO.media : batalha.proximoRival,
     esperaCombo: esperando ? base.esperaCombo : 0,
     dadosViciados,
-    ultimo: evento({ atacante: atacantes[0]?.id ?? (contraAtaque ? encontro.rival : null),
-      alvo: dano ? encontro.rival : (recebeu ? alvoJack.id : null),
-      dano, recebeu, alvoJack: recebeu ? alvoJack.id : null, especial, combo,
-      derrotado: !vidaRival, critico, ...(combo ? { participantes: atacantes.map(membro => membro.id) } : {}),
+    ultimo: evento({ atacante: primeiro?.atacante ?? null, alvo: primeiro?.alvo ?? null, golpes,
+      dano: ataques.reduce((total, acerto) => total + acerto.dano, 0),
+      recebeu: feridas.reduce((total, acerto) => total + acerto.dano, 0),
+      alvoJack: feridas[0]?.alvo ?? null, especial: ataques.some(acerto => acerto.especial),
+      critico: ataques.some(acerto => acerto.critico), combo, derrotado,
+      ...(espolio !== batalha.espolio ? { espolio: item } : {}),
+      ...(combo ? { participantes: ataques.map(acerto => acerto.atacante) } : {}),
     }),
-    espolio: vidaRival ? batalha.espolio : soltarEspolio(batalha, encontro),
-    rivais: !vidaRival && ROTAS_ALBUM[batalha.rota] && /^g\d+$/.test(encontro.rival)
+    espolio,
+    rivais: derrotado && ROTAS_ALBUM[batalha.rota] && /^g\d+$/.test(encontro.rival)
       ? { ...batalha.rivais, [encontro.rival.slice(1)]: true } : batalha.rivais,
-  })
+  }))
 }
 
 // O passo também conta quando é gasto em um gole. Comando manual é opcional;
@@ -448,9 +550,9 @@ export function passoCombate(batalha, { cerveja = 0, comando = batalha.comando }
   if (lutando) return lutar(batalha, base, confronto, { vivos, prontos, antecipado, esperando, combo })
   const distancia = Math.min(100, batalha.distancia + 100 / batalha.duracao)
   if (confronto && distancia >= confronto.inicio) {
-    return { ...base, distancia: confronto.inicio, vidaRival: confronto.vida }
+    return iniciarEncontro({ ...base, distancia: confronto.inicio }, confronto)
   }
-  return { ...base, distancia }
+  return { ...base, distancia, inimigos: [] }
 }
 
 export const atravessar = batalha => passoCombate(batalha)

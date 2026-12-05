@@ -127,6 +127,8 @@ html:has(.jdb-preview[data-com-doca="true"]) {
 /* lugares: medalhões com ícone desenhado */
 .jdb-lugar {
   position: absolute;
+  left: var(--jdb-lugar-x);
+  top: var(--jdb-lugar-y);
   z-index: 3;
   display: grid;
   place-items: center;
@@ -375,7 +377,7 @@ html:has(.jdb-preview[data-com-doca="true"]) {
   background: #070b16e6; border: 1px solid #59e6ff66; border-radius: 2px;
   opacity: 0; pointer-events: none; transition: opacity .15s;
 }
-.jdb-lugar:is(:hover, :focus-visible) .jdb-lugar-nome, .jdb-lugar[data-destaque="true"] .jdb-lugar-nome { opacity: 1; }
+.jdb-lugar:is(:hover, :focus-visible, [data-destaque="true"], [data-escolhido="true"]) .jdb-lugar-nome { opacity: 1; }
 .jdb-cena-filme {
   position: absolute; inset: 0; z-index: 5; pointer-events: none;
   background: url("./arte/fx-grao.webp"), radial-gradient(ellipse at 50% 45%, transparent 55%, #000a 100%);
@@ -423,6 +425,7 @@ html:has(.jdb-preview[data-com-doca="true"]) {
 .jdb-qa { width: auto; gap: .2rem; }
 .jdb-preview .jdb-qa > button { min-height: 30px; padding: 0 .4rem; font-size: .8rem; border: 1px solid #ff4fd8; border-image: none; background: #120a1c; color: #ff9be8; border-radius: 3px; }
 .jdb-hud .jdb-medalha { width: 34px; height: 34px; }
+.jdb-preview .jdb-janela-mini:focus-visible { outline: 2px solid var(--if-cyan); outline-offset: 0; }
 .jdb-cena {
   --altura-palco: calc(100dvh - 14.5rem - var(--altura-doca) - env(safe-area-inset-top));
   max-height: var(--altura-palco);
@@ -671,4 +674,3 @@ html:has(.jdb-preview[data-com-doca="true"]) {
 .jdb-preview button.jdb-lugar[data-travado="true"] img { filter: grayscale(1) brightness(.65); }
 .jdb-preview .jdb-motivo { color: var(--ambar); overflow-wrap: anywhere; }
 .jdb-pasta summary { cursor: pointer; user-select: none; }
-.jdb-preview .jdb-luta-alvo-atual { margin: 0; color: var(--if-cyan); font-size: .9rem; }

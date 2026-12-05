@@ -16,7 +16,7 @@ function mascaraDeLuz(pontos) {
 }
 
 // Cidade em tela cheia: a arte é o mapa; os lugares são medalhões desenhados por cima.
-export default function Cena({ estado, noite, nomeLocal, t, selecionar, visitar, aoEscolher, reduzido, destaque, rodando }) {
+export default function Cena({ estado, noite, nomeLocal, t, selecionar, visitar, aoEscolher, escolhido, reduzido, destaque, rodando }) {
   const [trajeto, setTrajeto] = useState(null)
   const { cidade, local } = estado
   const mundo = CIDADES[cidade]
@@ -30,10 +30,9 @@ export default function Cena({ estado, noite, nomeLocal, t, selecionar, visitar,
   const mascara = mascaraDeLuz(acesos)
 
   const andar = id => {
-    if (trajeto) return
     aoEscolher(id)
     if (!podeIr(id)) return
-    if (id === local) { visitar(); return }
+    if (id === local) { setTrajeto(null); visitar(); return }
     if (reduzido) { selecionar(id); return }
     setTrajeto({ id, de: [x, y], para: pontoDoLocal(cidade, id) })
   }
@@ -72,9 +71,9 @@ export default function Cena({ estado, noite, nomeLocal, t, selecionar, visitar,
         const [px, py] = pontoDoLocal(cidade, id)
         const progresso = rodando[id]
         return (
-          <button key={id} type="button" className="jdb-lugar" style={{ left: `${px}%`, top: `${py}%` }}
+          <button key={id} type="button" className="jdb-lugar" style={{ '--jdb-lugar-x': `${px}%`, '--jdb-lugar-y': `${py}%` }}
             aria-label={nomeLocal(id)} aria-current={local === id ? 'location' : undefined}
-            data-destaque={destaque === id} data-travado={travado} onClick={() => andar(id)}>
+            data-destaque={destaque === id} data-travado={travado} data-escolhido={escolhido === id} onClick={() => andar(id)}>
             <img src={arteJack(`lugar-${id}`) ?? arteJack('nav-mapa')} alt="" draggable="false" />
             <span className="jdb-lugar-nome">{nomeLocal(id)}</span>
             {progresso != null && (

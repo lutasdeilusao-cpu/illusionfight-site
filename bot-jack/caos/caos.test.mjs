@@ -5,10 +5,11 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { lerConfig } from './config.mjs'
 import { assinatura, criarRegistro, criarSorteio } from './registro.mjs'
-import { verificarEstado, verificarSave, verificarSpam } from './oraculos.mjs'
+import { ignorarFalhaDeRede, verificarEstado, verificarSave, verificarSpam } from './oraculos.mjs'
 import { novaPartida } from '../../src/pages/games/JackDreamBeer/engine.js'
 import { ITENS } from '../../src/pages/games/JackDreamBeer/world.js'
 import { t } from './campanha.mjs'
+import { TABELA_SAVES } from '../../src/pages/games/JackDreamBeer/tempoServidor.js'
 
 test('a semente determina a sequência e os pesos excluem peso zero', () => {
   const serie = semente => {
@@ -98,4 +99,18 @@ test('oráculos distinguem corrupção de estado, perda de save e duplicação d
   verificarSpam(base, apos, alvo, t, falhar)
   verificarSpam(base, { ...apos, saldo: { ...apos.saldo, [moeda]: preco } }, alvo, t, falhar)
   assert.deepEqual(achados, ['saldo-invalido', 'save-regrediu', 'save-regrediu', 'spam-transacao'])
+})
+
+
+test('descarta GET e analytics abortados e reporta escrita de save abortada mesmo ao navegar', () => {
+  const rest = 'https://teste.supabase.co/rest/v1/'
+  const falha = { erro: 'net::ERR_ABORTED', tipo: 'fetch', metodo: 'GET', trocandoDocumento: false }
+  for (const tabela of ['profiles', 'dix_wallet', 'perfil_eventos', 'user_achievements', TABELA_SAVES]) {
+    assert.equal(ignorarFalhaDeRede({ ...falha, url: rest + tabela }), true)
+  }
+  assert.equal(ignorarFalhaDeRede({ ...falha, url: 'https://region1.google-analytics.com/g/collect', metodo: 'POST' }), true)
+  assert.equal(ignorarFalhaDeRede({ ...falha, url: rest + 'profiles', erro: 'net::ERR_CONNECTION_RESET' }), false)
+  for (const metodo of ['PATCH', 'POST']) {
+    assert.equal(ignorarFalhaDeRede({ ...falha, url: rest + TABELA_SAVES, metodo, trocandoDocumento: true }), false)
+  }
 })
