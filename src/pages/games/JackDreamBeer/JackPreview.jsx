@@ -9,10 +9,11 @@ import {
   destinoLiberado, eNoite, interacaoLocal, PRIMEIRA_CERVEJA,
   proximoHorario, rotaLiberada, tarefaAtual, taxaDeProducao, VELOCIDADES,
 } from './engine'
-import { CIDADES, IDS_CIDADES, ITENS, LOCAIS_DAS_ROTAS, ROTAS, SERVICOS } from './world'
+import { CIDADES, IDS_CIDADES, LOJAS, LOCAIS_DAS_ROTAS, ROTAS, SERVICOS } from './world'
 import { linguagem } from './text'
 import { Batalha, ResultadoBatalha, TipoExpedicao } from './Batalha'
 import Bolsa from './Bolsa'
+import Loja from './Loja'
 import Diario from './Diario'
 import { CONFRONTOS, trechoAtual } from './combate'
 import MapaSvg from './MapaSvg'
@@ -23,7 +24,6 @@ import { carregarPreferencias, guardarPreferencias, Introducao, OpcoesJack } fro
 import './JackPreview.css'
 
 const TELAS = ['mapa', 'viagem', 'atividades', 'bolsa', 'diario', 'menu']
-const LOJAS = { paje: ['fermentador', 'mochila'], guiche: ['engradado'], porto: ['sobretudo'] }
 
 function IconeRecurso({ moeda }) {
   const imagem = arteJack(`icone-${moeda}`)
@@ -114,7 +114,7 @@ export default function JackPreview() {
     } else if (tela === 'batalha') {
       container.current?.querySelector('.jdb-luta-recuar')?.focus({ preventScroll: true })
     } else if (tela === 'mapa') {
-      container.current?.querySelector(dentro ? '.jdb-interacao button:not(:disabled)' : '.jdb-rua')
+      container.current?.querySelector(dentro ? ':is(.jdb-interacao, .jdb-loja) button:not(:disabled)' : '.jdb-rua')
         ?.focus({ preventScroll: true })
     }
   }, [dentro, opcoes, tela])
@@ -165,8 +165,8 @@ export default function JackPreview() {
   }
 
   function mostrarCompra(id) {
-    const item = ITENS[id] ?? SERVICOS[id]
-    const adquirido = !!estado.itens[id] || !!estado.flags[id]
+    const item = SERVICOS[id]
+    const adquirido = !!estado.flags[id]
     const bloqueado = adquirido || saldo[item.moeda] < item.preco
     return (
       <article className="jdb-preview-linha" key={id}>
@@ -240,13 +240,13 @@ export default function JackPreview() {
 
         {ativo && (
           <>
-            <div className="jdb-hud">
+            {!(tela === 'mapa' && dentro && LOJAS[local]) && <div className="jdb-hud">
               <span><IconeRecurso moeda="cerveja" />{t('cerveja')} <strong>{saldo.cerveja}</strong></span>
               {saldo.notas > 0 && <span><IconeRecurso moeda="notas" />{t('notas')} <strong>{saldo.notas}</strong></span>}
               {saldo.fragmentos > 0 && <span><IconeRecurso moeda="fragmentos" />{t('fragmentos')} <strong>{saldo.fragmentos}</strong></span>}
               <span>{t(noite ? 'noite' : 'dia')} · {duracao(proximoHorario(segundos))}</span>
               {acelerada && <OpcoesVelocidade velocidade={velocidade} t={t} agir={agir} />}
-            </div>
+            </div>}
             {(estado.batalha || estado.resultado) && (
               <button type="button" className="jdb-luta-recuar" onClick={() => agir(estado.batalha ? 'acompanhar' : 'verResultado')}>
                 <img src={arteJack(estado.batalha ? 'nav-atividades' : 'nav-diario')} alt="" />
@@ -260,6 +260,15 @@ export default function JackPreview() {
         {tela === 'mapa' && (
           <section className="jdb-mundo">
             {dentro ? (
+              LOJAS[local] ? (
+                <>
+                  <Loja key={local} local={local} estado={estado} t={t}
+                    nomeLocal={nomeLocal} descricao={descricao} agir={agir} voltar={() => setDentro(false)} />
+                  {local === 'porto' && rotaLiberada(estado, 'porto') && (
+                    <div className="jdb-loja-rota jdb-preview-painel jdb-preview-conteudo">{mostrarRota('porto')}</div>
+                  )}
+                </>
+              ) : (
               <section className="jdb-interacao jdb-preview-painel jdb-preview-conteudo">
                 {interior && <img className="jdb-preview-interior" src={interior} alt="" />}
                 <div className="jdb-preview-retrato">
@@ -280,13 +289,11 @@ export default function JackPreview() {
                       : Object.keys(SERVICOS).map(mostrarCompra)}
                   </>
                 )}
-                {LOJAS[local] && estado.flags.bengala && (
-                  <><h3>{t('loja')}</h3>{LOJAS[local].map(mostrarCompra)}</>
-                )}
                 <div className="jdb-preview-acoes">
                   <button type="button" data-jdb-voltar onClick={() => setDentro(false)}>{t('voltarRua')}</button>
                 </div>
               </section>
+              )
             ) : (
               <>
                 <div className="jdb-cidade-titulo">
