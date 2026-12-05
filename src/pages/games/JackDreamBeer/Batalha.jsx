@@ -74,6 +74,8 @@ export function Batalha({ batalha, velocidade, t, agir }) {
               </div>
             ))}
             {ultimo?.dano > 0 && <span key={`dano-${passo}`} className="jdb-luta-dano" style={{ left: `${posicaoJack + 12}%` }} aria-hidden="true">−{ultimo.dano}</span>}
+            {ultimo?.gole > 0 && <span key={`gole-${passo}`} className="jdb-luta-dano jdb-luta-cura" style={{ left: `${posicaoJack}%` }} aria-hidden="true">+{ultimo.gole}</span>}
+            {ultimo?.especial && <span key={`esp-${passo}`} className="jdb-luta-especial" style={{ left: `${posicaoJack + 10}%` }} aria-hidden="true">✶</span>}
             {ultimo?.recebeu > 0 && <span key={`ferida-${passo}`} className="jdb-luta-dano" style={{ left: `${posicaoJack}%` }} aria-hidden="true">−{ultimo.recebeu}</span>}
           </>
         )}
@@ -88,6 +90,20 @@ export function Batalha({ batalha, velocidade, t, agir }) {
             </li>
           ))}
         </ol>
+      </div>
+      <div className="jdb-luta-golpes">
+        <button type="button" className="jdb-medalha jdb-medalha-g" data-jdb-atalho="x" aria-label={`${t('gole')} (Q / X)`}
+          disabled={(batalha.goles ?? 0) >= 3 || vida >= vidaMax} onClick={() => agir('gole')}>
+          <img src={arteJack('icone-garrafa') ?? arteJack('acao-curar')} alt="" />
+          <small>{3 - (batalha.goles ?? 0)}</small>
+        </button>
+        <div className="jdb-luta-carga" aria-label={t('especial')}>
+          {Array.from({ length: batalha.cargaMax ?? 4 }, (_, i) => <span key={i} data-cheio={i < (batalha.carga ?? 0)} />)}
+        </div>
+        <button type="button" className="jdb-medalha jdb-medalha-g" data-jdb-atalho="y" aria-label={`${t('especial')} (E / Y)`}
+          disabled={!lutando || (batalha.carga ?? 0) < (batalha.cargaMax ?? 4) || batalha.especial} onClick={() => agir('especial')}>
+          <img src={arteJack('acao-contra')} alt="" />
+        </button>
       </div>
       <div className="jdb-preview-acoes">
         <button type="button" className="jdb-luta-recuar" onClick={() => agir('tela', batalha.origem)}>

@@ -1,7 +1,7 @@
 # ILLUSIONFIGHT.COM — MAPA DO SITE E DO PROJETO
 
 > Referência do estado atual do projeto para navegação humana e contexto de IA.
-> `SITE_VERSION` **10.487.53**.
+> `SITE_VERSION` **10.487.54**.
 > Última atualização: 23/10/2026.
 > Este documento descreve só o que existe hoje. Histórico de mudanças não pertence aqui.
 > Regras de trabalho, arquivos proibidos e decisões arquiteturais: `AGENTS.md`.
@@ -427,10 +427,10 @@ Fonte única: `src/config/version.js`. Versão atual de cada módulo.
 
 | Constante | Módulo | Versão |
 |---|---|---:|
-| `SITE_VERSION` | Site global | **10.487.53** |
+| `SITE_VERSION` | Site global | **10.487.54** |
 | `PP_VERSION` | Pesadelo Particular | 2.3.2 |
 | `LDI_VERSION` | Lendas do LDI | **3.56.1** |
-| `JACK_PREVIEW_VERSION` | Jack Dream Beer (campanha nova) | 0.7.0 |
+| `JACK_PREVIEW_VERSION` | Jack Dream Beer (campanha nova) | 0.8.0 |
 | `JACK_VERSION` | Jack Dream Beer | 5.4.1 |
 | `GANGUES_VERSION` | LDI Gangues | **3.129.1** |
 | `TAMA_VERSION` | Tamagoshi LDI | 3.4.2 |

@@ -15,6 +15,13 @@ export default function useEntradaPreview(container) {
     const teclado = evento => {
       const focoDaPagina = document.activeElement === document.body || container.current?.contains(document.activeElement)
       if (!focoDaPagina || evento.altKey || evento.ctrlKey || evento.metaKey) return
+      const atalho = { q: 'x', e: 'y', p: 'y' }[evento.key.toLowerCase()]
+      if (atalho && !evento.target.matches('input, select')) {
+        container.current?.querySelector(`[data-jdb-atalho="${atalho}"]:not(:disabled)`)?.click()
+      }
+      if (/^[1-6]$/.test(evento.key) && !evento.target.matches('input, select')) {
+        container.current?.querySelectorAll('.jdb-doca button')[Number(evento.key) - 1]?.click()
+      }
       if (evento.key === 'Escape') {
         const voltar = container.current?.querySelector('[data-jdb-voltar]')
         if (voltar) {
@@ -31,7 +38,8 @@ export default function useEntradaPreview(container) {
       const pad = [...(navigator.getGamepads?.() ?? [])].find(Boolean)
       const direcoes = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']
       const atual = [pad?.buttons[0]?.pressed, ...direcoes.map((_, indice) => pad?.buttons[12 + indice]?.pressed),
-        pad?.buttons[1]?.pressed]
+        pad?.buttons[1]?.pressed, pad?.buttons[2]?.pressed, pad?.buttons[3]?.pressed,
+        pad?.buttons[4]?.pressed, pad?.buttons[5]?.pressed, pad?.buttons[9]?.pressed]
       const foco = document.activeElement
       direcoes.forEach((tecla, indice) => {
         if (!atual[indice + 1] || anterior[indice + 1]) return
@@ -45,6 +53,13 @@ export default function useEntradaPreview(container) {
         } else if (container.current?.contains(foco)) foco.click()
         else mover(1)
       }
+      const doca = [...(container.current?.querySelectorAll('.jdb-doca button') ?? [])]
+      const docaAtual = doca.findIndex(b => b.getAttribute('aria-pressed') === 'true')
+      if (atual[6] && !anterior[6]) container.current?.querySelector('[data-jdb-atalho="x"]:not(:disabled)')?.click()
+      if (atual[7] && !anterior[7]) container.current?.querySelector('[data-jdb-atalho="y"]:not(:disabled)')?.click()
+      if (atual[8] && !anterior[8] && doca.length) doca[(docaAtual - 1 + doca.length) % doca.length].click()
+      if (atual[9] && !anterior[9] && doca.length) doca[(docaAtual + 1) % doca.length].click()
+      if (atual[10] && !anterior[10]) doca.at(-1)?.click()
       if (atual[5] && !anterior[5]) {
         const voltar = container.current?.querySelector('[data-jdb-voltar]')
         if (voltar) voltar.click()

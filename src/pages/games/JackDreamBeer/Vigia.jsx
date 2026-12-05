@@ -1,0 +1,193 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { arteJack } from './arte'
+import { ROTAS } from './world'
+
+// "Vigia" é o modo de trabalho: janela mini sempre por cima (Picture-in-Picture),
+// avisos do navegador e contador no título da aba quando algo pede decisão.
+
+const ALERTAS = new Set(['interrompida', 'derrota', 'concluida', 'marco', 'vitoria'])
+
+export function usePip() {
+  const [janela, setJanela] = useState(null)
+  const suportado = typeof window !== 'undefined' && 'documentPictureInPicture' in window
+  const abrir = useCallback(async () => {
+    if (!suportado || janela) return
+    const pip = await window.documentPictureInPicture.requestWindow({ width: 300, height: 380 })
+    for (const folha of document.styleSheets) {
+      try {
+        const css = [...folha.cssRules].map(regra => regra.cssText).join('\n')
+        const estilo = pip.document.createElement('style')
+        estilo.textContent = css
+        pip.document.head.appendChild(estilo)
+      } catch {
+        if (folha.href) {
+          const link = pip.document.createElement('link')
+          link.rel = 'stylesheet'
+          link.href = folha.href
+          pip.document.head.appendChild(link)
+        }
+      }
+    }
+    pip.document.body.className = 'jdb-pip-corpo'
+    pip.addEventListener('pagehide', () => setJanela(null))
+    setJanela(pip)
+  }, [janela, suportado])
+  const fechar = useCallback(() => { janela?.close(); setJanela(null) }, [janela])
+  return { janela, abrir, fechar, suportado }
+}
+
+export function useAvisos(estado, t, ativo) {
+  const visto = useRef(null)
+  const [pendentes, setPendentes] = useState(0)
+  const [permitido, setPermitido] = useState(() => typeof Notification !== 'undefined' && Notification.permission === 'granted')
+  const ultimo = estado.eventos[0]
+  const chave = ultimo ? `${ultimo.tipo}-${ultimo.alvo}-${ultimo.segundos}-${ultimo.total ?? 1}` : ''
+
+  useEffect(() => {
+    if (!ativo) { visto.current = null; return }
+    if (visto.current === null) { visto.current = chave; return }
+    if (chave === visto.current) return
+    visto.current = chave
+    if (!ultimo || !ALERTAS.has(ultimo.tipo)) return
+    if (!document.hidden) return
+    setPendentes(n => n + 1)
+    if (permitido) {
+      try {
+        new Notification('Jack Dream Beer', {
+          body: `${t(ultimo.tipo)} · ${t(ultimo.alvo)}`,
+          icon: arteJack('retrato-jack'), tag: 'jdb', silent: true,
+        })
+      } catch { /* navegador sem suporte a aviso fora de service worker */ }
+    }
+  }, [chave, ativo, ultimo, permitido, t])
+
+  useEffect(() => {
+    const limpar = () => { if (!document.hidden) setPendentes(0) }
+    document.addEventListener('visibilitychange', limpar)
+    return () => document.removeEventListener('visibilitychange', limpar)
+  }, [])
+
+  useEffect(() => {
+    const base = 'Jack Dream Beer'
+    document.title = pendentes ? `(${pendentes}) ${base}` : base
+  }, [pendentes])
+
+  const pedir = async () => {
+    if (typeof Notification === 'undefined') return
+    setPermitido((await Notification.requestPermission()) === 'granted')
+  }
+  return { permitido, pedir, suportado: typeof Notification !== 'undefined' }
+}
+
+// Snapshot do que mudou enquanto a aba esteve escondida (ou o jogo fechado).
+export function useAusencia(estado, ativo) {
+  const [relatorio, setRelatorio] = useState(null)
+  const saida = useRef(null)
+  const inicial = useRef(false)
+  useEffect(() => {
+    if (ativo && !inicial.current && estado.ausencia) {
+      inicial.current = true
+      if (estado.ausencia.segundos >= 60) setRelatorio(estado.ausencia)
+    }
+    if (!ativo) inicial.current = false
+  }, [ativo, estado.ausencia])
+  const atual = useRef(estado)
+  atual.current = estado
+  useEffect(() => {
+    if (!ativo) return
+    const mudar = () => {
+      const e = atual.current
+      if (document.hidden) {
+        saida.current = { segundos: e.segundos, saldo: { ...e.saldo }, concluidas: { ...e.concluidas } }
+      } else if (saida.current) {
+        const antes = saida.current
+        saida.current = null
+        setTimeout(() => setRelatorio(comparar(antes, atual.current)), 400)
+      }
+    }
+    document.addEventListener('visibilitychange', mudar)
+    return () => document.removeEventListener('visibilitychange', mudar)
+  }, [ativo])
+  return [relatorio, () => setRelatorio(null)]
+}
+
+export function comparar(antes, depois) {
+  const segundos = depois.segundos - antes.segundos
+  if (segundos < 60) return null
+  const ganho = Object.fromEntries(Object.entries(depois.saldo)
+    .map(([id, v]) => [id, v - (antes.saldo[id] ?? 0)]).filter(([, v]) => v !== 0))
+  const rodadas = Object.fromEntries(Object.entries(depois.concluidas)
+    .map(([id, v]) => [id, v - (antes.concluidas[id] ?? 0)]).filter(([, v]) => v > 0))
+  const paradas = Object.entries(depois.rotas).filter(([, r]) => r.estado === 'interrompida').map(([id]) => id)
+  return { segundos, ganho, rodadas, paradas }
+}
+
+export function tempoLongo(s) {
+  const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60)
+  return h ? `${h}h${String(m).padStart(2, '0')}` : `${m} min`
+}
+
+export function Ausencia({ relatorio, t, fechar }) {
+  if (!relatorio) return null
+  const { segundos, ganho, rodadas, paradas } = relatorio
+  return (
+    <div className="jdb-ausencia" role="dialog" aria-labelledby="jdb-ausencia-t">
+      <div className="jdb-balao jdb-ausencia-caixa">
+        <img className="jdb-balao-retrato" src={arteJack('retrato-jack')} alt="" />
+        <h2 id="jdb-ausencia-t">{t('enquantoFora')} · {tempoLongo(segundos)}</h2>
+        <div className="jdb-ausencia-ganhos">
+          {Object.entries(ganho).map(([id, v]) => (
+            <span key={id} data-negativo={v < 0}><img src={arteJack(`icone-${id}`)} alt="" />{v > 0 ? '+' : ''}{v}</span>
+          ))}
+        </div>
+        {Object.keys(rodadas).length > 0 && (
+          <p>{Object.entries(rodadas).map(([id, n]) => `${t(id)} ×${n}`).join(' · ')}</p>
+        )}
+        {paradas.length > 0 && <p className="jdb-ausencia-parou">{t('parouSemInsumo')}: {paradas.map(id => t(id)).join(', ')}</p>}
+        <button type="button" className="jdb-preview-principal" autoFocus onClick={fechar}>{t('continuar')}</button>
+      </div>
+    </div>
+  )
+}
+
+export function MiniJack({ janela, estado, t, objetivo, nomeObjetivo, duracao, fechar }) {
+  if (!janela) return null
+  const { saldo, rotas, segundos, batalha } = estado
+  const ativas = Object.entries(rotas).filter(([, r]) => r.proximo != null || r.estado === 'interrompida')
+  const ultimo = estado.eventos[0]
+  return createPortal(
+    <div className="jdb-mini">
+      <div className="jdb-mini-hud">
+        {['cerveja', 'notas', 'fragmentos'].filter(id => id === 'cerveja' || saldo[id] > 0).map(id => (
+          <span key={id}><img src={arteJack(`icone-${id}`)} alt="" />{saldo[id]}</span>
+        ))}
+      </div>
+      {batalha && (
+        <div className="jdb-mini-rota" data-estado="batalha">
+          <img src={arteJack('acao-golpear')} alt="" />
+          <div><strong>{t(batalha.rota)}</strong><progress max={100} value={batalha.distancia} /></div>
+          <span>{batalha.vida}♥</span>
+        </div>
+      )}
+      {ativas.map(([id, r]) => {
+        const total = Math.max(1, r.proximo - (r.inicio ?? r.proximo - ROTAS[id].duracao))
+        return (
+          <div key={id} className="jdb-mini-rota" data-estado={r.estado}>
+            <img src={arteJack(r.estado === 'interrompida' ? 'acao-recuar' : r.auto ? 'nav-atividades' : 'nav-viagem')} alt="" />
+            <div>
+              <strong>{t(id)}</strong>
+              {r.proximo != null ? <progress max={total} value={total - (r.proximo - segundos)} /> : <small>{t('interrompida')}</small>}
+            </div>
+            {r.proximo != null && <span>{duracao(Math.max(0, r.proximo - segundos))}</span>}
+          </div>
+        )
+      })}
+      {!ativas.length && !batalha && <p className="jdb-mini-vazio">{t('miniParado')}</p>}
+      <p className="jdb-mini-objetivo"><img src={arteJack('nav-diario')} alt="" />{nomeObjetivo(objetivo, t)}</p>
+      {ultimo && <p className="jdb-mini-evento">{t(ultimo.tipo)} · {t(ultimo.alvo)}{ultimo.total > 1 ? ` ×${ultimo.total}` : ''}</p>}
+      <button type="button" className="jdb-preview-principal" onClick={() => { window.focus(); fechar() }}>{t('voltarJogo')}</button>
+    </div>,
+    janela.document.body,
+  )
+}

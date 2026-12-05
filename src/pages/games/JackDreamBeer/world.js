@@ -2,30 +2,41 @@ export const IDS_CIDADES = ['marelia', 'auranis', 'karnazar']
 
 export const CIDADES = {
   marelia: {
-    pontos: [[79, 278], [166, 166], [300, 274], [308, 148], [432, 146]],
+    pontos: [[16, 83], [82, 83], [72, 44], [21, 47], [40, 11]],
     locais: ['paje', 'onibus', 'boteco', 'oficina', 'estacao'],
   },
   auranis: {
-    pontos: [[112, 241], [254, 162], [457, 216]],
+    pontos: [[24, 77], [53, 42], [89, 14]],
     locais: ['cais', 'guiche', 'torre'],
   },
   karnazar: {
-    pontos: [[118, 251], [194, 91], [372, 247], [429, 102]],
+    pontos: [[17, 75], [22, 8], [82, 73], [80, 11]],
     locais: ['porto', 'observatorio', 'embarcadouro', 'ilha'],
   },
 }
 
+// espaco: onde o item fica no corpo (um por espaço). Sem espaco = melhoria permanente.
+export const ESPACOS = ['arma', 'cabeca', 'casaco', 'acessorio']
+
 export const ITENS = {
   fermentador: { cidade: 'marelia', moeda: 'cerveja', preco: 24 },
-  mochila: { cidade: 'marelia', moeda: 'cerveja', preco: 30, equipamento: true },
-  engradado: { cidade: 'auranis', moeda: 'notas', preco: 8, equipamento: true },
-  sobretudo: { cidade: 'karnazar', moeda: 'fragmentos', preco: 10, equipamento: true },
+  mochila: { cidade: 'marelia', moeda: 'cerveja', preco: 30, espaco: 'acessorio' },
+  patua: { cidade: 'marelia', moeda: 'cerveja', preco: 45, espaco: 'acessorio' },
+  socoIngles: { cidade: 'marelia', moeda: 'cerveja', preco: 60, espaco: 'arma' },
+  engradado: { cidade: 'auranis', moeda: 'notas', preco: 8 },
+  capa: { cidade: 'auranis', moeda: 'notas', preco: 10, espaco: 'casaco' },
+  fedora: { cidade: 'auranis', moeda: 'notas', preco: 12, espaco: 'cabeca' },
+  guardaChuva: { cidade: 'auranis', moeda: 'notas', preco: 16, espaco: 'arma' },
+  sobretudo: { cidade: 'karnazar', moeda: 'fragmentos', preco: 10, espaco: 'casaco' },
+  lanterna: { cidade: 'karnazar', moeda: 'fragmentos', preco: 12, espaco: 'acessorio' },
+  isqueiro: { cidade: 'karnazar', moeda: 'fragmentos', preco: 14, espaco: 'acessorio' },
 }
+for (const item of Object.values(ITENS)) item.equipamento = !!item.espaco
 
 export const LOJAS = {
-  paje: ['fermentador', 'mochila'],
-  guiche: ['engradado'],
-  porto: ['sobretudo'],
+  paje: ['fermentador', 'mochila', 'patua', 'socoIngles'],
+  guiche: ['engradado', 'capa', 'fedora', 'guardaChuva'],
+  porto: ['sobretudo', 'lanterna', 'isqueiro'],
 }
 
 export const SERVICOS = {
