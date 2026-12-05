@@ -14,7 +14,7 @@ import { linguagem } from './text'
 import { Batalha, ResultadoBatalha, TipoExpedicao } from './Batalha'
 import Bolsa from './Bolsa'
 import Diario from './Diario'
-import { CONFRONTOS } from './combate'
+import { CONFRONTOS, trechoAtual } from './combate'
 import MapaSvg from './MapaSvg'
 import { arteJack } from './arte'
 import useEntradaPreview from './useEntradaPreview'
@@ -76,8 +76,9 @@ export default function JackPreview() {
   const slotNormal = [1, 2, 3].find(id => registros[id]) ?? 1
   const slotEntrada = modoQA ? SLOT_ACELERADO : slotNormal
   const entradaDoJogo = tela === 'titulo'
-  const rotaAtual = estado.batalha?.rota ?? estado.resultado?.rota
-  const fundoBatalha = rotaAtual ? arteJack(`luta-${rotaAtual}`) : null
+  const rotaAtual = tela === 'batalha' ? estado.batalha : tela === 'resultado' ? estado.resultado : null
+  const distanciaFundo = rotaAtual?.desfecho === 'vitoria' ? 100 : rotaAtual?.distancia ?? 0
+  const fundoBatalha = rotaAtual ? arteJack(trechoAtual(rotaAtual.rota, distanciaFundo).arte) : null
   const fundo = entradaDoJogo ? arteJack('abertura') : fundoBatalha ?? arteJack(`${cidade}-${eNoite(segundos) ? 'noite' : 'dia'}`)
   const logo = arteJack('logo')
   const sessoes = TELAS.filter(id => id === 'mapa' || id === 'menu' ||
