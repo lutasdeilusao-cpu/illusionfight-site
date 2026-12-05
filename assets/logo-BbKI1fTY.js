@@ -1,2 +1,0 @@
-var e=`/assets/op-efeitos-BkvElR_0.webp`,t=`/assets/op-mudo-DiwZB2_O.webp`,n=e=>({en:`/assets/logo-en-BdOISPri.webp`,es:`/assets/logo-es-cELm6ZJ2.webp`})[String(e||``).slice(0,2)]||`/assets/logo-pt-CUYk71h5.webp`;export{t as n,e as r,n as t};
-//# sourceMappingURL=logo-BbKI1fTY.js.map
