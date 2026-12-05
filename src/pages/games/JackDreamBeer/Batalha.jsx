@@ -1,14 +1,7 @@
 import { arteJack } from './arte'
-import { CONFRONTOS, intencaoRival } from './combate'
+import { CONFRONTOS, encontroAtual } from './combate'
 import { ROTAS } from './world'
 import './Batalha.css'
-
-const ACOES = {
-  golpear: 'acao-golpear',
-  guardar: 'acao-guardar',
-  contraAtacar: 'acao-contra',
-  recuperar: 'acao-curar',
-}
 
 function FichaLuta({ nome, vida, maxima, lado }) {
   return (
@@ -19,58 +12,54 @@ function FichaLuta({ nome, vida, maxima, lado }) {
   )
 }
 
-export function Batalha({ batalha, t, agir }) {
-  const { rota, vida, vidaMax, vidaRival, turno, abertura, curas, ultimo } = batalha
-  const rival = CONFRONTOS[rota]
-  const intencao = intencaoRival(batalha)
-  const descricao = {
-    golpear: t('dicaGolpear'),
-    guardar: t('dicaGuardar'),
-    contraAtacar: t('dicaContraAtacar'),
-    recuperar: t('dicaRecuperar'),
-  }
-  const anunciar = [
-    ultimo?.dano ? `${t('causou')} ${ultimo.dano}` : '',
-    ultimo?.recebeu ? `${t('recebeu')} ${ultimo.recebeu}` : '',
-    ultimo?.curado ? `${t('restaurou')} ${ultimo.curado}` : '',
-  ].filter(Boolean).join(' · ')
+export function Batalha({ batalha, velocidade, t, agir }) {
+  const { rota, vida, vidaMax, vidaRival, passo, ultimo, distancia } = batalha
+  const encontro = encontroAtual(batalha)
+  const lutando = vidaRival != null
+  const golpeando = Boolean(ultimo?.dano)
+  const distanciaInteira = Math.floor(distancia)
+  const posicaoJack = 10 + distancia * 0.67
+  const posicaoRival = 23 + (encontro?.inicio ?? distancia) * 0.67
+  const rivalVisivel = encontro && (lutando || encontro.inicio - distancia <= 19)
+  const nomeEstado = lutando ? t('emCombate') : t('aCaminho')
+  const acaoJack = golpeando ? 'golpe' : lutando ? 'guarda' : 'passo'
   return (
     <section className="jdb-luta" aria-labelledby="jdb-luta-titulo">
       <header className="jdb-luta-topo">
         <h2 id="jdb-luta-titulo">{t(rota)}</h2>
-        <span>{t('turno')} {turno + 1}</span>
+        <span>{distanciaInteira}%</span>
       </header>
-      <figure className="jdb-luta-palco">
-        <img className="jdb-luta-cenario" src={arteJack(`luta-${rota}`) ?? arteJack('marelia-noite')} alt="" />
+      <figure className="jdb-luta-palco" style={{ '--jdb-passo-tempo': `${1000 / velocidade}ms` }}>
+        <img className="jdb-luta-cenario" src={arteJack(`luta-${rota}`)} alt=""
+          style={{ objectPosition: `${distancia}% 68%` }} />
         <div className="jdb-luta-fichas">
           <FichaLuta nome="Jack" vida={vida} maxima={vidaMax} lado="jack" />
-          <FichaLuta nome={t(rival.inimigo)} vida={vidaRival} maxima={rival.vida} lado="rival" />
+          {lutando && <FichaLuta nome={t(encontro.rival)} vida={vidaRival} maxima={encontro.vida} lado="rival" />}
         </div>
-        <img key={`jack-${turno}`} className="jdb-luta-personagem" data-lado="jack"
-          data-atacou={!!ultimo?.dano} src={arteJack(ultimo?.dano ? 'luta-jack-golpe' : 'luta-jack') ?? arteJack('jack-idle')} alt="" />
-        <img key={`rival-${turno}`} className="jdb-luta-personagem" data-lado="rival"
-          data-atacou={!!ultimo?.recebeu} src={arteJack(`luta-${rival.inimigo}`)} alt="" />
-        {ultimo?.dano > 0 && <span key={`dano-${turno}`} className="jdb-luta-dano" data-lado="rival" aria-hidden="true">−{ultimo.dano}</span>}
-        {ultimo?.recebeu > 0 && <span key={`ferida-${turno}`} className="jdb-luta-dano" data-lado="jack" aria-hidden="true">−{ultimo.recebeu}</span>}
+        <div className="jdb-percurso-jack" style={{ left: `${posicaoJack}%` }}>
+          <div key={golpeando ? passo : acaoJack} className="jdb-percurso-sprite" data-acao={acaoJack}
+            style={{ backgroundImage: `url("${arteJack('jack-percurso')}")` }} />
+        </div>
+        {rivalVisivel && (
+          <img key={encontro.rival} className="jdb-luta-personagem" data-lado="rival"
+            data-atacou={Boolean(ultimo?.recebeu)} style={{ left: `${posicaoRival}%` }}
+            src={arteJack(`luta-${encontro.rival}`)} alt="" />
+        )}
+        {ultimo?.dano > 0 && <span key={`dano-${passo}`} className="jdb-luta-dano" style={{ left: `${posicaoJack + 13}%` }} aria-hidden="true">−{ultimo.dano}</span>}
+        {ultimo?.recebeu > 0 && <span key={`ferida-${passo}`} className="jdb-luta-dano" style={{ left: `${posicaoJack}%` }} aria-hidden="true">−{ultimo.recebeu}</span>}
       </figure>
-      <div className="jdb-luta-intencao" role="status">
-        <strong>{t(intencao)}</strong>
-        <span>{t(`aviso-${intencao}`)}</span>
-        {anunciar && <small>{anunciar}</small>}
+      <div className="jdb-percurso-estado">
+        <progress max={100} value={distanciaInteira} aria-label={t('progressoPercurso')} />
+        <span><img src={arteJack(lutando ? 'acao-golpear' : 'nav-viagem')} alt="" />{nomeEstado}</span>
       </div>
-      <div className="jdb-luta-acoes">
-        {Object.entries(ACOES).map(([id, arte]) => (
-          <button type="button" key={id} disabled={(id === 'contraAtacar' && !abertura) ||
-            (id === 'recuperar' && (!curas || vida === vidaMax))}
-            className={(id === 'guardar' && intencao === 'investida') || (id === 'contraAtacar' && abertura)
-              ? 'jdb-preview-principal' : undefined}
-            aria-description={descricao[id]} title={descricao[id]} onClick={() => agir('combate', id)}>
-            <img src={arteJack(arte)} alt="" />
-            <strong>{t(id)}{id === 'recuperar' ? ` · ${curas}` : ''}</strong>
-          </button>
-        ))}
+      <div className="jdb-preview-acoes">
+        <button type="button" className="jdb-luta-recuar" onClick={() => agir('tela', batalha.origem)}>
+          <img src={arteJack('nav-mapa')} alt="" />{t('deixarRodando')}
+        </button>
+        <button type="button" className="jdb-luta-recuar" onClick={() => agir('retirada')}>
+          <img src={arteJack('acao-recuar')} alt="" />{t('recuar')}
+        </button>
       </div>
-      <button type="button" className="jdb-luta-recuar" onClick={() => agir('combate', 'retirada')}><img src={arteJack('acao-recuar')} alt="" />{t('recuar')}</button>
     </section>
   )
 }
@@ -90,6 +79,7 @@ export function ResultadoBatalha({ resultado, t, agir }) {
           ))}
         </div>
       )}
+      {!venceu && rota === 'ilha' && desfecho === 'derrota' && <p>{t('dicaCasaco')}</p>}
       <p>{t(venceu ? (rota === 'ilha' ? 'vitoriaIlha' : 'rotaDominada') : 'insumosDevolvidos')}</p>
       <button type="button" className="jdb-preview-principal" onClick={() => agir('resultado')}>
         {t(venceu && rota === 'ilha' ? 'fimDetalhes' : 'continuar')}

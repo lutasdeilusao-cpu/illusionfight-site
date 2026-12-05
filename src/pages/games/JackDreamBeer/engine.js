@@ -1,4 +1,4 @@
-import { CONFRONTOS, itemAtivo, novaBatalha, resolverTurno } from './combate.js'
+import { CONFRONTOS, itemAtivo, novaBatalha, atravessar } from './combate.js'
 import { CIDADES, ITENS, ROTAS, SERVICOS } from './world.js'
 
 const DIA = 180
@@ -171,13 +171,14 @@ function encerrarBatalha(estado, desfecho) {
   const { batalha } = estado
   const id = batalha.rota
   const venceu = desfecho === 'vitoria'
+  const tela = estado.tela === 'batalha' ? 'resultado' : estado.tela
   const base = {
     ...estado,
     batalha: null,
     resultado: { rota: id, desfecho, origem: batalha.origem, premio: venceu ? premioDaRota(estado, id) : {} },
-    tela: 'resultado',
+    tela,
   }
-  if (venceu) return { ...creditarRota(base, id), tela: 'resultado' }
+  if (venceu) return { ...creditarRota(base, id), tela }
   return registrar({
     ...base,
     saldo: ajustarSaldo(base.saldo, ROTAS[id].custo),
@@ -185,25 +186,28 @@ function encerrarBatalha(estado, desfecho) {
   }, desfecho, id)
 }
 
-function lutar(estado, acao) {
-  if (!estado.batalha || estado.tela !== 'batalha') return estado
-  if (acao === 'retirada') return encerrarBatalha(estado, 'retirada')
-  const batalha = resolverTurno(estado.batalha, acao)
+export function restaurarPercurso(estado) {
+  if (!estado.batalha || estado.batalha.percurso) return estado
+  return { ...estado, batalha: novaBatalha(estado, estado.batalha.rota, estado.batalha) }
+}
+
+function seguirPercurso(estado) {
+  const batalha = atravessar(estado.batalha)
   const atualizado = { ...estado, batalha }
-  if (!batalha.vidaRival) return encerrarBatalha(atualizado, 'vitoria')
   if (!batalha.vida) return encerrarBatalha(atualizado, 'derrota')
+  if (batalha.distancia >= 100) return encerrarBatalha(atualizado, 'vitoria')
   return atualizado
 }
 
 export function avancar(estado, intervalo) {
   if (['titulo', 'intro'].includes(estado.tela) || !Number.isFinite(intervalo) || intervalo <= 0) return estado
   const fim = estado.segundos + Math.min(MAX_AUSENCIA, Math.floor(intervalo))
-  let atual = estado
+  let atual = restaurarPercurso(estado)
   while (atual.segundos < fim) {
     const eventos = Object.entries(atual.rotas)
       .filter(([, rota]) => rota.proximo !== null)
       .sort(([nomeA, a], [nomeB, b]) => a.proximo - b.proximo || nomeA.localeCompare(nomeB))
-    const proximosSegundos = Math.min(fim, eventos[0]?.[1].proximo ?? fim)
+    const proximosSegundos = Math.min(fim, eventos[0]?.[1].proximo ?? fim, atual.batalha?.proximo ?? fim)
     const produzido = Math.floor(proximosSegundos * produzPorMinuto(atual) / 60) -
       Math.floor(atual.segundos * produzPorMinuto(atual) / 60)
     atual = {
@@ -214,6 +218,7 @@ export function avancar(estado, intervalo) {
     for (const [id, rota] of eventos) {
       if (rota.proximo === proximosSegundos) atual = concluirRodada(atual, id)
     }
+    if (atual.batalha?.proximo === proximosSegundos) atual = seguirPercurso(atual)
   }
   return atual
 }
@@ -275,15 +280,20 @@ export function reduzir(estado, acao) {
         : estado
     case 'titulo': return { ...base, tela: 'titulo' }
     case 'continuar': return { ...base, tela: estado.concluidas.ilha ? 'final' : 'mapa' }
-    case 'tela': return base.batalha ? estado : { ...base, tela: id }
-    case 'combate': return lutar(base, id)
+    case 'tela': return { ...base, tela: id }
+    case 'acompanhar':
+      return base.batalha ? { ...base, tela: 'batalha' } : estado
+    case 'verResultado':
+      return base.resultado ? { ...base, tela: 'resultado' } : estado
+    case 'retirada':
+      return base.batalha ? encerrarBatalha(base, 'retirada') : estado
     case 'resultado': {
       if (!base.resultado) return estado
       const { rota, desfecho, origem } = base.resultado
       return { ...base, resultado: null, tela: rota === 'ilha' && desfecho === 'vitoria' ? 'final' : origem }
     }
     case 'equipar':
-      if (base.batalha || !ITENS[id]?.equipamento || !base.itens[id]) return estado
+      if (!ITENS[id]?.equipamento || !base.itens[id]) return estado
       return { ...base, desequipados: { ...base.desequipados, [id]: itemAtivo(base, id) } }
     case 'velocidade': return VELOCIDADES.includes(id) ? { ...base, velocidade: id } : estado
     case 'horario': return avancar(base, proximoHorario(base.segundos))
@@ -311,9 +321,11 @@ export function reduzir(estado, acao) {
     }
     case 'rota':
       if (base.batalha || !rotaLiberada(base, id) || base.rotas[id]?.proximo != null) return estado
-      return CONFRONTOS[id] ? abrirBatalha(base, id) : iniciarRodada(base, id, false)
+      return CONFRONTOS[id]
+        ? base.resultado ? { ...base, tela: 'resultado' } : abrirBatalha(base, id)
+        : iniciarRodada(base, id, false)
     case 'auto': {
-      if (base.batalha || !rotaLiberada(base, id) || !base.concluidas[id]) return estado
+      if (base.batalha?.rota === id || !rotaLiberada(base, id) || !base.concluidas[id]) return estado
       const rota = base.rotas[id]
       if (rota?.auto) {
         const atualizado = rota.estado === 'aguardando'

@@ -111,7 +111,7 @@ export default function JackPreview() {
     if (opcoes) {
       container.current?.querySelector('.jdb-opcoes button')?.focus({ preventScroll: true })
     } else if (tela === 'batalha') {
-      container.current?.querySelector('.jdb-luta-acoes button:not(:disabled)')?.focus({ preventScroll: true })
+      container.current?.querySelector('.jdb-luta-recuar')?.focus({ preventScroll: true })
     } else if (tela === 'mapa') {
       container.current?.querySelector(dentro ? '.jdb-interacao button:not(:disabled)' : '.jdb-rua')
         ?.focus({ preventScroll: true })
@@ -121,6 +121,7 @@ export default function JackPreview() {
   function mostrarRota(id, vitrine = false) {
     const atividade = estado.rotas[id]
     const rodadas = estado.concluidas[id] ?? 0
+    const emPercurso = estado.batalha?.rota === id
     const tempo = atividade?.proximo == null ? null : atividade.proximo - segundos
     const rota = ROTAS[id]
     const imagem = arteJack(`luta-${id}`) ?? arteJack(id === 'boteco' || id === 'rotaBoteco' ? 'local-boteco' :
@@ -132,7 +133,8 @@ export default function JackPreview() {
         <div>
           <h3>{t(id)}</h3>
           <TipoExpedicao id={id} t={t} valores={valores} />
-          <p>{duracao(rota.duracao)} · {valores(rota.premio, t) || t('final')}</p>
+          <p>{!CONFRONTOS[id] && `${duracao(rota.duracao)} · `}{valores(rota.premio, t) || t('final')}</p>
+          {emPercurso && <progress max={100} value={estado.batalha.distancia} aria-label={t('progressoPercurso')} />}
           {atividade && (
             <div className="jdb-expedicao-status">
               <span><img src={arteJack(atividade.estado === 'concluida' ? 'estado-vitoria' : 'nav-atividades')} alt="" />{t(atividade.estado)}{atividade.auto ? ` · ${t('automatica')}` : ''}</span>
@@ -147,9 +149,12 @@ export default function JackPreview() {
         </div>
         {rotaLiberada(estado, id) && (
           <div className="jdb-preview-acoes">
-            <button type="button" disabled={tempo !== null} onClick={() => agir('rota', id)}>{t(CONFRONTOS[id] ? 'iniciarBatalha' : 'iniciarRota')}</button>
+            {emPercurso
+              ? <button type="button" onClick={() => agir('acompanhar')}>{t('acompanharPercurso')}</button>
+              : <button type="button" disabled={tempo !== null || Boolean(estado.batalha && CONFRONTOS[id])}
+                  onClick={() => agir('rota', id)}>{t(CONFRONTOS[id] ? 'iniciarBatalha' : 'iniciarRota')}</button>}
             {rodadas > 0 && id !== 'ilha' && (
-              <button type="button" aria-pressed={!!atividade?.auto}
+              <button type="button" disabled={emPercurso} aria-pressed={!!atividade?.auto}
                 onClick={() => agir('auto', id)}>{t(atividade?.auto ? 'desligarAuto' : 'ligarAuto')}</button>
             )}
           </div>
@@ -241,6 +246,12 @@ export default function JackPreview() {
               <span>{t(noite ? 'noite' : 'dia')} · {duracao(proximoHorario(segundos))}</span>
               {acelerada && <OpcoesVelocidade velocidade={velocidade} t={t} agir={agir} />}
             </div>
+            {(estado.batalha || estado.resultado) && (
+              <button type="button" className="jdb-luta-recuar" onClick={() => agir(estado.batalha ? 'acompanhar' : 'verResultado')}>
+                <img src={arteJack(estado.batalha ? 'nav-atividades' : 'nav-diario')} alt="" />
+                {t(estado.batalha ? 'acompanharPercurso' : 'verResultado')}
+              </button>
+            )}
             {estado.erro && <p className="jdb-preview-erro" role="status">{t(estado.erro)}</p>}
           </>
         )}
@@ -315,7 +326,7 @@ export default function JackPreview() {
 
         {tela === 'bolsa' && <Bolsa estado={estado} t={t} descricao={descricao} agir={agir} />}
 
-        {tela === 'batalha' && estado.batalha && <Batalha batalha={estado.batalha} t={t} agir={agir} />}
+        {tela === 'batalha' && estado.batalha && <Batalha batalha={estado.batalha} velocidade={velocidade} t={t} agir={agir} />}
 
         {tela === 'resultado' && estado.resultado && <ResultadoBatalha resultado={estado.resultado} t={t} agir={agir} />}
 

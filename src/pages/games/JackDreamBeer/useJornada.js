@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { supabase } from '../../../lib/supabase'
-import { avancar, novaPartida, reduzir } from './engine'
+import { avancar, novaPartida, reduzir, restaurarPercurso } from './engine'
 
 const TABELA = 'jack_dream_beer_saves'
 const CAMPOS = 'slot,revision,schema_version,clock_at,state'
@@ -14,7 +14,7 @@ function restaurar(registro) {
   const salvo = registro.state
   const tela = salvo.batalha ? 'batalha' : salvo.resultado ? 'resultado'
     : ['intro', 'producao'].includes(salvo.tela) ? salvo.tela : salvo.concluidas?.ilha ? 'final' : 'mapa'
-  const estado = { ...novaPartida(), ...salvo, erro: null, tela }
+  const estado = restaurarPercurso({ ...novaPartida(), ...salvo, erro: null, tela })
   const segundos = Math.max(0, Math.floor((agora - Date.parse(registro.clock_at)) / 1000))
   return { estado: avancar(estado, segundos), clock: agora, revision: registro.revision }
 }

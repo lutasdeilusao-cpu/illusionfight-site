@@ -37,7 +37,7 @@
   position: absolute;
   inset: 0;
   object-fit: cover;
-  object-position: 50% 68%;
+  transition: object-position var(--jdb-passo-tempo) linear;
 }
 
 .jdb-luta-palco::after {
@@ -105,9 +105,53 @@
   filter: drop-shadow(0 3px 2px #03060ce6);
 }
 
-.jdb-luta-personagem[data-lado="jack"] { left: 9%; --jdb-golpe: 14%; }
-.jdb-luta-personagem[data-lado="rival"] { right: 9%; --jdb-golpe: -14%; }
-.jdb-luta-personagem[data-atacou="true"] { animation: jdb-luta-avanco .43s ease-out both; }
+.jdb-luta-personagem[data-lado="rival"] {
+  width: min(34%, 10rem);
+  height: 53%;
+  translate: -50% 0;
+  bottom: 10%;
+  --jdb-golpe: -10%;
+}
+
+.jdb-luta-personagem[data-atacou="true"] { animation: jdb-luta-avanco .32s ease-out; }
+
+.jdb-percurso-jack {
+  position: absolute;
+  bottom: 10%;
+  z-index: 1;
+  height: 56%;
+  max-height: 13rem;
+  aspect-ratio: 144 / 104;
+  max-width: 42%;
+  translate: -50% 0;
+  transition: left var(--jdb-passo-tempo) linear;
+}
+
+.jdb-percurso-sprite {
+  width: 100%;
+  height: 100%;
+  background-size: 400% 200%;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 3px 2px #03060ce6);
+}
+
+.jdb-percurso-sprite[data-acao="passo"] { animation: jdb-percurso-passo .56s step-end infinite; }
+.jdb-percurso-sprite[data-acao="guarda"] { background-position: 0 100%; }
+.jdb-percurso-sprite[data-acao="golpe"] { animation: jdb-percurso-golpe min(.5s, var(--jdb-passo-tempo)) step-end both; }
+
+@keyframes jdb-percurso-passo {
+  25% { background-position: 33.333% 0; }
+  50% { background-position: 66.667% 0; }
+  75% { background-position: 100% 0; }
+}
+
+@keyframes jdb-percurso-golpe {
+  0%, 100% { background-position: 0 100%; }
+  15% { background-position: 33.333% 100%; }
+  35% { background-position: 66.667% 100%; }
+  70% { background-position: 100% 100%; }
+}
 
 @keyframes jdb-luta-avanco {
   32% { transform: translateX(var(--jdb-golpe)); }
@@ -124,48 +168,25 @@
   animation: jdb-luta-numero .8s ease-out both;
 }
 
-.jdb-luta-dano[data-lado="jack"] { left: 24%; }
-.jdb-luta-dano[data-lado="rival"] { right: 24%; }
-
 @keyframes jdb-luta-numero {
   from { transform: translateY(10px); opacity: 1; }
   to { transform: translateY(-18px); opacity: 0; }
 }
 
-.jdb-luta-intencao {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: baseline;
-  gap: .15rem .55rem;
-  padding: .48rem .6rem;
+.jdb-percurso-estado {
+  display: grid;
+  justify-items: center;
+  gap: .35rem;
+  padding: .55rem;
   background: #0b1625ee;
   border-bottom: 1px solid var(--dourado-escuro);
   color: var(--segundo);
-  font-size: .9em;
 }
 
-.jdb-luta-intencao strong { color: var(--ouro); }
+.jdb-percurso-estado progress { width: min(100%, 28rem); accent-color: var(--ouro); }
+.jdb-percurso-estado span { display: inline-flex; align-items: center; gap: .4rem; }
+.jdb-percurso-estado img { width: 1.2rem; height: 1.2rem; object-fit: contain; image-rendering: pixelated; }
 
-.jdb-luta-acoes {
-  width: min(100%, 42rem);
-  margin: .65rem auto .45rem;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .35rem;
-}
-
-.jdb-luta-acoes button {
-  min-height: 72px;
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: .18rem;
-}
-
-.jdb-luta-acoes img { width: 26px; height: 26px; object-fit: contain; image-rendering: pixelated; }
-.jdb-luta-acoes strong { font-weight: 700; }
-.jdb-luta-acoes small { max-width: 13rem; color: inherit; font-size: .79em; }
 button.jdb-luta-recuar { min-height: 38px; font-size: .8em; }
 
 .jdb-luta-resultado .jdb-preview-capa-arte { margin-bottom: .75rem; }
@@ -186,14 +207,15 @@ button.jdb-luta-recuar { min-height: 38px; font-size: .8em; }
 .jdb-tipo-expedicao { margin: .3rem 0; color: var(--segundo); font-size: .82em; }
 
 @media (min-width: 720px) {
-  .jdb-luta-acoes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .jdb-luta-palco { max-height: 50vh; }
 }
 
-.jdb-preview[data-sem-movimento="true"] :is(.jdb-luta-personagem, .jdb-luta-dano) { animation: none; }
+.jdb-preview[data-sem-movimento="true"] :is(.jdb-luta-personagem, .jdb-luta-dano, .jdb-percurso-sprite, .jdb-percurso-jack, .jdb-luta-cenario) { animation: none; transition: none; }
+.jdb-preview[data-sem-movimento="true"] .jdb-percurso-sprite[data-acao="golpe"] { background-position: 66.667% 100%; }
 
 @media (prefers-reduced-motion: reduce) {
-  .jdb-luta-personagem, .jdb-luta-dano { animation: none; }
+  .jdb-luta-personagem, .jdb-luta-dano, .jdb-percurso-sprite, .jdb-percurso-jack, .jdb-luta-cenario { animation: none; transition: none; }
+  .jdb-percurso-sprite[data-acao="golpe"] { background-position: 66.667% 100%; }
 }
 
 .jdb-luta-recuar img,
