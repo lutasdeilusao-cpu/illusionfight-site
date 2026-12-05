@@ -94,7 +94,7 @@ export const GANGUES_CHEFE_EQUIPE = {
 // com o conjunto comum vence ~60%, sem item ~30%.
 // 29/09/2026 (Isaias: "46 tá muito alto, é o 2º de 7"): Feira comprimida pra
 // faixa 21–33 — Cobrador 82×0.40 = 33 (teto do bairro), escolta ~25 cada.
-export const GANGUES_CHEFE_BUDGET = { pista: 48, feira: 82, baixada: 115, vila: 148, morro: 180, alto: 213, laje: 250 }
+export const GANGUES_CHEFE_BUDGET = { pista: 48, feira: 82, baixada: 115, vila: 148, morro: 180, alto: 213, laje: 270 }
 // Fração do orçamento que vai pro LÍDER (o chefe em si), por território.
 // Feira (v3.65.0, PLANO_FEIRA.md §5): 110 × 0,47 → Cobrador 52 e as duas
 // escoltas (Mão do Turco e Caixa Forte) com 29 cada — o orçamento 110 que já

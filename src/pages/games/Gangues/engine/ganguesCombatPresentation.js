@@ -84,6 +84,11 @@ export function transformarEvento(t, event, combatants) {
     const actor = combatants.find(m => m.key === event.actorKey)
     return [{ id: event.id, kind: 'system', text: t(`games.gangues.log_perdeu_vez_${event.motivo}`, { nome: fighterName(t, actor) }) }]
   }
+  if (event.type === 'costura') {
+    const actor = combatants.find(m => m.key === event.actorKey)
+    const alvo = combatants.find(m => m.key === event.targetKey)
+    return [{ id: event.id, kind: 'system', text: t(event.levantou ? 'games.gangues.log_costura_levanta' : 'games.gangues.log_costura_cura', { nome: fighterName(t, actor), alvo: fighterName(t, alvo), n: event.curado || 0 }) }]
+  }
   if (event.type === 'cura') {
     const actor = combatants.find(m => m.key === event.actorKey)
     const alvo = combatants.find(m => m.key === event.targetKey)

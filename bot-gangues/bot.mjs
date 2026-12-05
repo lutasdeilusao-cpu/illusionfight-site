@@ -62,7 +62,7 @@ const MUNDOS = {
     descanso: 'birosca_laje', descanso2: 'birosca_laje', posMuro: '__nunca', agiota: 'ponto_da_laje',
     lojaAntes: 'loja_laje', lojaDepois: 'loja_laje', ferreiro: 'alfaiataria',
     ORDEM: ['ultima_guarda','revanche_carvao','fiapo','revanche_cobrador','agulha','revanche_fura_bucho','linha_reta','revanche_ferrugem','revanche_zefa','costura_fina','tesoura','corte_certo','revanche_contador','fase_costura','fase_colcha','__chefe'],
-    NIVEL: { ultima_guarda: 86, revanche_carvao: 87, fiapo: 88, revanche_cobrador: 89, agulha: 90, revanche_fura_bucho: 91, linha_reta: 92, revanche_ferrugem: 93, revanche_zefa: 94, costura_fina: 95, tesoura: 96, corte_certo: 97, revanche_contador: 98, fase_costura: 98, fase_colcha: 99, __chefe: 100 },
+    NIVEL: { ultima_guarda: 86, revanche_carvao: 87, fiapo: 88, revanche_cobrador: 89, agulha: 90, revanche_fura_bucho: 91, linha_reta: 92, revanche_ferrugem: 93, revanche_zefa: 94, costura_fina: 95, tesoura: 97, corte_certo: 98, revanche_contador: 98, fase_costura: 98, fase_colcha: 99, __chefe: 99 },
     REP: {}, FARM: ['rinha_laje_topo','ultima_guarda'],
   },
   alto: {
@@ -116,7 +116,7 @@ try { execSync("pkill -f 'playwright_chromiumdev_profile'", { stdio: 'ignore' })
 const browser = GRAVAR
   ? await chromium.launch({ channel: 'chrome', headless: true, args: ['--window-size=432,768', '--force-device-scale-factor=2.5', '--autoplay-policy=no-user-gesture-required', '--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=gl', ...(process.env.CHROME_ARGS || '').split(' ').filter(Boolean)] })
   : await chromium.launch({ channel: 'chrome', headless: Boolean(process.env.HEADLESS), args: ['--window-size=460,900', '--autoplay-policy=no-user-gesture-required'] })
-const ctx = GRAVAR ? await browser.newContext({ viewport: null }) : await browser.newContext({ viewport: { width: 432, height: 768 }, deviceScaleFactor: 2.5 })
+const ctx = GRAVAR ? await browser.newContext({ viewport: null }) : await browser.newContext({ viewport: { width: 432, height: 768 }, deviceScaleFactor: 1 })
 const page = await ctx.newPage()
 // Métricas de balanceamento (metricas.mjs): eventos do store → out/metricas_<mundo>.jsonl
 const met = criarMetricas({ ctx, page, mundo: MUNDO, outDir: path.resolve('bot-gangues/out') })
@@ -148,7 +148,7 @@ const enviar = (r, buf) => { r.write(`--f\r\nContent-Type: image/jpeg\r\nContent
 const srv = http.createServer((req, res) => {
   if (req.url === '/stream') {
     res.writeHead(200, { 'Content-Type': 'multipart/x-mixed-replace; boundary=f', 'Cache-Control': 'no-cache', Connection: 'close' })
-    clientes.add(res); req.on('close', () => clientes.delete(res))
+    clientes.add(res); ligarTela(); req.on('close', () => { clientes.delete(res); if (!clientes.size) desligarTela() })
     if (ultimoFrame) enviar(res, ultimoFrame)
     return
   }
@@ -161,7 +161,11 @@ cdp.on('Page.screencastFrame', f => {
   cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }).catch(() => {})
   ultimoFrame = Buffer.from(f.data, 'base64'); for (const r of clientes) enviar(r, ultimoFrame)
 })
-await cdp.send('Page.startScreencast', GRAVAR ? { format: 'jpeg', quality: 92 } : { format: 'jpeg', quality: 90, maxWidth: 1080, maxHeight: 1920 })
+// Captura contínua só quando grava ou quando alguém abre o AO VIVO (senão é CPU à toa).
+let telaLigada = false
+async function ligarTela() { if (telaLigada) return; telaLigada = true; await cdp.send('Page.startScreencast', GRAVAR ? { format: 'jpeg', quality: 92 } : { format: 'jpeg', quality: 70, maxWidth: 432, maxHeight: 768 }).catch(() => { telaLigada = false }) }
+async function desligarTela() { if (!telaLigada || GRAVAR) return; telaLigada = false; await cdp.send('Page.stopScreencast').catch(() => {}) }
+if (GRAVAR) await ligarTela()
 // Gravador: 30 fps fixos pelo relógio (repete o último quadro quando a tela
 // não muda), direto pro ffmpeg.
 let ffmpeg = null, gravT0 = 0, quadros = 0, gravTimer = null
@@ -319,6 +323,8 @@ const ESCOLHA = {
 const FALTA_ITEM = { radio: [15, 3, 'balanca'] }
 async function tratarModal() {
   if (await vis('.gang-menu__painel')) { await page.locator('.gang-menu__fechar').first().click({ timeout: 1500 }).catch(() => {}); return 'menu' }
+  // Bolsa aberta fora de hora (o caos amassou a tecla "i"): fecha pelo X.
+  if (await vis('.gang-bag-row')) { if (await vis('.gang-cena-enc-x')) await click('.gang-cena-enc-x'); else await page.keyboard.press('Escape'); await sleep(400); return 'bolsa' }
   // Janela por cima do relatório (subiu de nível, prêmio de reputação): fecha antes, senão o clique no relatório bate nela.
   { const ok = page.locator('.gang-progression-prompt__confirm').filter({ visible: true }).last(); if (await ok.count()) { await ok.click({ timeout: 2000 }).catch(async () => { await page.keyboard.press('Enter') }); await sleep(400); return 'levelup' } }
   if (await vis('.gang-dados-rodada__ok')) { await click('.gang-dados-rodada__ok'); return 'combate' }
@@ -339,6 +345,8 @@ async function tratarModal() {
   if (objetivo && await vis('.gang-world__map')) { await bug('saiu_bairro', 'foi parar no mapa da cidade andando até ' + objetivo + ' | rastro: ' + rastro.join(' · ')); await click('button.gang-world__region-label', { hasText: CFG.label }); return 'mapa' }
   { const c = await clubeTela(); if (c) return c }
   if (await vis('.gang-tip-overlay')) { if (!(await click('.gang-tip-overlay .gang-dlg-skip'))) await click('.gang-tip-next'); return 'tutorial' }
+  // Cutscene do fim: assiste tocando até acabar (cada toque é um painel/fala).
+  if (await vis('.gang-cut')) { await page.locator('.gang-cut__pagina').click({ timeout: 1500 }).catch(() => {}); await sleep(700); return 'cutscene' }
   if (await vis('.gang-dlg-skip')) { await click('.gang-dlg-skip'); return 'dialogo' }
   if (await vis('.gang-multidao-prompt-btn')) { await click(MULTIDAO ? '.gang-multidao-prompt-btn--sim' : '.gang-multidao-prompt-btn:not(.gang-multidao-prompt-btn--sim)'); if (MULTIDAO) marco('briga em multidão: aceitou'); return 'multidao' }
   if (await vis('.gang-report-primary')) {
@@ -482,6 +490,7 @@ async function lutar() {
   if (Date.now() - ultimoAtaque > 700) { ultimoAtaque = Date.now(); await page.keyboard.press('a').catch(() => {}) }
 }
 let lojaFeita = false
+let preparouTopo = false
 // Loja (as duas: a do Zé da Lojinha, antes do muro, e a de equipamento, depois).
 // Testa o máximo da loja como um jogador que quer ver tudo: 2 de cada
 // consumível e toda peça que ainda não tem, equipando cada uma num membro
@@ -509,7 +518,9 @@ async function comprar() {
       const preco = Number((precoTxt.match(/\d[\d.]*/) || ['0'])[0].replace(/\./g, '')) || 0
       if (!ehEquip) {
         const tem = Number((meta.match(/(?:tens|tem)\s*(\d+)/i) || [0, 0])[1])
-        for (let k = tem; k < (/V[ÁA]LVULA/i.test(nome) ? 3 : 8); k++) {
+        // cura é o que segura chefe: o jogador enche a bolsa de poção de HP/PM
+        const alvo = /V[ÁA]LVULA/i.test(nome) ? 3 : /PO[ÇC][ÃA]O DE (HP|MP)|PO[ÇC][ÃA]O DE PM/i.test(nome) ? 20 : 8
+        for (let k = tem; k < alvo; k++) {
           if ((await grana()) - preco < RESERVA) break
           if (!(await it.locator('.gloja-preco:not([disabled])').count())) break
           await it.locator('.gloja-preco').first().click().catch(() => {}); comprados.push(nome); await sleep(300)
@@ -545,7 +556,7 @@ async function vender() {
       const meta = await l.locator('.gloja-item__meta').innerText().catch(() => '')
       const qtd = Number((meta.match(/(\d+)/) || [])[1] || 0); if (qtd < 3) continue
       const nome = (await l.locator('strong').innerText().catch(() => '?')).trim()
-      if (/V[ÁA]LVULA|COBRE|P[ÁA]GINA|PO[ÇC][ÃA]O DE HP/i.test(nome)) continue // item de missão / cura: jogador guarda
+      if (/V[ÁA]LVULA|COBRE|P[ÁA]GINA|PO[ÇC][ÃA]O|XAROPE|ENERG|GUARAN/i.test(nome)) continue // item de missão / consumível de luta: jogador guarda
       const antes = await grana()
       await l.locator('.gloja-preco--venda').first().click().catch(() => {}); await sleep(400)
       const depois = await grana()
@@ -993,7 +1004,9 @@ async function jogar() {
       if (temAgiota) { const ok = await irAoClube(s); if (!ok) clubeBloqueadoAte = { ciclo: ciclo + 1, nivel: s.nivel + 1 }; continue }  // com dívida é sempre o Clube (Isaias): perdeu, farma 1 nível e volta
     }
     const temCaido = s.membros.some(m => m.pv <= 0)
-    if (s.pvFrac < 0.55 && s.grana >= (temCaido ? 30 : 10) && ciclo >= curaBloqueadaAte) {
+    // Laje: o topo não tem volta (sair desfaz as fases) — lá em cima só poção, nunca desce pra curar.
+    if (s.pvFrac < 0.55 && s.local?.id === 'topo' && !s.boss) { if (!temCaido) await usarBolsa().catch(() => {}) }
+    else if (s.pvFrac < 0.55 && s.grana >= (temCaido ? 30 : 10) && ciclo >= curaBloqueadaAte) {
       const pvAntes = s.pvFrac
       if (!temCaido && ciclo - bolsaEm > 12) { bolsaEm = ciclo; if (await usarBolsa()) { const dep = await estado(); const soma = x => x.membros.reduce((t, m) => t + m.pv, 0); if (dep.pvFrac > pvAntes || soma(dep) > soma(s)) { marco(`poção: pv ${Math.round(pvAntes * 100)}% → ${Math.round(dep.pvFrac * 100)}%`); continue } await bug('item', `usou poção e a vida não subiu (${Math.round(pvAntes * 100)}% → ${Math.round(dep.pvFrac * 100)}%)`) } }
       const foi = await fazer(s.resolvidos.includes(CFG.posMuro) && !s.local ? CFG.descanso2 : CFG.descanso, 'descansar')
@@ -1003,8 +1016,10 @@ async function jogar() {
       else marco(`curou: pv ${Math.round(pvAntes * 100)}% → ${Math.round(dep.pvFrac * 100)}%`)
       continue
     }
+    // Antes de subir pro topo sem volta (Laje): enche a bolsa e se equipa, como o jogador faz antes da luta final.
+    if (CFG.ORDEM.includes('fase_costura') && s.resolvidos.includes('revanche_contador') && !s.resolvidos.includes('fase_costura') && s.local?.id !== 'topo' && !preparouTopo && s.grana >= 300) { preparouTopo = true; lojaFeita = false; await fazer(CFG.lojaDepois, 'preparar pro topo (poções + equipamento)'); continue }
     if (s.resolvidos.includes(CFG.inicio) && !s.local && s.grana >= RESERVA + 60 && ciclo >= proxLojinha && !s.resolvidos.includes(CFG.fimLojas)) { proxLojinha = ciclo + 30; lojaFeita = false; await fazer(CFG.lojaAntes, 'loja antes do muro'); continue }
-    if (s.baseFeita && s.grana >= 300 && ciclo >= proxLoja && s.resolvidos.includes(CFG.tunelAberto) && !s.resolvidos.includes(CFG.fimLojas)) { proxLoja = ciclo + 40; lojaFeita = false; await fazer(CFG.lojaDepois, 'loja depois do muro'); continue }
+    if (s.baseFeita && s.grana >= 300 && ciclo >= proxLoja && (CFG.tunelAberto === '__nunca' || s.resolvidos.includes(CFG.tunelAberto)) && !s.resolvidos.includes(CFG.fimLojas)) { proxLoja = ciclo + 40; lojaFeita = false; await fazer(CFG.lojaDepois, 'loja depois do muro'); continue }
     const visivel = async id => {
       if (id === '__chefe' || s.alvos.some(a => a.id === id)) return true
       const d = await page.evaluate(i => window.__botLocalizar(i), id).catch(() => null)

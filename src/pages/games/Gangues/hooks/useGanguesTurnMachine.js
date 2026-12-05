@@ -4,7 +4,7 @@ import { resolveGanguesAction, resolveGanguesCura } from '../engine/ganguesComba
 import { decidirAcaoInimigo } from '../engine/ganguesPersonas.js'
 import { statusImpedeAcao, alvoComTontura } from '../engine/ganguesStatus.js'
 import { iniciarLinhaDoTempo, proximaVez, consumirVez, marcarAgiu, ordemDeVelocidade } from '../engine/ganguesLinhaDoTempo.js'
-import { prepararTimes, aplicarAtaque, aplicarCura, aplicarItem, curaRealDoItem } from '../engine/ganguesRegrasCombate.js'
+import { prepararTimes, aplicarAtaque, aplicarCura, aplicarItem, curaRealDoItem, costuraDoChefe } from '../engine/ganguesRegrasCombate.js'
 
 const d3 = () => Math.floor(Math.random() * 3) + 1
 
@@ -46,14 +46,18 @@ export default function useGanguesTurnMachine({ playerTeam = [], enemyTeam = [],
     const playersAlive = next.some(item => item.side === 'player' && item.pv > 0)
     const enemiesAlive = next.some(item => item.side === 'enemy' && item.pv > 0)
     if (!playersAlive || !enemiesAlive) { setCombatants(next); onFinish(enemiesAlive ? 'defeat' : 'victory'); return }
-    const { combatants: marcados, fechouRodada } = marcarAgiu(next, actorKey)
-    if (fechouRodada) setRound(value => value + 1)
+    let { combatants: marcados, fechouRodada } = marcarAgiu(next, actorKey)
+    if (fechouRodada) {
+      const costura = costuraDoChefe(marcados, round)
+      if (costura) { marcados = costura.lista; record({ ...costura.evento, round }) }
+      setRound(value => value + 1)
+    }
     const proxima = proximaVez(marcados, consumirVez(tempo, actorKey, usouTalento))
     setCombatants(marcados)
     setTempo(proxima.tempo)
     setVez(proxima.key)
     setTurnoSeq(value => value + 1)
-  }, [onFinish, tempo])
+  }, [onFinish, tempo, round, record])
 
   const queueAction = useCallback((actor, target, activeSpecialId = null, forcedSpecial = null) => {
     if (!actor || !target || pending) return false

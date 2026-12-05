@@ -48,8 +48,7 @@
   Maior (1458), **44–45** cada.
 - **Time de 4 fichas** (vaga nova ao vencer o Fura-Bucho) — Multidão vira
   padrão nos corredores.
-- **Alan:** não aparece. Se citado (ex. fala de morador velho), sempre no
-  futuro — "um dia vai ter um que sobe esses dez andar sem cansar".
+- **Alan:** não aparece nem é citado (o jogo é 10 anos antes de ele nascer).
 
 ---
 

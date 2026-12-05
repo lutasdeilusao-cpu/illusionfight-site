@@ -4,6 +4,8 @@
 # Zera o save do bot, joga os 3 mundos com ações inesperadas e checagem do save,
 # guarda tempo/bugs de cada mundo em out/QA_CAOS.md e as métricas de balanceamento.
 cd "$(dirname "$0")/.."
+# Prioridade baixa (bot + Chrome herdam): não disputa a CPU com o trabalho do Isaias.
+renice -n 19 -p $$ >/dev/null; ionice -c3 -p $$ 2>/dev/null
 OUT=bot-gangues/out; R=$OUT/QA_CAOS.md; SLOT="${SLOT:-Bonde Caos}"; CAOS="${CAOS:-0.15}"
 [ -z "$CONTINUAR" ] && node bot-gangues/resetar-save.cjs
 mkdir -p $OUT/metricas_antigas; mv -n $OUT/metricas_*.jsonl $OUT/metricas_antigas/ 2>/dev/null

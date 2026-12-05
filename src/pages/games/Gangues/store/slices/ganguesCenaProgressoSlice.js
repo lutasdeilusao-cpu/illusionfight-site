@@ -1,6 +1,18 @@
+import { CENAS_POR_ID } from '../../data/cenas/cenaHelpers.js'
 import { estadoInicialAleatorio, ALEATORIO_INTERVALO_S } from '../../engine/ganguesEncontroAleatorio.js'
 // Slice: progresso de POI/farm/posição dentro da cena navegável. Extraído de
 // store/useGanguesStore.js (PLANO_REFATORACAO_ARQUIVOS_GRANDES_GANGUES_2026-09-11.md §3).
+// Topo sem volta (`topoSemVolta` da cena): quem estava lá dentro e vai pra
+// qualquer outro lugar antes do chefe cair perde as fases já vencidas.
+function topoDesfeito(cena, atual, localNovo) {
+  const regra = cena?.topoSemVolta
+  if (!regra || atual.boss || atual.posicao?.local?.id !== regra.interior || localNovo?.id === regra.interior) return null
+  if (!regra.reinicia.some(id => atual.resolvidos?.[id])) return null
+  const resolvidos = { ...atual.resolvidos }
+  regra.reinicia.forEach(id => { delete resolvidos[id] })
+  return resolvidos
+}
+
 export default function createGanguesCenaProgressoSlice(set, get) {
   return {
     revelarPoi: (cenaId, ...poiIds) => {
@@ -26,6 +38,9 @@ export default function createGanguesCenaProgressoSlice(set, get) {
         }
       })
       get()._persistCena()
+      // topo sem volta: vencer uma fase dá o segundo fôlego pra próxima
+      const regra = CENAS_POR_ID[cenaId]?.topoSemVolta
+      if (regra?.curaEntreFases && regra.reinicia.includes(poiId)) get().curarTropaFracao(regra.curaEntreFases)
     },
 
     marcarBossCena: (cenaId) => {
@@ -51,7 +66,8 @@ export default function createGanguesCenaProgressoSlice(set, get) {
       if (!cenaId || !Number.isFinite(posicao?.x) || !Number.isFinite(posicao?.y)) return
       set(state => {
         const atual = state.cenaProgresso[cenaId] || { resolvidos: {}, revelados: {}, boss: false }
-        return { cenaProgresso: { ...state.cenaProgresso, [cenaId]: { ...atual, posicao: { x: Math.round(posicao.x), y: Math.round(posicao.y), local: posicao.local || null, adversario: (posicao.adversario !== undefined ? posicao.adversario : atual.posicao?.adversario) || null } } } }
+        const resolvidos = topoDesfeito(CENAS_POR_ID[cenaId], atual, posicao.local) || atual.resolvidos
+        return { cenaProgresso: { ...state.cenaProgresso, [cenaId]: { ...atual, resolvidos, posicao: { x: Math.round(posicao.x), y: Math.round(posicao.y), local: posicao.local || null, adversario: (posicao.adversario !== undefined ? posicao.adversario : atual.posicao?.adversario) || null } } } }
       })
       get()._persistCena()
     },

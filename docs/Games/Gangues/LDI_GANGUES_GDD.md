@@ -6,10 +6,11 @@
 > **planejado**.
 >
 > **Fonte narrativa:** o conto **"Alan, o Campeão"** (`src/data/historias/contos/02/pt/01.md`
-> … `19.md`, `historias/contos.json` id `02`). O jogo é o pano de fundo histórico desse
-> conto: a década final da fragmentação de Marélia, terminando pouco antes de o
-> Alan reivindicar a coroa. O Alan nunca aparece no jogo; quando citado, é
-> sempre no futuro.
+> … `19.md`, `historias/contos.json` id `02`). O jogo se passa **10 anos antes de o
+> Alan nascer**: a queda do Retalho vira lenda de rua, e é dessa lenda que o Alan
+> tira o plano de "costura" que leva à cúpula aos 10 anos. O Alan não aparece
+> e não é citado pelo nome no jogo (ninguém sabe que ele vai existir). Se o GDD
+> e o conto discordarem, vale o conto.
 >
 > Seções 1–14 = **o mundo** (quem manda, como o crime funciona, o que
 > aconteceu antes, quem o jogador enfrenta e por quê, o que ele coleciona e
@@ -138,8 +139,8 @@ Quatro nomes. A rua nunca vê nenhum.
 | 102 | **Bonde do Sinal** | A Pista | Molecada do farol — **informação** é a moeda, não droga. |
 | 103 | **Acerto de Contas** | A Feira | Vendem **dívida** antes de vender droga. |
 | 104 | **Os Gato** | A Feira | Ligação clandestina de energia — **essenciais**, por isso protegidos. |
-| 105 | **Sombra Rubra** | A Baixada | O caco mais violento — se acha herdeiro legítimo. |
-| 106 | **Sombra Fria** | A Baixada | O caco calculista — lucro antes de orgulho. |
+| 105 | **Valão Rubro** | A Baixada | O caco mais violento — se acha herdeiro legítimo. |
+| 106 | **Valão Frio** | A Baixada | O caco calculista — lucro antes de orgulho. |
 | 107 | **Os Restos** | A Baixada | O caco desesperado — nada a perder. |
 | 108 | **Bonde dos Prédio** | A Vila | Controle vertical, quase militar. |
 | 109 | **Os Andar de Cima** | A Vila | Se acham a aristocracia da Vila. |
@@ -151,16 +152,16 @@ Quatro nomes. A rua nunca vê nenhum.
 
 ---
 
-## 3. Linha do tempo — os 10 anos antes do Rei
+## 3. Linha do tempo — a década do Retalho
 
-Pano de fundo histórico. Roda **em paralelo** ao arco do Alan no conto (ele
-subindo os próprios degraus, dos 4 aos 16, num bairro específico; os dois arcos
-só se cruzam depois, quando o Alan já é o Campeão).
+Pano de fundo histórico. Termina **10 anos antes de o Alan nascer**; o conto
+vem depois. O Sombra do conto (chefe da Baixada morto pelo Alan aos 11) é quem
+reunifica a Baixada anos depois do jogo; no jogo a Baixada é dos cacos do
+**Velho do Valão**.
 
-- **Ano 1–2 — A Rachadura.** O Sombra, dono incontestável da Baixada, morre
-  (afogado no valão — causa nunca esclarecida, **e o jogo não esclarece de
-  propósito**). *[No conto: foi o Alan quem o matou, aos 11, disfarçado de
-  mendigo. Marélia nunca soube.]* Três tenentes — futuros **Sangria, Gelo e
+- **Ano 1–2 — A Rachadura.** O **Velho do Valão**, dono incontestável da Baixada,
+  morre afogado no valão — causa nunca esclarecida, **e o jogo não esclarece de
+  propósito**. Três tenentes — futuros **Sangria, Gelo e
   Sobra** — não concordam em herdeiro. A Baixada racha em três. Primeiro sinal
   público de que Marélia pode ser tomada em pedaços.
 - **Ano 3 — O Aprendizado do Retalho.** Um cobrador sem nome de peso — **Damião**
@@ -185,9 +186,10 @@ só se cruzam depois, quando o Alan já é o Campeão).
 - **Ano 10 — O jogo.** O jogador sobe a **mesma rota**, sem saber que repete os
   passos do Retalho. Derruba ele na Laje. Em duas semanas o mapa racha de novo:
   nem o Retalho segurou, nem a gangue do jogador segura.
-- **Depois — gancho pro cânone.** Um garoto que foi **bucha desde os três anos**
-  consegue o que nem o Retalho nem a gangue do jogador conseguiram: vira o
-  **primeiro Rei de fato de Marélia**. O nome dele é **Alan**.
+- **Ano 20 — gancho pro cânone.** Nasce o Alan (conto 02). Aos 10, ele leva pra
+  cúpula o plano de "costura" que aprendeu com a lenda do Retalho, e anos depois
+  vira o **primeiro Rei de fato de Marélia**. A cutscene final do jogo acena
+  pra isso sem dizer o nome.
 
 ---
 
@@ -201,7 +203,7 @@ são cenas navegáveis com o mesmo motor (`data/cenas/<id>/`).
 ### Território 1 — A Pista · Rato de rua · `#3ddc97`
 Facção: Rato de Pista (101) / Bonde do Sinal (102). O asfalto lá embaixo. Cria
 que corre no farol, arranca corrente, vende bala. **Todo mundo começa aqui** — o
-Retalho, o jogador, e (noutro bairro) o Alan.
+Retalho e o jogador.
 
 Cena em `data/cenas/pista/`. Faixa de nível até **20**.
 
@@ -415,8 +417,8 @@ Pista **espelhado** (x' = 760 − x), com bancas de lona espalhadas.
   (se ganhar, leva 10% da grana na mão; nunca mexe na dívida).
 
 ### Território 3 — A Baixada · Correria · `#18dafb`
-Facção: os 3 cacos do Sombra (105/106/107). Do outro lado da linha do trem. A
-facção do Sombra rachou em três. **Fragmentação** — o que acontece quando um
+Facção: os 3 cacos do Velho do Valão (105/106/107). Do outro lado da linha do trem. A
+facção do Velho do Valão rachou em três. **Fragmentação** — o que acontece quando um
 território perde o dono.
 
 Cena em `data/cenas/baixada/`, esqueleto da Pista **sem muro**: o bairro
@@ -431,7 +433,7 @@ inteiro é andável desde o começo. Faixa de nível **34–46**.
 - **Barra de Respeito** (`cena.respeito.pois`, `GanguesBaixadaHud.jsx`). A
   cadeia do folgado (`folgado_1`…`folgado_5`) enche a barra: o folgado aparece
   com pino grande (`fuga`), solta a marra, joga um capanga — Sangria 34, Gelo
-  36, Sobra 38, depois os Generais Caco Maior 41 e Nome do Sombra 43 — e some
+  36, Sobra 38, depois os Generais Caco Maior 41 e Nome do Velho 43 — e some
   pro outro lado da linha. Barra cheia, ele não tem mais pra onde correr
   (`folgado_final`, 34).
 - **O café.** Batido, o folgado entrega: "dá um café pro véio". A **Dona Cida**
@@ -650,9 +652,9 @@ Vende, sustenta a boca, cara a cara com o cliente. Dano baixo, mas em número.
 | 1204 | Choque | Feira | faca | Faz ligação clandestina, some no meio das bancas. |
 | 1205 | Balconista | Feira | faca de cozinha | Trabalha na banca de dia, cobra à noite. |
 | 1206 | Fiado Vencido | Feira | facão curto | Cobra dívida velha que só ele lembra. |
-| 1207 | Água Parada | Baixada | faca enferrujada | Devoto do Sombra morto, ainda "fala com ele". |
+| 1207 | Água Parada | Baixada | faca enferrujada | Devoto do Velho morto, ainda "fala com ele". |
 | 1208 | Ferro Velho | Baixada | cano | Recicla arma de sucata — dano imprevisível. |
-| 1209 | Valão | Baixada | remo improvisado | Vive perto de onde o Sombra caiu, os outros o evitam. |
+| 1209 | Valão | Baixada | remo improvisado | Vive perto de onde o Velho caiu, os outros o evitam. |
 | 1210 | Varal | Vila | fio de roupa | Estrangula com corda de varal, arma improvisada. |
 | 1211 | Condomínio | Vila | chave mestra | Acesso a todo apartamento, informação valiosa. |
 | 1212 | Zelador | Vila | chave-de-fenda | Infiltrado — parece morador comum. |
@@ -679,7 +681,7 @@ Administra um ponto de verdade. Dano e defesa acima da média, disciplina própr
 | 1305 | Caderneta | Feira | — | Sabe o que cada morador deve, usa como arma psicológica. |
 | 1306 | Pesagem | Feira | balança de ferro | "Pesa" tudo — inclusive gente, literalmente. |
 | 1307 | Herdeiro | Baixada | faca dupla | Afirma ser sucessor legítimo, ninguém reconhece. |
-| 1308 | Sangria | Baixada | faca | O mais bravo dos três cacos do Sombra. |
+| 1308 | Sangria | Baixada | faca | O mais bravo dos três cacos do Velho. |
 | 1309 | Gelo | Baixada | faca | O caco calculista — não erra. |
 | 1310 | Cadeado | Vila | chave de cano | Toma conta do térreo. |
 | 1311 | Trinco | Vila | chave de cano | Comanda um andar inteiro. |
@@ -729,7 +731,7 @@ fora das lutas de território. **Um por território** (a Laje tem dois).
 | 1453 | Mão do Turco | Feira | porrete grande | Braço mais próximo do Cobrador, resolve o que ele não suja a mão. |
 | 1454 | Caixa Forte | Feira | cassetete de ferro | Guarda o dinheiro da Feira inteira. |
 | 1455 | Caco Maior | Baixada | faca ritual | O mais respeitado dos três cacos, quase reunificou a Baixada sozinho. |
-| 1456 | Nome do Sombra | Baixada | faca enferrujada | Usa o nome do chefe morto como arma psicológica. |
+| 1456 | Nome do Velho | Baixada | faca enferrujada | Usa o nome do chefe morto como arma psicológica. |
 | 1457 | Bloco Inteiro | Vila | chave-mestra grande | Comanda um prédio inteiro sozinho. |
 | 1458 | Chave Mestra Maior | Vila | molho de chaves pesado | Acesso a todo apartamento — informação que vale mais que dinheiro. |
 | 1459 | Segunda Mãe | Morro | vara | Cuida da criançada quando a Zefa não pode. |
@@ -767,18 +769,52 @@ Fala: *"Cê é ligeiro? Eu sou fumaça, cria. Pisca que eu sumo — e cê apanha
 escuro."* Some no meio da rua, ataca no escuro. Só desce pra encarar quando a
 Pista inteira já conhece o nome da sua gangue.
 
+**Origem — como chegou ao topo da Pista.** Filho de carvoeiro, cresceu
+fazendo carvão no fundo do galpão que hoje é o covil dele: sabe andar no escuro
+e na fumaça de olho fechado. A Pista nunca teve dono, só quem aguentasse mais
+uma semana. No Ano 4 o Retalho mandou gente "organizar" a Pista e o Carvão
+apagou a luz do galpão com os cinco lá dentro. Saiu um só, de joelho, pra
+contar. O Retalho não revidou: ofereceu sociedade, e o Carvão aceitou **pela
+metade**. Paga o salve, mas ninguém da Laje entra na Pista sem pedir. Virou
+dono porque é o único que o Retalho preferiu não enfrentar no escuro.
+*Na apresentação:* "Seis anos que ninguém me acha se eu não quiser. Cê me
+achou porque eu deixei."
+
 ### 1501 · O Cobrador — Chefe da Feira
 Facção: Acerto de Contas (103) · Arma: porrete · Stats: Porrada 2 · Pique 2 · Couro 6 · Osso 4 · Malandragem 1 (nível de fachada 33).
 Fala: *"Marélia inteira me deve. Agora a {suaGangue} também. Aqui quem não paga
 em dinheiro, paga no osso."* Anota tudo, cobra tudo. Bate no braço antes de bater
 na cara.
 
+**Origem — como chegou ao topo da Feira.** Foi o **professor do Damião**.
+Na Feira, o Acerto de Contas cobrava no grito; ele cobrava no caderno, com data,
+juro e nome da mãe do devedor. O Damião foi o melhor cobrador que ele formou, e
+foi com ele que aprendeu que dívida segura gente melhor que arma. No Ano 4,
+quando o aluno virou o Retalho, voltou pra Feira e propôs sócio maior. O Cobrador
+aceitou na hora, porque já tinha anotado o tamanho da dívida de cada barraca e
+sabia que aquilo valia mais que o bairro. É dono da Feira porque a Feira inteira
+deve a ele, até o Retalho, que deve o ofício.
+*Na apresentação:* "Eu ensinei o Retalho a cobrar. Acha mesmo que cê tá fora do
+meu caderno?"
+
 ### 1502 · Fura-Bucho — Chefe da Baixada
 Facção: os três cacos, temporariamente unidos sob ele · Arma: espeto · Stats: Porrada 2 · Pique 2 · Couro 7 · Osso 5 · Malandragem 2 (nível de fachada 46).
-Fala: *"A Baixada é minha desde que o Sombra caiu no valão. Cê tomou meus ponto?
+Fala: *"A Baixada é minha desde que o Velho caiu no valão. Cê tomou meus ponto?
 Vem tomar o resto."* Segura os três cacos numa lealdade frágil.
 **Na cena jogável** ele é o velho grogue da entrada — só acorda com o café da Dona
 Cida. O folgado que usa o nome dele é o Zé Pavão (1322).
+
+**Origem — como chegou ao topo da Baixada.** Foi o **guarda-costas do Velho do
+Valão** por vinte anos. Na noite em que o Velho caiu no valão (Ano 1), ele estava
+de folga, e nunca se perdoou. Os três tenentes racharam a Baixada; ele ficou de
+fora, bebendo na beira do valão. Quando a briga dos cacos começou a matar
+criança, ele levantou, foi nos três (Sangria, Gelo e Sobra) e furou o primeiro
+que não abaixou a arma. Daí o apelido. Não manda por ambição: segura os três
+cacos porque é o último que lembra do Velho, e porque ainda procura quem
+empurrou ele. Envelheceu, bebe, dorme na entrada, mas acordado, ninguém na
+Baixada encara.
+*Na apresentação:* "Tô de vigia desde que o Velho caiu. Cê é o primeiro que me
+acorda com cara de quem empurraria."
 
 ### 1503 · Ferrugem — Chefe da Vila
 Facção: Bonde dos Prédio (108) · Arma: taco · Stats: Porrada 2 · Pique 3 · Couro 7 · Osso 5 · Malandragem 2 (nível de fachada 59).
@@ -786,16 +822,50 @@ Fala: *"Subiu os dez andar só pra apanhar no último? Respeito a disposição. 
 muda merda nenhuma."* Mora no último dos dez andares — a exaustão é a arma dele
 antes da porrada.
 
+**Origem — como chegou ao topo da Vila.** Ex-porteiro e zelador do conjunto
+dos dez prédios: conhecia cada chave, cada cano, cada laje. Quando o Bonde dos
+Prédio se armou contra a costura (Ano 6), ele virou o general da guerra, porque
+sabia por onde subir, onde cortar a água e qual escada desabava. Segurou a Vila
+um ano inteiro contra o Retalho. Perdeu porque a munição acabou, não a vontade.
+O acordo que fez o Retalho aceitar foi: a Vila entra na costura, mas o último
+andar é dele e ninguém sobe. O apelido vem das chaves velhas que ainda carrega
+no cinto, de porta que nem existe mais.
+*Na apresentação:* "Dez andar. Eu subo isso todo dia desde a guerra. Cê subiu
+uma vez e já tá sem ar."
+
 ### 1504 · A Fera / Zefa — Chefe do Morro
 Facção: Frente da Escada (110) · Arma: vara · Stats: Porrada 8 · Pique 3 · Couro 8 · Osso 7 · Malandragem 9 (nível de fachada 72).
 Fala: *"Eu criei metade da criançada que a {suaGangue} bateu pra chegar aqui.
 Senta aí. O teu castigo vai demorar."* Sabe exatamente onde bater pra doer sem
 machucar de verdade — a única chefe tratada como figura materna da quebrada.
 
+**Origem — como chegou ao topo do Morro.** Merendeira da creche, a única do
+Morro. Quando os Fogueteiro começaram a usar moleque de dez anos de olheiro,
+ela foi lá e trouxe todos de volta pela orelha, um por um, na frente de todo
+mundo. Ninguém reagiu, porque metade daqueles homens tinha comido da mão dela
+quando era criança. A Frente da Escada passou a perguntar pra ela antes de
+decidir qualquer coisa, e um dia parou de perguntar pra outro. Quando o Retalho
+subiu (Ano 7), ela recebeu ele na creche, serviu café e negociou sentada: o
+Morro paga, mas nenhuma criança trabalha pra Laje. Ele aceitou. "A Fera" foi
+apelido de quem tentou passar por cima dela.
+*Na apresentação:* "Eu criei metade desse morro. A outra metade eu enterrei.
+Senta."
+
 ### 1505 · O Contador — Chefe do Alto do Morro
 Facção: A Roda (113) / Os Cinco (112) · Arma: bengala · Stats: Porrada 10 · Pique 6 · Couro 9 · Osso 9 · Malandragem 10 (nível de fachada 85).
 Fala: *"Cê tem dois lutador. Eu tenho o Alto do Morro inteiro devendo favor. Faz
 a conta e vai embora."* Não briga por raiva, briga porque a conta fecha assim.
+
+**Origem — como chegou ao topo do Alto do Morro.** Contador de verdade, de
+diploma, que fazia a contabilidade das bocas do Alto como serviço. Viu que Os
+Cinco tinham força e A Roda tinha doutrina, mas nenhum dos dois sabia somar. Foi
+ele que desenhou a "cúpula horizontal" do Ano 8: cinco iguais, um caixa só. Quando
+o Retalho veio absorver, foi o Contador que **vendeu Os Cinco**. Mostrou ao
+Retalho a planilha de cada um, recebeu o Alto como pagamento e manteve A Roda
+como escola. Não é o mais forte do Alto: é quem sabe quanto cada um custa,
+inclusive ele mesmo.
+*Na apresentação:* "Os Cinco quiseram ser rei. Eu só quis o caixa. Adivinha
+quem ainda tá aqui."
 
 ### 1600 · O Retalho — Damião — Chefe Final
 Facção: Bonde do Retalho (114) · Arma: facão · Stats: Porrada 12 · Pique 5 · Couro 11 · Osso 10 · Malandragem 12 (nível de fachada 100).
@@ -803,6 +873,17 @@ Fala: *"Marélia inteira já foi minha uma vez. Seis bairro na mão, a Laje no p
 Só que essa porra não costura — nem eu segurei. Sobe aqui que eu te mostro na
 marra."* O único que já segurou seis bairros de uma vez. Generais: **Tesoura**
 (1463), **Corte Certo** (1464), e as linhas Fiapo (1319) / Agulha (1320).
+
+**Origem — como chegou ao topo da Laje.** Damião, cobrador formado pelo
+Cobrador na Feira (§3, Ano 3). Viu a Baixada rachar no dia do Velho e entendeu
+que ninguém segura Marélia sozinho, então foi **costurando**: comprou a Feira
+com sociedade (o próprio professor), aceitou a Pista pela metade do Carvão,
+deixou o Fura-Bucho cuidar dos cacos, perdeu um ano de guerra pro Ferrugem e
+fechou com respeito, tomou café com a Zefa e comprou o Contador. Cada chefe
+que o jogador derrota é **um ponto da costura dele**. Por isso, no topo, ele já
+sabe que acabou: o jogador não subiu por cima dele, descosturou ele por baixo.
+*Na apresentação:* "Cada um que cê derrubou fui eu que botei lá. Cê não subiu,
+cria. Cê veio descosturando."
 
 ---
 
@@ -1381,7 +1462,7 @@ peça nova = historinha nova, uma ou duas frases, vocabulário da rua).
 | 311 | Bota de Segurança | Paredão | pés | raro | +5 Osso | 33 | 120 | loja baixada · cai de: Sobra 1,5% |
 | 312 | Figa de Arruda | Paredão | amuleto | raro | +3 energia | 33 | 75 | loja baixada · cai de: Resto de Faca 1,5% |
 | 313 | Cajado de Arruda | Mandingueiro | arma | raro | +2 Malandragem | 33 | 315 | loja baixada · cai de: Caco Maior 3% |
-| 314 | Chapéu de Palha Benzido | Mandingueiro | cabeça | raro | +4 energia | 33 | 90 | loja baixada · cai de: Nome do Sombra 3% |
+| 314 | Chapéu de Palha Benzido | Mandingueiro | cabeça | raro | +4 energia | 33 | 90 | loja baixada · cai de: Nome do Velho 3% |
 | 315 | Manto de Chita | Mandingueiro | corpo | raro | +6 energia, +3 Osso | 33 | 210 | loja baixada · cai de: Maré Baixa 1% |
 | 316 | Fita do Bonfim | Mandingueiro | mãos | raro | +4 Osso | 33 | 90 | loja baixada · cai de: Trilho 1% |
 | 317 | Sandália de Corda | Mandingueiro | pés | raro | +4 energia | 33 | 90 | loja baixada · cai de: Boato 1%, Fura-Bucho 5% |
@@ -1628,9 +1709,9 @@ pelo Campeão. Peso pesado, canônico.
 - **Jack** — "o cabelinho verde". Negro, cabelo verde mal pintado, fanfarrão.
   Fica **mais preciso** apanhando. Aceita perder pra poder voltar. Nome real
   nunca dito. Cunhou "o Campeão".
-- **O Sombra** — chefe original da Baixada, fantasma sem rotina. Morto pelo Alan
-  aos 11. A Baixada racha em três (Sangria/Gelo/Sobra). **No jogo ele já morreu
-  antes do Ano 1.**
+- **O Sombra** — chefe da Baixada no conto, fantasma sem rotina. Morto pelo Alan
+  aos 11. Não existe no jogo: na época do jogo a Baixada é dos cacos do **Velho
+  do Valão** (morto antes do Ano 1); o Sombra sobe depois, juntando os cacos.
 - **A Banca / a cúpula** — ver §1.
 - **O braço-direito do Alan** — subcomandante de confiança, deu a coronhada no
   Kim.

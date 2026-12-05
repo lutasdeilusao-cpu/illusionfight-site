@@ -2,7 +2,7 @@ import { resolveGanguesAction, resolveGanguesCura } from './ganguesCombatResolve
 import { decidirAcaoInimigo } from './ganguesPersonas.js'
 import { statusImpedeAcao, alvoComTontura } from './ganguesStatus.js'
 import { iniciarLinhaDoTempo, proximaVez, consumirVez, marcarAgiu, ordemDeVelocidade } from './ganguesLinhaDoTempo.js'
-import { prepararTimes, podePagarCusto, aplicarAtaque, aplicarCura, aplicarItem, deltaDoItem, motivoItemNaoServe, curaRealDoItem, POCAO_LIMIAR_PV } from './ganguesRegrasCombate.js'
+import { prepararTimes, podePagarCusto, aplicarAtaque, aplicarCura, aplicarItem, costuraDoChefe, deltaDoItem, motivoItemNaoServe, curaRealDoItem, POCAO_LIMIAR_PV } from './ganguesRegrasCombate.js'
 import { getGanguesItem } from '../data/ganguesItens.js'
 
 /* ══════════════════════════════════════════════════════════════
@@ -198,7 +198,11 @@ export function avancarRodadaMultidao(estado, tatica = {}) {
     if (outcome) break
     const marcado = marcarAgiu(lista, actor.key)
     lista = marcado.combatants
-    if (marcado.fechouRodada) { round += 1; break }
+    if (marcado.fechouRodada) {
+      const costura = costuraDoChefe(lista, round)
+      if (costura) { lista = costura.lista; registrar(costura.evento) }
+      round += 1; break
+    }
   }
 
   if (!outcome) outcome = checarFim()

@@ -45,7 +45,7 @@ export function bandoFixoDoPoi(poi, territorioId, { viraTreta = null, ptsLider =
   n = Math.max(n, GANGUES_MIN_INIMIGOS[territorioId] || 1)
   // ficha do líder: o ponto diz; num bando de orçamento TOTAL, o líder leva a maior fatia
   const base = ptsLider ?? (viraTreta ? revez?.budgetPorCorpo : pontosPreviewPoi(poi, territorioId)) ?? 8
-  const pLider = total ? Math.max(4, Math.round(total * 0.4)) : base
+  const pLider = total ? Math.max(4, Math.round(total * (poi.fracLider ?? 0.4))) : base
   const pool = (revez?.pool?.length > 1 ? revez.pool : null) || (!viraTreta && poi.moldesPool) || CENAS_POR_ID[territorioId]?.poolCapangas || [lider]
   const capangas = embaralhado(pool.filter(id => id !== lider), `${poi.id}${chave}`)
   const bando = [{ id: lider, pts: pLider }]

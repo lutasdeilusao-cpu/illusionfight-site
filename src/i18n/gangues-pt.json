@@ -887,7 +887,7 @@
         "1453": "Mão do Turco",
         "1454": "Caixa Forte",
         "1455": "Caco Maior",
-        "1456": "Nome do Sombra",
+        "1456": "Nome do Velho",
         "1457": "Bloco Inteiro",
         "1458": "Chave Mestra Maior",
         "1459": "Segunda Mãe",
@@ -1291,8 +1291,8 @@
           "bonde_sinal": "Bonde do Sinal",
           "cobranca_turco": "Acerto de Contas",
           "os_gato": "Os Gato",
-          "sombra_rubra": "Sombra Rubra",
-          "sombra_fria": "Sombra Fria",
+          "sombra_rubra": "Valão Rubro",
+          "sombra_fria": "Valão Frio",
           "os_restos": "Os Restos",
           "bonde_predio": "Bonde dos Prédio",
           "os_andar_de_cima": "Os Andar de Cima",
@@ -1335,7 +1335,7 @@
         "territorios": {
           "pista": {
             "nome": "A Pista",
-            "desc": "O asfalto lá embaixo, cru. Cria correndo atrás de corrente, vendendo bala, virando os olho pra tudo. A Rato de Pista sem sonho grande, o Bonde do Sinal fazendo dinheiro com informação. Ninguém de peso ainda — mas todo dono de bandeira já pisou aqui primeiro. O Retalho pisou. Um moleque chamado Alan também vai pisar, mais pra frente — só que a vez dele ainda nem chegou. Agora é tua vez."
+            "desc": "O asfalto lá embaixo, cru. Cria correndo atrás de corrente, vendendo bala, virando os olho pra tudo. A Rato de Pista sem sonho grande, o Bonde do Sinal fazendo dinheiro com informação. Ninguém de peso ainda — mas todo dono de bandeira já pisou aqui primeiro. O Retalho pisou. Agora é tua vez."
           },
           "feira": {
             "nome": "A Feira",
@@ -1343,7 +1343,7 @@
           },
           "baixada": {
             "nome": "A Baixada",
-            "desc": "Do outro lado da linha do trem. A facção do Sombra rachou em três quando ele morreu. Sangria, Gelo e a Sobra se mordem antes de morder você."
+            "desc": "Do outro lado da linha do trem. A facção do Velho do Valão rachou em três quando ele morreu. Sangria, Gelo e a Sobra se mordem antes de morder você."
           },
           "vila": {
             "nome": "A Vila",
@@ -1365,13 +1365,42 @@
         "falas": {
           "ponto": "{territorio}. Esse ponto é da {gangue}, parça. A {suaGangue} não passa daqui de graça."
         },
+        "cutscene": {
+          "p01": "Cês acham que ganharam alguma coisa?",
+          "p02": "Eu costurei seis bairro. Seis. Ponto por ponto.",
+          "p03_som": "TREC",
+          "p03": "Linha não segura nada sozinha. Quem segura é quem puxa.",
+          "p04_som": "FRRRUSH",
+          "p05": "Agora puxa vocês. Quero ver aguentar.",
+          "p06": "Caiu... o Retalho caiu!",
+          "p07a": "Duas semanas depois, o mapa rachou de novo.",
+          "p07b": "Ninguém segura Marélia. Nem ele segurou.",
+          "p08": "Mas a lenda da costura ficou.",
+          "p09": "Dez anos depois, alguém ia aprender com ela.",
+          "tocar": "Toque pra seguir",
+          "pular": "Pular",
+          "temporada": "Fim da primeira temporada",
+          "p11": "E Marélia vai ter rei de verdade.",
+          "p10": "Um dia, um de vocês vai subir até o topo dessa porra toda.",
+          "p12": "A costura caiu, cria. Mas a ideia ficou no ar.",
+          "intro": {
+            "i01": "Marélia. Sete bairros.",
+            "i02": "Um dono.",
+            "i03": "Dizem que ele costurou a cidade, pedaço por pedaço.",
+            "i04": "Todo bairro paga o salve.",
+            "i05": "Quem não paga, some.",
+            "i06": "Ano 10. A Pista.",
+            "i07": "Quer subir, cria? Começa por baixo.",
+            "shhk": "SHHK!"
+          }
+        },
         "final": {
           "code": "A SUBIDA ACABA AQUI",
           "titulo": "MARÉLIA NÃO SE COSTURA",
           "paragrafos": [
             "A {gangue} derrubou o Retalho na Laje. Marélia inteira viu.",
             "E aí você entendeu o que ele já sabia. Em duas semana o mapa tava rachado de novo — quebrada puxando pra um lado, boca puxando pra outro. Ninguém segura essa cidade. Nem ele segurou. Nem você.",
-            "Anos depois um garoto de cabelo esquisito ia conseguir o que vocês dois não conseguiram. O nome dele era Alan. Mas isso é outra história — e cê tá nela, lá no comecinho."
+            "Mas a lenda da costura ficou. Dez anos depois, alguém ia aprender com ela. Isso é outra história — e cê tá nela, lá no comecinho."
           ]
         }
       },
@@ -1484,8 +1513,8 @@
           "fase_2_nome": "FASE 2 · A COLCHA",
           "fase_3_nome": "FASE 3 · O RETALHO",
           "linhas_titulo": "AS LINHAS DO RETALHO",
-          "linhas_sobram": "{n} linha(s) costurada(s): +{n} de Porrada e Couro nele",
-          "linhas_todas": "todas as linhas cortadas",
+          "linhas_sobram": "{n} linha(s) costurada(s): +{b} de Porrada e Couro nele",
+          "linhas_todas": "todas as linhas cortadas: só +{b} de Porrada e Couro nele",
           "ultima_guarda": {
             "nome": "Última Guarda",
             "sub": "nada passa sem ser visto",
@@ -1695,7 +1724,7 @@
               "nome": "A linha do Retalho na Baixada",
               "sub": "Costura Fina, do outro lado do trem",
               "fala": [
-                "Os três caco do Sombra respondem pra ele. Por minha mão.",
+                "Os três caco do Velho respondem pra ele. Por minha mão.",
                 "Vem cortar. O trem não espera e eu também não."
               ],
               "escolhas": {
@@ -2598,7 +2627,7 @@
         "pista": {
           "chegada": [
             "Essa aqui é a Pista, cria. O asfalto lá embaixo — a raiz de tudo.",
-            "Todo mundo que é alguém hoje começou raspando o chão aqui. O Retalho começou. Um moleque chamado Alan também vai começar assim, noutro canto — só que a vez dele ainda nem chegou. Agora é a tua vez de provar que não é só mais um.",
+            "Todo mundo que é alguém hoje começou raspando o chão aqui. O Retalho começou. E um dia vai sair alguém maior que ele desse mesmo chão. Agora é a tua vez de provar que não é só mais um.",
             "Toma os ponto da molecada, faz teu nome correr boca a boca. Quando a Pista inteira souber que cê existe, o Carvão desce do breu pra te encarar de frente — e aí sim cê descobre se tem estofo.",
             "Bora. Toca em tudo que tiver acendendo."
           ],
@@ -3324,7 +3353,7 @@
           },
           "chegada": [
             "Essa é a Baixada, cria. Do outro lado da linha do trem.",
-            "Quando o Sombra caiu no valão, a facção dele rachou em três: a Sangria, o Gelo e a Sobra. Tem um folgado aí que diz que manda em tudo — se apresenta como Fura-Bucho e vive fugindo.",
+            "Quando o Velho caiu no valão, a facção dele rachou em três: a Sangria, o Gelo e a Sobra. Tem um folgado aí que diz que manda em tudo — se apresenta como Fura-Bucho e vive fugindo.",
             "Aqui ninguém te respeita de graça. Cada treta que tu ganhar é respeito na tua conta.",
             "E fica esperto com o trem: quando apita, sai dos trilhos."
           ],
@@ -3333,7 +3362,7 @@
           "checklist_passagem": "O velho acordou. Vai lá na entrada encarar o dono da Baixada.",
           "hint_cafe_falta": "O folgado abriu o bico: o dono da Baixada é o velho da entrada. Pega um café na padaria da Dona Cida.",
           "hint_cafe_pronto": "Café na mão. Leva pro velho da entrada.",
-          "pich": "SOMBRA VIVE",
+          "pich": "VELHO VIVE",
           "grafite": "O TREM NÃO\nESPERA",
           "trem_apito": "🚨 TREM VINDO",
           "trem_atropelo": "O trem passou raspando — a tropa levou uma pancada e caiu fora dos trilhos.",
@@ -3421,7 +3450,7 @@
             "nome": "O Fura-Bucho (?)",
             "sub": "o último capanga que sobrou",
             "fala": [
-              "Ninguém bate no Nome do Sombra. Ninguém!",
+              "Ninguém bate no Nome do Velho. Ninguém!",
               "Se tu passar por ele… não, tu não vai passar."
             ]
           },
@@ -3541,9 +3570,9 @@
         "1204": "Faz ligação clandestina de energia — some no meio das bancas.",
         "1205": "Trabalha na banca de dia, cobra à noite.",
         "1206": "Cobra dívida velha que só ele lembra.",
-        "1207": "Devoto do Sombra morto, ainda \"fala com ele\".",
+        "1207": "Devoto do Velho morto, ainda \"fala com ele\".",
         "1208": "Recicla arma de sucata — dano imprevisível.",
-        "1209": "Vive perto de onde o Sombra caiu, os outros o evitam.",
+        "1209": "Vive perto de onde o Velho caiu, os outros o evitam.",
         "1210": "Estrangula com corda de varal, arma improvisada.",
         "1211": "Acesso a todo apartamento, informação valiosa.",
         "1212": "Infiltrado — parece morador comum.",
@@ -3563,7 +3592,7 @@
         "1305": "Sabe o que cada morador deve, usa como arma psicológica.",
         "1306": "\"Pesa\" tudo — inclusive gente, literalmente.",
         "1307": "Afirma ser sucessor legítimo, ninguém reconhece.",
-        "1308": "O pedaço mais bravo dos três cacos do Sombra.",
+        "1308": "O pedaço mais bravo dos três cacos do Velho.",
         "1309": "O pedaço calculista — não erra.",
         "1310": "Toma conta do térreo.",
         "1311": "Comanda um andar inteiro.",
@@ -3607,7 +3636,7 @@
         "1464": "Braço-direito da Tesoura, nunca erra o corte final.",
         "1500": "Some no meio da rua, bate no escuro. Chefe da Pista.",
         "1501": "Anota tudo, cobra tudo. Bate no braço antes de bater na cara.",
-        "1502": "Assumiu a Baixada inteira quando o Sombra caiu no valão.",
+        "1502": "Assumiu a Baixada inteira quando o Velho caiu no valão.",
         "1503": "Mora no último dos dez andares — quem sobe já chega cansado.",
         "1504": "Criou metade da criançada da região. Sabe onde bater pra doer sem machucar.",
         "1505": "Não briga por raiva — briga porque a conta fecha assim.",
@@ -3666,12 +3695,12 @@
         "2235": "Dobra a dívida se o prazo passar — cobra com porrete de metal.",
         "2236": "Bate na porta antes do chefe cobrar de verdade — cobrador de rua da feira.",
         "2237": "\"Pesa\" tudo — inclusive gente, literalmente, na balança de ferro.",
-        "2301": "O pedaço mais bravo da facção rachada do Sombra — faca afiada, zero paciência.",
+        "2301": "O pedaço mais bravo da facção rachada do Velho — faca afiada, zero paciência.",
         "2302": "Recicla arma de sucata — cano na mão, dano imprevisível.",
         "2303": "O mais jovem dos cacos, ainda provando valor com corrente curta.",
         "2304": "Recicla arma de sucata — cano surrado, dano imprevisível.",
         "2305": "O pedaço mais desesperado da facção rachada — não tem mais nada a perder.",
-        "2306": "O pedaço mais calculado da antiga facção do Sombra — não se apressa, não erra.",
+        "2306": "O pedaço mais calculado da antiga facção do Velho — não se apressa, não erra.",
         "2307": "Poucos ataques, mas certeiros — agulha longa na linha do Retalho na Baixada.",
         "2401": "Vigia da entrada principal, avisa o bonde inteiro — ele vê tudo e não fala nada pra polícia.",
         "2402": "Briga por qualquer motivo pequeno, sempre alerta e pronto pra dar o grito.",
@@ -3942,6 +3971,8 @@
       "log_passiva": "🛡 Passiva de {nome}: {talento} entrou na jogada.",
       "log_status": "😵 {alvo} ficou {status}.",
       "log_cura": "💚 {nome} usou {talento} em {alvo} (+{n} de Osso).",
+      "log_costura_levanta": "🧵 {nome} costurou {alvo} de volta pra briga (+{n} de Osso).",
+      "log_costura_cura": "🧵 {nome} se costurou (+{n} de Osso).",
       "status": {
         "1": {
           "nome": "Moscando",
@@ -4174,7 +4205,7 @@
         "305": "A marca tá escrita errada, mas corre igual. Ninguém na Baixada pergunta a procedência.",
         "306": "Prata de verdade — dizem. Tilinta quando o dono anda, e todo mundo sabe que ele chegou.",
         "307": "A porta da geladeira que quebrou em 98. Não gela mais nada, mas segura soco que é uma beleza.",
-        "308": "Capacete de motoboy com o adesivo do Sombra meio arrancado. Já salvou mais cabeça que muito médico.",
+        "308": "Capacete de motoboy com o adesivo do Velho meio arrancado. Já salvou mais cabeça que muito médico.",
         "309": "Pedaços de pneu de caminhão costurados num colete. Pesado, fedido e ninguém passa.",
         "310": "Cano de PVC cortado e amarrado no braço. Barato, feio, funciona.",
         "311": "Bota de obra com o bico de aço aparecendo. Pisa no pé de quem se acha e o recado tá dado.",

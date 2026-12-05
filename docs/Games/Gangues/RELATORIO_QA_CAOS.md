@@ -189,3 +189,23 @@ Antes de subir, o bot pegou o recado da Laje no Alto e cortou na porrada as 6 li
 | caos | "Descanso não curou" com 78 de grana (a cura com caído custa 180) | Falso alarme: faltou grana |
 
 Métricas em `bot-gangues/out/metricas_rodada_0304_laje/`.
+
+## Laje rebalanceada — 04/12/2026 15:26 → 22:30, O Retalho vencido (NÃO PUBLICADO)
+
+Tempo da rinha não conta: ela upa sozinha enquanto o jogador está fora (decisão do Isaias).
+
+| Medida | Laje antiga | Laje nova |
+|---|---|---|
+| Rua até o topo, sem rinha | ~45 min | **~93 min** (137 min total, 44 de rinha) |
+| Topo (3 fases) | ~3 min, tudo de primeira | ~10 min: Costura e Colcha de primeira, Retalho na 2ª |
+| Total de gameplay | **~50 min** | **~105 min** ✅ (meta 90–150) |
+| Derrotas na rua | 4 (Fura-Bucho) | 1 Fura-Bucho, 1 Tesoura, 1 Corte Certo, 2 Contador |
+
+**Números finais (aplicados, não publicados):** Tesoura 97, Corte Certo 98, revanche do Contador 98, fase_costura 640 (Retalho 24%), fase_colcha 600 (25%), chefe da Laje 270 × 0,40, nível recomendado 99, bônus base do Retalho +2 Porrada/Couro (+1 por linha que sobrou), a **costura** dele (levanta capanga a cada 3 rodadas), **topo sem volta** e o **segundo fôlego**: vencer uma fase devolve 50% do PV de cada um.
+
+**O que o QA mostrou:**
+- Sem grana o jogador entra em espiral (dívida 13.000, luta sem curar, Fura-Bucho barra 6×). Com grana (jogador esperto farma na Pista) a rua anda. Pensar em mais grana na própria Laje.
+- Sem cura entre as fases, o topo era impossível até no nível 105 (Retalho 0/6). Com o segundo fôlego: Costura e Colcha sempre, Retalho caiu.
+- A loja da Laje não vendeu poção ao bot (só equipamento) — conferir.
+
+**Bot:** agora se prepara como jogador (reabastece até 20 poções HP/PM, não vende consumível de luta, vai à loja e se equipa antes do topo); roda leve (nice 19, zoom 1×, sem captura contínua).

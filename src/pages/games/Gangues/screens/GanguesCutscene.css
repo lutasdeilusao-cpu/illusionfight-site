@@ -1,0 +1,25 @@
+/* Motor de cutscene em camadas — estende o visual da cutscene final
+   (GanguesCutsceneFinal.css: página, painel neon, balões, legenda). */
+.gang-cena__fundo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.gang-cena__fundo--escuro { filter: brightness(.45) saturate(.8) blur(1px); }
+.gang-cut__recorte .gang-cena__camada { position: absolute; height: auto; object-fit: contain; display: block; pointer-events: none; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .55)); }
+.gang-cena__clarao { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .gang-cena__fundo, .gang-cena__camada { transition: none !important; animation: none !important; }
+}
+
+/* Sala de cinema (rota local de teste): lista das cutscenes, ação embaixo do dedão. */
+.gang-cinema {
+  position: fixed; inset: 0 var(--app-gutter); z-index: 31; overflow-y: auto; overscroll-behavior: none;
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 14px;
+  padding: 24px 14px max(16px, calc(env(safe-area-inset-bottom, 0px) + 12px)); background: var(--gang-breu);
+}
+.gang-cinema__titulo { margin: 0; font: 800 1.8rem/1 'Barlow Condensed LDI', 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .1em; color: var(--if-amber); text-align: center; }
+.gang-cinema__lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.gang-cinema__item {
+  width: 100%; min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 16px;
+  border: 1px solid var(--if-violet); background: rgba(168, 85, 247, .08); color: var(--text-primary); cursor: pointer;
+  font: 800 1rem 'Barlow Condensed LDI', 'Barlow Condensed', sans-serif; text-transform: uppercase; text-align: left;
+}
+.gang-cinema__item:disabled { opacity: .4; cursor: default; border-color: var(--text-secondary); }
+.gang-cinema__status { font-size: .8rem; color: var(--if-amber); letter-spacing: .08em; }

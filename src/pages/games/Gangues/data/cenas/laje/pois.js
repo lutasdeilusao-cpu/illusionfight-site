@@ -50,9 +50,11 @@ function fixo(id, pontos, enemy, extra) {
 const revanche = (id, pontos, enemy) => fixo(id, pontos, enemy, { repetivel: false, recompensa: { rep: 12, item: 41, qtd: 2 } })
 // Uma fase do Retalho no topo: bando de vários corpos, orçamento TOTAL fixo,
 // ele sempre na frente (liderFixo).
-const fase = (id, total, qtd, pool, nivel) => ({
+// `fracLider`: a fatia do total que fica com ele; o resto vai pra escolta, que
+// tem a ficha da Laje (o bando sempre completa os 7 corpos do bairro).
+const fase = (id, total, qtd, pool, nivel, fracLider) => ({
   id, tipo: 'treta', nivelRec: nivel, i18n: `games.gangues.cena.laje.${id}`,
-  enemy: 1600, liderFixo: 1600, moldesPool: pool, pontosFixo: total, qtdMin: qtd, qtdMax: qtd,
+  enemy: 1600, liderFixo: 1600, moldesPool: pool, pontosFixo: total, qtdMin: qtd, qtdMax: qtd, fracLider,
   recompensa: { rep: 15 },
 })
 
@@ -70,14 +72,14 @@ export const POIS_LAJE = [
   revanche('revanche_ferrugem', 93, 1503),
   revanche('revanche_zefa', 94, 1504),
   treta('costura_fina', 95, LAJE_POOL_COSTURA, 0.6, { enemy: 1413 }),
-  fixo('tesoura', 96, 1463, { recompensa: { rep: 10, item: 41, qtd: 3 } }),
-  fixo('corte_certo', 97, 1464, { recompensa: { rep: 10, item: 41, qtd: 3 } }),
+  fixo('tesoura', 97, 1463, { recompensa: { rep: 10, item: 41, qtd: 3 } }),
+  fixo('corte_certo', 98, 1464, { recompensa: { rep: 10, item: 41, qtd: 3 } }),
   revanche('revanche_contador', 98, 1505),
 
   // ══ O TOPO — as três fases do Retalho ═══════════════════════════════
   // Fase 1: ele + a Tesoura, o Corte Certo e a Costura Fina (escolta sem repetir nome).
-  fase('fase_costura', 340, 4, [1463, 1464, 1413], 98),
-  fase('fase_colcha', 430, 5, LAJE_POOL_LINHAS, 99),
+  fase('fase_costura', 640, 4, [1463, 1464, 1413], 98, 0.24),
+  fase('fase_colcha', 600, 5, LAJE_POOL_LINHAS, 99, 0.25),
 
   // ══ OPCIONAIS ═══════════════════════════════════════════════════════
   {
@@ -155,6 +157,6 @@ export function poiLinha({ id, enemy }) {
   return {
     id, tipo: 'papo', opcional: true,
     i18n: `games.gangues.cena.laje.linhas.${id}`,
-    escolhas: [{ id: 'cortar', viraTreta: { enemy, rep: 3, revezamento: { pool: [enemy, ...LAJE_POOL_LINHAS.filter(e => e !== enemy)], budgetPorCorpo: 88, chanceDupla: 0.6 }, recompensa: { rep: 6 } } }],
+    escolhas: [{ id: 'cortar', viraTreta: { enemy, rep: 3, revezamento: { pool: [enemy, ...LAJE_POOL_LINHAS.filter(e => e !== enemy)], budgetPorCorpo: 94, chanceDupla: 0.6, qtdMin: 5, qtdMax: 5 }, recompensa: { rep: 6 } } }],
   }
 }
