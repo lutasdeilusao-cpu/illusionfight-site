@@ -11,8 +11,11 @@
 // Esconderijo (`esconderijos` no cômodo): armário, gaveta, grade… Tocar abre
 // (a arte `aberto` cobre o pedaço do fundo) e o objeto com `dentro: <id>` só
 // aparece depois disso; esconderijo sem nada dentro mostra o aviso de vazio.
+// Dica: 3 min sem nada novo (pista, esconderijo, cômodo, dedução), o jogo pergunta
+// se quer uma dica. Aceitou: diz o cômodo da pista que falta e, nele, a pista (ou o
+// esconderijo onde ela está) pisca; no quadro, piscam os dois cartões que fecham.
 // Termina com onFim({ ok, flags, itens, pistas }). Toque, teclado e controle.
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { CASOS } from './casos'
 import setaPorta from '../../assets/ui/porta-seta.webp'
@@ -23,6 +26,8 @@ import { useLendasStore } from '../../store/useLendasStore'
 import './investigacao.css'
 
 const chave = (a, b) => [a, b].sort().join('+')
+// sem nada novo por 3 min: oferece dica (no dev, ?dica encurta pra 5 s, pro teste)
+const TRAVADO_MS = import.meta.env.DEV && typeof location !== 'undefined' && location.search.includes('dica') ? 5000 : 3 * 60 * 1000
 
 export default function Investigacao({ t, caso: casoId, onFim }) {
   // objeto com `semFlag` some quando o save tem essa flag (ex.: perdeu o rastro,
@@ -57,6 +62,46 @@ export default function Investigacao({ t, caso: casoId, onFim }) {
   const [erros, setErros] = useState(0)
   const [aviso, setAviso] = useState(null)
   const porPar = useMemo(() => new Map(caso.deducoes.map((d, i) => [chave(...d.pistas), i])), [caso])
+  const comodoDe = useMemo(() => Object.fromEntries(Object.entries(comodos).flatMap(([k, c]) => c.objetos.map(o => [o.id, k]))), [comodos])
+
+  // ---- dica pra quem travou ----
+  const novidade = useRef(Date.now())
+  const [visitados, setVisitados] = useState(() => [caso.inicio || 'unico'])
+  const [perguntaDica, setPerguntaDica] = useState(false)
+  const [dica, setDica] = useState(null) // { pista } no cômodo | { par: [a, b] } no quadro
+  const marcarNovo = () => { novidade.current = Date.now() }
+  useEffect(() => { marcarNovo() }, [achados.length, abertos.length, feitas.length, visitados.length])
+  useEffect(() => {
+    const tm = setInterval(() => {
+      if (!perguntaDica && !aberto && Date.now() - novidade.current >= TRAVADO_MS) setPerguntaDica(true)
+    }, 5000)
+    return () => clearInterval(tm)
+  }, [perguntaDica, aberto])
+  // a pista que falta: primeiro as que fecham dedução ainda não feita
+  const faltando = () => {
+    const usadas = caso.deducoes.filter((_, i) => !feitas.includes(i)).flatMap(d => d.pistas)
+    return [...usadas, ...todos.map(o => o.id)].find(id => !achados.includes(id) && comodoDe[id])
+  }
+  const darDica = () => {
+    setPerguntaDica(false); marcarNovo()
+    if (fase === 'quadro') {
+      const d = caso.deducoes.find((x, i) => !feitas.includes(i) && x.pistas.every(id => achados.includes(id)))
+      if (d) { setDica({ par: d.pistas }); setAviso(G('dica_quadro')); return }
+      const id = faltando(); if (id) setDica({ pista: id })
+      setAviso(G('dica_volta')); return
+    }
+    const id = faltando()
+    if (!id) { setAviso(G('dica_quadro_ja')); return }
+    setDica({ pista: id })
+    if (comodoDe[id] === onde) { const o = todos.find(x => x.id === id); setChega(o.x / 100); setFoco(f => f + 1); setAviso(G('dica_aqui')) }
+    else setAviso(G('dica_comodo', { lugar: T(`comodo.${comodoDe[id]}`) }))
+  }
+  const [foco, setFoco] = useState(0) // remonta o panorama centrado na dica
+  // a pista da dica: se está num esconderijo fechado, pisca o esconderijo
+  const dicaObj = dica?.pista && comodoDe[dica.pista] === onde ? todos.find(o => o.id === dica.pista) : null
+  const dicaEsconde = dicaObj?.dentro && !abertos.includes(dicaObj.dentro) ? dicaObj.dentro : null
+  useEffect(() => { if (dica?.pista && achados.includes(dica.pista)) setDica(null) }, [achados, dica])
+  useEffect(() => { if (dica?.par && feitas.some(i => caso.deducoes[i].pistas.every(p => dica.par.includes(p)))) setDica(null) }, [feitas, dica, caso])
 
   // seletor nasce no primeiro botão de cada fase / ao fechar a pista
   useEffect(() => { const tm = setTimeout(() => focarPrimeiro(aberto ? '.ldj-pista button' : fase === 'quadro' ? '.ldj-invest__cartao' : '.ldj__acoes button:not([disabled])'), 250); return () => clearTimeout(tm) }, [fase, aberto])
@@ -112,21 +157,21 @@ export default function Investigacao({ t, caso: casoId, onFim }) {
           <p className="ldj__dica">{T('intro')}</p>
           {/* cenário grande: arrasta de um lado pro outro (dedo, mouse, setas) */}
           {caso.comodos && <p className="ldj-invest__comodo">{T(`comodo.${onde}`)}</p>}
-          <Panorama key={onde} proporcao={aqui.proporcao} inicio={chega ?? aqui.inicio ?? 0.5} rotulo={T('titulo')}>
+          <Panorama key={`${onde}-${foco}`} proporcao={aqui.proporcao} inicio={chega ?? aqui.inicio ?? 0.5} rotulo={T('titulo')}>
             <img className="ldj-invest__fundo" src={aqui.fundo} alt="" draggable="false" />
             {(aqui.esconderijos || []).map(e => abertos.includes(e.id)
               ? <img key={e.id} className="ldj-invest__aberto" src={e.aberto} alt="" draggable="false" style={{ left: `${e.ax}%`, top: `${e.ay}%`, width: `${e.aw}%` }} />
-              : <button key={e.id} type="button" tabIndex={-1} className="ldj-invest__esconde" style={{ left: `${e.x}%`, top: `${e.y}%`, width: `${e.w}%`, height: `${e.h}%` }}
+              : <button key={e.id} type="button" tabIndex={-1} className={`ldj-invest__esconde${dicaEsconde === e.id ? ' is-dica' : ''}`} style={{ left: `${e.x}%`, top: `${e.y}%`, width: `${e.w}%`, height: `${e.h}%` }}
                   onClick={() => abrir(e)} aria-label={G(e.acao || 'abrir')} />)}
             {aqui.objetos.filter(visivel).map(o => (
-              <button key={o.id} type="button" tabIndex={-1} className={`ldj-invest__obj${achados.includes(o.id) ? ' is-visto' : ''}`}
+              <button key={o.id} type="button" tabIndex={-1} className={`ldj-invest__obj${achados.includes(o.id) ? ' is-visto' : ''}${dicaObj?.id === o.id ? ' is-dica' : ''}`}
                 style={{ left: `${o.x}%`, top: `${o.y}%`, width: `${o.w}%` }} onClick={() => examinar(o)} aria-label={T(`obj.${o.id}.nome`)}>
                 <img src={o.arte} alt="" draggable="false" />
               </button>
             ))}
             {(aqui.portas || []).map(p => (
               <button key={p.para} type="button" tabIndex={-1} className="ldj-invest__porta" style={{ left: `${p.x}%`, top: `${p.y}%` }}
-                onClick={() => { somEscolha(); setChega(p.chega ?? null); setOnde(p.para) }} aria-label={G('ir_para', { lugar: T(`comodo.${p.para}`) })}>
+                onClick={() => { somEscolha(); const o = dica?.pista && comodoDe[dica.pista] === p.para && todos.find(x => x.id === dica.pista); setChega(o ? o.x / 100 : p.chega ?? null); setOnde(p.para); setVisitados(v => v.includes(p.para) ? v : [...v, p.para]); if (o) setAviso(G('dica_aqui')) }} aria-label={G('ir_para', { lugar: T(`comodo.${p.para}`) })}>
                 <img src={setaPorta} alt="" draggable="false" style={p.giro ? { transform: `rotate(${p.giro}deg)` } : undefined} />
                 <span>{T(`comodo.${p.para}`)}</span>
               </button>
@@ -148,7 +193,7 @@ export default function Investigacao({ t, caso: casoId, onFim }) {
               const usado = feitas.some(i => caso.deducoes[i].pistas.includes(id))
               return (
                 <button key={id} type="button" disabled={esfriou || tudo}
-                  data-pista={id} className={`ldj-invest__cartao${sel === id ? ' is-sel' : ''}${usado ? ' is-ligado' : ''}`} onClick={() => ligar(id)}>
+                  data-pista={id} className={`ldj-invest__cartao${sel === id ? ' is-sel' : ''}${usado ? ' is-ligado' : ''}${dica?.par?.includes(id) ? ' is-dica' : ''}`} onClick={() => ligar(id)}>
                   <img src={o.arte} alt="" draggable="false" />
                   <b>{T(`obj.${id}.nome`)}</b>
                   <small>{T(`obj.${id}.pista`)}</small>
@@ -179,6 +224,16 @@ export default function Investigacao({ t, caso: casoId, onFim }) {
               {aberto.item && <small className="ldj-pista__item">{G('item_bolso', { item: t(`games.ldi.itens.${aberto.item}.nome`) })}</small>}
               <button type="button" className="lk-botao" onClick={() => setAberto(null)}>{G('anotar')}</button>
             </motion.div>
+          </motion.div>
+        )}
+        {perguntaDica && (
+          <motion.div key="dica" className="ldj-pista ldj-dica" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+            <div className="lk-painel ldj-pista__caixa">
+              <b>{G('dica_titulo')}</b>
+              <p>{G('dica_pergunta')}</p>
+              <button type="button" className="lk-botao lk-botao--principal" onClick={darDica}>{G('dica_sim')}</button>
+              <button type="button" className="lk-botao lk-botao--papel" onClick={() => { setPerguntaDica(false); marcarNovo() }}>{G('dica_nao')}</button>
+            </div>
           </motion.div>
         )}
         {aviso && (

@@ -854,7 +854,16 @@
           },
           "abrir": "Open",
           "levantar": "Lift",
-          "vazio": "Nothing here."
+          "vazio": "Nothing here.",
+          "dica_titulo": "Stuck?",
+          "dica_pergunta": "Nothing new has turned up for a while. Want a hint?",
+          "dica_sim": "Give me a hint",
+          "dica_nao": "No, I got this",
+          "dica_comodo": "Hint: what you're missing is in \"{lugar}\".",
+          "dica_aqui": "Hint: it's right here. Look at what's blinking.",
+          "dica_quadro": "Hint: connect the two blinking cards.",
+          "dica_volta": "Hint: you're still missing a clue. Go back to the room and search.",
+          "dica_quadro_ja": "You found everything. Build the board."
         },
         "tipos": {
           "investigacao": "Investigation",

@@ -854,7 +854,16 @@
           },
           "abrir": "Abrir",
           "levantar": "Levantar",
-          "vazio": "Nada aquí."
+          "vazio": "Nada aquí.",
+          "dica_titulo": "¿Atorado?",
+          "dica_pergunta": "Hace rato que no aparece nada nuevo. ¿Quieres una pista?",
+          "dica_sim": "Quiero una pista",
+          "dica_nao": "No, yo lo encuentro",
+          "dica_comodo": "Pista: lo que falta está en \"{lugar}\".",
+          "dica_aqui": "Pista: está aquí. Fíjate en lo que parpadea.",
+          "dica_quadro": "Pista: une las dos tarjetas que parpadean.",
+          "dica_volta": "Pista: todavía falta algo. Vuelve al cuarto y busca.",
+          "dica_quadro_ja": "Ya encontraste todo. Arma el tablero."
         },
         "tipos": {
           "investigacao": "Investigación",
