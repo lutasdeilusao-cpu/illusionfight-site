@@ -97,8 +97,8 @@ export function Batalha({ batalha, membros, velocidade, t, agir }) {
   const encontro = encontroAtual(batalha)
   const trecho = trechoAtual(rota, distancia)
   const lutando = vidaRival != null && !!encontro
-  // no passo da chegada a posição ainda está andando: só entra em guarda depois, e aí trava a posição
-  const parado = lutando && ultimo != null
+  // encostou no rival: para de andar na hora e trava a posição (sem deslizar até a primeira troca)
+  const parado = lutando
   const distanciaInteira = Math.floor(distancia)
   const frenteMundo = coordenada(distancia, trecho)
   const camera = Math.min(150, Math.max(0, frenteMundo - 42))
@@ -114,7 +114,7 @@ export function Batalha({ batalha, membros, velocidade, t, agir }) {
         ...alvo,
         x: Math.max(posicaoFrente + 11, rivalMundo - camera - aprox),
         animacao: alvo.inicio !== encontro?.inicio || !parado ? 'passo'
-          : ultimo.recebeu ? 'golpe' : ultimo.dano ? 'atingido' : 'parado',
+          : ultimo?.recebeu ? 'golpe' : ultimo?.dano ? 'atingido' : 'parado',
       }
     })
     .filter(alvo => alvo.x <= 107)

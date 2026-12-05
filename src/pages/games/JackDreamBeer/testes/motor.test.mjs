@@ -63,7 +63,10 @@ test('Kim entra como Diabo depois do Carvão (Becos), Nina na Delegacia, uma vez
   assert.equal(onibus.saldo.cerveja, 30 + 26 + ROTAS.onibus.premio.cerveja)
   assert.equal(nivelAberto(onibus, 'onibus'), 1)
   const treino = fecharRota(reduzir(onibus, { tipo: 'resultado' }), 'onibus')
-  const becos = fecharRota(reduzir(treino, { tipo: 'resultado' }), 'becos')
+  const pronto = reduzir(treino, { tipo: 'resultado' })
+  // os Becos (Carvão) pedem o bando no nível 3: farma o ônibus antes
+  pronto.bando = { ...pronto.bando, membros: { ...pronto.bando.membros, jack: { ...pronto.bando.membros.jack, nivel: 3 } } }
+  const becos = fecharRota(pronto, 'becos')
   assert.deepEqual(becos.bando.party, ['kim', 'jack'])
   assert.equal(becos.bando.membros.kim.visual, 'diabo')
   const vila = { ...reduzir(becos, { tipo: 'resultado' }), concluidas: { ...becos.concluidas, ferrovia: 1 }, cidade: 'vila', local: 'delegacia' }

@@ -193,7 +193,7 @@ export function trechoAtual(rota, distancia) {
 }
 
 export const NIVEL_MAX = 10
-const NIVEL_DE_ENTRADA = { onibus: 1, becos: 1, ...NIVEL_MURO }
+const NIVEL_DE_ENTRADA = { onibus: 1, becos: 3, ...NIVEL_MURO }
 // Cada ponto de perigo acima do primeiro pede mais dois níveis do bando, até o teto.
 export const nivelMinimoDaRota = (rota, perigo = 1) => Math.min(NIVEL_PERSONAGEM_MAX,
   (NIVEL_DE_ENTRADA[rota] ?? ROTAS[rota]?.requisito?.nivelMin ?? nivelMinimoDoDegrau(DEGRAU[rota] ?? 0)) + (perigo - 1) * 2)
@@ -211,7 +211,7 @@ export const fatorPremio = nivel => 1 + .35 * (nivel - 1)
 
 // Degrau da rota na trilha de Marelia: quanto mais longe, mais duro (o bando cresce, os rivais também).
 // Cada chefe novo pede farm do anterior: nível, espólio, equipamento e melhoria.
-export const DEGRAU = { onibus: 0, becos: .5, feira: 1.5, cais: 2.5, porto: 3.5, ferrovia: 4.5, conjunto: 6, telhados: 7,
+export const DEGRAU = { onibus: 0, becos: .8, feira: 1.5, cais: 2.5, porto: 3.5, ferrovia: 4.5, conjunto: 6, telhados: 7,
   escadaria: 8, mina: 9, portaAco: 10, geleira: 11, festa: 12, ilha: 12,
   ...Object.fromEntries(Object.entries({ ...MASMORRAS, ...ROTAS_ALBUM }).map(([id, m]) => [id, m.degrau])) }
 export const CURVA = { vida: .5, dano: .18, nivelVida: .42, nivelDano: .26 }
