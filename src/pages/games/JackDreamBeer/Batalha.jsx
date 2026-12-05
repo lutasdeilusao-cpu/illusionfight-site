@@ -35,7 +35,7 @@ function FichaMembro({ membro, progresso, t, selecionar, selecionado }) {
   return (
     <div className="jdb-luta-ficha jdb-luta-membro" data-membro={id} data-ko={ko} data-selecionado={selecionado}>
       {selecionar ? (
-        <button type="button" className="jdb-luta-alvo" aria-label={nome} aria-pressed={selecionado}
+        <button type="button" className="jdb-luta-alvo" aria-label={nome} aria-describedby="jdb-alvo-atual" aria-pressed={selecionado}
           disabled={ko} onClick={selecionar}><RetratoMembro id={id} /></button>
       ) : <RetratoMembro id={id} />}
       <div className="jdb-luta-medidores">
@@ -205,6 +205,9 @@ export function Batalha({ batalha, membros, velocidade, t, agir }) {
           ))}
         </div>
       )}
+      {emBando && <p id="jdb-alvo-atual" className="jdb-luta-alvo-atual" role="status">
+        {alvo ? t('alvoSelecionado').replace('{membro}', t(`membro-${alvo.id}`)) : t('alvoAutomatico')}
+      </p>}
       <div className="jdb-luta-golpes">
         <button type="button" className="jdb-medalha jdb-medalha-g" data-jdb-atalho="x" aria-label={`${t('gole')}${alvoRotulo} (Q / X)`}
           disabled={golesRestantes <= 0 || !!batalha.comando || !candidatos.some(membro => membro.vida < membro.vidaMax)}

@@ -3,14 +3,15 @@ import { useSearchParams } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { JACK_PREVIEW_VERSION } from '../../../config/version'
 import { useAuth } from '../../../context/AuthContext'
+import { ADMIN_EMAILS } from '../../../config/launch'
 import { useLanguage } from '../../../context/LanguageContext'
 import { useReader } from '../../../context/ReaderContext'
 import {
-  clima, destinoLiberado, eNoite, interacaoLocal, limiteAuto, PRIMEIRA_CERVEJA,
-  perigo, proximoHorario, rotaLiberada, tarefaAtual, treinoAtual, VELOCIDADES,
+  bloqueioDestino, bloqueioLocal, bloqueioRota, clima, destinoLiberado, eNoite, interacaoLocal, limiteAuto, PRIMEIRA_CERVEJA,
+  obstaculoParaIniciar, perigo, proximoHorario, rotaLiberada, tarefaAtual, treinoAtual, VELOCIDADES,
 } from './engine'
 import { CIDADES, ESPOLIO_DO_RIVAL, IDS_CIDADES, LOCAL_DA_TAREFA, LOJAS, LOCAIS_DAS_ROTAS, ROTAS, SERVICOS } from './world'
-import { linguagem } from './text'
+import { linguagem, textoBloqueio } from './text'
 import { Batalha, ResultadoBatalha, TipoExpedicao } from './Batalha'
 import Bolsa from './Bolsa'
 import Loja from './Loja'
@@ -73,7 +74,7 @@ export default function JackPreview() {
   const modoQA = params.get('modo') === 'qa'
   const { setReaderMode } = useReader()
   const { t, descricao, dica: dicaBase, nomeLocal } = useMemo(() => linguagem(locale), [locale])
-  const { user } = useAuth()
+  const { user, perfil } = useAuth()
   const { estado, slot, acelerada, agir, abrir, apagar, sair, salvar, carregar, registros, status } = useJornada(user?.id)
   // QA (só no modo acelerado do admin): o bot lê o estado para decidir o que tocar na tela; nunca escreve por aqui
   useEffect(() => {
@@ -82,6 +83,7 @@ export default function JackPreview() {
     return () => { delete window.__jdbQA }
   }, [acelerada, estado])
   const [dentro, setDentro] = useState(false)
+  const [localTocado, setLocalTocado] = useState(null)
   const [opcoes, setOpcoes] = useState(false)
   const [escolhendoSlot, setEscolhendoSlot] = useState(false)
   const [preferencias, setPreferencias] = useState(carregarPreferencias)
@@ -92,6 +94,8 @@ export default function JackPreview() {
     guardarPreferencias(novas)
   }
   const container = useRef(null)
+  const formatoSaldo = useMemo(() => new Intl.NumberFormat(locale), [locale])
+  const formatoCurto = useMemo(() => new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 }), [locale])
   const { tela, velocidade, segundos, cidade, local, saldo } = estado
   const ativo = slot !== null && !['intro', 'producao', 'batalha', 'resultado'].includes(tela)
   const entradaDoJogo = tela === 'titulo'
@@ -109,6 +113,12 @@ export default function JackPreview() {
     setDentro(false)
     agir('local', id)
   }
+  const localDoCartao = CIDADES[cidade].locais.includes(localTocado) ? localTocado : local
+  const travaDoLocal = bloqueioLocal(estado, localDoCartao)
+  const rotasDoCartao = LOCAIS_DAS_ROTAS[localDoCartao] ?? []
+  const travaDasRotas = rotasDoCartao.length && rotasDoCartao.every(id => !rotaLiberada(estado, id))
+    ? bloqueioRota(estado, rotasDoCartao[0]) : null
+  const motivoLocal = textoBloqueio(travaDoLocal ?? travaDasRotas, t)
   const noite = eNoite(segundos)
   const objetivo = tarefaAtual(estado)
   const treino = treinoAtual(estado)
@@ -141,6 +151,7 @@ export default function JackPreview() {
   const retrato = arteJack({ paje: 'retrato-paje', delegacia: 'retrato-nina', escritorio: 'retrato-duarte', clube: 'retrato-rei', ilha: 'retrato-kronos', radio: 'retrato-freddy', pensao: 'retrato-lenna', alfaiataria: 'retrato-shuntaro' }[local] ?? 'retrato-jack')
   const viajar = id => {
     setDentro(false)
+    setLocalTocado(null)
     agir('viajar', id)
     agir('tela', 'mapa')
   }
@@ -158,7 +169,7 @@ export default function JackPreview() {
     } else if (tela === 'batalha') {
       container.current?.querySelector('.jdb-luta-recuar')?.focus({ preventScroll: true })
     } else if (tela === 'mapa') {
-      container.current?.querySelector(dentro ? ':is(.jdb-interacao, .jdb-loja) button:not(:disabled)' : '.jdb-rua')
+      container.current?.querySelector(dentro ? ':is(.jdb-interior, .jdb-loja) button:not(:disabled)' : '.jdb-cena')
         ?.focus({ preventScroll: true })
     }
   }, [dentro, opcoes, tela])
@@ -169,6 +180,8 @@ export default function JackPreview() {
     const emPercurso = estado.batalha?.rota === id
     const tempo = atividade?.proximo == null ? null : atividade.proximo - segundos
     const rota = ROTAS[id]
+    const bloqueio = textoBloqueio(bloqueioRota(estado, id), t)
+    const obstaculo = bloqueio || emPercurso ? null : obstaculoParaIniciar(estado, id)
     const imagem = arteJack(`luta-${id}`) ?? arteJack(`via-${id}-1`) ?? arteJack(id === 'boteco' || id === 'rotaBoteco' ? 'local-boteco' :
       id === 'rotaOficina' ? 'local-oficina' : 'local-cais')
     const total = tempo === null ? 0 : Math.max(1, atividade.proximo - (atividade.inicio ?? atividade.proximo - rota.duracao))
@@ -177,7 +190,7 @@ export default function JackPreview() {
         {arteJack(`icone-${moeda}`) ? <img src={arteJack(`icone-${moeda}`)} alt={t(moeda)} /> : t(moeda)}{sinal}{valor}
       </span>
     ))
-    const farm = CONFRONTOS[id] && rotaLiberada(estado, id)
+    const farm = CONFRONTOS[id] && !bloqueio
     const nivel = farm ? nivelDe(estado, id) : 1
     const aberto = farm ? nivelAberto(estado, id) : 1
     const risco = farm ? perigo(estado, id, nivel) : 0
@@ -226,12 +239,13 @@ export default function JackPreview() {
               )}
             </div>
           )}
-          {rotaLiberada(estado, id) && (
+          {bloqueio ? <p className="jdb-motivo">{bloqueio}</p> : (
             <div className="jdb-ticket-acoes">
               {emPercurso
                 ? <button type="button" className="jdb-preview-principal" onClick={() => agir('acompanhar')}>{t('acompanharPercurso')}</button>
-                : <button type="button" className="jdb-preview-principal" disabled={tempo !== null || Boolean(estado.batalha && CONFRONTOS[id])}
-                    onClick={() => agir('rota', id)}>{t(CONFRONTOS[id] ? 'iniciarBatalha' : 'iniciarRota')}</button>}
+                : <button type="button" className="jdb-preview-principal" aria-disabled={obstaculo ? true : undefined}
+                    aria-describedby={obstaculo ? `jdb-motivo-${id}` : undefined}
+                    onClick={() => { if (!obstaculo) agir('rota', id) }}>{t(CONFRONTOS[id] ? 'iniciarBatalha' : 'iniciarRota')}</button>}
               {rodadas > 0 && (
                 <button type="button" disabled={emPercurso} aria-pressed={!!atividade?.auto}
                   onClick={() => agir('auto', id)}>
@@ -240,6 +254,7 @@ export default function JackPreview() {
               )}
             </div>
           )}
+          {obstaculo && <p id={`jdb-motivo-${id}`} className="jdb-motivo">{t(obstaculo)}</p>}
         </div>
         {vitrine && atividade?.auto && <span className="jdb-ticket-carimbo" aria-hidden="true" />}
       </article>
@@ -271,7 +286,7 @@ export default function JackPreview() {
   }
 
   return (
-    <main ref={container} className="jdb-preview" data-tela={tela}
+    <main ref={container} className="jdb-preview" data-tela={tela} data-com-doca={ativo && !opcoes}
       data-texto={preferencias.texto} data-sem-movimento={preferencias.movimento}>
       {fundo && <img className="jdb-fundo" src={fundo} alt="" />}
       <Helmet>
@@ -283,7 +298,7 @@ export default function JackPreview() {
         {status && (
           <div role="status" className="jdb-preview-erro">
             {t(status)}
-            {status === 'erroSave' && <button type="button" onClick={ativo ? salvar : carregar}>{t('retry')}</button>}
+            {(status === 'erroSave' || status === 'savePendente') && <button type="button" onClick={slot !== null ? salvar : carregar}>{t('retry')}</button>}
             {status === 'conflitoSave' && <button type="button" onClick={sair}>{t('titulo')}</button>}
           </div>
         )}
@@ -294,7 +309,9 @@ export default function JackPreview() {
           <>
         {entradaDoJogo && escolhendoSlot && (
           <Slots registros={registros} t={t} nomeLocal={nomeLocal} ocupado={status === 'carregando'}
-            abrir={id => { setEscolhendoSlot(false); abrir(id) }} apagar={apagar} voltar={() => setEscolhendoSlot(false)} />
+            admin={perfil?.is_admin === true || ADMIN_EMAILS.includes(user?.email)
+              || (import.meta.env.DEV && localStorage.getItem('ldi-qa-admin') === '1')}
+            abrir={(id, novo) => { setEscolhendoSlot(false); abrir(id, false, novo) }} apagar={apagar} voltar={() => setEscolhendoSlot(false)} />
         )}
         {entradaDoJogo && !escolhendoSlot && (
           <section className="jdb-titulo">
@@ -305,10 +322,6 @@ export default function JackPreview() {
                 onClick={() => (modoQA ? abrir(SLOT_ACELERADO) : setEscolhendoSlot(true))}>
                 {modoQA ? t('modoAcelerado') : t('inicio')}
               </button>
-              {!modoQA && (
-                <button type="button" disabled={status === 'carregando' || status === 'erroSave'}
-                  onClick={() => abrir(SLOT_ACELERADO)}>{t('modoAcelerado')}</button>
-              )}
               <button type="button" onClick={() => setOpcoes(true)}>{t('opcoes')}</button>
             </div>
             {modoQA && <small>v{JACK_PREVIEW_VERSION}</small>}
@@ -344,9 +357,16 @@ export default function JackPreview() {
           <>
             <header className="jdb-hud">
               <div className="jdb-hud-recursos">
-                <span><IconeRecurso moeda="cerveja" /><strong>{saldo.cerveja}</strong></span>
-                {saldo.notas > 0 && <span><IconeRecurso moeda="notas" /><strong>{saldo.notas}</strong></span>}
-                {saldo.fragmentos > 0 && <span><IconeRecurso moeda="fragmentos" /><strong>{saldo.fragmentos}</strong></span>}
+                {['cerveja', 'notas', 'fragmentos'].filter(id => id === 'cerveja' || saldo[id] > 0).map(id => {
+                  const inteiro = `${t(id)}: ${formatoSaldo.format(saldo[id])}`
+                  return (
+                    <span key={id} title={inteiro}>
+                      <IconeRecurso moeda={id} />
+                      <strong aria-hidden="true">{formatoCurto.format(saldo[id])}</strong>
+                      <span className="jdb-sr">{inteiro}</span>
+                    </span>
+                  )
+                })}
               </div>
               <div className="jdb-hud-relogio" title={`${t(noite ? 'noite' : 'dia')} · ${t(tempoAgora)}`}>
                 <img src={arteJack(noite ? 'clima-lua' : 'clima-sol') ?? arteJack('estado-tempo')} alt={t(noite ? 'noite' : 'dia')} />
@@ -356,7 +376,7 @@ export default function JackPreview() {
               <div className="jdb-hud-botoes">
                 {pip.suportado && (
                   <button type="button" className="jdb-medalha jdb-medalha-p" data-jdb-atalho="y" aria-pressed={!!pip.janela}
-                    aria-label={t('janelaMini')} title={`${t('janelaMini')} (Y / P)`} onClick={pip.janela ? pip.fechar : pip.abrir}>
+                    aria-label={t('janelaMini')} title={`${t('janelaMini')} (E / P)`} onClick={pip.alternar}>
                     <img src={arteJack('nav-mini') ?? arteJack('nav-atividades')} alt="" />
                   </button>
                 )}
@@ -377,6 +397,7 @@ export default function JackPreview() {
                 ))}
               </div>
             </header>
+            {pip.aviso && <p className="jdb-preview-erro" role="status">{t(pip.aviso)}</p>}
             {(estado.batalha || estado.resultado) && (
               <button type="button" className="jdb-luta-recuar" onClick={() => agir(estado.batalha ? 'acompanhar' : 'verResultado')}>
                 <img src={arteJack(estado.batalha ? 'nav-atividades' : 'nav-diario')} alt="" />
@@ -400,7 +421,7 @@ export default function JackPreview() {
                     </button>
                   )}
                   <div className="jdb-tickets">
-                    {(LOCAIS_DAS_ROTAS[local] ?? []).filter(id => rotaLiberada(estado, id)).map(id => mostrarRota(id, true))}
+                    {(LOCAIS_DAS_ROTAS[local] ?? []).map(id => mostrarRota(id, true))}
                   </div>
                 </>
               ) : (
@@ -423,7 +444,7 @@ export default function JackPreview() {
                   </button>
                 )}
                 <div className="jdb-tickets">
-                  {(LOCAIS_DAS_ROTAS[local] ?? []).filter(id => rotaLiberada(estado, id)).map(id => mostrarRota(id, true))}
+                  {(LOCAIS_DAS_ROTAS[local] ?? []).map(id => mostrarRota(id, true))}
                 </div>
                 {local === 'oficina' && saldo.material > 0 && (
                   <div className="jdb-tickets">
@@ -441,14 +462,17 @@ export default function JackPreview() {
             ) : (
               <>
                 <Cena key={cidade} estado={estado} noite={noite} nomeLocal={nomeLocal} t={t} destaque={destaque}
-                  rodando={rodando} reduzido={preferencias.movimento} selecionar={selecionarLocal} visitar={() => setDentro(true)} />
+                  rodando={rodando} reduzido={preferencias.movimento} selecionar={selecionarLocal}
+                  aoEscolher={setLocalTocado} visitar={() => setDentro(true)} />
                 <div className="jdb-balao jdb-balao-rua">
                   <img className="jdb-balao-retrato" src={arteJack('retrato-jack')} alt="" />
-                  <h2>{nomeLocal(local)}</h2>
-                  <Datilo texto={objetivo === 'final' ? t('final') : dica(objetivo)} parado={preferencias.movimento} />
-                  <button type="button" className="jdb-preview-principal" onClick={() => setDentro(true)}>
+                  <h2>{nomeLocal(localDoCartao)}</h2>
+                  {motivoLocal ? <p className="jdb-motivo" role="status">{motivoLocal}</p>
+                    : localDoCartao !== local ? <p role="status">{t('indoParaLocal').replace('{local}', nomeLocal(localDoCartao))}</p>
+                    : <Datilo texto={objetivo === 'final' ? t('final') : dica(objetivo)} parado={preferencias.movimento} />}
+                  {localDoCartao === local && !travaDoLocal && <button type="button" className="jdb-preview-principal" onClick={() => setDentro(true)}>
                     {t('visitar')}{LOCAL_DA_TAREFA[objetivo] === local && <span className="jdb-exclama" aria-hidden="true">!</span>}
-                  </button>
+                  </button>}
                 </div>
               </>
             )}
@@ -462,10 +486,11 @@ export default function JackPreview() {
               <article className="jdb-expedicao" key={id}>
                 <img className="jdb-expedicao-arte" alt=""
                   src={destinoLiberado(estado, id) ? fundoCidade(id, true) : arteJack(`cena-${id}-apagada`) ?? fundoCidade(id, true)} />
-                <div><h3>{t(id)}</h3><p>{descricao(id)}</p></div>
-                <button type="button" disabled={id === cidade || !destinoLiberado(estado, id)} onClick={() => viajar(id)}>
-                  {t(id === cidade ? 'aqui' : destinoLiberado(estado, id) ? 'ir' : 'bloqueado')}
-                </button>
+                <div><h3>{t(id)}</h3><p>{descricao(id)}</p>
+                  {!destinoLiberado(estado, id) && <p className="jdb-motivo">{textoBloqueio(bloqueioDestino(estado, id), t)}</p>}
+                </div>
+                {id === cidade ? <span>{t('aqui')}</span>
+                  : destinoLiberado(estado, id) && <button type="button" onClick={() => viajar(id)}>{t('ir')}</button>}
               </article>
             ))}
           </section>
@@ -512,7 +537,7 @@ export default function JackPreview() {
                   {t('avisos')}{avisos.permitido ? ' ✓' : ''}
                 </button>
               )}
-              {pip.suportado && <button type="button" onClick={pip.abrir}>{t('janelaMini')}</button>}
+              {pip.suportado && <button type="button" aria-pressed={!!pip.janela} onClick={pip.alternar}>{t('janelaMini')}</button>}
               <button type="button" onClick={() => setOpcoes(true)}>{t('opcoes')}</button>
               <button type="button" onClick={sair}>{t('titulo')}</button>
               {acelerada && <button type="button" onClick={() => { if (window.confirm(t('confirmar'))) abrir(slot, true) }}>{t('reiniciar')}</button>}
@@ -534,7 +559,7 @@ export default function JackPreview() {
             {sessoes.map(id => (
               <button type="button" key={id} aria-pressed={tela === id} aria-label={t(id)}
                 data-destaque={id === 'viagem' && !objetivoAqui && objetivo !== 'final'} onClick={() => {
-                if (id === 'mapa') setDentro(false)
+                if (id === 'mapa') { setDentro(false); setLocalTocado(null) }
                 agir('tela', id)
               }}>
                 {arteJack(`nav-${id}`) && <img src={arteJack(`nav-${id}`)} alt="" width="30" height="30" />}

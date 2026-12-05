@@ -35,6 +35,7 @@ export function novaPartida() {
     melhorias: bando.membros.jack.melhorias,
     concluidas: {},
     rotas: {},
+    ultimaTransacao: 0,
     eventos: [],
     tela: 'titulo',
     velocidade: 1,
@@ -161,53 +162,72 @@ function paraBairros(estado) {
 
 // Bairros abrem conforme os chefes caem (ordem da campanha Marelia, 1951)
 const ABRE_BAIRRO = { feira: 'boteco', baixada: 'cais', vila: 'ferrovia', morro: 'telhados', alto: 'escadaria', laje: 'portaAco' }
+const vence = rota => ({ chave: 'bloqueioVitoria', alvo: rota })
+const exigeFlag = alvo => ({ chave: 'bloqueioMarco', alvo })
+const exigeNivel = nivel => ({ chave: 'bloqueioNivel', nivel })
+
 export function destinoLiberado(estado, cidade) {
-  if (!CIDADES[cidade]) return false
-  return cidade === 'pista' || !!estado.concluidas[ABRE_BAIRRO[cidade]]
+  return !!CIDADES[cidade] && !bloqueioDestino(estado, cidade)
 }
-export function localDisponivel(estado, local) {
-  const { flags, concluidas } = estado
-  if (local === 'onibus') return !!flags.bengala
-  if (local === 'ultimoGole') return !!concluidas.onibus
-  if (local === 'boteco') return !!concluidas.becos
-  if (local === 'escritorio') return !!concluidas.mina
-  if (local === 'ilha') return !!concluidas.festa
-  return true
+export function bloqueioDestino(estado, cidade) {
+  const rota = ABRE_BAIRRO[cidade]
+  return rota && !estado.concluidas[rota] ? vence(rota) : null
 }
+const LOCAL_APOS_ROTA = { ultimoGole: 'onibus', boteco: 'becos', escritorio: 'mina', ilha: 'festa' }
+export function bloqueioLocal(estado, local) {
+  if (local === 'onibus' && !estado.flags.bengala) return exigeFlag('bengala')
+  const rota = LOCAL_APOS_ROTA[local]
+  return rota && !estado.concluidas[rota] ? vence(rota) : null
+}
+export const localDisponivel = (estado, local) => !bloqueioLocal(estado, local)
 // Limiares do schema 2 usados para preservar muros já transpostos na migração.
 const TREINO_ANTERIOR = { feira: ['becos', 3], cais: ['feira', 4], porto: ['cais', 5], ferrovia: ['porto', 5],
   conjunto: ['ferrovia', 6], telhados: ['conjunto', 6], escadaria: ['telhados', 7], mina: ['escadaria', 7],
   portaAco: ['mina', 8], geleira: ['portaAco', 8], festa: ['geleira', 9] }
 export const muroAberto = (estado, id) => nivelDoBando(estado) >= (NIVEL_MURO[id] ?? 1)
+const ROTA_APOS_VITORIA = {
+  becos: 'onibus', boteco: 'becos', feira: 'boteco', remessa: 'cais', porto: 'cais',
+  ferrovia: 'porto', telhados: 'conjunto', escadaria: 'telhados', mina: 'escadaria',
+  geleira: 'portaAco', festa: 'geleira', ilha: 'festa',
+}
+const ROTA_APOS_MARCO = {
+  onibus: ['bengala'], cais: ['sinal'], rotaBoteco: ['rotaBoteco'], rotaOficina: ['rotaOficina'],
+  conjunto: ['ninaNoBando', 'delegacia'], caisNoite: ['lenteInstalada', 'observatorio'], portaAco: ['livroCaixa'],
+}
+
 export function rotaLiberada(estado, id) {
   if (MASMORRAS[id]) return destinoLiberado(estado, MASMORRAS[id].bairro) && masmorraLiberada(estado, id)
   if (ROTAS_ALBUM[id]) return destinoLiberado(estado, ROTAS_ALBUM[id].bairro) && rotaAlbumLiberada(estado, id)
   return muroAberto(estado, id) && rotaNaTrilha(estado, id) && (!CONFRONTOS[id] || nivelAberto(estado, id) > 0)
 }
 function rotaNaTrilha(estado, id) {
-  const { flags, concluidas } = estado
-  switch (id) {
-    case 'onibus': return !!flags.bengala
-    case 'becos': return !!concluidas.onibus
-    case 'boteco': return !!concluidas.becos
-    case 'feira': return !!concluidas.boteco
-    case 'cais': return !!flags.sinal
-    case 'remessa': return !!concluidas.cais
-    case 'rotaBoteco':
-    case 'rotaOficina': return !!flags[id]
-    case 'porto': return !!concluidas.cais
-    case 'ferrovia': return !!concluidas.porto
-    case 'conjunto': return !!flags.ninaNoBando
-    case 'telhados': return !!concluidas.conjunto
-    case 'escadaria': return !!concluidas.telhados
-    case 'mina': return !!concluidas.escadaria
-    case 'caisNoite': return !!flags.lenteInstalada
-    case 'portaAco': return !!flags.livroCaixa
-    case 'geleira': return !!concluidas.portaAco
-    case 'festa': return !!concluidas.geleira
-    case 'ilha': return !!concluidas.festa
-    default: return false
+  const rota = ROTA_APOS_VITORIA[id]
+  const marco = ROTA_APOS_MARCO[id]?.[0]
+  return rota ? !!estado.concluidas[rota] : !!marco && !!estado.flags[marco]
+}
+
+export function bloqueioRota(estado, id) {
+  if (rotaLiberada(estado, id)) return null
+  const especial = MASMORRAS[id] ?? ROTAS_ALBUM[id]
+  if (especial) {
+    const { rota, chefe, nivelMin } = especial.requisito
+    const pendente = [rota, chefe].find(requisito => requisito && !estado.concluidas[requisito])
+    return bloqueioDestino(estado, especial.bairro)
+      ?? (pendente ? vence(pendente) : exigeNivel(nivelMin))
   }
+  const rota = ROTA_APOS_VITORIA[id]
+  if (rota && !estado.concluidas[rota]) return vence(rota)
+  const [flag, marco = flag] = ROTA_APOS_MARCO[id] ?? []
+  if (flag && !estado.flags[flag]) return exigeFlag(marco)
+  return exigeNivel(Math.max(NIVEL_MURO[id] ?? 1, CONFRONTOS[id] ? nivelMinimoDaRota(id, 1) : 1))
+}
+
+export function obstaculoParaIniciar(estado, id) {
+  if (estado.batalha) return 'rotaComBatalha'
+  if (estado.rotas[id]?.proximo != null) return 'rotaEmCurso'
+  if (CONFRONTOS[id] && estado.resultado) return 'rotaComResultado'
+  if (!podePagar(estado.saldo, ROTAS[id].custo)) return 'saldo'
+  return null
 }
 
 function premioDaRota(estado, id, nivel = CONFRONTOS[id] ? nivelDe(estado, id) : 1, party = estado.bando.party) {
@@ -522,7 +542,16 @@ function interagir(estado) {
   return atual
 }
 
+export const TIPOS_TRANSACAO = new Set(['rota', 'auto', 'comprar', 'melhorar', 'receberMissao', 'gole'])
+
 export function reduzir(estado, acao) {
+  const { transacao } = acao
+  if (!TIPOS_TRANSACAO.has(acao.tipo) || transacao === undefined) return reduzirAcao(estado, acao)
+  if (!Number.isSafeInteger(transacao) || transacao <= (estado.ultimaTransacao ?? 0)) return estado
+  return { ...reduzirAcao(estado, acao), ultimaTransacao: transacao }
+}
+
+function reduzirAcao(estado, acao) {
   if (acao.tipo === 'avancar') return avancar(estado, acao.segundos)
   const base = { ...estado, erro: null }
   const { id } = acao
@@ -614,9 +643,10 @@ export function reduzir(estado, acao) {
       }, 'viagem', id)
     case 'comprar': {
       const item = ITENS[id] ?? SERVICOS[id]
-      if (!item || !podePagar(base.saldo, { [item.moeda]: item.preco })) return { ...base, erro: 'saldo' }
+      if (!item) return estado
       if (ITENS[id] && (!base.flags.bengala || !LOJAS[base.local]?.includes(id) || base.itens[id] || restricaoDeCompra(base, id))) return estado
       if (SERVICOS[id] && (base.local !== 'oficina' || base.flags.rotaBoteco || base.flags.rotaOficina)) return estado
+      if (!podePagar(base.saldo, { [item.moeda]: item.preco })) return { ...base, erro: 'saldo' }
       const novo = { ...base, saldo: ajustarSaldo(base.saldo, { [item.moeda]: item.preco }, -1) }
       const campo = ITENS[id] ? 'itens' : 'flags'
       const comprado = { ...novo, [campo]: { ...base[campo], [id]: true } }
