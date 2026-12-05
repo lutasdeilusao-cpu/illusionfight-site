@@ -86,11 +86,15 @@ export function useAvisos(estado, t, ativo) {
     document.title = pendentes ? `(${pendentes}) ${base}` : base
   }, [pendentes])
 
+  // Bloqueado = o navegador recusou; o botão passa a explicar em vez de ficar mudo
+  const [bloqueado, setBloqueado] = useState(() => typeof Notification !== 'undefined' && Notification.permission === 'denied')
   const pedir = async () => {
     if (typeof Notification === 'undefined') return
-    setPermitido((await Notification.requestPermission()) === 'granted')
+    const resposta = await Notification.requestPermission()
+    setPermitido(resposta === 'granted')
+    setBloqueado(resposta === 'denied')
   }
-  return { permitido, pedir, suportado: typeof Notification !== 'undefined' }
+  return { permitido, bloqueado, pedir, suportado: typeof Notification !== 'undefined' }
 }
 
 // Snapshot do que mudou enquanto a aba esteve escondida (ou o jogo fechado).

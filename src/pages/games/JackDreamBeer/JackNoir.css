@@ -672,3 +672,6 @@ html:has(.jdb-preview[data-com-doca="true"]) {
 .jdb-preview button.jdb-lugar[data-travado="true"] img { filter: grayscale(1) brightness(.65); }
 .jdb-preview .jdb-motivo { color: var(--ambar); overflow-wrap: anywhere; }
 .jdb-pasta summary { cursor: pointer; user-select: none; }
+
+/* Outra aba salvou por cima: o jogo fica apagado e só o aviso responde, nada de botão mudo */
+.jdb-preview-pagina[data-conflito="true"] > :not(.jdb-preview-erro) { opacity: .4; pointer-events: none; user-select: none; }

@@ -14,17 +14,21 @@ async function gamepad(aba, botao) {
   await espera(40)
 }
 
-async function dedo(aba, tipo, ponto, fim) {
+export async function gestoDeToque(aba, pontos, { segurar = 0, fim } = {}) {
   const enviar = (type, coordenadas = []) => aba.cdp.send('Input.dispatchTouchEvent', {
-    type, touchPoints: coordenadas.map(({ x, y }) => ({ x, y, id: 0, radiusX: 5, radiusY: 5, force: 1 })),
+    type, touchPoints: coordenadas.map(({ x, y }, id) => ({ x, y, id, radiusX: 5, radiusY: 5, force: 1 })),
   })
-  await enviar('touchStart', [ponto])
+  await enviar('touchStart', pontos)
   try {
-    if (tipo === 'longo') await espera(700)
+    if (segurar) await espera(segurar)
     if (fim) {
+      const [ponto] = pontos
       for (let passo = 1; passo <= 10; passo++) {
         await espera(20)
-        await enviar('touchMove', [{ x: ponto.x + (fim.x - ponto.x) * passo / 10, y: ponto.y + (fim.y - ponto.y) * passo / 10 }])
+        await enviar('touchMove', [
+          { x: ponto.x + (fim.x - ponto.x) * passo / 10, y: ponto.y + (fim.y - ponto.y) * passo / 10 },
+          ...pontos.slice(1),
+        ])
       }
     }
   } finally { await enviar('touchEnd') }
@@ -89,7 +93,7 @@ export async function acionar(aba, alvo, entrada, { ponto, tipo = 'normal', quan
       await page.touchscreen.tap(x, y)
     }
     if (tipo === 'spam') for (let i = 0; i < quantidade; i++) await page.touchscreen.tap(x, y)
-    if (tipo === 'longo') await dedo(aba, 'longo', local)
+    if (tipo === 'longo') await gestoDeToque(aba, [local], { segurar: 700 })
   } else if (tipo === 'duplo') await page.mouse.dblclick(x, y)
   else if (tipo === 'spam') {
     for (let i = 0; i < quantidade; i++) await page.mouse.click(x, y, { clickCount: 1 })
@@ -109,7 +113,7 @@ export async function rolar(aba, entrada, direcao) {
   const x = Math.round(centro.x + centro.width * 0.5)
   if (entrada === 'toque') {
     const y = Math.round(vh * (direcao > 0 ? 0.72 : 0.34))
-    await dedo(aba, 'arrastar', { x, y }, { x, y: Math.round(y - direcao * vh * 0.3) })
+    await gestoDeToque(aba, [{ x, y }], { fim: { x, y: Math.round(y - direcao * vh * 0.3) } })
   } else if (entrada === 'mouse') {
     await aba.page.mouse.move(x, Math.round(vh * .55))
     await aba.page.mouse.wheel(0, direcao * 530)

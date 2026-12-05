@@ -1,7 +1,7 @@
 import { chromium } from 'playwright'
 import { readFileSync } from 'node:fs'
 import { parseEnv } from 'node:util'
-import { ignorarFalhaDeRede } from './oraculos.mjs'
+import { abortoDeSaveEmNavegacao, ignorarFalhaDeRede } from './oraculos.mjs'
 import { TABELA_SAVES } from '../../src/pages/games/JackDreamBeer/tempoServidor.js'
 
 export const MOVEL = { width: 390, height: 844 }
@@ -70,14 +70,14 @@ function credenciais() {
   return { email, senha }
 }
 
-export function criarNavegador(config, registro, denunciar) {
+export function criarNavegador(config, registro, denunciar, guardarAborto) {
   let browser
   let storage
   const conta = credenciais()
   const paginas = new Map()
   const metodosInjetados = new WeakSet()
 
-  async function abrir(movel, contextoExistente) {
+  async function abrir(movel, contextoExistente, normal) {
     if (!browser?.isConnected()) {
       browser = await chromium.launch({
         headless: true, executablePath: '/usr/bin/google-chrome',
@@ -95,7 +95,8 @@ export function criarNavegador(config, registro, denunciar) {
       page.setDefaultTimeout(3500)
       page.setDefaultNavigationTimeout(12000)
       const cdp = await context.newCDPSession(page)
-      const aba = { page, context, cdp, movel, estado: null, confirmado: null, falha: false, offline: false }
+      const aba = { page, context, cdp, movel, normal, estado: null, confirmado: null, falha: false, offline: false }
+      const visitasDasEscritas = new WeakMap()
       paginas.set(page, aba)
       page.on('close', () => paginas.delete(page))
       page.on('dialog', dialogo => dialogo.dismiss().catch(() => {}))
@@ -115,15 +116,23 @@ export function criarNavegador(config, registro, denunciar) {
           /failed to (load|fetch)/i.test(msg.text())) return
         void denunciar(aba, 'console.error', 'média', msg.text())
       })
+      page.on('request', req => { if (escrita(req)) visitasDasEscritas.set(req, aba.visita) })
       page.on('requestfailed', req => {
         const erro = req.failure()?.errorText || 'falha desconhecida'
-        const cancelamento = ignorarFalhaDeRede({
+        const falha = {
           erro, metodo: req.method(), url: req.url(), tipo: req.resourceType(),
-          trocandoDocumento: aba.navegando || aba.fechando,
-        })
-        if ((page.url().includes('/login') && !escrita(req)) || cancelamento ||
+          trocandoDocumento: aba.navegando || aba.fechando ||
+            (visitasDasEscritas.has(req) && visitasDasEscritas.get(req) !== aba.visita),
+        }
+        if ((page.url().includes('/login') && !escrita(req)) || ignorarFalhaDeRede(falha) ||
           (!escrita(req) && aba.offline && /ERR_INTERNET_DISCONNECTED/.test(erro)) || metodosInjetados.has(req)) return
-        void denunciar(aba, 'requisicao-falhou', 'média', `${req.method()} ${endpoint(req.url())} · ${erro}`)
+        const mensagem = `${req.method()} ${endpoint(req.url())} · ${erro}`
+        if (abortoDeSaveEmNavegacao(falha)) {
+          let estado
+          try { estado = req.postDataJSON()?.state } catch { /* Pode faltar o corpo da requisição cancelada. */ }
+          guardarAborto(aba, mensagem, estado)
+        }
+        else void denunciar(aba, 'requisicao-falhou', 'média', mensagem)
       })
       page.on('response', res => {
         const req = res.request()
@@ -177,10 +186,10 @@ export function criarNavegador(config, registro, denunciar) {
     await page.waitForURL(url => !url.pathname.endsWith('/login'), { timeout: 20000 })
   }
 
-  const urlJogo = (alias = false) => config.base + (alias ? ALIAS : ROTA) + (config.modo === 'real' ? '' : '?modo=qa')
+  const urlJogo = (alias = false, normal = config.modo === 'real') => config.base + (alias ? ALIAS : ROTA) + (normal ? '' : '?modo=qa')
 
   async function navegar(aba, alias = false) {
-    return trocarDocumento(aba, () => aba.page.goto(urlJogo(alias), { waitUntil: 'domcontentloaded' }))
+    return trocarDocumento(aba, () => aba.page.goto(urlJogo(alias, aba.normal), { waitUntil: 'domcontentloaded' }))
   }
 
   async function interromperSupabase(aba, sorteio) {

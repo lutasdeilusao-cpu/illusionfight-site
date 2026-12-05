@@ -98,6 +98,7 @@ const textos = {
   voltarJogo: ['Abrir o jogo', 'Open the game', 'Abrir el juego'],
   janelaMini: ['Janela mini', 'Mini window', 'Ventana mini'],
   avisos: ['Avisos', 'Alerts', 'Avisos'],
+  avisosBloqueados: ['bloqueados no navegador', 'blocked by the browser', 'bloqueados en el navegador'],
   especial: ['Golpe especial', 'Special strike', 'Golpe especial'],
   vagasAuto: ['Vagas automáticas', 'Automatic slots', 'Plazas automáticas'],
   chuva: ['Chuva', 'Rain', 'Lluvia'],
