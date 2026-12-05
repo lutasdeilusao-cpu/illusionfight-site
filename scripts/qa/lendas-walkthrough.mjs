@@ -347,11 +347,13 @@ while (!fim && Date.now() < LIMITE) {
     nota('  como jogar: ' + ((await p.locator('.ld-como .ld-pausa__titulo').innerText().catch(() => '')) || ''))
     await espera(1200); await tocar('.ld-como .ld-pausa__continuar', 600); continue
   }
-  // dificuldade da campanha (1ª luta): WK_DIF=facil|medio|dificil (padrão médio); WK_PRINT_DIF=<arquivo> tira print
+  // perdeu um desafio: a história não avança; o robô tenta de novo
+  if (await tem('.ld-deslize')) { nota('  perdeu o desafio: tenta de novo'); await espera(1500); await tocar('.ld-deslize .lk-botao--principal', 1500); continue }
+  // dificuldade da campanha (1ª luta): WK_DIF=muito_facil|facil|medio|dificil (padrão fácil); WK_PRINT_DIF=<arquivo> tira print
   if (await tem('.ld-dificuldade')) {
     await espera(1500)
     if (process.env.WK_PRINT_DIF) await p.screenshot({ path: process.env.WK_PRINT_DIF })
-    const i = { facil: 0, medio: 1, dificil: 2 }[process.env.WK_DIF || 'medio']
+    const i = { muito_facil: 0, facil: 1, medio: 2, dificil: 3 }[process.env.WK_DIF || 'facil']
     await p.locator('.ld-dificuldade__opcao').nth(i).click().catch(() => {}); await espera(1500); continue
   }
   // batalha facilitada: o walkthrough mostra o jogo de verdade, então recusa

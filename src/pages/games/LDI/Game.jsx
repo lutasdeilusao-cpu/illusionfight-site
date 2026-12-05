@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useLanguage } from '../../../context/LanguageContext'
 import { useReader } from '../../../context/ReaderContext'
 import { useEventos } from '../../../context/EventosContext'
-import { useLendasStore, DESLIZES_LIMITE, deslizesDe } from './store/useLendasStore'
+import { useLendasStore, DESLIZES_LIMITE } from './store/useLendasStore'
 import { veiaPorId, romano } from './data/veias'
 import Narrativa, { arteDe } from './components/Narrativa'
 import Escolhas from './components/Escolhas'
@@ -193,7 +193,6 @@ export default function Game() {
   const onEscolher = ch => {
     if (!prepararEscolha({ vencidaEm, bonusEnergia, cenasSemEncontro: cenasSemEncontro.current })) return
     if (ch.luta && vencidaEm !== cena.id) { ligarSom(); setEscolhaAberta(false); setLuta({ escolha: ch, tentativa: 0, vs: true }); return }
-    if (ch.jogo && ch.final_bom && ch.next_falha && deslizesDe(save) >= DESLIZES_LIMITE) { setEscolhaAberta(false); setFechado(true); escolher(ch, true); return }
     if (ch.jogo) { setEscolhaAberta(false); setJogo(ch); return }
     cenasSemEncontro.current++
     if (save.veia && !ch.luta && cenasSemEncontro.current >= ENCONTRO_FOLGA && Math.random() < ENCONTRO_CHANCE) {
@@ -231,7 +230,6 @@ export default function Game() {
     const ch = luta.escolha
     if (resultado === 'vitoria' && luta.abertura) { setLuta(null); setVencidaEm(cena.id) }
     else if (resultado === 'vitoria') { setLuta(null); escolher(ch) }
-    else if (ch.next_falha) { setLuta(null); escolher(ch, true) }
     else setLuta(l => ({ ...l, tentativa: l.tentativa + 1, oferta: !l.facil && !l.recusou && derrotas.current[id] >= DERROTAS_PRA_OFERECER }))
   }
   useEffect(() => { if (!luta?.oferta) return; const tm = setTimeout(() => focarPrimeiro('.ld-facil .ld-pausa__continuar'), 200); return () => clearTimeout(tm) }, [luta?.oferta])
@@ -265,7 +263,7 @@ export default function Game() {
   useEffect(() => { if (!refazer) return; const tm = setTimeout(() => setRefazer(0), 3200); return () => clearTimeout(tm) }, [refazer])
   const fimJogo = res => {
     const ch = jogo
-    if (!res.ok && !ch.next_falha) { setJogo({ ...ch }); setRefazer(n => n + 1); return }
+    // perdeu o desafio: não avança (Isaias, 05/12/2026) — tenta de novo ou volta pra escolha
     if (!res.ok) { setPerdeu({ ch, res }); return }
     setJogo(null)
     ganhar(res)
@@ -467,17 +465,14 @@ export default function Game() {
       {jogo && JOGOS[jogo.jogo?.tipo] && jaViu(jogo.jogo.tipo) && (() => { const Jogo = JOGOS[jogo.jogo.tipo]; return <Jogo key={refazer ? `r${refazer}` : 'j'} t={t} caso={jogo.jogo.id} onFim={fimJogo} /> })()}
       <AnimatePresence>
         {perdeu && (() => {
-          const n = deslizesDe(save) + 1
-          const aviso = perdeu.ch.aviso_falha || t('games.ldi.jogo.deslize_padrao')
           return (
             <motion.div key="perdeu" className="ld-deslize" role="alertdialog" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
               <div className="lk-painel ld-deslize__caixa">
                 <small>{t('games.ldi.jogo.deslize_titulo')}</small>
-                <p>{aviso}</p>
-                <b className={n >= DESLIZES_LIMITE ? 'is-ruim' : ''}>{t(n >= DESLIZES_LIMITE ? 'games.ldi.jogo.deslize_fecha' : 'games.ldi.jogo.deslize_conta', { n, max: DESLIZES_LIMITE })}</b>
+                <p>{t('games.ldi.jogo.deslize_obrigatorio')}</p>
                 <div className="ld-deslize__acoes">
                   <button type="button" className="lk-botao lk-botao--principal" onClick={() => { setJogo({ ...perdeu.ch }); setRefazer(r => r + 1); setPerdeu(null) }}>{t('games.ldi.jogo.deslize_tentar')}</button>
-                  <button type="button" className="lk-botao lk-botao--papel" onClick={() => { const { ch, res } = perdeu; setPerdeu(null); setJogo(null); ganhar(res); escolher(ch, true) }}>{t('games.ldi.jogo.deslize_seguir')}</button>
+                  <button type="button" className="lk-botao lk-botao--papel" onClick={() => { setPerdeu(null); setJogo(null); cancelarEscolha(); setEscolhaAberta(true) }}>{t('games.ldi.jogo.deslize_voltar')}</button>
                 </div>
               </div>
             </motion.div>
