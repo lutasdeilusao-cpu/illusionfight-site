@@ -409,7 +409,7 @@
 .jdb-cena { max-height: calc(100dvh - 17rem); max-width: calc((100dvh - 17rem) * 2 / 3); }
 .jdb-balao-rua { flex: none; }
 .jdb-ausencia-caixa { border-left-width: 16px; border-image-width: 14px 16px 14px 96px; padding-left: 96px; }
-.jdb-ausencia-caixa .jdb-balao-retrato { left: -2px; top: 6px; translate: 0 0; }
+.jdb-ausencia-caixa .jdb-balao-retrato { left: 14px; top: 50%; translate: 0 -50%; width: 72px; height: 72px; object-fit: contain; }
 
 /* ---------- Maleta (bolsa) ---------- */
 .jdb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

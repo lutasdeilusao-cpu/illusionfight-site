@@ -430,7 +430,7 @@ Fonte única: `src/config/version.js`. Versão atual de cada módulo.
 | `SITE_VERSION` | Site global | **10.487.55** |
 | `PP_VERSION` | Pesadelo Particular | 2.3.2 |
 | `LDI_VERSION` | Lendas do LDI | **3.56.1** |
-| `JACK_PREVIEW_VERSION` | Jack Dream Beer (campanha nova) | 0.8.0 |
+| `JACK_PREVIEW_VERSION` | Jack Dream Beer (campanha nova) | 0.8.1 |
 | `JACK_VERSION` | Jack Dream Beer | 5.4.1 |
 | `GANGUES_VERSION` | LDI Gangues | **3.130.0** |
 | `TAMA_VERSION` | Tamagoshi LDI | 3.4.2 |
