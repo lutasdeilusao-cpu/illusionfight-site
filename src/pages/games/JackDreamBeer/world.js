@@ -1,4 +1,5 @@
 import { ESPOLIO_MASMORRAS, MASMORRAS } from './masmorras.js'
+import { ESPOLIO_ALBUM, ROTAS_ALBUM } from './album.js'
 // Marelia, 1951: o jogo inteiro nos 7 bairros do LDI Gangues (IDS_CIDADES mantém o nome antigo da API).
 // pontos = % da arte 2:3 do bairro; ato sobe quando o Jack chega no bairro.
 const P = [[18, 80], [80, 80], [75, 45], [22, 47], [45, 12]]
@@ -48,6 +49,21 @@ export const ITENS = {
   ternoVerde: { moeda: 'fragmentos', preco: 260, espaco: 'casaco', caminhos: ['malandro', 'duelista'], poder: 5 },
   fedoraVerde: { moeda: 'fragmentos', preco: 220, espaco: 'cabeca', caminhos: ['malandro', 'duelista'], poder: 5 },
   radioBolso: { moeda: 'fragmentos', preco: 240, espaco: 'acessorio', caminhos: 'livre', poder: 5 },
+  chavePista: { espaco: 'acessorio', dono: 'jack', nivelMin: 3, poder: 1, icone: 'patua' },
+  brocheBaixada: { espaco: 'cabeca', dono: 'kim', nivelMin: 17, poder: 3, icone: 'fedora' },
+  medalhaVila: { espaco: 'acessorio', dono: 'nina', nivelMin: 23, poder: 3, icone: 'distintivo' },
+  garrafaBriga: { moeda: 'notas', preco: 80, espaco: 'arma', dono: 'jack', nivelMin: 12, poder: 2, caminhos: 'livre' },
+  manoplaCorrente: { moeda: 'notas', preco: 85, espaco: 'arma', dono: 'kim', nivelMin: 12, poder: 2, caminhos: 'livre' },
+  cassetete: { moeda: 'notas', preco: 80, espaco: 'arma', dono: 'nina', nivelMin: 12, poder: 2, caminhos: 'livre' },
+  baralhoMarcado: { moeda: 'notas', preco: 150, espaco: 'acessorio', dono: 'jack', nivelMin: 20, poder: 3, caminhos: 'livre' },
+  jaquetaDiabo: { moeda: 'notas', preco: 160, espaco: 'casaco', dono: 'kim', nivelMin: 20, poder: 3, caminhos: 'livre' },
+  capaPolicia: { moeda: 'notas', preco: 150, espaco: 'casaco', dono: 'nina', nivelMin: 20, poder: 3, caminhos: 'livre' },
+  fedoraChuva: { moeda: 'fragmentos', preco: 180, espaco: 'cabeca', dono: 'jack', nivelMin: 30, poder: 4, caminhos: 'livre' },
+  capuzDiabo: { moeda: 'fragmentos', preco: 190, espaco: 'cabeca', dono: 'kim', nivelMin: 30, poder: 4, caminhos: 'livre' },
+  boinaPolicia: { moeda: 'fragmentos', preco: 180, espaco: 'cabeca', dono: 'nina', nivelMin: 30, poder: 4, caminhos: 'livre' },
+  sobretudoCinza: { moeda: 'fragmentos', preco: 320, espaco: 'casaco', dono: 'jack', nivelMin: 45, poder: 5, caminhos: 'livre' },
+  ferradura: { moeda: 'fragmentos', preco: 300, espaco: 'acessorio', dono: 'kim', nivelMin: 45, poder: 5, caminhos: 'livre' },
+  apito: { moeda: 'fragmentos', preco: 300, espaco: 'acessorio', dono: 'nina', nivelMin: 45, poder: 5, caminhos: 'livre' },
 }
 // poder = degrau do item (1 começo … 5 fim): soma atributo e multiplica o ganho da melhoria
 for (const item of Object.values(ITENS)) item.equipamento = !!item.espaco
@@ -55,10 +71,10 @@ for (const item of Object.values(ITENS)) item.equipamento = !!item.espaco
 export const LOJAS = {
   paje: ['fermentador', 'mochila', 'patua', 'socoIngles'],
   penhores: ['engradado', 'capa', 'fedora', 'guardaChuva', 'dadosViciados', 'malaFalsa'],
-  barbearia: ['navalhaAlfaiate', 'jaquetaCouro', 'luvasVermelhas'],
-  delegacia: ['quepe', 'distintivo', 'katana'],
-  capela: ['sobretudo', 'lanterna', 'isqueiro', 'coleteCouro', 'portaEscudo', 'defumador'],
-  escritorio: ['ternoVerde', 'fedoraVerde', 'radioBolso'],
+  barbearia: ['navalhaAlfaiate', 'jaquetaCouro', 'luvasVermelhas', 'garrafaBriga', 'manoplaCorrente', 'cassetete'],
+  delegacia: ['quepe', 'distintivo', 'katana', 'baralhoMarcado', 'jaquetaDiabo', 'capaPolicia'],
+  capela: ['sobretudo', 'lanterna', 'isqueiro', 'coleteCouro', 'portaEscudo', 'defumador', 'fedoraChuva', 'capuzDiabo', 'boinaPolicia'],
+  escritorio: ['ternoVerde', 'fedoraVerde', 'radioBolso', 'sobretudoCinza', 'ferradura', 'apito'],
 }
 
 export const SERVICOS = {
@@ -122,9 +138,8 @@ export const ESPOLIO_DO_RIVAL = {
   golemCarvao: 'cristal', rainhaGeada: 'gelo',
   carvao: 'carvao', cobrador: 'navalha', michael: 'casca', furaBucho: 'dente', anderson: 'engrenagem', duarte: 'prata',
   ferrugem: 'engrenagem', zefa: 'dente', jason: 'cristal', contador: 'prata', retalho: 'pelo', brock: 'dente', rei: 'prata',
-  cobradora: 'navalha', gatoLuz: 'engrenagem', vigiaFarol: 'penaGaivota', sentinelaPredio: 'engrenagem', policial: 'navalha',
-  fogueteiro: 'carvao', umDosCinco: 'navalha', croupier: 'caco', costureiro: 'pelo', segurancaFesta: 'gelo',
-}
+  policial: 'navalha',
+  }
 
 // Melhoria do equipamento (+1 a +5): notas + espólio do espaço; o +5 pede prata.
 export const MELHORIA_MAX = 10
@@ -151,9 +166,8 @@ export const LOCAL_DA_TAREFA = {
   festa: 'clube', remessa: 'cais', caisNoite: 'cais', observatorio: 'observatorio', ilha: 'ilha',
 }
 
-// Masmorras: rota, lugar e espólio entram nas tabelas do mundo
-for (const [id, m] of Object.entries(MASMORRAS)) {
-  ROTAS[id] = { duracao: m.duracao, premio: m.premio, custo: m.custo }
-  LOCAIS_DAS_ROTAS[m.local] = [...(LOCAIS_DAS_ROTAS[m.local] ?? []), id]
+Object.assign(ROTAS, MASMORRAS, ROTAS_ALBUM)
+for (const [id, { local }] of Object.entries({ ...MASMORRAS, ...ROTAS_ALBUM })) {
+  LOCAIS_DAS_ROTAS[local] = [...(LOCAIS_DAS_ROTAS[local] ?? []), id]
 }
-Object.assign(ESPOLIO_DO_RIVAL, ESPOLIO_MASMORRAS)
+Object.assign(ESPOLIO_DO_RIVAL, ESPOLIO_MASMORRAS, ESPOLIO_ALBUM)

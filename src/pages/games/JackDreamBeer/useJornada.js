@@ -1,20 +1,38 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { supabase } from '../../../lib/supabase'
-import { VERSAO_SAVE, avancar, migrarEstadoJack, novaPartida, reduzir, restaurarPercurso } from './engine.js'
+import { MAX_AUSENCIA, VERSAO_SAVE, avancar, migrarEstadoJack, novaPartida, reduzir, restaurarPercurso } from './engine.js'
+import { TABELA_SAVES, agoraDoServidor, criarRelogioServidor } from './tempoServidor.js'
 import { comparar } from './Vigia'
 
-const TABELA = 'jack_dream_beer_saves'
 const CAMPOS = 'slot,revision,schema_version,clock_at,state'
+const BLOCO_AUSENCIA = 30 * 60
 export const SLOT_ACELERADO = 4
 
-export function restaurar(registro, agora = Date.now()) {
+function segundosDecorridos(agora, salvoEm, velocidade = 1) {
+  if (!Number.isFinite(salvoEm)) return 0
+  const segundos = Math.floor((agora - salvoEm) * velocidade / 1000)
+  return Math.min(MAX_AUSENCIA, Math.max(0, segundos))
+}
+
+async function avancarEmBlocos(estado, segundos) {
+  let avancado = estado
+  for (let restante = segundos; restante > 0; restante -= BLOCO_AUSENCIA) {
+    avancado = avancar(avancado, Math.min(restante, BLOCO_AUSENCIA))
+    if (restante > BLOCO_AUSENCIA) await new Promise(resolve => setTimeout(resolve, 0))
+  }
+  return avancado
+}
+
+export async function restaurar(registro, agora) {
   if (!registro) return { estado: reduzir(novaPartida(), { tipo: 'comecar' }), clock: agora, revision: 0 }
   const salvo = migrarEstadoJack(registro.state, registro.schema_version)
   const tela = salvo.batalha ? 'batalha' : salvo.resultado ? 'resultado'
     : ['intro', 'producao'].includes(salvo.tela) ? salvo.tela : salvo.concluidas?.ilha ? 'final' : 'mapa'
   const estado = restaurarPercurso({ ...novaPartida(), ...salvo, erro: null, tela })
-  const segundos = Math.max(0, Math.floor((agora - Date.parse(registro.clock_at)) / 1000))
-  const avancado = avancar(estado, segundos)
+  // O cabeçalho Date tem precisão de segundos. Compara os carimbos na mesma escala.
+  const salvoEm = Math.floor(Date.parse(registro.clock_at) / 1000) * 1000
+  const segundos = segundosDecorridos(agora, salvoEm)
+  const avancado = await avancarEmBlocos(estado, segundos)
   return { estado: { ...avancado, ausencia: comparar(estado, avancado) }, clock: agora, revision: registro.revision }
 }
 
@@ -30,7 +48,7 @@ export default function useJornada(userId) {
   const carregar = useCallback(async () => {
     if (!userId) return
     setStatus('carregando')
-    const { data, error } = await supabase.from(TABELA).select(CAMPOS).eq('user_id', userId)
+    const { data, error } = await supabase.from(TABELA_SAVES).select(CAMPOS).eq('user_id', userId)
     if (error) {
       setStatus('erroSave')
       return
@@ -48,28 +66,47 @@ export default function useJornada(userId) {
     setEstado(sessao.estado)
   }, [])
 
-  const medirTempo = useCallback(() => {
-    const sessao = atual.current
-    if (!sessao) return
-    const agora = Date.now()
+  const retomar = useCallback((sessao, velocidade = 1) => {
+    if (!sessao || sessao.conflito || sessao.sincronizando) return sessao?.sincronizando
+    const sincronizar = async () => {
+      const hora = await agoraDoServidor(supabase, sessao.agora)
+      const agora = Math.max(hora, sessao.agora())
+      sessao.agora = criarRelogioServidor(agora)
+      const segundos = segundosDecorridos(agora, sessao.clock, velocidade)
+      if (segundos < 1) return
+      sessao.estado = await avancarEmBlocos(sessao.estado, segundos)
+      sessao.clock = segundos === MAX_AUSENCIA ? agora : sessao.clock + segundos * 1000 / velocidade
+      if (atual.current === sessao) setEstado(sessao.estado)
+    }
+    sessao.sincronizando = sincronizar().finally(() => { sessao.sincronizando = null })
+    return sessao.sincronizando
+  }, [])
+
+  const medirTempo = useCallback(sessao => {
+    if (!sessao || sessao.conflito || sessao.sincronizando) return sessao?.sincronizando
+    const agora = sessao.agora()
     const velocidade = sessao.slot === SLOT_ACELERADO ? sessao.estado.velocidade : 1
-    const segundos = Math.floor(Math.max(0, agora - sessao.clock) * velocidade / 1000)
+    const segundos = segundosDecorridos(agora, sessao.clock, velocidade)
     if (segundos < 1) return
-    if (segundos > 28800) sessao.clock = agora
-    else sessao.clock += segundos * 1000 / velocidade
-    aplicar({ tipo: 'avancar', segundos })
-  }, [aplicar])
+    if (segundos > BLOCO_AUSENCIA) return retomar(sessao, velocidade)
+    sessao.clock += segundos * 1000 / velocidade
+    sessao.estado = avancar(sessao.estado, segundos)
+    if (atual.current === sessao) setEstado(sessao.estado)
+  }, [retomar])
 
   const publicarRegistro = useCallback(async sessao => {
+    const sincronizando = medirTempo(sessao)
+    if (sincronizando) await sincronizando
     const dados = {
       user_id: userId,
       slot: sessao.slot,
       schema_version: VERSAO_SAVE,
       revision: sessao.revision + 1,
-      clock_at: new Date(sessao.clock).toISOString(),
-      state: { ...sessao.estado, erro: null, ausencia: null },
+      // O PostgreSQL resolve este valor na gravação, na mesma transação do estado.
+      clock_at: 'now',
+      state: { ...sessao.estado, avisosNivel: {}, erro: null, ausencia: null },
     }
-    const tabela = supabase.from(TABELA)
+    const tabela = supabase.from(TABELA_SAVES)
     const operacao = sessao.revision
       ? tabela.update(dados).eq('user_id', userId).eq('slot', sessao.slot).eq('revision', sessao.revision)
         .lte('schema_version', VERSAO_SAVE)
@@ -88,7 +125,7 @@ export default function useJornada(userId) {
     setRegistros(anteriores => ({ ...anteriores, [sessao.slot]: data }))
     if (atual.current === sessao) setStatus(null)
     return true
-  }, [userId])
+  }, [medirTempo, userId])
 
   const salvar = useCallback(() => {
     const sessao = atual.current
@@ -117,10 +154,15 @@ export default function useJornada(userId) {
     try {
       await fila.current
       setStatus('carregando')
-      const { data, error } = await supabase.from(TABELA).select(CAMPOS).eq('user_id', userId).eq('slot', id).maybeSingle()
+      const { data, error } = await supabase.from(TABELA_SAVES).select(CAMPOS).eq('user_id', userId).eq('slot', id).maybeSingle()
       if (error) throw error
       if (data?.schema_version > VERSAO_SAVE) throw new Error('Versão de save incompatível')
-      const sessao = restaurar(reiniciar ? null : data)
+      const agora = await agoraDoServidor(supabase, () => null)
+      // Um save remoto só pode ser reconciliado com outra referência do servidor.
+      if (agora === null) throw new Error('Relógio do servidor indisponível')
+      const relogio = criarRelogioServidor(agora)
+      const sessao = await restaurar(reiniciar ? null : data, agora)
+      sessao.agora = relogio
       sessao.revision = data?.revision ?? sessao.revision
       sessao.slot = id
       if (id !== SLOT_ACELERADO) sessao.estado.velocidade = 1
@@ -137,16 +179,18 @@ export default function useJornada(userId) {
     }
   }
 
-  const agir = (tipo, id, segundos) => {
-    if (!atual.current || atual.current.conflito) return
-    if (['qaBonus', 'avancar', 'velocidade', 'horario'].includes(tipo) && atual.current.slot !== SLOT_ACELERADO) return
-    medirTempo()
+  const agir = async (tipo, id, segundos) => {
+    const sessao = atual.current
+    if (!sessao || sessao.conflito) return
+    if (['qaBonus', 'avancar', 'velocidade', 'horario'].includes(tipo) && sessao.slot !== SLOT_ACELERADO) return
+    const sincronizando = medirTempo(sessao)
+    if (sincronizando) await sincronizando
+    if (atual.current !== sessao || sessao.conflito) return
     aplicar({ tipo, id, segundos, extra: segundos })
     if (!['tela', 'local'].includes(tipo)) salvar()
   }
 
   const sair = async () => {
-    medirTempo()
     if (!atual.current?.conflito && !(await salvar())) return
     atual.current = null
     setEstado(novaPartida())
@@ -156,26 +200,26 @@ export default function useJornada(userId) {
 
   useEffect(() => {
     if (slot === null) return
-    const atualizar = () => {
-      if (!atual.current?.conflito) medirTempo()
-    }
+    const atualizar = () => medirTempo(atual.current)
     const intervalo = setInterval(atualizar, 250)
     const autosave = setInterval(salvar, 5000)
-    const ocultar = () => {
-      atualizar()
+    const mudarVisibilidade = () => {
       if (document.visibilityState === 'hidden') salvar()
+      else retomar(atual.current)
     }
-    const fechar = () => { atualizar(); salvar() }
-    document.addEventListener('visibilitychange', ocultar)
-    window.addEventListener('pagehide', fechar)
+    const voltarDoCache = evento => { if (evento.persisted) retomar(atual.current) }
+    document.addEventListener('visibilitychange', mudarVisibilidade)
+    window.addEventListener('pagehide', salvar)
+    window.addEventListener('pageshow', voltarDoCache)
     return () => {
       clearInterval(intervalo)
       clearInterval(autosave)
-      document.removeEventListener('visibilitychange', ocultar)
-      window.removeEventListener('pagehide', fechar)
-      fechar()
+      document.removeEventListener('visibilitychange', mudarVisibilidade)
+      window.removeEventListener('pagehide', salvar)
+      window.removeEventListener('pageshow', voltarDoCache)
+      salvar()
     }
-  }, [slot, medirTempo, salvar])
+  }, [slot, medirTempo, retomar, salvar])
 
   return { estado, agir, abrir, sair, salvar, carregar, registros, status, slot, acelerada: slot === SLOT_ACELERADO }
 }

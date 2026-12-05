@@ -2,11 +2,12 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { avancar, novaPartida, perigo, recrutarPorMarco, reduzir, simular } from '../engine.js'
 import { atributosMembro, donoDoItem, podeEquipar, recrutarMembro } from '../bando.js'
-import { CONFRONTOS, criarBatalhaDeBando, filaDeTurnos, GOLE, LIMITE_PASSOS, passoCombate, resumirCombate } from '../combate.js'
+import { CONFRONTOS, criarBatalhaDeBando, filaDeTurnos, GOLE, LIMITE_PASSOS, nivelAberto, passoCombate, resumirCombate } from '../combate.js'
 import { ROTAS } from '../world.js'
 
-function partida(quantidade = 1) {
+function partida(quantidade = 1, nivel = 1) {
   const estado = novaPartida()
+  estado.bando.membros.jack.nivel = nivel
   return {
     ...estado, tela: 'mapa', ato: 3, flags: { bengala: true, sinal: true },
     bando: ['kim', 'nina'].slice(0, quantidade - 1).reduce(recrutarMembro, estado.bando),
@@ -44,8 +45,9 @@ test('Kim entra como Diabo depois do Carvão (Becos), Nina na Delegacia, uma vez
   const onibus = fecharRota(partida(), 'onibus')
   assert.deepEqual(onibus.bando.party, ['jack'])
   assert.equal(onibus.saldo.cerveja, 30 + 26 + ROTAS.onibus.premio.cerveja)
-  assert.equal(onibus.niveis.onibus, 2)
-  const becos = fecharRota(reduzir(onibus, { tipo: 'resultado' }), 'becos')
+  assert.equal(nivelAberto(onibus, 'onibus'), 1)
+  const treino = fecharRota(reduzir(onibus, { tipo: 'resultado' }), 'onibus')
+  const becos = fecharRota(reduzir(treino, { tipo: 'resultado' }), 'becos')
   assert.deepEqual(becos.bando.party, ['kim', 'jack'])
   assert.equal(becos.bando.membros.kim.visual, 'diabo')
   const vila = { ...reduzir(becos, { tipo: 'resultado' }), concluidas: { ...becos.concluidas, ferrovia: 1 }, cidade: 'vila', local: 'delegacia' }
@@ -59,7 +61,7 @@ test('Kim entra como Diabo depois do Carvão (Becos), Nina na Delegacia, uma vez
   assert.equal(repetir.eventos.filter(e => e.tipo === 'recruta').length, 1)
 })
 
-test('atributos e melhorias por membro, restrição de caminho e peça única', () => {
+test('atributos e melhorias por membro, restrição de dono e peça única', () => {
   let estado = partida(3)
   estado.itens = { socoIngles: true, guardaChuva: true, patua: true }
   estado.espolio = { navalha: 10 }
@@ -75,8 +77,11 @@ test('atributos e melhorias por membro, restrição de caminho e peça única', 
   assert.equal(atributosMembro(estado, 'jack').ataque, 5)
   estado = reduzir(estado, { tipo: 'equipar', membro: 'kim', id: 'socoIngles' })
   estado = reduzir(estado, { tipo: 'equipar', membro: 'jack', id: 'socoIngles' })
-  assert.equal(donoDoItem(estado, 'socoIngles'), 'jack')
-  assert.equal(atributosMembro(estado, 'jack').ataque, 10)
+  assert.equal(donoDoItem(estado, 'socoIngles'), null)
+  assert.equal(atributosMembro(estado, 'jack').ataque, 5)
+  estado = reduzir(estado, { tipo: 'equipar', membro: 'nina', id: 'patua' })
+  assert.equal(podeEquipar(estado, 'jack', 'patua'), false)
+  assert.equal(donoDoItem(estado, 'patua'), 'nina')
   assert.equal(estado.bando.membros.kim.melhorias.socoIngles, 1)
 })
 
@@ -223,7 +228,7 @@ test('goles compartilham teto, curam a menor fração de vida e avançam o mesmo
 })
 
 test('replay congelado é determinístico e igual na tela, fora dela e na simulação', () => {
-  const estado = { ...partida(), cidade: 'morro', concluidas: { escadaria: 1 }, niveis: { escadaria: 7 } }
+  const estado = { ...partida(1, 49), cidade: 'morro', concluidas: { escadaria: 1 }, nivelEscolhido: { mina: 4 } }
   const abrindo = reduzir(estado, { tipo: 'rota', id: 'mina' })
   const original = JSON.stringify(abrindo.batalha)
   for (const membro of abrindo.batalha.combatentes) Object.freeze(membro)
@@ -233,8 +238,8 @@ test('replay congelado é determinístico e igual na tela, fora dela e na simula
   assert.deepEqual(passoCombate(abrindo.batalha, politica), passoCombate(abrindo.batalha, politica))
   assert.equal(JSON.stringify(abrindo.batalha), original)
 
-  const acompanhada = avancar(abrindo, 200)
-  const distante = avancar(reduzir(abrindo, { tipo: 'tela', id: 'mapa' }), 200)
+  const acompanhada = avancar(abrindo, 500)
+  const distante = avancar(reduzir(abrindo, { tipo: 'tela', id: 'mapa' }), 500)
   assert.deepEqual(acompanhada.resultado, distante.resultado)
   assert.deepEqual(acompanhada.saldo, distante.saldo)
   const esperado = simular({ ...estado, saldo: abrindo.saldo }, 'mina')
@@ -253,7 +258,7 @@ test('impasse no teto não dá vitória, prêmio ou nível', () => {
   const encerrado = avancar({ ...estado, batalha }, 1)
   assert.equal(encerrado.resultado.desfecho, 'impasse')
   assert.ok(!encerrado.concluidas.onibus)
-  assert.ok(!encerrado.niveis.onibus)
+  assert.deepEqual(encerrado.bando, estado.bando)
   assert.deepEqual(encerrado.resultado.premio, {})
 })
 
@@ -285,13 +290,13 @@ test('perigo varia com nível, formação e cerveja restante após pagar a rota'
 })
 
 test('8h de ausência com 3 rotas e 3 membros em menos de 1,5 s', t => {
-  let estado = partida(3)
-  estado = packEquipamento(estado, 'jack', 'guardaChuva', null, null, 'patua')
+  let estado = partida(3, 26)
+  estado = packEquipamento(estado, 'jack', 'guardaChuva', 'fedora', null, 'patua')
   estado = packEquipamento(estado, 'kim', 'socoIngles', null, 'sobretudo', 'mochila')
-  estado = packEquipamento(estado, 'nina', null, 'fedora', 'capa', 'lanterna')
+  estado = packEquipamento(estado, 'nina', null, null, 'capa', 'lanterna')
   estado.saldo.cerveja = 20000
   estado.concluidas = { onibus: 1, becos: 1, boteco: 1, feira: 1 }
-  estado.niveis = { becos: 3 }
+  estado.nivelEscolhido = { becos: 3 }
   const rotas = ['onibus', 'becos', 'feira']
   for (const rota of rotas) estado = reduzir(estado, { tipo: 'auto', id: rota })
 

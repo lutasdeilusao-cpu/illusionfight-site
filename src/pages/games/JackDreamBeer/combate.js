@@ -1,4 +1,6 @@
 import { CONFRONTOS_MASMORRAS, MASMORRAS, TRECHOS_MASMORRAS } from './masmorras.js'
+import { CONFRONTOS_ALBUM, ROTAS_ALBUM, TRECHOS_ALBUM } from './album.js'
+import { NIVEL_MURO, NIVEL_PERSONAGEM_MAX, nivelDoBando, nivelMinimoDoDegrau } from './progressao.js'
 import { ESPOLIO_DO_RIVAL, ROTAS } from './world.js'
 import { atributosMembro, FAIXAS } from './bando.js'
 
@@ -66,41 +68,41 @@ export const CONFRONTOS = {
     { rival: 'loboNevasca', inicio: 14, vida: 16, dano: 4, escala: .7 },
     { rival: 'espectroNeve', inicio: 30, vida: 18, dano: 4, escala: .9 },
     { rival: 'loboNevasca', inicio: 47, vida: 18, dano: 4, escala: .7 },
-    { rival: 'costureiro', inicio: 65, vida: 20, dano: 5, escala: .95 },
+    { rival: 'g1320', inicio: 65, vida: 20, dano: 5, escala: .95 },
     { rival: 'retalho', inicio: 84, vida: 44, dano: 7, escala: 1 },
   ],
   feira: [
     { rival: 'gatoBeco', inicio: 14, vida: 9, dano: 2, escala: .55 },
-    { rival: 'cobradora', inicio: 31, vida: 11, dano: 2, escala: .9 },
+    { rival: 'g1404', inicio: 31, vida: 11, dano: 2, escala: .9 },
     { rival: 'punguista', inicio: 48, vida: 12, dano: 2, escala: .86 },
-    { rival: 'gatoLuz', inicio: 66, vida: 13, dano: 3, escala: .9 },
+    { rival: 'g1106', inicio: 66, vida: 13, dano: 3, escala: .9 },
     { rival: 'cobrador', inicio: 84, vida: 24, dano: 4, escala: 1 },
   ],
   conjunto: [
-    { rival: 'vigiaFarol', inicio: 14, vida: 12, dano: 3, escala: .8 },
-    { rival: 'sentinelaPredio', inicio: 30, vida: 14, dano: 3, escala: .92 },
+    { rival: 'g1110', inicio: 14, vida: 12, dano: 3, escala: .8 },
+    { rival: 'g1111', inicio: 30, vida: 14, dano: 3, escala: .92 },
     { rival: 'policial', inicio: 47, vida: 15, dano: 3, escala: .94 },
     { rival: 'policial', inicio: 65, vida: 16, dano: 4, escala: .94 },
     { rival: 'duarte', inicio: 84, vida: 32, dano: 5, escala: 1 },
   ],
   escadaria: [
-    { rival: 'fogueteiro', inicio: 14, vida: 14, dano: 3, escala: .86 },
-    { rival: 'vigiaFarol', inicio: 30, vida: 14, dano: 3, escala: .8 },
-    { rival: 'fogueteiro', inicio: 47, vida: 16, dano: 4, escala: .86 },
-    { rival: 'gatoLuz', inicio: 65, vida: 17, dano: 4, escala: .9 },
+    { rival: 'g1114', inicio: 14, vida: 14, dano: 3, escala: .86 },
+    { rival: 'g1113', inicio: 30, vida: 14, dano: 3, escala: .8 },
+    { rival: 'g1409', inicio: 47, vida: 16, dano: 4, escala: .86 },
+    { rival: 'g1115', inicio: 65, vida: 17, dano: 4, escala: .9 },
     { rival: 'zefa', inicio: 84, vida: 38, dano: 6, escala: 1 },
   ],
   portaAco: [
-    { rival: 'umDosCinco', inicio: 14, vida: 17, dano: 4, escala: .95 },
-    { rival: 'croupier', inicio: 30, vida: 18, dano: 4, escala: .93 },
-    { rival: 'umDosCinco', inicio: 47, vida: 19, dano: 5, escala: .95 },
+    { rival: 'g1116', inicio: 14, vida: 17, dano: 4, escala: .95 },
+    { rival: 'g1218', inicio: 30, vida: 18, dano: 4, escala: .93 },
+    { rival: 'g1117', inicio: 47, vida: 19, dano: 5, escala: .95 },
     { rival: 'policial', inicio: 65, vida: 20, dano: 5, escala: .94 },
     { rival: 'contador', inicio: 84, vida: 42, dano: 7, escala: 1 },
   ],
   festa: [
-    { rival: 'segurancaFesta', inicio: 12, vida: 20, dano: 5, escala: .96 },
-    { rival: 'croupier', inicio: 28, vida: 20, dano: 5, escala: .93 },
-    { rival: 'umDosCinco', inicio: 44, vida: 22, dano: 6, escala: .95 },
+    { rival: 'g1119', inicio: 12, vida: 20, dano: 5, escala: .96 },
+    { rival: 'g1414', inicio: 28, vida: 20, dano: 5, escala: .93 },
+    { rival: 'g1120', inicio: 44, vida: 22, dano: 6, escala: .95 },
     { rival: 'brock', inicio: 64, vida: 36, dano: 7, escala: 1 },
     { rival: 'rei', inicio: 84, vida: 56, dano: 9, escala: 1 },
   ],
@@ -181,8 +183,8 @@ export const TRECHOS = {
 }
 
 // Masmorras opcionais de farm (2 por bairro): entram nas mesmas tabelas das rotas da trilha
-Object.assign(CONFRONTOS, CONFRONTOS_MASMORRAS)
-Object.assign(TRECHOS, TRECHOS_MASMORRAS)
+Object.assign(CONFRONTOS, CONFRONTOS_MASMORRAS, CONFRONTOS_ALBUM)
+Object.assign(TRECHOS, TRECHOS_MASMORRAS, TRECHOS_ALBUM)
 
 export function trechoAtual(rota, distancia) {
   const trechos = TRECHOS[rota]
@@ -191,15 +193,27 @@ export function trechoAtual(rota, distancia) {
 }
 
 export const NIVEL_MAX = 10
-export const nivelAberto = (estado, rota) => rota === 'ilha' ? 1 : Math.min(NIVEL_MAX, estado.niveis?.[rota] ?? 1)
-export const nivelDe = (estado, rota) => Math.min(estado.nivelEscolhido?.[rota] ?? nivelAberto(estado, rota), nivelAberto(estado, rota))
+const NIVEL_DE_ENTRADA = { onibus: 1, becos: 1, ...NIVEL_MURO }
+// Cada ponto de perigo acima do primeiro pede mais dois níveis do bando, até o teto.
+export const nivelMinimoDaRota = (rota, perigo = 1) => Math.min(NIVEL_PERSONAGEM_MAX,
+  (NIVEL_DE_ENTRADA[rota] ?? ROTAS[rota]?.requisito?.nivelMin ?? nivelMinimoDoDegrau(DEGRAU[rota] ?? 0)) + (perigo - 1) * 2)
+
+export function nivelAberto(estado, rota) {
+  const nivel = nivelDoBando(estado)
+  const minimo = nivelMinimoDaRota(rota)
+  if (!CONFRONTOS[rota] || nivel < minimo) return 0
+  if (nivel >= NIVEL_PERSONAGEM_MAX) return NIVEL_MAX
+  return Math.min(NIVEL_MAX, 1 + Math.floor((nivel - minimo) / 2))
+}
+
+export const nivelDe = (estado, rota) => Math.max(1, Math.min(estado.nivelEscolhido?.[rota] ?? 1, nivelAberto(estado, rota)))
 export const fatorPremio = nivel => 1 + .35 * (nivel - 1)
 
 // Degrau da rota na trilha de Marelia: quanto mais longe, mais duro (o bando cresce, os rivais também).
 // Cada chefe novo pede farm do anterior: nível, espólio, equipamento e melhoria.
 export const DEGRAU = { onibus: 0, becos: .5, feira: 1.5, cais: 2.5, porto: 3.5, ferrovia: 4.5, conjunto: 6, telhados: 7,
   escadaria: 8, mina: 9, portaAco: 10, geleira: 11, festa: 12, ilha: 12,
-  ...Object.fromEntries(Object.entries(MASMORRAS).map(([id, m]) => [id, m.degrau])) }
+  ...Object.fromEntries(Object.entries({ ...MASMORRAS, ...ROTAS_ALBUM }).map(([id, m]) => [id, m.degrau])) }
 export const CURVA = { vida: .5, dano: .18, nivelVida: .42, nivelDano: .26 }
 export function encontroAtual(batalha) {
   const base = CONFRONTOS[batalha.rota][batalha.etapa]
@@ -267,7 +281,7 @@ export function criarBatalhaDeBando(estado, rota, { anterior, nivel = anterior?.
     duracao: anterior?.duracao ?? ROTAS[rota].duracao,
     ultimo: migrarUltimo(anterior?.ultimo, rota, etapa), combatentes,
     vidaRival: anterior?.vidaRival ?? null, proximoRival: INTERVALO.media,
-    goles: anterior?.goles ?? 0, esperaCombo: 0, dadosViciados: false,
+    goles: anterior?.goles ?? 0, esperaCombo: 0, dadosViciados: false, rivais: anterior?.rivais ?? {},
     comando: anterior?.especial ? { tipo: 'especial', id: 'jack' } : null,
   })
 }
@@ -341,12 +355,15 @@ export function resumirCombate(batalha) {
   return {
     venceu: desfecho === 'vitoria', desfecho, vida: maxima ? vida / maxima : 0,
     goles: batalha.goles, espolio: batalha.espolio, distancia: batalha.distancia, passos: batalha.passo,
+    rivais: batalha.rivais ?? {},
   }
 }
 
 function golpe(membro, especial, dadosViciados) {
   const golpes = membro.golpes + 1
-  const critico = dadosViciados || (membro.id === 'nina' && golpes % 4 === 0)
+  // A sequência determinística mantém o mesmo resultado no combate e na previsão.
+  const chance = membro.id === 'nina' ? .25 + (membro.critico ?? 0) : 0
+  const critico = dadosViciados || Math.floor(golpes * chance) > Math.floor((golpes - 1) * chance)
   const furia = membro.id === 'kim' && membro.vida * 5 < membro.vidaMax * 2
   const dados = especial && membro.id === 'jack'
   // Jack abre com um golpe duplo e deixa o próximo golpe do bando crítico.
@@ -401,6 +418,8 @@ function lutar(batalha, base, encontro, { vivos, prontos, antecipado, esperando,
       derrotado: !vidaRival, critico, ...(combo ? { participantes: atacantes.map(membro => membro.id) } : {}),
     }),
     espolio: vidaRival ? batalha.espolio : soltarEspolio(batalha, encontro),
+    rivais: !vidaRival && ROTAS_ALBUM[batalha.rota] && /^g\d+$/.test(encontro.rival)
+      ? { ...batalha.rivais, [encontro.rival.slice(1)]: true } : batalha.rivais,
   })
 }
 

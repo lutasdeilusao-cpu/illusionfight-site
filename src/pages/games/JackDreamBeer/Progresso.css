@@ -1,0 +1,84 @@
+.jdb-hud-party {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: .65rem;
+  min-width: 0;
+}
+
+.jdb-hud-party > span {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: .1rem;
+  font-size: .8rem;
+}
+
+.jdb-xp {
+  display: grid;
+  grid-template-columns: auto minmax(1.5rem, 1fr) auto;
+  align-items: center;
+  gap: .35rem;
+  color: var(--ciano);
+  font-size: .76rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.jdb-preview .jdb-xp progress {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: .32rem;
+  border: 0;
+  background: var(--noite);
+  accent-color: var(--ciano);
+}
+
+.jdb-xp progress::-webkit-progress-bar { background: var(--noite); }
+.jdb-xp progress::-webkit-progress-value { background: var(--ciano); }
+.jdb-xp progress::-moz-progress-bar { background: var(--ciano); }
+.jdb-maleta > .jdb-xp { margin: 0 .65rem; }
+.jdb-item-nivel { color: var(--ciano); }
+
+.jdb-avisos-nivel {
+  position: fixed;
+  z-index: 12;
+  inset-inline: var(--app-gutter);
+  top: max(env(safe-area-inset-top), .35rem);
+  margin-inline: auto;
+  padding-inline: .55rem;
+  width: fit-content;
+  pointer-events: none;
+}
+
+.jdb-avisos-nivel p {
+  margin: 0 0 .2rem;
+  padding: .35rem .65rem;
+  border-left: 3px solid var(--ciano);
+  background: var(--noite);
+  color: var(--ciano);
+}
+
+.jdb-pasta .jdb-foto { --giro: -4deg; }
+.jdb-pasta .jdb-foto:nth-child(3n + 2) { --giro: 0deg; }
+.jdb-pasta .jdb-foto:nth-child(3n) { --giro: 4deg; }
+
+.jdb-pasta-progresso {
+  padding: .6rem;
+  border-left: 3px solid var(--ciano);
+  background: var(--noite);
+}
+
+.jdb-pasta-progresso details { border-top: 1px solid var(--petroleo); }
+.jdb-pasta-progresso summary {
+  min-height: 44px;
+  padding-block: .55rem;
+  cursor: pointer;
+}
+
+.jdb-pasta-progresso ul { list-style: none; padding: 0; margin: 0 0 .5rem; }
+.jdb-pasta-progresso li { padding: .45rem 0; }
+.jdb-pasta-progresso li + li { border-top: 1px dashed var(--petroleo); }
+.jdb-pasta-progresso small { display: block; color: var(--ciano); }
+.jdb-pasta-missao button { width: 100%; margin-top: .25rem; }
+.jdb-pasta-missao p { margin: 0; }

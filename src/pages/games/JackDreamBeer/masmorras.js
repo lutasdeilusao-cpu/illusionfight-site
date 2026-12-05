@@ -1,60 +1,62 @@
-// Vencer no nível 2 ou 4 deixa o nível 3 ou 5 aberto na rota da trilha.
+import { cumpriuRequisitoDeRota } from './progressao.js'
+
+// Cada masmorra pede nível do bando e uma vitória na rota indicada.
 // O prêmio segue o saldo de ROTAS. Os espólios vêm dos rivais, com queda garantida do chefe.
 export const MASMORRAS = {
   bueiros: {
-    bairro: 'pista', local: 'ultimoGole', degrau: .3, requisito: { rota: 'onibus', nivel: 3 },
+    bairro: 'pista', local: 'ultimoGole', degrau: .3, requisito: { rota: 'onibus', nivelMin: 4 },
     premio: { cerveja: 23 }, custo: { cerveja: 2 }, duracao: 36,
   },
   fundosAlfaiataria: {
-    bairro: 'pista', local: 'alfaiataria', degrau: .9, requisito: { rota: 'becos', nivel: 5 },
+    bairro: 'pista', local: 'alfaiataria', degrau: .9, requisito: { rota: 'becos', nivelMin: 8 },
     premio: { notas: 6, cerveja: 10 }, custo: { cerveja: 4 }, duracao: 41,
   },
   trapiche: {
-    bairro: 'feira', local: 'penhores', degrau: 1.9, requisito: { rota: 'feira', nivel: 3 },
+    bairro: 'feira', local: 'penhores', degrau: 1.9, requisito: { rota: 'feira', nivelMin: 9 },
     premio: { notas: 9 }, custo: { cerveja: 4 }, duracao: 43,
   },
   antenaRadio: {
-    bairro: 'feira', local: 'radio', degrau: 2.9, requisito: { rota: 'cais', nivel: 5 },
+    bairro: 'feira', local: 'radio', degrau: 2.9, requisito: { rota: 'cais', nivelMin: 14 },
     premio: { cerveja: 16, notas: 5 }, custo: { notas: 2 }, duracao: 47,
   },
   valao: {
-    bairro: 'baixada', local: 'barbearia', degrau: 3.9, requisito: { rota: 'porto', nivel: 3 },
+    bairro: 'baixada', local: 'barbearia', degrau: 3.9, requisito: { rota: 'porto', nivelMin: 17 },
     premio: { fragmentos: 8, notas: 3 }, custo: { cerveja: 6 }, duracao: 51,
   },
   patioCarga: {
-    bairro: 'baixada', local: 'guiche', degrau: 4.9, requisito: { rota: 'ferrovia', nivel: 5 },
+    bairro: 'baixada', local: 'guiche', degrau: 4.9, requisito: { rota: 'ferrovia', nivelMin: 21 },
     premio: { fragmentos: 11, material: 1 }, custo: { notas: 4 }, duracao: 54,
   },
   pensaoLotada: {
-    bairro: 'vila', local: 'pensao', degrau: 6.35, requisito: { rota: 'conjunto', nivel: 3 },
+    bairro: 'vila', local: 'pensao', degrau: 6.35, requisito: { rota: 'conjunto', nivelMin: 25 },
     premio: { notas: 13, cerveja: 8 }, custo: { cerveja: 6 }, duracao: 54,
   },
   xadrez: {
-    bairro: 'vila', local: 'delegacia', degrau: 7.35, requisito: { rota: 'telhados', nivel: 5 },
+    bairro: 'vila', local: 'delegacia', degrau: 7.35, requisito: { rota: 'telhados', nivelMin: 29 },
     premio: { fragmentos: 9, notas: 5 }, custo: { notas: 3 }, duracao: 56,
   },
   cemiterio: {
-    bairro: 'morro', local: 'capela', degrau: 8.35, requisito: { rota: 'escadaria', nivel: 3 },
+    bairro: 'morro', local: 'capela', degrau: 8.35, requisito: { rota: 'escadaria', nivelMin: 33 },
     premio: { fragmentos: 10, cerveja: 12 }, custo: { notas: 4 }, duracao: 58,
   },
   mirante: {
-    bairro: 'morro', local: 'observatorio', degrau: 9.35, requisito: { rota: 'mina', nivel: 5 },
+    bairro: 'morro', local: 'observatorio', degrau: 9.35, requisito: { rota: 'mina', nivelMin: 38 },
     premio: { fragmentos: 14, notas: 4 }, custo: { cerveja: 8 }, duracao: 61,
   },
   cassino: {
-    bairro: 'alto', local: 'escritorio', degrau: 10.25, requisito: { rota: 'portaAco', nivel: 3 },
+    bairro: 'alto', local: 'escritorio', degrau: 10.25, requisito: { rota: 'portaAco', nivelMin: 41 },
     premio: { notas: 24 }, custo: { fragmentos: 4 }, duracao: 64,
   },
   mansoes: {
-    bairro: 'alto', local: 'portaAco', degrau: 10.65, requisito: { rota: 'portaAco', nivel: 5 },
+    bairro: 'alto', local: 'portaAco', degrau: 10.65, requisito: { rota: 'portaAco', nivelMin: 43 },
     premio: { fragmentos: 14, notas: 9 }, custo: { notas: 5 }, duracao: 67,
   },
   adega: {
-    bairro: 'laje', local: 'camarote', degrau: 11.35, requisito: { rota: 'geleira', nivel: 3 },
+    bairro: 'laje', local: 'camarote', degrau: 11.35, requisito: { rota: 'geleira', nivelMin: 46 },
     premio: { cerveja: 28, notas: 11 }, custo: { fragmentos: 3 }, duracao: 69,
   },
   terraco: {
-    bairro: 'laje', local: 'clube', degrau: 11.75, requisito: { rota: 'festa', nivel: 5 },
+    bairro: 'laje', local: 'clube', degrau: 11.75, requisito: { rota: 'festa', nivelMin: 53 },
     premio: { fragmentos: 25 }, custo: { notas: 8 }, duracao: 76,
   },
 }
@@ -71,22 +73,22 @@ export const CONFRONTOS_MASMORRAS = {
   fundosAlfaiataria: [
     { rival: 'punguista', inicio: 14, vida: 10, dano: 2, escala: .86 },
     { rival: 'malandro', inicio: 30, vida: 11, dano: 2, escala: .9 },
-    { rival: 'costureiro', inicio: 47, vida: 11, dano: 2, escala: .95 },
-    { rival: 'costureiro', inicio: 66, vida: 13, dano: 3, escala: .95 },
+    { rival: 'g1319', inicio: 47, vida: 11, dano: 2, escala: .95 },
+    { rival: 'g1320', inicio: 66, vida: 13, dano: 3, escala: .95 },
     { rival: 'agiota', inicio: 84, vida: 20, dano: 3, escala: .95 },
   ],
   trapiche: [
     { rival: 'caranguejoFerrugem', inicio: 14, vida: 10, dano: 2, escala: .43 },
     { rival: 'saqueadorTrapiche', inicio: 30, vida: 11, dano: 2, escala: .88 },
     { rival: 'caranguejoFerrugem', inicio: 47, vida: 11, dano: 2, escala: .43 },
-    { rival: 'cobradora', inicio: 66, vida: 13, dano: 3, escala: .9 },
+    { rival: 'g1404', inicio: 66, vida: 13, dano: 3, escala: .9 },
     { rival: 'capanga', inicio: 84, vida: 23, dano: 4, escala: .92 },
   ],
   antenaRadio: [
     { rival: 'gaivota', inicio: 14, vida: 10, dano: 2, escala: .6 },
-    { rival: 'vigiaFarol', inicio: 30, vida: 12, dano: 2, escala: .8 },
+    { rival: 'g1113', inicio: 30, vida: 12, dano: 2, escala: .8 },
     { rival: 'gaivota', inicio: 47, vida: 13, dano: 3, escala: .6 },
-    { rival: 'gatoLuz', inicio: 66, vida: 13, dano: 3, escala: .9 },
+    { rival: 'g1106', inicio: 66, vida: 13, dano: 3, escala: .9 },
     { rival: 'vigia', inicio: 84, vida: 25, dano: 4, escala: .95 },
   ],
   valao: [
@@ -112,9 +114,9 @@ export const CONFRONTOS_MASMORRAS = {
   ],
   xadrez: [
     { rival: 'policial', inicio: 14, vida: 14, dano: 3, escala: .94 },
-    { rival: 'sentinelaPredio', inicio: 30, vida: 16, dano: 3, escala: .92 },
-    { rival: 'umDosCinco', inicio: 47, vida: 17, dano: 4, escala: .95 },
-    { rival: 'sentinelaPredio', inicio: 66, vida: 18, dano: 4, escala: .92 },
+    { rival: 'g1111', inicio: 30, vida: 16, dano: 3, escala: .92 },
+    { rival: 'g1116', inicio: 47, vida: 17, dano: 4, escala: .95 },
+    { rival: 'g1112', inicio: 66, vida: 18, dano: 4, escala: .92 },
     { rival: 'guardaFreio', inicio: 84, vida: 34, dano: 6, escala: .95 },
   ],
   cemiterio: [
@@ -127,35 +129,35 @@ export const CONFRONTOS_MASMORRAS = {
   mirante: [
     { rival: 'lagartoBrasa', inicio: 14, vida: 15, dano: 3, escala: .51 },
     { rival: 'ladraoTelhado', inicio: 30, vida: 15, dano: 4, escala: .86 },
-    { rival: 'fogueteiro', inicio: 47, vida: 17, dano: 4, escala: .86 },
+    { rival: 'g1409', inicio: 47, vida: 17, dano: 4, escala: .86 },
     { rival: 'lagartoBrasa', inicio: 66, vida: 18, dano: 4, escala: .51 },
     { rival: 'custodioTorre', inicio: 84, vida: 40, dano: 6, escala: .94 },
   ],
   cassino: [
-    { rival: 'croupier', inicio: 14, vida: 17, dano: 4, escala: .93 },
-    { rival: 'umDosCinco', inicio: 30, vida: 18, dano: 4, escala: .95 },
-    { rival: 'croupier', inicio: 47, vida: 19, dano: 5, escala: .93 },
-    { rival: 'segurancaFesta', inicio: 66, vida: 21, dano: 5, escala: .96 },
+    { rival: 'g1218', inicio: 14, vida: 17, dano: 4, escala: .93 },
+    { rival: 'g1117', inicio: 30, vida: 18, dano: 4, escala: .95 },
+    { rival: 'g1316', inicio: 47, vida: 19, dano: 5, escala: .93 },
+    { rival: 'g1119', inicio: 66, vida: 21, dano: 5, escala: .96 },
     { rival: 'agiota', inicio: 84, vida: 42, dano: 7, escala: .95 },
   ],
   mansoes: [
     { rival: 'lobo', inicio: 14, vida: 17, dano: 4, escala: .7 },
-    { rival: 'sentinelaPredio', inicio: 30, vida: 19, dano: 4, escala: .92 },
+    { rival: 'g1212', inicio: 30, vida: 19, dano: 4, escala: .92 },
     { rival: 'lobo', inicio: 47, vida: 20, dano: 5, escala: .7 },
-    { rival: 'umDosCinco', inicio: 66, vida: 22, dano: 5, escala: .95 },
+    { rival: 'g1216', inicio: 66, vida: 22, dano: 5, escala: .95 },
     { rival: 'rainhaGeada', inicio: 84, vida: 44, dano: 7, escala: 1 },
   ],
   adega: [
     { rival: 'espectroNeve', inicio: 14, vida: 18, dano: 4, escala: .9 },
-    { rival: 'costureiro', inicio: 30, vida: 19, dano: 5, escala: .95 },
-    { rival: 'croupier', inicio: 47, vida: 20, dano: 5, escala: .93 },
+    { rival: 'g1321', inicio: 30, vida: 19, dano: 5, escala: .95 },
+    { rival: 'g1317', inicio: 47, vida: 20, dano: 5, escala: .93 },
     { rival: 'espectroNeve', inicio: 66, vida: 21, dano: 5, escala: .9 },
     { rival: 'andre', inicio: 84, vida: 46, dano: 7, escala: 1 },
   ],
   terraco: [
-    { rival: 'segurancaFesta', inicio: 14, vida: 20, dano: 5, escala: .96 },
-    { rival: 'umDosCinco', inicio: 30, vida: 22, dano: 6, escala: .95 },
-    { rival: 'croupier', inicio: 47, vida: 24, dano: 6, escala: .93 },
+    { rival: 'g1121', inicio: 14, vida: 20, dano: 5, escala: .96 },
+    { rival: 'g1217', inicio: 30, vida: 22, dano: 6, escala: .95 },
+    { rival: 'g1412', inicio: 47, vida: 24, dano: 6, escala: .93 },
     { rival: 'brock', inicio: 66, vida: 34, dano: 7, escala: 1 },
     { rival: 'custodioTorre', inicio: 84, vida: 53, dano: 8, escala: .94 },
   ],
@@ -358,8 +360,6 @@ export const DESCRICOES_MASMORRAS = {
 
 export const ESPOLIO_MASMORRAS = { andre: 'prata' }
 
-export function masmorraLiberada(estado, id, { nivelAberto }) {
-  if (!Object.hasOwn(MASMORRAS, id)) return false
-  const { rota, nivel } = MASMORRAS[id].requisito
-  return nivelAberto(estado, rota) >= nivel
+export function masmorraLiberada(estado, id) {
+  return Object.hasOwn(MASMORRAS, id) && cumpriuRequisitoDeRota(estado, MASMORRAS[id].requisito)
 }

@@ -1,4 +1,5 @@
 import { DESCRICOES_MASMORRAS, TEXTOS_MASMORRAS } from './masmorras.js'
+import { DESCRICOES_ALBUM, TEXTOS_ALBUM } from './album.js'
 const textos = {
   'membro-jack': ['Jack', 'Jack', 'Jack'],
   'membro-kim': ['Kim', 'Kim', 'Kim'],
@@ -8,8 +9,34 @@ const textos = {
   golpeDoBando: ['Golpe do Bando', 'Golpe do Bando', 'Golpe do Bando'],
   membrosDaMaleta: ['Maletas do bando', 'Maletas do bando', 'Maletas do bando'],
   equipamentosMaleta: ['Itens da maleta', 'Itens da maleta', 'Itens da maleta'],
-  equipadoPorMembro: ['Equipado por {membro}.', 'Equipado por {membro}.', 'Equipado por {membro}.'],
-  equipamentoIncompativel: ['Este membro não pode usar o item.', 'Este membro não pode usar o item.', 'Este membro não pode usar o item.'],
+  equipadoPorMembro: ['Equipado por {membro}.', 'Equipped by {membro}.', 'Equipado por {membro}.'],
+  itemExclusivo: ['Exclusivo de {membro}', '{membro} only', 'Solo para {membro}'],
+  itemQualquerMembro: ['Qualquer membro', 'Any member', 'Cualquier miembro'],
+  itemRecruta: ['Recrute {membro} para liberar.', 'Recruit {membro} to unlock.', 'Recluta a {membro} para desbloquearlo.'],
+  itemRequerNivel: ['Requer nível {nivel}.', 'Requires level {nivel}.', 'Requiere nivel {nivel}.'],
+  nivelCurto: ['Nv', 'Lv', 'Nv'],
+  nivelMaximo: ['Nível máximo', 'Max level', 'Nivel máximo'],
+  subiuNivel: ['{membro} subiu para o nível {nivel}!', '{membro} reached level {nivel}!', '¡{membro} subió al nivel {nivel}!'],
+  nivelBando: ['Nível do bando', 'Crew level', 'Nivel del grupo'],
+  perigoRequerNivel: ['Próximo perigo no Nv {nivel} do bando', 'Next danger level at crew Lv {nivel}', 'Próximo peligro en el Nv {nivel} del grupo'],
+  missoes: ['Missões secundárias', 'Side missions', 'Misiones secundarias'],
+  missaoVitorias: ['Vença {total} vezes em {alvo}.', 'Win {total} times in {alvo}.', 'Gana {total} veces en {alvo}.'],
+  missaoRival: ['Derrote {alvo}.', 'Defeat {alvo}.', 'Derrota a {alvo}.'],
+  missaoNivel: ['Chegue ao nível {total} com o bando.', 'Reach crew level {total}.', 'Alcanza el nivel {total} con el grupo.'],
+  missaoMaterial: ['Junte {total} de {alvo}.', 'Gather {total} × {alvo}.', 'Reúne {total} de {alvo}.'],
+  receberMissao: ['Receber', 'Claim', 'Recibir'],
+  missaoRecebida: ['Recompensa recebida', 'Reward claimed', 'Recompensa recibida'],
+  albumRivais: ['Álbum de rivais', 'Rival album', 'Álbum de rivales'],
+  albumMarcos: ['Marcos do álbum', 'Album milestones', 'Hitos del álbum'],
+  albumTotal: ['Rivais registrados', 'Rivals recorded', 'Rivales registrados'],
+  vigiaAlbum: ['Vigias', 'Lookouts', 'Vigías'],
+  vaporAlbum: ['Vapores', 'Runners', 'Correos'],
+  gerenteAlbum: ['Gerentes', 'Managers', 'Gerentes'],
+  cobradorAlbum: ['Cobradores', 'Collectors', 'Cobradores'],
+  generalAlbum: ['Generais', 'Generals', 'Generales'],
+  chavePista: ['Chave do Ponto', 'Lookout Key', 'Llave del Puesto'],
+  brocheBaixada: ['Broche da Baixada', 'Lowlands Brooch', 'Broche de la Hondonada'],
+  medalhaVila: ['Medalha da Vila', 'Village Medal', 'Medalla de la Villa'],
   malandro: ['Malandro da Navalha', 'Razor Hustler', 'Malandro de la Navaja'],
   rato: ['Rato de Bueiro', 'Sewer Rat', 'Rata de Alcantarilla'],
   capanga: ['Capanga de Terno', 'Suit Goon', 'Matón de Traje'],
@@ -336,7 +363,6 @@ Object.assign(textos, {
   'perigo-1': ['Arranha', 'Scratches', 'Rasguños'],
   'perigo-2': ['Arriscado', 'Risky', 'Arriesgado'],
   'perigo-3': ['Jack não volta', 'Jack won’t make it', 'Jack no vuelve'],
-  nivelAberto: ['Nível {n} aberto!', 'Level {n} unlocked!', '¡Nivel {n} abierto!'],
   melhorar: ['Melhorar', 'Upgrade', 'Mejorar'],
   melhoriaMax: ['No máximo', 'Maxed', 'Al máximo'],
   melhoria: ['Melhoria', 'Upgrade', 'Mejora'],
@@ -351,8 +377,12 @@ Object.assign(descricoes, {
   geleira: ['No fundo da geleira há um salão de baile congelado. A Rainha ainda dança lá.', 'Deep in the glacier lies a frozen ballroom. The Queen still dances there.', 'En el fondo del glaciar hay un salón congelado. La Reina aún baila allí.'],
 })
 
-Object.assign(textos, TEXTOS_MASMORRAS)
-Object.assign(descricoes, DESCRICOES_MASMORRAS)
+Object.assign(textos, TEXTOS_MASMORRAS, TEXTOS_ALBUM)
+Object.assign(descricoes, DESCRICOES_MASMORRAS, DESCRICOES_ALBUM, {
+  chavePista: ['A chave do primeiro ponto da Pista.', 'The key to the Strip’s first lookout post.', 'La llave del primer puesto de la Pista.'],
+  brocheBaixada: ['Um broche dos trilhos da Baixada.', 'A brooch from the Lowlands tracks.', 'Un broche de las vías de la Hondonada.'],
+  medalhaVila: ['Uma condecoração da Vila.', 'A commendation from the Village.', 'Una condecoración de la Villa.'],
+})
 
 export function linguagem(locale) {
   const pos = locale === 'en' ? 1 : locale === 'es' ? 2 : 0
@@ -403,12 +433,8 @@ Object.assign(textos, {
   ferrugem: ['Ferrugem', 'Rust', 'Óxido'], zefa: ['Zefa, a Fera', 'Zefa the Beast', 'Zefa la Fiera'],
   jason: ['Jason', 'Jason', 'Jason'], contador: ['O Contador', 'The Accountant', 'El Contador'],
   retalho: ['O Retalho', 'The Patchwork', 'El Retazo'], rei: ['O Rei Alan', 'King Alan', 'El Rey Alan'],
-  brock: ['Brock', 'Brock', 'Brock'], cobradora: ['Cobradora da Feira', 'Market Collector', 'Cobradora de la Feria'],
-  gatoLuz: ['Gato da Luz', 'Power Thief', 'Ladrón de Luz'], vigiaFarol: ['Vigia do Farol', 'Lookout Kid', 'Vigía del Faro'],
-  sentinelaPredio: ['Sentinela do Prédio', 'Block Sentry', 'Centinela del Edificio'], policial: ['Policial Corrupto', 'Crooked Cop', 'Policía Corrupto'],
-  fogueteiro: ['Fogueteiro', 'Rocketeer', 'Cohetero'], umDosCinco: ['Um dos Cinco', 'One of the Five', 'Uno de los Cinco'],
-  costureiro: ['Costureiro do Retalho', 'Patchwork Tailor', 'Costurero del Retazo'], croupier: ['Croupier do Clube', 'Club Croupier', 'Crupier del Club'],
-  segurancaFesta: ['Segurança da Festa', 'Party Guard', 'Guardia de la Fiesta'], andre: ['André', 'André', 'André'],
+  brock: ['Brock', 'Brock', 'Brock'],     policial: ['Policial Corrupto', 'Crooked Cop', 'Policía Corrupto'],
+      andre: ['André', 'André', 'André'],
   agiota: ['Agiota', 'Loan Shark', 'Usurero'], vigia: ['Vigia do Cais', 'Wharf Watchman', 'Vigía del Muelle'],
   barracasLona: ['Barracas de lona', 'Canvas stalls', 'Puestos de lona'], corredorPeixe: ['Corredor do peixe', 'Fish row', 'Pasillo del pescado'],
   docaFeira: ['Doca da Feira', 'Market dock', 'Muelle de la Feria'], blocoA: ['Bloco A', 'Block A', 'Bloque A'],
@@ -420,6 +446,12 @@ Object.assign(textos, {
   tronoRei: ['Trono do Rei', 'King’s throne', 'Trono del Rey'],
   dadosViciados: ['Dados viciados', 'Loaded dice', 'Dados cargados'], malaFalsa: ['Mala de fundo falso', 'False-bottom case', 'Maleta de doble fondo'],
   navalhaAlfaiate: ['Navalha de alfaiate', 'Tailor’s razor', 'Navaja de sastre'], jaquetaCouro: ['Jaqueta de couro', 'Leather jacket', 'Chaqueta de cuero'],
+  garrafaBriga: ['Garrafa de briga', 'Brawl bottle', 'Botella de pelea'], baralhoMarcado: ['Baralho marcado', 'Marked deck', 'Baraja marcada'],
+  fedoraChuva: ['Fedora da chuva', 'Rain fedora', 'Fedora de lluvia'], sobretudoCinza: ['Sobretudo cinza', 'Gray trench coat', 'Gabardina gris'],
+  manoplaCorrente: ['Manopla de corrente', 'Chain fist', 'Puño de cadena'], jaquetaDiabo: ['Jaqueta do Diabo', "Devil's jacket", 'Chaqueta del Diablo'],
+  capuzDiabo: ['Capuz do Diabo', "Devil's hood", 'Capucha del Diablo'], ferradura: ['Ferradura', 'Horseshoe', 'Herradura'],
+  cassetete: ['Cassetete', 'Nightstick', 'Macana'], capaPolicia: ['Capa da polícia', 'Police raincoat', 'Capa de policía'],
+  boinaPolicia: ['Boina da polícia', 'Police beret', 'Boina de policía'], apito: ['Apito', 'Whistle', 'Silbato'],
   luvasVermelhas: ['Luvas vermelhas', 'Red gloves', 'Guantes rojos'], katana: ['Katana', 'Katana', 'Katana'],
   quepe: ['Quepe', 'Police cap', 'Gorra policial'], distintivo: ['Distintivo', 'Badge', 'Placa'],
   coleteCouro: ['Colete de couro', 'Leather vest', 'Chaleco de cuero'], portaEscudo: ['Porta-escudo', 'Door shield', 'Puerta escudo'],
@@ -469,12 +501,11 @@ Object.assign(dicas, {
 
 Object.assign(textos, {
   treino: ['Treino', 'Training', 'Entrenamiento'],
-  vitoriasProximo: ['Vitórias no nível mais alto para abrir o próximo', 'Wins at the top level to open the next', 'Victorias en el nivel más alto para abrir el siguiente'],
 })
 Object.assign(dicas, {
-  treino: ['Ainda é cedo para {proxima}. Farme {rota} até o nível {nivel}: junte espólio, compre e melhore o equipamento.',
-    'Too soon for {proxima}. Farm {rota} up to level {nivel}: gather loot, buy and upgrade gear.',
-    'Aún es pronto para {proxima}. Farmea {rota} hasta el nivel {nivel}: junta botín, compra y mejora el equipo.'],
+  treino: ['Suba o bando para o nível {nivel} (farme em {rota}).',
+    'Raise the crew to level {nivel} (farm in {rota}).',
+    'Sube el grupo al nivel {nivel} (farmea en {rota}).'],
 })
 Object.assign(textos, {
   'falaLoja-penhores': ['Tudo aqui já foi de alguém. Agora pode ser seu.', 'Everything here belonged to someone. Now it can be yours.', 'Todo aquí fue de alguien. Ahora puede ser tuyo.'],

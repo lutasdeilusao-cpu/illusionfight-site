@@ -3,6 +3,7 @@ import { arteJack } from './arte'
 import { sfx } from './Som'
 import { ESPOLIO_DO_RIVAL, ROTAS } from './world'
 import { CARGA_ESPECIAL, CONFRONTOS, GOLE, TRECHOS, encontroAtual, trechoAtual } from './combate'
+import { XpMembro } from './Progresso'
 import './Batalha.css'
 
 const ARTES_MEMBRO = { jack: 'jack-percurso', kim: 'kim-diabo-percurso', nina: 'nina-percurso' }
@@ -28,7 +29,7 @@ function MedidorVida({ vida, maxima, nome }) {
   return <meter min={0} max={maxima} value={vida} aria-label={nome} />
 }
 
-function FichaMembro({ membro, t, selecionar, selecionado }) {
+function FichaMembro({ membro, progresso, t, selecionar, selecionado }) {
   const { id, vida, vidaMax, carga, cargaMax, ko } = membro
   const nome = t(`membro-${id}`)
   return (
@@ -39,6 +40,7 @@ function FichaMembro({ membro, t, selecionar, selecionado }) {
       ) : <RetratoMembro id={id} />}
       <div className="jdb-luta-medidores">
         <strong>{nome}</strong>
+        <XpMembro membro={progresso ?? membro} t={t} />
         <MedidorVida vida={vida} maxima={vidaMax} nome={`${nome} · ${t('vida')}`} />
         <span className="jdb-luta-vida">{vida}/{vidaMax}</span>
         <span className="jdb-luta-cargas" role="meter" aria-label={`${nome} · ${t('cargaMembro')}`}
@@ -79,7 +81,7 @@ function coordenada(distancia, trecho) {
   return 15 + 217 * (distancia - trecho.inicio) / (trecho.fim - trecho.inicio)
 }
 
-export function Batalha({ batalha, velocidade, t, agir }) {
+export function Batalha({ batalha, membros, velocidade, t, agir }) {
   const { rota, vidaRival, passo, ultimo, distancia } = batalha
   const [alvoEscolhido, setAlvoEscolhido] = useState(null)
   const combatentes = batalha.combatentes ?? [{
@@ -149,7 +151,7 @@ export function Batalha({ batalha, velocidade, t, agir }) {
         <img className="jdb-luta-cenario" src={arteJack(trecho.arte)} alt=""
           ref={trecho.transporte ? undefined : posicionar(-camera)} />
         <div className="jdb-luta-fichas">
-          {!emBando && <FichaMembro membro={combatentes[0]} t={t} />}
+          {!emBando && <FichaMembro membro={combatentes[0]} progresso={membros?.[combatentes[0].id]} t={t} />}
           {lutando && (
             <div className="jdb-luta-ficha" data-lado="rival">
               <div><strong>{t(encontro.rival)}</strong><span>{vidaRival}/{encontro.vida}</span></div>
@@ -198,7 +200,7 @@ export function Batalha({ batalha, velocidade, t, agir }) {
       {emBando && (
         <div className="jdb-luta-bando" role="group" aria-label={t('alvoDoBando')}>
           {combatentes.map(membro => (
-            <FichaMembro key={membro.id} membro={membro} t={t} selecionado={alvo?.id === membro.id}
+            <FichaMembro key={membro.id} membro={membro} progresso={membros?.[membro.id]} t={t} selecionado={alvo?.id === membro.id}
               selecionar={() => setAlvoEscolhido(alvo?.id === membro.id ? null : membro.id)} />
           ))}
         </div>
@@ -235,7 +237,8 @@ export function ResultadoBatalha({ resultado, t, agir }) {
     <section className="jdb-luta-resultado jdb-preview-painel jdb-preview-conteudo">
       <img className="jdb-preview-capa-arte" src={arteJack(trechoAtual(rota, venceu ? 100 : resultado.distancia ?? 0).arte)} alt="" />
       <h2><img src={arteJack(venceu ? 'estado-vitoria' : 'acao-recuar')} alt="" />{t(desfecho)}</h2>
-      <p>{t(rota)}{rota !== 'ilha' ? ` · ${t('nivel')} ${resultado.nivel ?? 1}` : ''}</p>
+      <p>{t(rota)} · {t('nivel')} {resultado.nivel ?? 1}</p>
+      {resultado.xp > 0 && <p className="jdb-item-nivel">+{resultado.xp} XP</p>}
       {Object.keys(premio).length > 0 && (
         <div className="jdb-luta-premio">
           {Object.entries(premio).map(([id, total]) => (
@@ -250,7 +253,6 @@ export function ResultadoBatalha({ resultado, t, agir }) {
           ))}
         </div>
       )}
-      {venceu && rota !== 'ilha' && (resultado.nivel ?? 1) < 5 && <p className="jdb-nivel-aberto">{t('nivelAberto').replace('{n}', (resultado.nivel ?? 1) + 1)}</p>}
       {!venceu && rota !== 'ilha' && <p>{t('dicaFarm')}</p>}
       {!venceu && rota === 'ilha' && desfecho === 'derrota' && <p>{t('dicaCasaco')}</p>}
       <p>{t(venceu ? (rota === 'ilha' ? 'vitoriaIlha' : 'rotaDominada') : 'insumosDevolvidos')}</p>

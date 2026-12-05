@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { arteJack } from './arte'
 import { ITENS, LOJAS } from './world'
+import { restricaoDeCompra } from './bando'
+import { DadosDoItem } from './Progresso'
 import Datilo from './Datilo'
 import './Loja.css'
 
@@ -10,6 +12,7 @@ export default function Loja({ local, estado, t, nomeLocal, descricao, agir, vol
   const bengala = local === 'paje' && !estado.flags.bengala
   const item = ITENS[foco]
   const comprado = !!estado.itens[foco]
+  const restricao = item && !comprado ? restricaoDeCompra(estado, foco) : null
   const frase = comprado ? 'lojaEntregue' : `falaLoja-${local}`
   const moeda = bengala ? null : ITENS[mercadorias[0]].moeda
 
@@ -44,9 +47,13 @@ export default function Loja({ local, estado, t, nomeLocal, descricao, agir, vol
       </figure>
       {item && (
         <div className="jdb-loja-oferta">
-          <div><h3>{t(foco)}</h3><p>{descricao(foco)}</p></div>
+          <div>
+            <h3>{t(foco)}</h3>
+            <p>{descricao(foco)}</p>
+            <DadosDoItem id={foco} t={t} restricao={restricao} />
+          </div>
           <button type="button" className="jdb-preview-principal"
-            disabled={comprado || estado.saldo[item.moeda] < item.preco} onClick={() => agir('comprar', foco)}>
+            disabled={comprado || Boolean(restricao) || estado.saldo[item.moeda] < item.preco} onClick={() => agir('comprar', foco)}>
             {comprado ? t('comprado') : (
               <><img src={arteJack(`icone-${item.moeda}`)} alt="" /> {t('comprar')} · {item.preco} {t(item.moeda)}</>
             )}
