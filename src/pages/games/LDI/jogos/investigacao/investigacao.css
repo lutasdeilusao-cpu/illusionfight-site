@@ -30,6 +30,13 @@
 .ldj-invest__obj:focus-visible, html.ld-teclado .ldj-invest__obj:focus { outline: none; transform: scale(1.12); filter: drop-shadow(0 0 6px var(--lk-ambar)) drop-shadow(0 0 14px rgba(255, 181, 71, .6)); }
 .ldj-invest__obj.is-visto::after { content: ''; position: absolute; right: -10px; top: -10px; width: 22px; height: 22px; background: url('../../assets/ui/selo.webp') center / contain no-repeat; }
 
+/* esconderijo: área do desenho (armário, grade…) que abre ao tocar */
+.ldj-invest__esconde { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 4px; transition: box-shadow .15s, background .15s; }
+@media (hover: hover) { .ldj-invest__esconde:hover { background: rgba(255, 181, 71, .1); box-shadow: inset 0 0 0 2px rgba(255, 181, 71, .55), 0 0 14px rgba(255, 181, 71, .35); } }
+.ldj-invest__esconde:focus-visible, html.ld-teclado .ldj-invest__esconde:focus { outline: none; background: rgba(255, 181, 71, .1); box-shadow: inset 0 0 0 2px rgba(255, 181, 71, .55); }
+.ldj-invest__aberto { position: absolute; display: block; height: auto; pointer-events: none; animation: ldj-abre .35s ease-out both; }
+@keyframes ldj-abre { from { opacity: 0; filter: brightness(1.8); } }
+
 /* a pista aberta: cartão desenhado no meio da tela */
 .ldj-pista { position: fixed; inset: 0 var(--app-gutter); z-index: 2; display: flex; align-items: center; justify-content: safe center; flex-direction: column; padding: var(--lk-safe); background: rgba(0, 0, 0, .65); overscroll-behavior: none; }
 .ldj-pista__caixa { width: 100%; max-width: 380px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }

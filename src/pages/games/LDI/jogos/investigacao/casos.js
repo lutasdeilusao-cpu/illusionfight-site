@@ -18,6 +18,10 @@ import vLata from './arte/vestiario-lata.webp'
 import vMoletom from './arte/vestiario-moletom.webp'
 import vCracha from './arte/vestiario-cracha_vigia.webp'
 import vBilhete from './arte/vestiario-bilhete.webp'
+import vArm1 from './arte/vestiario-armario1-aberto.webp'
+import vArm2 from './arte/vestiario-armario2-aberto.webp'
+import vArm3 from './arte/vestiario-armario3-aberto.webp'
+import vRalo from './arte/vestiario-ralo-aberto.webp'
 import fundoCartorio from './arte/cartorio-fundo.webp'
 import cPasta from './arte/cartorio-pasta.webp'
 import cFoto from './arte/cartorio-foto_metade.webp'
@@ -110,9 +114,16 @@ export const CASOS = {
       { id: 'moletom', arte: vMoletom, x: 27.5, y: 24, w: 3.6 },
       { id: 'chave', arte: vChave, x: 21, y: 80, w: 3 },
       { id: 'visor', arte: vVisor, x: 42, y: 48, w: 5 },
-      { id: 'lata', arte: vLata, x: 67, y: 66, w: 2.6 },
-      { id: 'cracha_vigia', arte: vCracha, x: 56.5, y: 29, w: 3 },
-      { id: 'bilhete', arte: vBilhete, x: 73, y: 76, w: 3.6 },
+      { id: 'lata', arte: vLata, x: 13.3, y: 72, w: 1.8, dentro: 'armario3' },
+      { id: 'cracha_vigia', arte: vCracha, x: 9.6, y: 40, w: 2.2, dentro: 'armario2' },
+      { id: 'bilhete', arte: vBilhete, x: 68.5, y: 81, w: 3.4, dentro: 'ralo' },
+    ],
+    // armário 1 vazio de propósito; os outros guardam pista
+    esconderijos: [
+      { id: 'armario1', x: 2.6, y: 6, w: 4.6, h: 84, aberto: vArm1, ax: 2.39, ay: 0, aw: 5.16 },
+      { id: 'armario2', x: 7.5, y: 8, w: 3.9, h: 80, aberto: vArm2, ax: 7.37, ay: 0, aw: 4.33 },
+      { id: 'armario3', x: 11.6, y: 10, w: 3.5, h: 76, aberto: vArm3, ax: 11.51, ay: 0, aw: 3.87 },
+      { id: 'ralo', acao: 'levantar', x: 66.5, y: 80, w: 9, h: 10, aberto: vRalo, ax: 63.35, ay: 71.96, aw: 12.43 },
     ],
     deducoes: [
       { pistas: ['cracha_vigia', 'chave'], flag: 'FARO_VIGIA' },

@@ -279,8 +279,7 @@
         "next_falha": "1.faro.5",
         "flags_set": [
           "FARO_RANKED"
-        ],
-        "nivel": 2
+        ]
       }
     ]
   },
@@ -609,8 +608,7 @@
         "id": "A",
         "label": "Fight the Digital Shadow",
         "next_scene": "4.faro.1",
-        "luta": 7,
-        "nivel": 4
+        "luta": 7
       }
     ]
   },
@@ -628,8 +626,7 @@
         "id": "A",
         "label": "Fight the Digital Shadow",
         "next_scene": "4.faro.1",
-        "luta": 7,
-        "nivel": 4
+        "luta": 7
       }
     ]
   },
@@ -680,8 +677,7 @@
         "luta": 8,
         "flags_set": [
           "FARO_ENCERRADO"
-        ],
-        "nivel": 6
+        ]
       }
     ]
   },
@@ -702,8 +698,7 @@
         "label": "Enter the arena without the case closed",
         "next_scene": "4.faro.arquivado",
         "luta": 8,
-        "next_falha": "4.faro.arquivado",
-        "nivel": 6
+        "next_falha": "4.faro.arquivado"
       }
     ]
   },

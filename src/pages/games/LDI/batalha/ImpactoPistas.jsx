@@ -80,10 +80,11 @@ function etapa(tempo) {
   return tempo < 0.04 ? 0 : tempo < 0.16 ? 1 : 2
 }
 
-export function Faiscas({ tipo, y, icone }) {
+export function Faiscas({ tipo, y, icone, arte }) {
   return (
     <span className={`lp-faiscas lp-faiscas--${tipo}${icone ? ' lp-explosao-nota' : ''}`}
       style={icone ? { '--lp-impacto-y': `${y}%` } : undefined} aria-hidden="true">
+      {arte && <img className="lp-vfx" src={arte} alt="" />}
       {icone && <><span className="lp-onda" /><img src={icone} alt="" /></>}
       {(icone ? PARTICULAS : PARTICULAS.slice(0, 7)).map(([x, y, rotacao]) => (
         <i key={x} style={{ '--dx': `${x}px`, '--dy': `${y}px`, '--giro': `${rotacao}deg` }} />

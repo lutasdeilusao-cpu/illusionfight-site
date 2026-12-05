@@ -271,7 +271,15 @@
         "proximo": "Next duel",
         "repetir": "Retry duel",
         "duelo_etapa": "Fight {n} of {total}",
-        "escolher": "Back to fight menu"
+        "escolher": "Back to fight menu",
+        "poder": "Power",
+        "tecla_espaco": "Space",
+        "impulso_desc": "Your hits deal double damage",
+        "barreira_desc": "Rival hits deal less damage",
+        "afobado": "Button mashing! Swung at air",
+        "round": "Round",
+        "round_seu": "Your round!",
+        "round_rival": "Rival takes the round"
       },
       "batalha": {
         "lab": "Lab",
@@ -449,6 +457,9 @@
               "0": "The guard opened 47's locker with his key.",
               "1": "He didn't walk out: he was taken by force, without his goggles or his hoodie.",
               "2": "Someone waited here nervously and burned the 03:47 message."
+            },
+            "esc": {
+              "armario1": "Empty. Just the smell of old socks."
             }
           },
           "cartorio": {
@@ -729,7 +740,10 @@
               "2": "The money in the safe paid the arena to look away.",
               "3": "The collected accounts are people."
             }
-          }
+          },
+          "abrir": "Open",
+          "levantar": "Lift",
+          "vazio": "Nothing here."
         },
         "tipos": {
           "investigacao": "Investigation",
