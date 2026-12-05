@@ -10,31 +10,43 @@ const ALERTAS = new Set(['interrompida', 'derrota', 'concluida', 'marco', 'vitor
 
 export function usePip() {
   const [janela, setJanela] = useState(null)
+  const [aviso, setAviso] = useState(null)
+  const abrindo = useRef(false)
   const suportado = typeof window !== 'undefined' && 'documentPictureInPicture' in window
-  const abrir = useCallback(async () => {
-    if (!suportado || janela) return
-    const pip = await window.documentPictureInPicture.requestWindow({ width: 300, height: 380 })
-    for (const folha of document.styleSheets) {
-      try {
-        const css = [...folha.cssRules].map(regra => regra.cssText).join('\n')
-        const estilo = pip.document.createElement('style')
-        estilo.textContent = css
-        pip.document.head.appendChild(estilo)
-      } catch {
-        if (folha.href) {
-          const link = pip.document.createElement('link')
-          link.rel = 'stylesheet'
-          link.href = folha.href
-          pip.document.head.appendChild(link)
+  const fechar = useCallback(() => { janela?.close(); setJanela(null); setAviso(null) }, [janela])
+  const alternar = useCallback(async evento => {
+    if (!suportado || abrindo.current || evento.detail > 1) return
+    if (janela && !janela.closed) { fechar(); return }
+    abrindo.current = true
+    setAviso('pipOcupado')
+    try {
+      const pip = await window.documentPictureInPicture.requestWindow({ width: 300, height: 380 })
+      for (const folha of document.styleSheets) {
+        try {
+          const css = [...folha.cssRules].map(regra => regra.cssText).join('\n')
+          const estilo = pip.document.createElement('style')
+          estilo.textContent = css
+          pip.document.head.appendChild(estilo)
+        } catch {
+          if (folha.href) {
+            const link = pip.document.createElement('link')
+            link.rel = 'stylesheet'
+            link.href = folha.href
+            pip.document.head.appendChild(link)
+          }
         }
       }
+      pip.document.body.className = 'jdb-pip-corpo'
+      pip.addEventListener('pagehide', () => setJanela(aberta => aberta === pip ? null : aberta), { once: true })
+      setJanela(pip)
+      setAviso(null)
+    } catch {
+      setAviso('pipErro')
+    } finally {
+      abrindo.current = false
     }
-    pip.document.body.className = 'jdb-pip-corpo'
-    pip.addEventListener('pagehide', () => setJanela(null))
-    setJanela(pip)
-  }, [janela, suportado])
-  const fechar = useCallback(() => { janela?.close(); setJanela(null) }, [janela])
-  return { janela, abrir, fechar, suportado }
+  }, [fechar, janela, suportado])
+  return { janela, alternar, fechar, suportado, aviso }
 }
 
 export function useAvisos(estado, t, ativo) {

@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { arteJack } from './arte'
 import { pontoDoLocal, vizinhoNaDirecao } from './caminhada'
-import { clima, localDisponivel } from './engine'
+import { bloqueioLocal, clima, localDisponivel } from './engine'
 import { CIDADES } from './world'
 import Chuva from './Chuva'
 import Ambiente from './Ambiente'
@@ -16,9 +16,8 @@ function mascaraDeLuz(pontos) {
 }
 
 // Cidade em tela cheia: a arte é o mapa; os lugares são medalhões desenhados por cima.
-export default function Cena({ estado, noite, nomeLocal, t, selecionar, visitar, reduzido, destaque, rodando }) {
+export default function Cena({ estado, noite, nomeLocal, t, selecionar, visitar, aoEscolher, reduzido, destaque, rodando }) {
   const [trajeto, setTrajeto] = useState(null)
-  const raiz = useRef(null)
   const { cidade, local } = estado
   const mundo = CIDADES[cidade]
   const diaSemArte = !noite && !arteJack(`cena-${cidade}-dia`)
@@ -31,15 +30,16 @@ export default function Cena({ estado, noite, nomeLocal, t, selecionar, visitar,
   const mascara = mascaraDeLuz(acesos)
 
   const andar = id => {
-    if (trajeto || !podeIr(id)) return
+    if (trajeto) return
+    aoEscolher(id)
+    if (!podeIr(id)) return
     if (id === local) { visitar(); return }
     if (reduzido) { selecionar(id); return }
     setTrajeto({ id, de: [x, y], para: pontoDoLocal(cidade, id) })
   }
 
-  useEffect(() => { if (trajeto) raiz.current?.focus({ preventScroll: true }) }, [trajeto])
-
   const teclado = evento => {
+    if (evento.currentTarget !== evento.target) return
     if (evento.key.startsWith('Arrow')) {
       evento.preventDefault()
       evento.stopPropagation()
@@ -48,13 +48,13 @@ export default function Cena({ estado, noite, nomeLocal, t, selecionar, visitar,
     } else if (evento.key === 'Enter' || evento.key === ' ') {
       evento.preventDefault()
       evento.stopPropagation()
-      if (!trajeto) visitar()
+      if (!trajeto) andar(local)
     }
   }
   const distancia = trajeto ? Math.hypot(trajeto.para[0] - trajeto.de[0], trajeto.para[1] - trajeto.de[1]) : 0
 
   return (
-    <div ref={raiz} className="jdb-cena" tabIndex={0} onKeyDown={teclado} data-jdb-movimento
+    <div className="jdb-cena" tabIndex={0} onKeyDown={teclado} data-jdb-movimento
       data-dia={diaSemArte} data-clima={clima(cidade, estado.segundos)} aria-label={`${t(cidade)} · ${t(noite ? 'noite' : 'dia')}`}>
       {apagada ? (
         <>
@@ -68,13 +68,13 @@ export default function Cena({ estado, noite, nomeLocal, t, selecionar, visitar,
       {noite && clima(cidade, estado.segundos) !== 'nevoa' && <div className="jdb-neblina-leve"><Chuva tipo="nevoa" parada={reduzido} /></div>}
       <Chuva tipo={clima(cidade, estado.segundos)} parada={reduzido} />
       {mundo.locais.map(id => {
-        if (!podeIr(id)) return null
+        const travado = !!bloqueioLocal(estado, id)
         const [px, py] = pontoDoLocal(cidade, id)
         const progresso = rodando[id]
         return (
           <button key={id} type="button" className="jdb-lugar" style={{ left: `${px}%`, top: `${py}%` }}
             aria-label={nomeLocal(id)} aria-current={local === id ? 'location' : undefined}
-            data-destaque={destaque === id} onClick={() => andar(id)}>
+            data-destaque={destaque === id} data-travado={travado} onClick={() => andar(id)}>
             <img src={arteJack(`lugar-${id}`) ?? arteJack('nav-mapa')} alt="" draggable="false" />
             <span className="jdb-lugar-nome">{nomeLocal(id)}</span>
             {progresso != null && (

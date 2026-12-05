@@ -18,6 +18,18 @@ const textos = {
   nivelMaximo: ['Nível máximo', 'Max level', 'Nivel máximo'],
   subiuNivel: ['{membro} subiu para o nível {nivel}!', '{membro} reached level {nivel}!', '¡{membro} subió al nivel {nivel}!'],
   nivelBando: ['Nível do bando', 'Crew level', 'Nivel del grupo'],
+  bloqueioNivel: ['Abre no nível {nivel} do bando.', 'Unlocks at crew level {nivel}.', 'Se desbloquea en el nivel {nivel} del grupo.'],
+  bloqueioVitoria: ['Conclua primeiro: {alvo}.', 'Complete {alvo} first.', 'Completa primero: {alvo}.'],
+  bloqueioMarco: ['Cumpra primeiro: {alvo}.', 'Finish this objective first: {alvo}.', 'Cumple primero este objetivo: {alvo}.'],
+  rotaComBatalha: ['Termine a travessia em andamento.', 'Finish the current run first.', 'Termina primero la travesía en curso.'],
+  rotaEmCurso: ['A saída já está em andamento.', 'This run is already in progress.', 'La salida ya está en curso.'],
+  rotaComResultado: ['Veja o relatório da última travessia primeiro.', 'View the last run’s report first.', 'Consulta primero el informe de la última travesía.'],
+  alvoSelecionado: ['Alvo: {membro}', 'Target: {membro}', 'Objetivo: {membro}'],
+  alvoAutomatico: ['Alvo automático', 'Automatic target', 'Objetivo automático'],
+  indoParaLocal: ['Indo para {local}…', 'Heading to {local}…', 'Yendo a {local}…'],
+  pipOcupado: ['Abrindo a janela mini…', 'Opening the mini window…', 'Abriendo la ventana mini…'],
+  pipErro: ['O navegador não abriu a janela mini. Tente pelo botão da página.', 'The browser could not open the mini window. Try the button on the page.', 'El navegador no pudo abrir la ventana mini. Prueba con el botón de la página.'],
+  savePendente: ['Save pendente. A gravação será retomada automaticamente.', 'Save pending. Saving will resume automatically.', 'Partida pendiente de guardar. Se reanudará automáticamente.'],
   perigoRequerNivel: ['Próximo perigo no Nv {nivel} do bando', 'Next danger level at crew Lv {nivel}', 'Próximo peligro en el Nv {nivel} del grupo'],
   missoes: ['Missões secundárias', 'Side missions', 'Misiones secundarias'],
   missaoVitorias: ['Vença {total} vezes em {alvo}.', 'Win {total} times in {alvo}.', 'Gana {total} veces en {alvo}.'],
@@ -27,6 +39,7 @@ const textos = {
   receberMissao: ['Receber', 'Claim', 'Recibir'],
   missaoRecebida: ['Recompensa recebida', 'Reward claimed', 'Recompensa recibida'],
   albumRivais: ['Álbum de rivais', 'Rival album', 'Álbum de rivales'],
+  semRivaisNoBairro: ['Nenhum rival registrado neste bairro.', 'No rivals recorded in this district.', 'No hay rivales registrados en este barrio.'],
   albumMarcos: ['Marcos do álbum', 'Album milestones', 'Hitos del álbum'],
   albumTotal: ['Rivais registrados', 'Rivals recorded', 'Rivales registrados'],
   vigiaAlbum: ['Vigias', 'Lookouts', 'Vigías'],
@@ -138,6 +151,10 @@ const textos = {
   slotVazio: ['Vazio', 'Empty', 'Vacía'],
   slotResumo: ['Bando Nv {nivel} · {bairro} · {horas}h de jogo', 'Crew Lv {nivel} · {bairro} · {horas}h played', 'Banda Nv {nivel} · {bairro} · {horas}h de juego'],
   slotNovo: ['Novo jogo', 'New game', 'Nueva partida'],
+  slotEscolhaModo: ['Jornada acelerada? Escolha a velocidade:', 'Fast-forward journey? Pick the speed:', '¿Jornada acelerada? Elige la velocidad:'],
+  slotJogarAcelerado: ['Acelerada', 'Fast-forward', 'Acelerada'],
+  slotJogarNormal: ['Normal', 'Normal', 'Normal'],
+  slotAcelerado: ['Acelerada · {v}×', 'Fast-forward · {v}×', 'Acelerada · {v}×'],
   slotApagar: ['Apagar', 'Delete', 'Borrar'],
   slotConfirmarApagar: ['Apagar mesmo', 'Delete it', 'Borrar ya'],
   cancelar: ['Cancelar', 'Cancel', 'Cancelar'],
@@ -400,6 +417,13 @@ export function linguagem(locale) {
     dica: key => dicas[key]?.[pos] ?? '',
     nomeLocal: key => textos[{ observatorio: 'observatorioLocal', embarcadouro: 'embarcadouroLocal' }[key] ?? key]?.[pos] ?? key,
   }
+}
+
+export function textoBloqueio(bloqueio, t) {
+  if (!bloqueio) return null
+  const { chave, alvo, nivel } = bloqueio
+  const texto = t(chave)
+  return alvo ? texto.replace('{alvo}', t(alvo)) : texto.replace('{nivel}', nivel)
 }
 
 // Marelia, 1951 — bairros, lugares, chefes e trilha (pt / en / es)

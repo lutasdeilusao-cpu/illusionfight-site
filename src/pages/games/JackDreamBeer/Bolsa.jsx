@@ -35,13 +35,15 @@ export default function Bolsa({ estado, t, descricao, agir }) {
           : <FolhaMembro id={membro} acao="guarda" />}
         {ESPACOS.map(espaco => {
           const id = membro === 'jack' && espaco === 'arma' && !corpo.arma && estado.flags.bengala ? 'bengala' : corpo[espaco]
+          const acionavel = id && id !== 'bengala'
+          const Espaco = acionavel ? 'button' : 'span'
           return (
-            <button key={espaco} type="button" className="jdb-maleta-espaco" data-espaco={espaco} data-vazio={!id}
+            <Espaco key={espaco} type={acionavel ? 'button' : undefined} className="jdb-maleta-espaco" data-espaco={espaco} data-vazio={!id}
               aria-label={`${t(`espaco-${espaco}`)}: ${id ? t(id === 'bengala' ? 'nomeBengala' : id) : t('vazio')}`}
-              onClick={() => id && id !== 'bengala' && setSelecionado(id)}>
+              onClick={acionavel ? () => setSelecionado(id) : undefined}>
               <img src={arteJack(id ? `icone-${id}` : ICONE_ESPACO[espaco])} alt="" />
               {id && melhorias?.[id] > 0 && <b className="jdb-mais">+{melhorias[id]}</b>}
-            </button>
+            </Espaco>
           )
         })}
       </div>

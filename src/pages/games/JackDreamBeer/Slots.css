@@ -46,3 +46,20 @@
 }
 
 .jdb-slots-voltar { min-height: 48px; }
+
+.jdb-slot-acelerado { color: #7fe3ff; }
+
+.jdb-slot-criar {
+  display: grid;
+  gap: .55rem;
+}
+
+.jdb-slot-velocidades {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .4rem;
+}
+
+.jdb-slot-velocidades button { min-height: 44px; }
+.jdb-slot-velocidades button[aria-pressed="true"] { outline: 2px solid #7fe3ff; outline-offset: 2px; }
+.jdb-slot-criar > button { min-height: 44px; }

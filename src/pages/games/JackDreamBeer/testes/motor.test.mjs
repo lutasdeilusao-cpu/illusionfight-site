@@ -4,6 +4,7 @@ import { avancar, novaPartida, perigo, recrutarPorMarco, reduzir, simular } from
 import { atributosMembro, donoDoItem, podeEquipar, recrutarMembro } from '../bando.js'
 import { CONFRONTOS, criarBatalhaDeBando, filaDeTurnos, GOLE, LIMITE_PASSOS, nivelAberto, passoCombate, resumirCombate } from '../combate.js'
 import { ROTAS } from '../world.js'
+import { DIA } from '../tempo.js'
 
 function partida(quantidade = 1, nivel = 1) {
   const estado = novaPartida()
@@ -22,6 +23,21 @@ function emLuta(quantidade, porMembro = {}, campos = {}) {
     combatentes: batalha.combatentes.map(membro => ({ ...membro, ...porMembro[membro.id] })),
   }
 }
+
+test('repetir a mesma saída do Boteco não cobra de novo, mesmo após a rodada terminar', () => {
+  const estado = partida()
+  estado.concluidas.becos = 1
+  estado.segundos = DIA
+  const acao = { tipo: 'rota', id: 'boteco', transacao: 1 }
+  const iniciada = reduzir(estado, acao)
+  assert.equal(iniciada.saldo.cerveja, estado.saldo.cerveja - ROTAS.boteco.custo.cerveja)
+  assert.strictEqual(reduzir(iniciada, acao), iniciada)
+  const concluida = avancar(iniciada, iniciada.rotas.boteco.proximo - iniciada.segundos)
+  assert.equal(concluida.concluidas.boteco, 1)
+  assert.strictEqual(reduzir(concluida, acao), concluida)
+  const novaSaida = reduzir(concluida, { ...acao, transacao: 2 })
+  assert.equal(novaSaida.saldo.cerveja, concluida.saldo.cerveja - ROTAS.boteco.custo.cerveja)
+})
 
 function fecharRota(estado, rota) {
   const emBatalha = reduzir(estado, { tipo: 'rota', id: rota })
@@ -70,7 +86,9 @@ test('atributos e melhorias por membro, restrição de dono e peça única', () 
   estado = reduzir(estado, { tipo: 'equipar', membro: 'kim', id: 'socoIngles' })
   assert.equal(donoDoItem(estado, 'socoIngles'), 'kim')
   assert.equal(podeEquipar(estado, 'jack', 'socoIngles'), false)
-  estado = reduzir(estado, { tipo: 'melhorar', membro: 'kim', id: 'socoIngles' })
+  const melhoria = { tipo: 'melhorar', membro: 'kim', id: 'socoIngles', transacao: 1 }
+  estado = reduzir(estado, melhoria)
+  assert.strictEqual(reduzir(estado, melhoria), estado)
   assert.equal(estado.espolio.navalha, 4)
   // soco-inglês 8 + poder 1 (+2) + melhoria +1
   assert.equal(atributosMembro(estado, 'kim').ataque, 11)

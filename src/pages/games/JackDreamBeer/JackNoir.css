@@ -6,6 +6,7 @@
   --ambar: #ffc35a;
   --petroleo: #0d2a3a;
   --noite: #070b16;
+  --altura-doca: calc(4.5rem + env(safe-area-inset-bottom));
   font-family: "Pixelify Sans", "Trebuchet MS", system-ui, sans-serif;
   image-rendering: pixelated;
   padding: 0;
@@ -20,11 +21,19 @@
 .jdb-preview:not([data-tela="titulo"]):not([data-tela="intro"]) .jdb-preview-pagina {
   display: flex;
   flex-direction: column;
-  width: min(100%, 30rem);
+  width: 100%;
   min-height: 100dvh;
   margin: 0 auto;
   padding: max(.4rem, env(safe-area-inset-top)) .4rem max(.4rem, env(safe-area-inset-bottom));
   gap: .4rem;
+}
+
+.jdb-preview[data-com-doca="true"]:not([data-tela="titulo"]):not([data-tela="intro"]) .jdb-preview-pagina {
+  padding-bottom: calc(var(--altura-doca) + .5rem);
+}
+
+html:has(.jdb-preview[data-com-doca="true"]) {
+  scroll-padding-block: 7.5rem calc(4.5rem + env(safe-area-inset-bottom));
 }
 
 /* ---------- HUD ---------- */
@@ -67,10 +76,10 @@
 .jdb-medalha:disabled { opacity: .55; cursor: default; }
 
 /* foco visível único para teclado e gamepad */
-.jdb-preview :is(button, [tabindex]):focus-visible {
-  outline: 3px solid var(--neon);
+.jdb-preview :is(button, a[href], summary, input, select, [tabindex]):focus-visible,
+.jdb-pip-corpo button:focus-visible {
+  outline: 2px solid var(--if-cyan);
   outline-offset: 2px;
-  filter: drop-shadow(0 0 8px var(--neon));
 }
 
 /* ---------- Cena (cidade em tela cheia) ---------- */
@@ -271,21 +280,26 @@
 
 /* ---------- Doca ---------- */
 .jdb-doca {
-  position: sticky;
+  position: fixed;
   bottom: 0;
-  z-index: 5;
+  left: var(--app-gutter);
+  right: var(--app-gutter);
+  z-index: 10;
   display: flex;
   justify-content: center;
-  gap: .25rem;
-  margin-top: auto;
-  padding: .25rem 0 0;
+  gap: .15rem;
+  min-height: var(--altura-doca);
+  margin: 0;
+  padding: .25rem .35rem calc(.25rem + env(safe-area-inset-bottom));
+  background: var(--noite);
 }
 .jdb-preview .jdb-doca button {
   display: grid;
   justify-items: center;
   gap: 0;
-  width: 58px;
-  min-height: 0;
+  flex: 0 1 62px;
+  min-width: 0;
+  min-height: 44px;
   padding: 0;
   border: 0;
   background: none;
@@ -293,9 +307,9 @@
   font-size: .68rem;
 }
 .jdb-preview .jdb-doca button img {
-  width: 48px;
-  height: 48px;
-  padding: 9px;
+  width: min(42px, 100%);
+  height: 42px;
+  padding: 7px;
   background: url("./arte/ui-medalha.webp") center / contain no-repeat;
 }
 .jdb-preview .jdb-doca button[aria-pressed="true"] img { filter: drop-shadow(0 0 6px var(--ambar)); }
@@ -344,10 +358,9 @@
 .jdb-qa > button { display: inline-flex; align-items: center; padding: 0 .5rem; }
 .jdb-qa img { width: 20px; height: 20px; }
 
-.jdb-medalha:is(:hover, :focus-visible), .jdb-lugar:is(:hover, :focus-visible) { background-image: url("./arte/ui-medalha-foco.webp"); outline: none; }
+.jdb-medalha:is(:hover, :focus-visible), .jdb-lugar:is(:hover, :focus-visible) { background-image: url("./arte/ui-medalha-foco.webp"); }
 .jdb-medalha:active, .jdb-lugar:active { background-image: url("./arte/ui-medalha-press.webp"); }
 .jdb-medalha:disabled { background-image: url("./arte/ui-medalha-bloq.webp"); }
-.jdb-preview .jdb-doca button:is(:hover, :focus-visible) { outline: none; filter: none; }
 .jdb-preview .jdb-doca button:is(:hover, :focus-visible) img { background-image: url("./arte/ui-medalha-foco.webp"); }
 .jdb-ticket { border-image: url("./arte/ui-ticket.webp") 12% 26% 12% 5% fill / 12px 64px 12px 10px stretch; padding-right: .3rem; }
 .jdb-ticket-carimbo { right: 6px; top: 50%; translate: 0 -50%; border: 0; }
@@ -398,7 +411,7 @@
   grid-template-areas: "titulo acao" "fala acao";
   min-height: 92px;
 }
-.jdb-balao-retrato { grid-area: auto; position: absolute; left: -82px; top: 50%; translate: 0 -50%; width: 64px; height: 64px; border: 0; border-radius: 2px; }
+.jdb-balao-retrato { grid-area: auto; position: absolute; left: -83px; top: 1px; bottom: 1px; width: 76px; height: auto; border: 0; border-radius: 2px; object-fit: cover; object-position: 50% 22%; }
 .jdb-balao h2 { color: #59e6ff; letter-spacing: .04em; text-transform: uppercase; font-size: .85rem; }
 .jdb-ausencia-caixa { grid-template-areas: "titulo" "ganhos" "p" "b"; grid-template-columns: 1fr; }
 
@@ -407,14 +420,20 @@
 .jdb-qa { width: auto; gap: .2rem; }
 .jdb-preview .jdb-qa > button { min-height: 30px; padding: 0 .4rem; font-size: .8rem; border: 1px solid #ff4fd8; border-image: none; background: #120a1c; color: #ff9be8; border-radius: 3px; }
 .jdb-hud .jdb-medalha { width: 34px; height: 34px; }
-.jdb-cena { max-height: calc(100dvh - 17rem); max-width: calc((100dvh - 17rem) * 2 / 3); }
+.jdb-cena {
+  --altura-palco: calc(100dvh - 14.5rem - var(--altura-doca) - env(safe-area-inset-top));
+  max-height: var(--altura-palco);
+  max-width: calc(var(--altura-palco) * 2 / 3);
+}
 .jdb-balao-rua { flex: none; }
 .jdb-ausencia-caixa { border-left-width: 16px; border-image-width: 14px 16px 14px 96px; padding-left: 96px; }
 .jdb-ausencia-caixa .jdb-balao-retrato { left: 14px; top: 50%; translate: 0 -50%; width: 72px; height: 72px; object-fit: contain; }
 
 /* ---------- Maleta (bolsa) ---------- */
 .jdb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-.jdb-maleta { display: grid; gap: .6rem; padding: .4rem; }
+.jdb-maleta { display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; padding: .4rem; }
+.jdb-maleta-estoque { flex-wrap: wrap; }
+.jdb-maleta-detalhe { grid-template-columns: minmax(0, 1fr) auto; overflow-wrap: anywhere; }
 .jdb-maleta-corpo {
   position: relative; display: grid; place-items: center; height: 15rem;
   background: radial-gradient(ellipse at 50% 40%, #ffc35a33, transparent 60%), #070b16;
@@ -425,7 +444,7 @@
   position: absolute; width: 58px; height: 58px; padding: 10px; border: 0;
   background: url("./arte/ui-medalha.webp") center / contain no-repeat; cursor: pointer;
 }
-.jdb-maleta-espaco:is(:hover, :focus-visible) { background-image: url("./arte/ui-medalha-foco.webp"); outline: none; filter: none; }
+.jdb-maleta-espaco:is(:hover, :focus-visible) { background-image: url("./arte/ui-medalha-foco.webp"); filter: none; }
 .jdb-maleta-espaco img { width: 100%; height: 100%; object-fit: contain; }
 .jdb-maleta-espaco[data-vazio="true"] img { opacity: .25; filter: grayscale(1); }
 .jdb-maleta-espaco[data-espaco="cabeca"] { top: 8px; left: 10px; }
@@ -464,13 +483,16 @@
 .jdb-neblina-leve { position: absolute; inset: 0; z-index: 2; opacity: .35; pointer-events: none; overflow: hidden; }
 
 /* neutraliza a moldura de botão genérica nos elementos de arte própria */
-.jdb-preview :is(.jdb-medalha, .jdb-lugar, .jdb-maleta-espaco, .jdb-doca button) { border-image: none; min-height: 0; }
+.jdb-preview :is(.jdb-medalha, .jdb-lugar, .jdb-maleta-espaco, .jdb-doca button) { border-image: none; }
 .jdb-preview .jdb-lugar { border: 2px solid #000; }
 .jdb-preview .jdb-doca { display: flex; flex-direction: row; flex-wrap: nowrap; grid-template-columns: none; width: auto; }
-.jdb-hud { display: grid; grid-template-columns: 1fr auto auto; }
+.jdb-hud { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; column-gap: .35rem; }
 .jdb-hud .jdb-qa { grid-column: 1 / -1; justify-content: flex-end; }
-.jdb-hud-recursos { gap: .45rem; overflow: hidden; }
-.jdb-preview .jdb-doca { background: none; margin: 0 auto; } .jdb-preview .jdb-doca button { min-width: 0; }
+.jdb-hud-recursos { gap: .15rem .35rem; flex-wrap: wrap; }
+.jdb-hud-recursos strong { font-size: 1rem; white-space: nowrap; }
+.jdb-hud-recursos img { width: 18px; height: 18px; flex: none; }
+.jdb-preview .jdb-doca button { min-width: 0; border-width: 0; padding: 0; line-height: 1.1; }
+.jdb-doca button span { overflow-wrap: anywhere; }
 .jdb-pedestre[data-volta="true"] { transform: none; }
 .jdb-pedestre[data-vira="true"] { transform: scaleX(-1); }
 .jdb-pedestre { width: 5%; aspect-ratio: .6; }
@@ -522,8 +544,9 @@
 .jdb-preview .jdb-loja .jdb-loja-objeto > img { width: 100%; height: 100%; max-width: 52px; max-height: 52px; }
 
 /* Viagem: cartões das cidades */
-.jdb-preview[data-tela="viagem"] .jdb-expedicao { display: grid; grid-template-columns: 96px 1fr auto; align-items: center; gap: .6rem; padding: .5rem; border: 14px solid transparent; border-image: url("./arte/ui-ticket.webp") 12% 26% 12% 5% fill / 12px 64px 12px 10px stretch; text-align: left; }
-.jdb-preview[data-tela="viagem"] .jdb-expedicao-arte { width: 96px; height: 120px; object-fit: cover; border: 2px solid #000; }
+.jdb-preview[data-tela="viagem"] .jdb-expedicao { display: grid; grid-template-columns: minmax(0, 30%) minmax(0, 1fr); align-items: center; gap: .4rem .6rem; padding: .5rem; border: 14px solid transparent; border-image: url("./arte/ui-ticket.webp") 12% 26% 12% 5% fill / 12px 64px 12px 10px stretch; text-align: left; }
+.jdb-preview[data-tela="viagem"] .jdb-expedicao-arte { width: 100%; height: 100%; min-height: 74px; object-fit: cover; border: 2px solid #000; grid-row: 1 / span 2; }
+.jdb-expedicao > :is(button, span) { grid-column: 2; justify-self: start; }
 .jdb-preview[data-tela="viagem"] .jdb-expedicao p { font-family: "Special Elite", "Courier New", monospace; font-size: .85rem; }
 
 /* ---------- Produção (abertura mínima) ---------- */
@@ -561,7 +584,7 @@
   text-shadow: 0 0 8px #ff4fd8, 0 1px 0 #000;
 }
 .jdb-preview button:enabled:active { background: none; border-image-source: url("./arte/botao-pressionado.webp"); color: #e8c9e2; }
-.jdb-preview button:disabled { border-image-source: url("./arte/botao-bloqueado.webp"); color: #7d8696; text-shadow: none; opacity: 1; }
+.jdb-preview button:is(:disabled, [aria-disabled="true"]) { border-image-source: url("./arte/botao-bloqueado.webp"); color: #7d8696; text-shadow: none; opacity: 1; cursor: default; }
 
 /* sombra de persiana sobre interiores e lojas */
 .jdb-interior-palco::after, .jdb-loja-cena::after, .jdb-producao-quarto::before {
@@ -580,14 +603,14 @@
 
 /* centralizar telas de conteúdo curto (resultado, viagem, menu, final) */
 .jdb-preview:is([data-tela="resultado"], [data-tela="menu"], [data-tela="final"]) .jdb-preview-pagina { justify-content: center; }
-.jdb-preview:is([data-tela="resultado"], [data-tela="menu"], [data-tela="final"]) .jdb-doca { margin-top: 0; }
 /* maleta: Jack cabe entre os 4 espaços */
 .jdb-maleta-corpo { overflow: hidden; height: 16rem; }
 .jdb-maleta-jack { position: absolute; left: 50%; bottom: 4px; translate: -50% 0; height: 92%; max-width: 60%; object-fit: contain; }
 .jdb-maleta-espaco { z-index: 2; }
 /* persiana mais discreta, sempre atrás do texto */
 .jdb-interior-palco::after, .jdb-loja-cena::after, .jdb-producao-quarto::before { opacity: .28; z-index: 1; }
-.jdb-loja-cena figcaption, .jdb-loja-balcao { position: relative; z-index: 2; }
+.jdb-loja-cena figcaption, .jdb-loja-balcao { z-index: 2; }
+.jdb-loja-balcao > button { min-width: 0; }
 .jdb-pasta-mural { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 /* medalhões vencem o estilo genérico de botão */
@@ -641,3 +664,8 @@
   box-shadow: 0 0 6px #59e6ff55; font-size: .75rem;
 }
 .jdb-preview .jdb-ticket-nivel button:disabled { border-color: #2a3a4a; color: #2a3a4a; box-shadow: none; }
+
+.jdb-preview button.jdb-lugar[data-travado="true"] img { filter: grayscale(1) brightness(.65); }
+.jdb-preview .jdb-motivo { color: var(--ambar); overflow-wrap: anywhere; }
+.jdb-pasta summary { cursor: pointer; user-select: none; }
+.jdb-preview .jdb-luta-alvo-atual { margin: 0; color: var(--if-cyan); font-size: .9rem; }

@@ -6,7 +6,7 @@ import { migrarEstadoJack, novaPartida, reduzir, VERSAO_SAVE } from '../engine.j
 
 // Isola as dependências de navegador. A restauração e o avanço de tempo usam o motor real.
 const stubs = {
-  react: 'export const useCallback = fn => fn, useEffect = () => {}, useRef = current => ({ current }), useState = valor => [valor, () => {}]',
+  react: 'export const useCallback = fn => fn, useEffect = () => {}, useRef = current => ({ current }), useState = valor => [valor, novo => globalThis.estadoDoTeste?.(valor, novo)]',
   '../../../lib/supabase': 'export const supabase = new Proxy({}, { get: (_, chave) => globalThis.supabaseDoTeste[chave] })',
   './Vigia': 'export const comparar = (antes, depois) => ({ antes: antes.segundos, depois: depois.segundos })',
 }
@@ -152,6 +152,7 @@ test('grava schema 3 com revisão do slot e respeita a disputa com outra aba', a
         return query
       },
       select: () => query,
+      abortSignal: () => query,
       maybeSingle: async () => {
         if (leitura) {
           const original = salvo
@@ -184,6 +185,61 @@ test('grava schema 3 com revisão do slot e respeita a disputa com outra aba', a
       else assert.deepEqual(salvo.state.bando.party, ['jack'])
     } finally {
       delete globalThis.supabaseDoTeste
+    }
+  }
+})
+
+test('retoma o save após PATCH abortado, com ou sem gravação antes da queda', async () => {
+  for (const gravouAntesDaQueda of [false, true]) {
+    const avisos = []
+    let salvo = registro(novaPartida(), VERSAO_SAVE)
+    let abortar = false
+    const tentativas = []
+    globalThis.estadoDoTeste = (inicial, valor) => {
+      if (inicial === 'carregando') avisos.push(valor)
+    }
+    globalThis.supabaseDoTeste = {
+      supabaseUrl: 'https://supabase.example',
+      fetch: async () => new Response(null, { headers: { Date: new Date(agora).toUTCString() } }),
+      from() {
+        let dados
+        let revisao
+        const consulta = {
+          select: () => consulta,
+          abortSignal: () => consulta,
+          update: valor => { dados = valor; return consulta },
+          eq: (campo, valor) => { if (campo === 'revision') revisao = valor; return consulta },
+          lte: () => consulta,
+          async maybeSingle() {
+            if (!dados) return { data: salvo }
+            tentativas.push(dados)
+            if (revisao !== salvo.revision) return { data: null }
+            if (!abortar || gravouAntesDaQueda) salvo = { ...salvo, ...dados }
+            return abortar ? { error: { message: 'AbortError' } } : { data: salvo }
+          },
+        }
+        return consulta
+      },
+    }
+    try {
+      const { abrir, agir, salvar } = useJornada('teste')
+      await abrir(SLOT_ACELERADO)
+      await new Promise(resolve => setImmediate(resolve))
+      abortar = true
+      await agir('qaBonus')
+      await new Promise(resolve => setImmediate(resolve))
+      assert.equal(avisos.at(-1), 'savePendente')
+      await agir('qaBonus')
+      await new Promise(resolve => setImmediate(resolve))
+      abortar = false
+      assert.equal(await salvar(), true)
+      assert.equal(tentativas[1].state.idGravacao, tentativas[2].state.idGravacao)
+      assert.equal(salvo.state.saldo.notas, 60)
+      assert.equal(salvo.revision, 7)
+      assert.equal(avisos.at(-1), null)
+    } finally {
+      delete globalThis.supabaseDoTeste
+      delete globalThis.estadoDoTeste
     }
   }
 })

@@ -1,12 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { supabase } from '../../../lib/supabase'
-import { MAX_AUSENCIA, VERSAO_SAVE, avancar, migrarEstadoJack, novaPartida, reduzir, restaurarPercurso } from './engine.js'
+import { MAX_AUSENCIA, TIPOS_TRANSACAO, VERSAO_SAVE, avancar, migrarEstadoJack, novaPartida, reduzir, restaurarPercurso } from './engine.js'
 import { TABELA_SAVES, agoraDoServidor, criarRelogioServidor } from './tempoServidor.js'
 import { comparar } from './Vigia'
 
 const CAMPOS = 'slot,revision,schema_version,clock_at,state'
 const BLOCO_AUSENCIA = 30 * 60
+const INTERVALO_REPETICAO = 600
+const LIMITE_GRAVACAO = 8000
 export const SLOT_ACELERADO = 4
+// Save acelerado: o slot de QA do bot ou um save de admin criado com a opção acelerada
+const ehAcelerado = sessao => sessao?.slot === SLOT_ACELERADO || sessao?.estado?.acelerada === true
 
 function segundosDecorridos(agora, salvoEm, velocidade = 1) {
   if (!Number.isFinite(salvoEm)) return 0
@@ -85,7 +89,7 @@ export default function useJornada(userId) {
   const medirTempo = useCallback(sessao => {
     if (!sessao || sessao.conflito || sessao.sincronizando) return sessao?.sincronizando
     const agora = sessao.agora()
-    const velocidade = sessao.slot === SLOT_ACELERADO ? sessao.estado.velocidade : 1
+    const velocidade = ehAcelerado(sessao) ? sessao.estado.velocidade : 1
     const segundos = segundosDecorridos(agora, sessao.clock, velocidade)
     if (segundos < 1) return
     if (segundos > BLOCO_AUSENCIA) return retomar(sessao, velocidade)
@@ -95,36 +99,60 @@ export default function useJornada(userId) {
   }, [retomar])
 
   const publicarRegistro = useCallback(async sessao => {
-    const sincronizando = medirTempo(sessao)
-    if (sincronizando) await sincronizando
-    const dados = {
-      user_id: userId,
-      slot: sessao.slot,
-      schema_version: VERSAO_SAVE,
-      revision: sessao.revision + 1,
-      // O PostgreSQL resolve este valor na gravação, na mesma transação do estado.
-      clock_at: 'now',
-      state: { ...sessao.estado, avisosNivel: {}, erro: null, ausencia: null },
-    }
-    const tabela = supabase.from(TABELA_SAVES)
-    const operacao = sessao.revision
-      ? tabela.update(dados).eq('user_id', userId).eq('slot', sessao.slot).eq('revision', sessao.revision)
-        .lte('schema_version', VERSAO_SAVE)
-      : tabela.insert(dados)
-    const { data, error } = await operacao.select(CAMPOS).maybeSingle()
-    if (error && error.code !== '23505') {
-      setStatus('erroSave')
+    const avisarPendente = () => {
+      if (atual.current === sessao) setStatus('savePendente')
       return false
     }
-    if (!data) {
-      sessao.conflito = true
-      if (atual.current === sessao) setStatus('conflitoSave')
-      return false
+    if (navigator.onLine === false) return avisarPendente()
+    try {
+      const sincronizando = medirTempo(sessao)
+      if (sincronizando) await sincronizando
+      const retentativa = !!sessao.envio
+      sessao.envio ??= {
+        estado: sessao.estado,
+        dados: {
+          user_id: userId,
+          slot: sessao.slot,
+          schema_version: VERSAO_SAVE,
+          revision: sessao.revision + 1,
+          // O banco resolve o horário e o identificador distingue uma resposta perdida de outro escritor.
+          clock_at: 'now',
+          state: {
+            ...sessao.estado, avisosNivel: {}, erro: null, ausencia: null,
+            idGravacao: crypto.randomUUID?.() ?? crypto.getRandomValues(new Uint32Array(4)).join('-'),
+          },
+        },
+      }
+      const { estado, dados } = sessao.envio
+      const tabela = supabase.from(TABELA_SAVES)
+      const operacao = sessao.revision
+        ? tabela.update(dados).eq('user_id', userId).eq('slot', sessao.slot).eq('revision', sessao.revision)
+          .lte('schema_version', VERSAO_SAVE)
+        : tabela.insert(dados)
+      let { data, error } = await operacao.select(CAMPOS).abortSignal(AbortSignal.timeout(LIMITE_GRAVACAO)).maybeSingle()
+      if (error && error.code !== '23505') return avisarPendente()
+      if (!data && retentativa) {
+        const consulta = await supabase.from(TABELA_SAVES).select(CAMPOS).eq('user_id', userId).eq('slot', sessao.slot)
+          .abortSignal(AbortSignal.timeout(LIMITE_GRAVACAO)).maybeSingle()
+        if (consulta.error) return avisarPendente()
+        if (consulta.data?.revision === dados.revision && consulta.data.state?.idGravacao === dados.state.idGravacao) {
+          data = consulta.data
+        }
+      }
+      if (!data) {
+        sessao.conflito = true
+        if (atual.current === sessao) setStatus('conflitoSave')
+        return false
+      }
+      sessao.revision = data.revision
+      sessao.envio = null
+      if (retentativa && sessao.estado !== estado) sessao.repetir = true
+      setRegistros(anteriores => ({ ...anteriores, [sessao.slot]: data }))
+      if (!sessao.repetir && atual.current === sessao) setStatus(null)
+      return true
+    } catch {
+      return avisarPendente()
     }
-    sessao.revision = data.revision
-    setRegistros(anteriores => ({ ...anteriores, [sessao.slot]: data }))
-    if (atual.current === sessao) setStatus(null)
-    return true
   }, [medirTempo, userId])
 
   const salvar = useCallback(() => {
@@ -148,7 +176,8 @@ export default function useJornada(userId) {
     return sessao.pendente
   }, [publicarRegistro])
 
-  const abrir = async (id, reiniciar = false) => {
+  // novo = { acelerada, velocidade } só ao criar um save (escolha do admin)
+  const abrir = async (id, reiniciar = false, novo = null) => {
     if (abrindo.current || !userId) return
     abrindo.current = true
     try {
@@ -165,8 +194,9 @@ export default function useJornada(userId) {
       sessao.agora = relogio
       sessao.revision = data?.revision ?? sessao.revision
       sessao.slot = id
-      if (id !== SLOT_ACELERADO) sessao.estado.velocidade = 1
-      else if (!data || reiniciar) sessao.estado.velocidade = 12
+      if ((!data || reiniciar) && novo?.acelerada) sessao.estado = { ...sessao.estado, acelerada: true, velocidade: novo.velocidade }
+      if (!ehAcelerado(sessao)) sessao.estado.velocidade = 1
+      else if ((!data || reiniciar) && !novo) sessao.estado.velocidade = 12
       atual.current = sessao
       setEstado(sessao.estado)
       setSlot(id)
@@ -182,12 +212,27 @@ export default function useJornada(userId) {
   const agir = async (tipo, id, segundos) => {
     const sessao = atual.current
     if (!sessao || sessao.conflito) return
-    if (['qaBonus', 'avancar', 'velocidade', 'horario'].includes(tipo) && sessao.slot !== SLOT_ACELERADO) return
-    const sincronizando = medirTempo(sessao)
-    if (sincronizando) await sincronizando
-    if (atual.current !== sessao || sessao.conflito) return
-    aplicar({ tipo, id, segundos, extra: segundos })
-    if (!['tela', 'local'].includes(tipo)) salvar()
+    if (['qaBonus', 'avancar', 'velocidade', 'horario'].includes(tipo) && !ehAcelerado(sessao)) return
+    const transacional = TIPOS_TRANSACAO.has(tipo)
+    if (transacional) {
+      const chave = JSON.stringify([tipo, id, segundos])
+      const agora = performance.now()
+      const anterior = sessao.ultimaEntrada
+      if (sessao.transacaoEmCurso || (anterior?.chave === chave && agora - anterior.instante < INTERVALO_REPETICAO)) return
+      sessao.transacaoEmCurso = true
+      sessao.ultimaEntrada = { chave, instante: agora }
+    }
+    try {
+      const sincronizando = medirTempo(sessao)
+      if (sincronizando) await sincronizando
+      if (atual.current !== sessao || sessao.conflito) return
+      const transacao = transacional ? (sessao.estado.ultimaTransacao ?? 0) + 1 : undefined
+      aplicar({ tipo, id, segundos, extra: segundos, transacao })
+      if (transacional) await salvar()
+      else if (!['tela', 'local'].includes(tipo)) salvar()
+    } finally {
+      if (transacional) sessao.transacaoEmCurso = false
+    }
   }
 
   // Apaga o save de um slot (começar do zero). O slot aberto não pode ser apagado.
@@ -218,18 +263,21 @@ export default function useJornada(userId) {
       else retomar(atual.current)
     }
     const voltarDoCache = evento => { if (evento.persisted) retomar(atual.current) }
+    const voltarRede = () => { salvar() }
     document.addEventListener('visibilitychange', mudarVisibilidade)
     window.addEventListener('pagehide', salvar)
     window.addEventListener('pageshow', voltarDoCache)
+    window.addEventListener('online', voltarRede)
     return () => {
       clearInterval(intervalo)
       clearInterval(autosave)
       document.removeEventListener('visibilitychange', mudarVisibilidade)
       window.removeEventListener('pagehide', salvar)
       window.removeEventListener('pageshow', voltarDoCache)
+      window.removeEventListener('online', voltarRede)
       salvar()
     }
   }, [slot, medirTempo, retomar, salvar])
 
-  return { estado, agir, abrir, apagar, sair, salvar, carregar, registros, status, slot, acelerada: slot === SLOT_ACELERADO }
+  return { estado, agir, abrir, apagar, sair, salvar, carregar, registros, status, slot, acelerada: slot === SLOT_ACELERADO || estado.acelerada === true }
 }

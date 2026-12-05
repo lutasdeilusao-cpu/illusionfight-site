@@ -1,8 +1,9 @@
 import { arteJack } from './arte'
-import { destinoLiberado, localDisponivel } from './engine'
+import { bloqueioLocal, destinoLiberado, localDisponivel } from './engine'
 import { CIDADES, IDS_CIDADES, LOCAL_DA_TAREFA } from './world'
 import { ALBUM, MARCOS_ALBUM, progressoMarcoAlbum } from './album'
 import { MISSOES } from './missoes'
+import { textoBloqueio } from './text'
 import Datilo from './Datilo'
 
 const TEXTOS_MISSAO = {
@@ -33,6 +34,7 @@ export default function Diario({ estado, objetivo, nomeObjetivo, t, dica, evento
   })
   const fotos = [...new Set([...(alvo ? [alvo] : []), ...conhecidos])].slice(0, 6)
   const registros = agrupar(estado.eventos)
+  const motivoAlvo = alvo && textoBloqueio(bloqueioLocal(estado, alvo), t)
   return (
     <section className="jdb-pasta" aria-labelledby="jdb-pasta-t">
       <h2 id="jdb-pasta-t" className="jdb-sr">{t('diario')}</h2>
@@ -48,8 +50,9 @@ export default function Diario({ estado, objetivo, nomeObjetivo, t, dica, evento
         <small>{t('atual')}</small>
         <h3>{nomeObjetivo(objetivo, t)}</h3>
         <Datilo texto={dica(objetivo) || t('final')} parado={parado} />
+        {motivoAlvo && <p className="jdb-motivo">{motivoAlvo}</p>}
       </article>
-      <Missoes estado={estado} t={t} agir={agir} />
+      <Missoes estado={estado} t={t} agir={agir} key={estado.cidade} />
       <Album estado={estado} t={t} descricao={descricao} />
       <ol className="jdb-pasta-notas">
         {registros.map((evento, i) => (
@@ -73,7 +76,7 @@ function Missoes({ estado, t, agir }) {
         const recebidas = doBairro.filter(({ id }) => concluidas[id]).length
         return (
           <details key={bairro} open={bairro === estado.cidade}>
-            <summary>{t(bairro)} · {recebidas}/{doBairro.length}</summary>
+            <summary onClick={naoReverterNoDuploClique}>{t(bairro)} · {recebidas}/{doBairro.length}</summary>
             <ul>
               {doBairro.map(({ id, tipo, alvo, total, xp, premio, item }) => {
                 const atual = progresso[id] ?? 0
@@ -103,6 +106,10 @@ function valores(premio = {}, t) {
   return Object.entries(premio).map(([id, n]) => `+${n} ${t(id)}`)
 }
 
+function naoReverterNoDuploClique(evento) {
+  if (evento.detail > 1) evento.preventDefault()
+}
+
 function Album({ estado, t, descricao }) {
   const { rivais, marcos } = estado.album
   const fichas = Object.entries(ALBUM)
@@ -114,8 +121,9 @@ function Album({ estado, t, descricao }) {
         const derrotados = locais.filter(([id]) => rivais[id])
         return (
           <details key={bairro}>
-            <summary>{t(bairro)} · {derrotados.length}/{locais.length}</summary>
+            <summary onClick={naoReverterNoDuploClique}>{t(bairro)} · {derrotados.length}/{locais.length}</summary>
             <ul>
+              {!derrotados.length && <li>{t('semRivaisNoBairro')}</li>}
               {derrotados.map(([id]) => (
                 <li key={id}><strong>{t(`g${id}`)}</strong><small>{descricao(`g${id}`)}</small></li>
               ))}

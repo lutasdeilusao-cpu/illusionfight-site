@@ -4,7 +4,7 @@ export default function useEntradaPreview(container) {
   useEffect(() => {
     let quadro
     let anterior = []
-    const botoes = () => [...(container.current?.querySelectorAll('button:not(:disabled), a[href], [data-jdb-movimento]') ?? [])]
+    const botoes = () => [...(container.current?.querySelectorAll('button:not(:disabled), a[href], summary, [data-jdb-movimento]') ?? [])]
       .filter(elemento => elemento.getClientRects().length > 0)
     const mover = passo => {
       const lista = botoes()
