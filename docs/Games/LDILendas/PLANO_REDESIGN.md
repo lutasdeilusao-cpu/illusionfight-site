@@ -40,7 +40,7 @@ Objetivo (Isaias, 02/12/2026): o Lendas tem que ter **cara de jogo**, no mesmo n
 ### Etapa C — Arte nova (ChatGPT pelo Chrome 9222, elenco canônico)
 - **Kit de interface** no estilo do Lendas (ciano holográfico + roxo + laranja de poste): painel, botão normal/foco/apertado, carta de escolha, cadeado, moldura de quadro, ícones (diário, bolso, mapa, opções, pausa, sair, habilidade). ~14 imagens.
 - **Título + 5 cartas de Veia + capas dos 4 atos + 4 finais**: ~14 imagens.
-- **Auditoria das 161 artes**: comparar cada quadro com as fichas de `Personagens/Lendas/` (protagonista sem rosto, Kaeda, StormByte_91, GhostPulse, IronVeil, Sombra Digital, NULL_ENTITY, Engenheiro, mascate, lutadora) e com a ficha oficial da NeoGuide. Refazer só o que estiver fora (estimativa: 20–40 quadros).
+- **Auditoria das 161 artes**: comparar cada quadro com as fichas de `Personagens/Games/Lendas/Personagens/` (protagonista sem rosto, Kaeda, StormByte_91, GhostPulse, IronVeil, Sombra Digital, NULL_ENTITY, Engenheiro, mascate, lutadora) e com a ficha oficial da NeoGuide. Refazer só o que estiver fora (estimativa: 20–40 quadros).
 - **Quadros das cenas novas** da Etapa D: ~1 a 3 por cena.
 - Como gerar: `~/webshard_refs/gera_chatgpt_cdp.py` com a ficha de quem aparece como anexo, Chrome minimizado (nunca na frente). **Primeiro uma amostra de 3 imagens para você aprovar, depois o lote.**
 - **Custo:** o ChatGPT pelo navegador não gasta crédito em dinheiro, só tempo (~1,5 min por imagem; 60–90 imagens ≈ 2 h de máquina, em segundo plano e com o limite de uso da conta).

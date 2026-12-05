@@ -153,7 +153,7 @@ O Lendas é uma graphic novel interativa: cada trecho de cena (o texto entre doi
   - O protagonista ("você") nunca mostra o rosto: aparece de costas, por cima do ombro, com o rosto na sombra do capuz ou só as mãos.
   - Ninguém olha pra câmera.
   - Nenhum texto dentro da imagem.
-- **Personagens:** a NeoGuide é oficial (folha em `Personagens/NeoGuide`). O elenco do jogo tem folha em `Personagens/Lendas/`: protagonista, Kaeda, StormByte_91, GhostPulse, IronVeil, Sombra Digital, NULL_ENTITY, o Engenheiro, o mascate do chapéu e a lutadora sem nome. A folha de quem aparece entra de referência em todo quadro dele.
+- **Personagens:** a NeoGuide é oficial (folha em `Personagens/NeoGuide`). O elenco do jogo tem folha em `Personagens/Games/Lendas/Personagens/`: protagonista, Kaeda, StormByte_91, GhostPulse, IronVeil, Sombra Digital, NULL_ENTITY, o Engenheiro, o mascate do chapéu e a lutadora sem nome. A folha de quem aparece entra de referência em todo quadro dele.
 - **Como gerar:** cada linha de `jobs_lendas.txt` é `<quadro>|<letras do elenco>`; o robô anexa a arte atual do quadro (só como o momento a ilustrar) e as folhas, e salva em `saida/lendas/`. Ele pula o que já existe: pra refazer um quadro, é só apagar o arquivo. Depois a imagem é reduzida pra 768×953 em webp.
 
 ## 5. A Temporada 1
