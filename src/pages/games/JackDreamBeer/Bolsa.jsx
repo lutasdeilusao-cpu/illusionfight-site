@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { arteJack } from './arte'
 import { FolhaMembro, RetratoMembro } from './Batalha'
-import { atributosMembro, donoDoItem, equipados, efeitosDoClima, itemAtivo, podeEquipar } from './bando'
+import { atributosMembro, equipados, efeitosDoClima, itemAtivo, restricaoDoItem } from './bando'
+import { DadosDoItem, XpMembro } from './Progresso'
 import { ESPACOS, ESPOLIOS, ITENS, MELHORIA_MAX, custoMelhoria } from './world'
 import './Bolsa.css'
 
@@ -18,8 +19,8 @@ export default function Bolsa({ estado, t, descricao, agir }) {
   const item = selecionado && meus.includes(selecionado) ? selecionado : null
   const equipamento = item && ITENS[item].espaco
   const ativo = id => itemAtivo(estado, id, membro)
-  const dono = equipamento && estado.bando ? donoDoItem(estado, item) : null
-  const permitido = equipamento && (!estado.bando || podeEquipar(estado, membro, item))
+  const restricao = equipamento ? restricaoDoItem(estado, membro, item) : null
+  const permitido = equipamento && !restricao
   const atributos = atributosMembro(estado, membro)
   const fx = efeitosDoClima(estado, membro)
   const espolio = ESPOLIOS.map(id => [id, estado.espolio?.[id] ?? 0]).filter(([, n]) => n > 0)
@@ -58,6 +59,7 @@ export default function Bolsa({ estado, t, descricao, agir }) {
           ))}
         </div>
       )}
+      <XpMembro membro={estado.bando.membros[membro]} t={t} detalhado />
       <dl className="jdb-maleta-atributos">
         <div><dt><img src={arteJack('estado-vida')} alt={t('vida')} /></dt><dd>{atributos.vida}</dd></div>
         <div><dt><img src={arteJack('acao-golpear')} alt={t('ataque')} /></dt><dd>{atributos.ataque}</dd></div>
@@ -83,15 +85,11 @@ export default function Bolsa({ estado, t, descricao, agir }) {
           <img className="jdb-balao-retrato" src={arteJack(`icone-${item}`)} alt="" />
           <h2>{t(item)}</h2>
           <p>{descricao(item)}</p>
+          <DadosDoItem id={item} t={t} restricao={restricao} />
           {equipamento && (
             <button type="button" className="jdb-preview-principal" disabled={!permitido} onClick={() => agir('equipar', item, membro)}>
               {t(ativo(item) ? 'retirarEquipamento' : 'equipar')}
             </button>
-          )}
-          {equipamento && !permitido && (
-            <p>{dono && dono !== membro
-              ? t('equipadoPorMembro').replace('{membro}', t(`membro-${dono}`))
-              : t('equipamentoIncompativel')}</p>
           )}
           {permitido && <Melhoria id={item} membro={membro} nivel={melhorias?.[item] ?? 0} estado={estado} t={t} agir={agir} />}
         </div>

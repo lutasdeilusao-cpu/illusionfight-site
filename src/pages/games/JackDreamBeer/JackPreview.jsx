@@ -7,7 +7,7 @@ import { useLanguage } from '../../../context/LanguageContext'
 import { useReader } from '../../../context/ReaderContext'
 import {
   clima, destinoLiberado, eNoite, interacaoLocal, limiteAuto, PRIMEIRA_CERVEJA,
-  perigo, proximoHorario, rotaLiberada, tarefaAtual, treinoAtual, VELOCIDADES, VITORIAS_POR_NIVEL, vitoriasNoTopo,
+  perigo, proximoHorario, rotaLiberada, tarefaAtual, treinoAtual, VELOCIDADES,
 } from './engine'
 import { CIDADES, ESPOLIO_DO_RIVAL, IDS_CIDADES, LOCAL_DA_TAREFA, LOJAS, LOCAIS_DAS_ROTAS, ROTAS, SERVICOS } from './world'
 import { linguagem } from './text'
@@ -15,7 +15,9 @@ import { Batalha, ResultadoBatalha, TipoExpedicao } from './Batalha'
 import Bolsa from './Bolsa'
 import Loja from './Loja'
 import Diario from './Diario'
-import { CONFRONTOS, fatorPremio, nivelAberto, nivelDe, trechoAtual } from './combate'
+import { CONFRONTOS, NIVEL_MAX, fatorPremio, nivelAberto, nivelDe, nivelMinimoDaRota, trechoAtual } from './combate'
+import { nivelDoBando } from './progressao'
+import { AvisosNivel, XpMembro } from './Progresso'
 import Cena, { fundoCidade } from './Cena'
 import { pontoDoLocal } from './caminhada'
 import Chuva from './Chuva'
@@ -75,7 +77,7 @@ export default function JackPreview() {
   // QA (só no modo acelerado do admin): o bot lê o estado para decidir o que tocar na tela; nunca escreve por aqui
   useEffect(() => {
     if (!acelerada) return undefined
-    window.__jdbQA = { estado }
+    window.__jdbQA = { estado, nivelDoBando: nivelDoBando(estado) }
     return () => { delete window.__jdbQA }
   }, [acelerada, estado])
   const [dentro, setDentro] = useState(false)
@@ -110,9 +112,8 @@ export default function JackPreview() {
   const noite = eNoite(segundos)
   const objetivo = tarefaAtual(estado)
   const treino = treinoAtual(estado)
-  // Muro antes do chefe: a dica aponta a rota a farmar, o nível pedido e as vitórias que faltam
   const dica = id => id === 'treino' && treino
-    ? dicaBase('treino').replace('{rota}', t(treino.rota)).replace('{nivel}', treino.nivel).replace('{proxima}', t(treino.proxima))
+    ? dicaBase('treino').replace('{rota}', t(treino.rota)).replace('{nivel}', treino.nivel)
     : dicaBase(id)
   const acaoLocal = interacaoLocal(estado)
   const localObjetivo = objetivo === 'treino' && treino
@@ -176,7 +177,7 @@ export default function JackPreview() {
         {arteJack(`icone-${moeda}`) ? <img src={arteJack(`icone-${moeda}`)} alt={t(moeda)} /> : t(moeda)}{sinal}{valor}
       </span>
     ))
-    const farm = CONFRONTOS[id] && id !== 'ilha' && rotaLiberada(estado, id)
+    const farm = CONFRONTOS[id] && rotaLiberada(estado, id)
     const nivel = farm ? nivelDe(estado, id) : 1
     const aberto = farm ? nivelAberto(estado, id) : 1
     const risco = farm ? perigo(estado, id, nivel) : 0
@@ -196,15 +197,17 @@ export default function JackPreview() {
           {farm && (
             <div className="jdb-ticket-nivel">
               <button type="button" aria-label={t('nivelAnterior')} disabled={nivel <= 1} onClick={() => agir('nivel', id, nivel - 1)}>◀</button>
-              <span>{t('nivel')} {nivel}<small>/{aberto}</small>
-                {nivel === aberto && aberto > 1 && aberto < 10 && <small className="jdb-vitorias" title={t('vitoriasProximo')}>
-                  {' '}{'★'.repeat(vitoriasNoTopo(estado, id))}{'☆'.repeat(VITORIAS_POR_NIVEL - vitoriasNoTopo(estado, id))}</small>}
-              </span>
+              <span>{t('nivel')} {nivel}<small>/{aberto}</small></span>
               <button type="button" aria-label={t('nivelSeguinte')} disabled={nivel >= aberto} onClick={() => agir('nivel', id, nivel + 1)}>▶</button>
               <span className="jdb-perigo" data-perigo={risco} title={t(`perigo-${risco}`)}>
                 {'☠'.repeat(Math.max(1, risco))}<small>{t(`perigo-${risco}`)}</small>
               </span>
             </div>
+          )}
+          {farm && aberto < NIVEL_MAX && (
+            <small className="jdb-item-nivel">
+              {t('perigoRequerNivel').replace('{nivel}', nivelMinimoDaRota(id, aberto + 1))}
+            </small>
           )}
           {farm && (
             <div className="jdb-ticket-espolio" aria-label={t('espolio')}>
@@ -229,7 +232,7 @@ export default function JackPreview() {
                 ? <button type="button" className="jdb-preview-principal" onClick={() => agir('acompanhar')}>{t('acompanharPercurso')}</button>
                 : <button type="button" className="jdb-preview-principal" disabled={tempo !== null || Boolean(estado.batalha && CONFRONTOS[id])}
                     onClick={() => agir('rota', id)}>{t(CONFRONTOS[id] ? 'iniciarBatalha' : 'iniciarRota')}</button>}
-              {rodadas > 0 && id !== 'ilha' && (
+              {rodadas > 0 && (
                 <button type="button" disabled={emPercurso} aria-pressed={!!atividade?.auto}
                   onClick={() => agir('auto', id)}>
                   <img src={arteJack('nav-atividades')} alt="" />{t(atividade?.auto ? 'desligarAuto' : 'ligarAuto')}
@@ -363,6 +366,11 @@ export default function JackPreview() {
                   <button type="button" onClick={() => agir('qaBonus')} title="QA" aria-label="QA +">+<img src={arteJack('icone-cerveja')} alt="" /></button>
                 </div>
               )}
+              <div className="jdb-hud-party" aria-label={`${t('nivelBando')} ${nivelDoBando(estado)}`}>
+                {estado.bando.party.map(id => (
+                  <span key={id}>{t(`membro-${id}`)}<XpMembro membro={estado.bando.membros[id]} t={t} /></span>
+                ))}
+              </div>
             </header>
             {(estado.batalha || estado.resultado) && (
               <button type="button" className="jdb-luta-recuar" onClick={() => agir(estado.batalha ? 'acompanhar' : 'verResultado')}>
@@ -470,13 +478,15 @@ export default function JackPreview() {
 
         {tela === 'bolsa' && <Bolsa estado={estado} t={t} descricao={descricao} agir={agir} />}
 
-        {tela === 'batalha' && estado.batalha && <Batalha batalha={estado.batalha} velocidade={velocidade} t={t} agir={agir} />}
+        {tela === 'batalha' && estado.batalha && (
+          <Batalha batalha={estado.batalha} membros={estado.bando.membros} velocidade={velocidade} t={t} agir={agir} />
+        )}
 
         {tela === 'resultado' && estado.resultado && <ResultadoBatalha resultado={estado.resultado} t={t} agir={agir} />}
 
         {tela === 'diario' && (
           <Diario estado={estado} objetivo={objetivo} nomeObjetivo={nomeObjetivo} nomeLocal={nomeLocal}
-            t={t} dica={dica} eventoNome={eventoNome} duracao={duracao} parado={preferencias.movimento} />
+            t={t} dica={dica} eventoNome={eventoNome} duracao={duracao} parado={preferencias.movimento} agir={agir} descricao={descricao} />
         )}
 
         {tela === 'menu' && (
@@ -531,6 +541,7 @@ export default function JackPreview() {
           </>
         )}
       </div>
+      <AvisosNivel avisos={estado.avisosNivel} slot={slot} t={t} />
       <Ausencia relatorio={ativo && tela !== 'batalha' ? ausencia : null} t={t} fechar={fecharAusencia} />
       {ativo && <MiniJack janela={pip.janela} estado={estado} t={t} objetivo={objetivo} nomeObjetivo={nomeObjetivo}
         duracao={duracao} fechar={pip.fechar} />}

@@ -1,8 +1,13 @@
 import { arteJack } from './arte'
 import { destinoLiberado, localDisponivel } from './engine'
 import { CIDADES, IDS_CIDADES, LOCAL_DA_TAREFA } from './world'
+import { ALBUM, MARCOS_ALBUM, progressoMarcoAlbum } from './album'
+import { MISSOES } from './missoes'
 import Datilo from './Datilo'
 
+const TEXTOS_MISSAO = {
+  vitorias: 'missaoVitorias', rival: 'missaoRival', nivel: 'missaoNivel', material: 'missaoMaterial',
+}
 
 function agrupar(eventos) {
   const grupos = []
@@ -19,7 +24,7 @@ function agrupar(eventos) {
 }
 
 // Pasta de caso: fotos dos lugares conhecidos, o alvo atual no fio vermelho e as anotações do Jack.
-export default function Diario({ estado, objetivo, nomeObjetivo, t, dica, eventoNome, duracao, nomeLocal, parado }) {
+export default function Diario({ estado, objetivo, nomeObjetivo, t, dica, eventoNome, duracao, nomeLocal, parado, agir, descricao }) {
   const alvo = LOCAL_DA_TAREFA[objetivo]
   const conhecidos = IDS_CIDADES.flatMap(cidade => {
     if (!destinoLiberado(estado, cidade)) return []
@@ -32,8 +37,8 @@ export default function Diario({ estado, objetivo, nomeObjetivo, t, dica, evento
     <section className="jdb-pasta" aria-labelledby="jdb-pasta-t">
       <h2 id="jdb-pasta-t" className="jdb-sr">{t('diario')}</h2>
       <div className="jdb-pasta-mural">
-        {fotos.map((local, i) => (
-          <figure key={local} className="jdb-foto" data-alvo={local === alvo} style={{ '--giro': `${(i % 3 - 1) * 4}deg` }}>
+        {fotos.map(local => (
+          <figure key={local} className="jdb-foto" data-alvo={local === alvo}>
             <img src={arteJack(`lugar-${local}`)} alt="" />
             <figcaption>{nomeLocal(local)}</figcaption>
           </figure>
@@ -44,6 +49,8 @@ export default function Diario({ estado, objetivo, nomeObjetivo, t, dica, evento
         <h3>{nomeObjetivo(objetivo, t)}</h3>
         <Datilo texto={dica(objetivo) || t('final')} parado={parado} />
       </article>
+      <Missoes estado={estado} t={t} agir={agir} />
+      <Album estado={estado} t={t} descricao={descricao} />
       <ol className="jdb-pasta-notas">
         {registros.map((evento, i) => (
           <li key={`${evento.segundos}-${i}`}>
@@ -53,5 +60,81 @@ export default function Diario({ estado, objetivo, nomeObjetivo, t, dica, evento
         ))}
       </ol>
     </section>
+  )
+}
+
+function Missoes({ estado, t, agir }) {
+  const { progresso, concluidas } = estado.missoes
+  return (
+    <section className="jdb-pasta-progresso" aria-labelledby="jdb-missoes-t">
+      <h3 id="jdb-missoes-t">{t('missoes')}</h3>
+      {IDS_CIDADES.filter(bairro => destinoLiberado(estado, bairro)).map(bairro => {
+        const doBairro = MISSOES.filter(missao => missao.bairro === bairro)
+        const recebidas = doBairro.filter(({ id }) => concluidas[id]).length
+        return (
+          <details key={bairro} open={bairro === estado.cidade}>
+            <summary>{t(bairro)} · {recebidas}/{doBairro.length}</summary>
+            <ul>
+              {doBairro.map(({ id, tipo, alvo, total, xp, premio, item }) => {
+                const atual = progresso[id] ?? 0
+                const objetivo = t(TEXTOS_MISSAO[tipo]).replace('{total}', total)
+                  .replace('{alvo}', alvo == null ? '' : t(tipo === 'rival' ? `g${alvo}` : alvo))
+                const recompensas = [`+${xp} XP`, ...valores(premio, t), ...(item ? [t(item)] : [])]
+                return (
+                  <li key={id} className="jdb-pasta-missao">
+                    <p>{objetivo} <strong>{atual}/{total}</strong></p>
+                    <small>{recompensas.join(' · ')}</small>
+                    {concluidas[id]
+                      ? <p>{t('missaoRecebida')}</p>
+                      : <button type="button" className="jdb-preview-principal" disabled={atual < total}
+                          onClick={() => agir('receberMissao', id)}>{t('receberMissao')}</button>}
+                  </li>
+                )
+              })}
+            </ul>
+          </details>
+        )
+      })}
+    </section>
+  )
+}
+
+function valores(premio = {}, t) {
+  return Object.entries(premio).map(([id, n]) => `+${n} ${t(id)}`)
+}
+
+function Album({ estado, t, descricao }) {
+  const { rivais, marcos } = estado.album
+  const fichas = Object.entries(ALBUM)
+  return (
+    <details className="jdb-pasta-progresso">
+      <summary>{t('albumRivais')} · {Object.keys(rivais).length}/{fichas.length}</summary>
+      {IDS_CIDADES.filter(bairro => destinoLiberado(estado, bairro)).map(bairro => {
+        const locais = fichas.filter(([, ficha]) => ficha.bairro === bairro)
+        const derrotados = locais.filter(([id]) => rivais[id])
+        return (
+          <details key={bairro}>
+            <summary>{t(bairro)} · {derrotados.length}/{locais.length}</summary>
+            <ul>
+              {derrotados.map(([id]) => (
+                <li key={id}><strong>{t(`g${id}`)}</strong><small>{descricao(`g${id}`)}</small></li>
+              ))}
+            </ul>
+          </details>
+        )
+      })}
+      <details>
+        <summary>{t('albumMarcos')} · {Object.keys(marcos).length}/{MARCOS_ALBUM.length}</summary>
+        <ul>
+          {MARCOS_ALBUM.map(marco => (
+            <li key={marco.id}>
+              {marco.bairro ? t(marco.bairro) : marco.cargo ? t(`${marco.cargo}Album`) : t('albumTotal')}
+              {' · '}{progressoMarcoAlbum(rivais, marco)}/{marco.total}
+              <small>{marcos[marco.id] ? t('missaoRecebida') : valores(marco.premio, t).join(' · ')}</small>
+            </li>
+          ))}
+        </ul>
+      </details>
+    </details>
   )
 }

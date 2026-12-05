@@ -20,7 +20,10 @@ const RETOMAR = process.env.RETOMAR === '1'
 export default async (p, foto) => {
   p.on('dialog', d => d.accept())
   p.on('pageerror', e => erros.push(e.message))
-  const est = () => p.evaluate(() => window.__jdbQA?.estado ?? null)
+  const est = () => p.evaluate(() => {
+    const qa = window.__jdbQA
+    return qa ? { ...qa.estado, nivelDoBando: qa.nivelDoBando } : null
+  })
   const espera = ms => p.waitForTimeout(ms)
   const clicar = async (loc, ms = 350) => {
     try { if (await loc.count() && await loc.first().isEnabled()) { await loc.first().click({ timeout: 4000 }); await espera(ms); return true } } catch (x) { nota('clique falhou: ' + x.message.split('\n')[0]) }
@@ -48,8 +51,8 @@ export default async (p, foto) => {
   for (let i = 0; i < 20 && (await est())?.tela !== 'mapa'; i++) {
     await clicar(p.locator('button:visible:not(:disabled)').filter({ hasText: /pular|avançar|acordar|sair para a rua|começar/i }), 1500)
   }
-  // velocidade máxima: toca no botão ⏩ até o estado marcar 60×
-  for (let i = 0; i < 8 && (await est()).velocidade !== 60; i++) await clicar(p.locator('button').filter({ hasText: /⏩/ }), 250)
+  // velocidade máxima: toca no botão ⏩ até o estado marcar 600×
+  for (let i = 0; i < 12 && (await est()).velocidade !== 600; i++) await clicar(p.locator('button').filter({ hasText: /⏩/ }), 250)
   nota('começo: ' + JSON.stringify({ tela: (await est()).tela, vel: (await est()).velocidade }))
 
   async function irPara(local) {
@@ -106,7 +109,7 @@ export default async (p, foto) => {
     let e = await est()
     for (const [loja, itens] of Object.entries(W.LOJAS)) for (const id of itens) {
       e = await est()
-      if (e.itens[id] || !E.destinoLiberado(e, bairroDe(loja))) continue
+      if (e.itens[id] || !E.destinoLiberado(e, bairroDe(loja)) || B.restricaoDeCompra(e, id)) continue
       const it = W.ITENS[id]
       if ((e.saldo[it.moeda] ?? 0) < it.preco + 10) continue
       if (!(await irPara(loja))) continue
@@ -171,7 +174,7 @@ export default async (p, foto) => {
     const rot = alvo === 'treino' ? `treino ${JSON.stringify(E.treinoAtual(e))}` : alvo
     if (rot !== ultimaTarefa) {
       marcos.push({ tarefa: rot, jogoH: +(e.segundos / 3600).toFixed(2), realMin: +((Date.now() - t0) / 60000).toFixed(1) })
-      nota(`>> ${rot} (jogo ${(e.segundos / 3600).toFixed(1)}h)`)
+      nota(`>> ${rot} (bando Nv ${e.nivelDoBando}, jogo ${(e.segundos / 3600).toFixed(1)}h)`)
       if (alvo !== 'treino') await fotoMarco(`${String(marcos.length).padStart(2, '0')}-${alvo}`)
       ultimaTarefa = rot; desde = Date.now()
     }
@@ -186,17 +189,19 @@ export default async (p, foto) => {
     }
     await comprarEquiparMelhorar()
     await ligarAutos()
-    // travado = 8h de jogo sem abrir nível nem avançar tarefa
-    const progresso = rot + JSON.stringify(e.niveis)
+    // O nível e o XP da party contam como progresso enquanto ela farma.
+    const progresso = JSON.stringify([rot, e.nivelDoBando, e.bando.party.map(id => e.bando.membros[id].xp)])
     if (progresso !== ultimoProgresso) { ultimoProgresso = progresso; desdeJogo = e.segundos }
     if (e.segundos - desdeJogo > 8 * 3600) { nota(`TRAVADO em ${rot}: 8h de jogo sem progresso`); erros.push('travado ' + rot); break }
-    if ((await est()).velocidade !== 60) await clicar(p.locator('button').filter({ hasText: /⏩/ }), 250)
+    if ((await est()).velocidade !== 600) await clicar(p.locator('button').filter({ hasText: /⏩/ }), 250)
     await espera(1500)
   }
   const e = await est()
   const relatorio = {
     rodada: RODADA, final: E.tarefaAtual(e) === 'final', jogoH: +(e.segundos / 3600).toFixed(2), realMin: +((Date.now() - t0) / 60000).toFixed(1),
-    bando: e.bando.party, niveis: e.niveis, itens: Object.keys(e.itens), erros, marcos,
+    bando: e.bando.party, nivelDoBando: e.nivelDoBando,
+    niveis: Object.fromEntries(e.bando.party.map(id => [id, e.bando.membros[id].nivel])),
+    itens: Object.keys(e.itens), erros, marcos,
   }
   fs.writeFileSync(OUT + 'relatorio.json', JSON.stringify(relatorio, null, 2))
   await fotoMarco('zz-fim')

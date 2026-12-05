@@ -1,12 +1,13 @@
+import { xpParaSubir } from '../progressao.js'
 import assert from 'node:assert/strict'
 import { registerHooks } from 'node:module'
 import test from 'node:test'
-import { migrarEstadoJack, novaPartida, VERSAO_SAVE } from '../engine.js'
+import { migrarEstadoJack, novaPartida, reduzir, VERSAO_SAVE } from '../engine.js'
 
 // Isola as dependências de navegador. A restauração e o avanço de tempo usam o motor real.
 const stubs = {
   react: 'export const useCallback = fn => fn, useEffect = () => {}, useRef = current => ({ current }), useState = valor => [valor, () => {}]',
-  '../../../lib/supabase': 'export const supabase = { from: (...args) => globalThis.supabaseDoTeste.from(...args) }',
+  '../../../lib/supabase': 'export const supabase = new Proxy({}, { get: (_, chave) => globalThis.supabaseDoTeste[chave] })',
   './Vigia': 'export const comparar = (antes, depois) => ({ antes: antes.segundos, depois: depois.segundos })',
 }
 const hooks = registerHooks({
@@ -35,10 +36,10 @@ function legado() {
   }
 }
 
-test('restaura equipamento explícito, inclusive espaço manualmente vazio', () => {
+test('restaura equipamento explícito, inclusive espaço manualmente vazio', async () => {
   const salvo = legado()
   salvo.equipado = { arma: null, cabeca: 'fedora', acessorio: 'patua' }
-  const sessao = restaurar(registro(salvo), agora)
+  const sessao = await restaurar(registro(salvo), agora)
   const { estado } = sessao
   assert.equal(sessao.revision, 4)
   assert.equal(estado.velocidade, 12)
@@ -47,15 +48,14 @@ test('restaura equipamento explícito, inclusive espaço manualmente vazio', () 
   assert.deepEqual(estado.bando.membros.jack.equipado, { arma: null, cabeca: 'fedora', casaco: null, acessorio: 'patua' })
   assert.deepEqual(estado.bando.membros.jack.melhorias, { socoIngles: 2, patua: 1 })
   assert.ok(!Object.hasOwn(estado, 'equipado'))
-  assert.equal(migrarEstadoJack(estado, 1), estado)
   assert.equal(migrarEstadoJack(estado, VERSAO_SAVE), estado)
 })
 
-test('resolve legados sem equipado, com e sem mapa de desequipados', () => {
+test('resolve legados sem equipado, com e sem mapa de desequipados', async () => {
   const salvo = legado()
-  const primeiro = restaurar(registro(salvo), agora).estado
-  const segundo = restaurar(registro({ ...salvo, desequipados: { socoIngles: true, patua: true } }), agora).estado
-  assert.equal(primeiro.bando.membros.jack.equipado.arma, 'socoIngles')
+  const { estado: primeiro } = await restaurar(registro(salvo), agora)
+  const { estado: segundo } = await restaurar(registro({ ...salvo, desequipados: { socoIngles: true, patua: true } }), agora)
+  assert.equal(primeiro.bando.membros.jack.equipado.arma, 'guardaChuva')
   assert.equal(segundo.bando.membros.jack.equipado.arma, 'guardaChuva')
   assert.equal(segundo.bando.membros.jack.equipado.acessorio, null)
   assert.equal(segundo.bando.membros.jack.melhorias.socoIngles, 2)
@@ -63,7 +63,7 @@ test('resolve legados sem equipado, com e sem mapa de desequipados', () => {
   assert.ok(!Object.hasOwn(segundo, 'desequipados'))
 })
 
-test('recruta em save adiantado e preserva travessia ativa antes da ausência', () => {
+test('recruta em save adiantado e preserva travessia ativa antes da ausência', async () => {
   const salvo = {
     ...legado(), concluidas: { onibus: 5, becos: 2, cais: 1 }, espolio: { dente: 3 },
     batalha: { rota: 'becos', versaoPercurso: 2, nivel: 2, etapa: 2, distancia: 50, passo: 42,
@@ -72,7 +72,7 @@ test('recruta em save adiantado e preserva travessia ativa antes da ausência', 
       ultimo: { dano: 4, recebeu: 2, especial: false, derrotado: false },
     },
   }
-  const antes = restaurar(registro(salvo), agora).estado
+  const { estado: antes } = await restaurar(registro(salvo), agora)
   // Nina não vem do Cais: ela entra na Delegacia da Vila
   assert.deepEqual(antes.bando.party, ['kim', 'jack'])
   assert.equal(antes.bando.membros.kim.visual, 'diabo')
@@ -87,7 +87,7 @@ test('recruta em save adiantado e preserva travessia ativa antes da ausência', 
   assert.equal(batalha.ultimo.alvoJack, 'jack')
   assert.deepEqual(batalha.comando, { tipo: 'especial', id: 'jack' })
 
-  const depois = restaurar(registro(salvo, 1, 1), agora).estado
+  const { estado: depois } = await restaurar(registro(salvo, 1, 1), agora)
   assert.deepEqual(depois.ausencia, { antes: 60, depois: 61 })
   assert.equal(depois.batalha.passo, 43)
   assert.equal(depois.batalha.proximo, 62)
@@ -97,8 +97,8 @@ test('recruta em save adiantado e preserva travessia ativa antes da ausência', 
 })
 
 test('save futuro é rejeitado até na reinicialização do slot, sem gravação', async () => {
-  const futuro = registro(legado(), 3)
-  assert.throws(() => restaurar(futuro, agora), /Versão de save incompatível/)
+  const futuro = registro(legado(), VERSAO_SAVE + 1)
+  await assert.rejects(restaurar(futuro, agora), /Versão de save incompatível/)
   let leituras = 0
   let gravacoes = 0
   const query = {
@@ -120,7 +120,18 @@ test('save futuro é rejeitado até na reinicialização do slot, sem gravação
   }
 })
 
-test('grava schema 2 com revisão do slot e respeita a disputa com outra aba', async () => {
+test('restauração do slot recalcula XP e avisa sobre a subida de nível na ausência', async () => {
+  const estado = { ...novaPartida(), tela: 'mapa', flags: { bengala: true }, concluidas: { onibus: 1 } }
+  estado.bando.membros.jack.xp = xpParaSubir(1) - 16
+  const emCurso = reduzir(estado, { tipo: 'auto', id: 'onibus' })
+  const { estado: restaurado } = await restaurar(registro(emCurso, VERSAO_SAVE, emCurso.rotas.onibus.proximo), agora)
+  assert.equal(restaurado.concluidas.onibus, 2)
+  assert.equal(restaurado.bando.membros.jack.nivel, 2)
+  assert.equal(restaurado.bando.membros.jack.xp, 0)
+  assert.deepEqual(restaurado.avisosNivel, { jack: 2 })
+})
+
+test('grava schema 3 com revisão do slot e respeita a disputa com outra aba', async () => {
   for (const conflito of [false, true]) {
     let salvo = registro(legado())
     let escritas = 0
@@ -144,7 +155,7 @@ test('grava schema 2 com revisão do slot e respeita a disputa com outra aba', a
       maybeSingle: async () => {
         if (leitura) {
           const original = salvo
-          if (conflito) salvo = { ...salvo, revision: 5, schema_version: 3 }
+          if (conflito) salvo = { ...salvo, revision: 5, schema_version: VERSAO_SAVE + 1 }
           return { data: original }
         }
         if (condicoes.some(([tipo, campo, valor]) =>
@@ -155,15 +166,19 @@ test('grava schema 2 com revisão do slot e respeita a disputa com outra aba', a
         return { data: salvo }
       },
     }
-    globalThis.supabaseDoTeste = { from: () => query }
+    globalThis.supabaseDoTeste = {
+      from: () => query,
+      supabaseUrl: 'https://supabase.example',
+      fetch: async () => new Response(null, { headers: { Date: new Date(agora).toUTCString() } }),
+    }
     try {
       const { abrir, salvar } = useJornada('teste')
       await abrir(SLOT_ACELERADO)
       // Deixa a gravação enfileirada pelo hook terminar antes de checar a persistência.
       await new Promise(resolve => setImmediate(resolve))
-      assert.deepEqual(condicoes.slice(-2), [['eq', 'revision', 4], ['lte', 'schema_version', 2]])
+      assert.deepEqual(condicoes.slice(-2), [['eq', 'revision', 4], ['lte', 'schema_version', VERSAO_SAVE]])
       assert.equal(salvo.revision, 5)
-      assert.equal(salvo.schema_version, conflito ? 3 : 2)
+      assert.equal(salvo.schema_version, conflito ? VERSAO_SAVE + 1 : VERSAO_SAVE)
       assert.equal(escritas, conflito ? 0 : 1)
       if (conflito) assert.equal(await salvar(), false)
       else assert.deepEqual(salvo.state.bando.party, ['jack'])

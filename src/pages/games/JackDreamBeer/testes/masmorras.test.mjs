@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import { readdirSync } from 'node:fs'
 import test from 'node:test'
-import { CONFRONTOS, DEGRAU, nivelAberto } from '../combate.js'
-import { TRILHA } from '../engine.js'
+import { CONFRONTOS, DEGRAU, nivelMinimoDaRota } from '../combate.js'
+import { TRILHA, novaPartida } from '../engine.js'
 import {
   CONFRONTOS_MASMORRAS, DESCRICOES_MASMORRAS, ESPOLIO_MASMORRAS, MASMORRAS,
   TEXTOS_MASMORRAS, TRECHOS_MASMORRAS, masmorraLiberada,
@@ -21,12 +21,15 @@ test('cada bairro tem duas masmorras em locais válidos e requisitos da própria
       `${id}: ${requisito.rota} não pertence a ${bairro}`)
     assert.ok(degrausDaTrilha.some((anterior, indice) => anterior < degrau && degrau < degrausDaTrilha[indice + 1]),
       `${id}: degrau ${degrau} fora dos intervalos da trilha`)
-    porBairro[bairro].push(requisito.nivel)
+    assert.equal(nivelMinimoDaRota(id), requisito.nivelMin)
+    porBairro[bairro].push(requisito.nivelMin)
   }
 
   assert.equal(Object.keys(MASMORRAS).length, 14)
   for (const bairro of Object.keys(CIDADES)) {
-    assert.deepEqual(porBairro[bairro].sort((a, b) => a - b), [3, 5], bairro)
+    const [primeiro, segundo] = porBairro[bairro]
+    assert.equal(porBairro[bairro].length, 2, bairro)
+    assert.ok(primeiro < segundo, bairro)
   }
 })
 
@@ -87,12 +90,15 @@ test('os espólios das masmorras complementam o catálogo de rivais', () => {
   }
 })
 
-test('a liberação depende apenas do nível aberto na rota exigida', () => {
-  for (const [id, { requisito: { rota, nivel } }] of Object.entries(MASMORRAS)) {
-    assert.equal(masmorraLiberada({}, id, { nivelAberto }), false, id)
-    assert.equal(masmorraLiberada({ niveis: { [rota]: nivel - 1 } }, id, { nivelAberto }), false, id)
-    assert.equal(masmorraLiberada({ niveis: { [rota]: nivel } }, id, { nivelAberto }), true, id)
-    assert.equal(masmorraLiberada({ niveis: { [rota]: nivel + 1 } }, id, { nivelAberto }), true, id)
+test('a liberação pede nível do bando e uma volta completa na rota exigida', () => {
+  for (const [id, { requisito: { rota, nivelMin } }] of Object.entries(MASMORRAS)) {
+    const estado = novaPartida()
+    estado.bando.membros.jack.nivel = nivelMin
+    assert.equal(masmorraLiberada(estado, id), false, id)
+    estado.concluidas[rota] = 1
+    assert.equal(masmorraLiberada(estado, id), true, id)
+    estado.bando.membros.jack.nivel--
+    assert.equal(masmorraLiberada(estado, id), false, id)
   }
-  assert.equal(masmorraLiberada({}, 'desconhecida', { nivelAberto }), false)
+  assert.equal(masmorraLiberada({}, 'desconhecida'), false)
 })

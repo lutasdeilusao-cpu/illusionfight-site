@@ -22,13 +22,14 @@
 
 import { ESPACOS, ITENS, MEMBROS } from './world.js'
 import { clima, eNoite } from './tempo.js'
+import { bonusDeNivel, donoExclusivo, nivelMinimoDoItem } from './progressao.js'
 
 export const FAIXAS = ['frente', 'meio', 'tras']
 
-function novoMembro(id) {
+function novoMembro(id, nivel) {
   const { caminho, visual } = MEMBROS[id]
   return {
-    id, caminho, visual, nivel: 1, xp: 0,
+    id, caminho, visual, nivel, xp: 0,
     equipado: Object.fromEntries(ESPACOS.map(espaco => [espaco, null])),
     melhorias: {}, faixa: null,
   }
@@ -49,7 +50,14 @@ export function novoBando() {
 
 export function recrutarMembro(bando, id) {
   if (!Object.hasOwn(MEMBROS, id) || Object.hasOwn(bando.membros, id)) return bando
-  const atualizado = { ...bando, membros: { ...bando.membros, [id]: novoMembro(id) } }
+  const nivel = bando.party.length ? Math.min(...bando.party.map(ativo => bando.membros[ativo].nivel ?? 1)) : 1
+  const membro = novoMembro(id, nivel)
+  for (const veterano of Object.values(bando.membros)) {
+    for (const [item, melhoria] of Object.entries(veterano.melhorias)) {
+      if (donoExclusivo(item, ITENS[item]) === id) membro.melhorias[item] = Math.max(membro.melhorias[item] ?? 0, melhoria)
+    }
+  }
+  const atualizado = { ...bando, membros: { ...bando.membros, [id]: membro } }
   if (bando.party.length >= FAIXAS.length) return { ...atualizado, banco: [...bando.banco, id] }
   return distribuirFaixas(atualizado, id === 'kim' ? [id, ...bando.party] : [...bando.party, id])
 }
@@ -108,13 +116,29 @@ export function donoDoItem(estado, itemId) {
   return Object.keys(estado.bando.membros).find(id => equipados(estado, id)[espaco] === itemId) ?? null
 }
 
-export function podeEquipar(estado, id, itemId) {
+export function restricaoDoItem(estado, id, itemId) {
   const membro = estado.bando.membros[id]
   const item = ITENS[itemId]
-  if (!membro || !item?.espaco || !estado.itens[itemId]) return false
-  if (item.caminhos !== 'livre' && !item.caminhos.includes(membro.caminho)) return false
+  const exclusivo = donoExclusivo(itemId, item)
+  if (exclusivo && exclusivo !== id) return { chave: 'itemExclusivo', membro: exclusivo }
+  if (!membro) return { chave: 'itemRecruta', membro: id }
+  const nivel = nivelMinimoDoItem(item)
+  if ((membro.nivel ?? 1) < nivel) return { chave: 'itemRequerNivel', membro: id, nivel }
   const dono = donoDoItem(estado, itemId)
-  return dono === null || dono === id
+  return dono && dono !== id ? { chave: 'equipadoPorMembro', membro: dono } : null
+}
+
+export function restricaoDeCompra(estado, itemId) {
+  const item = ITENS[itemId]
+  if (!item?.espaco) return null
+  const dono = donoExclusivo(itemId, item)
+  const candidatos = dono ? [dono] : Object.keys(estado.bando.membros)
+  const restricoes = candidatos.map(id => restricaoDoItem(estado, id, itemId))
+  return restricoes.every(Boolean) ? restricoes[0] : null
+}
+
+export function podeEquipar(estado, id, itemId) {
+  return Boolean(ITENS[itemId]?.espaco && estado.itens[itemId] && !restricaoDoItem(estado, id, itemId))
 }
 
 export function equiparMembro(estado, id, itemId) {
@@ -141,6 +165,7 @@ export function atributosMembro(estado, id) {
   const membro = estado.bando?.membros[id]
   const base = MEMBROS[id]
   if (!base || (estado.bando && !membro)) return null
+  const bonus = bonusDeNivel(id, membro?.nivel)
   const fx = efeitosDoClima(estado, id)
   const corpo = equipados(estado, id)
   const ativo = itemId => itemAtivo(estado, itemId, id)
@@ -151,21 +176,22 @@ export function atributosMembro(estado, id) {
   let ataque = base.ataque
   if (ativo('socoIngles')) ataque = 8
   if (ativo('guardaChuva')) ataque = 6
-  ataque += m('arma') + Math.floor(m('arma') / 3) + 2 * poder('arma')
+  ataque += bonus.ataque + m('arma') + Math.floor(m('arma') / 3) + 2 * poder('arma')
   if (fx.escuro) ataque += 2
 
-  let defesa = base.defesa + Math.floor(m('casaco') / 2) + Math.floor(m('cabeca') / 3) +
+  let defesa = base.defesa + bonus.defesa + Math.floor(m('casaco') / 2) + Math.floor(m('cabeca') / 3) +
     Math.floor(poder('casaco') / 2) + Math.floor(poder('cabeca') / 3)
   if (ativo('sobretudo')) defesa += 2
   if (ativo('capa')) defesa += 1
   if (ativo('fedora')) defesa += 1
   if (fx.chuva && ativo('guardaChuva')) defesa += 2
 
-  const vida = base.vida + (ativo('sobretudo') ? 5 : 0) + (ativo('fedora') ? 3 : 0) +
+  const vida = base.vida + bonus.vida + (ativo('sobretudo') ? 5 : 0) + (ativo('fedora') ? 3 : 0) +
     3 * m('casaco') + 3 * m('cabeca') + 2 * m('acessorio') +
     6 * poder('casaco') + 4 * poder('cabeca') + 3 * poder('acessorio')
   return {
-    vida, ataque, defesa, velocidade: base.velocidade, sorte: base.sorte ?? 0,
+    vida, ataque, defesa, velocidade: base.velocidade, sorte: (base.sorte ?? 0) + (bonus.sorte ?? 0),
+    critico: bonus.critico ?? 0,
     cargaMax: ativo('isqueiro') ? 3 : base.cargaMax,
     cura: (ativo('patua') ? 15 : 10) + 2 * m('acessorio') + poder('acessorio'),
     emboscada: fx.emboscada, frio: fx.frio,
