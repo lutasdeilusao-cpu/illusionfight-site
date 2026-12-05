@@ -97,7 +97,8 @@
         ],
         "da": [
           "radio_pilha"
-        ]
+        ],
+        "nivel": 1
       }
     ]
   },
@@ -159,10 +160,31 @@
       {
         "id": "A",
         "label": "Cambiar la cinta por el bulbo",
-        "next_scene": "3.est.1",
+        "next_scene": "2.est.3v",
         "flags_set": [
           "EST_FITA_GASTA"
         ]
+      }
+    ]
+  },
+  {
+    "id": "2.est.3v",
+    "title": "Válvula Fría",
+    "luta": "Válvula Fría",
+    "text": [
+      "La chatarrera que te vendió la válvula vuelve antes de que llegues a la torre: lentes de soldar, overol blanco de escarcha, una antena larga en la mano como bastón.",
+      "[VÁLVULA] \"Lo pensé mejor. La cinta vale más que la válvula. O me das las dos, o me llevo las dos.\"",
+      "---",
+      "Ahora está sentada en la banqueta, con la antena torcida en el regazo y el overol soltando chispas frías.",
+      "[VÁLVULA] \"Va. Trato hecho es trato hecho.\""
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Subir a torre no dia 12",
+        "luta": 31,
+        "nivel": 2,
+        "next_scene": "3.est.1"
       }
     ]
   },
@@ -182,7 +204,7 @@
       {
         "id": "A",
         "label": "Subir la torre el día 12",
-        "next_scene": "3.est.1"
+        "next_scene": "2.est.3v"
       }
     ]
   },
@@ -221,7 +243,7 @@
       {
         "id": "A",
         "label": "Separar las voces de la ronda",
-        "next_scene": "3.est.3",
+        "next_scene": "3.est.2r",
         "jogo": {
           "tipo": "separar",
           "id": "ronda"
@@ -241,10 +263,31 @@
       {
         "id": "A",
         "label": "Llegar al fondo",
-        "next_scene": "3.est.3",
+        "next_scene": "3.est.2r",
         "flags_set": [
           "EST_OUVIDA"
         ]
+      }
+    ]
+  },
+  {
+    "id": "3.est.2r",
+    "title": "Radio Tres",
+    "luta": "Radio Tres",
+    "text": [
+      "Una de las voces de la ronda deja de hablar por el radio. Conoces esa voz: Radio Tres. Y está justo detrás de ti.",
+      "[RÁDIO TRÊS] \"Central, encontré a la rata. Cambio.\"",
+      "---",
+      "Ahora está recargado en una pila de cajas, con el chaleco abollado y el micrófono colgando.",
+      "Le apagas el radio. La central ya no oye nada de Radio Tres."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Llegar al fondo",
+        "luta": 32,
+        "nivel": 4,
+        "next_scene": "3.est.3"
       }
     ]
   },
@@ -256,14 +299,36 @@
       "[ENGENHEIRO] \"Alguien que oye lo que no debe. La Voz te enseñó bien. Yo también le enseñé a ella, antes de borrarla.\"",
       "[ENGENHEIRO] \"72 horas. Después apago la torre, a la Voz y a ti.\"",
       "---",
-      "La estática de la consola toma forma. Una sombra con tu forma, con la guardia arriba."
+      "El siseo de la consola se vuelve una forma: una voz de prueba tomando cuerpo, hecha de ondas y estática, con una línea de sonido donde iría la cara."
     ],
     "choices": [
       {
         "id": "A",
-        "label": "Pelear con la Sombra Digital",
-        "next_scene": "4.est.1",
-        "luta": 7
+        "label": "Pelear con la Portadora",
+        "next_scene": "3.est.3c",
+        "luta": 33,
+        "nivel": 5
+      }
+    ]
+  },
+  {
+    "id": "3.est.3c",
+    "title": "Corta-Señal",
+    "luta": "Corta-Señal",
+    "text": [
+      "De regreso a la torre, el radio de pilas sisea en un tono que nunca habías oído. En la base de la torre, un hombre con máscara de gas y una mochila de antenas girando sostiene unas pinzas cortacables.",
+      "[CORTA-SINAL] \"Órdenes del Ingeniero. La torre sale del aire hoy.\"",
+      "---",
+      "Ahora las pinzas están en el suelo y las antenas de su mochila dejaron de girar.",
+      "Allá arriba, la Voz vuelve a hablar. La torre sigue al aire."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Subir la torre",
+        "luta": 34,
+        "nivel": 7,
+        "next_scene": "4.est.1"
       }
     ]
   },

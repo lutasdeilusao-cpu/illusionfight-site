@@ -109,9 +109,10 @@
   {
     "id": "1.cao.3",
     "title": "Ranked Kill",
-    "luta": "GhostPulse",
+    "luta": "Palito",
     "text": [
       "You win the fight nobody bet on you. The one who bet was you.",
+      "Across from you was Palito, the house fighter, long arms and a toothpick in the corner of his mouth. Now the toothpick is on the floor, and so is he.",
       "{flag:CAO_PORTEIRO} On the way out, the bouncer pats you on the back. Now you have a four-hundred-pound friend.",
       "On your phone, a message with no sender:",
       "[SISTEMA] \"You talk well. We need someone who talks well. Noon. — K.\""
@@ -121,10 +122,11 @@
         "id": "A",
         "label": "Go to the address at noon",
         "next_scene": "2.cao.1",
-        "luta": 5,
+        "luta": 25,
         "flags_set": [
           "CAO_RANKED"
-        ]
+        ],
+        "nivel": 1
       }
     ]
   },
@@ -169,7 +171,7 @@
       {
         "id": "A",
         "label": "Work the swap for the record",
-        "next_scene": "2.cao.3",
+        "next_scene": "2.cao.2a",
         "jogo": {
           "tipo": "rolo",
           "id": "vinil"
@@ -190,10 +192,31 @@
       {
         "id": "A",
         "label": "Ask for the name",
-        "next_scene": "2.cao.3",
+        "next_scene": "2.cao.2a",
         "flags_set": [
           "CAO_DISCO_RISCADO"
         ]
+      }
+    ]
+  },
+  {
+    "id": "2.cao.2a",
+    "title": "Agulha",
+    "luta": "Agulha",
+    "text": [
+      "The record had barely warmed in your hand when Agulha was in your face: vinyl smuggler, bucket hat, round glasses, a stack of records on his back.",
+      "[AGULHA] \"That one was mine. I had a buyer.\"",
+      "---",
+      "Now he's picking his records up off the market floor one by one, cursing under his breath.",
+      "[AGULHA] \"Take it. But tell Celeste that Agulha says hi.\""
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Take the record to Celeste",
+        "luta": 26,
+        "nivel": 2,
+        "next_scene": "2.cao.3"
       }
     ]
   },
@@ -236,12 +259,56 @@
       {
         "id": "A",
         "label": "Work the swap for the uniform",
-        "next_scene": "3.cao.2",
+        "next_scene": "3.cao.1m",
         "jogo": {
           "tipo": "rolo",
           "id": "uniforme"
         },
         "next_falha": "3.cao.2b"
+      }
+    ]
+  },
+  {
+    "id": "3.cao.1m",
+    "title": "Warranty",
+    "luta": "Mascate",
+    "text": [
+      "The uniform comes out of the trade, but the Mascate won't let go of the sleeve.",
+      "[MASCATE] \"A uniform won in a trade comes with no warranty. The warranty is in the fists.\"",
+      "---",
+      "Now he's sitting on his backpack of gadgets, laughing and rubbing his jaw.",
+      "[MASCATE] \"Fine, fine. It's yours. See you inside.\"",
+      "*He said inside. How does he know where you're going?*"
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Put on the uniform",
+        "luta": 27,
+        "nivel": 4,
+        "next_scene": "3.cao.1f"
+      }
+    ]
+  },
+  {
+    "id": "3.cao.1f",
+    "title": "The Service Stairs",
+    "luta": "The Stair Inspector",
+    "text": [
+      "The cleaning crew goes in by the service stairs, and the service stairs have an owner: the Inspector, baton in hand, radio on her shoulder.",
+      "[FISCAL] \"Badge.\"",
+      "You don't have a badge.",
+      "---",
+      "Now she's sitting on the step with the radio off in her lap. You switched it off before she could press it.",
+      "The lobby door is right above."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Go up to the lobby",
+        "luta": 28,
+        "nivel": 5,
+        "next_scene": "3.cao.2"
       }
     ]
   },
@@ -314,17 +381,39 @@
       "[ENGENHEIRO] \"A salesperson. How rare. How much do you cost?\"",
       "[ENGENHEIRO] \"Think about it for the next 72 hours. I'll be buying.\"",
       "---",
-      "From the monitors' black reflection rises a shadow shaped like you, guard up."
+      "Out of the elevator steps Kronos' Debt Collector: leather coat, sunglasses at night, a red screen strapped to his forearm with the tab of everyone who owes."
     ],
     "choices": [
       {
         "id": "A",
-        "label": "Fight the Digital Shadow",
-        "next_scene": "4.cao.1",
-        "luta": 7,
+        "label": "Fight Kronos' Debt Collector",
+        "next_scene": "3.cao.3a",
+        "luta": 29,
         "da": [
           "dossie"
-        ]
+        ],
+        "nivel": 6
+      }
+    ]
+  },
+  {
+    "id": "3.cao.3a",
+    "title": "Arremate",
+    "luta": "Arremate",
+    "text": [
+      "Outside the building, a kid in a neon tracksuit waits leaning on a lamppost. A buyer's muscle. He wants the dossier before the first bid.",
+      "[ARREMATE] \"Auctions are for people with money. I've got knees.\"",
+      "---",
+      "Now his knee hurts more than yours.",
+      "The flash drive is still in your pocket. The whole market already knows it."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Go to the auction",
+        "luta": 30,
+        "nivel": 7,
+        "next_scene": "4.cao.1"
       }
     ]
   },

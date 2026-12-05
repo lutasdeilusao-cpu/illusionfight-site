@@ -11,10 +11,10 @@ import Escolhas from './components/Escolhas'
 import Diario from './components/Diario'
 import { JOGOS } from './jogos'
 import PistasLab from './batalha/PistasLab'
-import { DUELOS } from './batalha/pistas'
 import MenuPausa from './components/MenuPausa'
 import { bolsoDe, sortearPremio, PV_MAX, PV_DERROTA } from './batalha/bolso'
 import { TUTORIAL } from './batalha/campanha'
+import { fichaRival } from './batalha/ficha'
 import { ligarSom, somPagina } from './batalha/som'
 import { useNavegacaoLendas, focarPrimeiro } from './controle/lendasControle'
 import { usePreferencias, mudarPref, proximo, TEMPOS } from './controle/preferencias'
@@ -30,12 +30,14 @@ import './styles/telas.css'
 import ComoJogar, { jaViu } from './components/ComoJogar'
 
 // Encontro aleatório: de vez em quando, numa escolha comum, alguém te pega de surpresa.
-// Chance por escolha, com folga mínima de cenas entre um e outro; o inimigo sai da faixa
-// do ato, com metade da vida. Venceu: a próxima luta já começa com meia energia.
+// Chance por escolha, com folga mínima de cenas entre um e outro; o inimigo é um rival
+// que você já venceu nesta Veia, no mesmo degrau, com metade da vida. Venceu: a próxima luta já começa com meia energia.
 // Perdeu: a história segue, sem castigo.
 const ENCONTRO_CHANCE = 0.12
 const ENCONTRO_FOLGA = 4
-const ENCONTRO_POR_ATO = { 1: [1, 2], 2: [2, 3, 4], 3: [4, 5, 6], 4: [6, 7] }
+// encontro só com rival já vencido nesta jornada (marca RIVAL_<id>_N<degrau>), no mesmo degrau
+const CHEFE = 8
+const vencidosDe = save => Object.keys(save?.flags || {}).map(f => f.match(/^RIVAL_(\d+)_N(\d+)$/)).filter(Boolean).map(m => ({ luta: Number(m[1]), nivel: Number(m[2]) }))
 const BONUS_ENCONTRO = 50
 // Batalha facilitada: depois de perder a mesma luta 2 vezes, o jogo oferece
 // uma versão mais leve do duelo (notas mais lentas, rival com menos vida e
@@ -62,9 +64,7 @@ const aplicarDificuldade = (ficha, dif) => {
 }
 const fichaDe = (id, encontro, facil, nivel, dif) => aplicarDificuldade(fichaBase(id, encontro, facil, nivel), dif)
 const fichaBase = (id, encontro, facil, nivel) => {
-  const rival = DUELOS.find(i => i.inimigo === id)
-  const molde = nivel ? DUELOS.find(i => i.inimigo === nivel) : null
-  const base = molde ? { ...molde, inimigo: rival.inimigo, musica: rival.musica, batida: rival.batida, primeira: rival.primeira, fim: rival.primeira + molde.compassos * 8 * rival.batida } : rival
+  const base = fichaRival(id, nivel)
   const ficha = encontro ? { ...base, vida: Math.round(base.vida / 2) } : base
   return facil ? { ...ficha, voo: ficha.voo * 1.35, vida: Math.round(ficha.vida * 0.6), dano: Math.max(1, Math.round(ficha.dano * 0.5)), rajadas: [] } : ficha
 }
@@ -197,10 +197,12 @@ export default function Game() {
     cenasSemEncontro.current++
     if (save.veia && !ch.luta && cenasSemEncontro.current >= ENCONTRO_FOLGA && Math.random() < ENCONTRO_CHANCE) {
       cenasSemEncontro.current = 0
-      const lista = ENCONTRO_POR_ATO[save.ato] || ENCONTRO_POR_ATO[1]
-      ligarSom(); setEscolhaAberta(false)
-      setLuta({ escolha: { luta: lista[Math.floor(Math.random() * lista.length)] }, encontro: true, depois: ch, tentativa: 0, vs: true })
-      return
+      const lista = vencidosDe(save)
+      if (lista.length) {
+        ligarSom(); setEscolhaAberta(false)
+        setLuta({ escolha: lista[Math.floor(Math.random() * lista.length)], encontro: true, depois: ch, tentativa: 0, vs: true })
+        return
+      }
     }
     escolher(ch)
   }
@@ -209,7 +211,7 @@ export default function Game() {
     const b = bolsoDe(save)
     const tutorial = luta.escolha.luta === TUTORIAL.id
     const pv = tutorial ? b.pv : resultado === 'vitoria' ? Math.max(1, vida) : Math.round(PV_MAX * PV_DERROTA)
-    const sorteio = resultado === 'vitoria' && !tutorial ? sortearPremio(luta.escolha.luta) : {}
+    const sorteio = resultado === 'vitoria' && !tutorial ? sortearPremio(luta.escolha.nivel || luta.escolha.luta) : {}
     const premio = sorteio.grana ? { ...sorteio, grana: Math.round(sorteio.grana * (DIFICULDADES[dificuldade]?.premio || 1)) } : sorteio
     mudarBolso({ ...b, pv, grana: b.grana + (premio.grana || 0), pocoes: b.pocoes + (premio.pocoes || 0) })
     if (premio.grana) setAvisoPremio(t('games.ldi.bolso.ganhou_grana', { n: premio.grana }))
@@ -228,8 +230,9 @@ export default function Game() {
     }
     setBonusEnergia(0)
     const ch = luta.escolha
+    if (resultado === 'vitoria' && id !== TUTORIAL.id && id !== CHEFE) ganhar({ flags: [`RIVAL_${id}_N${ch.nivel || id}`], itens: [], pistas: [] })
     if (resultado === 'vitoria' && luta.abertura) { setLuta(null); setVencidaEm(cena.id) }
-    else if (resultado === 'vitoria') { setLuta(null); escolher(ch) }
+    else if (resultado === 'vitoria') { setLuta(null); if (ch.jogo) setJogo(ch); else escolher(ch) } // luta + jogo: venceu, vem o jogo
     else setLuta(l => ({ ...l, tentativa: l.tentativa + 1, oferta: !l.facil && !l.recusou && derrotas.current[id] >= DERROTAS_PRA_OFERECER }))
   }
   useEffect(() => { if (!luta?.oferta) return; const tm = setTimeout(() => focarPrimeiro('.ld-facil .ld-pausa__continuar'), 200); return () => clearTimeout(tm) }, [luta?.oferta])
@@ -250,7 +253,7 @@ export default function Game() {
 
   // mecânicas do duelo que o jogador ainda não viu explicadas (entram antes da luta montar)
   const fichaAtual = luta ? fichaDe(luta.escolha.luta, luta.encontro, luta.facil, luta.escolha.nivel, dificuldade) : null
-  const mecanicasNovas = !fichaAtual ? [] : ['duelo_poder', save.veia && 'duelo_barreira', fichaAtual.rajadas?.length && 'duelo_rajada', fichaAtual.acordes && 'duelo_acorde']
+  const mecanicasNovas = !fichaAtual ? [] : ['duelo_poder', save.veia && 'duelo_barreira', fichaAtual.rajadas?.length && 'duelo_rajada', fichaAtual.acordes && 'duelo_acorde', fichaAtual.inimigo === CHEFE && 'duelo_fases']
     .filter(Boolean).filter(id => !jaViu(id))
 
   // Desafio sem caminho próprio pra quem perde (next_falha ausente ou igual ao

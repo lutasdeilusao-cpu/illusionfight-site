@@ -243,22 +243,21 @@
       {
         "id": "C",
         "label": "Read the cube 47 logs all night",
-        "next_scene": "1.faro.5",
+        "next_scene": "1.faro.4z",
         "flags_set": [
           "FARO_LEU_LOGS"
         ],
         "jogo": {
           "tipo": "log",
           "id": "cubo47"
-        },
-        "next_falha": "1.faro.5"
+        }
       }
     ]
   },
   {
     "id": "1.faro.5a",
     "title": "Ranked Kill",
-    "luta": "GhostPulse",
+    "luta": "Navalha",
     "text": [
       "You leave the ring on your feet, and that's what matters.",
       "In the LDI, a ranked kill is a birth certificate: now your account exists.",
@@ -270,7 +269,7 @@
       {
         "id": "A",
         "label": "Search the locker room before leaving",
-        "luta": 5,
+        "luta": 15,
         "jogo": {
           "tipo": "investigacao",
           "id": "vestiario"
@@ -279,6 +278,32 @@
         "next_falha": "1.faro.5",
         "flags_set": [
           "FARO_RANKED"
+        ],
+        "nivel": 1
+      }
+    ]
+  },
+  {
+    "id": "1.faro.4z",
+    "title": "The Caretaker",
+    "luta": "Registry Caretaker",
+    "text": [
+      "The old man drops onto a pile of drawers, the ring of keys still wrapped around his arm.",
+      "[ZELADOR] \"Thirty years in here. Nobody ever read these drawers. Why did you have to?\"",
+      "---",
+      "He wasn't guarding the Registry. He was guarding one line: the 03:47 one.",
+      "Somebody pays the Caretaker to erase whatever comes in at that hour. Paid. Now the line is on your screen, and he knows you can't unread it.",
+      "*Whoever keeps other people's secrets always keeps the key close.*"
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Back to the terminal with the 03:47 line",
+        "luta": 10,
+        "nivel": 1,
+        "next_scene": "1.faro.5",
+        "flags_set": [
+          "FARO_ZELADOR"
         ]
       }
     ]
@@ -398,17 +423,16 @@
       {
         "id": "A",
         "label": "Read the door log before going after her",
-        "next_scene": "2.faro.3",
+        "next_scene": "2.faro.2v",
         "jogo": {
           "tipo": "log",
           "id": "abrigo"
-        },
-        "next_falha": "2.faro.3"
+        }
       },
       {
         "id": "B",
         "label": "Go after Vera now",
-        "next_scene": "2.faro.3"
+        "next_scene": "2.faro.2v"
       }
     ]
   },
@@ -425,7 +449,7 @@
       {
         "id": "A",
         "label": "Go after Vera",
-        "next_scene": "2.faro.3",
+        "next_scene": "2.faro.2v",
         "flags_set": [
           "FARO_VERA"
         ]
@@ -433,10 +457,31 @@
     ]
   },
   {
+    "id": "2.faro.2v",
+    "title": "The Market",
+    "luta": "Vera",
+    "text": [
+      "She saw you coming from a block away. Dropped the stall and came at you before you opened your mouth.",
+      "Now Vera is on the market's concrete floor, beige coat smeared with grease, breathing short.",
+      "[VERA] \"Fine. Fine. You hit like somebody Kaeda would pick.\"",
+      "---",
+      "She gets up on her own, no hand taken. Walks back behind the counter like she still owns the world."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Put her keychain on the counter",
+        "luta": 11,
+        "nivel": 2,
+        "next_scene": "2.faro.3"
+      }
+    ]
+  },
+  {
     "id": "2.faro.3",
     "title": "Trench Coat",
     "text": [
-      "Vera is at the market, at a phone case stall that sells everything but phone cases. Beige trench coat, torn at the hem. Lipstick the same shade as the cup.",
+      "Vera's stall sells phone cases and everything but phone cases. Beige coat, torn at the hem. Lipstick the same shade as the cup.",
       "{flag:FARO_LEU_PORTA} The door log gave you the exact time: 03:47. The same crooked hour as cube 47. Whoever touches both doors is the same hand.",
       "[VERA] \"Kaeda sent the new dog?\"",
       "You don't answer. You just put her key fob on the counter. And wait.",
@@ -528,17 +573,16 @@
       {
         "id": "A",
         "label": "Read the East Arena fight log",
-        "next_scene": "3.faro.3",
+        "next_scene": "3.faro.2g",
         "jogo": {
           "tipo": "log",
           "id": "leste"
-        },
-        "next_falha": "3.faro.3"
+        }
       },
       {
         "id": "B",
         "label": "Go straight to the Collection Depot",
-        "next_scene": "3.faro.3"
+        "next_scene": "3.faro.2g"
       }
     ],
     "ensina": [
@@ -557,6 +601,32 @@
       {
         "id": "A",
         "label": "Go to the Collection Depot",
+        "next_scene": "3.faro.2g",
+        "flags_set": [
+          "FARO_DEPOSITO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "3.faro.2g",
+    "title": "Brass Knuckles",
+    "luta": "East Arena Manager",
+    "text": [
+      "The arena manager was waiting at the end of the hallway. Burgundy suit, loose tie, brass knuckles on both hands. He didn't call security. People who take bribes don't call witnesses.",
+      "Now he's slumped against the wall, picking up the bills that flew out of his pocket.",
+      "[GERENTE] \"You don't know who I work for.\"",
+      "You do. That's why you came.",
+      "---",
+      "The pager falls off his belt and blinks on the floor: an address at the edge of the map. The Collection Depot.",
+      "You take the pager. He doesn't try to stop you."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Go to the Collection Depot",
+        "luta": 12,
+        "nivel": 4,
         "next_scene": "3.faro.3",
         "flags_set": [
           "FARO_DEPOSITO"
@@ -579,13 +649,39 @@
     "choices": [
       {
         "id": "A",
+        "label": "Enter the server corridor",
+        "next_scene": "3.faro.3v"
+      }
+    ]
+  },
+  {
+    "id": "3.faro.3v",
+    "title": "The Watcher",
+    "luta": "The Watcher",
+    "text": [
+      "Between two stacks of boxes, a figure in a grey coat stood still. Smooth mask, a line of light where the eyes should be.",
+      "The Watcher. The same one who stared at your badge too long at the East Arena. The same one who paid Vera.",
+      "---",
+      "Now he's on his knees, and the little cameras that floated around him dropped to the floor like dead flies.",
+      "[VIGIA] \"I only watch. I was never the one who decides.\"",
+      "He nods toward the back of the warehouse. Back there, the server corridor hums.",
+      "[VIGIA] \"The vault. Whoever decides keeps everything there.\""
+    ],
+    "choices": [
+      {
+        "id": "A",
         "label": "Search the depot all the way to the vault",
-        "next_scene": "3.faro.4",
+        "luta": 13,
+        "nivel": 5,
         "jogo": {
           "tipo": "investigacao",
           "id": "deposito"
         },
-        "next_falha": "3.faro.4b"
+        "next_scene": "3.faro.4",
+        "next_falha": "3.faro.4b",
+        "flags_set": [
+          "FARO_VIGIA"
+        ]
       }
     ]
   },
@@ -601,14 +697,15 @@
       "A light comes on at the end of the corridor. A hologram in a suit, in no hurry.",
       "[ENGENHEIRO] \"The detective. Kaeda always had good taste in stubborn people.\"",
       "[ENGENHEIRO] \"You have 72 hours before I erase this depot, the hideout and everyone you know. Use them well.\"",
-      "The hologram vanishes. In its place, a shadow shaped like you raises its guard."
+      "The hologram vanishes. In its place, a guard drone drops from the ceiling, one red eye and two stun arms."
     ],
     "choices": [
       {
         "id": "A",
-        "label": "Fight the Digital Shadow",
+        "label": "Face the Vault Sentinel",
         "next_scene": "4.faro.1",
-        "luta": 7
+        "luta": 14,
+        "nivel": 7
       }
     ]
   },
@@ -619,14 +716,15 @@
       "The floodlight catches you in the middle of the warehouse. Alarm. Security drone.",
       "You run into the server corridor with whatever you managed to grab, and at the far end a hologram in a suit is waiting.",
       "[ENGENHEIRO] \"72 hours, detective. Then I erase everything.\"",
-      "A shadow shaped like you raises its guard."
+      "A guard drone drops from the ceiling, one red eye and two stun arms."
     ],
     "choices": [
       {
         "id": "A",
-        "label": "Fight the Digital Shadow",
+        "label": "Face the Vault Sentinel",
         "next_scene": "4.faro.1",
-        "luta": 7
+        "luta": 14,
+        "nivel": 7
       }
     ]
   },
@@ -635,7 +733,7 @@
     "title": "Seventy-Two Hours",
     "capitulo": "Faro · The Dossier",
     "text": [
-      "You return to the hideout with the Shadow still aching in your arms.",
+      "You head back to the shelter with the Sentinel's shock still tingling in your arms.",
       "Kaeda has already cleared the whole living room wall. Cork from floor to ceiling. A spool of red string on the table.",
       "[KAEDA] \"Everything you found since cube 47. Pin it. Connect it.\"",
       "[KAEDA] \"If the wall closes, we take it to the MDR press and he falls. If it doesn't, all we've got is a fight.\"",

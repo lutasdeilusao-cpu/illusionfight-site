@@ -334,6 +334,106 @@
           "9": {
             "nome": "Bot de Entrenamiento",
             "desc": "El tutorial: lento, golpe por golpe."
+          },
+          "10": {
+            "nome": "Conserje del Registro",
+            "desc": "Cuida el cajón de las 03:47 y pega con el manojo de llaves."
+          },
+          "11": {
+            "nome": "Vera",
+            "desc": "Rápida y sin aviso: desaparece entre un golpe y otro."
+          },
+          "12": {
+            "nome": "Gerente de la Arena Este",
+            "desc": "Manopla y sobornos: pega pesado y no llama testigos."
+          },
+          "13": {
+            "nome": "El Vigía",
+            "desc": "Mira todo antes de pegar. Sus cámaras anuncian el próximo golpe."
+          },
+          "14": {
+            "nome": "Centinela de la Bóveda",
+            "desc": "Dron guardián: barre las pistas con descargas en cadena."
+          },
+          "15": {
+            "nome": "Navalha",
+            "desc": "Patada alta y sin piedad: la dueña del ring de las rankeds."
+          },
+          "16": {
+            "nome": "Patch",
+            "desc": "Vende exploits y pelea sucio: finta y desaparece."
+          },
+          "17": {
+            "nome": "La Prensa",
+            "desc": "Lenta y pesada: cada golpe es una placa de fierro."
+          },
+          "18": {
+            "nome": "Recuperador",
+            "desc": "ICE de alquiler: defiende en cadena y jala con el gancho."
+          },
+          "19": {
+            "nome": "Dron de Ronda",
+            "desc": "Cuatro patas y reflector: ataca por los dos lados."
+          },
+          "20": {
+            "nome": "Pupilo del Maestro",
+            "desc": "Impaciente y honesto: pega derecho y deja la guardia abierta."
+          },
+          "21": {
+            "nome": "Grandulón de la Penha",
+            "desc": "Una pared de carne: defiende mucho y pega con todo."
+          },
+          "22": {
+            "nome": "Compañera de Esquina",
+            "desc": "Veterana: prueba tu guardia con gancho de izquierda."
+          },
+          "23": {
+            "nome": "Reina del Mercado",
+            "desc": "Ginga y patada giratoria: cambia el ritmo sin avisar."
+          },
+          "24": {
+            "nome": "ICE de la Cabina",
+            "desc": "Escudo de vidrio: defensa encadenada y ráfaga fuerte."
+          },
+          "25": {
+            "nome": "Palito",
+            "desc": "Brazo largo: el jab llega antes que tú."
+          },
+          "26": {
+            "nome": "Agulha",
+            "desc": "Lanza discos de vinil y patea fuera del ritmo."
+          },
+          "27": {
+            "nome": "Mascate",
+            "desc": "Pelea con lo que traiga en la mochila: finta y pausa."
+          },
+          "28": {
+            "nome": "Inspectora de la Escalera",
+            "desc": "Tolete y radio: defiende mucho y pide refuerzos."
+          },
+          "29": {
+            "nome": "Cobrador de Kronos",
+            "desc": "Cobra a cachetadas: acordes dobles y ráfagas seguidas."
+          },
+          "30": {
+            "nome": "Arremate",
+            "desc": "Rodillazo volador: rápido y sin pausa."
+          },
+          "31": {
+            "nome": "Válvula Fría",
+            "desc": "Chatarrera de radio: pega en pares con la antena."
+          },
+          "32": {
+            "nome": "Radio Tres",
+            "desc": "Habla por radio antes de pegar: defensas alternadas."
+          },
+          "33": {
+            "nome": "La Portadora",
+            "desc": "Una voz de prueba con cuerpo: ataca en pulsos regulares."
+          },
+          "34": {
+            "nome": "Corta-Señal",
+            "desc": "Operador de la Recolección: pausas cortas y ráfagas seguidas."
           }
         },
         "ritmo": {
@@ -1607,6 +1707,11 @@
         "duelo_acorde": {
           "titulo": "Notas juntas",
           "p1": "Cuando dos (o tres) notas llegan juntas, aprieta sus teclas al mismo tiempo. Una tecla de más, fuera de eso, quita un poco de vida."
+        },
+        "duelo_fases": {
+          "titulo": "El jefe tiene 3 fases",
+          "p1": "NULL_ENTITY pelea en 3 fases, una por round. En cada fase crece, se vuelve más monstruoso y aguanta más.",
+          "p2": "Aquí no hay mejor de 3: tienes que ganar las 3 fases seguidas. Pierdes una, pierdes la pelea."
         }
       }
     }

@@ -182,10 +182,11 @@
   {
     "id": "1.fio.6",
     "title": "Sair da Lista",
-    "luta": "GhostPulse",
+    "luta": "Patch",
     "text": [
       "Você sai do prédio com a lista na cabeça e um ranked kill nas costas, porque é o único jeito de sair dela.",
       "No LDI, vencer na arena é o que separa conta de gaveta.",
+      "Quem topou ser o seu adversário foi o Patch. Por um preço, claro. Com o Patch sempre tem um preço.",
       "---",
       "{flag:FIO_DEVE_PATCH} No caminho, uma mensagem do Patch: \"Lembra de mim quando estiver por cima. Eu lembro de você.\"",
       "E outra mensagem, sem remetente, piscando no canto da vista:",
@@ -195,11 +196,12 @@
       {
         "id": "A",
         "label": "Ir no endereço ao meio-dia",
-        "luta": 5,
+        "luta": 16,
         "next_scene": "2.fio.1",
         "flags_set": [
           "FIO_RANKED"
-        ]
+        ],
+        "nivel": 1
       }
     ]
   },
@@ -269,7 +271,7 @@
       {
         "id": "A",
         "label": "Descer até o baú, embaixo da prensa",
-        "next_scene": "2.fio.3",
+        "next_scene": "2.fio.2p",
         "jogo": {
           "tipo": "descosturar",
           "id": "ferro"
@@ -290,10 +292,31 @@
       {
         "id": "A",
         "label": "Juntar as duas metades",
-        "next_scene": "2.fio.3",
+        "next_scene": "2.fio.2p",
         "flags_set": [
           "FIO_ARRANHADO"
         ]
+      }
+    ]
+  },
+  {
+    "id": "2.fio.2p",
+    "title": "A Prensa Acorda",
+    "luta": "Prensa",
+    "text": [
+      "A prensa não gostou de perder o que guardava. Desceu da base com um rangido de vinte anos e veio atrás de você pelo corredor de sucata, batendo as duas chapas.",
+      "Agora ela está parada, soltando vapor pelas juntas, com uma chapa torta pendurada.",
+      "[SEU BYTE] \"Eu falei que ela era ciumenta.\"",
+      "---",
+      "Ele dá dois tapinhas no ferro, como quem acalma cachorro velho. A outra metade do exploit está no seu bolso."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Juntar as duas metades",
+        "luta": 17,
+        "nivel": 2,
+        "next_scene": "2.fio.3"
       }
     ]
   },
@@ -315,7 +338,7 @@
       {
         "id": "A",
         "label": "Entrar no depósito do Mascate sem ser visto",
-        "next_scene": "3.fio.1",
+        "next_scene": "2.fio.3r",
         "jogo": {
           "tipo": "fuga",
           "id": "mascate"
@@ -325,7 +348,7 @@
       {
         "id": "B",
         "label": "Pagar os sessenta",
-        "next_scene": "3.fio.1",
+        "next_scene": "2.fio.3r",
         "custa": 60,
         "flags_set": [
           "FIO_PAGOU_MASCATE"
@@ -349,10 +372,32 @@
       {
         "id": "A",
         "label": "Levar o backup pro Seu Byte",
-        "next_scene": "3.fio.1",
+        "next_scene": "2.fio.3r",
         "flags_set": [
           "FIO_DEVE_MASCATE"
         ]
+      }
+    ]
+  },
+  {
+    "id": "2.fio.3r",
+    "title": "O Recuperador",
+    "luta": "Recuperador",
+    "text": [
+      "No meio do caminho pro ferro-velho, o ar fica branco. Um ICE de aluguel, mais alto que os do Mascate, com um gancho no pulso e uma ordem só: confiscar o backup.",
+      "Alguém reprogramou ele pra isso. Alguém que não quer o Seu Byte inteiro de novo.",
+      "---",
+      "Agora o ICE está apagado no chão, com o gancho enrolado no próprio cabo.",
+      "O backup continua no seu peito, quentinho.",
+      "*Se mandaram buscar, é porque vale mais do que sessenta.*"
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Levar o backup pro Seu Byte",
+        "luta": 18,
+        "nivel": 4,
+        "next_scene": "3.fio.1"
       }
     ]
   },
@@ -396,7 +441,7 @@
       {
         "id": "A",
         "label": "Descosturar o andar",
-        "next_scene": "3.fio.3",
+        "next_scene": "3.fio.2d",
         "jogo": {
           "tipo": "descosturar",
           "id": "yohu"
@@ -417,10 +462,31 @@
       {
         "id": "A",
         "label": "Entrar no cofre mesmo assim",
-        "next_scene": "3.fio.3",
+        "next_scene": "3.fio.2d",
         "flags_set": [
           "FIO_VISTO"
         ]
+      }
+    ]
+  },
+  {
+    "id": "3.fio.2d",
+    "title": "Ronda",
+    "luta": "Drone de Ronda",
+    "text": [
+      "Antes dos anéis tem um corredor de serviço, e no corredor de serviço tem o drone de ronda. Quatro patas, holofote na cabeça, garra de choque.",
+      "Ele te achou pelo calor. Não tem costura que esconda calor.",
+      "---",
+      "Agora ele está deitado de lado, as quatro patas mexendo no ar feito barata virada.",
+      "Você arranca a antena antes que ele chame alguém."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Seguir pros anéis do cofre",
+        "luta": 19,
+        "nivel": 5,
+        "next_scene": "3.fio.3"
       }
     ]
   },
@@ -463,7 +529,8 @@
         "id": "A",
         "label": "Lutar com a Sombra Digital",
         "next_scene": "4.fio.1",
-        "luta": 7
+        "luta": 7,
+        "nivel": 7
       }
     ]
   },
@@ -484,7 +551,8 @@
         "luta": 7,
         "flags_set": [
           "FIO_VISTO"
-        ]
+        ],
+        "nivel": 7
       }
     ]
   },
@@ -516,7 +584,8 @@
         "flags_set": [
           "FIO_ENTROU"
         ],
-        "final_bom": true
+        "final_bom": true,
+        "luta": 8
       },
       {
         "id": "B",

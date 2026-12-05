@@ -260,3 +260,13 @@
 
 /* o aviso do alto do ringue fica na frente da aura alta */
 .lp-ringue .lp-feedback { position: relative; z-index: 3; }
+
+/* NULL_ENTITY: fase 2 e 3 crescem no ringue (a arte já é maior e mais monstruosa) */
+.lp-sprite--rival[data-fase] { transform-origin: center bottom; animation: lp-transforma .8s ease-out both; }
+.lp-sprite--rival[data-fase='2'] { scale: 1.2; }
+.lp-sprite--rival[data-fase='3'] { scale: 1.45; }
+@keyframes lp-transforma {
+  0% { filter: brightness(3) drop-shadow(0 0 24px #ff2a5f); }
+  100% { filter: none; }
+}
+@media (prefers-reduced-motion: reduce) { .lp-sprite--rival[data-fase] { animation: none; } }

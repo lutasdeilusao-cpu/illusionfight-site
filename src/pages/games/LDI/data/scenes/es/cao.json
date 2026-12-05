@@ -109,9 +109,10 @@
   {
     "id": "1.cao.3",
     "title": "Ranked Kill",
-    "luta": "GhostPulse",
+    "luta": "Palito",
     "text": [
       "Ganas la pelea por la que nadie apostó. Quien apostó fuiste tú.",
+      "Del otro lado estaba Palito, el luchador de la casa, brazos largos y un palillo en la comisura de la boca. Ahora el palillo está en el suelo, y él también.",
       "{flag:CAO_PORTEIRO} A la salida, el guardia te da una palmadita en la espalda. Ahora tienes un amigo de doscientos kilos.",
       "En el celular, un mensaje sin remitente:",
       "[SISTEMA] \"Hablas bien. Necesitamos a alguien que hable bien. Mediodía. — K.\""
@@ -121,10 +122,11 @@
         "id": "A",
         "label": "Ir a la dirección al mediodía",
         "next_scene": "2.cao.1",
-        "luta": 5,
+        "luta": 25,
         "flags_set": [
           "CAO_RANKED"
-        ]
+        ],
+        "nivel": 1
       }
     ]
   },
@@ -169,7 +171,7 @@
       {
         "id": "A",
         "label": "Hacer el trueque del disco",
-        "next_scene": "2.cao.3",
+        "next_scene": "2.cao.2a",
         "jogo": {
           "tipo": "rolo",
           "id": "vinil"
@@ -190,10 +192,31 @@
       {
         "id": "A",
         "label": "Pedir el nombre",
-        "next_scene": "2.cao.3",
+        "next_scene": "2.cao.2a",
         "flags_set": [
           "CAO_DISCO_RISCADO"
         ]
+      }
+    ]
+  },
+  {
+    "id": "2.cao.2a",
+    "title": "Agulha",
+    "luta": "Agulha",
+    "text": [
+      "El disco apenas se calentó en tu mano y Agulha ya estaba frente a ti: contrabandista de vinilos, gorro de pescador, lentes redondos, una pila de discos en la espalda.",
+      "[AGULHA] \"Ese era mío. Yo tenía comprador.\"",
+      "---",
+      "Ahora está recogiendo los discos regados por el piso del mercado, uno por uno, maldiciendo en voz baja.",
+      "[AGULHA] \"Llévatelo. Pero dile a Celeste que Agulha le manda saludos.\""
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Llevarle el disco a Celeste",
+        "luta": 26,
+        "nivel": 2,
+        "next_scene": "2.cao.3"
       }
     ]
   },
@@ -236,12 +259,56 @@
       {
         "id": "A",
         "label": "Hacer el trueque del uniforme",
-        "next_scene": "3.cao.2",
+        "next_scene": "3.cao.1m",
         "jogo": {
           "tipo": "rolo",
           "id": "uniforme"
         },
         "next_falha": "3.cao.2b"
+      }
+    ]
+  },
+  {
+    "id": "3.cao.1m",
+    "title": "Garantía",
+    "luta": "Mascate",
+    "text": [
+      "El uniforme sale del trueque, pero el Mascate no suelta la manga.",
+      "[MASCATE] \"Uniforme ganado en trueque es uniforme sin garantía. La garantía es a puños.\"",
+      "---",
+      "Ahora está sentado en su mochila de cachivaches, riéndose y sobándose la quijada.",
+      "[MASCATE] \"Está bien, está bien. Es tuyo. Te veo adentro.\"",
+      "*Dijo adentro. ¿Cómo sabe a dónde vas?*"
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Ponerse el uniforme",
+        "luta": 27,
+        "nivel": 4,
+        "next_scene": "3.cao.1f"
+      }
+    ]
+  },
+  {
+    "id": "3.cao.1f",
+    "title": "La Escalera de Servicio",
+    "luta": "Inspectora de la Escalera",
+    "text": [
+      "La entrada de limpieza es por la escalera de servicio, y la escalera de servicio tiene dueña: la Inspectora, tolete en mano y radio en el hombro.",
+      "[FISCAL] \"Gafete.\"",
+      "No tienes gafete.",
+      "---",
+      "Ahora está sentada en el escalón, con el radio apagado en el regazo. Lo apagaste antes de que apretara el botón.",
+      "La puerta de la recepción está justo arriba."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Subir a la recepción",
+        "luta": 28,
+        "nivel": 5,
+        "next_scene": "3.cao.2"
       }
     ]
   },
@@ -314,17 +381,39 @@
       "[ENGENHEIRO] \"Un vendedor. Qué raro. ¿Cuánto cuestas tú?\"",
       "[ENGENHEIRO] \"Piénsalo en las próximas 72 horas. Voy a estar comprando.\"",
       "---",
-      "Del reflejo negro de los monitores sale una sombra con tu forma, con la guardia arriba."
+      "Del elevador sale el Cobrador de Kronos: abrigo de cuero, lentes oscuros de noche, una pantalla roja en el antebrazo con la cuenta de quien debe."
     ],
     "choices": [
       {
         "id": "A",
-        "label": "Pelear con la Sombra Digital",
-        "next_scene": "4.cao.1",
-        "luta": 7,
+        "label": "Pelear con el Cobrador de Kronos",
+        "next_scene": "3.cao.3a",
+        "luta": 29,
         "da": [
           "dossie"
-        ]
+        ],
+        "nivel": 6
+      }
+    ]
+  },
+  {
+    "id": "3.cao.3a",
+    "title": "Arremate",
+    "luta": "Arremate",
+    "text": [
+      "A la salida del edificio, un muchacho de pants neón te espera recargado en un poste. Matón de un comprador. Quiere el expediente antes de la primera puja.",
+      "[ARREMATE] \"Las subastas son para los que tienen dinero. Yo tengo rodillas.\"",
+      "---",
+      "Ahora su rodilla duele más que la tuya.",
+      "La memoria USB sigue en tu bolsillo. Todo el mercado ya lo sabe."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Ir a la subasta",
+        "luta": 30,
+        "nivel": 7,
+        "next_scene": "4.cao.1"
       }
     ]
   },

@@ -97,7 +97,8 @@
         ],
         "da": [
           "radio_pilha"
-        ]
+        ],
+        "nivel": 1
       }
     ]
   },
@@ -159,10 +160,31 @@
       {
         "id": "A",
         "label": "Trocar a fita pela válvula",
-        "next_scene": "3.est.1",
+        "next_scene": "2.est.3v",
         "flags_set": [
           "EST_FITA_GASTA"
         ]
+      }
+    ]
+  },
+  {
+    "id": "2.est.3v",
+    "title": "Válvula Fria",
+    "luta": "Válvula Fria",
+    "text": [
+      "A sucateira que vendeu a válvula volta antes de você chegar na torre: óculos de solda, macacão branco de geada, antena comprida na mão feito cajado.",
+      "[VÁLVULA] \"Pensei melhor. A fita vale mais que a válvula. Ou você me dá as duas, ou eu levo as duas.\"",
+      "---",
+      "Agora ela está sentada na calçada, com a antena torta no colo e o macacão soltando faísca fria.",
+      "[VÁLVULA] \"Tá. Negócio fechado é negócio fechado.\""
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Subir a torre no dia 12",
+        "luta": 31,
+        "nivel": 2,
+        "next_scene": "3.est.1"
       }
     ]
   },
@@ -182,7 +204,7 @@
       {
         "id": "A",
         "label": "Subir a torre no dia 12",
-        "next_scene": "3.est.1"
+        "next_scene": "2.est.3v"
       }
     ]
   },
@@ -221,7 +243,7 @@
       {
         "id": "A",
         "label": "Separar as vozes da ronda",
-        "next_scene": "3.est.3",
+        "next_scene": "3.est.2r",
         "jogo": {
           "tipo": "separar",
           "id": "ronda"
@@ -241,10 +263,31 @@
       {
         "id": "A",
         "label": "Chegar no fundo",
-        "next_scene": "3.est.3",
+        "next_scene": "3.est.2r",
         "flags_set": [
           "EST_OUVIDA"
         ]
+      }
+    ]
+  },
+  {
+    "id": "3.est.2r",
+    "title": "Rádio Três",
+    "luta": "Rádio Três",
+    "text": [
+      "Uma das vozes da ronda para de falar no rádio. Você conhece essa voz: Rádio Três. E ela está bem atrás de você.",
+      "[RÁDIO TRÊS] \"Central, achei o rato. Câmbio.\"",
+      "---",
+      "Agora ele está encostado numa pilha de caixa, com o colete amassado e o microfone pendurado.",
+      "Você desliga o rádio dele. A central não ouve mais nada do Rádio Três."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Chegar no fundo",
+        "luta": 32,
+        "nivel": 4,
+        "next_scene": "3.est.3"
       }
     ]
   },
@@ -256,14 +299,36 @@
       "[ENGENHEIRO] \"Quem escuta o que não devia. A Voz te ensinou bem. Eu ensinei ela também, antes de apagar.\"",
       "[ENGENHEIRO] \"72 horas. Depois eu desligo a torre, a Voz e você.\"",
       "---",
-      "O chiado do console vira uma forma. Uma sombra com o seu formato, de guarda levantada."
+      "O chiado do console vira uma forma: uma voz de teste ganhando corpo, feita de onda e de estática, com uma linha de som no lugar do rosto."
     ],
     "choices": [
       {
         "id": "A",
-        "label": "Lutar com a Sombra Digital",
-        "next_scene": "4.est.1",
-        "luta": 7
+        "label": "Lutar com a Portadora",
+        "next_scene": "3.est.3c",
+        "luta": 33,
+        "nivel": 5
+      }
+    ]
+  },
+  {
+    "id": "3.est.3c",
+    "title": "Corta-Sinal",
+    "luta": "Corta-Sinal",
+    "text": [
+      "Na volta pra torre, o rádio de pilha chia num tom que você nunca ouviu. Na base da torre, um homem de máscara de gás e mochila de antenas girando segura um alicate de cortar cabo.",
+      "[CORTA-SINAL] \"Ordem do Engenheiro. A torre sai do ar hoje.\"",
+      "---",
+      "Agora o alicate está no chão e as antenas da mochila dele pararam de girar.",
+      "Lá em cima, a Voz volta a falar. A torre continua no ar."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Subir a torre",
+        "luta": 34,
+        "nivel": 7,
+        "next_scene": "4.est.1"
       }
     ]
   },

@@ -12,7 +12,7 @@ const CHAVE = 'ldi-como-jogar'
 export const PASSOS = {
   investigacao: 3, rastro: 3, diferencas: 2, log: 2, descosturar: 3, rede: 2, fuga: 3,
   telhados: 2, golpe: 2, aguentar: 2, rolo: 2, labia: 3, sintonizar: 3, separar: 2,
-  duelo_poder: 2, duelo_barreira: 1, duelo_rajada: 2, duelo_acorde: 1,
+  duelo_poder: 2, duelo_barreira: 1, duelo_rajada: 2, duelo_acorde: 1, duelo_fases: 2,
 }
 
 const ler = () => { try { return JSON.parse(localStorage.getItem(CHAVE)) || {} } catch { return {} } }
