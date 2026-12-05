@@ -226,7 +226,7 @@
 .lp-lutadores > .lp-sprite { position: relative; z-index: 1; }
 .lp-aura {
   position: absolute; bottom: -2%; z-index: 0; pointer-events: none;
-  width: calc(var(--lp-w) * .8); height: auto; aspect-ratio: 360 / 560;
+  width: calc(var(--lp-w) * .8); height: auto; aspect-ratio: 360 / 700; /* esticada pra cima: labareda alta */
   translate: -50% 0; transform-origin: center bottom;
   background: url('./sprites/aura-jogador.webp') center bottom / 100% 100% no-repeat;
   animation: lp-aura-chama .16s steps(2, end) infinite alternate, lp-aura-entra .25s ease-out both;
@@ -258,3 +258,5 @@
   .lp-aura, .lp-retrato[data-aura], .lp-nota.lp-nota--poder::after { animation: none; }
 }
 
+/* o aviso do alto do ringue fica na frente da aura alta */
+.lp-ringue .lp-feedback { position: relative; z-index: 3; }
