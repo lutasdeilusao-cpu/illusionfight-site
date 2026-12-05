@@ -175,7 +175,7 @@ function encerrarBatalha(estado, desfecho) {
   const base = {
     ...estado,
     batalha: null,
-    resultado: { rota: id, desfecho, origem: batalha.origem, premio: venceu ? premioDaRota(estado, id) : {} },
+    resultado: { rota: id, desfecho, origem: batalha.origem, distancia: batalha.distancia, premio: venceu ? premioDaRota(estado, id) : {} },
     tela,
   }
   if (venceu) return { ...creditarRota(base, id), tela }
@@ -187,7 +187,7 @@ function encerrarBatalha(estado, desfecho) {
 }
 
 export function restaurarPercurso(estado) {
-  if (!estado.batalha || estado.batalha.percurso) return estado
+  if (!estado.batalha || estado.batalha.versaoPercurso === 2) return estado
   return { ...estado, batalha: novaBatalha(estado, estado.batalha.rota, estado.batalha) }
 }
 

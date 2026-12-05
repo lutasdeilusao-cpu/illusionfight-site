@@ -1,5 +1,5 @@
 import { arteJack } from './arte'
-import { CONFRONTOS, encontroAtual } from './combate'
+import { CONFRONTOS, TRECHOS, encontroAtual, trechoAtual } from './combate'
 import { ROTAS } from './world'
 import './Batalha.css'
 
@@ -12,45 +12,82 @@ function FichaLuta({ nome, vida, maxima, lado }) {
   )
 }
 
+function coordenada(distancia, trecho) {
+  return 15 + 217 * (distancia - trecho.inicio) / (trecho.fim - trecho.inicio)
+}
+
 export function Batalha({ batalha, velocidade, t, agir }) {
   const { rota, vida, vidaMax, vidaRival, passo, ultimo, distancia } = batalha
   const encontro = encontroAtual(batalha)
+  const trecho = trechoAtual(rota, distancia)
   const lutando = vidaRival != null
   const golpeando = Boolean(ultimo?.dano)
   const distanciaInteira = Math.floor(distancia)
-  const posicaoJack = 10 + distancia * 0.67
-  const posicaoRival = 23 + (encontro?.inicio ?? distancia) * 0.67
-  const rivalVisivel = encontro && (lutando || encontro.inicio - distancia <= 19)
-  const nomeEstado = lutando ? t('emCombate') : t('aCaminho')
+  const jackMundo = coordenada(distancia, trecho)
+  const camera = Math.min(150, Math.max(0, jackMundo - 42))
+  const posicaoJack = jackMundo - camera
+  const rivais = CONFRONTOS[rota]
+  const adversarios = rivais.slice(batalha.etapa, batalha.etapa + 2)
+    .filter(alvo => alvo.inicio >= trecho.inicio && alvo.inicio < trecho.fim)
+    .map(alvo => {
+      const rivalMundo = coordenada(alvo.inicio, trecho)
+      const aprox = Math.min(19, (rivalMundo - jackMundo) * .32)
+      return {
+        ...alvo,
+        x: Math.max(posicaoJack + 11, rivalMundo - camera - aprox),
+        animacao: alvo !== encontro || !lutando ? 'passo' : ultimo?.recebeu ? 'golpe' : 'parado',
+      }
+    })
+    .filter(alvo => alvo.x <= 107)
+  if (ultimo?.derrotado) {
+    adversarios.unshift({ ...rivais[batalha.etapa - 1], x: posicaoJack + 11, animacao: 'cair' })
+  }
   const acaoJack = golpeando ? 'golpe' : lutando ? 'guarda' : 'passo'
   return (
-    <section className="jdb-luta" aria-labelledby="jdb-luta-titulo">
+    <section className="jdb-luta jdb-travessia" aria-labelledby="jdb-luta-titulo">
       <header className="jdb-luta-topo">
-        <h2 id="jdb-luta-titulo">{t(rota)}</h2>
+        <h2 id="jdb-luta-titulo">{t(trecho.nome)}</h2>
         <span>{distanciaInteira}%</span>
       </header>
-      <figure className="jdb-luta-palco" style={{ '--jdb-passo-tempo': `${1000 / velocidade}ms` }}>
-        <img className="jdb-luta-cenario" src={arteJack(`luta-${rota}`)} alt=""
-          style={{ objectPosition: `${distancia}% 68%` }} />
+      <figure key={trecho.arte} className="jdb-luta-palco" data-transporte={!!trecho.transporte}
+        style={{ '--jdb-passo-tempo': `${1000 / velocidade}ms` }}>
+        <img className="jdb-luta-cenario" src={arteJack(trecho.arte)} alt=""
+          style={trecho.transporte ? undefined : { left: `${-camera}%` }} />
         <div className="jdb-luta-fichas">
           <FichaLuta nome="Jack" vida={vida} maxima={vidaMax} lado="jack" />
           {lutando && <FichaLuta nome={t(encontro.rival)} vida={vidaRival} maxima={encontro.vida} lado="rival" />}
         </div>
-        <div className="jdb-percurso-jack" style={{ left: `${posicaoJack}%` }}>
-          <div key={golpeando ? passo : acaoJack} className="jdb-percurso-sprite" data-acao={acaoJack}
-            style={{ backgroundImage: `url("${arteJack('jack-percurso')}")` }} />
-        </div>
-        {rivalVisivel && (
-          <img key={encontro.rival} className="jdb-luta-personagem" data-lado="rival"
-            data-atacou={Boolean(ultimo?.recebeu)} style={{ left: `${posicaoRival}%` }}
-            src={arteJack(`luta-${encontro.rival}`)} alt="" />
+        {trecho.transporte ? (
+          <figcaption className="jdb-chegada"><img src={arteJack('nav-viagem')} alt="" />{t('destinoViaduto')}</figcaption>
+        ) : (
+          <>
+            <div className="jdb-percurso-jack" style={{ left: `${posicaoJack}%` }}>
+              <div key={golpeando ? passo : acaoJack} className="jdb-percurso-sprite" data-acao={acaoJack}
+                style={{ backgroundImage: `url("${arteJack('jack-percurso')}")` }} />
+            </div>
+            {adversarios.map(alvo => (
+              <div key={alvo.inicio} className="jdb-percurso-rival" data-rival={alvo.rival}
+                style={{ left: `${alvo.x}%`, '--jdb-escala': alvo.escala }}>
+                <div key={alvo.animacao === 'golpe' ? passo : alvo.animacao}
+                  className="jdb-percurso-rival-sprite" data-acao={alvo.animacao}
+                  style={{ backgroundImage: `url("${arteJack(`rival-${alvo.rival}`)}")` }} />
+              </div>
+            ))}
+            {ultimo?.dano > 0 && <span key={`dano-${passo}`} className="jdb-luta-dano" style={{ left: `${posicaoJack + 12}%` }} aria-hidden="true">−{ultimo.dano}</span>}
+            {ultimo?.recebeu > 0 && <span key={`ferida-${passo}`} className="jdb-luta-dano" style={{ left: `${posicaoJack}%` }} aria-hidden="true">−{ultimo.recebeu}</span>}
+          </>
         )}
-        {ultimo?.dano > 0 && <span key={`dano-${passo}`} className="jdb-luta-dano" style={{ left: `${posicaoJack + 13}%` }} aria-hidden="true">−{ultimo.dano}</span>}
-        {ultimo?.recebeu > 0 && <span key={`ferida-${passo}`} className="jdb-luta-dano" style={{ left: `${posicaoJack}%` }} aria-hidden="true">−{ultimo.recebeu}</span>}
       </figure>
       <div className="jdb-percurso-estado">
         <progress max={100} value={distanciaInteira} aria-label={t('progressoPercurso')} />
-        <span><img src={arteJack(lutando ? 'acao-golpear' : 'nav-viagem')} alt="" />{nomeEstado}</span>
+        <ol className="jdb-travessia-trechos" aria-label={t('trechosPercurso')}>
+          {TRECHOS[rota].map(item => (
+            <li key={item.nome} aria-current={item.nome === trecho.nome ? 'step' : undefined}>
+              <img src={arteJack(item.transporte ? 'nav-viagem' : item.inicio < trecho.inicio ? 'estado-vitoria' : 'nav-atividades')} alt="" />
+              <span>{t(item.nome)}</span>
+            </li>
+          ))}
+        </ol>
       </div>
       <div className="jdb-preview-acoes">
         <button type="button" className="jdb-luta-recuar" onClick={() => agir('tela', batalha.origem)}>
@@ -69,7 +106,7 @@ export function ResultadoBatalha({ resultado, t, agir }) {
   const venceu = desfecho === 'vitoria'
   return (
     <section className="jdb-luta-resultado jdb-preview-painel jdb-preview-conteudo">
-      <img className="jdb-preview-capa-arte" src={arteJack(`luta-${rota}`)} alt="" />
+      <img className="jdb-preview-capa-arte" src={arteJack(trechoAtual(rota, venceu ? 100 : resultado.distancia ?? 0).arte)} alt="" />
       <h2><img src={arteJack(venceu ? 'estado-vitoria' : 'acao-recuar')} alt="" />{t(desfecho)}</h2>
       <p>{t(rota)}</p>
       {Object.keys(premio).length > 0 && (
