@@ -3,12 +3,14 @@ import { useLanguage } from '../../../../context/LanguageContext'
 import { useReader } from '../../../../context/ReaderContext'
 import { alternarMudo, estaMudo, ligarSom, precarregarMusica, pararMusica, somApanhou, somBatida, somBloqueio, somGolpe, somNocaute, somPoder, somSuperSolta, somVoz, tocarMusica } from './som'
 import { ALERTA, CENTRO_ALVO, cargaInimiga, criarNotas, DIAMETRO_NOTA, DUELOS, faseDaNota, limiteAdiantado, limiteAtrasado, MEIA_FAIXA, notaNoTempo, posicaoDaNota, reabrirPista, TOLERANCIA, VIDA } from './pistas'
+import { ELENCO_VEIA } from './campanha'
+import { LISTA_ADMIN } from './ficha'
 import registro from './sprites/arena-registro.webp'
 import academia from './sprites/elenco-arena-academia.webp'
 import beco from './sprites/elenco-arena-beco.webp'
 import ringue from './sprites/elenco-arena-ringue.webp'
 import arenaNull from './sprites/elenco-arena-null.webp'
-import { Cartela, Faiscas, Impacto, Lutadores, Oponente, precarregarImpacto } from './ImpactoPistas'
+import { CHEFE, Cartela, Faiscas, Impacto, Lutadores, Oponente, faseDoChefe, precarregarImpacto } from './ImpactoPistas'
 import somIcone from '../assets/ui/op-efeitos.webp'
 import mudoIcone from '../assets/ui/op-mudo.webp'
 import botao from './sprites/botao-fliperama.webp'
@@ -45,6 +47,7 @@ import { BOTOES_PISTAS, ROTULOS_PISTAS, useGamepadPistas } from './controlePista
 // O rival aguenta ~85% dos golpes do round; acabou a sequência sem nocaute, ganha
 // quem tiver mais vida (em proporção). Vida volta cheia.
 const VITORIAS_ROUND = 2
+const FASES_CHEFE = 3
 const ROUNDS = 3
 const FRACAO_GOLPES_ROUND = 0.85
 const ANUNCIO = { vs: 2400, ko: 1500, titulo: 1300, conta: 600, luta: 700 } // ms de cada parte do cartão
@@ -75,6 +78,7 @@ const MARTELO_JANELA = 0.6
 const ICONES = { soco: icoSoco, chute: icoChute, defesa: icoDefesa }
 
 const ARENAS = { 1: academia, 2: beco, 3: academia, 4: ringue, 5: ringue, 6: ringue, 7: arenaNull, 8: arenaNull, 9: registro }
+const arenaDe = id => ARENAS[id] ?? ARENAS[ELENCO_VEIA[id]?.arena]
 
 const CARGA_MAX = 100
 const MARCOS_PODER = [4, 5, 6]
@@ -148,7 +152,9 @@ export default function PistasLab({
   const campanha = Boolean(ficha)
   const { t, locale } = useLanguage()
   const { setReaderMode } = useReader()
-  const [nivelJogador, setNivelJogador] = useState(() => campanha ? 1 : admin || (import.meta.env.DEV && location.search.includes('livre')) ? DUELOS.length : lerNivel())
+  // admin (e ?livre no dev) testa tudo: os 9 duelos e os rivais de cada Veia
+  const LISTA = admin || (import.meta.env.DEV && typeof location !== 'undefined' && location.search.includes('livre')) ? LISTA_ADMIN : DUELOS
+  const [nivelJogador, setNivelJogador] = useState(() => campanha ? 1 : LISTA !== DUELOS ? LISTA.length : lerNivel())
   const [nivel, setNivel] = useState(nivelJogador - 1)
   const [poder, setPoder] = useState('impulso')
   const [partida, setPartida] = useState(null)
@@ -170,7 +176,7 @@ export default function PistasLab({
   const estado = useRef(null)
   const curso = useRef(null)
   const dimensao = useRef(null)
-  const duelo = ficha ?? DUELOS[nivel]
+  const duelo = ficha ?? LISTA[nivel]
   const barreiraLiberada = campanha ? podeBarreira : nivelJogador >= 2
   const texto = chave => t(`games.ldi.pistas.${chave}`)
   const recordes = (() => { try { return JSON.parse(localStorage.getItem(CHAVE_RECORDES)) || {} } catch { return {} } })()
@@ -247,7 +253,8 @@ export default function PistasLab({
   function vidaRivalDoRound(jogo) {
     const golpes = jogo.notas.filter(n => !n.defesa).length
     const escala = jogo.ficha.vida / (DUELOS[jogo.ficha.etapa]?.vida || jogo.ficha.vida)
-    return Math.max(DANO_BASE * 3, Math.round(golpes * DANO_BASE * FRACAO_GOLPES_ROUND * escala))
+    const fase = faseDoChefe(jogo.ficha.inimigo, jogo.round) // cada fase do NULL aguenta mais
+    return Math.max(DANO_BASE * 3, Math.round(golpes * DANO_BASE * FRACAO_GOLPES_ROUND * escala * (1 + 0.15 * (fase - 1))))
   }
 
   // cartão do round: (VS no 1º | K.O. de quem venceu) → ROUND N → 3, 2, 1 → FIGHT!
@@ -294,7 +301,10 @@ export default function PistasLab({
   function fecharRound(jogo, vencedor) {
     anotarRound(jogo, vencedor)
     jogo.placar[vencedor]++
-    if (jogo.placar[vencedor] >= VITORIAS_ROUND || jogo.round >= jogo.rounds) {
+    // NULL_ENTITY: 3 fases seguidas, tem que vencer as 3; perdeu uma, perdeu a luta
+    if (jogo.ficha.inimigo === CHEFE) {
+      if (vencedor === 'rival' || jogo.round >= FASES_CHEFE) { encerrar(jogo, vencedor === 'rival' ? 'derrota' : 'vitoria'); return }
+    } else if (jogo.placar[vencedor] >= VITORIAS_ROUND || jogo.round >= jogo.rounds) {
       encerrar(jogo, jogo.placar.jogador > jogo.placar.rival ? 'vitoria' : 'derrota')
       return
     }
@@ -317,7 +327,7 @@ export default function PistasLab({
   }
 
   function iniciar(indice = nivel) {
-    const ficha = campanha ? duelo : DUELOS[indice]
+    const ficha = campanha ? duelo : LISTA[indice]
     if (!ficha || (!campanha && indice >= nivelJogador && !(import.meta.env.DEV && window.__lpLivre))) return
     ligarSom()
     const audio = tocarMusica(ficha.musica.url, ficha.musica.velocidade)
@@ -758,7 +768,7 @@ export default function PistasLab({
   )
 
   return (
-    <main className="lp-page" ref={raiz} data-gamepad={gamepad || undefined} style={{ '--lp-arena': `url("${ARENAS[duelo.inimigo]}")` }}>
+    <main className="lp-page" ref={raiz} data-gamepad={gamepad || undefined} style={{ '--lp-arena': `url("${arenaDe(duelo.inimigo)}")` }}>
       {!partida ? (
         <section className="lp-menu">
           <img className="lp-menu__logo" src={logoDoJogo(locale)} alt={t('games.ldi.titulo')} />
@@ -776,7 +786,7 @@ export default function PistasLab({
             <nav className="lp-lista" aria-label={texto('batalhas')}>
               <p className="lp-lista__titulo">{texto('batalhas')}</p>
               <ol>
-                {DUELOS.map((d, i) => {
+                {LISTA.map((d, i) => {
                   const livre = i < nivelJogador || (import.meta.env.DEV && window.__lpLivre)
                   const rec = recordes[`n${i}`]
                   return (
@@ -816,7 +826,7 @@ export default function PistasLab({
                 <Barra texto={adversario} vida={partida.inimigo} total={partida.inimigoMax} inimigo />
                 {partida.rounds > 1 && <Medalhas ganhos={partida.placar.rival} precisa={VITORIAS_ROUND} />}
               </div>
-              <span key={`r${partida.danoRobo}`} className="lp-retrato lp-retrato--rival" data-aura={rajadaAtiva || undefined} data-dano={(partida.tempo >= partida.danoRobo && partida.tempo - partida.danoRobo < 0.4) || undefined} aria-hidden="true"><span><Oponente id={duelo.inimigo} /></span></span>
+              <span key={`r${partida.danoRobo}`} className="lp-retrato lp-retrato--rival" data-aura={rajadaAtiva || undefined} data-dano={(partida.tempo >= partida.danoRobo && partida.tempo - partida.danoRobo < 0.4) || undefined} aria-hidden="true"><span><Oponente id={duelo.inimigo} fase={faseDoChefe(duelo.inimigo, partida.round)} /></span></span>
             </div>
           </div>
           <div className="lp-rajada" data-rajada={rajadaAtiva} hidden={!duelo.rajadas.length}

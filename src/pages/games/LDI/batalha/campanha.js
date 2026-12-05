@@ -25,6 +25,37 @@ const MUSICAS = {
 
 export const TUTORIAL = { id: 9 }
 
+// Rivais próprios de cada Veia (id 10+): nome e cara deles; a música (`faixa`) e a
+// arena vêm emprestadas de um duelo da lista. A dificuldade é do degrau (`nivel`
+// na escolha; `degrau` = o da história, usado no laboratório), nunca do rival: quem vem cedo na Veia é fácil, quem vem tarde é difícil.
+export const ELENCO_VEIA = {
+  10: { faixa: 1, arena: 9, degrau: 1 }, // Faro: Zelador do Cartório
+  11: { faixa: 2, arena: 2, degrau: 2 }, // Faro: Vera
+  12: { faixa: 3, arena: 4, degrau: 4 }, // Faro: Gerente da Arena Leste
+  13: { faixa: 5, arena: 2, degrau: 5 }, // Faro: o Vigia
+  14: { faixa: 7, arena: 7, degrau: 7 }, // Faro: Sentinela do Cofre
+  15: { faixa: 3, arena: 4, degrau: 1 }, // Faro: Navalha
+  16: { faixa: 2, arena: 2, degrau: 1 }, // Fio: Patch
+  17: { faixa: 4, arena: 2, degrau: 2 }, // Fio: Prensa
+  18: { faixa: 6, arena: 7, degrau: 4 }, // Fio: Recuperador
+  19: { faixa: 6, arena: 7, degrau: 5 }, // Fio: Drone de Ronda
+  20: { faixa: 1, arena: 1, degrau: 1 }, // Lona: Pupilo do Mestre
+  21: { faixa: 6, arena: 4, degrau: 3 }, // Lona: Brutamontes da Penha
+  22: { faixa: 3, arena: 1, degrau: 3 }, // Lona: Parceira de Córner
+  23: { faixa: 5, arena: 4, degrau: 6 }, // Lona: Rainha do Mercado
+  24: { faixa: 7, arena: 7, degrau: 7 }, // Lona: ICE da Cabine
+  25: { faixa: 2, arena: 2, degrau: 1 }, // Caô: Palito
+  26: { faixa: 3, arena: 2, degrau: 2 }, // Caô: Agulha
+  27: { faixa: 4, arena: 2, degrau: 4 }, // Caô: Mascate
+  28: { faixa: 4, arena: 4, degrau: 5 }, // Caô: Fiscal da Escada
+  29: { faixa: 5, arena: 4, degrau: 6 }, // Caô: Cobrador de Kronos
+  30: { faixa: 7, arena: 7, degrau: 7 }, // Caô: Arremate
+  31: { faixa: 2, arena: 2, degrau: 2 }, // Estática: Válvula Fria
+  32: { faixa: 4, arena: 4, degrau: 4 }, // Estática: Rádio Três
+  33: { faixa: 5, arena: 7, degrau: 5 }, // Estática: Portadora
+  34: { faixa: 7, arena: 7, degrau: 7 }, // Estática: Corta-Sinal
+}
+
 export const INIMIGOS = Object.entries(MUSICAS).map(([id, musica]) => ({
   id: Number(id),
   musica: { ...musica, velocidade: VELOCIDADE },

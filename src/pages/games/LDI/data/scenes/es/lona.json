@@ -44,7 +44,7 @@
           "tipo": "aguentar",
           "id": "saco"
         },
-        "next_scene": "1.lona.3",
+        "next_scene": "1.lona.2p",
         "next_falha": "1.lona.2b"
       }
     ]
@@ -62,6 +62,28 @@
       {
         "id": "A",
         "label": "Levantarse e intentarlo mañana",
+        "next_scene": "1.lona.2p"
+      }
+    ]
+  },
+  {
+    "id": "1.lona.2p",
+    "title": "El Pupilo",
+    "luta": "Pupilo del Maestro",
+    "text": [
+      "El Maestro chifla, y del vestidor sale un muchacho de camiseta roja desteñida, con guantes más viejos que él.",
+      "[MESTRE] \"Mi pupilo. Pega derecho y no piensa. Igual que tú.\"",
+      "---",
+      "Ahora el pupilo está sentado en la lona, riéndose con la nariz sangrando.",
+      "[PUPILO] \"Aguantas, ¿eh? Nadie aguanta mi directo.\"",
+      "[MESTRE] \"Aguantar, aguanta. Ahora vamos a ver si aprende.\""
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Seguir entrenando",
+        "luta": 20,
+        "nivel": 1,
         "next_scene": "1.lona.3"
       }
     ]
@@ -157,11 +179,12 @@
       {
         "id": "A",
         "label": "Ir a la dirección al mediodía",
-        "luta": 4,
+        "luta": 2,
         "next_scene": "2.lona.1",
         "flags_set": [
           "LONA_REVANCHE"
-        ]
+        ],
+        "nivel": 2
       }
     ]
   },
@@ -235,11 +258,33 @@
       {
         "id": "B",
         "label": "Pagar los noventa",
-        "next_scene": "2.lona.4",
+        "next_scene": "2.lona.2c",
         "custa": 90,
         "flags_set": [
           "LONA_PAGOU"
         ]
+      }
+    ]
+  },
+  {
+    "id": "2.lona.2c",
+    "title": "Compañera de Esquina",
+    "luta": "Compañera de Esquina",
+    "text": [
+      "El cinturón vuelve sin pelea, pero el Maestro no deja que nadie se lleve un cinturón sin prueba.",
+      "Llama a una alumna veterana: pelo decolorado, guantes rojos, protector en la boca.",
+      "[MESTRE] \"Ella va a probar tu guardia. Si el cinturón va a la cintura de alguien que no aguanta un golpe, prefiero que siga empeñado.\"",
+      "---",
+      "Al final del tercer asalto se quita el protector y choca su guante con el tuyo.",
+      "[PARCEIRA] \"Está bien. Llévatelo.\""
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Llevarse el cinturón",
+        "luta": 22,
+        "nivel": 3,
+        "next_scene": "2.lona.4"
       }
     ]
   },
@@ -289,9 +334,9 @@
   {
     "id": "2.lona.3c",
     "title": "La Tercera Pelea",
-    "luta": "GhostPulse",
+    "luta": "Grandulón de la Penha",
     "text": [
-      "La tercera es de verdad. Ring de verdad, rival de verdad, apuesta de verdad.",
+      "La tercera es de verdad. Ring de verdad, apuesta de verdad, y del otro lado el Grandulón de la Penha, calvo, barbón, del tamaño de una puerta.",
       "Sales de la tiza con la mano hinchada y Penha con la bolsa llena.",
       "[PENHA] \"A mano. Llévate el cinturón del viejo. Y dile que la próxima vez cobro intereses.\""
     ],
@@ -300,7 +345,8 @@
         "id": "A",
         "label": "Llevarle el cinturón al Maestro",
         "next_scene": "2.lona.4",
-        "luta": 5
+        "luta": 21,
+        "nivel": 3
       }
     ]
   },
@@ -347,7 +393,8 @@
         "luta": 4,
         "flags_set": [
           "LONA_STORM_AMIGO"
-        ]
+        ],
+        "nivel": 4
       }
     ]
   },
@@ -364,12 +411,30 @@
       {
         "id": "A",
         "label": "Leer a la Reina",
-        "next_scene": "3.lona.1",
+        "next_scene": "2.lona.6r",
         "jogo": {
           "tipo": "golpe",
           "id": "chefe"
-        },
-        "next_falha": "3.lona.1"
+        }
+      }
+    ]
+  },
+  {
+    "id": "2.lona.6r",
+    "title": "La Corona",
+    "luta": "Reina del Mercado",
+    "text": [
+      "Leerla fue solo la primera parte. Baja del cajón con ginga, y todo el Mercado abre rueda.",
+      "Ahora la Reina está sentada en su cajón otra vez, respirando hondo, con el pie vendado lleno de polvo.",
+      "[RAINHA] \"Lees bien. Pegas mejor. Llévate el cinturón a la Arena Este. Diles que te manda la Reina.\""
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Ir a la Arena Este",
+        "luta": 23,
+        "nivel": 6,
+        "next_scene": "3.lona.1"
       }
     ]
   },
@@ -469,14 +534,15 @@
       "[ENGENHEIRO] \"Un luchador. Qué anticuado. Kaeda siempre tuvo gusto por las cosas viejas.\"",
       "[ENGENHEIRO] \"Podría borrarte ahora. Pero hay algo mejor: en 72 horas peleas contra NULL_ENTITY, en vivo, para todo el LDI. Y yo te recolecto frente a tres mil millones de personas.\"",
       "---",
-      "Los monitores se apagan. De su reflejo negro sale una sombra con tu forma, con la guardia arriba."
+      "Los monitores se apagan. De su vidrio negro sale un ICE guardián, escudo de vidrio y una grieta roja donde iría la cara."
     ],
     "choices": [
       {
         "id": "A",
-        "label": "Pelear con la Sombra Digital",
+        "label": "Pelear con el ICE de la Cabina",
         "next_scene": "4.lona.1",
-        "luta": 7
+        "luta": 24,
+        "nivel": 7
       }
     ]
   },
@@ -487,17 +553,18 @@
       "La puerta cede en el segundo setenta. Kaeda arranca el cable con la mitad de la copia.",
       "En los monitores, un hombre de traje mira todo sin prisa.",
       "[ENGENHEIRO] \"72 horas. En vivo. Tú contra NULL_ENTITY. Me encanta el público.\"",
-      "Una sombra con tu forma levanta la guardia."
+      "De la pared de la cabina sale un ICE guardián, escudo de vidrio y una grieta roja donde iría la cara."
     ],
     "choices": [
       {
         "id": "A",
-        "label": "Pelear con la Sombra Digital",
+        "label": "Pelear con el ICE de la Cabina",
         "next_scene": "4.lona.1",
-        "luta": 7,
+        "luta": 24,
         "flags_set": [
           "LONA_METADE"
-        ]
+        ],
+        "nivel": 7
       }
     ]
   },

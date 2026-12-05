@@ -334,6 +334,106 @@
           "9": {
             "nome": "Bot de Treino",
             "desc": "O tutorial: lento, golpe por golpe."
+          },
+          "10": {
+            "nome": "Zelador do Cartório",
+            "desc": "Guarda a gaveta das 03:47 e bate com o molho de chaves."
+          },
+          "11": {
+            "nome": "Vera",
+            "desc": "Rápida e sem aviso: some entre um golpe e outro."
+          },
+          "12": {
+            "nome": "Gerente da Arena Leste",
+            "desc": "Soco inglês e propina: bate pesado e não chama testemunha."
+          },
+          "13": {
+            "nome": "O Vigia",
+            "desc": "Olha tudo antes de bater. As câmeras dele avisam o próximo golpe."
+          },
+          "14": {
+            "nome": "Sentinela do Cofre",
+            "desc": "Drone de guarda: varre a pista com choque em sequência."
+          },
+          "15": {
+            "nome": "Navalha",
+            "desc": "Chute alto e sem piedade: a dona do ringue das rankeds."
+          },
+          "16": {
+            "nome": "Patch",
+            "desc": "Vende exploit e luta sujo: finta e some."
+          },
+          "17": {
+            "nome": "Prensa",
+            "desc": "Lenta e pesada: cada pancada é uma chapa de ferro."
+          },
+          "18": {
+            "nome": "Recuperador",
+            "desc": "ICE de aluguel: defende em sequência e puxa no gancho."
+          },
+          "19": {
+            "nome": "Drone de Ronda",
+            "desc": "Quatro patas e holofote: ataca dos dois lados."
+          },
+          "20": {
+            "nome": "Pupilo do Mestre",
+            "desc": "Afobado e honesto: bate reto e deixa a guarda aberta."
+          },
+          "21": {
+            "nome": "Brutamontes da Penha",
+            "desc": "Uma parede de carne: defende muito e bate com tudo."
+          },
+          "22": {
+            "nome": "Parceira de Córner",
+            "desc": "Veterana: testa a sua guarda com gancho de esquerda."
+          },
+          "23": {
+            "nome": "Rainha do Mercado",
+            "desc": "Ginga e chute girado: muda o ritmo sem avisar."
+          },
+          "24": {
+            "nome": "ICE da Cabine",
+            "desc": "Escudo de vidro: defesa encadeada e rajada forte."
+          },
+          "25": {
+            "nome": "Palito",
+            "desc": "Braço comprido: o jab chega antes de você."
+          },
+          "26": {
+            "nome": "Agulha",
+            "desc": "Joga disco de vinil e chuta fora da batida."
+          },
+          "27": {
+            "nome": "Mascate",
+            "desc": "Briga com o que tiver na mochila: finta e pausa."
+          },
+          "28": {
+            "nome": "Fiscal da Escada",
+            "desc": "Cassetete e rádio: defende muito e chama reforço."
+          },
+          "29": {
+            "nome": "Cobrador de Kronos",
+            "desc": "Cobra no tapa: acordes duplos e rajadas próximas."
+          },
+          "30": {
+            "nome": "Arremate",
+            "desc": "Joelhada voadora: rápido e sem pausa."
+          },
+          "31": {
+            "nome": "Válvula Fria",
+            "desc": "Sucateira de rádio: bate em pares com a antena."
+          },
+          "32": {
+            "nome": "Rádio Três",
+            "desc": "Fala pelo rádio antes de bater: defesas intercaladas."
+          },
+          "33": {
+            "nome": "Portadora",
+            "desc": "Uma voz de teste com corpo: ataca em pulsos regulares."
+          },
+          "34": {
+            "nome": "Corta-Sinal",
+            "desc": "Operador da Coleta: pausas curtas e rajadas próximas."
           }
         },
         "ritmo": {
@@ -1607,6 +1707,11 @@
         "duelo_acorde": {
           "titulo": "Notas juntas",
           "p1": "Quando duas (ou três) notas chegam juntas, aperte as teclas delas ao mesmo tempo. Tecla a mais, fora disso, tira um pouco de vida."
+        },
+        "duelo_fases": {
+          "titulo": "O chefe tem 3 fases",
+          "p1": "O NULL_ENTITY luta em 3 fases, uma por round. A cada fase ele cresce, fica mais monstruoso e aguenta mais.",
+          "p2": "Aqui não tem melhor de 3: você precisa vencer as 3 fases seguidas. Perdeu uma, perdeu a luta."
         }
       }
     }

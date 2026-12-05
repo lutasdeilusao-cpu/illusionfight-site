@@ -21,5 +21,16 @@ export const CORES = {
   CELESTE: '#f0a3ff',
   PORTEIRO: '#b0b8c4',
   VOZ: '#7ff0c8',
+  ZELADOR: '#c8b48a',
+  GERENTE: '#d0455b',
+  VIGIA: '#5fd6e8',
+  PUPILO: '#ff6b4a',
+  PARCEIRA: '#ff4d6d',
+  AGULHA: '#a98bff',
+  FISCAL: '#4f7cff',
+  ARREMATE: '#39ff9e',
+  'VÁLVULA': '#bfe9ff',
+  'RÁDIO TRÊS': '#7dff6b',
+  'CORTA-SINAL': '#ff3dbb',
 }
 export const corDe = chave => CORES[chave] || '#9fb3c8'

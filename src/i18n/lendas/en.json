@@ -334,6 +334,106 @@
           "9": {
             "nome": "Training Bot",
             "desc": "The tutorial: slow, one hit at a time."
+          },
+          "10": {
+            "nome": "Registry Caretaker",
+            "desc": "Guards the 03:47 drawer and swings a ring of keys."
+          },
+          "11": {
+            "nome": "Vera",
+            "desc": "Fast and unannounced: gone between one hit and the next."
+          },
+          "12": {
+            "nome": "East Arena Manager",
+            "desc": "Brass knuckles and bribes: hits heavy and calls no witnesses."
+          },
+          "13": {
+            "nome": "The Watcher",
+            "desc": "Sees everything before striking. His cameras call the next hit."
+          },
+          "14": {
+            "nome": "Vault Sentinel",
+            "desc": "Guard drone: sweeps the lanes with chained shocks."
+          },
+          "15": {
+            "nome": "Navalha",
+            "desc": "High kicks, no mercy: she owns the ranked ring."
+          },
+          "16": {
+            "nome": "Patch",
+            "desc": "Sells exploits and fights dirty: feints and vanishes."
+          },
+          "17": {
+            "nome": "The Press",
+            "desc": "Slow and heavy: every hit is a steel plate."
+          },
+          "18": {
+            "nome": "Repossessor",
+            "desc": "Rented ICE: chains guards and pulls with its hook."
+          },
+          "19": {
+            "nome": "Patrol Drone",
+            "desc": "Four legs and a spotlight: strikes from both sides."
+          },
+          "20": {
+            "nome": "The Master's Pupil",
+            "desc": "Eager and honest: hits straight and leaves the guard open."
+          },
+          "21": {
+            "nome": "Penha's Bruiser",
+            "desc": "A wall of meat: guards a lot and hits with everything."
+          },
+          "22": {
+            "nome": "The Corner Partner",
+            "desc": "Veteran: tests your guard with a left hook."
+          },
+          "23": {
+            "nome": "The Market Queen",
+            "desc": "Ginga and spinning kicks: changes rhythm without warning."
+          },
+          "24": {
+            "nome": "The Booth ICE",
+            "desc": "Glass shield: chained guards and a heavy barrage."
+          },
+          "25": {
+            "nome": "Palito",
+            "desc": "Long arms: the jab lands before you do."
+          },
+          "26": {
+            "nome": "Agulha",
+            "desc": "Throws vinyl records and kicks off the beat."
+          },
+          "27": {
+            "nome": "Mascate",
+            "desc": "Fights with whatever is in his backpack: feints and pauses."
+          },
+          "28": {
+            "nome": "The Stair Inspector",
+            "desc": "Baton and radio: guards a lot and calls backup."
+          },
+          "29": {
+            "nome": "Kronos' Debt Collector",
+            "desc": "Collects by the backhand: double chords and close barrages."
+          },
+          "30": {
+            "nome": "Arremate",
+            "desc": "Flying knee: fast and relentless."
+          },
+          "31": {
+            "nome": "Cold Valve",
+            "desc": "Radio junk dealer: hits in pairs with her antenna."
+          },
+          "32": {
+            "nome": "Radio Three",
+            "desc": "Talks over the radio before striking: alternating guards."
+          },
+          "33": {
+            "nome": "The Carrier",
+            "desc": "A test voice with a body: strikes in steady pulses."
+          },
+          "34": {
+            "nome": "The Signal Cutter",
+            "desc": "Collection operator: short pauses and close barrages."
           }
         },
         "ritmo": {
@@ -1607,6 +1707,11 @@
         "duelo_acorde": {
           "titulo": "Notes together",
           "p1": "When two (or three) notes arrive together, press their keys at the same time. Any extra key outside that costs a little health."
+        },
+        "duelo_fases": {
+          "titulo": "The boss has 3 phases",
+          "p1": "NULL_ENTITY fights in 3 phases, one per round. Each phase he grows bigger, more monstrous, and tougher.",
+          "p2": "No best of 3 here: you have to win all 3 phases in a row. Lose one, lose the fight."
         }
       }
     }

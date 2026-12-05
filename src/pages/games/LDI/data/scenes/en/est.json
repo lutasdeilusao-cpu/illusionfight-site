@@ -97,7 +97,8 @@
         ],
         "da": [
           "radio_pilha"
-        ]
+        ],
+        "nivel": 1
       }
     ]
   },
@@ -159,10 +160,31 @@
       {
         "id": "A",
         "label": "Trade the tape for the tube",
-        "next_scene": "3.est.1",
+        "next_scene": "2.est.3v",
         "flags_set": [
           "EST_FITA_GASTA"
         ]
+      }
+    ]
+  },
+  {
+    "id": "2.est.3v",
+    "title": "Cold Valve",
+    "luta": "Cold Valve",
+    "text": [
+      "The junk dealer who sold you the valve comes back before you reach the tower: welding goggles, a frost-white jumpsuit, a long antenna in her hand like a staff.",
+      "[VÁLVULA] \"I thought it over. The tape is worth more than the valve. Either you give me both, or I take both.\"",
+      "---",
+      "Now she's sitting on the curb, the bent antenna in her lap, her jumpsuit spitting cold sparks.",
+      "[VÁLVULA] \"Fine. A deal's a deal.\""
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Subir a torre no dia 12",
+        "luta": 31,
+        "nivel": 2,
+        "next_scene": "3.est.1"
       }
     ]
   },
@@ -182,7 +204,7 @@
       {
         "id": "A",
         "label": "Climb the tower on the 12th",
-        "next_scene": "3.est.1"
+        "next_scene": "2.est.3v"
       }
     ]
   },
@@ -221,7 +243,7 @@
       {
         "id": "A",
         "label": "Separate the patrol's voices",
-        "next_scene": "3.est.3",
+        "next_scene": "3.est.2r",
         "jogo": {
           "tipo": "separar",
           "id": "ronda"
@@ -241,10 +263,31 @@
       {
         "id": "A",
         "label": "Reach the back",
-        "next_scene": "3.est.3",
+        "next_scene": "3.est.2r",
         "flags_set": [
           "EST_OUVIDA"
         ]
+      }
+    ]
+  },
+  {
+    "id": "3.est.2r",
+    "title": "Radio Three",
+    "luta": "Radio Three",
+    "text": [
+      "One of the patrol voices goes quiet on the radio. You know that voice: Radio Three. And it's right behind you.",
+      "[RÁDIO TRÊS] \"Central, found the rat. Over.\"",
+      "---",
+      "Now he's slumped against a stack of crates, vest dented, mic dangling.",
+      "You switch off his radio. Central hears nothing more from Radio Three."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Reach the back",
+        "luta": 32,
+        "nivel": 4,
+        "next_scene": "3.est.3"
       }
     ]
   },
@@ -256,14 +299,36 @@
       "[ENGENHEIRO] \"Someone who hears what they shouldn't. The Voice taught you well. I taught her too, before I erased her.\"",
       "[ENGENHEIRO] \"72 hours. Then I switch off the tower, the Voice and you.\"",
       "---",
-      "The console's static takes a shape. A shadow shaped like you, guard up."
+      "The console's hiss becomes a shape: a test voice taking on a body, made of waves and static, a sound line where its face should be."
     ],
     "choices": [
       {
         "id": "A",
-        "label": "Fight the Digital Shadow",
-        "next_scene": "4.est.1",
-        "luta": 7
+        "label": "Fight the Carrier",
+        "next_scene": "3.est.3c",
+        "luta": 33,
+        "nivel": 5
+      }
+    ]
+  },
+  {
+    "id": "3.est.3c",
+    "title": "The Signal Cutter",
+    "luta": "The Signal Cutter",
+    "text": [
+      "On the way back to the tower, the pocket radio hisses in a tone you've never heard. At the base of the tower, a man in a gas mask, a backpack of spinning antennas, holds a pair of cable cutters.",
+      "[CORTA-SINAL] \"Engineer's orders. The tower goes off the air tonight.\"",
+      "---",
+      "Now the cutters are on the ground and the antennas on his backpack have stopped spinning.",
+      "Up top, the Voice starts talking again. The tower stays on the air."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Climb the tower",
+        "luta": 34,
+        "nivel": 7,
+        "next_scene": "4.est.1"
       }
     ]
   },

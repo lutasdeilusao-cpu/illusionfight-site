@@ -243,22 +243,21 @@
       {
         "id": "C",
         "label": "Ler os logs do cubo 47 a noite inteira",
-        "next_scene": "1.faro.5",
+        "next_scene": "1.faro.4z",
         "flags_set": [
           "FARO_LEU_LOGS"
         ],
         "jogo": {
           "tipo": "log",
           "id": "cubo47"
-        },
-        "next_falha": "1.faro.5"
+        }
       }
     ]
   },
   {
     "id": "1.faro.5a",
     "title": "Ranked Kill",
-    "luta": "GhostPulse",
+    "luta": "Navalha",
     "text": [
       "Você sai do ringue de pé, e é isso que importa.",
       "No LDI, ranked kill é certidão de nascimento: agora a sua conta existe.",
@@ -270,7 +269,7 @@
       {
         "id": "A",
         "label": "Vasculhar o vestiário antes de sair",
-        "luta": 5,
+        "luta": 15,
         "jogo": {
           "tipo": "investigacao",
           "id": "vestiario"
@@ -279,6 +278,32 @@
         "next_falha": "1.faro.5",
         "flags_set": [
           "FARO_RANKED"
+        ],
+        "nivel": 1
+      }
+    ]
+  },
+  {
+    "id": "1.faro.4z",
+    "title": "O Zelador",
+    "luta": "Zelador do Cartório",
+    "text": [
+      "O velho cai sentado em cima de uma pilha de gaveta, com o molho de chaves enrolado no braço.",
+      "[ZELADOR] \"Trinta anos aqui dentro. Ninguém nunca leu essas gavetas. Por que você tinha que ler?\"",
+      "---",
+      "Ele não estava protegendo o Cartório. Estava protegendo uma linha só: a das 03:47.",
+      "Alguém paga o Zelador pra apagar o que entra naquele horário. Pagava. Agora a linha está na sua tela, e ele sabe que não dá pra desler.",
+      "*Quem guarda segredo dos outros sempre deixa a chave por perto.*"
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Voltar pro terminal com a linha das 03:47",
+        "luta": 10,
+        "nivel": 1,
+        "next_scene": "1.faro.5",
+        "flags_set": [
+          "FARO_ZELADOR"
         ]
       }
     ]
@@ -398,17 +423,16 @@
       {
         "id": "A",
         "label": "Ler o registro da porta antes de ir atrás dela",
-        "next_scene": "2.faro.3",
+        "next_scene": "2.faro.2v",
         "jogo": {
           "tipo": "log",
           "id": "abrigo"
-        },
-        "next_falha": "2.faro.3"
+        }
       },
       {
         "id": "B",
         "label": "Ir atrás da Vera agora",
-        "next_scene": "2.faro.3"
+        "next_scene": "2.faro.2v"
       }
     ]
   },
@@ -425,7 +449,7 @@
       {
         "id": "A",
         "label": "Ir atrás da Vera",
-        "next_scene": "2.faro.3",
+        "next_scene": "2.faro.2v",
         "flags_set": [
           "FARO_VERA"
         ]
@@ -433,10 +457,31 @@
     ]
   },
   {
+    "id": "2.faro.2v",
+    "title": "Feira",
+    "luta": "Vera",
+    "text": [
+      "Ela te viu chegando de longe. Largou a barraca e veio pra cima antes de você abrir a boca.",
+      "Agora a Vera está no chão de cimento da feira, com o sobretudo bege sujo de graxa e a respiração curta.",
+      "[VERA] \"Tá bom. Tá bom. Você bate como alguém que a Kaeda escolheria.\"",
+      "---",
+      "Ela levanta sozinha, sem aceitar mão. Volta pra trás do balcão como se fosse dona do mundo ainda."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Pôr o chaveiro dela no balcão",
+        "luta": 11,
+        "nivel": 2,
+        "next_scene": "2.faro.3"
+      }
+    ]
+  },
+  {
     "id": "2.faro.3",
     "title": "Sobretudo",
     "text": [
-      "A Vera está na feira, numa barraca de capa de celular que vende tudo menos capa de celular. Sobretudo bege, rasgado na barra. Batom do mesmo tom da xícara.",
+      "A barraca da Vera vende capa de celular e tudo menos capa de celular. Sobretudo bege, rasgado na barra. Batom do mesmo tom da xícara.",
       "{flag:FARO_LEU_PORTA} O registro da porta te deu a hora exata: 03:47. A mesma hora torta do cubo 47. Quem mexe nas duas portas é a mesma mão.",
       "[VERA] \"Kaeda mandou o cachorro novo?\"",
       "Você não responde. Só põe o chaveiro dela em cima do balcão. E espera.",
@@ -528,17 +573,16 @@
       {
         "id": "A",
         "label": "Ler o log das lutas da Arena Leste",
-        "next_scene": "3.faro.3",
+        "next_scene": "3.faro.2g",
         "jogo": {
           "tipo": "log",
           "id": "leste"
-        },
-        "next_falha": "3.faro.3"
+        }
       },
       {
         "id": "B",
         "label": "Ir direto pro Depósito da Coleta",
-        "next_scene": "3.faro.3"
+        "next_scene": "3.faro.2g"
       }
     ],
     "ensina": [
@@ -557,6 +601,32 @@
       {
         "id": "A",
         "label": "Ir pro Depósito da Coleta",
+        "next_scene": "3.faro.2g",
+        "flags_set": [
+          "FARO_DEPOSITO"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "3.faro.2g",
+    "title": "Soco Inglês",
+    "luta": "Gerente da Arena Leste",
+    "text": [
+      "O gerente da arena estava esperando no fim do corredor. Terno vinho, gravata frouxa, soco inglês em cada mão. Não gritou por segurança. Gente que recebe propina não chama testemunha.",
+      "Agora ele está encostado na parede, catando as notas que voaram do bolso.",
+      "[GERENTE] \"Você não sabe pra quem eu trabalho.\"",
+      "Você sabe. Por isso veio.",
+      "---",
+      "O pager cai do cinto dele e pisca no chão: um endereço na beira do mapa. O Depósito da Coleta.",
+      "Você pega o pager. Ele não tenta impedir."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Ir pro Depósito da Coleta",
+        "luta": 12,
+        "nivel": 4,
         "next_scene": "3.faro.3",
         "flags_set": [
           "FARO_DEPOSITO"
@@ -579,13 +649,39 @@
     "choices": [
       {
         "id": "A",
+        "label": "Entrar no corredor de servidores",
+        "next_scene": "3.faro.3v"
+      }
+    ]
+  },
+  {
+    "id": "3.faro.3v",
+    "title": "O Vigia",
+    "luta": "O Vigia",
+    "text": [
+      "Entre duas pilhas de caixas, uma figura de sobretudo cinza estava parada. Máscara lisa, uma linha de luz no lugar do olho.",
+      "O Vigia. O mesmo que olhou pro seu crachá tempo demais na Arena Leste. O mesmo que pagou a Vera.",
+      "---",
+      "Agora ele está de joelhos, e as câmeras pequenas que flutuavam em volta dele caíram no chão feito mosca morta.",
+      "[VIGIA] \"Eu só olho. Eu nunca fui quem decide.\"",
+      "Ele aponta pro fundo do galpão com a cabeça. Lá, o corredor de servidores zune.",
+      "[VIGIA] \"O cofre. Quem decide guarda tudo lá.\""
+    ],
+    "choices": [
+      {
+        "id": "A",
         "label": "Investigar o depósito até o cofre",
-        "next_scene": "3.faro.4",
+        "luta": 13,
+        "nivel": 5,
         "jogo": {
           "tipo": "investigacao",
           "id": "deposito"
         },
-        "next_falha": "3.faro.4b"
+        "next_scene": "3.faro.4",
+        "next_falha": "3.faro.4b",
+        "flags_set": [
+          "FARO_VIGIA"
+        ]
       }
     ]
   },
@@ -601,14 +697,15 @@
       "Uma luz acende no fim do corredor. Um holograma de terno, sem pressa.",
       "[ENGENHEIRO] \"O detetive. A Kaeda sempre teve bom gosto pra gente teimosa.\"",
       "[ENGENHEIRO] \"Você tem 72 horas antes de eu apagar este depósito, o abrigo e todo mundo que você conhece. Use bem.\"",
-      "O holograma some. No lugar dele, uma sombra com o seu formato levanta a guarda."
+      "O holograma some. No lugar dele, do teto, desce um drone de guarda com um olho vermelho e dois braços de choque."
     ],
     "choices": [
       {
         "id": "A",
-        "label": "Lutar com a Sombra Digital",
+        "label": "Enfrentar a Sentinela do Cofre",
         "next_scene": "4.faro.1",
-        "luta": 7
+        "luta": 14,
+        "nivel": 7
       }
     ]
   },
@@ -619,14 +716,15 @@
       "O holofote te pega no meio do galpão. Alarme. Drone de segurança.",
       "Você corre pro corredor de servidores com o que conseguiu agarrar, e lá no fundo um holograma de terno te espera.",
       "[ENGENHEIRO] \"72 horas, detetive. Depois eu apago tudo.\"",
-      "Uma sombra com o seu formato levanta a guarda."
+      "Do teto, desce um drone de guarda com um olho vermelho e dois braços de choque."
     ],
     "choices": [
       {
         "id": "A",
-        "label": "Lutar com a Sombra Digital",
+        "label": "Enfrentar a Sentinela do Cofre",
         "next_scene": "4.faro.1",
-        "luta": 7
+        "luta": 14,
+        "nivel": 7
       }
     ]
   },
@@ -635,7 +733,7 @@
     "title": "Setenta e Duas Horas",
     "capitulo": "Faro · O Dossiê",
     "text": [
-      "Você volta pro abrigo com a Sombra ainda doendo nos braços.",
+      "Você volta pro abrigo com o choque da Sentinela ainda formigando nos braços.",
       "Kaeda já limpou a parede da sala inteira. Cortiça do chão ao teto. Um carretel de fio vermelho em cima da mesa.",
       "[KAEDA] \"Tudo que você achou desde o cubo 47. Prega aí. Liga.\"",
       "[KAEDA] \"Se o mural fechar, a gente leva pra imprensa do MDR e ele cai. Se não fechar, a gente só tem uma briga.\"",

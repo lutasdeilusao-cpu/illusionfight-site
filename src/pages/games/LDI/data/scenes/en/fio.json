@@ -182,10 +182,11 @@
   {
     "id": "1.fio.6",
     "title": "Off the List",
-    "luta": "GhostPulse",
+    "luta": "Patch",
     "text": [
       "You leave the building with the list in your head and a ranked kill ahead of you, because it's the only way off it.",
       "In the LDI, winning in the arena is what separates an account from a drawer.",
+      "The one who agreed to be your opponent was Patch. For a price, of course. With Patch there's always a price.",
       "---",
       "{flag:FIO_DEVE_PATCH} On the way, a message from Patch: \"Remember me when you're on top. I'll remember you.\"",
       "And another message, no sender, blinking in the corner of your sight:",
@@ -195,11 +196,12 @@
       {
         "id": "A",
         "label": "Go to the address at noon",
-        "luta": 5,
+        "luta": 16,
         "next_scene": "2.fio.1",
         "flags_set": [
           "FIO_RANKED"
-        ]
+        ],
+        "nivel": 1
       }
     ]
   },
@@ -269,7 +271,7 @@
       {
         "id": "A",
         "label": "Go down to the chest, under the press",
-        "next_scene": "2.fio.3",
+        "next_scene": "2.fio.2p",
         "jogo": {
           "tipo": "descosturar",
           "id": "ferro"
@@ -290,10 +292,31 @@
       {
         "id": "A",
         "label": "Put the two halves together",
-        "next_scene": "2.fio.3",
+        "next_scene": "2.fio.2p",
         "flags_set": [
           "FIO_ARRANHADO"
         ]
+      }
+    ]
+  },
+  {
+    "id": "2.fio.2p",
+    "title": "The Press Wakes Up",
+    "luta": "Prensa",
+    "text": [
+      "The press didn't like losing what it guarded. It came off its base with a twenty-year creak and chased you down the scrap corridor, slamming both plates.",
+      "Now it stands still, venting steam from its joints, one bent plate hanging loose.",
+      "[SEU BYTE] \"Told you she was the jealous type.\"",
+      "---",
+      "He pats the steel twice, like calming an old dog. The other half of the exploit is in your pocket."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Put the two halves together",
+        "luta": 17,
+        "nivel": 2,
+        "next_scene": "2.fio.3"
       }
     ]
   },
@@ -315,7 +338,7 @@
       {
         "id": "A",
         "label": "Get into the Mascate's warehouse unseen",
-        "next_scene": "3.fio.1",
+        "next_scene": "2.fio.3r",
         "jogo": {
           "tipo": "fuga",
           "id": "mascate"
@@ -325,7 +348,7 @@
       {
         "id": "B",
         "label": "Pay the sixty",
-        "next_scene": "3.fio.1",
+        "next_scene": "2.fio.3r",
         "custa": 60,
         "flags_set": [
           "FIO_PAGOU_MASCATE"
@@ -349,10 +372,32 @@
       {
         "id": "A",
         "label": "Take the backup to Seu Byte",
-        "next_scene": "3.fio.1",
+        "next_scene": "2.fio.3r",
         "flags_set": [
           "FIO_DEVE_MASCATE"
         ]
+      }
+    ]
+  },
+  {
+    "id": "2.fio.3r",
+    "title": "The Repossessor",
+    "luta": "Repossessor",
+    "text": [
+      "Halfway to the junkyard, the air goes white. A rented ICE, taller than the Mascate's, a hook on its wrist and one order only: seize the backup.",
+      "Somebody reprogrammed it for this. Somebody who doesn't want Seu Byte whole again.",
+      "---",
+      "Now the ICE is dark on the ground, its hook tangled in its own cable.",
+      "The backup is still against your chest, warm.",
+      "*If they sent someone for it, it's worth more than sixty.*"
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Take the backup to Seu Byte",
+        "luta": 18,
+        "nivel": 4,
+        "next_scene": "3.fio.1"
       }
     ]
   },
@@ -396,7 +441,7 @@
       {
         "id": "A",
         "label": "Unstitch the floor",
-        "next_scene": "3.fio.3",
+        "next_scene": "3.fio.2d",
         "jogo": {
           "tipo": "descosturar",
           "id": "yohu"
@@ -417,10 +462,31 @@
       {
         "id": "A",
         "label": "Go into the vault anyway",
-        "next_scene": "3.fio.3",
+        "next_scene": "3.fio.2d",
         "flags_set": [
           "FIO_VISTO"
         ]
+      }
+    ]
+  },
+  {
+    "id": "3.fio.2d",
+    "title": "Patrol",
+    "luta": "Patrol Drone",
+    "text": [
+      "Before the rings there's a service corridor, and in the service corridor there's the patrol drone. Four legs, spotlight head, stun claw.",
+      "It found you by your heat. No stitch hides heat.",
+      "---",
+      "Now it's lying on its side, four legs kicking at the air like a flipped cockroach.",
+      "You rip off the antenna before it calls anyone."
+    ],
+    "choices": [
+      {
+        "id": "A",
+        "label": "Head for the vault rings",
+        "luta": 19,
+        "nivel": 5,
+        "next_scene": "3.fio.3"
       }
     ]
   },
@@ -463,7 +529,8 @@
         "id": "A",
         "label": "Fight the Digital Shadow",
         "next_scene": "4.fio.1",
-        "luta": 7
+        "luta": 7,
+        "nivel": 7
       }
     ]
   },
@@ -484,7 +551,8 @@
         "luta": 7,
         "flags_set": [
           "FIO_VISTO"
-        ]
+        ],
+        "nivel": 7
       }
     ]
   },
@@ -516,7 +584,8 @@
         "flags_set": [
           "FIO_ENTROU"
         ],
-        "final_bom": true
+        "final_bom": true,
+        "luta": 8
       },
       {
         "id": "B",

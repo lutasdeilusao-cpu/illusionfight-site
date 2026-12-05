@@ -22,9 +22,40 @@ import ghost from './sprites/elenco-ghost.webp'
 import iron from './sprites/elenco-iron.webp'
 import sombra from './sprites/elenco-sombra.webp'
 import chefe from './sprites/elenco-null.webp'
+import zelador from './sprites/elenco-zelador.webp'
+import vera from './sprites/elenco-vera.webp'
+import gerente from './sprites/elenco-gerente.webp'
+import vigia from './sprites/elenco-vigia.webp'
+import sentinela from './sprites/elenco-sentinela.webp'
+import navalha from './sprites/elenco-navalha.webp'
+import r16 from './sprites/elenco-patch.webp'
+import r17 from './sprites/elenco-prensa.webp'
+import r18 from './sprites/elenco-recuperador.webp'
+import r19 from './sprites/elenco-droneronda.webp'
+import r20 from './sprites/elenco-pupilo.webp'
+import r21 from './sprites/elenco-brutamontes.webp'
+import r22 from './sprites/elenco-parceira.webp'
+import r23 from './sprites/elenco-rainha.webp'
+import r24 from './sprites/elenco-icecabine.webp'
+import r25 from './sprites/elenco-palito.webp'
+import r26 from './sprites/elenco-agulha.webp'
+import r27 from './sprites/elenco-mascate.webp'
+import r28 from './sprites/elenco-fiscal.webp'
+import r29 from './sprites/elenco-cobrador.webp'
+import r30 from './sprites/elenco-arremate.webp'
+import r31 from './sprites/elenco-valvula.webp'
+import r32 from './sprites/elenco-radiotres.webp'
+import r33 from './sprites/elenco-portadora.webp'
+import r34 from './sprites/elenco-cortasinal.webp'
+import chefe2 from './sprites/elenco-null-2.webp'
+import chefe3 from './sprites/elenco-null-3.webp'
 import './impactoPistas.css'
 
-const RIVAIS = { 1: saco, 2: storm, 3: lutadora, 4: revanche, 5: ghost, 6: iron, 7: sombra, 8: chefe, 9: guardaRobo }
+const RIVAIS = { 1: saco, 2: storm, 3: lutadora, 4: revanche, 5: ghost, 6: iron, 7: sombra, 8: chefe, 9: guardaRobo, 10: zelador, 11: vera, 12: gerente, 13: vigia, 14: sentinela, 15: navalha, 16: r16, 17: r17, 18: r18, 19: r19, 20: r20, 21: r21, 22: r22, 23: r23, 24: r24, 25: r25, 26: r26, 27: r27, 28: r28, 29: r29, 30: r30, 31: r31, 32: r32, 33: r33, 34: r34, '8-2': chefe2, '8-3': chefe3 }
+// NULL_ENTITY tem 3 fases, uma por round: cada uma com a sua arte, maior e mais monstruosa
+export const CHEFE = 8
+export const faseDoChefe = (id, round) => (id === CHEFE ? Math.min(3, Math.max(1, round || 1)) : 1)
+const atlasDe = (id, fase = 1) => (fase > 1 ? RIVAIS[`${id}-${fase}`] : RIVAIS[id])
 
 const CARTELAS = {
   super: [superPower, 'SUPER POWER'],
@@ -40,7 +71,7 @@ const CARTELAS = {
 }
 
 export function precarregarImpacto(inimigo) {
-  for (const arte of [RIVAIS[inimigo], conjuracao, magias, ...Object.values(CARTELAS).map(([src]) => src)]) {
+  for (const arte of [RIVAIS[inimigo], ...(inimigo === CHEFE ? [chefe2, chefe3] : []), conjuracao, magias, ...Object.values(CARTELAS).map(([src]) => src)]) {
     new Image().src = arte
   }
 }
@@ -69,8 +100,8 @@ function pose(atlas, celular = 0) {
   return { backgroundImage: `url("${atlas}")`, backgroundPosition: QUADROS[celular], backgroundSize: '200% 200%' }
 }
 
-export function Oponente({ id }) {
-  const atlas = RIVAIS[id]
+export function Oponente({ id, fase = 1 }) {
+  const atlas = atlasDe(id, fase)
   const estilo = id === 9 ? pose(atlas) : quadro(atlas, 0, 0, 2)
   return <span className="lp-etapa__retrato" aria-hidden="true" style={estilo} />
 }
@@ -140,7 +171,8 @@ export function Lutadores({ partida }) {
   const { tempo, ataque, danoJogador, danoRobo, defesas, cenaPoder } = partida
   const id = partida.ficha.inimigo
   const bot = id === 9
-  const atlas = RIVAIS[id]
+  const fase = faseDoChefe(id, partida.round)
+  const atlas = atlasDe(id, fase)
   const ofensiva = etapa(tempo - (ataque?.hora ?? -Infinity))
   const ferida = etapa(tempo - danoJogador)
   const danoBot = etapa(tempo - danoRobo)
@@ -176,7 +208,7 @@ export function Lutadores({ partida }) {
   return (
     <div className="lp-lutadores" data-inimigo={id} aria-hidden="true">
       <div className="lp-sprite" data-aura={auraJogador || undefined} data-conjura={Boolean(cenaPoder)} data-quadro={ofensiva >= 0 ? ofensiva + 1 : 0} data-golpe={ofensiva === 1 ? tipo : undefined} style={jogador} />
-      <div className="lp-sprite lp-sprite--rival" data-aura={auraRival || undefined} data-quadro={etapaBot >= 0 ? etapaBot + 1 : 0} style={rival} />
+      <div className="lp-sprite lp-sprite--rival" data-fase={fase > 1 ? fase : undefined} data-aura={auraRival || undefined} data-quadro={etapaBot >= 0 ? etapaBot + 1 : 0} style={rival} />
       {/* aura de poder: elemento próprio ATRÁS do lutador (depois dos sprites no DOM pra não mexer no :first-child) */}
       {auraJogador && <span className="lp-aura lp-aura--jogador" />}
       {auraRival && <span className="lp-aura lp-aura--rival" />}

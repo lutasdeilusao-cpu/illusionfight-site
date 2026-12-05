@@ -45,7 +45,7 @@ for (let nivel = a; nivel <= (b ?? a); nivel++) {
           const antes = jogo.acertos
           aperta(teclas[n.pista])
           if (jogo.acertos > antes) pr.acertos++
-          else ignoradas.push({ round: jogo.round, id: n.id, pista: n.pista, t: +ag.toFixed(3), rajada: !!n.rajada, acorde: n.acorde, reentradaAte: jogo.reentradaAte, aviso: jogo.aviso?.chave })
+          else if (!jogo.resultado && window.__lp.tempoAtual() >= ag) ignoradas.push({ round: jogo.round, id: n.id, pista: n.pista, t: +ag.toFixed(3), rajada: !!n.rajada, acorde: n.acorde, reentradaAte: jogo.reentradaAte, aviso: jogo.aviso?.chave })
         }
         requestAnimationFrame(q)
       }
