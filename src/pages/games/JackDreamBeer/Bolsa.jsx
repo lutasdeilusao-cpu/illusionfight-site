@@ -66,7 +66,6 @@ export default function Bolsa({ estado, t, descricao, agir }) {
         <div><dt><img src={arteJack('estado-vida')} alt={t('vida')} /></dt><dd>{atributos.vida}</dd></div>
         <div><dt><img src={arteJack('acao-golpear')} alt={t('ataque')} /></dt><dd>{atributos.ataque}</dd></div>
         <div><dt><img src={arteJack('acao-guardar')} alt={t('defesa')} /></dt><dd>{atributos.defesa}</dd></div>
-        <div><dt><img src={arteJack('acao-curar')} alt={t('gole')} /></dt><dd>+{atributos.cura}</dd></div>
       </dl>
       <p className="jdb-maleta-clima">
         {t(fx.tempo)}{fx.emboscada ? ` · ${t('alertaNevoa')}` : ''}{fx.frio ? ` · ${t('alertaFrio')}` : ''}

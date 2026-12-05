@@ -1,0 +1,34 @@
+.jdb-cura-icone {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  color: var(--if-cyan);
+  border: 1px solid var(--if-edge);
+  background: var(--noite);
+}
+
+.jdb-cura-icone:empty::before {
+  content: "";
+  width: 65%;
+  aspect-ratio: 1;
+  background:
+    linear-gradient(currentColor, currentColor) center / 34% 100% no-repeat,
+    linear-gradient(currentColor, currentColor) center / 100% 34% no-repeat;
+}
+
+.jdb-cura-icone img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
+
+.jdb-preview button.jdb-cura-auto { min-height: 44px; font-size: .82em; }
+.jdb-preview button.jdb-cura-auto[aria-pressed="true"] span { color: var(--if-cyan); }
+
+.jdb-cura-tutorial {
+  margin-block: .4rem;
+  padding: .45rem .6rem;
+  border: 1px solid var(--if-edge);
+  background: var(--noite);
+}
+
+.jdb-cura-tutorial p { margin: 0 0 .35rem; font-size: .88em; }
+.jdb-cura-tutorial button { min-height: 44px; }

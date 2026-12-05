@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { avancar, bloqueioLocal, novaPartida, perigo, recrutarPorMarco, reduzir, simular } from '../engine.js'
+import { avancar, bloqueioLocal, limiteEstoqueCura, novaPartida, perigo, recrutarPorMarco, reduzir, simular } from '../engine.js'
 import { atributosMembro, donoDoItem, podeEquipar, recrutarMembro } from '../bando.js'
 import { ALBUM } from '../album.js'
-import { CONFRONTOS, criarBatalhaDeBando, filaDeTurnos, GOLE, LIMITE_PASSOS, nivelAberto, passoCombate, resumirCombate } from '../combate.js'
-import { ROTAS } from '../world.js'
+import { CONFRONTOS, criarBatalhaDeBando, filaDeTurnos, LIMITE_PASSOS, nivelAberto, passoCombate, resumirCombate } from '../combate.js'
+import { ITENS_CURA, LOJA_CURA, ROTAS } from '../world.js'
 import { DIA } from '../tempo.js'
 
 function partida(quantidade = 1, nivel = 1) {
@@ -70,6 +70,8 @@ test('Kim entra como Diabo depois do Carvão (Becos), Nina na Delegacia, uma vez
   const treino = fecharRota(reduzir(onibus, { tipo: 'resultado' }), 'onibus')
   const pronto = reduzir(treino, { tipo: 'resultado' })
   pronto.bando.membros.jack.nivel = 5
+  pronto.curaAuto = true
+  pronto.estoqueCura.cafe = limiteEstoqueCura(pronto, 'cafe')
   const becos = fecharRota(pronto, 'becos')
   assert.deepEqual(becos.bando.party, ['kim', 'jack'])
   assert.equal(becos.bando.membros.kim.visual, 'diabo')
@@ -238,16 +240,16 @@ test('inimigos mudam de alvo após o nocaute e só vencem quando cai o último m
   assert.equal(passoCombate(batalha), batalha)
 })
 
-test('Carvão barra a primeira travessia no nível 3 mesmo com três goles e cede depois do treino', () => {
-  const estado = partida(1, 3)
+test('Carvão barra o nível 3 com estoque cheio e cede depois do treino', () => {
+  const estado = { ...partida(1, 3), curaAuto: true }
   estado.concluidas.onibus = 1
+  estado.estoqueCura.cafe = limiteEstoqueCura(estado, 'cafe')
   assert.equal(nivelAberto(estado, 'becos'), 1)
   const primeira = fecharRota(estado, 'becos')
   assert.equal(primeira.resultado.desfecho, 'derrota')
   assert.equal(primeira.resultado.distancia, CONFRONTOS.becos.at(-1).inicio)
   assert.equal(primeira.concluidas.becos, undefined)
   assert.equal(primeira.bando.membros.jack.xp, 0)
-  assert.equal(simular(estado, 'becos', 1).goles, 3)
   const comPatua = packEquipamento(estado, 'jack', null, null, null, 'patua')
   comPatua.bando.membros.jack.melhorias = {}
   assert.equal(simular(comPatua, 'becos', 1).venceu, false)
@@ -258,6 +260,12 @@ test('Carvão barra a primeira travessia no nível 3 mesmo com três goles e ced
     treino = avancar(treino, Math.min(300, treino.rotas.onibus.proximo - treino.segundos))
   }
   assert.equal(treino.bando.membros.jack.nivel, 5)
+  treino = reduzir(treino, { tipo: 'local', id: LOJA_CURA })
+  while (treino.estoqueCura.cafe < limiteEstoqueCura(treino, 'cafe')) {
+    const compra = reduzir(treino, { tipo: 'comprar', id: 'cafe' })
+    assert.ok(compra.estoqueCura.cafe > treino.estoqueCura.cafe)
+    treino = compra
+  }
   assert.equal(fecharRota(treino, 'becos').resultado.desfecho, 'vitoria')
 })
 
@@ -291,10 +299,11 @@ test('combo a dois, espera de dois passos e entrada antecipada do terceiro', () 
   assert.deepEqual(trio.ultimo.participantes, ['kim', 'jack'])
 
   const feridos = emLuta(3, { ...prontos, kim: { ...prontos.kim, vida: 1 }, nina: { vida: 1 } })
-  const primeiroGole = passoCombate(feridos, { cerveja: 9 })
-  const segundoGole = passoCombate(primeiroGole, { cerveja: 6 })
-  assert.equal(segundoGole.esperaCombo, 2)
-  assert.equal(passoCombate(segundoGole, { cerveja: 3 }).ultimo.combo, true)
+  const politica = { estoque: { cafe: 3 }, curaAuto: true }
+  const primeiraCura = passoCombate(feridos, politica)
+  const segundaCura = passoCombate(primeiraCura, politica)
+  assert.equal(segundaCura.esperaCombo, 2)
+  assert.equal(passoCombate(segundaCura, politica).ultimo.combo, true)
 
   const sincronizado = emLuta(3, { ...prontos, nina: { carga: 5 } })
   trio = passoCombate(passoCombate(sincronizado))
@@ -323,34 +332,98 @@ test('a política automática carrega o combo triplo em uma travessia real', () 
   assert.equal(batalha.distancia, 100)
 })
 
-test('goles compartilham teto, curam a menor fração de vida e avançam o mesmo passo', () => {
-  let batalha = emLuta(3, { kim: { vida: 8 }, jack: { vida: 6 }, nina: { vida: 5 } })
-  for (const [i, id] of ['nina', 'kim', 'jack'].entries()) {
-    const anterior = batalha
-    batalha = passoCombate(anterior, { cerveja: 30 })
-    assert.deepEqual(batalha.ultimo.gole, { id, cura: 10 })
-    assert.equal(batalha.goles, i + 1)
-    assert.equal(batalha.passo, anterior.passo + 1)
-    assert.equal(batalha.proximo, anterior.proximo + 1)
-  }
-  batalha = passoCombate(batalha, { cerveja: 30, comando: { tipo: 'gole', id: 'kim' } })
-  assert.equal(batalha.goles, GOLE.maximo)
-  assert.equal(batalha.ultimo.gole, null)
+test('cura manual recupera só o alvo e debita um item, sem cobrar cerveja', () => {
+  const batalha = emLuta(2, { jack: { vida: 5 }, kim: { vida: 20 } })
+  const estado = { ...partida(2), batalha, segundos: batalha.proximo - 1, estoqueCura: { cafe: 1, caldo: 0, ressaca: 0 } }
+  const comando = { tipo: 'cura', id: 'kim', extra: 'cafe', transacao: 1 }
+  const semAlvo = reduzir(estado, { tipo: 'cura', extra: 'cafe' })
+  assert.equal(semAlvo, estado)
+  const enfileirado = reduzir(estado, comando)
+  assert.equal(reduzir(enfileirado, comando), enfileirado)
+  const curado = avancar(enfileirado, 1)
+  assert.deepEqual(curado.batalha.ultimo.cura, { id: 'kim', item: 'cafe', cura: 9 })
+  assert.deepEqual(curado.batalha.combatentes.map(membro => membro.vida), [29, 5])
+  assert.equal(curado.batalha.passo, batalha.passo + 1)
+  assert.equal(curado.estoqueCura.cafe, 0)
+  assert.equal(curado.saldo.cerveja, estado.saldo.cerveja)
+  assert.equal(reduzir(curado, { tipo: 'cura', id: 'kim', extra: 'cafe' }), curado)
+})
 
-  const entrada = emLuta(2, { jack: { vida: 15 }, kim: { vida: 24 } })
-  assert.deepEqual(passoCombate(entrada, { cerveja: 3, comando: { tipo: 'gole', id: 'kim' } }).ultimo.gole,
-    { id: 'kim', cura: 10 })
-  assert.equal(passoCombate(entrada, { cerveja: 2, comando: { tipo: 'gole' } }).ultimo.gole, null)
+test('balcão cobra por unidade, aplica níveis e aumenta o limite de estoque', () => {
+  let estado = partida()
+  estado.concluidas.onibus = 1
+  estado.saldo.cerveja = 200
+  const comprar = (e, id) => reduzir(e, { tipo: 'comprar', id })
+  assert.equal(comprar(estado, 'cafe'), estado)
+  estado = reduzir(estado, { tipo: 'local', id: LOJA_CURA })
+  assert.equal(comprar(estado, 'caldo'), estado)
+  assert.equal(comprar(estado, 'ressaca'), estado)
+  for (let i = 0; i < 10; i++) estado = comprar(estado, 'cafe')
+  assert.equal(comprar(estado, 'cafe'), estado)
+  assert.equal(estado.estoqueCura.cafe, 10)
+  assert.equal(estado.saldo.cerveja, 200 - 10 * ITENS_CURA.cafe.preco)
+  estado.bando.membros.jack.nivel = 10
+  estado = comprar(estado, 'caldo')
+  assert.equal(estado.estoqueCura.caldo, 1)
+  assert.equal(limiteEstoqueCura(estado, 'caldo'), 6)
+  estado.bando.membros.jack.nivel = 11
+  estado = comprar(estado, 'cafe')
+  assert.equal(estado.estoqueCura.cafe, 11)
+  estado.bando.membros.jack.nivel = 25
+  for (let i = 0; i < 3; i++) estado = comprar(estado, 'ressaca')
+  assert.equal(estado.estoqueCura.ressaca, 3)
+  assert.equal(comprar(estado, 'ressaca'), estado)
+})
+
+test('cura automática respeita o limite estrito, o botão e o item mais barato com estoque', () => {
+  const entrada = emLuta(2, { jack: { vida: 30, vidaMax: 100 }, kim: { vida: 20 } })
+  const estoque = { cafe: 1, caldo: 1, ressaca: 1 }
+  assert.equal(passoCombate(entrada, { estoque, curaAuto: true }).ultimo.cura, null)
+  const ferido = { ...entrada,
+    combatentes: entrada.combatentes.map(membro => membro.id === 'jack' ? { ...membro, vida: 29 } : membro) }
+  assert.equal(passoCombate(ferido, { estoque }).ultimo.cura, null)
+  assert.equal(passoCombate(ferido, { curaAuto: true }).ultimo.cura, null)
+  assert.deepEqual(passoCombate(ferido, { estoque, curaAuto: true }).ultimo.cura, { id: 'jack', item: 'cafe', cura: 25 })
+  assert.deepEqual(passoCombate(ferido, { estoque: { ...estoque, cafe: 0 }, curaAuto: true }).ultimo.cura,
+    { id: 'jack', item: 'caldo', cura: 50 })
+})
+
+test('ressaca reanima a meia vida e devolve um turno ao membro', () => {
+  const entrada = emLuta(2, { kim: { vida: 0, ko: true }, jack: { vida: 10 } })
+  const politica = { estoque: { cafe: 1, caldo: 1, ressaca: 1 } }
+  const enviar = item => passoCombate(entrada, { ...politica, comando: { tipo: 'cura', id: 'kim', item } })
+  for (const item of ['cafe', 'caldo']) {
+    assert.equal(enviar(item).ultimo.cura, null)
+  }
+  const reanimado = enviar('ressaca')
+  assert.deepEqual(reanimado.ultimo.cura, { id: 'kim', item: 'ressaca', cura: 17 })
+  assert.equal(reanimado.combatentes[0].ko, false)
+  assert.deepEqual(filaDeTurnos(reanimado).map(membro => membro.id), ['jack', 'kim'])
+  assert.equal(reanimado.combatentes[1].vida, 10)
+  assert.deepEqual(passoCombate(entrada, { ...politica, curaAuto: true }).ultimo.cura, reanimado.ultimo.cura)
+  assert.equal(passoCombate(entrada, { ...politica, comando: { tipo: 'cura', id: 'jack', item: 'ressaca' } }).vida, 25)
+})
+
+test('a caminhada recupera 10% ao cruzar um trecho, preservando o nocaute', () => {
+  const estado = partida(3)
+  const entrada = criarBatalhaDeBando(estado, 'becos', { anterior: { etapa: 2, distancia: 32, combatentes: [
+    { id: 'kim', vida: 0 }, { id: 'jack', vida: 10 }, { id: 'nina', vida: 23 },
+  ] } })
+  const recuperado = passoCombate(entrada)
+  assert.deepEqual(recuperado.combatentes.map(membro => membro.vida), [0, 13, 24])
+  assert.equal(recuperado.combatentes[0].ko, true)
+  assert.deepEqual(passoCombate(recuperado).combatentes, recuperado.combatentes)
 })
 
 test('replay congelado é determinístico e igual na tela, fora dela e na simulação', () => {
-  const estado = { ...partida(1, 49), cidade: 'morro', concluidas: { escadaria: 1 }, nivelEscolhido: { mina: 4 } }
+  const estado = { ...partida(1, 49), cidade: 'morro', concluidas: { escadaria: 1 }, nivelEscolhido: { mina: 4 },
+    curaAuto: true, estoqueCura: { cafe: 10, caldo: 6, ressaca: 3 } }
   const abrindo = reduzir(estado, { tipo: 'rota', id: 'mina' })
   const original = JSON.stringify(abrindo.batalha)
   for (const membro of abrindo.batalha.combatentes) Object.freeze(membro)
   Object.freeze(abrindo.batalha.combatentes)
   Object.freeze(abrindo.batalha)
-  const politica = { cerveja: 30 }
+  const politica = { estoque: estado.estoqueCura, curaAuto: estado.curaAuto }
   assert.deepEqual(passoCombate(abrindo.batalha, politica), passoCombate(abrindo.batalha, politica))
   assert.equal(JSON.stringify(abrindo.batalha), original)
 
@@ -358,11 +431,25 @@ test('replay congelado é determinístico e igual na tela, fora dela e na simula
   const distante = avancar(reduzir(abrindo, { tipo: 'tela', id: 'mapa' }), 500)
   assert.deepEqual(acompanhada.resultado, distante.resultado)
   assert.deepEqual(acompanhada.saldo, distante.saldo)
+  assert.deepEqual(acompanhada.estoqueCura, distante.estoqueCura)
   const esperado = simular({ ...estado, saldo: abrindo.saldo }, 'mina')
   assert.equal(acompanhada.resultado.desfecho, esperado.desfecho)
   assert.equal(acompanhada.resultado.distancia, esperado.distancia)
   assert.deepEqual(acompanhada.resultado.espolio, esperado.espolio)
-  assert.ok(esperado.goles > 0)
+  assert.deepEqual(acompanhada.estoqueCura, esperado.estoqueCura)
+})
+
+test('a rota automática consome o estoque da partida conforme a opção de cura', () => {
+  const estado = { ...partida(1, 5), concluidas: { onibus: 1, becos: 1 }, curaAuto: true,
+    estoqueCura: { cafe: 10, caldo: 0, ressaca: 0 } }
+  const automatica = reduzir(estado, { tipo: 'auto', id: 'becos' })
+  const proximo = automatica.rotas.becos.proximo
+  const simulado = simular({ ...automatica, segundos: proximo }, 'becos')
+  assert.ok(simulado.curas > 0)
+  const duracao = proximo - automatica.segundos
+  assert.deepEqual(avancar(automatica, duracao).estoqueCura, simulado.estoqueCura)
+  const desligada = reduzir(automatica, { tipo: 'curaAuto', id: false })
+  assert.deepEqual(avancar(desligada, duracao).estoqueCura, estado.estoqueCura)
 })
 
 test('impasse no teto não dá vitória, prêmio ou nível', () => {
@@ -378,31 +465,21 @@ test('impasse no teto não dá vitória, prêmio ou nível', () => {
   assert.deepEqual(encerrado.resultado.premio, {})
 })
 
-test('solo preserva desfechos, goles e margem de quatro PV frente ao motor anterior', () => {
-  // Referência do motor anterior no nível 1, cidade Marelia, segundo zero e 30 cervejas.
-  const referencias = {
-    onibus: [true, 15, 0], cais: [true, 12, 0], porto: [true, 18, 3], ilha: [false, 0, 3],
-    becos: [true, 15, 0], ferrovia: [true, 18, 3], telhados: [true, 16, 3],
-    mina: [true, 5, 3], geleira: [false, 0, 3],
-  }
-  // Rotas cujo chefe mudou na campanha Marelia (Carvão, Michael, Fura-Bucho...) saem da comparação
-  const iguais = ['onibus', 'ilha']
-  for (const [rota, [venceu, vida, goles]] of Object.entries(referencias).filter(([r]) => iguais.includes(r))) {
-    const resultado = simular(partida(), rota, 1)
-    assert.equal(resultado.venceu, venceu, rota)
-    assert.equal(resultado.goles, goles, rota)
-    assert.ok(Math.abs(resultado.vida * 25 - vida) <= 4, rota)
-  }
+test('a primeira viagem é vencível sem itens de cura, mas a Ilha exige treino', () => {
+  assert.equal(simular(partida(), 'onibus', 1).venceu, true)
+  assert.equal(simular(partida(), 'ilha', 1).venceu, false)
 })
 
-test('perigo varia com nível, formação e cerveja restante após pagar a rota', () => {
+test('perigo varia com nível, formação e cura disponível', () => {
   const solo = partida()
   const trio = partida(3)
   // Relações (os números exatos mudam com o balanceamento da curva)
   assert.ok(perigo(solo, 'becos', 10) >= perigo(solo, 'becos', 1))
   assert.ok(perigo(trio, 'becos', 1) < perigo(solo, 'becos', 1))
-  const semGoles = { ...solo, saldo: { ...solo.saldo, cerveja: ROTAS.becos.custo.cerveja } }
-  assert.ok(perigo(semGoles, 'becos', 3) >= perigo(solo, 'becos', 3))
+  const treinado = partida(1, 5)
+  const comCura = { ...treinado, curaAuto: true, estoqueCura: { cafe: 10, caldo: 0, ressaca: 0 } }
+  assert.ok(perigo(comCura, 'becos', 1) < perigo(treinado, 'becos', 1))
+  assert.equal(perigo({ ...comCura, saldo: { ...comCura.saldo, cerveja: 0 } }, 'becos', 1), perigo(comCura, 'becos', 1))
 })
 
 test('8h de ausência com 3 rotas e 3 membros em menos de 1,5 s', t => {

@@ -82,9 +82,10 @@ test('recruta em save adiantado e preserva travessia ativa antes da ausência', 
   const { batalha } = antes
   const jack = batalha.combatentes.find(m => m.id === 'jack')
   for (const campo of ['vida', 'vidaMax', 'carga', 'ataque', 'defesa']) assert.equal(jack[campo], salvo.batalha[campo])
-  for (const campo of ['vidaRival', 'etapa', 'distancia', 'passo', 'goles', 'proximo', 'origem', 'nivel']) {
+  for (const campo of ['vidaRival', 'etapa', 'distancia', 'passo', 'proximo', 'origem', 'nivel']) {
     assert.equal(batalha[campo], salvo.batalha[campo])
   }
+  assert.ok(!Object.hasOwn(batalha, 'goles'))
   assert.deepEqual(batalha.espolio, { pelo: 2 })
   assert.equal(batalha.ultimo.alvoJack, 'jack')
   assert.deepEqual(batalha.comando, { tipo: 'especial', id: 'jack' })
@@ -110,7 +111,7 @@ test('migra uma luta do schema 3 com um membro nocauteado e preserva o pareament
     combatentes: anterior.combatentes.map(membro => membro.id === 'kim'
       ? { ...membro, vida: 0, ko: true, golpes: 2 } : membro),
   }
-  const { estado } = await restaurar(registro(partida, VERSAO_SAVE), agora)
+  const { estado } = await restaurar(registro(partida, 3), agora)
   assert.equal(estado.batalha.versaoPercurso, VERSAO_PERCURSO)
   assert.equal(estado.batalha.inimigos.length, 2)
   assert.equal(estado.batalha.inimigos[0].vida, 4)
@@ -119,6 +120,25 @@ test('migra uma luta do schema 3 com um membro nocauteado e preserva o pareament
   assert.deepEqual(estado.batalha.espolio, { pelo: 2 })
   const recarregada = await restaurar(registro(JSON.parse(JSON.stringify(estado)), VERSAO_SAVE), agora)
   assert.deepEqual(recarregada.estado.batalha, estado.batalha)
+})
+
+test('saves antigos ganham três cafés uma vez e descartam o gole pendente', () => {
+  const { estoqueCura, curaAuto, ...antigo } = novaPartida()
+  const emLuta = reduzir({ ...antigo, tela: 'mapa', flags: { bengala: true } }, { tipo: 'rota', id: 'onibus' })
+  emLuta.batalha = { ...emLuta.batalha, comando: { tipo: 'gole', id: 'jack' }, goles: 1 }
+  for (const versao of [1, 2, 3]) {
+    const migrado = migrarEstadoJack(emLuta, versao)
+    assert.deepEqual(migrado.estoqueCura, { cafe: 3, caldo: 0, ressaca: 0 })
+    assert.equal(migrado.curaAuto, false)
+    assert.equal(migrado.batalha.comando, null)
+    assert.ok(!Object.hasOwn(migrado.batalha, 'goles'))
+    const gasto = reduzir({ ...migrado, estoqueCura: { ...migrado.estoqueCura, cafe: 2 } }, { tipo: 'curaAuto', id: true })
+    const restaurado = migrarEstadoJack(JSON.parse(JSON.stringify(gasto)), VERSAO_SAVE)
+    assert.equal(restaurado.estoqueCura.cafe, 2)
+    assert.equal(restaurado.curaAuto, true)
+  }
+  assert.equal(estoqueCura.cafe, 0)
+  assert.equal(curaAuto, false)
 })
 
 test('save futuro é rejeitado até na reinicialização do slot, sem gravação', async () => {

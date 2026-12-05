@@ -2,7 +2,7 @@ export const PESOS_ENTRADA = { toque: 38, mouse: 27, teclado: 23, controle: 12 }
 export const PESOS_CAOS = {
   explorar: 26, navegacao: 12, spam: 12, recarga: 6, offline: 5, lento: 4,
   'falhas-supabase': 4, fundo: 4, reabrir: 4, 'duas-abas': 4, relogio: 4,
-  ausencia: 3, tela: 5, estranho: 6, acessibilidade: 7,
+  ausencia: 3, tela: 5, estranho: 6, acessibilidade: 7, 'celular-lento': 4, idioma: 3,
 }
 
 function pesos(texto, padrao, nome) {

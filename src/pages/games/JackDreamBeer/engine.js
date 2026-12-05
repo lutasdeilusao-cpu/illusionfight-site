@@ -1,17 +1,17 @@
 import { MASMORRAS, masmorraLiberada } from './masmorras.js'
 import { MARCOS_ALBUM, ROTAS_ALBUM, progressoMarcoAlbum, rotaAlbumLiberada } from './album.js'
-import { CONFRONTOS, DEGRAU, GOLE, criarBatalhaDeBando, fatorPremio, nivelAberto, nivelDe, nivelMinimoDaRota,
+import { CONFRONTOS, DEGRAU, criarBatalhaDeBando, fatorPremio, nivelAberto, nivelDe, nivelMinimoDaRota,
   ordenarCombatentes, passoCombate, podeComandarCombate, resumirCombate, VERSAO_PERCURSO } from './combate.js'
 import { ajustarOrdemDoBando, atributosMembro, efeitosDoClima, equipados, equiparMembro, formarBando,
   itemAtivoNoBando, novoBando, podeEquipar, recrutarMembro, restricaoDeCompra } from './bando.js'
-import { CIDADES, ITENS, LOJAS, ESPOLIOS, MELHORIA_MAX, ROTAS, SERVICOS, custoMelhoria } from './world.js'
+import { CIDADES, ITENS, ITENS_CURA, LOJAS, LOJA_CURA, ESPOLIOS, MELHORIA_MAX, ROTAS, SERVICOS, custoMelhoria } from './world.js'
 import { NIVEL_MURO, darXpAoBando, donoExclusivo, nivelDoBando, nivelMinimoDoItem, xpDaVitoria } from './progressao.js'
 import { MISSOES, atualizarMissoes } from './missoes.js'
 
 export const MAX_AUSENCIA = 12 * 60 * 60
 export const PRIMEIRA_CERVEJA = 2
 export const VELOCIDADES = [1, 4, 12, 30, 60, 300, 600]
-export const VERSAO_SAVE = 3
+export const VERSAO_SAVE = 4
 
 export function novaPartida() {
   const bando = novoBando()
@@ -22,6 +22,8 @@ export function novaPartida() {
     local: 'paje',
     saldo: { cerveja: 0, notas: 0, material: 0, fragmentos: 0, lente: 0 },
     itens: {},
+    estoqueCura: { cafe: 0, caldo: 0, ressaca: 0 },
+    curaAuto: false,
     bando,
     ordem: 60,
     batalha: null,
@@ -100,11 +102,24 @@ export function recrutarPorMarco(estado, rota) {
 }
 
 export function migrarEstadoJack(salvo, schemaVersion) {
-  if (![1, 2, VERSAO_SAVE].includes(schemaVersion)) throw new Error('Versão de save incompatível')
+  if (![1, 2, 3, VERSAO_SAVE].includes(schemaVersion)) throw new Error('Versão de save incompatível')
   if (schemaVersion === VERSAO_SAVE) return restaurarPercurso(paraBairros(salvo))
 
-  const { equipado: legado, desequipados, niveis, vitoriasNivel, ...dados } = salvo
-  let estado = { ...novaPartida(), ...dados }
+  const { equipado: legado, desequipados, niveis, vitoriasNivel, batalha, ...dados } = salvo
+  if (batalha) {
+    const { goles, cura, ...percurso } = batalha
+    dados.batalha = {
+      ...percurso,
+      comando: percurso.comando?.tipo === 'gole' ? null : percurso.comando,
+      ultimo: percurso.ultimo?.gole ? null : percurso.ultimo,
+      combatentes: percurso.combatentes?.map(({ cura, ...membro }) => membro),
+    }
+  }
+  const comCura = { ...dados, estoqueCura: { cafe: 3, caldo: 0, ressaca: 0 }, curaAuto: false }
+  // O schema 3 já tem níveis por membro. A migração de cura preserva a luta e o XP atuais.
+  if (schemaVersion === 3) return restaurarPercurso(paraBairros(comCura))
+
+  let estado = { ...novaPartida(), ...comCura }
   if (!salvo.bando) {
     const jack = estado.bando.membros.jack
     const itensCompativeis = Object.fromEntries(Object.entries(salvo.itens ?? {}).filter(([id]) => itemDoMembro(id, 'jack')))
@@ -182,6 +197,12 @@ export function bloqueioLocal(estado, local) {
   return rota && !estado.concluidas[rota] ? vence(rota) : null
 }
 export const localDisponivel = (estado, local) => !bloqueioLocal(estado, local)
+
+export function limiteEstoqueCura(estado, id) {
+  const item = ITENS_CURA[id]
+  const nivel = nivelDoBando(estado)
+  return nivel < item.nivelMin ? 0 : item.limite + Math.floor((nivel - item.nivelMin) / 10)
+}
 // Limiares do schema 2 usados para preservar muros já transpostos na migração.
 const TREINO_ANTERIOR = { feira: ['becos', 3], cais: ['feira', 4], porto: ['cais', 5], ferrovia: ['porto', 5],
   conjunto: ['ferrovia', 6], telhados: ['conjunto', 6], escadaria: ['telhados', 7], mina: ['escadaria', 7],
@@ -340,35 +361,41 @@ function receberMissao(estado, id) {
   return creditarXp(creditado, missao.xp).estado
 }
 
-function simularBatalha(inicial, cerveja) {
+function debitarCura(estoque, { ultimo }) {
+  return ultimo?.cura ? { ...estoque, [ultimo.cura.item]: estoque[ultimo.cura.item] - 1 } : estoque
+}
+
+function simularBatalha(inicial, estoqueInicial, curaAuto) {
   let batalha = inicial
+  let estoque = estoqueInicial
+  let curas = 0
   for (;;) {
-    const proxima = passoCombate(batalha, { cerveja })
-    if (proxima === batalha) return resumirCombate(batalha)
-    if (proxima.ultimo?.gole) cerveja -= GOLE.custo
+    const proxima = passoCombate(batalha, { estoque, curaAuto })
+    if (proxima === batalha) return { ...resumirCombate(batalha), estoqueCura: estoque, curas }
+    estoque = debitarCura(estoque, proxima)
+    curas += Number(Boolean(proxima.ultimo?.cura))
     batalha = proxima
   }
 }
 
 export function simular(estado, rota, nivel = nivelDe(estado, rota)) {
   const atual = aplicarOrdem(estado)
-  const resultado = simularBatalha(criarBatalhaDeBando(atual, rota, { nivel }), atual.saldo.cerveja)
-  const progressao = resultado.venceu ? xpDaRota(atual, rota, nivel) : { estado: atual, xp: 0, subiram: [] }
+  const resultado = simularBatalha(criarBatalhaDeBando(atual, rota, { nivel }), atual.estoqueCura, atual.curaAuto)
+  const depoisDaLuta = { ...atual, estoqueCura: resultado.estoqueCura }
+  const progressao = resultado.venceu ? xpDaRota(depoisDaLuta, rota, nivel) : { estado: depoisDaLuta, xp: 0, subiram: [] }
   return { ...resultado, ...progressao }
 }
 
-// O saldo só muda o resultado quando habilita mais um dos três goles.
 const previsoes = new Map()
 const LIMITE_PREVISOES = 256
 
-function preverCombate(estado, rota, nivel, cerveja) {
+function preverCombate(estado, rota, nivel) {
   const atual = aplicarOrdem(estado)
   const batalha = criarBatalhaDeBando(atual, rota, { nivel })
-  const golesDisponiveis = Math.max(0, Math.min(GOLE.maximo, Math.floor(cerveja / GOLE.custo)))
-  const chave = JSON.stringify([rota, nivel, efeitosDoClima(atual).tempo, golesDisponiveis, batalha.combatentes])
+  const chave = JSON.stringify([rota, nivel, efeitosDoClima(atual).tempo, atual.estoqueCura, atual.curaAuto, batalha.combatentes])
   const previsao = previsoes.get(chave)
   if (previsao) return previsao
-  const resultado = simularBatalha(batalha, golesDisponiveis * GOLE.custo)
+  const resultado = simularBatalha(batalha, atual.estoqueCura, atual.curaAuto)
   if (previsoes.size >= LIMITE_PREVISOES) previsoes.delete(previsoes.keys().next().value)
   previsoes.set(chave, resultado)
   return resultado
@@ -376,20 +403,19 @@ function preverCombate(estado, rota, nivel, cerveja) {
 
 // 0 = tranquilo … 3 = o bando não completa a travessia.
 export function perigo(estado, rota, nivel = nivelDe(estado, rota)) {
-  const cerveja = estado.saldo.cerveja - (ROTAS[rota].custo.cerveja ?? 0)
-  const r = preverCombate(estado, rota, nivel, cerveja)
+  const r = preverCombate(estado, rota, nivel)
   if (!r.venceu) return 3
-  if (r.goles >= 2 || r.vida < .3) return 2
-  if (r.goles || r.vida < .7) return 1
+  if (r.curas >= 2 || r.vida < .3) return 2
+  if (r.curas || r.vida < .7) return 1
   return 0
 }
 
 function lutaAutomatica(estado, id, atividade) {
   estado = aplicarOrdem(estado)
   const nivel = nivelDe(estado, id)
-  const r = preverCombate(estado, id, nivel, estado.saldo.cerveja)
+  const r = preverCombate(estado, id, nivel)
   // a rota automática farma no nível escolhido; se perder, desce um nível e continua
-  let atual = somarEspolio({ ...estado, saldo: ajustarSaldo(estado.saldo, { cerveja: r.goles * GOLE.custo }, -1) }, r.espolio)
+  let atual = somarEspolio({ ...estado, estoqueCura: r.estoqueCura }, r.espolio)
   atual = atualizarMissoes(registrarRivais(atual, r.rivais))
   atual = { ...atual, nivelEscolhido: { ...(atual.nivelEscolhido ?? {}), [id]: r.venceu ? nivel : Math.max(1, nivel - 1) } }
   if (!r.venceu) {
@@ -463,14 +489,13 @@ export function restaurarPercurso(estado) {
   return { ...estado, batalha: criarBatalhaDeBando(estado, estado.batalha.rota, { anterior: estado.batalha }) }
 }
 
-export { GOLE, CARGA_ESPECIAL } from './combate.js'
+export { CARGA_ESPECIAL } from './combate.js'
 export const limiteAuto = estado => Math.min(3, estado.ato)
 
 function seguirPercurso(estado) {
-  const batalha = passoCombate(estado.batalha, { cerveja: estado.saldo.cerveja })
-  const saldo = batalha !== estado.batalha && batalha.ultimo?.gole
-    ? ajustarSaldo(estado.saldo, { cerveja: GOLE.custo }, -1) : estado.saldo
-  const atualizado = { ...estado, batalha, saldo }
+  const batalha = passoCombate(estado.batalha, { estoque: estado.estoqueCura, curaAuto: estado.curaAuto })
+  const estoqueCura = batalha === estado.batalha ? estado.estoqueCura : debitarCura(estado.estoqueCura, batalha)
+  const atualizado = { ...estado, batalha, estoqueCura }
   const { desfecho } = resumirCombate(batalha)
   return desfecho ? encerrarBatalha(atualizado, desfecho) : atualizado
 }
@@ -545,7 +570,7 @@ function interagir(estado) {
   return atual
 }
 
-export const TIPOS_TRANSACAO = new Set(['rota', 'auto', 'comprar', 'melhorar', 'receberMissao', 'gole'])
+export const TIPOS_TRANSACAO = new Set(['rota', 'auto', 'comprar', 'melhorar', 'receberMissao', 'cura'])
 
 export function reduzir(estado, acao) {
   const { transacao } = acao
@@ -595,13 +620,15 @@ function reduzirAcao(estado, acao) {
     }
     case 'equipar':
       return equiparMembro(base, acao.membro ?? acao.extra ?? 'jack', id)
-    case 'gole':
+    case 'curaAuto':
+      return typeof id === 'boolean' ? { ...base, curaAuto: id } : estado
+    case 'tutorialCura':
+      return base.flags.tutorialCura ? estado : { ...base, flags: { ...base.flags, tutorialCura: true } }
+    case 'cura':
     case 'especial': {
       if (!base.batalha) return estado
-      const comando = { tipo: acao.tipo, id }
-      if (!podeComandarCombate(base.batalha, comando, base.saldo.cerveja)) {
-        return acao.tipo === 'gole' && base.saldo.cerveja < GOLE.custo ? { ...base, erro: 'saldo' } : estado
-      }
+      const comando = acao.tipo === 'cura' ? { tipo: 'cura', id, item: acao.extra } : { tipo: 'especial', id }
+      if (!podeComandarCombate(base.batalha, comando, base.estoqueCura)) return estado
       return { ...base, batalha: { ...base.batalha, comando, especial: acao.tipo === 'especial' } }
     }
     case 'nivel': {
@@ -645,6 +672,16 @@ function reduzirAcao(estado, acao) {
         ato: Math.max(base.ato, CIDADES[id].ato),
       }, 'viagem', id)
     case 'comprar': {
+      if (Object.hasOwn(ITENS_CURA, id)) {
+        if (base.local !== LOJA_CURA || !localDisponivel(base, LOJA_CURA) ||
+            base.estoqueCura[id] >= limiteEstoqueCura(base, id)) return estado
+        const custo = { cerveja: ITENS_CURA[id].preco }
+        if (!podePagar(base.saldo, custo)) return { ...base, erro: 'saldo' }
+        return {
+          ...base, saldo: ajustarSaldo(base.saldo, custo, -1),
+          estoqueCura: { ...base.estoqueCura, [id]: base.estoqueCura[id] + 1 },
+        }
+      }
       const item = ITENS[id] ?? SERVICOS[id]
       if (!item) return estado
       if (ITENS[id] && (!base.flags.bengala || !LOJAS[base.local]?.includes(id) || base.itens[id] || restricaoDeCompra(base, id))) return estado

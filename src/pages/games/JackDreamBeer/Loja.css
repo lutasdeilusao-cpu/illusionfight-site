@@ -116,3 +116,34 @@
 .jdb-loja-oferta p { margin: .25rem 0 0; font-size: .88em; }
 .jdb-loja-oferta > div { flex: 1 1 13rem; }
 .jdb-loja-rota { margin: .8rem auto 0; }
+
+.jdb-loja-curas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .3rem;
+  margin-block: .5rem;
+}
+
+.jdb-preview .jdb-loja-curas button {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: .3rem;
+  min-width: 0;
+  min-height: 44px;
+  padding: .4rem .2rem;
+  border: 1px solid var(--if-edge);
+  border-image: none;
+  background: var(--noite);
+  font-size: .82em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.jdb-preview .jdb-loja-curas button:is(:hover, :focus-visible, :active, [aria-pressed="true"]) {
+  border-color: var(--if-cyan);
+  border-image: none;
+  background: var(--noite);
+}
+.jdb-loja-curas small { color: var(--segundo); }
+.jdb-loja[data-balcao-cura="true"] button { min-height: 44px; }

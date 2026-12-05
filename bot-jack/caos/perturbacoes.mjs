@@ -64,3 +64,11 @@ export async function alterarTela(aba, tipo, executar) {
     else await page.setViewportSize(original).catch(() => {})
   }
 }
+
+// Celular fraco: CPU 6x mais lenta e rede 3G ao mesmo tempo (luta animando + save gravando)
+export async function celularLento(aba, executar) {
+  await aba.cdp.send('Emulation.setCPUThrottlingRate', { rate: 6 })
+  try { await redeLenta(aba, executar) } finally {
+    await aba.cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 }).catch(() => {})
+  }
+}

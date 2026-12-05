@@ -1,7 +1,7 @@
 import { CONFRONTOS_MASMORRAS, MASMORRAS, TRECHOS_MASMORRAS } from './masmorras.js'
 import { ALBUM, CONFRONTOS_ALBUM, ROTAS_ALBUM, TRECHOS_ALBUM } from './album.js'
 import { NIVEL_MURO, NIVEL_PERSONAGEM_MAX, nivelDoBando, nivelMinimoDoDegrau } from './progressao.js'
-import { CIDADES, ESPOLIO_DO_RIVAL, LOCAL_DA_TAREFA, ROTAS } from './world.js'
+import { CIDADES, ESPOLIO_DO_RIVAL, ITENS_CURA, LOCAL_DA_TAREFA, ROTAS } from './world.js'
 import { atributosMembro, FAIXAS } from './bando.js'
 
 export { atributosMembro, efeitosDoClima, equipados, itemAtivo, melhoria } from './bando.js'
@@ -41,7 +41,7 @@ export const CONFRONTOS = {
     { rival: 'punguista', inicio: 32, vida: 10, dano: 2, escala: .86 },
     { rival: 'malandro', inicio: 50, vida: 11, dano: 2, escala: .9 },
     { rival: 'agiota', inicio: 67, vida: 12, dano: 2, escala: .95 },
-    { rival: 'carvao', inicio: 84, vida: 48, dano: 10, escala: 1 },
+    { rival: 'carvao', inicio: 84, vida: 70, dano: 10, escala: 1 },
   ],
   ferrovia: [
     { rival: 'morcegoVapor', inicio: 14, vida: 10, dano: 2, escala: .6 },
@@ -268,9 +268,11 @@ function soltarEspolio(batalha, encontro) {
   return espolio
 }
 
-export const GOLE = { custo: 3, cura: 10, maximo: 3 }
 export const CARGA_ESPECIAL = 4
 export const LIMITE_PASSOS = 3000
+const LIMIAR_CURA_AUTO = .3
+const REGENERACAO_TRECHO = .1
+const CURAS_POR_PRECO = Object.keys(ITENS_CURA).sort((a, b) => ITENS_CURA[a].preco - ITENS_CURA[b].preco)
 
 // Em 36 unidades da linha do tempo, rápida age 9 vezes, média 6 e lenta 4.
 const INTERVALO = { rapida: 4, media: 6, lenta: 9 }
@@ -281,8 +283,8 @@ function projetarJack(batalha) {
   // Campos consumidos pela ficha antiga enquanto a interface migra para combatentes.
   const jack = batalha.combatentes.find(membro => membro.id === 'jack') ?? batalha.combatentes[0]
   if (!jack) return batalha
-  const { vida, vidaMax, ataque, defesa, carga, cargaMax, cura, frio, emboscada } = jack
-  return { ...batalha, vida, vidaMax, ataque, defesa, carga, cargaMax, cura, frio, emboscada,
+  const { vida, vidaMax, ataque, defesa, carga, cargaMax, frio, emboscada } = jack
+  return { ...batalha, vida, vidaMax, ataque, defesa, carga, cargaMax, frio, emboscada,
     especial: batalha.comando?.tipo === 'especial' }
 }
 
@@ -310,9 +312,10 @@ export function criarBatalhaDeBando(estado, rota, { anterior, nivel = anterior?.
     duracao: anterior?.duracao ?? ROTAS[rota].duracao,
     ultimo: migrarUltimo(anterior?.ultimo, rota, etapa), combatentes,
     inimigos: [], vidaRival: null, proximoRival: anterior?.proximoRival ?? INTERVALO.media,
-    goles: anterior?.goles ?? 0, esperaCombo: anterior?.esperaCombo ?? 0,
+    esperaCombo: anterior?.esperaCombo ?? 0,
     dadosViciados: anterior?.dadosViciados ?? false, rivais: anterior?.rivais ?? {},
-    comando: anterior?.comando ?? (anterior?.especial ? { tipo: 'especial', id: 'jack' } : null),
+    comando: anterior?.comando?.tipo === 'gole' ? null
+      : anterior?.comando ?? (anterior?.especial ? { tipo: 'especial', id: 'jack' } : null),
   })
   const encontro = encontroAtual(batalha)
   return anterior?.vidaRival > 0 && encontro ? iniciarEncontro(batalha, encontro, anterior.vidaRival) : batalha
@@ -373,20 +376,21 @@ export const novaBatalha = (estado, rota, anterior) => criarBatalhaDeBando(estad
 function evento(dados) {
   return {
     atacante: null, alvo: null, dano: 0, recebeu: 0, alvoJack: null,
-    especial: false, combo: false, gole: null, derrotado: false, critico: false, golpes: [],
+    especial: false, combo: false, cura: null, derrotado: false, critico: false, golpes: [],
     ...dados,
   }
 }
 
 function migrarUltimo(ultimo, rota, etapa) {
-  if (!ultimo || Array.isArray(ultimo.golpes)) return ultimo ?? null
-  if (ultimo.atacante || ultimo.alvoJack || ultimo.gole?.id) return evento(ultimo)
+  if (!ultimo) return null
+  const { gole, ...dados } = ultimo
+  if (Array.isArray(dados.golpes)) return gole ? null : dados
+  if (dados.atacante || dados.alvoJack) return evento(dados)
   const rival = CONFRONTOS[rota][etapa - Number(Boolean(ultimo.derrotado))]?.rival ?? null
   return evento({
-    ...ultimo,
+    ...dados,
     atacante: ultimo.dano ? 'jack' : null, alvo: ultimo.dano ? rival : null,
     alvoJack: ultimo.recebeu ? 'jack' : null,
-    gole: typeof ultimo.gole === 'number' ? { id: 'jack', cura: ultimo.gole } : ultimo.gole ?? null,
   })
 }
 
@@ -405,23 +409,36 @@ export function ordenarCombatentes(batalha, party) {
 
 const especialPronto = membro => !membro.ko && membro.carga >= membro.cargaMax
 
-function alvoDoGole(batalha, cerveja, comando) {
-  if (batalha.goles >= GOLE.maximo || !(cerveja >= GOLE.custo)) return null
-  const feridos = batalha.combatentes.filter(membro => !membro.ko && membro.vida < membro.vidaMax)
-  if (comando?.tipo === 'gole' && comando.id) return feridos.find(membro => membro.id === comando.id) ?? null
-  const pior = feridos.reduce((pior, membro) => !pior || membro.vida / membro.vidaMax < pior.vida / pior.vidaMax ? membro : pior, null)
-  if (comando?.tipo === 'gole') return pior
-  return batalha.vidaRival != null && pior && pior.vida <= pior.vidaMax * .35 ? pior : null
+function aceitaCura(membro, item) {
+  return membro.ko ? Boolean(item.reanima) : membro.vida < membro.vidaMax
+}
+
+function alvoDaCura(batalha, comando, estoque) {
+  const item = ITENS_CURA[comando.item]
+  if (!Object.hasOwn(ITENS_CURA, comando.item) || !(estoque[comando.item] > 0)) return null
+  return batalha.combatentes.find(membro => membro.id === comando.id && aceitaCura(membro, item)) ?? null
+}
+
+function curaAutomatica(batalha, estoque) {
+  const disponiveis = CURAS_POR_PRECO.filter(id => estoque[id] > 0)
+  if (!disponiveis.length) return null
+  const feridos = batalha.combatentes.filter(membro => membro.vida < membro.vidaMax * LIMIAR_CURA_AUTO)
+    .sort((a, b) => a.vida / a.vidaMax - b.vida / b.vidaMax)
+  for (const membro of feridos) {
+    const item = disponiveis.find(id => aceitaCura(membro, ITENS_CURA[id]))
+    if (item) return { alvo: membro, item }
+  }
+  return null
 }
 
 function alvoDoEspecial(batalha, comando) {
   if (comando?.tipo !== 'especial' || batalha.vidaRival == null) return null
-  return batalha.combatentes.find(membro => (!comando.id || membro.id === comando.id) && especialPronto(membro)) ?? null
+  return batalha.combatentes.find(membro => membro.id === comando.id && especialPronto(membro)) ?? null
 }
 
-export function podeComandarCombate(batalha, comando, cerveja) {
-  if (batalha.comando) return false
-  if (comando.tipo === 'gole') return !!alvoDoGole(batalha, cerveja, comando)
+export function podeComandarCombate(batalha, comando, estoque = {}) {
+  if (batalha.comando || desfechoDoCombate(batalha)) return false
+  if (comando.tipo === 'cura') return !!alvoDaCura(batalha, comando, estoque)
   return !!alvoDoEspecial(batalha, comando)
 }
 
@@ -437,7 +454,7 @@ export function resumirCombate(batalha) {
   const maxima = batalha.combatentes.reduce((total, membro) => total + membro.vidaMax, 0)
   return {
     venceu: desfecho === 'vitoria', desfecho, vida: maxima ? vida / maxima : 0,
-    goles: batalha.goles, espolio: batalha.espolio, distancia: batalha.distancia, passos: batalha.passo,
+    espolio: batalha.espolio, distancia: batalha.distancia, passos: batalha.passo,
     rivais: batalha.rivais ?? {},
   }
 }
@@ -525,9 +542,20 @@ function lutar(batalha, base, encontro, { vivos, prontos, antecipado, esperando,
   }))
 }
 
-// O passo também conta quando é gasto em um gole. Comando manual é opcional;
-// o saldo vem de fora e o consumidor debita apenas quando ultimo.gole está presente.
-export function passoCombate(batalha, { cerveja = 0, comando = batalha.comando } = {}) {
+function aplicarCura(base, alvo, id) {
+  const item = ITENS_CURA[id]
+  const cura = Math.min(alvo.vidaMax - alvo.vida,
+    Math.max(1, Math.round(alvo.vidaMax * (alvo.ko ? item.reanima : item.cura))))
+  const turno = alvo.ko ? filaDeTurnos(base)[0].turno + INTERVALO[alvo.velocidade] : alvo.proximoTurno
+  const combatentes = base.combatentes.map(membro => membro === alvo
+    ? { ...membro, vida: membro.vida + cura, ko: false, proximoTurno: turno } : membro)
+  return projetarJack(aplicarAlvos({
+    ...base, combatentes, ultimo: evento({ cura: { id: alvo.id, item: id, cura } }),
+  }))
+}
+
+// A cura ocupa um passo. Quem chama o motor debita o item apenas quando recebe o evento de cura.
+export function passoCombate(batalha, { estoque = {}, curaAuto = false, comando = batalha.comando } = {}) {
   if (desfechoDoCombate(batalha)) return batalha
   const confronto = encontroAtual(batalha)
   const lutando = batalha.vidaRival != null && !!confronto
@@ -536,23 +564,27 @@ export function passoCombate(batalha, { cerveja = 0, comando = batalha.comando }
   const antecipado = alvoDoEspecial(batalha, comando)
   const esperando = !antecipado && prontos.length === 2 && vivos.length === 3 && batalha.esperaCombo < 2
   const combo = !antecipado && prontos.length >= 2 && !esperando
-  // O gole passa um passo da espera sem gastar carga. Fora da luta a espera fica pausada.
+  // A cura passa um passo da espera sem gastar carga. Fora da luta a espera fica pausada.
   const esperaCombo = batalha.esperaCombo + Number(esperando)
   const base = { ...batalha, passo: batalha.passo + 1, proximo: batalha.proximo + 1,
     ultimo: null, comando: null, especial: false, esperaCombo }
-  const goleManual = comando?.tipo === 'gole' ? alvoDoGole(batalha, cerveja, comando) : null
-  const alvo = goleManual ?? (antecipado || combo ? null : alvoDoGole(batalha, cerveja))
-  if (alvo) {
-    const cura = Math.min(alvo.cura, alvo.vidaMax - alvo.vida)
-    const combatentes = batalha.combatentes.map(membro => membro === alvo ? { ...membro, vida: membro.vida + cura } : membro)
-    return projetarJack({ ...base, combatentes, goles: batalha.goles + 1, ultimo: evento({ gole: { id: alvo.id, cura } }) })
-  }
+  const manual = comando?.tipo === 'cura' ? alvoDaCura(batalha, comando, estoque) : null
+  if (manual) return aplicarCura(base, manual, comando.item)
+  const auto = curaAuto && lutando && !antecipado && !combo ? curaAutomatica(batalha, estoque) : null
+  if (auto) return aplicarCura(base, auto.alvo, auto.item)
   if (lutando) return lutar(batalha, base, confronto, { vivos, prontos, antecipado, esperando, combo })
-  const distancia = Math.min(100, batalha.distancia + 100 / batalha.duracao)
-  if (confronto && distancia >= confronto.inicio) {
-    return iniciarEncontro({ ...base, distancia: confronto.inicio }, confronto)
+  const distancia = Math.min(confronto?.inicio ?? 100, batalha.distancia + 100 / batalha.duracao)
+  const trechosAndados = TRECHOS[batalha.rota]
+    .filter(trecho => trecho.inicio > batalha.distancia && trecho.inicio <= distancia).length
+  const combatentes = trechosAndados ? batalha.combatentes.map(membro => membro.ko ? membro : {
+    ...membro, vida: Math.min(membro.vidaMax,
+      membro.vida + Math.max(1, Math.round(membro.vidaMax * REGENERACAO_TRECHO)) * trechosAndados),
+  }) : batalha.combatentes
+  const caminhada = projetarJack({ ...base, distancia, combatentes, inimigos: [] })
+  if (distancia === confronto?.inicio) {
+    return iniciarEncontro(caminhada, confronto)
   }
-  return { ...base, distancia, inimigos: [] }
+  return caminhada
 }
 
 export const atravessar = batalha => passoCombate(batalha)

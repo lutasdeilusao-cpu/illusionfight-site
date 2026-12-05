@@ -338,3 +338,42 @@ export async function testarTab(aba, falhar, registrar) {
     }
   } finally { await page.evaluate(() => { delete window.__caosFoco }).catch(() => {}) }
 }
+
+// Luta beat'em up: ninguém pode ficar empilhado no palco, todo membro vivo luta e todo inimigo tem um oponente.
+// Mede duas vezes com intervalo para não acusar quadro de transição.
+export async function verificarLuta(aba, falhar) {
+  const medir = () => aba.page.evaluate(() => {
+    const palco = document.querySelector('.jdb-luta-palco')
+    if (!palco?.checkVisibility()) return null
+    const caixa = el => el.getBoundingClientRect()
+    const membros = [...palco.querySelectorAll('.jdb-percurso-membro')].map(el => ({
+      id: el.dataset.membro, alvo: el.dataset.alvo || '', r: caixa(el),
+      ko: Boolean(el.querySelector('[data-acao="ko"]')) }))
+    const rivais = [...palco.querySelectorAll('.jdb-percurso-rival[data-caiu="false"]')].map(el => ({
+      id: el.dataset.inimigo, alvo: el.dataset.alvo || '', chegou: el.dataset.chegou === 'true' }))
+    const sobre = (a, b) => {
+      const x = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left))
+      const y = Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top))
+      return x * y / Math.min(a.width * a.height, b.width * b.height || 1)
+    }
+    const empilhados = []
+    for (let i = 0; i < membros.length; i++) for (let j = i + 1; j < membros.length; j++)
+      if (sobre(membros[i].r, membros[j].r) > .55) empilhados.push(`${membros[i].id}+${membros[j].id}`)
+    const vivos = membros.filter(m => !m.ko)
+    const lutando = rivais.some(r => r.chegou)
+    return {
+      empilhados,
+      parados: lutando ? vivos.filter(m => !m.alvo).map(m => m.id) : [],
+      semOponente: rivais.filter(r => r.chegou && !vivos.some(m => m.id === r.alvo)).map(r => r.id),
+    }
+  })
+  const a = await medir()
+  if (!a) return
+  await espera(1200)
+  const b = await medir()
+  if (!b) return
+  const persistiu = campo => a[campo].filter(x => b[campo].includes(x))
+  for (const par of persistiu('empilhados')) falhar('luta-empilhada', 'média', `Personagens um em cima do outro no palco · ${par}`)
+  for (const id of persistiu('parados')) falhar('luta-membro-parado', 'alta', `Membro vivo sem inimigo enquanto o bando luta · ${id}`)
+  for (const id of persistiu('semOponente')) falhar('luta-inimigo-sem-alvo', 'alta', `Inimigo no palco sem oponente vivo · ${id}`)
+}

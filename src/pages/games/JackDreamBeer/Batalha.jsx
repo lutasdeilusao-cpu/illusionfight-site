@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { arteJack } from './arte'
 import { sfx } from './Som'
-import { ROTAS } from './world'
-import { CONFRONTOS, GOLE, TRECHOS, encontroAtual, podeComandarCombate, trechoAtual } from './combate'
+import { ITENS_CURA, ROTAS } from './world'
+import { CONFRONTOS, TRECHOS, encontroAtual, podeComandarCombate, trechoAtual } from './combate'
+import { AlternarCura, IconeCura, TutorialCura } from './Cura'
 import { XpMembro } from './Progresso'
 import './Batalha.css'
 import { FAIXAS } from './bando'
@@ -30,26 +31,28 @@ function MedidorVida({ vida, maxima, nome }) {
   return <meter min={0} max={maxima} value={vida} aria-label={nome} />
 }
 
-function FichaMembro({ membro, progresso, t, selecionado, lutando }) {
+function FichaMembro({ membro, progresso, t, selecionado, lutando, selecionar }) {
   const { id, vida, vidaMax, carga, cargaMax, ko } = membro
   const nome = t(`membro-${id}`)
   return (
-    <div className="jdb-luta-ficha jdb-luta-membro" data-membro={id} data-ko={ko} data-selecionado={selecionado}>
-      <div className="jdb-luta-retrato">
+    <button type="button" className="jdb-luta-ficha jdb-luta-membro" data-membro={id} data-ko={ko}
+      aria-pressed={selecionado} aria-label={`${nome} · ${ko ? t('nocauteado') : `${t('vida')} ${vida}/${vidaMax}`}`}
+      onClick={() => selecionar(selecionado ? null : id)}>
+      <span className="jdb-luta-retrato">
         <RetratoMembro id={id} />
         <strong>{nome}</strong>
-      </div>
+      </span>
       <MedidorVida vida={vida} maxima={vidaMax} nome={`${nome} · ${t('vida')}`} />
-      <div className="jdb-luta-condicao">
+      <span className="jdb-luta-condicao">
         <span className="jdb-luta-vida">{vida}/{vidaMax}</span>
         <span>{t(ko ? 'nocauteado' : lutando ? 'lutando' : 'aCaminho')}</span>
-      </div>
+      </span>
       <span className="jdb-luta-cargas" role="meter" aria-label={`${nome} · ${t('cargaMembro')}`}
         aria-valuemin={0} aria-valuemax={cargaMax} aria-valuenow={carga}>
         {Array.from({ length: cargaMax }, (_, i) => <i key={i} data-cheio={i < carga} />)}
       </span>
       <XpMembro membro={progresso ?? membro} t={t} />
-    </div>
+    </button>
   )
 }
 
@@ -67,7 +70,7 @@ function Impacto({ dano, cura, tipo, passo }) {
     <span className="jdb-efeitos-alvo" aria-hidden="true">
       <span key={`fx-${passo}`} className="jdb-fx-impacto" data-efeito={tipo} />
       {dano > 0 && <span key={`dano-${passo}`} className="jdb-luta-dano" data-efeito={tipo}>−{dano}</span>}
-      {cura > 0 && <span key={`gole-${passo}`} className="jdb-luta-dano jdb-luta-cura">+{cura}</span>}
+      {cura > 0 && <span key={`cura-${passo}`} className="jdb-luta-dano jdb-luta-cura">+{cura}</span>}
     </span>
   )
 }
@@ -120,12 +123,11 @@ function lugaresNasFaixas(atores, centro, lado) {
   })
 }
 
-export function Batalha({ batalha, membros, velocidade, cerveja, t, agir }) {
+export function Batalha({ batalha, membros, velocidade, estoque, curaAuto, nivelBando, tutorialCuraVisto, t, agir }) {
   const { rota, passo, ultimo, distancia, combatentes, inimigos } = batalha
-  const [alvoEscolhido, setAlvoEscolhido] = useState('')
-  const vivos = combatentes.filter(membro => !membro.ko)
-  const alvo = vivos.find(membro => membro.id === alvoEscolhido)
-  const gole = ultimo?.gole
+  const [alvoEscolhido, setAlvoEscolhido] = useState(null)
+  const alvo = combatentes.find(membro => membro.id === alvoEscolhido)
+  const cura = ultimo?.cura
   const golpes = ultimo?.golpes ?? []
   const trecho = trechoAtual(rota, distancia)
   const restantes = inimigos.filter(inimigo => inimigo.vida > 0)
@@ -158,7 +160,7 @@ export function Batalha({ batalha, membros, velocidade, cerveja, t, agir }) {
   useEffect(() => {
     if (!ultimo || ouvido.current === ultimo) return undefined
     ouvido.current = ultimo
-    if (ultimo.gole) { sfx.gole(); return undefined }
+    if (ultimo.cura) { sfx.cura(); return undefined }
     if (ultimo.especial) sfx.especial()
     else if (ultimo.dano) sfx.soco()
     const sons = []
@@ -168,9 +170,8 @@ export function Batalha({ batalha, membros, velocidade, cerveja, t, agir }) {
     return () => sons.forEach(clearTimeout)
   }, [ultimo])
 
-  const alvoRotulo = alvo ? ` · ${t(`membro-${alvo.id}`)}` : ''
-  const golesRestantes = GOLE.maximo - batalha.goles
-  const podeUsar = tipo => podeComandarCombate(batalha, { tipo, id: alvo?.id }, cerveja)
+  const nomeAlvo = alvo ? t(`membro-${alvo.id}`) : ''
+  const podeUsar = (tipo, item) => podeComandarCombate(batalha, { tipo, id: alvo?.id, item }, estoque)
   const chegou = lutando && !ultimo && distancia === encontro?.inicio
   return (
     <section className="jdb-luta jdb-travessia" aria-labelledby="jdb-luta-titulo">
@@ -195,7 +196,7 @@ export function Batalha({ batalha, membros, velocidade, cerveja, t, agir }) {
             {aliadosNoPalco.map(lugar => (
               <Combatente key={lugar.id} membro={lugar.membro} golpe={lugar.ataque} lugar={lugar}
                 lutando={lutando || !!ultimo?.derrotado} passo={passo} t={t} ferida={lugar.ferida}
-                cura={gole?.id === lugar.id ? gole.cura : 0} />
+                cura={cura?.id === lugar.id ? cura.cura : 0} />
             ))}
             {rivaisNoPalco.map((inimigo, i) => (
               <Rival key={inimigo.id} inimigo={inimigo} chegou={chegou} combo={combo} passo={passo} t={t}
@@ -222,28 +223,28 @@ export function Batalha({ batalha, membros, velocidade, cerveja, t, agir }) {
         <div className="jdb-luta-bando">
           {combatentes.map(membro => (
             <FichaMembro key={membro.id} membro={membro} progresso={membros?.[membro.id]} t={t}
-              selecionado={alvo?.id === membro.id} lutando={lutando} />
+              selecionado={alvo?.id === membro.id} lutando={lutando} selecionar={setAlvoEscolhido} />
           ))}
         </div>
-        <div className="jdb-luta-golpes">
-          {combatentes.length > 1 && (
-            <select className="jdb-luta-alvo" value={alvo?.id ?? ''} aria-label={t('alvoDoBando')}
-              onChange={e => setAlvoEscolhido(e.target.value)}>
-              <option value="">{t('alvoAutomatico')}</option>
-              {vivos.map(membro => <option key={membro.id} value={membro.id}>{t(`membro-${membro.id}`)}</option>)}
-            </select>
-          )}
-          <button type="button" className="jdb-medalha jdb-medalha-g" data-jdb-atalho="x" aria-label={`${t('gole')}${alvoRotulo} (Q / X)`}
-            disabled={!podeUsar('gole')} onClick={() => agir('gole', alvo?.id)}>
-            <img src={arteJack('icone-garrafa') ?? arteJack('acao-curar')} alt="" />
-            <small>{golesRestantes}</small>
-          </button>
-          <button type="button" className="jdb-medalha jdb-medalha-g" data-jdb-atalho="y" aria-label={`${t('especial')}${alvoRotulo} (E / Y)`}
-            disabled={!podeUsar('especial')} onClick={() => agir('especial', alvo?.id)}>
-            <img src={arteJack('acao-contra')} alt="" />
-          </button>
-        </div>
+        {alvo ? (
+          <div className="jdb-luta-acoes-membro" role="group" aria-label={t('acoesDoMembro').replace('{membro}', nomeAlvo)}>
+            {Object.entries(ITENS_CURA).filter(([id, item]) => nivelBando >= item.nivelMin || estoque[id] > 0)
+              .map(([id, item]) => (
+                <button key={id} type="button" className="jdb-luta-acao-membro" data-cura-item={id}
+                  disabled={!podeUsar('cura', id)} onClick={() => agir('cura', alvo.id, id)}>
+                  <IconeCura id={id} />
+                  <span>{t(id)} <small>+{(alvo.ko && item.reanima ? item.reanima : item.cura) * 100}% · ×{estoque[id]}</small></span>
+                </button>
+              ))}
+            <button type="button" className="jdb-luta-acao-membro" data-jdb-atalho="y"
+              aria-label={`${t('especial')} · ${nomeAlvo} (E / Y)`}
+              disabled={!podeUsar('especial')} onClick={() => agir('especial', alvo.id)}>
+              <img src={arteJack('acao-contra')} alt="" />{t('especial')}
+            </button>
+          </div>
+        ) : !tutorialCuraVisto && <TutorialCura t={t} agir={agir} />}
         <div className="jdb-preview-acoes">
+          <AlternarCura ativa={curaAuto} t={t} agir={agir} />
           <button type="button" className="jdb-luta-recuar" onClick={() => agir('tela', batalha.origem)}>
             <img src={arteJack('nav-mapa')} alt="" />{t('deixarRodando')}
           </button>
