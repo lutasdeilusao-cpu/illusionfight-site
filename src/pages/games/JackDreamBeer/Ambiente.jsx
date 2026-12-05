@@ -28,7 +28,8 @@ const POCAS = [[22, 64], [48, 71], [71, 58], [36, 88], [83, 92], [57, 38], [14, 
 export default function Ambiente({ cidade, noite, parado, chuva, acesos = [] }) {
   const perto = ([x, y]) => acesos.some(([ax, ay]) => Math.hypot(ax - x, ay - y) < 20)
   if (parado) return null
-  const trilha = TRILHAS[cidade]
+  // Bairros de Marelia: trânsito da Marelia antiga, halos nos 5 lugares do bairro
+  const trilha = TRILHAS[cidade] ?? { ...TRILHAS.marelia, halos: [[18, 80], [80, 80], [75, 45], [22, 47], [45, 12]] }
   const carro = arteJack('fx-carro')
   const pedestres = [arteJack('fx-pedestre-1'), arteJack('fx-pedestre-2')]
   const halo = arteJack('fx-halo')

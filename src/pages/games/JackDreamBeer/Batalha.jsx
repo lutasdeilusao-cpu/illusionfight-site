@@ -1,16 +1,76 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { arteJack } from './arte'
 import { sfx } from './Som'
-import { ESPOLIO_DO_RIVAL } from './world'
-import { CONFRONTOS, TRECHOS, encontroAtual, trechoAtual } from './combate'
-import { ROTAS } from './world'
+import { ESPOLIO_DO_RIVAL, ROTAS } from './world'
+import { CARGA_ESPECIAL, CONFRONTOS, GOLE, TRECHOS, encontroAtual, trechoAtual } from './combate'
 import './Batalha.css'
 
-function FichaLuta({ nome, vida, maxima, lado }) {
+const ARTES_MEMBRO = { jack: 'jack-percurso', kim: 'kim-diabo-percurso', nina: 'nina-percurso' }
+
+export function RetratoMembro({ id }) {
+  const retrato = arteJack(`retrato-${id}`)
   return (
-    <div className="jdb-luta-ficha" data-lado={lado}>
-      <div><strong>{nome}</strong><span>{vida}/{maxima}</span></div>
-      <meter min={0} max={maxima} value={vida} aria-label={nome} />
+    <span className="jdb-retrato-membro" data-folha={!retrato}>
+      <img src={retrato ?? arteJack(ARTES_MEMBRO[id])} alt="" />
+    </span>
+  )
+}
+
+export function FolhaMembro({ id, acao }) {
+  return (
+    <div className="jdb-percurso-sprite" data-acao={acao}>
+      <img src={arteJack(ARTES_MEMBRO[id])} alt="" />
+    </div>
+  )
+}
+
+function MedidorVida({ vida, maxima, nome }) {
+  return <meter min={0} max={maxima} value={vida} aria-label={nome} />
+}
+
+function FichaMembro({ membro, t, selecionar, selecionado }) {
+  const { id, vida, vidaMax, carga, cargaMax, ko } = membro
+  const nome = t(`membro-${id}`)
+  return (
+    <div className="jdb-luta-ficha jdb-luta-membro" data-membro={id} data-ko={ko} data-selecionado={selecionado}>
+      {selecionar ? (
+        <button type="button" className="jdb-luta-alvo" aria-label={nome} aria-pressed={selecionado}
+          disabled={ko} onClick={selecionar}><RetratoMembro id={id} /></button>
+      ) : <RetratoMembro id={id} />}
+      <div className="jdb-luta-medidores">
+        <strong>{nome}</strong>
+        <MedidorVida vida={vida} maxima={vidaMax} nome={`${nome} · ${t('vida')}`} />
+        <span className="jdb-luta-vida">{vida}/{vidaMax}</span>
+        <span className="jdb-luta-cargas" role="meter" aria-label={`${nome} · ${t('cargaMembro')}`}
+          aria-valuemin={0} aria-valuemax={cargaMax} aria-valuenow={carga}>
+          {Array.from({ length: cargaMax }, (_, i) => <i key={i} data-cheio={i < carga} />)}
+        </span>
+      </div>
+    </div>
+  )
+}
+
+function posicionar(x, escala) {
+  return elemento => {
+    if (!elemento) return
+    elemento.style.setProperty('--jdb-x', `${x}%`)
+    if (escala != null) elemento.style.setProperty('--jdb-escala', escala)
+  }
+}
+
+function Efeito({ tipo, x }) {
+  return <span className="jdb-fx-impacto" data-efeito={tipo} ref={x == null ? undefined : posicionar(x)} aria-hidden="true" />
+}
+
+function Combatente({ membro, atacou, especial, parado, passo, posicao, cura, ferida }) {
+  const acao = membro.ko ? 'ko' : atacou ? especial ? 'forte' : 'golpe' : parado ? 'guarda' : 'passo'
+  return (
+    <div className="jdb-percurso-membro" data-membro={membro.id} data-faixa={membro.faixa} ref={posicionar(posicao)}>
+      <FolhaMembro key={atacou ? passo : acao} id={membro.id} acao={acao} />
+      {ferida > 0 && <Efeito key={`ferida-${passo}`} tipo="ferida" />}
+      {cura > 0 && <Efeito key={`cura-${passo}`} tipo="cura" />}
+      {ferida > 0 && <span key={`dano-${passo}`} className="jdb-luta-dano jdb-luta-ferida" aria-hidden="true">−{ferida}</span>}
+      {cura > 0 && <span key={`gole-${passo}`} className="jdb-luta-dano jdb-luta-cura" aria-hidden="true">+{cura}</span>}
     </div>
   )
 }
@@ -20,32 +80,44 @@ function coordenada(distancia, trecho) {
 }
 
 export function Batalha({ batalha, velocidade, t, agir }) {
-  const { rota, vida, vidaMax, vidaRival, passo, ultimo, distancia } = batalha
+  const { rota, vidaRival, passo, ultimo, distancia } = batalha
+  const [alvoEscolhido, setAlvoEscolhido] = useState(null)
+  const combatentes = batalha.combatentes ?? [{
+    id: 'jack', faixa: 'frente', vida: batalha.vida, vidaMax: batalha.vidaMax, ko: batalha.vida <= 0,
+    carga: batalha.carga ?? 0, cargaMax: batalha.cargaMax ?? CARGA_ESPECIAL,
+  }]
+  const emBando = combatentes.length > 1
+  const alvo = emBando ? combatentes.find(membro => membro.id === alvoEscolhido && !membro.ko) : null
+  const candidatos = alvo ? [alvo] : combatentes.filter(membro => !membro.ko)
+  const gole = typeof ultimo?.gole === 'number' ? { id: 'jack', cura: ultimo.gole } : ultimo?.gole
+  const atacantes = ultimo?.dano > 0 ? ultimo.participantes ?? [ultimo.atacante ?? 'jack'] : []
+  const combo = Boolean(ultimo?.combo)
   const encontro = encontroAtual(batalha)
   const trecho = trechoAtual(rota, distancia)
-  const lutando = vidaRival != null
+  const lutando = vidaRival != null && !!encontro
   // no passo da chegada a posição ainda está andando: só entra em guarda depois, e aí trava a posição
   const parado = lutando && ultimo != null
-  const golpeando = Boolean(ultimo?.dano)
   const distanciaInteira = Math.floor(distancia)
-  const jackMundo = coordenada(distancia, trecho)
-  const camera = Math.min(150, Math.max(0, jackMundo - 42))
-  const posicaoJack = jackMundo - camera
+  const frenteMundo = coordenada(distancia, trecho)
+  const camera = Math.min(150, Math.max(0, frenteMundo - 42))
+  const posicaoFrente = Math.max(8 + (combatentes.length - 1) * 9, frenteMundo - camera)
   const rivais = CONFRONTOS[rota]
+  const caiu = ultimo?.derrotado ? rivais[batalha.etapa - 1] : null
   const adversarios = rivais.slice(batalha.etapa, batalha.etapa + 2)
     .filter(alvo => alvo.inicio >= trecho.inicio && alvo.inicio < trecho.fim)
     .map(alvo => {
       const rivalMundo = coordenada(alvo.inicio, trecho)
-      const aprox = Math.min(19, (rivalMundo - jackMundo) * .32)
+      const aprox = Math.min(19, (rivalMundo - frenteMundo) * .32)
       return {
         ...alvo,
-        x: Math.max(posicaoJack + 11, rivalMundo - camera - aprox),
-        animacao: alvo !== encontro || !parado ? 'passo' : ultimo?.recebeu ? 'golpe' : 'parado',
+        x: Math.max(posicaoFrente + 11, rivalMundo - camera - aprox),
+        animacao: alvo.inicio !== encontro?.inicio || !parado ? 'passo'
+          : ultimo.recebeu ? 'golpe' : ultimo.dano ? 'atingido' : 'parado',
       }
     })
     .filter(alvo => alvo.x <= 107)
-  if (ultimo?.derrotado) {
-    adversarios.unshift({ ...rivais[batalha.etapa - 1], x: posicaoJack + 11, animacao: 'cair' })
+  if (caiu) {
+    adversarios.unshift({ ...caiu, x: posicaoFrente + 11, animacao: 'cair' })
   }
   // som de cada troca (só quando a luta está na tela)
   const ouvido = useRef(passo)
@@ -53,16 +125,18 @@ export function Batalha({ batalha, velocidade, t, agir }) {
     if (ouvido.current === passo || !ultimo) return
     ouvido.current = passo
     if (ultimo.gole) return sfx.gole()
-    if (ultimo.especial) sfx.especial(); else if (ultimo.dano) sfx.soco()
+    if (ultimo.especial) sfx.especial()
+    else if (ultimo.dano) sfx.soco()
     if (ultimo.recebeu) setTimeout(sfx.ferido, 160)
     if (ultimo.derrotado) setTimeout(sfx.queda, 120)
   }, [passo, ultimo])
-  const caiu = ultimo?.derrotado ? rivais[batalha.etapa - 1] : null
   const largou = caiu && ESPOLIO_DO_RIVAL[caiu.rival] && (batalha.espolio?.[ESPOLIO_DO_RIVAL[caiu.rival]] ?? 0) > 0
     ? ESPOLIO_DO_RIVAL[caiu.rival] : null
   useEffect(() => { if (largou) setTimeout(sfx.espolio, 380) }, [largou, passo])
-  const xRival = adversarios.find(a => a.animacao !== 'passo')?.x ?? posicaoJack + 11
-  const acaoJack = golpeando ? 'golpe' : parado ? 'guarda' : 'passo'
+  const xRival = adversarios.find(a => a.animacao !== 'passo')?.x ?? posicaoFrente + 11
+  const alvoFerido = ultimo?.alvoJack ?? 'jack'
+  const alvoRotulo = alvo ? ` · ${t(`membro-${alvo.id}`)}` : ''
+  const golesRestantes = GOLE.maximo - (batalha.goles ?? 0)
   return (
     <section className="jdb-luta jdb-travessia" aria-labelledby="jdb-luta-titulo">
       <header className="jdb-luta-topo">
@@ -70,47 +144,43 @@ export function Batalha({ batalha, velocidade, t, agir }) {
         <span>{distanciaInteira}%</span>
       </header>
       <figure key={trecho.arte} className="jdb-luta-palco" data-transporte={!!trecho.transporte} data-parado={parado}
-        data-tremor={ultimo?.especial ? 'forte' : ultimo?.recebeu ? 'leve' : undefined} data-passo={passo % 2}
-        style={{ '--jdb-passo-tempo': `${1000 / velocidade}ms` }}>
+        data-tremor={combo || ultimo?.especial ? 'forte' : ultimo?.recebeu ? 'leve' : undefined} data-passo={passo % 2}
+        ref={elemento => elemento?.style.setProperty('--jdb-passo-tempo', `${1000 / velocidade}ms`)}>
         <img className="jdb-luta-cenario" src={arteJack(trecho.arte)} alt=""
-          style={trecho.transporte ? undefined : { left: `${-camera}%` }} />
+          ref={trecho.transporte ? undefined : posicionar(-camera)} />
         <div className="jdb-luta-fichas">
-          <FichaLuta nome="Jack" vida={vida} maxima={vidaMax} lado="jack" />
-          {lutando && <FichaLuta nome={t(encontro.rival)} vida={vidaRival} maxima={encontro.vida} lado="rival" />}
+          {!emBando && <FichaMembro membro={combatentes[0]} t={t} />}
+          {lutando && (
+            <div className="jdb-luta-ficha" data-lado="rival">
+              <div><strong>{t(encontro.rival)}</strong><span>{vidaRival}/{encontro.vida}</span></div>
+              <MedidorVida vida={vidaRival} maxima={encontro.vida} nome={t(encontro.rival)} />
+            </div>
+          )}
         </div>
         {trecho.transporte ? (
           <figcaption className="jdb-chegada"><img src={arteJack('nav-viagem')} alt="" />{t('destinoViaduto')}</figcaption>
         ) : (
           <>
-            <div className="jdb-percurso-jack" style={{ left: `${posicaoJack}%` }}>
-              <div key={golpeando ? passo : acaoJack} className="jdb-percurso-sprite" data-acao={acaoJack}
-                style={{ backgroundImage: `url("${arteJack('jack-percurso')}")` }} />
-            </div>
-            {adversarios.map(alvo => (
-              <div key={alvo.inicio} className="jdb-percurso-rival" data-rival={alvo.rival}
-                style={{ left: `${alvo.x}%`, '--jdb-escala': alvo.escala }}>
-                <div key={alvo.animacao === 'golpe' ? passo : alvo.animacao}
-                  className="jdb-percurso-rival-sprite" data-acao={alvo.animacao}
-                  style={{ backgroundImage: `url("${arteJack(`rival-${alvo.rival}`)}")` }} />
+            {combatentes.map(membro => (
+              <Combatente key={membro.id} membro={membro} atacou={atacantes.includes(membro.id)} especial={ultimo?.especial}
+                parado={parado} passo={passo} posicao={posicaoFrente} cura={gole?.id === membro.id ? gole.cura : 0}
+                ferida={alvoFerido === membro.id ? ultimo?.recebeu : 0} />
+            ))}
+            {adversarios.map(rival => (
+              <div key={rival.inicio} className="jdb-percurso-rival" data-rival={rival.rival} ref={posicionar(rival.x, rival.escala)}>
+                <div key={['golpe', 'atingido'].includes(rival.animacao) ? passo : rival.animacao}
+                  className="jdb-percurso-rival-sprite" data-acao={rival.animacao}>
+                  <img src={arteJack(`rival-${rival.rival}`)} alt="" />
+                </div>
               </div>
             ))}
             {ultimo?.dano > 0 && (
-              <span key={`fx-${passo}`} className="jdb-fx-impacto" data-especial={!!ultimo.especial}
-                style={{ left: `${xRival - 3}%`, backgroundImage: arteJack(ultimo.especial ? 'fx-especial' : 'fx-impacto') ? `url("${arteJack(ultimo.especial ? 'fx-especial' : 'fx-impacto')}")` : undefined }} aria-hidden="true" />
+              <Efeito key={`fx-${passo}`} tipo={combo ? 'bando' : ultimo.especial ? 'especial' : 'impacto'} x={xRival - 3} />
             )}
-            {ultimo?.recebeu > 0 && (
-              <span key={`fxj-${passo}`} className="jdb-fx-impacto jdb-fx-no-jack" style={{ left: `${posicaoJack + 2}%`,
-                backgroundImage: arteJack('fx-impacto') ? `url("${arteJack('fx-impacto')}")` : undefined }} aria-hidden="true" />
-            )}
-            {ultimo?.gole > 0 && arteJack('fx-cura') && (
-              <span key={`fxc-${passo}`} className="jdb-fx-impacto jdb-fx-cura" style={{ left: `${posicaoJack}%`, backgroundImage: `url("${arteJack('fx-cura')}")` }} aria-hidden="true" />
-            )}
-            {largou && <img key={`esp-${passo}`} className="jdb-fx-espolio" src={arteJack(`espolio-${largou}`)} alt="" style={{ left: `${posicaoJack + 11}%` }} />}
-            {ultimo?.especial && <span key={`flash-${passo}`} className="jdb-fx-flash" aria-hidden="true" />}
-            {ultimo?.dano > 0 && <span key={`dano-${passo}`} className="jdb-luta-dano jdb-luta-acerto" style={{ left: `${xRival}%` }} aria-hidden="true">−{ultimo.dano}</span>}
-            {ultimo?.gole > 0 && <span key={`gole-${passo}`} className="jdb-luta-dano jdb-luta-cura" style={{ left: `${posicaoJack}%` }} aria-hidden="true">+{ultimo.gole}</span>}
-            {ultimo?.especial && <span key={`esp-${passo}`} className="jdb-luta-especial" style={{ left: `${posicaoJack + 10}%` }} aria-hidden="true">✶</span>}
-            {ultimo?.recebeu > 0 && <span key={`ferida-${passo}`} className="jdb-luta-dano jdb-luta-ferida" style={{ left: `${posicaoJack}%` }} aria-hidden="true">−{ultimo.recebeu}</span>}
+            {largou && <img key={`esp-${passo}`} className="jdb-fx-espolio" src={arteJack(`espolio-${largou}`)} alt="" ref={posicionar(xRival)} />}
+            {(combo || ultimo?.especial) && <span key={`flash-${passo}`} className="jdb-fx-flash" data-bando={combo} aria-hidden="true" />}
+            {combo && <span className="jdb-luta-combo" role="status">{t('golpeDoBando')}</span>}
+            {ultimo?.dano > 0 && <span key={`dano-${passo}`} className="jdb-luta-dano jdb-luta-acerto" ref={posicionar(xRival)} aria-hidden="true">−{ultimo.dano}</span>}
           </>
         )}
       </figure>
@@ -125,17 +195,24 @@ export function Batalha({ batalha, velocidade, t, agir }) {
           ))}
         </ol>
       </div>
-      <div className="jdb-luta-golpes">
-        <button type="button" className="jdb-medalha jdb-medalha-g" data-jdb-atalho="x" aria-label={`${t('gole')} (Q / X)`}
-          disabled={(batalha.goles ?? 0) >= 3 || vida >= vidaMax} onClick={() => agir('gole')}>
-          <img src={arteJack('icone-garrafa') ?? arteJack('acao-curar')} alt="" />
-          <small>{3 - (batalha.goles ?? 0)}</small>
-        </button>
-        <div className="jdb-luta-carga" aria-label={t('especial')}>
-          {Array.from({ length: batalha.cargaMax ?? 4 }, (_, i) => <span key={i} data-cheio={i < (batalha.carga ?? 0)} />)}
+      {emBando && (
+        <div className="jdb-luta-bando" role="group" aria-label={t('alvoDoBando')}>
+          {combatentes.map(membro => (
+            <FichaMembro key={membro.id} membro={membro} t={t} selecionado={alvo?.id === membro.id}
+              selecionar={() => setAlvoEscolhido(alvo?.id === membro.id ? null : membro.id)} />
+          ))}
         </div>
-        <button type="button" className="jdb-medalha jdb-medalha-g" data-jdb-atalho="y" aria-label={`${t('especial')} (E / Y)`}
-          disabled={!lutando || (batalha.carga ?? 0) < (batalha.cargaMax ?? 4) || batalha.especial} onClick={() => agir('especial')}>
+      )}
+      <div className="jdb-luta-golpes">
+        <button type="button" className="jdb-medalha jdb-medalha-g" data-jdb-atalho="x" aria-label={`${t('gole')}${alvoRotulo} (Q / X)`}
+          disabled={golesRestantes <= 0 || !!batalha.comando || !candidatos.some(membro => membro.vida < membro.vidaMax)}
+          onClick={() => agir('gole', alvo?.id)}>
+          <img src={arteJack('icone-garrafa') ?? arteJack('acao-curar')} alt="" />
+          <small>{golesRestantes}</small>
+        </button>
+        <button type="button" className="jdb-medalha jdb-medalha-g" data-jdb-atalho="y" aria-label={`${t('especial')}${alvoRotulo} (E / Y)`}
+          disabled={!lutando || !!batalha.comando || batalha.especial || !candidatos.some(membro => membro.carga >= membro.cargaMax)}
+          onClick={() => agir('especial', alvo?.id)}>
           <img src={arteJack('acao-contra')} alt="" />
         </button>
       </div>

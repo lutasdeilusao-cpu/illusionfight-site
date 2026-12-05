@@ -1,0 +1,174 @@
+import assert from 'node:assert/strict'
+import { registerHooks } from 'node:module'
+import test from 'node:test'
+import { migrarEstadoJack, novaPartida, VERSAO_SAVE } from '../engine.js'
+
+// Isola as dependências de navegador. A restauração e o avanço de tempo usam o motor real.
+const stubs = {
+  react: 'export const useCallback = fn => fn, useEffect = () => {}, useRef = current => ({ current }), useState = valor => [valor, () => {}]',
+  '../../../lib/supabase': 'export const supabase = { from: (...args) => globalThis.supabaseDoTeste.from(...args) }',
+  './Vigia': 'export const comparar = (antes, depois) => ({ antes: antes.segundos, depois: depois.segundos })',
+}
+const hooks = registerHooks({
+  resolve(specifier, context, nextResolve) {
+    if (context.parentURL?.endsWith('/useJornada.js') && Object.hasOwn(stubs, specifier)) {
+      return { url: 'data:text/javascript,' + encodeURIComponent(stubs[specifier]), shortCircuit: true }
+    }
+    return nextResolve(specifier, context)
+  },
+})
+const { default: useJornada, restaurar, SLOT_ACELERADO } = await import('../useJornada.js')
+hooks.deregister()
+
+const agora = Date.UTC(2026, 11, 5)
+const registro = (state, version = 1, ausencia = 0) => ({
+  state, schema_version: version, revision: 4, slot: SLOT_ACELERADO,
+  clock_at: new Date(agora - ausencia * 1000).toISOString(),
+})
+
+function legado() {
+  const { bando, ordem, ...estado } = novaPartida()
+  return { ...estado, tela: 'mapa', segundos: 60, velocidade: 12,
+    itens: { socoIngles: true, guardaChuva: true, patua: true, fedora: true },
+    melhorias: { socoIngles: 2, patua: 1 },
+    flags: { bengala: true },
+  }
+}
+
+test('restaura equipamento explícito, inclusive espaço manualmente vazio', () => {
+  const salvo = legado()
+  salvo.equipado = { arma: null, cabeca: 'fedora', acessorio: 'patua' }
+  const sessao = restaurar(registro(salvo), agora)
+  const { estado } = sessao
+  assert.equal(sessao.revision, 4)
+  assert.equal(estado.velocidade, 12)
+  assert.equal(estado.ordem, 60)
+  assert.deepEqual(estado.bando.party, ['jack'])
+  assert.deepEqual(estado.bando.membros.jack.equipado, { arma: null, cabeca: 'fedora', casaco: null, acessorio: 'patua' })
+  assert.deepEqual(estado.bando.membros.jack.melhorias, { socoIngles: 2, patua: 1 })
+  assert.ok(!Object.hasOwn(estado, 'equipado'))
+  assert.equal(migrarEstadoJack(estado, 1), estado)
+  assert.equal(migrarEstadoJack(estado, VERSAO_SAVE), estado)
+})
+
+test('resolve legados sem equipado, com e sem mapa de desequipados', () => {
+  const salvo = legado()
+  const primeiro = restaurar(registro(salvo), agora).estado
+  const segundo = restaurar(registro({ ...salvo, desequipados: { socoIngles: true, patua: true } }), agora).estado
+  assert.equal(primeiro.bando.membros.jack.equipado.arma, 'socoIngles')
+  assert.equal(segundo.bando.membros.jack.equipado.arma, 'guardaChuva')
+  assert.equal(segundo.bando.membros.jack.equipado.acessorio, null)
+  assert.equal(segundo.bando.membros.jack.melhorias.socoIngles, 2)
+  assert.deepEqual(segundo.itens, salvo.itens)
+  assert.ok(!Object.hasOwn(segundo, 'desequipados'))
+})
+
+test('recruta em save adiantado e preserva travessia ativa antes da ausência', () => {
+  const salvo = {
+    ...legado(), concluidas: { onibus: 5, becos: 2, cais: 1 }, espolio: { dente: 3 },
+    batalha: { rota: 'becos', versaoPercurso: 2, nivel: 2, etapa: 2, distancia: 50, passo: 42,
+      vida: 13, vidaMax: 30, vidaRival: 9, carga: 4, cargaMax: 4, goles: 2, proximo: 61,
+      especial: true, ataque: 11, defesa: 3, origem: 'mapa', espolio: { pelo: 2 },
+      ultimo: { dano: 4, recebeu: 2, especial: false, derrotado: false },
+    },
+  }
+  const antes = restaurar(registro(salvo), agora).estado
+  // Nina não vem do Cais: ela entra na Delegacia da Vila
+  assert.deepEqual(antes.bando.party, ['kim', 'jack'])
+  assert.equal(antes.bando.membros.kim.visual, 'diabo')
+  assert.deepEqual(antes.eventos.filter(e => e.tipo === 'recruta').map(e => e.alvo), ['kim'])
+  const { batalha } = antes
+  const jack = batalha.combatentes.find(m => m.id === 'jack')
+  for (const campo of ['vida', 'vidaMax', 'carga', 'ataque', 'defesa']) assert.equal(jack[campo], salvo.batalha[campo])
+  for (const campo of ['vidaRival', 'etapa', 'distancia', 'passo', 'goles', 'proximo', 'origem', 'nivel']) {
+    assert.equal(batalha[campo], salvo.batalha[campo])
+  }
+  assert.deepEqual(batalha.espolio, { pelo: 2 })
+  assert.equal(batalha.ultimo.alvoJack, 'jack')
+  assert.deepEqual(batalha.comando, { tipo: 'especial', id: 'jack' })
+
+  const depois = restaurar(registro(salvo, 1, 1), agora).estado
+  assert.deepEqual(depois.ausencia, { antes: 60, depois: 61 })
+  assert.equal(depois.batalha.passo, 43)
+  assert.equal(depois.batalha.proximo, 62)
+  assert.equal(depois.batalha.ultimo.especial, true)
+  assert.equal(depois.batalha.ultimo.atacante, 'jack')
+  assert.deepEqual(depois.espolio, { dente: 3 })
+})
+
+test('save futuro é rejeitado até na reinicialização do slot, sem gravação', async () => {
+  const futuro = registro(legado(), 3)
+  assert.throws(() => restaurar(futuro, agora), /Versão de save incompatível/)
+  let leituras = 0
+  let gravacoes = 0
+  const query = {
+    select: () => query,
+    eq: () => query,
+    maybeSingle: async () => { leituras++; return { data: futuro } },
+    update: () => { gravacoes++ },
+    insert: () => { gravacoes++ },
+  }
+  globalThis.supabaseDoTeste = { from: () => query }
+  try {
+    const { abrir } = useJornada('teste')
+    await abrir(SLOT_ACELERADO)
+    await abrir(SLOT_ACELERADO, true)
+    assert.equal(leituras, 2)
+    assert.equal(gravacoes, 0)
+  } finally {
+    delete globalThis.supabaseDoTeste
+  }
+})
+
+test('grava schema 2 com revisão do slot e respeita a disputa com outra aba', async () => {
+  for (const conflito of [false, true]) {
+    let salvo = registro(legado())
+    let escritas = 0
+    let leitura = true
+    const condicoes = []
+    const query = {
+      update: dados => {
+        leitura = false
+        query.dados = dados
+        return query
+      },
+      eq: (campo, valor) => {
+        if (!leitura) condicoes.push(['eq', campo, valor])
+        return query
+      },
+      lte: (campo, valor) => {
+        condicoes.push(['lte', campo, valor])
+        return query
+      },
+      select: () => query,
+      maybeSingle: async () => {
+        if (leitura) {
+          const original = salvo
+          if (conflito) salvo = { ...salvo, revision: 5, schema_version: 3 }
+          return { data: original }
+        }
+        if (condicoes.some(([tipo, campo, valor]) =>
+          (tipo === 'eq' && campo === 'revision' && salvo[campo] !== valor) ||
+          (tipo === 'lte' && salvo[campo] > valor))) return { data: null }
+        escritas++
+        salvo = { ...salvo, ...query.dados }
+        return { data: salvo }
+      },
+    }
+    globalThis.supabaseDoTeste = { from: () => query }
+    try {
+      const { abrir, salvar } = useJornada('teste')
+      await abrir(SLOT_ACELERADO)
+      // Deixa a gravação enfileirada pelo hook terminar antes de checar a persistência.
+      await new Promise(resolve => setImmediate(resolve))
+      assert.deepEqual(condicoes.slice(-2), [['eq', 'revision', 4], ['lte', 'schema_version', 2]])
+      assert.equal(salvo.revision, 5)
+      assert.equal(salvo.schema_version, conflito ? 3 : 2)
+      assert.equal(escritas, conflito ? 0 : 1)
+      if (conflito) assert.equal(await salvar(), false)
+      else assert.deepEqual(salvo.state.bando.party, ['jack'])
+    } finally {
+      delete globalThis.supabaseDoTeste
+    }
+  }
+})

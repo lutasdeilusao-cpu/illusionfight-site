@@ -19,6 +19,9 @@ const RUAS = {
   ],
 }
 
+// Bairro sem ruas desenhadas: liga os lugares em sequência, em linha reta
+const ruasDe = cidade => RUAS[cidade] ?? CIDADES[cidade].locais.slice(1).map((local, i) => [CIDADES[cidade].locais[i], local, []])
+
 export function pontoDoLocal(cidade, local) {
   const { locais, pontos } = CIDADES[cidade]
   return pontos[locais.indexOf(local)]
@@ -29,7 +32,7 @@ export function caminhoEntre(cidade, origem, destino) {
   const visitados = new Set([origem])
   for (const entrada of fila) {
     if (entrada.local === destino) return entrada.pontos
-    for (const [a, b, trecho] of RUAS[cidade]) {
+    for (const [a, b, trecho] of ruasDe(cidade)) {
       const direto = a === entrada.local
       const proximo = direto ? b : b === entrada.local ? a : null
       if (!proximo || visitados.has(proximo)) continue

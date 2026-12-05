@@ -7,9 +7,9 @@ import { useLanguage } from '../../../context/LanguageContext'
 import { useReader } from '../../../context/ReaderContext'
 import {
   clima, destinoLiberado, eNoite, interacaoLocal, limiteAuto, PRIMEIRA_CERVEJA,
-  perigo, proximoHorario, rotaLiberada, tarefaAtual, VELOCIDADES,
+  perigo, proximoHorario, rotaLiberada, tarefaAtual, treinoAtual, VELOCIDADES, VITORIAS_POR_NIVEL, vitoriasNoTopo,
 } from './engine'
-import { CIDADES, ESPOLIO_DO_RIVAL, IDS_CIDADES, LOJAS, LOCAIS_DAS_ROTAS, ROTAS, SERVICOS } from './world'
+import { CIDADES, ESPOLIO_DO_RIVAL, IDS_CIDADES, LOCAL_DA_TAREFA, LOJAS, LOCAIS_DAS_ROTAS, ROTAS, SERVICOS } from './world'
 import { linguagem } from './text'
 import { Batalha, ResultadoBatalha, TipoExpedicao } from './Batalha'
 import Bolsa from './Bolsa'
@@ -33,11 +33,6 @@ const TELAS = ['mapa', 'viagem', 'atividades', 'bolsa', 'diario', 'menu']
 
 const espolioDaRota = id => [...new Set(CONFRONTOS[id].map(e => ESPOLIO_DO_RIVAL[e.rival]).filter(Boolean))]
 
-const LOCAL_DA_TAREFA = {
-  bengala: 'paje', onibus: 'onibus', boteco: 'boteco', abrirCais: 'boteco', visitarCais: 'estacao', sinal: 'oficina',
-  cais: 'cais', remessa: 'cais', escolherProjeto: 'oficina', torre: 'torre', porto: 'porto', observatorio: 'observatorio',
-  caisNoite: 'cais', embarcadouro: 'embarcadouro', ilha: 'ilha',
-}
 
 const ICONE_CLIMA = { chuva: 'clima-chuva', garoa: 'clima-chuva', neve: 'clima-neve', nevasca: 'clima-neve', nevoa: 'clima-nevoa', limpo: null }
 
@@ -74,9 +69,15 @@ export default function JackPreview() {
   const [params] = useSearchParams()
   const modoQA = params.get('modo') === 'qa'
   const { setReaderMode } = useReader()
-  const { t, descricao, dica, nomeLocal } = useMemo(() => linguagem(locale), [locale])
+  const { t, descricao, dica: dicaBase, nomeLocal } = useMemo(() => linguagem(locale), [locale])
   const { user } = useAuth()
   const { estado, slot, acelerada, agir, abrir, sair, salvar, carregar, registros, status } = useJornada(user?.id)
+  // QA (só no modo acelerado do admin): o bot lê o estado para decidir o que tocar na tela; nunca escreve por aqui
+  useEffect(() => {
+    if (!acelerada) return undefined
+    window.__jdbQA = { estado }
+    return () => { delete window.__jdbQA }
+  }, [acelerada, estado])
   const [dentro, setDentro] = useState(false)
   const [opcoes, setOpcoes] = useState(false)
   const [preferencias, setPreferencias] = useState(carregarPreferencias)
@@ -98,7 +99,7 @@ export default function JackPreview() {
   const fundo = entradaDoJogo ? arteJack('abertura') : fundoBatalha ?? fundoCidade(cidade, eNoite(segundos))
   const logo = arteJack('logo')
   const sessoes = TELAS.filter(id => id === 'mapa' || id === 'menu' ||
-    (id === 'viagem' && estado.flags.caisAberto) ||
+    (id === 'viagem' && destinoLiberado(estado, 'feira')) ||
     (id === 'atividades' && Object.keys(estado.rotas).length > 0) ||
     (id === 'bolsa' && (estado.flags.bengala || Object.keys(estado.itens).length > 0)) ||
     (id === 'diario' && estado.concluidas.onibus))
@@ -108,9 +109,16 @@ export default function JackPreview() {
   }
   const noite = eNoite(segundos)
   const objetivo = tarefaAtual(estado)
+  const treino = treinoAtual(estado)
+  // Muro antes do chefe: a dica aponta a rota a farmar, o nível pedido e as vitórias que faltam
+  const dica = id => id === 'treino' && treino
+    ? dicaBase('treino').replace('{rota}', t(treino.rota)).replace('{nivel}', treino.nivel).replace('{proxima}', t(treino.proxima))
+    : dicaBase(id)
   const acaoLocal = interacaoLocal(estado)
-  const localObjetivo = LOCAL_DA_TAREFA[objetivo]
-  const objetivoAqui = localObjetivo && CIDADES[cidade].locais.includes(localObjetivo) && objetivo !== 'visitarCais'
+  const localObjetivo = objetivo === 'treino' && treino
+    ? Object.entries(LOCAIS_DAS_ROTAS).find(([, rotas]) => rotas.includes(treino.rota))?.[0]
+    : LOCAL_DA_TAREFA[objetivo]
+  const objetivoAqui = localObjetivo && CIDADES[cidade].locais.includes(localObjetivo)
   const destaque = objetivoAqui ? localObjetivo : null
   const tempoAgora = clima(cidade, segundos)
   const listaExpedicoes = Object.keys(ROTAS).filter(id => estado.rotas[id] || rotaLiberada(estado, id))
@@ -129,7 +137,7 @@ export default function JackPreview() {
   const avisos = useAvisos(estado, t, ativo)
   const [ausencia, fecharAusencia] = useAusencia(estado, ativo)
   const interior = arteJack(`local-${local}`)
-  const retrato = arteJack({ paje: 'retrato-paje', torre: 'retrato-analista', ilha: 'retrato-kronos' }[local] ?? 'retrato-jack')
+  const retrato = arteJack({ paje: 'retrato-paje', delegacia: 'retrato-nina', escritorio: 'retrato-duarte', clube: 'retrato-rei', ilha: 'retrato-kronos', radio: 'retrato-freddy', pensao: 'retrato-lenna', alfaiataria: 'retrato-shuntaro' }[local] ?? 'retrato-jack')
   const viajar = id => {
     setDentro(false)
     agir('viajar', id)
@@ -188,7 +196,10 @@ export default function JackPreview() {
           {farm && (
             <div className="jdb-ticket-nivel">
               <button type="button" aria-label={t('nivelAnterior')} disabled={nivel <= 1} onClick={() => agir('nivel', id, nivel - 1)}>◀</button>
-              <span>{t('nivel')} {nivel}<small>/{aberto}</small></span>
+              <span>{t('nivel')} {nivel}<small>/{aberto}</small>
+                {nivel === aberto && aberto > 1 && aberto < 10 && <small className="jdb-vitorias" title={t('vitoriasProximo')}>
+                  {' '}{'★'.repeat(vitoriasNoTopo(estado, id))}{'☆'.repeat(VITORIAS_POR_NIVEL - vitoriasNoTopo(estado, id))}</small>}
+              </span>
               <button type="button" aria-label={t('nivelSeguinte')} disabled={nivel >= aberto} onClick={() => agir('nivel', id, nivel + 1)}>▶</button>
               <span className="jdb-perigo" data-perigo={risco} title={t(`perigo-${risco}`)}>
                 {'☠'.repeat(Math.max(1, risco))}<small>{t(`perigo-${risco}`)}</small>
@@ -370,9 +381,14 @@ export default function JackPreview() {
                 <>
                   <Loja key={local} local={local} estado={estado} t={t}
                     nomeLocal={nomeLocal} descricao={descricao} agir={agir} voltar={() => setDentro(false)} />
-                  {local === 'porto' && rotaLiberada(estado, 'porto') && (
-                    <div className="jdb-tickets">{mostrarRota('porto')}</div>
+                  {acaoLocal && acaoLocal !== 'bengala' && (
+                    <button type="button" className="jdb-preview-principal jdb-acao-grande" onClick={() => agir('interagir')}>
+                      <img src={arteJack('estado-vitoria')} alt="" />{nomeObjetivo(acaoLocal, t)}
+                    </button>
                   )}
+                  <div className="jdb-tickets">
+                    {(LOCAIS_DAS_ROTAS[local] ?? []).filter(id => rotaLiberada(estado, id)).map(id => mostrarRota(id, true))}
+                  </div>
                 </>
               ) : (
               <section className="jdb-interior" aria-labelledby="jdb-interior-t">
