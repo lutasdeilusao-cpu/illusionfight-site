@@ -1,15 +1,19 @@
 import { fileURLToPath } from 'node:url'
 import { setTimeout as dormir } from 'node:timers/promises'
 import { writeFile } from 'node:fs/promises'
-import { lerConfig } from './config.mjs'
+import { lerConfig, sortearJornada } from './config.mjs'
 import { criarRegistro, criarSorteio } from './registro.mjs'
 import { criarNavegador, seletorJogo, trocarDocumento } from './navegador.mjs'
 import { acionar, ATALHOS, cliqueVazio, PAD, pontoDoAlvo, rolar, teclaOuControle } from './entradas.mjs'
 import { criarCampanha, t } from './campanha.mjs'
-import { abaNoFundo, alterarTela, celularLento, deslocarRelogio, redeLenta } from './perturbacoes.mjs'
+import {
+  abaNoFundo, alterarTela, celularLento, deslocarRelogio, redeLenta,
+  testarCervejas, testarCura, testarMultitoque, testarSaidaDaLuta,
+} from './perturbacoes.mjs'
+import { apagarSlot, abrirSlot, mostrarSlots, SLOT_JOGADOR_NOVO, SLOTS_NORMAIS, slotVazio, testarApagarComOutraAba } from './slots.mjs'
 import {
   alvoTransacao, efeito, observar, resumir, testarEsc, testarTab,
-  verificarEstado, verificarLuta, verificarSave, verificarSpam, verificarVisual, vigiarProgresso,
+  verificarEstado, verificarJogadorNovo, verificarLuta, verificarSave, verificarSpam, verificarVisual, vigiarProgresso,
 } from './oraculos.mjs'
 
 const CONTROLE = ['D-baixo', 'D-direita', 'A', 'B', 'Start']
@@ -28,6 +32,11 @@ async function executar(config) {
   const pasta = fileURLToPath(new URL(`./saida/${config.sessao}/`, import.meta.url))
   const registro = criarRegistro(pasta, config)
   const sorteio = criarSorteio(config.semente)
+  const jornadaNova = sortearJornada(sorteio, config.caos) === 'jogador-novo'
+  const pesosDeRodada = Object.fromEntries(Object.entries(config.caos).filter(([id]) => id !== 'jogador-novo'))
+  const marcos = {}
+  const abortos = new Map()
+  const casosDeCura = new Set(), multitoques = new Set()
   const inicio = Date.now()
   const limite = inicio + config.duracao * 60_000
   const progresso = vigiarProgresso()
@@ -35,6 +44,7 @@ async function executar(config) {
   const spamTestado = new Map()
   const controle = { tentativas: 0, respondeu: false, registrado: false }
   let aba, navegador, checkpoint
+  let slotNormal, limparJornada = false, cenarioDeLuta, prazoDoCenario
   let entrada = 'sessão', pendencia, proximaTentativa = 0, velocidade = config.modo === 'acelerado' ? 600 : 1
   let rodada = 0, interrompida = false, concluiu = false, abriuJogo = false
   const terminou = () => interrompida || Date.now() >= limite
@@ -49,11 +59,12 @@ async function executar(config) {
     registro.log(`#${rodada} [${dispositivo}] [${tab?.tela ?? 'abrindo'}] ${mensagem}`, true)
   }
 
-  async function denunciar(tab, categoria, gravidade, mensagem, detalhes) {
+  async function denunciar(tab, categoria, gravidade, mensagem, detalhes, triagem) {
     const estado = resumir(tab?.estado ?? tab?.ultimoEstado ?? tab?.confirmado?.estado)
     const dados = {
       categoria, gravidade, mensagem, tela: categoria === 'controle-sem-suporte' ? 'jogo' : tab?.tela ?? 'abrindo',
       entrada: tab?.entrada ?? entrada, estado: detalhes ? { ...estado, detalhes } : estado,
+      ...(triagem ? { triagem } : {}),
     }
     return registro.anotar(dados, tab ? async caminho => {
       try { await tab.page.screenshot({ path: caminho, timeout: 1700 }) } catch (erro) {
@@ -67,6 +78,20 @@ async function executar(config) {
   const bug = (categoria, gravidade, mensagem, detalhes) => denunciar(aba, categoria, gravidade, mensagem, detalhes)
   const desativado = alvo => alvo.evaluate(el => el.matches(':disabled,[aria-disabled=true]'))
   const pelaTela = tab => tab.movel ? 'toque' : 'mouse'
+
+  function guardarAborto(tab, mensagem, estado) {
+    if (!abortos.has(tab)) abortos.set(tab, [])
+    abortos.get(tab).push({ mensagem, estado })
+  }
+
+  async function classificarAbortos(tab, saveIntegro, retomado, falhar) {
+    const escritas = abortos.get(tab)
+    abortos.delete(tab)
+    for (const { mensagem, estado } of escritas ?? []) {
+      const integro = saveIntegro && (!retomado || !estado || verificarSave(estado, retomado, falhar))
+      await denunciar(tab, 'requisicao-falhou', 'média', mensagem, undefined, integro ? 'ruido-provavel' : undefined)
+    }
+  }
 
   async function clicar(alvo, tipo, opcoes = {}) {
     const tab = opcoes.tab ?? aba
@@ -115,8 +140,10 @@ async function executar(config) {
       }
     }
     // Duplo toque em algo que abre e fecha (summary, aria-expanded, aria-pressed) volta ao estado inicial de propósito
-    const alterna = opcoes.gesto === 'duplo' && await primeira.evaluate(el =>
-      el.matches('summary, [aria-expanded], [aria-pressed]')).catch(() => false)
+    const alterna = await primeira.evaluate((el, duplo) =>
+      // Reescolher o lugar já escolhido no mapa não muda nada de propósito
+      el.matches('[data-escolhido="true"], [aria-current="location"]') ||
+      (duplo && el.matches('summary, [aria-expanded], [aria-pressed]')), opcoes.gesto === 'duplo').catch(() => false)
     const inerte = alterna || opcoes.testar === false || ['hover', 'longo'].includes(opcoes.gesto) ||
       await primeira.evaluate(el => el.getAttribute('aria-pressed') === 'true' && !el.closest('.jdb-ticket'))
     const antes = inerte ? null : await efeito(tab)
@@ -138,15 +165,38 @@ async function executar(config) {
     if (deslocamento) await deslocarRelogio(tab, deslocamento)
     await observar(tab)
     if (tab.tela !== 'titulo') return
-    const acelerado = config.modo !== 'real'
+    if (tab.normal) {
+      await clicar(page.locator('.jdb-preview-erro button').first(), null, { tab, entrada: pelaTela(tab), testar: false })
+      await mostrarSlots(tab)
+      if (jornadaNova && !limparJornada) {
+        slotNormal = SLOT_JOGADOR_NOVO
+        acao(`Jogador novo · preparar o slot normal ${slotNormal}`, tab)
+        await apagarSlot(tab, slotNormal)
+        limparJornada = true
+      }
+      if (!slotNormal) {
+        for (const id of SLOTS_NORMAIS) {
+          if (!await slotVazio(tab, id)) { slotNormal = id; break }
+        }
+        slotNormal ??= SLOTS_NORMAIS[0]
+      }
+      await abrirSlot(tab, slotNormal)
+      await observar(tab)
+      if (jornadaNova && !marcos.inicio) {
+        for (let i = 0; i < 40 && !salvo(tab) && !terminou(); i++) await espera(250)
+        const estado = salvo(tab)
+        if (estado) marcos.inicio = verificarJogadorNovo(estado, bug) ? 'confirmado' : 'inválido'
+        else if (!terminou()) await bug('save-nao-criado', 'alta', 'O novo jogo abriu, mas o slot normal não teve um save confirmado')
+      }
+      return
+    }
     const titulo = page.locator('.jdb-titulo-acoes')
-    const botao = acelerado ? titulo.getByRole('button', { name: t('modoAcelerado'), exact: true }) :
-      titulo.locator('.jdb-preview-principal')
+    const botao = titulo.getByRole('button', { name: t('modoAcelerado'), exact: true })
     for (let i = 0; i < 3 && !terminou(); i++) {
       const repeticao = page.locator('.jdb-preview-erro button:visible')
       if (await repeticao.isVisible()) await clicar(repeticao, null, { tab, entrada: pelaTela(tab), testar: false })
       await botao.and(page.locator('button:enabled')).waitFor({ state: 'visible', timeout: 6500 })
-      acao(acelerado ? 'Abrir slot acelerado' : 'Abrir jornada normal', tab, pelaTela(tab))
+      acao('Abrir slot acelerado', tab, pelaTela(tab))
       if (tab.movel) await botao.tap()
       else await botao.click()
       try {
@@ -161,14 +211,17 @@ async function executar(config) {
     return tab?.confirmado?.estado ?? null
   }
 
-  async function compararRetomada(antes, localAnterior, tab = aba) {
-    const vivo = await observar(tab)
+  async function compararRetomada(antes, localAnterior, tab = aba, origem = tab) {
+    let vivo = await observar(tab)
     if (!vivo && !salvo(tab)) {
-      for (let i = 0; i < 12 && !salvo(tab) && !terminou(); i++) await espera(220)
+      for (let i = 0; i < 12 && !vivo && !salvo(tab) && !terminou(); i++) {
+        await espera(220)
+        vivo = await observar(tab)
+      }
     }
     const depois = vivo ?? salvo(tab)
     const falhar = (categoria, gravidade, mensagem, detalhes) => denunciar(tab, categoria, gravidade, mensagem, detalhes)
-    verificarSave(antes, depois, falhar)
+    await classificarAbortos(origem, verificarSave(antes, depois, falhar), depois, falhar)
     if (localAnterior && depois && localAnterior.segundos > depois.segundos + 1 && (!antes || localAnterior.segundos > antes.segundos)) {
       registro.log(`Retomada · estado em memória ${localAnterior.segundos}s, retomado ${depois.segundos}s, último save confirmado ${antes?.segundos ?? '?'}s`)
     }
@@ -183,13 +236,13 @@ async function executar(config) {
       await navegador.fechar(anterior, true)
       await espera(milissegundos)
       if (terminou()) return
-      aba = await navegador.abrir(movel, anterior.context)
+      aba = await navegador.abrir(movel, anterior.context, anterior.normal)
     } else {
       await navegador.fechar(anterior)
-      aba = await navegador.abrir(movel)
+      aba = await navegador.abrir(movel, undefined, anterior.normal)
     }
     await entrar(aba, deslocamento)
-    await compararRetomada(referencia, local)
+    await compararRetomada(referencia, local, aba, anterior)
   }
 
   async function recarregar() {
@@ -202,7 +255,7 @@ async function executar(config) {
   }
 
   async function ajustarVelocidade(alvo) {
-    if (config.modo === 'real') return true
+    if (aba.normal) return true
     const page = aba.page
     for (let i = 0; i < 8 && !terminou(); i++) {
       const e = await observar(aba)
@@ -303,7 +356,7 @@ async function executar(config) {
       await trocarDocumento(aba, () => page.goBack(esperaDoDocumento))
     } else {
       const alias = sorteio.numero() < 0.5
-      acao(`Abrir pela URL ${navegador.urlJogo(alias)}`)
+      acao(`Abrir pela URL ${navegador.urlJogo(alias, aba.normal)}`)
       await navegador.navegar(aba, alias)
     }
     await entrar(aba)
@@ -360,7 +413,7 @@ async function executar(config) {
     const primeira = aba
     const antes = salvo() ?? checkpoint
     acao('Duas abas no mesmo slot · observar dois ciclos de autosave')
-    const segunda = await navegador.abrir(aba.movel, aba.context)
+    const segunda = await navegador.abrir(aba.movel, aba.context, aba.normal)
     try {
       await entrar(segunda)
       await espera(10_500)
@@ -381,6 +434,19 @@ async function executar(config) {
 
   async function perturbar(tipo) {
     const { page } = aba
+    const clique = (alvo, tipo, opcoes) => clicar(alvo, tipo, { entrada: pelaTela(aba), semGancho: true, ...opcoes })
+    const campanha = criarCampanha(aba, clique)
+    const cenario = { aba, clicar: clique, esperar: espera, falhar: bug, registrar: acao, campanha }
+    if (tipo === 'apagar-com-outra-aba') {
+      return testarApagarComOutraAba({
+        ...cenario, navegador, denunciar, classificarAbortos,
+        recarregar: tab => trocarDocumento(tab, () => tab.page.reload({ waitUntil: 'domcontentloaded' })),
+      })
+    }
+    if (tipo === 'multitoque') return testarMultitoque(cenario, multitoques)
+    if (tipo === 'sair-no-meio-da-luta') return testarSaidaDaLuta(cenario)
+    if (tipo === 'cura') return testarCura(cenario, casosDeCura)
+    if (tipo === 'cervejas') return testarCervejas(cenario, sorteio.numero() < .5)
     const agir = async () => {
       const alvo = await transacao()
       if (alvo) await clicar(alvo.alvo, alvo.tipo, { semGancho: true })
@@ -428,7 +494,7 @@ async function executar(config) {
       acao(`Trocar idioma para ${lingua} no meio do jogo`)
       const antes = salvo()
       await aba.page.evaluate(l => { localStorage.setItem('ldi-locale', l); localStorage.setItem('locale', l) }, lingua)
-      await aba.page.goto(aba.page.url().replace(/\/(pt|en|es)\//, `/${lingua}/`)).catch(() => {})
+      await trocarDocumento(aba, () => aba.page.goto(aba.page.url().replace(/\/(pt|en|es)\//, `/${lingua}/`))).catch(() => {})
       await espera(3500)
       const cru = await aba.page.evaluate(() => [...document.querySelectorAll('.jdb-preview *')]
         .map(el => el.childNodes.length === 1 && el.firstChild.nodeType === 3 ? el.textContent.trim() : '')
@@ -529,8 +595,9 @@ async function executar(config) {
 
   try {
     registro.log(`Início · semente=${config.semente} · modo=${config.modo} · duração=${config.duracao} min`)
+    if (jornadaNova) registro.log(`Jogador novo · slot normal ${SLOT_JOGADOR_NOVO}`)
     registro.log(`Pesos · ${JSON.stringify({ entradas: config.entradas, caos: config.caos })}`)
-    navegador = criarNavegador(config, registro, denunciar)
+    navegador = criarNavegador(config, registro, denunciar, guardarAborto)
     let falhasSeguidas = 0
     while (!terminou()) {
       try {
@@ -540,34 +607,49 @@ async function executar(config) {
           const antigo = aba
           checkpoint = salvo(antigo) ?? checkpoint
           await navegador.fechar(antigo)
-          aba = await navegador.abrir(antigo?.movel ?? entrada !== 'mouse')
+          aba = await navegador.abrir(antigo?.movel ?? entrada !== 'mouse', undefined, jornadaNova || config.modo === 'real')
           await entrar(aba)
           abriuJogo = true
-          await compararRetomada(checkpoint, antigo?.estado)
+          await compararRetomada(checkpoint, antigo?.estado, aba, antigo ?? aba)
         }
         rodada++
         aba.entrada = entrada
-        let fazerCaos = sorteio.numero() < 0.43
-        let tipo = fazerCaos ? sorteio.peso(config.caos) : 'campanha'
+        const emIntroducao = jornadaNova && !(marcos.carvao && marcos.desfecho && marcos.compraConfirmada)
+        let tipo = cenarioDeLuta ?? (!emIntroducao && sorteio.numero() < 0.43 ? sorteio.peso(pesosDeRodada) : null) ?? 'campanha'
         if (config.modo === 'misto' && velocidade === 600 && CENARIOS_EM_1X.has(tipo)) {
           tipo = 'campanha'
-          fazerCaos = false
         }
-        if ((entrada === 'toque' && !aba.movel) ||
-          (entrada === 'mouse' && aba.movel && fazerCaos && tipo !== 'offline' && sorteio.numero() < 0.17)) {
-          await reabrir(entrada === 'toque')
+        const fazerCaos = tipo !== 'campanha'
+        const precisaToque = entrada === 'toque' || tipo === 'multitoque'
+        const testarDesktop = entrada === 'mouse' && aba.movel && fazerCaos && !['offline', 'multitoque'].includes(tipo) && sorteio.numero() < 0.17
+        if (!cenarioDeLuta && !emIntroducao && ((precisaToque && !aba.movel) || testarDesktop)) {
+          await reabrir(precisaToque)
         }
         if (terminou()) break
         aba.entrada = entrada
         await observar(aba)
-        await tabelaDeVelocidade()
-        const acertouVelocidade = await ajustarVelocidade(velocidade)
+        if (!aba.normal) await tabelaDeVelocidade()
+        const emLuta = ['cura', 'sair-no-meio-da-luta', 'multitoque'].includes(tipo)
+        const acertouVelocidade = await ajustarVelocidade(emLuta ? 1 : velocidade)
+        const antesDaRodada = await observar(aba) ?? salvo()
         if (acertouVelocidade || config.modo !== 'misto' || !CENARIOS_EM_1X.has(tipo)) {
           acao(tipo)
-          if (fazerCaos) await perturbar(tipo)
+          if (emLuta && acertouVelocidade) {
+            if (!cenarioDeLuta) {
+              prazoDoCenario = Date.now() + 150_000
+              if (tipo === 'cura' && casosDeCura.size === 3) casosDeCura.clear()
+            }
+            cenarioDeLuta = tipo
+            if (await perturbar(tipo) || Date.now() >= prazoDoCenario) {
+              if (Date.now() >= prazoDoCenario) acao(`Janela de ${tipo} encerrada · condições disponíveis já exercitadas`)
+              cenarioDeLuta = null
+            }
+          } else if (fazerCaos && !emLuta) await perturbar(tipo)
           else {
-            const campanha = criarCampanha(aba, clicar)
-            await campanha.passo(rodada)
+            const campanha = criarCampanha(aba, emIntroducao ?
+              (alvo, tipo, opcoes) => clicar(alvo, tipo, { entrada: pelaTela(aba), semGancho: true, ...opcoes }) : clicar)
+            if (emIntroducao) await campanha.inicioDeJornada(rodada, marcos)
+            else await campanha.passo(rodada)
           }
         }
         if (terminou()) break
@@ -582,8 +664,19 @@ async function executar(config) {
         const atual = await observar(aba)
         if (salvo()) checkpoint = salvo()
         const estado = atual ?? salvo()
+        if (marcos.compra && !marcos.compraConfirmada) {
+          const confirmou = salvo()?.ultimaTransacao > marcos.compra.transacao
+          marcos.compraConfirmada = confirmou && salvo().estoqueCura.cafe === marcos.compra.antes + 1
+          if (confirmou && !marcos.compraConfirmada) {
+            await bug('primeira-compra-cura', 'alta', 'A primeira compra de café não acrescentou exatamente uma unidade ao estoque')
+            delete marcos.compra
+          } else if (!confirmou && Date.now() >= marcos.compra.prazo) {
+            await bug('primeira-compra-cura', 'alta', 'A primeira compra de café não apareceu no save confirmado')
+            delete marcos.compra
+          }
+        }
         concluiu ||= Boolean(estado?.concluidas.festa)
-        verificarEstado(estado, bug)
+        verificarEstado(estado, bug, antesDaRodada)
         progresso(estado, bug)
         if (aba.tela) visitas.set(t(aba.tela), (visitas.get(t(aba.tela)) ?? 0) + 1)
         await verificarVisual(aba, bug)
@@ -615,10 +708,25 @@ async function executar(config) {
     registro.log(`Falha de execução · ${String(erro.message).split('\n')[0]}`)
   } finally {
     if (!abriuJogo && !interrompida) process.exitCode = 1
+    if (limparJornada) {
+      let limpeza
+      try {
+        await navegador.fechar(aba)
+        limpeza = await navegador.abrir(true, undefined, true)
+        await mostrarSlots(limpeza)
+        await apagarSlot(limpeza, SLOT_JOGADOR_NOVO)
+        acao(`Jogador novo · slot ${SLOT_JOGADOR_NOVO} vazio após a limpeza`, limpeza)
+      } catch (erro) {
+        process.exitCode = 1
+        await denunciar(limpeza ?? aba, 'limpeza-slot', 'alta', `Falha ao limpar o slot normal ${SLOT_JOGADOR_NOVO} · ${erro.message.split('\n')[0]}`)
+      }
+      registro.log(`Jogador novo · início ${marcos.inicio ?? 'pendente'} · tutorial ${marcos.tutorial ? 'visto' : 'pendente'} · Carvão ${marcos.carvao ? 'encontrado' : 'pendente'} · primeira cura ${marcos.compraConfirmada ? 'comprada' : 'pendente'}`)
+    }
     process.removeListener('SIGINT', parar)
     process.removeListener('SIGTERM', parar)
-    await registro.descarregar()
     await navegador?.parar()?.catch(() => {})
+    for (const tab of abortos.keys()) await classificarAbortos(tab, false)
+    await registro.descarregar()
     await registro.terminar(`FIM · ${interrompida ? 'interrompida' : process.exitCode ? 'falhou' : 'duração atingida'} · ${rodada} rodada(s) · festa ${concluiu ? 'alcançada' : 'pendente'}`)
   }
 }

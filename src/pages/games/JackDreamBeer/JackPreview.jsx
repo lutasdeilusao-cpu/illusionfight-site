@@ -302,7 +302,7 @@ export default function JackPreview() {
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Special+Elite&display=swap" />
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
-      <div className="jdb-preview-pagina">
+      <div className="jdb-preview-pagina" data-conflito={status === 'conflitoSave' || undefined}>
         {status && (
           <div role="status" className="jdb-preview-erro">
             {t(status)}
@@ -565,7 +565,7 @@ export default function JackPreview() {
               {estado.concluidas.ilha > 0 && <button type="button" onClick={() => agir('tela', 'final')}>{t('fimDetalhes')}</button>}
               {avisos.suportado && (
                 <button type="button" disabled={avisos.permitido} onClick={avisos.pedir}>
-                  {t('avisos')}{avisos.permitido ? ' ✓' : ''}
+                  {t('avisos')}{avisos.permitido ? ' ✓' : avisos.bloqueado ? ` · ${t('avisosBloqueados')}` : ''}
                 </button>
               )}
               {pip.suportado && <button type="button" className="jdb-janela-mini" aria-pressed={!!pip.janela} onClick={pip.alternar}>{t('janelaMini')}</button>}

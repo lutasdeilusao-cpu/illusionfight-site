@@ -1,12 +1,19 @@
 import { setTimeout as espera } from 'node:timers/promises'
-import { tarefaAtual } from '../../src/pages/games/JackDreamBeer/engine.js'
-import { ITENS, MELHORIA_MAX, ROTAS, SERVICOS, custoMelhoria } from '../../src/pages/games/JackDreamBeer/world.js'
+import { rotaLiberada, tarefaAtual, taxaDeProducao } from '../../src/pages/games/JackDreamBeer/engine.js'
+import { ITENS, ITENS_CURA, MELHORIA_MAX, ROTAS, SERVICOS, custoMelhoria } from '../../src/pages/games/JackDreamBeer/world.js'
+import { BARRIL, CERVEJAS, rendimentoBarril } from '../../src/pages/games/JackDreamBeer/cervejas.js'
 import { MISSOES } from '../../src/pages/games/JackDreamBeer/missoes.js'
 import { NIVEL_PERSONAGEM_MAX, donoExclusivo, nivelMinimoDoItem, xpParaSubir } from '../../src/pages/games/JackDreamBeer/progressao.js'
 import { TABELA_SAVES } from '../../src/pages/games/JackDreamBeer/tempoServidor.js'
 import { BOTOES } from './entradas.mjs'
 
 const JOGO = '.jdb-preview'
+const SALDOS_CERVEJA = new Set(Object.values(CERVEJAS))
+
+export function abortoDeSaveEmNavegacao({ erro, metodo, url, trocandoDocumento }) {
+  return Boolean(trocandoDocumento && erro === 'net::ERR_ABORTED' && ['PATCH', 'POST'].includes(metodo) &&
+    new URL(url).pathname === '/rest/v1/' + TABELA_SAVES)
+}
 
 export function ignorarFalhaDeRede({ erro, metodo, url, tipo, trocandoDocumento }) {
   if (erro !== 'net::ERR_ABORTED') return false
@@ -66,9 +73,10 @@ export async function efeito(aba) {
   })
 }
 
-export function verificarEstado(estado, falhar) {
+export function verificarEstado(estado, falhar, antes) {
   if (!estado) return
   for (const [moeda, valor] of Object.entries(estado.saldo)) {
+    if (SALDOS_CERVEJA.has(moeda)) continue
     if (!Number.isFinite(valor) || valor < 0) falhar('saldo-invalido', 'alta', `Saldo inválido em ${moeda}`)
   }
   const donos = new Map()
@@ -85,6 +93,128 @@ export function verificarEstado(estado, falhar) {
       if (donos.has(item)) falhar('equipamento-invalido', 'alta', `${item} equipado em mais de um membro`)
       donos.set(item, id)
     }
+  }
+  verificarCura(estado, falhar)
+  verificarCervejas(estado, falhar, antes)
+}
+
+export function verificarJogadorNovo(estado, falhar) {
+  if (!estado) return false
+  const novo = estado.tela === 'intro' && estado.velocidade === 1 && !estado.acelerada &&
+    estado.bando.membros.jack.nivel === 1 && !Object.keys(estado.concluidas).length
+  if (!novo) falhar('jogador-novo', 'alta', 'Novo jogo não abriu a introdução com Jack no nível 1 em 1×')
+  return novo
+}
+
+export function verificarSlotApagado(vazio, id, falhar) {
+  if (!vazio) falhar('save-ressuscitado', 'alta', `O slot ${id} reapareceu após recarregar a segunda aba`)
+  return vazio
+}
+
+export function verificarCura(estado, falhar) {
+  if (!estado) return
+  for (const [id, valor] of Object.entries(estado.estoqueCura ?? {})) {
+    if (!Number.isInteger(valor) || valor < 0) falhar('estoque-cura-invalido', 'alta', `Estoque inválido de ${id}`, { valor })
+  }
+  for (const { id, vida, vidaMax } of estado.batalha?.combatentes ?? []) {
+    if (!Number.isFinite(vida) || !Number.isFinite(vidaMax) || vidaMax <= 0 || vida < 0 || vida > vidaMax) {
+      falhar('vida-invalida', 'alta', `Vida fora dos limites para ${id}`, { vida, vidaMax })
+    }
+  }
+}
+
+export function verificarTentativaCura(antes, depois, alvo, falhar) {
+  verificarCura(depois, falhar)
+  if (!antes?.estoqueCura || !depois?.estoqueCura || antes.curaAuto) return
+  const gasto = antes.estoqueCura[alvo.item] - depois.estoqueCura[alvo.item]
+  const membro = antes.batalha?.combatentes.find(m => m.id === alvo.membro)
+  if (!membro) return
+  const invalida = antes.estoqueCura[alvo.item] === 0 || membro.vida === membro.vidaMax ||
+    (membro.ko && !ITENS_CURA[alvo.item].reanima)
+  if (gasto > (invalida ? 0 : 1)) falhar('cura-cobrada-indevidamente', 'alta', `Uso inválido ou repetido de ${alvo.item} em ${alvo.membro}`, { gasto })
+}
+
+function mesmoPercurso(antes, depois) {
+  return antes.batalha && depois.batalha && antes.batalha.rota === depois.batalha.rota &&
+    antes.batalha.inicio === depois.batalha.inicio
+}
+
+function producao(antes, depois) {
+  const taxa = taxaDeProducao(antes)
+  return Math.floor(depois.segundos * taxa / 60) - Math.floor(antes.segundos * taxa / 60)
+}
+
+function outrasRotasConcluiram(antes, depois, rota) {
+  return Object.entries(depois.concluidas).some(([id, total]) => id !== rota && total !== (antes.concluidas[id] ?? 0))
+}
+
+export function verificarSaidaDaLuta(antes, depois, falhar, gesto) {
+  verificarCura(depois, falhar)
+  if (!antes?.batalha || !depois || depois.segundos < antes.segundos) return
+  const { rota, custo } = antes.batalha
+  const conclusoes = (depois.concluidas[rota] ?? 0) - (antes.concluidas[rota] ?? 0)
+  const resultado = depois.resultado?.rota === rota ? depois.resultado : null
+  const continua = mesmoPercurso(antes, depois)
+  const erro = mensagem => falhar('saida-da-luta', 'alta', mensagem, { rota, gesto })
+  if (conclusoes > 1 || (conclusoes > 0 && (continua || resultado?.desfecho === 'retirada'))) {
+    erro('Conclusão duplicada ou incompatível com o desfecho da luta')
+  }
+  if (gesto === 'recuar' && continua) erro('Recuar manteve o mesmo percurso em andamento')
+  if (continua && depois.batalha.passo < antes.batalha.passo) erro('O percurso regrediu ao trocar de tela')
+
+  const passos = continua ? depois.batalha.passo - antes.batalha.passo : null
+  for (const [id, total] of Object.entries(antes.estoqueCura)) {
+    const gasto = total - depois.estoqueCura[id]
+    const cura = depois.batalha?.ultimo?.cura
+    if (gasto < 0 || (continua && gasto > passos) ||
+      (passos === 1 && gasto !== Number(cura?.item === id)) ||
+      (!antes.curaAuto && antes.batalha.comando?.item !== id && gasto > 0)) {
+      erro(`Estoque de ${id} mudou sem uma cura correspondente`)
+    }
+  }
+  if (passos === 0 && antes.batalha.combatentes.some(m => depois.batalha.combatentes.find(a => a.id === m.id)?.vida !== m.vida)) {
+    erro('A vida mudou sem avanço da luta')
+  }
+  if (passos === 1 && depois.batalha.ultimo?.cura) {
+    const { id, cura } = depois.batalha.ultimo.cura
+    const a = antes.batalha.combatentes.find(m => m.id === id)
+    const b = depois.batalha.combatentes.find(m => m.id === id)
+    if (!a || !b || cura <= 0 || b.vida - a.vida !== cura) erro('Cura gasta sem recuperar a vida anunciada')
+  }
+  if ((!continua && !resultado) || outrasRotasConcluiram(antes, depois, rota)) return
+  const reembolso = resultado && resultado.desfecho !== 'vitoria' ? custo ?? ROTAS[rota].custo : {}
+  const verificarCredito = (campo, anterior, atual) => {
+    for (const moeda of Object.keys({ ...anterior, ...atual })) {
+      const pilsen = moeda === 'cerveja' ? producao(antes, depois) : 0
+      const espolio = (moeda in antes.saldo) === (campo === 'saldo') ? resultado?.espolio?.[moeda] ?? 0 : 0
+      const maximo = campo === 'saldo' ? pilsen + (reembolso[moeda] ?? 0) + (resultado?.premio?.[moeda] ?? 0) + espolio : espolio
+      if (moeda === 'puroMalte' && antes.cervejaria?.pilsen) continue
+      if ((atual[moeda] ?? 0) - (anterior[moeda] ?? 0) > maximo) erro(`Crédito duplicado ou sem origem em ${moeda}`)
+    }
+  }
+  verificarCredito('saldo', antes.saldo, depois.saldo)
+  verificarCredito('espolio', antes.espolio, depois.espolio)
+}
+
+export function verificarCervejas(estado, falhar, antes, { rendimento, festaDisponivel } = {}) {
+  if (!estado) return
+  for (const [nome, chave] of Object.entries(CERVEJAS)) {
+    const valor = estado.saldo[chave]
+    if (!Number.isFinite(valor) || valor < 0) falhar('saldo-cerveja-invalido', 'alta', `Saldo inválido de ${nome}`, { valor })
+  }
+  const pilsen = estado.cervejaria?.pilsen
+  if (estado.cervejaria && (!Number.isFinite(pilsen) || pilsen < 0)) falhar('saldo-cerveja-invalido', 'alta', 'Pilsen inválida na fila da cervejaria')
+  const lote = estado.barrilCarvalho && rendimentoBarril(estado.barrilCarvalho, estado.segundos)
+  const acimaDoTeto = valor => valor != null && (!Number.isFinite(valor) || valor > BARRIL.max || valor < 0)
+  const retirado = antes?.barrilCarvalho?.inicio != null && estado.barrilCarvalho?.inicio === null
+    ? estado.saldo.barril - antes.saldo.barril : null
+  if ([lote, rendimento, retirado].some(acimaDoTeto)) falhar('rendimento-barril', 'alta', 'Rendimento do barril fora do limite por lote', { lote, rendimento, retirado })
+  const custo = ROTAS.festa.custo.sonho
+  const iniciou = antes && ((estado.batalha?.rota === 'festa' && !mesmoPercurso(antes, estado)) ||
+    (antes.batalha?.rota !== 'festa' && (estado.concluidas.festa ?? 0) > (antes.concluidas.festa ?? 0)))
+  if ((estado.saldo.sonho < custo && (festaDisponivel || rotaLiberada(estado, 'festa'))) ||
+    (iniciou && antes.saldo.sonho < custo)) {
+    falhar('festa-sem-sonho', 'alta', 'A Festa abriu sem Cerveja do Sonho suficiente')
   }
 }
 
@@ -109,14 +239,20 @@ export function vigiarProgresso() {
 }
 
 export function verificarSave(antes, depois, falhar, tolerancia = 1) {
-  if (!antes || !depois) return
+  if (!antes || !depois) return false
+  let integro = true
   if (depois.segundos + tolerancia < antes.segundos) {
+    integro = false
     falhar('save-regrediu', 'alta', 'Tempo de jogo regrediu após retomar o mesmo slot', { antes: antes.segundos, depois: depois.segundos })
   }
-  for (const [rota, quantidade] of Object.entries(antes.concluidas)) {
+  for (const [rota, quantidade] of Object.entries(antes.concluidas ?? {})) {
     const atual = depois.concluidas[rota] ?? 0
-    if (atual < quantidade) falhar('save-regrediu', 'alta', `Conclusões de ${rota} regrediram após retomar o mesmo slot`, { antes: quantidade, depois: atual })
+    if (atual < quantidade) {
+      integro = false
+      falhar('save-regrediu', 'alta', `Conclusões de ${rota} regrediram após retomar o mesmo slot`, { antes: quantidade, depois: atual })
+    }
   }
+  return integro
 }
 
 export async function alvoTransacao(alvo) {
@@ -128,8 +264,56 @@ export async function alvoTransacao(alvo) {
         jogo.querySelector('.jdb-maleta-itens [aria-pressed=true]')?.getAttribute('aria-label'),
       membro: jogo.querySelector('.jdb-maleta-membros [aria-pressed=true]')?.dataset.membro,
       rota: el.closest('.jdb-ticket')?.querySelector('h3')?.textContent,
+      compraCura: el.dataset.comprarCura,
+      cura: el.closest('.jdb-luta') ? el.dataset.curaItem : undefined,
     }
   })
+}
+
+export function verificarMultitoque(antes, depois, alvos, t, falhar) {
+  verificarCura(depois, falhar)
+  if (!antes || !depois || depois.segundos < antes.segundos) return
+  const compras = new Set(), rotas = new Set(), curas = new Set()
+  const itens = { ...ITENS, ...SERVICOS }
+  for (const alvo of alvos) {
+    if (alvo.cura) curas.add(alvo.cura)
+    if (alvo.compraCura) compras.add(alvo.compraCura)
+    if (alvo.nome.startsWith(t('comprar'))) {
+      const compra = Object.keys(itens).find(id => t(id) === alvo.item)
+      if (compra) compras.add(compra)
+    }
+    if ([t('iniciarBatalha'), t('iniciarRota')].includes(alvo.nome)) {
+      const rota = Object.keys(ROTAS).find(id => t(id) === alvo.rota)
+      if (rota) rotas.add(rota)
+    }
+  }
+  const erro = (mensagem, dados) => falhar('multitoque-transacao', 'alta', mensagem, dados)
+  const teto = {}
+  const somar = (moeda, valor) => { teto[moeda] = (teto[moeda] ?? 0) + valor }
+  for (const id of compras) {
+    const item = ITENS_CURA[id] ?? itens[id]
+    somar(item.moeda, item.preco)
+    if (ITENS_CURA[id] && depois.estoqueCura[id] - antes.estoqueCura[id] > 1) erro(`Compra duplicada de ${id}`)
+    const contar = e => e.eventos.filter(ev => ev.tipo === 'compra' && ev.alvo === id && ev.segundos >= antes.segundos).length
+    if (contar(depois) - contar(antes) > 1) erro(`Compra duplicada de ${id}`)
+  }
+  for (const id of rotas) {
+    for (const [moeda, valor] of Object.entries(ROTAS[id].custo)) somar(moeda, valor)
+    if (!antes.rotas[id]?.auto && (depois.concluidas[id] ?? 0) - (antes.concluidas[id] ?? 0) > 1) erro(`Rota ${id} concluída mais de uma vez`)
+  }
+  if (!antes.curaAuto && !depois.curaAuto) {
+    for (const [id, quantidade] of Object.entries(antes.estoqueCura)) {
+      const gasto = quantidade - depois.estoqueCura[id]
+      if (gasto > Number(curas.has(id))) erro(`Cura ${id} debitada além dos toques`, { gasto })
+    }
+  }
+  if (Object.entries(depois.concluidas).some(([id, total]) => total !== (antes.concluidas[id] ?? 0)) ||
+    (antes.batalha && !mesmoPercurso(antes, depois))) return
+  for (const [moeda, limite] of Object.entries(teto)) {
+    const pilsen = moeda === 'cerveja' ? producao(antes, depois) : 0
+    const gasto = antes.saldo[moeda] - depois.saldo[moeda] + pilsen
+    if (gasto > limite) erro(`Cobrança excedeu uma execução por controle em ${moeda}`, { gasto, limite })
+  }
 }
 
 export function verificarSpam(antes, depois, alvo, t, falhar, tipo) {

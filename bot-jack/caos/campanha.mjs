@@ -71,6 +71,60 @@ export function criarCampanha(aba, clicar) {
     return clicar(ticket(rota).getByRole('button', { name: travessias }), 'travessia')
   }
 
+  async function abrirCompraCura(e, id) {
+    const item = W.ITENS_CURA[id]
+    if (!E.localDisponivel(e, W.LOJA_CURA) || e.saldo[item.moeda] < item.preco ||
+        e.estoqueCura[id] >= E.limiteEstoqueCura(e, id) || !await irPara(W.LOJA_CURA, e)) return null
+    const loja = page.locator('.jdb-loja[data-balcao-cura=true]')
+    await clicar(loja.locator('.jdb-cura-tutorial .jdb-preview-principal'))
+    await clicar(loja.locator(`button[data-cura-item="${id}"]:not([aria-pressed=true])`))
+    return loja.locator(`[data-comprar-cura="${id}"]`)
+  }
+
+  async function prepararLuta(e, { arriscada = false, apenasPreparar = false } = {}) {
+    if (!e || e.batalha || e.resultado) return null
+    const rotas = Object.keys(C.CONFRONTOS).filter(id => id !== 'festa' && E.rotaLiberada(e, id) &&
+      !e.rotas[id]?.proximo && Object.entries(W.ROTAS[id].custo).every(([moeda, valor]) => e.saldo[moeda] >= valor))
+    const alvos = rotas.map(id => {
+      const nivel = arriscada ? C.nivelAberto(e, id) : 1
+      return { id, nivel, perigo: E.perigo(e, id, nivel) }
+    }).sort((a, b) => arriscada ? b.perigo - a.perigo || C.DEGRAU[b.id] - C.DEGRAU[a.id] : a.perigo - b.perigo)
+    const alvo = alvos[0]
+    if (!alvo || !await irPara(LOCAL_DA_ROTA[alvo.id], e)) return null
+    await ajustarNivel(alvo.id, alvo.nivel)
+    const botao = ticket(alvo.id).getByRole('button', { name: travessias })
+    return apenasPreparar ? botao : clicar(botao, 'travessia')
+  }
+
+  async function inicioDeJornada(volta, marcos) {
+    const e = await estado()
+    if (aba.tela === 'batalha') {
+      if (await clicar(page.locator('.jdb-cura-tutorial .jdb-preview-principal'))) marcos.tutorial = true
+      const rival = page.locator('.jdb-encontro strong').filter({ hasText: new RegExp(`^${t('carvao')}$`) })
+      if (await rival.isVisible()) {
+        marcos.carvao = true
+        const jack = page.locator('.jdb-luta-ficha[data-membro=jack][data-ko=false]')
+        await clicar(jack.and(page.locator(':not([aria-pressed=true])')))
+        const ferido = await jack.locator('meter').evaluateAll(lista => lista.some(m => m.value <= m.max * .75))
+        if (ferido) await clicar(page.locator('.jdb-luta-acoes-membro [data-cura-item=cafe]'), 'cura', { testar: false })
+      }
+      return
+    }
+    if (e && aba.tela === 'mapa' && e.concluidas.onibus && !marcos.compra) {
+      const comprar = await abrirCompraCura(e, 'cafe')
+      if (comprar && await clicar(comprar, 'comprar', { testar: false })) {
+        marcos.compra = { antes: e.estoqueCura.cafe, transacao: e.ultimaTransacao, prazo: Date.now() + 15_000 }
+        return
+      }
+    }
+    if (marcos.compra && !marcos.compraConfirmada) return
+    if (await page.locator('.jdb-luta-resultado').isVisible() && marcos.carvao) marcos.desfecho = true
+    if (e && aba.tela === 'mapa' && E.tarefaAtual(e) === 'becos' && !e.batalha && !e.resultado) {
+      return lutar(e, 'becos', 1)
+    }
+    return passo(volta)
+  }
+
   async function mercadorias(e) {
     for (const [local, itens] of Object.entries(W.LOJAS)) for (const id of itens) {
       const it = W.ITENS[id]
@@ -172,5 +226,5 @@ export function criarCampanha(aba, clicar) {
     }
   }
 
-  return { passo, doca, estado }
+  return { passo, doca, estado, irPara, ticket, prepararLuta, abrirCompraCura, inicioDeJornada }
 }

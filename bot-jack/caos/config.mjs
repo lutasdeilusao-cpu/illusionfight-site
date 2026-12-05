@@ -3,6 +3,12 @@ export const PESOS_CAOS = {
   explorar: 26, navegacao: 12, spam: 12, recarga: 6, offline: 5, lento: 4,
   'falhas-supabase': 4, fundo: 4, reabrir: 4, 'duas-abas': 4, relogio: 4,
   ausencia: 3, tela: 5, estranho: 6, acessibilidade: 7, 'celular-lento': 4, idioma: 3,
+  'jogador-novo': 25, 'apagar-com-outra-aba': 4, multitoque: 8,
+  'sair-no-meio-da-luta': 6, cura: 8, cervejas: 5,
+}
+
+export function sortearJornada(sorteio, caos) {
+  return sorteio.peso({ habitual: 75, 'jogador-novo': caos['jogador-novo'] })
 }
 
 function pesos(texto, padrao, nome) {

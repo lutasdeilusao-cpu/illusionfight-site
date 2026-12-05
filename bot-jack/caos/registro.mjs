@@ -35,8 +35,10 @@ export function normalizar(mensagem) {
     .replace(/\s+/g, ' ').trim()
 }
 
-export function assinatura({ categoria, mensagem, tela }) {
-  return createHash('sha256').update(JSON.stringify([categoria, normalizar(mensagem), tela])).digest('hex').slice(0, 20)
+export function assinatura({ categoria, mensagem, tela, triagem }) {
+  const dados = [categoria, normalizar(mensagem), tela]
+  if (triagem) dados.push(triagem)
+  return createHash('sha256').update(JSON.stringify(dados)).digest('hex').slice(0, 20)
 }
 
 export function criarRegistro(pasta, config, exibir = console.log) {
@@ -61,17 +63,23 @@ export function criarRegistro(pasta, config, exibir = console.log) {
   }
 
   function atualizar() {
+    const ruido = bugs.filter(bug => bug.triagem === 'ruido-provavel')
+    const jogo = bugs.filter(bug => bug.triagem !== 'ruido-provavel')
     const linhas = [
       '# Bot de Caos · Jack Dream Beer', '',
       `Sessão **${config.sessao}** · semente \`${config.semente}\` · modo **${config.modo}**`, '',
-      `${situacao} · ${bugs.length} bug(s) único(s)`, '',
+      `${situacao} · ${jogo.length} bug(s) único(s) · ${ruido.length} caso(s) de ruído provável`, '',
     ]
-    for (const bug of bugs) {
-      linhas.push(`## ${bug.categoria} · ${bug.gravidade}`, '', bug.mensagem, '',
-        `Tela **${bug.tela}** · entrada **${bug.entrada}** · ID \`${bug.id}\``,
-        bug.print ? ` · [Print](${bug.print})` : ' · Print indisponível', '',
-        '### Passos recentes', '', ...bug.passos.map(passo => `- ${passo}`), '',
-        '### Estado', '', '~~~json', JSON.stringify(bug.estado, null, 2), '~~~', '')
+    for (const [titulo, entradas] of [['Bugs do jogo', jogo], ['Ruído provável', ruido]]) {
+      linhas.push(`## ${titulo}`, '')
+      if (!entradas.length) linhas.push('Nenhum registro.', '')
+      for (const bug of entradas) {
+        const print = bug.print ? ` · [Print](${bug.print})` : ' · Print indisponível'
+        linhas.push(`### ${bug.categoria} · ${bug.gravidade}`, '', bug.mensagem, '',
+          `Tela **${bug.tela}** · entrada **${bug.entrada}** · ID \`${bug.id}\`${print}`, '',
+          '#### Passos recentes', '', ...bug.passos.map(passo => `- ${passo}`), '',
+          '#### Estado', '', '~~~json', JSON.stringify(bug.estado, null, 2), '~~~', '')
+      }
     }
     writeFileSync(resumo + '.tmp', linhas.join('\n'))
     renameSync(resumo + '.tmp', resumo)
@@ -92,7 +100,7 @@ export function criarRegistro(pasta, config, exibir = console.log) {
       appendFileSync(jsonl, JSON.stringify(bug) + '\n')
       bugs.push(bug)
       atualizar()
-      log(`BUG ${id} [${bug.categoria}] ${bug.mensagem}`)
+      log(`${bug.triagem === 'ruido-provavel' ? 'RUÍDO' : 'BUG'} ${id} [${bug.categoria}] ${bug.mensagem}`)
     })
     pendente = trabalho.catch(erro => {
       vistos.delete(id)
