@@ -1,0 +1,241 @@
+.jdb-luta {
+  width: min(100%, 54rem);
+  margin: auto;
+}
+
+.jdb-luta-topo {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem .85rem;
+  margin-bottom: .55rem;
+  text-shadow: 0 2px 5px #070b11;
+}
+
+.jdb-luta-topo span {
+  padding: .15rem .5rem;
+  color: var(--segundo);
+  background: #0b1320e6;
+}
+
+.jdb-luta-palco {
+  position: relative;
+  margin: 0;
+  min-height: 15rem;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid var(--dourado-escuro);
+  background: #11182a;
+  box-shadow: 0 12px 38px #02050ad9;
+}
+
+.jdb-luta-cenario {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  object-position: 50% 68%;
+}
+
+.jdb-luta-palco::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: linear-gradient(#080e19b3, transparent 41%, #070b13aa);
+  pointer-events: none;
+}
+
+.jdb-luta-fichas {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: .75rem;
+  padding: .65rem;
+}
+
+.jdb-luta-ficha {
+  background: #081119ec;
+  border: 1px solid #b28756;
+  padding: .35rem .45rem;
+  font-size: .82em;
+}
+
+.jdb-luta-ficha > div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .2rem .5rem;
+}
+
+.jdb-luta-ficha meter {
+  display: block;
+  width: 100%;
+  height: .55rem;
+  margin-top: .25rem;
+}
+
+.jdb-luta-ficha meter::-webkit-meter-bar {
+  background: #2e3547;
+  border: 0;
+  border-radius: 0;
+}
+
+.jdb-luta-ficha meter::-webkit-meter-optimum-value {
+  background: #6ed1b7;
+}
+
+.jdb-luta-ficha[data-lado="rival"] meter::-webkit-meter-optimum-value {
+  background: #e28572;
+}
+
+.jdb-luta-personagem {
+  position: absolute;
+  z-index: 1;
+  width: 35%;
+  height: 66%;
+  bottom: 5%;
+  object-fit: contain;
+  object-position: center bottom;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 3px 2px #03060ce6);
+}
+
+.jdb-luta-personagem[data-lado="jack"] { left: 9%; --jdb-golpe: 14%; }
+.jdb-luta-personagem[data-lado="rival"] { right: 9%; --jdb-golpe: -14%; }
+.jdb-luta-personagem[data-atacou="true"] { animation: jdb-luta-avanco .43s ease-out both; }
+
+@keyframes jdb-luta-avanco {
+  32% { transform: translateX(var(--jdb-golpe)); }
+}
+
+.jdb-luta-dano {
+  position: absolute;
+  z-index: 2;
+  top: 35%;
+  color: #fff0a6;
+  font-size: clamp(1.2rem, 6vw, 2.5rem);
+  font-weight: 800;
+  text-shadow: 0 2px 4px #191016;
+  animation: jdb-luta-numero .8s ease-out both;
+}
+
+.jdb-luta-dano[data-lado="jack"] { left: 24%; }
+.jdb-luta-dano[data-lado="rival"] { right: 24%; }
+
+@keyframes jdb-luta-numero {
+  from { transform: translateY(10px); opacity: 1; }
+  to { transform: translateY(-18px); opacity: 0; }
+}
+
+.jdb-luta-intencao {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: .15rem .55rem;
+  padding: .48rem .6rem;
+  background: #0b1625ee;
+  border-bottom: 1px solid var(--dourado-escuro);
+  color: var(--segundo);
+  font-size: .9em;
+}
+
+.jdb-luta-intencao strong { color: var(--ouro); }
+
+.jdb-luta-acoes {
+  width: min(100%, 42rem);
+  margin: .65rem auto .45rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .35rem;
+}
+
+.jdb-luta-acoes button {
+  min-height: 72px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: .18rem;
+}
+
+.jdb-luta-acoes img { width: 26px; height: 26px; object-fit: contain; image-rendering: pixelated; }
+.jdb-luta-acoes strong { font-weight: 700; }
+.jdb-luta-acoes small { max-width: 13rem; color: inherit; font-size: .79em; }
+button.jdb-luta-recuar { min-height: 38px; font-size: .8em; }
+
+.jdb-luta-resultado .jdb-preview-capa-arte { margin-bottom: .75rem; }
+.jdb-luta-resultado h2 { font-size: clamp(1.8rem, 6vw, 3rem); }
+
+.jdb-luta-premio,
+.jdb-tipo-expedicao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem .8rem;
+}
+
+.jdb-luta-premio span { display: inline-flex; gap: .3rem; align-items: center; color: var(--ouro); }
+.jdb-luta-premio img,
+.jdb-tipo-expedicao img { width: 23px; height: 23px; object-fit: contain; image-rendering: pixelated; }
+.jdb-tipo-expedicao { margin: .3rem 0; color: var(--segundo); font-size: .82em; }
+
+@media (min-width: 720px) {
+  .jdb-luta-acoes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .jdb-luta-palco { max-height: 50vh; }
+}
+
+.jdb-preview[data-sem-movimento="true"] :is(.jdb-luta-personagem, .jdb-luta-dano) { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .jdb-luta-personagem, .jdb-luta-dano { animation: none; }
+}
+
+.jdb-luta-recuar img,
+.jdb-luta-resultado h2 img {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-inline-end: .28em;
+  vertical-align: -.13em;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.jdb-expedicao {
+  display: grid;
+  justify-items: center;
+  gap: .45rem;
+  padding: .8rem 0;
+  border-bottom: 1px solid #546d7e;
+}
+
+.jdb-expedicao-arte {
+  width: 100%;
+  height: clamp(5.5rem, 19vw, 10rem);
+  object-fit: cover;
+  object-position: center 58%;
+}
+
+.jdb-expedicao p { color: var(--segundo); font-size: .9em; }
+
+.jdb-expedicao-status {
+  width: min(100%, 15rem);
+  margin: .4rem auto 0;
+  display: grid;
+  justify-items: center;
+  gap: .18rem;
+  color: var(--segundo);
+  font-size: .85em;
+}
+
+.jdb-expedicao-status span { display: flex; align-items: center; gap: .3rem; }
+.jdb-expedicao-status img { width: 18px; height: 18px; object-fit: contain; image-rendering: pixelated; }
+.jdb-expedicao-status progress { width: 100%; height: .5rem; accent-color: var(--ouro); }
+.jdb-bolsa-personagem dt { display: inline-flex; align-items: center; gap: .3rem; }
+.jdb-bolsa-personagem dt img { width: 16px; height: 16px; object-fit: contain; image-rendering: pixelated; }
