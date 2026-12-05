@@ -4,6 +4,7 @@ import { arteJack } from './arte'
 import { pontoDoLocal, vizinhoNaDirecao } from './caminhada'
 import { bloqueioLocal, clima, localDisponivel } from './engine'
 import { CIDADES } from './world'
+import { PREDIOS_CERVEJA } from './cervejas'
 import Chuva from './Chuva'
 import Ambiente from './Ambiente'
 
@@ -70,11 +71,14 @@ export default function Cena({ estado, noite, nomeLocal, t, selecionar, visitar,
         const travado = !!bloqueioLocal(estado, id)
         const [px, py] = pontoDoLocal(cidade, id)
         const progresso = rodando[id]
+        const predio = Object.hasOwn(PREDIOS_CERVEJA, id)
+        const imagem = predio ? arteJack(`predio-${id}`) : arteJack(`lugar-${id}`) ?? arteJack('nav-mapa')
         return (
           <button key={id} type="button" className="jdb-lugar" style={{ '--jdb-lugar-x': `${px}%`, '--jdb-lugar-y': `${py}%` }}
             aria-label={nomeLocal(id)} aria-current={local === id ? 'location' : undefined}
-            data-destaque={destaque === id} data-travado={travado} data-escolhido={escolhido === id} onClick={() => andar(id)}>
-            <img src={arteJack(`lugar-${id}`) ?? arteJack('nav-mapa')} alt="" draggable="false" />
+            data-predio={predio ? id : undefined} data-destaque={destaque === id}
+            data-travado={travado} data-escolhido={escolhido === id} onClick={() => andar(id)}>
+            {imagem && <img src={imagem} alt="" draggable="false" />}
             <span className="jdb-lugar-nome">{nomeLocal(id)}</span>
             {progresso != null && (
               <span className="jdb-lugar-rodando" style={{ '--p': `${Math.round(progresso * 100)}%` }} />

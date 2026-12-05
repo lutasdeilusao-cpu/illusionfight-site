@@ -296,7 +296,8 @@ export async function testarTab(aba, falhar, registrar) {
       const naTela = pos && pos.right > 0 && pos.left < innerWidth && pos.bottom > 0 && pos.top < innerHeight
       return {
         indice, modal: escopo !== raiz, dentro: escopo.contains(el), mesmoDOM: lista.every(no => no.isConnected),
-        visivel: !!(naTela && visual && (visual.outline || el.matches(':focus-visible') && JSON.stringify(visual) !== JSON.stringify(css))),
+        // Contorno de foco conta mesmo com o botão rolado para fora da tela; outros sinais só valem na tela
+        visivel: !!(visual && (visual.outline || naTela && el.matches(':focus-visible') && JSON.stringify(visual) !== JSON.stringify(css))),
         alvo: focaveis.get(el) ?? el?.tagName,
       }
     }

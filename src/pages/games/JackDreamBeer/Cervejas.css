@@ -1,0 +1,100 @@
+.jdb-preview .jdb-icone-cerveja {
+  --cor-cerveja: var(--if-amber);
+  display: inline-grid;
+  place-items: center;
+  width: 1.2rem;
+  height: 1.2rem;
+  flex: none;
+  background: var(--noite);
+  border: 1px solid currentColor;
+  color: var(--cor-cerveja);
+  font: 700 .62rem/1 var(--font-mono);
+  overflow: hidden;
+  vertical-align: middle;
+}
+
+.jdb-icone-cerveja:has(img) { border-color: transparent; background: none; }
+.jdb-icone-cerveja[data-cerveja="puroMalte"] { --cor-cerveja: var(--ciano); }
+.jdb-icone-cerveja[data-cerveja="escura"] { --cor-cerveja: var(--neon); }
+.jdb-icone-cerveja[data-cerveja="trigo"] { --cor-cerveja: var(--if-ink); }
+.jdb-icone-cerveja[data-cerveja="barril"] { --cor-cerveja: var(--if-teal); }
+.jdb-icone-cerveja[data-cerveja="sonho"] { --cor-cerveja: var(--ambar); border-style: dashed; }
+.jdb-preview .jdb-icone-cerveja img { display: block; margin: 0; width: 100%; height: 100%; object-fit: contain; }
+
+.jdb-hud-cervejas {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .45rem;
+  min-width: 0;
+}
+
+.jdb-hud-cervejas > span { display: inline-flex; align-items: center; gap: .15rem; }
+.jdb-hud-cervejas strong { color: var(--ambar); font-size: .85rem; white-space: nowrap; }
+.jdb-hud-recursos > span { min-width: 0; }
+
+.jdb-predio {
+  flex: 1;
+  justify-content: end;
+  min-height: min(33rem, 71dvh);
+  background: var(--noite);
+  border-block: 1px solid var(--dourado-escuro);
+}
+
+.jdb-predio-arte {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 5rem;
+  margin: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 48% 84%, var(--petroleo), var(--noite) 72%);
+}
+
+.jdb-predio-arte img { width: 100%; max-height: 12rem; object-fit: cover; }
+
+[data-predio="cervejaria"] { --cor-predio: var(--ciano); }
+[data-predio="barrilCarvalho"] { --cor-predio: var(--ambar); }
+[data-predio="balcaoReceitas"] { --cor-predio: var(--neon); }
+
+.jdb-lugar[data-predio]::before, .jdb-predio-arte:not(:has(img))::before {
+  content: '';
+  width: 52%;
+  max-width: 4rem;
+  aspect-ratio: 1;
+  background: var(--cor-predio);
+  clip-path: polygon(0 37%, 50% 3%, 100% 37%, 90% 44%, 90% 94%, 61% 94%, 61% 63%, 39% 63%, 39% 94%, 10% 94%, 10% 44%);
+}
+
+.jdb-lugar[data-predio]:has(img)::before { display: none; }
+.jdb-lugar[data-travado="true"][data-predio]::before { opacity: .45; }
+
+.jdb-predio-cartao { display: grid; gap: .55rem; padding: .8rem; }
+.jdb-predio-cartao h2, .jdb-predio-cartao p { margin: 0; }
+.jdb-predio-cartao p { font-size: .95rem; overflow-wrap: anywhere; }
+.jdb-predio-cartao button { min-height: 44px; }
+.jdb-predio-cartao > button { width: 100%; }
+.jdb-predio-cartao progress { width: 100%; accent-color: var(--ambar); }
+
+.jdb-melhorias-cervejaria {
+  display: grid;
+  gap: .35rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.jdb-melhorias-cervejaria button { overflow-wrap: anywhere; }
+.jdb-melhorias-cervejaria small { display: block; }
+
+.jdb-receita { list-style: none; margin: 0; padding: 0; }
+.jdb-receita li {
+  display: grid;
+  grid-template-columns: 1.2rem minmax(0, 1fr) auto auto;
+  align-items: center;
+  column-gap: .45rem;
+  min-height: 1.65rem;
+  border-bottom: 1px solid var(--petroleo);
+}
+.jdb-receita img { width: 1.2rem; height: 1.2rem; object-fit: contain; }
+.jdb-receita span { overflow-wrap: anywhere; }
+.jdb-receita small { color: var(--ambar); font-size: .75rem; }
+.jdb-receita li[data-falta="true"] strong { color: var(--ambar); }

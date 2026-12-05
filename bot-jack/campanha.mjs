@@ -5,6 +5,8 @@
 import fs from 'node:fs'
 const R = process.cwd() + '/src/pages/games/JackDreamBeer/'
 const E = await import(R + 'engine.js'), W = await import(R + 'world.js'), C = await import(R + 'combate.js'), B = await import(R + 'bando.js')
+const { BARRIL, CERVEJARIA, RECEITA_SONHO, PREDIOS_CERVEJA, abastecimento, rendimentoBarril } = await import(R + 'cervejas.js')
+const { MISSOES } = await import(R + 'missoes.js')
 const { t, nomeLocal } = (await import(R + 'text.js')).linguagem('pt')
 const RODADA = process.env.RODADA || '1'
 const OUT = (process.env.OUT || '/tmp/claude-1000/s/170355706514/scratchpad/jdb/') + `campanha${RODADA}/`
@@ -33,6 +35,7 @@ export default async (p, foto) => {
   const fotoMarco = async nome => { await p.screenshot({ path: OUT + nome + '.png' }) }
 
   const pularCura = () => clicar(p.locator('[data-jdb-pular-cura]:visible'), 150)
+  const pularCerveja = () => clicar(p.locator('[data-jdb-pular-cerveja]:visible'), 150)
 
   // Fecha avisos de ausência, resultado de luta e tutorial de cura.
   async function limpar() {
@@ -68,11 +71,16 @@ export default async (p, foto) => {
     }
     await doca('mapa')
     e = await est()
-    if (e.local !== local) {
+    const bloqueio = E.bloqueioLocal(e, local)
+    if (bloqueio && bloqueio.chave !== 'bloqueioAcessoCerveja') return false
+    if (e.local !== local || bloqueio) {
       if (!(await clicar(p.locator(`.jdb-lugar[aria-label="${nomeLocal(local)}"]`), 300))) { nota(`lugar sumido: ${local}`); return false }
+      if (bloqueio && !(await clicar(p.locator(`[data-jdb-abrir-acesso="${local}"]`)))) return false
       for (let i = 0; i < 20 && (await est()).local !== local; i++) await espera(200)
     }
+    if ((await est()).local !== local) return false
     await clicar(p.locator('.jdb-balao-rua .jdb-preview-principal'), 700)
+    await pularCerveja()
     return (await est()).local === local
   }
 
@@ -119,7 +127,8 @@ export default async (p, foto) => {
       e = await est()
       const it = W.ITENS[id]
       if (!it || e.itens[id] || !E.destinoLiberado(e, bairroDe(loja)) || B.restricaoDeCompra(e, id)) continue
-      if ((e.saldo[it.moeda] ?? 0) < it.preco + 10) continue
+      const reserva = it.moeda === 'barril' && !e.saldo.sonho && e.nivelDoBando >= 40 ? RECEITA_SONHO.barril : 0
+      if ((e.saldo[it.moeda] ?? 0) < it.preco + reserva) continue
       if (!(await irPara(loja))) continue
       await clicar(p.locator(`.jdb-loja-objeto[aria-label="${t(id)}"]`), 300)
       if (await clicar(p.locator('.jdb-loja-oferta button').filter({ hasText: new RegExp(t('comprar'), 'i') }), 500) && (await est()).itens[id]) nota(`comprou ${id}`)
@@ -154,6 +163,50 @@ export default async (p, foto) => {
     await doca('mapa')
   }
 
+  async function administrarCervejas() {
+    let e = await est()
+    const prontas = MISSOES.filter(({ id, total, premio }) =>
+      premio?.trigo && e.missoes.progresso[id] >= total && !e.missoes.concluidas[id])
+    if (prontas.length && await doca('diario')) {
+      for (const { id } of prontas) {
+        const botao = p.locator(`[data-jdb-receber-missao="${id}"]`)
+        if (!await botao.count()) continue
+        const grupo = botao.locator('xpath=ancestor::details[1]')
+        if (await grupo.getAttribute('open') === null) await clicar(grupo.locator('summary'))
+        if (await clicar(botao)) nota(`resgatou trigo na missão ${id}`)
+      }
+      await doca('mapa')
+    }
+    const capacidade = e.cervejaria && CERVEJARIA.capacidade[e.cervejaria.capacidade] * CERVEJARIA.pilsenPorLote
+    if (e.nivelDoBando >= PREDIOS_CERVEJA.cervejaria.nivel &&
+        (!e.cervejaria || (e.cervejaria.pilsen <= capacidade / 4 && abastecimento(e.cervejaria, e.saldo))) &&
+        await irPara('cervejaria')) {
+      if (await clicar(p.locator('[data-jdb-comprar-predio="cervejaria"]'))) nota('comprou a cervejaria')
+      for (const id of Object.keys(CERVEJARIA.melhorias)) {
+        e = await est()
+        const preco = CERVEJARIA.melhorias[id][e.cervejaria?.[id]]
+        if (preco && e.saldo.puroMalte >= preco + BARRIL.custo.puroMalte &&
+            await clicar(p.locator(`[data-jdb-melhorar-cerveja="${id}"]`))) nota(`melhorou ${id} da cervejaria`)
+      }
+      if (await clicar(p.locator('[data-jdb-abastecer]'))) nota('abasteceu a cervejaria')
+    }
+    e = await est()
+    const ingredientes = custo => Object.entries(custo).every(([id, n]) => e.saldo[id] >= n)
+    const barril = e.barrilCarvalho
+    const teto = barril && rendimentoBarril(barril, e.segundos) === BARRIL.max
+    if (e.nivelDoBando >= PREDIOS_CERVEJA.barrilCarvalho.nivel &&
+        (teto || (barril?.inicio === null && ingredientes(BARRIL.custo)) ||
+          (!barril && ingredientes(PREDIOS_CERVEJA.barrilCarvalho.custo))) &&
+        await irPara('barrilCarvalho')) {
+      if (await clicar(p.locator('[data-jdb-comprar-predio="barrilCarvalho"]'))) nota('comprou o barril de carvalho')
+      if (teto && await clicar(p.locator('[data-jdb-retirar-barril]'))) nota('retirou cerveja envelhecida')
+      if (await clicar(p.locator('[data-jdb-encher-barril]'))) nota('depositou puro malte e bock no barril')
+    }
+    e = await est()
+    if (!e.saldo.sonho && e.nivelDoBando >= PREDIOS_CERVEJA.balcaoReceitas.nivel && ingredientes(RECEITA_SONHO) &&
+        await irPara('balcaoReceitas') && await clicar(p.locator('[data-jdb-preparar-sonho]'))) nota('preparou a cerveja do sonho')
+  }
+
   async function prepararCura() {
     let e = await est()
     if (!e.curaAuto && await doca('menu')) {
@@ -163,7 +216,7 @@ export default async (p, foto) => {
     }
     if (!E.localDisponivel(e, W.LOJA_CURA)) return
     const itens = Object.entries(W.ITENS_CURA).filter(([id, item]) =>
-      e.estoqueCura[id] < Math.ceil(E.limiteEstoqueCura(e, id) / 2) && e.saldo.cerveja >= item.preco + 10)
+      e.estoqueCura[id] < Math.ceil(E.limiteEstoqueCura(e, id) / 2) && e.saldo[item.moeda] >= item.preco + 10)
     if (!itens.length || !(await irPara(W.LOJA_CURA))) return
     await pularCura()
     for (const [id, item] of itens) {
@@ -173,7 +226,7 @@ export default async (p, foto) => {
       let comprados = 0
       for (let i = 0; i < limite; i++) {
         const antes = await est()
-        if (antes.estoqueCura[id] >= limite || antes.saldo.cerveja < item.preco + 10 || !(await clicar(comprar, 650))) break
+        if (antes.estoqueCura[id] >= limite || antes.saldo[item.moeda] < item.preco + 10 || !(await clicar(comprar, 650))) break
         comprados++
       }
       if (comprados) nota(`reabasteceu ${id} · estoque ${(await est()).estoqueCura[id]}/${limite}`)
@@ -221,11 +274,13 @@ export default async (p, foto) => {
     } else if (E.rotaLiberada(e, alvo) && !e.batalha && (!C.CONFRONTOS[alvo] || E.perigo(e, alvo, 1) <= 2)) {
       await lutar(alvo, 1)
     }
+    await administrarCervejas()
     await comprarEquiparMelhorar()
     await prepararCura()
     await ligarAutos()
     // O nível e o XP da party contam como progresso enquanto ela farma.
-    const progresso = JSON.stringify([rot, e.nivelDoBando, e.bando.party.map(id => e.bando.membros[id].xp)])
+    const progresso = JSON.stringify([rot, e.nivelDoBando, e.bando.party.map(id => e.bando.membros[id].xp),
+      e.cervejaria?.pilsen, e.barrilCarvalho?.inicio, e.saldo.barril, e.saldo.sonho])
     if (progresso !== ultimoProgresso) { ultimoProgresso = progresso; desdeJogo = e.segundos }
     if (e.segundos - desdeJogo > 8 * 3600) { nota(`TRAVADO em ${rot}: 8h de jogo sem progresso`); erros.push('travado ' + rot); break }
     if ((await est()).velocidade !== 600) await clicar(p.locator('button').filter({ hasText: /⏩/ }), 250)
@@ -236,7 +291,7 @@ export default async (p, foto) => {
     rodada: RODADA, final: E.tarefaAtual(e) === 'final', jogoH: +(e.segundos / 3600).toFixed(2), realMin: +((Date.now() - t0) / 60000).toFixed(1),
     bando: e.bando.party, nivelDoBando: e.nivelDoBando,
     niveis: Object.fromEntries(e.bando.party.map(id => [id, e.bando.membros[id].nivel])),
-    itens: Object.keys(e.itens), erros, marcos,
+    itens: Object.keys(e.itens), saldo: e.saldo, erros, marcos,
   }
   fs.writeFileSync(OUT + 'relatorio.json', JSON.stringify(relatorio, null, 2))
   await fotoMarco('zz-fim')

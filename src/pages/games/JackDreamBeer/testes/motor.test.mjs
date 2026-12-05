@@ -75,8 +75,11 @@ test('Kim entra como Diabo depois do Carvão (Becos), Nina na Delegacia, uma vez
   const becos = fecharRota(pronto, 'becos')
   assert.deepEqual(becos.bando.party, ['kim', 'jack'])
   assert.equal(becos.bando.membros.kim.visual, 'diabo')
-  const vila = { ...reduzir(becos, { tipo: 'resultado' }), concluidas: { ...becos.concluidas, ferrovia: 1 }, cidade: 'vila', local: 'delegacia' }
-  const nina = reduzir(vila, { tipo: 'interagir' })
+  const vila = { ...reduzir(becos, { tipo: 'resultado' }), cidade: 'vila', local: 'conjunto' }
+  vila.bando.membros.jack.nivel = 17
+  vila.saldo.escura = 8
+  const delegacia = reduzir(vila, { tipo: 'abrirAcessoCerveja', id: 'delegacia' })
+  const nina = reduzir(delegacia, { tipo: 'interagir' })
   assert.deepEqual(nina.bando.party, ['kim', 'jack', 'nina'])
   assert.ok(nina.flags.ninaNoBando)
   assert.deepEqual(reduzir(nina, { tipo: 'interagir' }).bando, nina.bando)
@@ -370,8 +373,10 @@ test('balcão cobra por unidade, aplica níveis e aumenta o limite de estoque', 
   estado = comprar(estado, 'cafe')
   assert.equal(estado.estoqueCura.cafe, 11)
   estado.bando.membros.jack.nivel = 25
+  estado.saldo.escura = 3 * ITENS_CURA.ressaca.preco
   for (let i = 0; i < 3; i++) estado = comprar(estado, 'ressaca')
   assert.equal(estado.estoqueCura.ressaca, 3)
+  assert.equal(estado.saldo.escura, 0)
   assert.equal(comprar(estado, 'ressaca'), estado)
 })
 

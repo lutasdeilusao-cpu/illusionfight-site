@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { arteJack } from './arte'
+import { IconeMoeda } from './IconeCerveja'
 import { ROTAS } from './world'
 
 // "Vigia" é o modo de trabalho: janela mini sempre por cima (Picture-in-Picture),
@@ -141,16 +142,29 @@ export function tempoLongo(s) {
 }
 
 export function Ausencia({ relatorio, t, fechar }) {
+  // Teclas valem para a página inteira enquanto o aviso estiver aberto, mesmo com o foco fora dele
+  useEffect(() => {
+    if (!relatorio) return undefined
+    const tecla = evento => {
+      const caixa = document.querySelector('.jdb-ausencia')
+      if (evento.key === 'Escape') { evento.preventDefault(); fechar() }
+      else if (evento.key === 'Tab' && caixa) { evento.preventDefault(); caixa.querySelector('button')?.focus() }
+    }
+    document.addEventListener('keydown', tecla, true)
+    return () => document.removeEventListener('keydown', tecla, true)
+  }, [relatorio, fechar])
   if (!relatorio) return null
   const { segundos, ganho, rodadas, paradas } = relatorio
   return (
-    <div className="jdb-ausencia" role="dialog" aria-labelledby="jdb-ausencia-t">
+    <div className="jdb-ausencia" role="dialog" aria-modal="true" aria-labelledby="jdb-ausencia-t">
       <div className="jdb-balao jdb-ausencia-caixa">
         <img className="jdb-balao-retrato" src={arteJack('retrato-jack')} alt="" />
         <h2 id="jdb-ausencia-t">{t('enquantoFora')} · {tempoLongo(segundos)}</h2>
         <div className="jdb-ausencia-ganhos">
           {Object.entries(ganho).map(([id, v]) => (
-            <span key={id} data-negativo={v < 0}><img src={arteJack(`icone-${id}`)} alt="" />{v > 0 ? '+' : ''}{v}</span>
+            <span key={id} data-negativo={v < 0} title={t(id)}>
+              <IconeMoeda moeda={id} t={t} /><span className="jdb-sr">{t(id)}</span>{v > 0 ? '+' : ''}{v}
+            </span>
           ))}
         </div>
         {Object.keys(rodadas).length > 0 && (

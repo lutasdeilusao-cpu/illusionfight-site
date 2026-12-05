@@ -18,9 +18,9 @@ const textos = {
   curaReanima: ['Reanima com {total}% da vida máxima.', 'Revives with {total}% of max HP.', 'Reanima con el {total}% de la vida máxima.'],
   pularCura: ['Pular', 'Skip', 'Saltar'],
   tutorialCura: [
-    'Toque no cartão de um membro para usar cura ou especial. Compre cura no Último Gole. Se ligada, a cura automática usa o item mais barato disponível abaixo de 30% de vida.',
-    'Tap a crew card to heal or use a special strike. Stock up at the Last Swig. When enabled, auto-heal uses the cheapest available item below 30% HP.',
-    'Toca la ficha de un miembro para curarlo o usar su especial. Compra curas en el Último Trago. Si está activada, la curación automática usa el artículo más barato disponible por debajo del 30% de vida.',
+    'Toque no cartão de um membro para curar ou usar o especial. Compre cura no Último Gole. Abaixo de 30% de vida, a cura automática prioriza café, depois caldo e remédio.',
+    'Tap a crew card to heal or use a special strike. Stock up at the Last Swig. Below 30% HP, auto-heal tries coffee first, then juice and the remedy.',
+    'Toca la ficha de un miembro para curarlo o usar su especial. Compra curas en el Último Trago. Por debajo del 30% de vida, la curación automática prioriza café, luego jugo y remedio.',
   ],
   lutando: ['Lutando', 'Fighting', 'Luchando'],
   nocauteado: ['Nocauteado', 'Knocked out', 'Noqueado'],
@@ -53,6 +53,7 @@ const textos = {
   missaoVitorias: ['Vença {total} vezes em {alvo}.', 'Win {total} times in {alvo}.', 'Gana {total} veces en {alvo}.'],
   missaoRival: ['Derrote {alvo}.', 'Defeat {alvo}.', 'Derrota a {alvo}.'],
   missaoNivel: ['Chegue ao nível {total} com o bando.', 'Reach crew level {total}.', 'Alcanza el nivel {total} con el grupo.'],
+  missaoNivelPersonagem: ['Leve {membro} ao nível {total}.', 'Get {membro} to level {total}.', 'Lleva a {membro} al nivel {total}.'],
   missaoMaterial: ['Junte {total} de {alvo}.', 'Gather {total} × {alvo}.', 'Reúne {total} de {alvo}.'],
   receberMissao: ['Receber', 'Claim', 'Recibir'],
   missaoRecebida: ['Recompensa recebida', 'Reward claimed', 'Recompensa recibida'],
@@ -247,10 +248,11 @@ const textos = {
   conquista: ['Marco', 'Milestone', 'Hito'],
   compra: ['Aquisição', 'Acquisition', 'Adquisición'],
   producao: ['por min simulado', 'per simulated min', 'por min simulado'],
-  cerveja: ['Cerveja', 'Beer', 'Cerveza'],
+  cerveja: ['Pilsen', 'Pilsen', 'Pilsen'],
   notas: ['Notas', 'Notes', 'Billetes'],
   material: ['Material', 'Materials', 'Material'],
   fragmentos: ['Fragmentos', 'Fragments', 'Fragmentos'],
+  fragmentosChefe: ['Fragmentos de chefe', 'Boss fragments', 'Fragmentos de jefe'],
   lente: ['Lente', 'Lens', 'Lente'],
   bengala: ['Pegar bengala emprestada', 'Borrow the cane', 'Pedir prestado el bastón'],
   abrirCais: ['Abrir a travessia', 'Open the crossing', 'Abrir la travesía'],
@@ -438,10 +440,68 @@ export function linguagem(locale) {
 
 export function textoBloqueio(bloqueio, t) {
   if (!bloqueio) return null
-  const { chave, alvo, nivel } = bloqueio
+  const { chave, alvo, nivel, quantidade } = bloqueio
   const texto = t(chave)
+  if (quantidade != null) return texto.replace('{alvo}', t(alvo)).replace('{n}', quantidade)
   return alvo ? texto.replace('{alvo}', t(alvo)) : texto.replace('{nivel}', nivel)
 }
+
+Object.assign(textos, {
+  tiposCerveja: ['Cervejas', 'Beers', 'Cervezas'],
+  puroMalte: ['Puro Malte', 'All-Malt', 'Pura Malta'],
+  escura: ['Bock', 'Bock', 'Bock'],
+  trigo: ['Cerveja de Trigo', 'Wheat Beer', 'Cerveza de Trigo'],
+  barril: ['Cerveja Envelhecida', 'Aged Beer', 'Cerveza Añejada'],
+  sonho: ['Cerveja do Sonho', 'Dream Beer', 'Cerveza del Sueño'],
+  'sigla-pilsen': ['PI', 'PI', 'PI'],
+  'sigla-puroMalte': ['PM', 'AM', 'PM'],
+  'sigla-escura': ['BO', 'BO', 'BO'],
+  'sigla-trigo': ['TR', 'WH', 'TR'],
+  'sigla-barril': ['EN', 'AG', 'AÑ'],
+  'sigla-sonho': ['SO', 'DR', 'SU'],
+  cervejaria: ['Pequena Cervejaria', 'Small Brewery', 'Pequeña Cervecería'],
+  barrilCarvalho: ['Barril de Carvalho', 'Oak Barrel', 'Barril de Roble'],
+  balcaoReceitas: ['Balcão de Receitas', 'Recipe Counter', 'Mostrador de Recetas'],
+  'tutorial-cervejaria': [
+    'Abasteça com Pilsen. A cervejaria transforma os lotes em Puro Malte mesmo enquanto você está fora. Use Puro Malte para ampliar a fila ou acelerar a produção.',
+    'Load it with Pilsen. The brewery turns batches into All-Malt even while you’re away. Spend All-Malt to expand the queue or speed up brewing.',
+    'Carga Pilsen. La cervecería transforma los lotes en Pura Malta incluso cuando no estás. Usa Pura Malta para ampliar la cola o acelerar la producción.',
+  ],
+  'tutorial-barrilCarvalho': [
+    'Deposite Puro Malte e Bock. Quanto mais tempo o barril descansar, mais Cerveja Envelhecida ele rende. Cada retirada esvazia o lote.',
+    'Deposit All-Malt and Bock. The longer the barrel rests, the more Aged Beer it yields. Collecting empties the batch.',
+    'Deposita Pura Malta y Bock. Cuanto más repose el barril, más Cerveza Añejada rinde. Al retirar, vacías el lote.',
+  ],
+  'tutorial-balcaoReceitas': [
+    'Derrote chefes do Porto em diante para obter fragmentos. Resgate o Trigo nas missões de personagem no Diário. Prepare uma Cerveja do Sonho para entrar na Festa.',
+    'Defeat bosses from the Port onward to get fragments. Claim Wheat Beer from character missions in the Journal. Brew one Dream Beer for entry to the Party.',
+    'Derrota jefes desde el Puerto para obtener fragmentos. Cobra la Cerveza de Trigo en las misiones de personaje del Diario. Prepara una Cerveza del Sueño para entrar a la Fiesta.',
+  ],
+  bloqueioAcessoCerveja: ['Entrada por {n} {alvo}.', 'Entry costs {n} {alvo}.', 'Entrada por {n} {alvo}.'],
+  abrirAcessoCerveja: ['Pagar entrada', 'Pay for entry', 'Pagar entrada'],
+  bloqueioFestaSonho: [
+    'Leve {n} {alvo}. Prepare a receita no Balcão da Pista.',
+    'Bring {n} {alvo}. Brew it at the Strip’s Recipe Counter.',
+    'Lleva {n} {alvo}. Prepárala en el Mostrador de la Pista.',
+  ],
+  fonteEscura: ['Bock pode cair dos capangas.', 'Henchmen can drop Bock.', 'Los secuaces pueden soltar Bock.'],
+  filaCervejaria: ['Pilsen na fila · {n}/{max}', 'Pilsen queued · {n}/{max}', 'Pilsen en cola · {n}/{max}'],
+  ritmoCervejaria: ['{n} Pilsen → 1 Puro Malte a cada {tempo}', '{n} Pilsen → 1 All-Malt every {tempo}', '{n} Pilsen → 1 Pura Malta cada {tempo}'],
+  proximoMalte: ['Próximo lote em {tempo}', 'Next batch in {tempo}', 'Próximo lote en {tempo}'],
+  abastecerCervejaria: ['Abastecer com {n} Pilsen', 'Load {n} Pilsen', 'Cargar {n} Pilsen'],
+  'melhorarCerveja-capacidade': ['Fila de {n}', 'Queue of {n}', 'Cola de {n}'],
+  'melhorarCerveja-velocidade': ['Lote em {n}', 'Batch in {n}', 'Lote en {n}'],
+  'maxCerveja-capacidade': ['Fila no máximo', 'Max queue size', 'Cola al máximo'],
+  'maxCerveja-velocidade': ['Velocidade máxima', 'Max brew speed', 'Velocidad máxima'],
+  faltaIngrediente: ['Faltam {n}', '{n} short', 'Faltan {n}'],
+  ritmoBarril: ['Rende 1 a cada {horas} h, até {max} por lote.', 'Yields 1 every {horas} h, up to {max} per batch.', 'Rinde 1 cada {horas} h, hasta {max} por lote.'],
+  encherBarril: ['Depositar no barril', 'Fill the barrel', 'Llenar el barril'],
+  maturacaoBarril: ['Maturação do barril', 'Barrel aging', 'Maduración del barril'],
+  rendimentoBarril: ['Cerveja Envelhecida pronta · {n}/{max}', 'Aged Beer ready · {n}/{max}', 'Cerveza Añejada lista · {n}/{max}'],
+  proximoBarril: ['Rende mais em {tempo}', 'More ready in {tempo}', 'Rinde más en {tempo}'],
+  retirarBarril: ['Retirar {n} e esvaziar o lote', 'Collect {n} and empty the batch', 'Retirar {n} y vaciar el lote'],
+  prepararSonho: ['Preparar Cerveja do Sonho', 'Brew Dream Beer', 'Preparar Cerveza del Sueño'],
+})
 
 // Marelia, 1951 — bairros, lugares, chefes e trilha (pt / en / es)
 Object.assign(textos, {
@@ -545,7 +605,8 @@ Object.assign(dicas, {
   livroCaixa: ['O Alto abriu. Pegue o livro-caixa no Escritório do Contador.', 'The Heights opened. Grab the ledger at the Accountant’s Office.', 'Abrió el Alto. Toma el libro en la Oficina del Contador.'],
   portaAco: ['Com o livro-caixa, abra a Porta de Aço e derrube o Contador.', 'With the ledger, open the Steel Door and beat the Accountant.', 'Con el libro, abre la Puerta de Acero y vence al Contador.'],
   geleira: ['A Laje abriu. No Camarote, o Retalho guarda o convite da festa.', 'The Rooftop opened. At the Box, the Patchwork holds the party invite.', 'Abrió la Azotea. En el Palco, el Retazo guarda la invitación.'],
-  festa: ['Com o convite, entre na festa do Rei Alan no Clube Campeão.', 'With the invite, crash King Alan’s party at the Champion Club.', 'Con la invitación, entra a la fiesta del Rey Alan.'],
+  festa: ['Leve a Cerveja do Sonho para a festa do Rei Alan no Clube Campeão.', 'Bring Dream Beer to King Alan’s party at the Champion Club.', 'Lleva la Cerveza del Sueño a la fiesta del Rey Alan en el Club Campeón.'],
+  balcaoReceitas: ['Prepare a Cerveja do Sonho no Balcão de Receitas da Pista.', 'Brew Dream Beer at the Strip’s Recipe Counter.', 'Prepara la Cerveza del Sueño en el Mostrador de Recetas de la Pista.'],
 })
 
 Object.assign(textos, {

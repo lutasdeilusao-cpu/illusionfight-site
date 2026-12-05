@@ -16,9 +16,12 @@ import { Batalha, ResultadoBatalha, TipoExpedicao } from './Batalha'
 import { AlternarCura } from './Cura'
 import Bolsa from './Bolsa'
 import Loja from './Loja'
+import ProducaoCerveja from './ProducaoCerveja'
+import { IconeMoeda } from './IconeCerveja'
+import { BOCK, CERVEJAS, PREDIOS_CERVEJA } from './cervejas'
 import Diario from './Diario'
 import Slots from './Slots'
-import { CONFRONTOS, NIVEL_MAX, fatorPremio, nivelAberto, nivelDe, nivelMinimoDaRota, trechoAtual } from './combate'
+import { CONFRONTOS, DEGRAU, NIVEL_MAX, fatorPremio, nivelAberto, nivelDe, nivelMinimoDaRota, trechoAtual } from './combate'
 import { nivelDoBando } from './progressao'
 import { AvisosNivel, XpMembro } from './Progresso'
 import Cena, { fundoCidade } from './Cena'
@@ -120,6 +123,7 @@ export default function JackPreview() {
   const travaDasRotas = localDoCartao !== LOJA_CURA && rotasDoCartao.length && rotasDoCartao.every(id => !rotaLiberada(estado, id))
     ? bloqueioRota(estado, rotasDoCartao[0]) : null
   const motivoLocal = textoBloqueio(travaDoLocal ?? travaDasRotas, t)
+  const acessoCerveja = travaDoLocal?.chave === 'bloqueioAcessoCerveja' ? travaDoLocal : null
   const noite = eNoite(segundos)
   const objetivo = tarefaAtual(estado)
   const treino = treinoAtual(estado)
@@ -181,14 +185,14 @@ export default function JackPreview() {
     const emPercurso = estado.batalha?.rota === id
     const tempo = atividade?.proximo == null ? null : atividade.proximo - segundos
     const rota = ROTAS[id]
-    const bloqueio = textoBloqueio(bloqueioRota(estado, id), t)
+    const bloqueio = emPercurso || tempo !== null ? null : textoBloqueio(bloqueioRota(estado, id), t)
     const obstaculo = bloqueio || emPercurso ? null : obstaculoParaIniciar(estado, id)
     const imagem = arteJack(`luta-${id}`) ?? arteJack(`via-${id}-1`) ?? arteJack(id === 'boteco' || id === 'rotaBoteco' ? 'local-boteco' :
       id === 'rotaOficina' ? 'local-oficina' : 'local-cais')
     const total = tempo === null ? 0 : Math.max(1, atividade.proximo - (atividade.inicio ?? atividade.proximo - rota.duracao))
     const fichas = (objeto, sinal) => Object.entries(objeto).map(([moeda, valor]) => (
       <span key={moeda} className="jdb-ficha" data-sinal={sinal}>
-        {arteJack(`icone-${moeda}`) ? <img src={arteJack(`icone-${moeda}`)} alt={t(moeda)} /> : t(moeda)}{sinal}{valor}
+        <IconeMoeda moeda={moeda} t={t} /><span className="jdb-sr">{t(moeda)}</span>{sinal}{valor}
       </span>
     ))
     const farm = CONFRONTOS[id] && !bloqueio
@@ -226,6 +230,9 @@ export default function JackPreview() {
           {farm && (
             <div className="jdb-ticket-espolio" aria-label={t('espolio')}>
               {espolioDaRota(id).map(e => <img key={e} src={arteJack(`espolio-${e}`)} alt={t(e)} title={t(e)} />)}
+              {DEGRAU[id] >= BOCK.degrauMin && nivelDoBando(estado) >= BOCK.nivel && (
+                <span title={t('fonteEscura')} aria-label={t('fonteEscura')}><IconeMoeda moeda="escura" t={t} /></span>
+              )}
             </div>
           )}
           {emPercurso && <progress max={100} value={estado.batalha.distancia} aria-label={t('progressoPercurso')} />}
@@ -358,7 +365,7 @@ export default function JackPreview() {
           <>
             <header className="jdb-hud">
               <div className="jdb-hud-recursos">
-                {['cerveja', 'notas', 'fragmentos'].filter(id => id === 'cerveja' || saldo[id] > 0).map(id => {
+                {['notas', 'fragmentos'].filter(id => saldo[id] > 0).map(id => {
                   const inteiro = `${t(id)}: ${formatoSaldo.format(saldo[id])}`
                   return (
                     <span key={id} title={inteiro}>
@@ -382,6 +389,18 @@ export default function JackPreview() {
                   </button>
                 )}
 
+              </div>
+              <div className="jdb-hud-cervejas" role="group" aria-label={t('tiposCerveja')}>
+                {Object.values(CERVEJAS).filter(id => id === 'cerveja' || saldo[id] > 0).map(id => {
+                  const total = `${t(id)}: ${formatoSaldo.format(saldo[id])}`
+                  return (
+                    <span key={id} title={total}>
+                      <IconeMoeda moeda={id} t={t} />
+                      <strong aria-hidden="true">{formatoCurto.format(saldo[id])}</strong>
+                      <span className="jdb-sr">{total}</span>
+                    </span>
+                  )
+                })}
               </div>
               {acelerada && (
                 <div className="jdb-qa">
@@ -412,7 +431,9 @@ export default function JackPreview() {
         {tela === 'mapa' && (
           <section className="jdb-mundo" data-dentro={dentro}>
             {dentro ? (
-              LOJAS[local] ? (
+              Object.hasOwn(PREDIOS_CERVEJA, local) ? (
+                <ProducaoCerveja key={local} local={local} estado={estado} t={t} agir={agir} voltar={() => setDentro(false)} />
+              ) : LOJAS[local] ? (
                 <>
                   <Loja key={local} local={local} estado={estado} t={t}
                     nomeLocal={nomeLocal} descricao={descricao} agir={agir} voltar={() => setDentro(false)} />
@@ -471,6 +492,13 @@ export default function JackPreview() {
                   {motivoLocal ? <p className="jdb-motivo" role="status">{motivoLocal}</p>
                     : localDoCartao !== local ? <p role="status">{t('indoParaLocal').replace('{local}', nomeLocal(localDoCartao))}</p>
                     : <Datilo texto={objetivo === 'final' ? t('final') : dica(objetivo)} parado={preferencias.movimento} />}
+                  {acessoCerveja && (
+                    <button type="button" className="jdb-preview-principal" data-jdb-abrir-acesso={localDoCartao}
+                      disabled={saldo[acessoCerveja.alvo] < acessoCerveja.quantidade}
+                      onClick={() => agir('abrirAcessoCerveja', localDoCartao)}>
+                      {t('abrirAcessoCerveja')}
+                    </button>
+                  )}
                   {localDoCartao === local && !travaDoLocal && <button type="button" className="jdb-preview-principal" onClick={() => setDentro(true)}>
                     {t('visitar')}{LOCAL_DA_TAREFA[objetivo] === local && <span className="jdb-exclama" aria-hidden="true">!</span>}
                   </button>}

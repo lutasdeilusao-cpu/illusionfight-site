@@ -4,6 +4,7 @@ import { FolhaMembro, RetratoMembro } from './Batalha'
 import { atributosMembro, equipados, efeitosDoClima, itemAtivo, restricaoDoItem } from './bando'
 import { DadosDoItem, XpMembro } from './Progresso'
 import { ESPACOS, ESPOLIOS, ITENS, MELHORIA_MAX, custoMelhoria } from './world'
+import { IconeMoeda } from './IconeCerveja'
 import './Bolsa.css'
 
 const ICONE_ESPACO = { arma: 'acao-golpear', cabeca: 'retrato-jack', casaco: 'acao-guardar', acessorio: 'nav-bolsa' }
@@ -103,7 +104,7 @@ export default function Bolsa({ estado, t, descricao, agir }) {
       </section>
       <dl aria-label={t('recursos')} className="jdb-maleta-estoque">
         {recursos.map(([id, valor]) => (
-          <div key={id}><dt><img src={arteJack(`icone-${id}`)} alt={t(id)} /></dt><dd>{valor}</dd></div>
+          <div key={id} title={t(id)}><dt><IconeMoeda moeda={id} t={t} /><span className="jdb-sr">{t(id)}</span></dt><dd>{valor}</dd></div>
         ))}
       </dl>
     </section>

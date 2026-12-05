@@ -7,11 +7,13 @@ import { ajustarOrdemDoBando, atributosMembro, efeitosDoClima, equipados, equipa
 import { CIDADES, ITENS, ITENS_CURA, LOJAS, LOJA_CURA, ESPOLIOS, MELHORIA_MAX, ROTAS, SERVICOS, custoMelhoria } from './world.js'
 import { NIVEL_MURO, darXpAoBando, donoExclusivo, nivelDoBando, nivelMinimoDoItem, xpDaVitoria } from './progressao.js'
 import { MISSOES, atualizarMissoes } from './missoes.js'
+import { ACESSOS_CERVEJA, BARRIL, CERVEJARIA, PREDIOS_CERVEJA, RECEITA_SONHO, SALDO_CERVEJAS,
+  abastecimento, espolioBock, novoBarril, novaCervejaria, produzirMalte, rendimentoBarril } from './cervejas.js'
 
 export const MAX_AUSENCIA = 12 * 60 * 60
 export const PRIMEIRA_CERVEJA = 2
 export const VELOCIDADES = [1, 4, 12, 30, 60, 300, 600]
-export const VERSAO_SAVE = 4
+export const VERSAO_SAVE = 5
 
 export function novaPartida() {
   const bando = novoBando()
@@ -20,7 +22,9 @@ export function novaPartida() {
     ato: 1,
     cidade: 'pista',
     local: 'paje',
-    saldo: { cerveja: 0, notas: 0, material: 0, fragmentos: 0, lente: 0 },
+    saldo: { cerveja: 0, notas: 0, material: 0, fragmentos: 0, fragmentosChefe: 0, lente: 0, ...SALDO_CERVEJAS },
+    cervejaria: null,
+    barrilCarvalho: null,
     itens: {},
     estoqueCura: { cafe: 0, caldo: 0, ressaca: 0 },
     curaAuto: false,
@@ -102,8 +106,13 @@ export function recrutarPorMarco(estado, rota) {
 }
 
 export function migrarEstadoJack(salvo, schemaVersion) {
-  if (![1, 2, 3, VERSAO_SAVE].includes(schemaVersion)) throw new Error('Versão de save incompatível')
-  if (schemaVersion === VERSAO_SAVE) return restaurarPercurso(paraBairros(salvo))
+  if (![1, 2, 3, 4, VERSAO_SAVE].includes(schemaVersion)) throw new Error('Versão de save incompatível')
+  if (schemaVersion === VERSAO_SAVE) {
+    const estado = Number.isFinite(salvo.saldo.fragmentosChefe) ? salvo
+      : { ...salvo, saldo: { ...salvo.saldo, fragmentosChefe: 0 } }
+    return restaurarPercurso(paraBairros(estado))
+  }
+  if (schemaVersion === 4) return restaurarPercurso(paraBairros(migrarCervejas(salvo)))
 
   const { equipado: legado, desequipados, niveis, vitoriasNivel, batalha, ...dados } = salvo
   if (batalha) {
@@ -116,8 +125,7 @@ export function migrarEstadoJack(salvo, schemaVersion) {
     }
   }
   const comCura = { ...dados, estoqueCura: { cafe: 3, caldo: 0, ressaca: 0 }, curaAuto: false }
-  // O schema 3 já tem níveis por membro. A migração de cura preserva a luta e o XP atuais.
-  if (schemaVersion === 3) return restaurarPercurso(paraBairros(comCura))
+  if (schemaVersion === 3) return restaurarPercurso(paraBairros(migrarCervejas(comCura)))
 
   let estado = { ...novaPartida(), ...comCura }
   if (!salvo.bando) {
@@ -156,9 +164,31 @@ export function migrarEstadoJack(salvo, schemaVersion) {
     return [id, { ...membro, nivel: nivelFinal, xp: nivelFinal === membro.nivel ? membro.xp ?? 0 : 0, equipado, melhorias }]
   }))
   const nivelEscolhido = { ...niveis, ...estado.nivelEscolhido }
-  return atualizarMissoes(restaurarPercurso(paraBairros({
+  return restaurarPercurso(paraBairros(migrarCervejas({
     ...estado, nivelEscolhido, melhorias: membros.jack.melhorias, bando: { ...estado.bando, membros },
   })))
+}
+
+function migrarCervejas(estado) {
+  const nivel = nivelDoBando(estado)
+  const flags = { ...estado.flags }
+  for (const local of Object.keys(ACESSOS_CERVEJA)) {
+    if (LOJAS[local].some(id => estado.itens?.[id])) flags[`acesso-${local}`] = true
+  }
+  if (flags.ninaNoBando) flags['acesso-delegacia'] = true
+  if (flags.livroCaixa) flags['acesso-escritorio'] = true
+  const batalha = estado.batalha ? {
+    ...estado.batalha,
+    inicio: estado.batalha.inicio ?? Math.max(0, estado.batalha.proximo - estado.batalha.passo - 1),
+    nivelDoBando: nivel,
+    custo: estado.batalha.rota === 'festa' ? { notas: ROTAS.festa.custo.notas } : estado.batalha.custo,
+  } : null
+  return atualizarMissoes({
+    ...estado, flags, batalha,
+    saldo: { fragmentosChefe: 0, ...SALDO_CERVEJAS, ...estado.saldo },
+    cervejaria: nivel >= PREDIOS_CERVEJA.cervejaria.nivel ? novaCervejaria() : null,
+    barrilCarvalho: nivel >= PREDIOS_CERVEJA.barrilCarvalho.nivel ? novoBarril() : null,
+  })
 }
 
 function itemDoMembro(item, id) {
@@ -175,8 +205,7 @@ function paraBairros(estado) {
   return { ...estado, cidade, local }
 }
 
-// Bairros abrem conforme os chefes caem (ordem da campanha Marelia, 1951)
-const ABRE_BAIRRO = { feira: 'boteco', baixada: 'cais', vila: 'ferrovia', morro: 'telhados', alto: 'escadaria', laje: 'portaAco' }
+const NIVEL_BAIRRO = { feira: 5, baixada: 12, vila: 17, morro: 25, alto: 33, laje: 43 }
 const vence = rota => ({ chave: 'bloqueioVitoria', alvo: rota })
 const exigeFlag = alvo => ({ chave: 'bloqueioMarco', alvo })
 const exigeNivel = nivel => ({ chave: 'bloqueioNivel', nivel })
@@ -185,11 +214,20 @@ export function destinoLiberado(estado, cidade) {
   return !!CIDADES[cidade] && !bloqueioDestino(estado, cidade)
 }
 export function bloqueioDestino(estado, cidade) {
-  const rota = ABRE_BAIRRO[cidade]
-  return rota && !estado.concluidas[rota] ? vence(rota) : null
+  const nivel = NIVEL_BAIRRO[cidade]
+  return nivel && nivelDoBando(estado) < nivel ? exigeNivel(nivel) : null
 }
-const LOCAL_APOS_ROTA = { ultimoGole: 'onibus', boteco: 'becos', escritorio: 'mina' }
+const LOCAL_APOS_ROTA = { ultimoGole: 'onibus', boteco: 'becos' }
 export function bloqueioLocal(estado, local) {
+  const predio = Object.hasOwn(PREDIOS_CERVEJA, local) ? PREDIOS_CERVEJA[local] : null
+  if (predio && nivelDoBando(estado) < predio.nivel) return exigeNivel(predio.nivel)
+  const acesso = Object.hasOwn(ACESSOS_CERVEJA, local) ? ACESSOS_CERVEJA[local] : null
+  if (acesso) {
+    if (nivelDoBando(estado) < acesso.nivel) return exigeNivel(acesso.nivel)
+    if (!estado.flags[`acesso-${local}`]) {
+      return { chave: 'bloqueioAcessoCerveja', alvo: acesso.moeda, quantidade: acesso.quantidade }
+    }
+  }
   if (local === 'onibus' && !estado.flags.bengala) return exigeFlag('bengala')
   if (local === 'camarote') return bloqueioRota(estado, 'geleira')
   if (local === 'ilha') return bloqueioRota(estado, 'ilha')
@@ -211,7 +249,7 @@ export const muroAberto = (estado, id) => nivelDoBando(estado) >= (NIVEL_MURO[id
 const ROTA_APOS_VITORIA = {
   becos: 'onibus', boteco: 'becos', feira: 'boteco', remessa: 'cais', porto: 'cais',
   ferrovia: 'porto', telhados: 'conjunto', escadaria: 'telhados', mina: 'escadaria',
-  geleira: 'portaAco', festa: 'geleira', ilha: 'festa',
+  geleira: 'portaAco', ilha: 'festa',
 }
 const ROTA_APOS_MARCO = {
   onibus: ['bengala'], cais: ['sinal'], rotaBoteco: ['rotaBoteco'], rotaOficina: ['rotaOficina'],
@@ -219,8 +257,11 @@ const ROTA_APOS_MARCO = {
 }
 
 export function rotaLiberada(estado, id) {
-  if (MASMORRAS[id]) return destinoLiberado(estado, MASMORRAS[id].bairro) && masmorraLiberada(estado, id)
-  if (ROTAS_ALBUM[id]) return destinoLiberado(estado, ROTAS_ALBUM[id].bairro) && rotaAlbumLiberada(estado, id)
+  if (id === 'festa') return muroAberto(estado, id) && estado.saldo.sonho >= ROTAS.festa.custo.sonho
+  const especial = MASMORRAS[id] ?? ROTAS_ALBUM[id]
+  if (especial) return destinoLiberado(estado, especial.bairro) &&
+    (!Object.hasOwn(ACESSOS_CERVEJA, especial.local) || localDisponivel(estado, especial.local)) &&
+    (MASMORRAS[id] ? masmorraLiberada(estado, id) : rotaAlbumLiberada(estado, id))
   return muroAberto(estado, id) && rotaNaTrilha(estado, id) && (!CONFRONTOS[id] || nivelAberto(estado, id) > 0)
 }
 function rotaNaTrilha(estado, id) {
@@ -231,11 +272,15 @@ function rotaNaTrilha(estado, id) {
 
 export function bloqueioRota(estado, id) {
   if (rotaLiberada(estado, id)) return null
+  if (id === 'festa' && muroAberto(estado, id)) {
+    return { chave: 'bloqueioFestaSonho', alvo: 'sonho', quantidade: ROTAS.festa.custo.sonho }
+  }
   const especial = MASMORRAS[id] ?? ROTAS_ALBUM[id]
   if (especial) {
     const { rota, chefe, nivelMin } = especial.requisito
     const pendente = [rota, chefe].find(requisito => requisito && !estado.concluidas[requisito])
-    return bloqueioDestino(estado, especial.bairro)
+    const acesso = Object.hasOwn(ACESSOS_CERVEJA, especial.local) ? bloqueioLocal(estado, especial.local) : null
+    return bloqueioDestino(estado, especial.bairro) ?? acesso
       ?? (pendente ? vence(pendente) : exigeNivel(nivelMin))
   }
   const rota = ROTA_APOS_VITORIA[id]
@@ -383,7 +428,12 @@ export function simular(estado, rota, nivel = nivelDe(estado, rota)) {
   const resultado = simularBatalha(criarBatalhaDeBando(atual, rota, { nivel }), atual.estoqueCura, atual.curaAuto)
   const depoisDaLuta = { ...atual, estoqueCura: resultado.estoqueCura }
   const progressao = resultado.venceu ? xpDaRota(depoisDaLuta, rota, nivel) : { estado: depoisDaLuta, xp: 0, subiram: [] }
-  return { ...resultado, ...progressao }
+  return { ...resultado, ...progressao, espolio: espolioDaLuta(resultado, rota, nivelDoBando(atual), atual.segundos) }
+}
+
+function espolioDaLuta(resultado, rota, nivel, inicio) {
+  const escura = espolioBock(DEGRAU[rota], nivel, resultado.capangasDerrotados, inicio)
+  return escura ? { ...resultado.espolio, escura } : resultado.espolio
 }
 
 const previsoes = new Map()
@@ -415,7 +465,8 @@ function lutaAutomatica(estado, id, atividade) {
   const nivel = nivelDe(estado, id)
   const r = preverCombate(estado, id, nivel)
   // a rota automática farma no nível escolhido; se perder, desce um nível e continua
-  let atual = somarEspolio({ ...estado, estoqueCura: r.estoqueCura }, r.espolio)
+  let atual = creditarPremio({ ...estado, estoqueCura: r.estoqueCura },
+    espolioDaLuta(r, id, nivelDoBando(estado), atividade.inicio))
   atual = atualizarMissoes(registrarRivais(atual, r.rivais))
   atual = { ...atual, nivelEscolhido: { ...(atual.nivelEscolhido ?? {}), [id]: r.venceu ? nivel : Math.max(1, nivel - 1) } }
   if (!r.venceu) {
@@ -463,14 +514,15 @@ function encerrarBatalha(estado, desfecho) {
   const venceu = desfecho === 'vitoria'
   const tela = estado.tela === 'batalha' ? 'resultado' : estado.tela
   const premio = venceu ? premioDaRota(estado, id, batalha.nivel ?? 1, batalha.combatentes.map(membro => membro.id)) : {}
+  const espolio = espolioDaLuta(batalha, id, batalha.nivelDoBando, batalha.inicio)
   const base = {
     ...estado,
     batalha: null,
     resultado: { rota: id, desfecho, origem: batalha.origem, distancia: batalha.distancia, nivel: batalha.nivel ?? 1,
-      premio, espolio: batalha.espolio ?? {} },
+      premio, espolio: espolio ?? {} },
     tela,
   }
-  const comEspolio = atualizarMissoes(registrarRivais(somarEspolio(base, batalha.espolio), batalha.rivais))
+  const comEspolio = atualizarMissoes(registrarRivais(creditarPremio(base, espolio), batalha.rivais))
   if (venceu) {
     const ganho = xpDaRota(comEspolio, id, batalha.nivel ?? 1)
     const creditado = creditarRota(ganho.estado, id, premio)
@@ -478,7 +530,7 @@ function encerrarBatalha(estado, desfecho) {
   }
   return aplicarOrdem(registrar({
     ...comEspolio,
-    saldo: ajustarSaldo(comEspolio.saldo, ROTAS[id].custo),
+    saldo: ajustarSaldo(comEspolio.saldo, batalha.custo ?? ROTAS[id].custo),
     rotas: { ...comEspolio.rotas, [id]: { auto: false, estado: desfecho, proximo: null } },
   }, desfecho, id))
 }
@@ -509,12 +561,17 @@ export function avancar(estado, intervalo) {
       .filter(([, rota]) => Number.isFinite(rota.proximo))
       .sort(([nomeA, a], [nomeB, b]) => a.proximo - b.proximo || nomeA.localeCompare(nomeB))
     const proximosSegundos = Math.max(atual.segundos, Math.min(fim, eventos[0]?.[1].proximo ?? fim, atual.batalha?.proximo ?? fim))
+    const decorrido = proximosSegundos - atual.segundos
     const produzido = Math.floor(proximosSegundos * produzPorMinuto(atual) / 60) -
       Math.floor(atual.segundos * produzPorMinuto(atual) / 60)
     atual = {
       ...atual,
       segundos: proximosSegundos,
       saldo: ajustarSaldo(atual.saldo, { cerveja: produzido }),
+    }
+    if (atual.cervejaria?.pilsen) {
+      const { lotes, cervejaria } = produzirMalte(atual.cervejaria, decorrido)
+      atual = { ...atual, cervejaria, saldo: ajustarSaldo(atual.saldo, { puroMalte: lotes }) }
     }
     for (const [id, rota] of eventos) {
       if (rota.proximo <= proximosSegundos) atual = concluirRodada(atual, id)
@@ -540,6 +597,7 @@ export function tarefaAtual(estado) {
   for (const id of TRILHA) {
     const feito = FLAG_DA_TAREFA[id] ? estado.flags[FLAG_DA_TAREFA[id]] : estado.concluidas[id]
     if (feito) continue
+    if (id === 'festa' && muroAberto(estado, id) && !rotaLiberada(estado, id)) return 'balcaoReceitas'
     return !FLAG_DA_TAREFA[id] && !muroAberto(estado, id) ? 'treino' : id
   }
   return 'final'
@@ -549,12 +607,12 @@ export function tarefaAtual(estado) {
 const INTERACOES = {
   paje: e => !e.flags.bengala && 'bengala',
   oficina: e => !e.flags.sinal && 'sinal',
-  delegacia: e => e.concluidas.ferrovia && !e.flags.ninaNoBando && 'delegacia',
-  escritorio: e => e.concluidas.mina && !e.flags.livroCaixa && 'livroCaixa',
+  delegacia: e => !e.flags.ninaNoBando && 'delegacia',
+  escritorio: e => !e.flags.livroCaixa && 'livroCaixa',
   observatorio: e => e.concluidas.porto && !e.flags.lenteInstalada && 'observatorio',
 }
 export function interacaoLocal(estado) {
-  return INTERACOES[estado.local]?.(estado) || null
+  return localDisponivel(estado, estado.local) ? INTERACOES[estado.local]?.(estado) || null : null
 }
 
 function interagir(estado) {
@@ -570,7 +628,8 @@ function interagir(estado) {
   return atual
 }
 
-export const TIPOS_TRANSACAO = new Set(['rota', 'auto', 'comprar', 'melhorar', 'receberMissao', 'cura'])
+export const TIPOS_TRANSACAO = new Set(['rota', 'auto', 'comprar', 'melhorar', 'receberMissao', 'cura', 'abrirAcessoCerveja',
+  'comprarPredio', 'abastecerCervejaria', 'melhorarCervejaria', 'encherBarril', 'retirarBarril', 'prepararSonho'])
 
 export function reduzir(estado, acao) {
   const { transacao } = acao
@@ -660,6 +719,59 @@ function reduzirAcao(estado, acao) {
     case 'velocidade': return VELOCIDADES.includes(id) ? { ...base, velocidade: id } : estado
     case 'horario': return avancar(base, proximoHorario(base.segundos))
     case 'interagir': return interagir(base)
+    case 'tutorialCerveja':
+      if (!Object.hasOwn(PREDIOS_CERVEJA, id) || base.local !== id || !localDisponivel(base, id)) return estado
+      return { ...base, flags: { ...base.flags, [`tutorial-${id}`]: true } }
+    case 'abrirAcessoCerveja': {
+      const bloqueio = bloqueioLocal(base, id)
+      if (!CIDADES[base.cidade].locais.includes(id) || bloqueio?.chave !== 'bloqueioAcessoCerveja') return estado
+      const custo = { [bloqueio.alvo]: bloqueio.quantidade }
+      if (!podePagar(base.saldo, custo)) return { ...base, erro: 'saldo' }
+      return { ...base, saldo: ajustarSaldo(base.saldo, custo, -1), local: id,
+        flags: { ...base.flags, [`acesso-${id}`]: true } }
+    }
+    case 'comprarPredio': {
+      const custo = Object.hasOwn(PREDIOS_CERVEJA, id) ? PREDIOS_CERVEJA[id].custo : null
+      if (!custo || base.local !== id || base[id] || !localDisponivel(base, id)) return estado
+      if (!podePagar(base.saldo, custo)) return { ...base, erro: 'saldo' }
+      return { ...base, saldo: ajustarSaldo(base.saldo, custo, -1),
+        [id]: id === 'cervejaria' ? novaCervejaria() : novoBarril() }
+    }
+    case 'abastecerCervejaria': {
+      if (base.local !== 'cervejaria' || !base.cervejaria || !localDisponivel(base, base.local)) return estado
+      const pilsen = abastecimento(base.cervejaria, base.saldo)
+      if (pilsen <= 0) return estado
+      return { ...base, saldo: ajustarSaldo(base.saldo, { cerveja: pilsen }, -1),
+        cervejaria: { ...base.cervejaria, pilsen: base.cervejaria.pilsen + pilsen } }
+    }
+    case 'melhorarCervejaria': {
+      if (base.local !== 'cervejaria' || !base.cervejaria || !localDisponivel(base, base.local) ||
+          !Object.hasOwn(CERVEJARIA.melhorias, id)) return estado
+      const nivel = base.cervejaria[id]
+      const preco = CERVEJARIA.melhorias[id][nivel]
+      if (!preco) return estado
+      const custo = { puroMalte: preco }
+      if (!podePagar(base.saldo, custo)) return { ...base, erro: 'saldo' }
+      const progresso = id === 'velocidade'
+        ? Math.floor(base.cervejaria.progresso * CERVEJARIA.intervalo[nivel + 1] / CERVEJARIA.intervalo[nivel])
+        : base.cervejaria.progresso
+      return { ...base, saldo: ajustarSaldo(base.saldo, custo, -1),
+        cervejaria: { ...base.cervejaria, [id]: nivel + 1, progresso } }
+    }
+    case 'encherBarril':
+      if (base.local !== 'barrilCarvalho' || base.barrilCarvalho?.inicio !== null || !localDisponivel(base, base.local)) return estado
+      if (!podePagar(base.saldo, BARRIL.custo)) return { ...base, erro: 'saldo' }
+      return { ...base, saldo: ajustarSaldo(base.saldo, BARRIL.custo, -1), barrilCarvalho: { inicio: base.segundos } }
+    case 'retirarBarril': {
+      if (base.local !== 'barrilCarvalho' || !base.barrilCarvalho || !localDisponivel(base, base.local)) return estado
+      const barril = rendimentoBarril(base.barrilCarvalho, base.segundos)
+      if (!barril) return estado
+      return { ...base, saldo: ajustarSaldo(base.saldo, { barril }), barrilCarvalho: novoBarril() }
+    }
+    case 'prepararSonho':
+      if (base.local !== 'balcaoReceitas' || !localDisponivel(base, base.local)) return estado
+      if (!podePagar(base.saldo, RECEITA_SONHO)) return { ...base, erro: 'saldo' }
+      return { ...base, saldo: ajustarSaldo(ajustarSaldo(base.saldo, RECEITA_SONHO, -1), { sonho: 1 }) }
     case 'local':
       if (!CIDADES[base.cidade].locais.includes(id) || !localDisponivel(base, id)) return estado
       return { ...base, local: id }
@@ -675,7 +787,8 @@ function reduzirAcao(estado, acao) {
       if (Object.hasOwn(ITENS_CURA, id)) {
         if (base.local !== LOJA_CURA || !localDisponivel(base, LOJA_CURA) ||
             base.estoqueCura[id] >= limiteEstoqueCura(base, id)) return estado
-        const custo = { cerveja: ITENS_CURA[id].preco }
+        const { moeda, preco } = ITENS_CURA[id]
+        const custo = { [moeda]: preco }
         if (!podePagar(base.saldo, custo)) return { ...base, erro: 'saldo' }
         return {
           ...base, saldo: ajustarSaldo(base.saldo, custo, -1),
@@ -684,7 +797,8 @@ function reduzirAcao(estado, acao) {
       }
       const item = ITENS[id] ?? SERVICOS[id]
       if (!item) return estado
-      if (ITENS[id] && (!base.flags.bengala || !LOJAS[base.local]?.includes(id) || base.itens[id] || restricaoDeCompra(base, id))) return estado
+      if (ITENS[id] && (!base.flags.bengala || !LOJAS[base.local]?.includes(id) || !localDisponivel(base, base.local) ||
+          base.itens[id] || restricaoDeCompra(base, id))) return estado
       if (SERVICOS[id] && (base.local !== 'oficina' || base.flags.rotaBoteco || base.flags.rotaOficina)) return estado
       if (!podePagar(base.saldo, { [item.moeda]: item.preco })) return { ...base, erro: 'saldo' }
       const novo = { ...base, saldo: ajustarSaldo(base.saldo, { [item.moeda]: item.preco }, -1) }
@@ -701,7 +815,7 @@ function reduzirAcao(estado, acao) {
         ? base.resultado ? { ...base, tela: 'resultado' } : abrirBatalha(base, id)
         : iniciarRodada(base, id, false)
     case 'auto': {
-      if (base.batalha?.rota === id || !rotaLiberada(base, id) || !base.concluidas[id]) return estado
+      if (base.batalha?.rota === id) return estado
       const rota = base.rotas[id]
       if (rota?.auto) {
         const atualizado = rota.estado === 'aguardando'
@@ -709,6 +823,7 @@ function reduzirAcao(estado, acao) {
           : { ...rota, auto: false }
         return { ...base, rotas: { ...base.rotas, [id]: atualizado } }
       }
+      if (!rotaLiberada(base, id) || !base.concluidas[id]) return estado
       if (Object.values(base.rotas).filter(atividade => atividade.auto).length >= limiteAuto(base)) return { ...base, erro: 'limite' }
       if (rota?.proximo != null) return { ...base, rotas: { ...base.rotas, [id]: { ...rota, auto: true } } }
       return iniciarRodada(base, id, true)

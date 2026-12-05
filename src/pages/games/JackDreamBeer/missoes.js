@@ -23,21 +23,25 @@ export const MISSOES = [
   { id: 119, bairro: 'laje', tipo: 'vitorias', alvo: 'geleira', total: 10, xp: 640, premio: { notas: 100 } },
   { id: 120, bairro: 'laje', tipo: 'rival', alvo: 1220, total: 1, xp: 690, premio: { material: 10 } },
   { id: 121, bairro: 'laje', tipo: 'material', alvo: 'gelo', total: 15, xp: 650, premio: { notas: 120 } },
+  { id: 122, bairro: 'baixada', personagem: 'kim', tipo: 'nivel', total: 17, xp: 180, premio: { trigo: 10 } },
+  { id: 123, bairro: 'vila', personagem: 'nina', tipo: 'nivel', total: 25, xp: 240, premio: { trigo: 8 } },
+  { id: 124, bairro: 'morro', personagem: 'jack', tipo: 'nivel', total: 33, xp: 360, premio: { trigo: 12 } },
+  { id: 125, bairro: 'alto', personagem: 'nina', tipo: 'nivel', total: 43, xp: 500, premio: { trigo: 16 } },
 ]
 
 const CONTADORES = {
   vitorias: (estado, alvo) => estado.concluidas[alvo] ?? 0,
   rival: (estado, alvo) => Number(Boolean(estado.album.rivais[alvo])),
-  nivel: nivelDoBando,
+  nivel: (estado, alvo, personagem) => personagem ? estado.bando.membros[personagem]?.nivel ?? 0 : nivelDoBando(estado),
   material: (estado, alvo) => Math.floor(estado.saldo[alvo] ?? estado.espolio[alvo] ?? 0),
 }
 
 export function atualizarMissoes(estado) {
   const { missoes } = estado
   let progresso = missoes.progresso
-  for (const { id, tipo, alvo, total } of MISSOES) {
+  for (const { id, tipo, alvo, total, personagem } of MISSOES) {
     if (missoes.concluidas[id]) continue
-    const atual = Math.min(total, CONTADORES[tipo](estado, alvo))
+    const atual = Math.min(total, CONTADORES[tipo](estado, alvo, personagem))
     if (atual <= (progresso[id] ?? 0)) continue
     if (progresso === missoes.progresso) progresso = { ...progresso }
     progresso[id] = atual
