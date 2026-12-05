@@ -1,29 +1,35 @@
-import { ROTAS } from './world.js'
+import { ITENS, ROTAS } from './world.js'
+import { clima, eNoite } from './tempo.js'
 
+// Cada rota mistura bichos do sonho e a bandidagem dos anos 50. O último de cada rota é o chefe.
 export const CONFRONTOS = {
   onibus: [
-    { rival: 'caoFuligem', inicio: 22, vida: 8, dano: 1, escala: .57 },
-    { rival: 'espantalhoTrilhos', inicio: 28, vida: 8, dano: 2, escala: .89 },
-    { rival: 'espantalhoTrilhos', inicio: 53, vida: 10, dano: 2, escala: .89 },
+    { rival: 'rato', inicio: 18, vida: 7, dano: 1, escala: .62 },
+    { rival: 'caoFuligem', inicio: 30, vida: 8, dano: 1, escala: .57 },
+    { rival: 'malandro', inicio: 50, vida: 10, dano: 2, escala: .9 },
+    { rival: 'espantalhoTrilhos', inicio: 66, vida: 10, dano: 2, escala: .89 },
     { rival: 'guardaMargem', inicio: 84, vida: 15, dano: 3, escala: .93 },
   ],
   cais: [
-    { rival: 'caranguejoFerrugem', inicio: 13, vida: 10, dano: 2, escala: .43 },
-    { rival: 'saqueadorTrapiche', inicio: 20, vida: 8, dano: 2, escala: .88 },
-    { rival: 'saqueadorTrapiche', inicio: 50, vida: 10, dano: 2, escala: .88 },
-    { rival: 'vigia', inicio: 83, vida: 15, dano: 3, escala: .96 },
+    { rival: 'gaivota', inicio: 13, vida: 8, dano: 2, escala: .6 },
+    { rival: 'caranguejoFerrugem', inicio: 28, vida: 10, dano: 2, escala: .43 },
+    { rival: 'saqueadorTrapiche', inicio: 45, vida: 10, dano: 2, escala: .88 },
+    { rival: 'capanga', inicio: 64, vida: 13, dano: 3, escala: .92 },
+    { rival: 'vigia', inicio: 83, vida: 16, dano: 3, escala: .96 },
   ],
   porto: [
     { rival: 'corvoEscoria', inicio: 13, vida: 10, dano: 2, escala: .53 },
-    { rival: 'andarilhoFerro', inicio: 20, vida: 8, dano: 2, escala: .74 },
-    { rival: 'andarilhoFerro', inicio: 50, vida: 15, dano: 3, escala: .74 },
-    { rival: 'sentinela', inicio: 83, vida: 20, dano: 4, escala: .98 },
+    { rival: 'lobo', inicio: 28, vida: 12, dano: 3, escala: .7 },
+    { rival: 'andarilhoFerro', inicio: 45, vida: 14, dano: 3, escala: .74 },
+    { rival: 'contrabandista', inicio: 64, vida: 15, dano: 3, escala: .9 },
+    { rival: 'sentinela', inicio: 83, vida: 26, dano: 5, escala: .98 },
   ],
   ilha: [
     { rival: 'lagartoBrasa', inicio: 12, vida: 10, dano: 2, escala: .51 },
-    { rival: 'custodioTorre', inicio: 19, vida: 8, dano: 2, escala: .94 },
-    { rival: 'custodioTorre', inicio: 47, vida: 20, dano: 4, escala: .94 },
-    { rival: 'kronos', inicio: 83, vida: 30, dano: 6, escala: 1 },
+    { rival: 'lobo', inicio: 24, vida: 14, dano: 3, escala: .7 },
+    { rival: 'custodioTorre', inicio: 40, vida: 20, dano: 5, escala: .94 },
+    { rival: 'capanga', inicio: 58, vida: 24, dano: 6, escala: .92 },
+    { rival: 'kronos', inicio: 83, vida: 48, dano: 8, escala: 1 },
   ],
 }
 
@@ -57,13 +63,54 @@ export function trechoAtual(rota, distancia) {
   return { ...trechos[indice], fim: trechos[indice + 1]?.inicio ?? 100 }
 }
 
+export function equipados(estado) {
+  if (estado.equipado) return estado.equipado
+  // saves antigos: tudo que era equipamento e não estava desequipado
+  const lista = {}
+  for (const id of Object.keys(estado.itens)) {
+    const espaco = ITENS[id]?.espaco
+    if (espaco && !estado.desequipados?.[id] && !lista[espaco]) lista[espaco] = id
+  }
+  return lista
+}
+
 export function itemAtivo(estado, id) {
-  return !!estado.itens[id] && !estado.desequipados?.[id]
+  if (!estado.itens[id]) return false
+  const espaco = ITENS[id]?.espaco
+  return espaco ? equipados(estado)[espaco] === id : true
+}
+
+// O que o clima faz com o Jack, e qual item protege
+export function efeitosDoClima(estado) {
+  const tempo = clima(estado.cidade, estado.segundos)
+  const noite = eNoite(estado.segundos)
+  return {
+    tempo,
+    chuva: ['chuva', 'garoa'].includes(tempo),
+    emboscada: tempo === 'nevoa' && !itemAtivo(estado, 'lanterna'),
+    frio: ['neve', 'nevasca'].includes(tempo) && !itemAtivo(estado, 'sobretudo'),
+    escuro: noite && itemAtivo(estado, 'lanterna'),
+  }
 }
 
 export function atributosJack(estado) {
-  const casaco = itemAtivo(estado, 'sobretudo')
-  return { vida: casaco ? 30 : 25, ataque: estado.flags.bengala ? 5 : 1, defesa: casaco ? 2 : 0 }
+  const fx = efeitosDoClima(estado)
+  let ataque = estado.flags.bengala ? 5 : 1
+  if (itemAtivo(estado, 'socoIngles')) ataque = 8
+  if (itemAtivo(estado, 'guardaChuva')) ataque = 6
+  if (fx.escuro) ataque += 2
+  let defesa = 0
+  if (itemAtivo(estado, 'sobretudo')) defesa += 2
+  if (itemAtivo(estado, 'capa')) defesa += 1
+  if (itemAtivo(estado, 'fedora')) defesa += 1
+  if (fx.chuva && itemAtivo(estado, 'guardaChuva')) defesa += 2
+  const vida = 25 + (itemAtivo(estado, 'sobretudo') ? 5 : 0) + (itemAtivo(estado, 'fedora') ? 3 : 0)
+  return {
+    vida, ataque, defesa,
+    cargaMax: itemAtivo(estado, 'isqueiro') ? 3 : 4,
+    cura: itemAtivo(estado, 'patua') ? 15 : 10,
+    emboscada: fx.emboscada, frio: fx.frio,
+  }
 }
 
 export function novaBatalha(estado, rota, anterior) {
@@ -76,6 +123,8 @@ export function novaBatalha(estado, rota, anterior) {
     ataque: anterior?.ataque ?? jack.ataque, defesa: anterior?.defesa ?? jack.defesa,
     origem: anterior?.origem ?? estado.tela, proximo: estado.segundos + 1,
     duracao: ROTAS[rota].duracao, ultimo: null,
+    carga: anterior?.carga ?? 0, goles: anterior?.goles ?? 0,
+    cargaMax: jack.cargaMax, cura: jack.cura, emboscada: jack.emboscada, frio: jack.frio,
   }
 }
 
@@ -87,12 +136,16 @@ export function atravessar(batalha) {
   const encontro = encontroAtual(batalha)
   const base = { ...batalha, passo: batalha.passo + 1, proximo: batalha.proximo + 1, ultimo: null }
   if (batalha.vidaRival != null) {
-    const dano = batalha.ataque
+    const especial = !!batalha.especial
+    const dano = batalha.ataque * (especial ? 3 : 1)
     const vidaRival = Math.max(0, batalha.vidaRival - dano)
-    const recebeu = vidaRival ? Math.max(1, encontro.dano - batalha.defesa) : 0
+    // a cada 3 trocas o rival se prepara e o golpe dele pode ser aparado pela guarda
+    const frio = batalha.frio && batalha.passo % 5 === 4 ? 1 : 0
+    const recebeu = (vidaRival ? Math.max(1, encontro.dano + (batalha.emboscada ? 1 : 0) - batalha.defesa) : 0) + frio
     return {
       ...base, vidaRival: vidaRival || null, vida: Math.max(0, batalha.vida - recebeu),
-      etapa: batalha.etapa + Number(!vidaRival), ultimo: { dano, recebeu, derrotado: !vidaRival },
+      especial: false, carga: especial ? 0 : Math.min(batalha.cargaMax ?? 4, (batalha.carga ?? 0) + 1),
+      etapa: batalha.etapa + Number(!vidaRival), ultimo: { dano, recebeu, derrotado: !vidaRival, especial },
     }
   }
   const distancia = Math.min(100, batalha.distancia + 100 / batalha.duracao)

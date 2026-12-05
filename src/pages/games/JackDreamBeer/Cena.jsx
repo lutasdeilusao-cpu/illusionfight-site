@@ -1,0 +1,103 @@
+import { useEffect, useRef, useState } from 'react'
+import { motion } from 'framer-motion'
+import { arteJack } from './arte'
+import { pontoDoLocal, vizinhoNaDirecao } from './caminhada'
+import { clima, localDisponivel } from './engine'
+import { CIDADES } from './world'
+import Chuva from './Chuva'
+import Ambiente from './Ambiente'
+
+export const fundoCidade = (cidade, noite) =>
+  arteJack(`cena-${cidade}-${noite ? 'noite' : 'dia'}`) ?? arteJack(`cena-${cidade}-noite`) ?? arteJack(`${cidade}-noite`)
+
+// Luz como mecânica: a cidade base é a versão apagada; cada lugar aberto revela a arte acesa ao redor dele.
+function mascaraDeLuz(pontos) {
+  return pontos.map(([px, py]) => `radial-gradient(circle at ${px}% ${py}%, #000 0 11%, #0008 16%, transparent 24%)`).join(', ')
+}
+
+// Cidade em tela cheia: a arte é o mapa; os lugares são medalhões desenhados por cima.
+export default function Cena({ estado, noite, nomeLocal, t, selecionar, visitar, reduzido, destaque, rodando }) {
+  const [trajeto, setTrajeto] = useState(null)
+  const raiz = useRef(null)
+  const { cidade, local } = estado
+  const mundo = CIDADES[cidade]
+  const diaSemArte = !noite && !arteJack(`cena-${cidade}-dia`)
+  const passos = [1, 2, 3, 4].map(id => arteJack(`jack-passo-${id}`))
+  const [x, y] = pontoDoLocal(cidade, local)
+  const podeIr = id => localDisponivel(estado, id)
+  const esquerda = trajeto && trajeto.para[0] < trajeto.de[0]
+  const apagada = arteJack(`cena-${cidade}-apagada`)
+  const acesos = mundo.locais.filter(podeIr).map(id => pontoDoLocal(cidade, id))
+  const mascara = mascaraDeLuz(acesos)
+
+  const andar = id => {
+    if (trajeto || !podeIr(id)) return
+    if (id === local) { visitar(); return }
+    if (reduzido) { selecionar(id); return }
+    setTrajeto({ id, de: [x, y], para: pontoDoLocal(cidade, id) })
+  }
+
+  useEffect(() => { if (trajeto) raiz.current?.focus({ preventScroll: true }) }, [trajeto])
+
+  const teclado = evento => {
+    if (evento.key.startsWith('Arrow')) {
+      evento.preventDefault()
+      evento.stopPropagation()
+      const destino = vizinhoNaDirecao(cidade, local, evento.key, podeIr)
+      if (destino) andar(destino)
+    } else if (evento.key === 'Enter' || evento.key === ' ') {
+      evento.preventDefault()
+      evento.stopPropagation()
+      if (!trajeto) visitar()
+    }
+  }
+  const distancia = trajeto ? Math.hypot(trajeto.para[0] - trajeto.de[0], trajeto.para[1] - trajeto.de[1]) : 0
+
+  return (
+    <div ref={raiz} className="jdb-cena" tabIndex={0} onKeyDown={teclado} data-jdb-movimento
+      data-dia={diaSemArte} data-clima={clima(cidade, estado.segundos)} aria-label={`${t(cidade)} · ${t(noite ? 'noite' : 'dia')}`}>
+      {apagada ? (
+        <>
+          <img className="jdb-cena-arte" src={apagada} alt="" draggable="false" />
+          <img className="jdb-cena-arte jdb-cena-luz" src={fundoCidade(cidade, noite)} alt="" draggable="false"
+            style={{ maskImage: mascara, WebkitMaskImage: mascara }} />
+        </>
+      ) : <img className="jdb-cena-arte" src={fundoCidade(cidade, noite)} alt="" draggable="false" />}
+      <Ambiente cidade={cidade} noite={noite} acesos={apagada ? acesos : mundo.pontos} parado={reduzido} chuva={['chuva', 'garoa'].includes(clima(cidade, estado.segundos))} />
+      <div className="jdb-cena-filme" aria-hidden="true" />
+      {noite && clima(cidade, estado.segundos) !== 'nevoa' && <div className="jdb-neblina-leve"><Chuva tipo="nevoa" parada={reduzido} /></div>}
+      <Chuva tipo={clima(cidade, estado.segundos)} parada={reduzido} />
+      {mundo.locais.map(id => {
+        if (!podeIr(id)) return null
+        const [px, py] = pontoDoLocal(cidade, id)
+        const progresso = rodando[id]
+        return (
+          <button key={id} type="button" className="jdb-lugar" style={{ left: `${px}%`, top: `${py}%` }}
+            aria-label={nomeLocal(id)} aria-current={local === id ? 'location' : undefined}
+            data-destaque={destaque === id} onClick={() => andar(id)}>
+            <img src={arteJack(`lugar-${id}`) ?? arteJack('nav-mapa')} alt="" draggable="false" />
+            <span className="jdb-lugar-nome">{nomeLocal(id)}</span>
+            {progresso != null && (
+              <span className="jdb-lugar-rodando" style={{ '--p': `${Math.round(progresso * 100)}%` }} />
+            )}
+            {destaque === id && <span className="jdb-lugar-seta" aria-hidden="true" />}
+          </button>
+        )
+      })}
+      <motion.div className="jdb-cena-jack" aria-hidden="true" initial={false}
+        animate={trajeto ? { left: `${trajeto.para[0] + 7}%`, top: `${trajeto.para[1] + 4}%` } : { left: `${x + 7}%`, top: `${y + 4}%` }}
+        transition={{ duration: trajeto ? Math.min(2.2, .2 + distancia / 28) : 0, ease: 'linear' }}
+        onAnimationComplete={() => {
+          if (!trajeto) return
+          selecionar(trajeto.id)
+          setTrajeto(null)
+        }}>
+        <div className="jdb-cena-jack-sprite" data-esquerda={!!esquerda}>
+          {trajeto && passos.every(Boolean)
+            ? passos.map((url, i) => <img key={url} className={`jdb-passo jdb-passo-${i + 1}`} src={url} alt="" />)
+            : <img src={arteJack('jack-idle')} alt="" />}
+        </div>
+      </motion.div>
+    </div>
+  )
+}

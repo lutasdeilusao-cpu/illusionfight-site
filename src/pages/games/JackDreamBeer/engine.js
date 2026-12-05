@@ -1,11 +1,9 @@
-import { CONFRONTOS, itemAtivo, novaBatalha, atravessar } from './combate.js'
+import { CONFRONTOS, efeitosDoClima, equipados, itemAtivo, novaBatalha, atravessar } from './combate.js'
 import { CIDADES, ITENS, LOJAS, ROTAS, SERVICOS } from './world.js'
 
-const DIA = 180
-const CICLO = 300
 const MAX_AUSENCIA = 8 * 60 * 60
 export const PRIMEIRA_CERVEJA = 2
-export const VELOCIDADES = [1, 4, 12, 30]
+export const VELOCIDADES = [1, 4, 12, 30, 60]
 
 export function novaPartida() {
   return {
@@ -28,8 +26,8 @@ export function novaPartida() {
   }
 }
 
-export const eNoite = segundos => segundos % CICLO >= DIA
-export const proximoHorario = segundos => eNoite(segundos) ? CICLO - segundos % CICLO : DIA - segundos % CICLO
+export { eNoite, proximoHorario, clima } from './tempo.js'
+import { eNoite, proximoHorario, clima } from './tempo.js'
 
 function disponibilidadeNoturna(segundos, rota) {
   return rota.noturna && !eNoite(segundos) ? segundos + proximoHorario(segundos) : segundos
@@ -118,9 +116,11 @@ function iniciarRodada(estado, id, auto) {
       rotas: { ...estado.rotas, [id]: { auto, estado: 'aguardando', inicio: estado.segundos, proximo: inicio } },
     }
   }
-  const duracao = itemAtivo(estado, 'sobretudo') && ['porto', 'ilha'].includes(id)
-    ? Math.ceil(rota.duracao * 0.75)
-    : rota.duracao
+  const fx = efeitosDoClima(estado)
+  let fator = itemAtivo(estado, 'sobretudo') && ['porto', 'ilha'].includes(id) ? .75 : 1
+  if (fx.chuva && !itemAtivo(estado, 'capa')) fator *= 1.2
+  if (fx.frio) fator *= 1.3
+  const duracao = Math.ceil(rota.duracao * fator)
   return {
     ...estado,
     saldo: ajustarSaldo(estado.saldo, rota.custo, -1),
@@ -191,8 +191,30 @@ export function restaurarPercurso(estado) {
   return { ...estado, batalha: novaBatalha(estado, estado.batalha.rota, estado.batalha) }
 }
 
+export const GOLE = { custo: 3, cura: 10, maximo: 3 }
+export const CARGA_ESPECIAL = 4
+export const limiteAuto = estado => Math.min(3, estado.ato)
+
+function beber(estado) {
+  const b = estado.batalha
+  if (!b || b.vida >= b.vidaMax || (b.goles ?? 0) >= GOLE.maximo || estado.saldo.cerveja < GOLE.custo) return null
+  return {
+    ...estado,
+    saldo: ajustarSaldo(estado.saldo, { cerveja: GOLE.custo }, -1),
+    batalha: { ...b, vida: Math.min(b.vidaMax, b.vida + (b.cura ?? GOLE.cura)), goles: (b.goles ?? 0) + 1, ultimo: { gole: b.cura ?? GOLE.cura } },
+  }
+}
+
 function seguirPercurso(estado) {
-  const batalha = atravessar(estado.batalha)
+  const b = estado.batalha
+  // política de recuperação: com vida baixa, Jack bebe sozinho (gasta cerveja)
+  if (b.vidaRival != null && b.vida <= b.vidaMax * .35) {
+    const bebeu = beber(estado)
+    if (bebeu) return { ...bebeu, batalha: { ...bebeu.batalha, proximo: b.proximo + 1, passo: b.passo + 1 } }
+  }
+  // longe da tela, o especial sai sozinho quando carrega
+  const especial = estado.tela !== 'batalha' && (b.carga ?? 0) >= (b.cargaMax ?? CARGA_ESPECIAL) && b.vidaRival != null
+  const batalha = atravessar(especial ? { ...b, especial: true } : b)
   const atualizado = { ...estado, batalha }
   if (!batalha.vida) return encerrarBatalha(atualizado, 'derrota')
   if (batalha.distancia >= 100) return encerrarBatalha(atualizado, 'vitoria')
@@ -293,8 +315,21 @@ export function reduzir(estado, acao) {
       return { ...base, resultado: null, tela: rota === 'ilha' && desfecho === 'vitoria' ? 'final' : origem }
     }
     case 'equipar':
-      if (!ITENS[id]?.equipamento || !base.itens[id]) return estado
-      return { ...base, desequipados: { ...base.desequipados, [id]: itemAtivo(base, id) } }
+    {
+      const espaco = ITENS[id]?.espaco
+      if (!espaco || !base.itens[id]) return estado
+      const atual = equipados(base)
+      return { ...base, equipado: { ...atual, [espaco]: atual[espaco] === id ? null : id } }
+    }
+    case 'gole': {
+      if (!base.batalha) return estado
+      return beber(base) ?? { ...base, erro: 'saldo' }
+    }
+    case 'especial':
+      if (!base.batalha || (base.batalha.carga ?? 0) < (base.batalha.cargaMax ?? CARGA_ESPECIAL) || base.batalha.vidaRival == null) return estado
+      return { ...base, batalha: { ...base.batalha, especial: true } }
+    case 'qaBonus':
+      return { ...base, saldo: ajustarSaldo(base.saldo, { cerveja: 100, notas: 30, fragmentos: 20, material: 1, lente: 1 }) }
     case 'velocidade': return VELOCIDADES.includes(id) ? { ...base, velocidade: id } : estado
     case 'horario': return avancar(base, proximoHorario(base.segundos))
     case 'interagir': return interagir(base)
@@ -317,7 +352,10 @@ export function reduzir(estado, acao) {
       if (SERVICOS[id] && (base.local !== 'oficina' || base.flags.rotaBoteco || base.flags.rotaOficina)) return estado
       const novo = { ...base, saldo: ajustarSaldo(base.saldo, { [item.moeda]: item.preco }, -1) }
       const campo = ITENS[id] ? 'itens' : 'flags'
-      return registrar({ ...novo, [campo]: { ...base[campo], [id]: true } }, 'compra', id)
+      const comprado = { ...novo, [campo]: { ...base[campo], [id]: true } }
+      const espaco = ITENS[id]?.espaco
+      if (espaco && !equipados(base)[espaco]) comprado.equipado = { ...equipados(base), [espaco]: id }
+      return registrar(comprado, 'compra', id)
     }
     case 'rota':
       if (base.batalha || !rotaLiberada(base, id) || base.rotas[id]?.proximo != null) return estado
@@ -333,7 +371,7 @@ export function reduzir(estado, acao) {
           : { ...rota, auto: false }
         return { ...base, rotas: { ...base.rotas, [id]: atualizado } }
       }
-      if (Object.values(base.rotas).some(atividade => atividade.auto)) return { ...base, erro: 'limite' }
+      if (Object.values(base.rotas).filter(atividade => atividade.auto).length >= limiteAuto(base)) return { ...base, erro: 'limite' }
       if (rota?.proximo != null) return { ...base, rotas: { ...base.rotas, [id]: { ...rota, auto: true } } }
       return iniciarRodada(base, id, true)
     }

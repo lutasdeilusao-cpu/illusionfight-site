@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { supabase } from '../../../lib/supabase'
 import { avancar, novaPartida, reduzir, restaurarPercurso } from './engine'
+import { comparar } from './Vigia'
 
 const TABELA = 'jack_dream_beer_saves'
 const CAMPOS = 'slot,revision,schema_version,clock_at,state'
@@ -16,7 +17,8 @@ function restaurar(registro) {
     : ['intro', 'producao'].includes(salvo.tela) ? salvo.tela : salvo.concluidas?.ilha ? 'final' : 'mapa'
   const estado = restaurarPercurso({ ...novaPartida(), ...salvo, erro: null, tela })
   const segundos = Math.max(0, Math.floor((agora - Date.parse(registro.clock_at)) / 1000))
-  return { estado: avancar(estado, segundos), clock: agora, revision: registro.revision }
+  const avancado = avancar(estado, segundos)
+  return { estado: { ...avancado, ausencia: comparar(estado, avancado) }, clock: agora, revision: registro.revision }
 }
 
 export default function useJornada(userId) {
@@ -68,7 +70,7 @@ export default function useJornada(userId) {
       schema_version: VERSAO_SAVE,
       revision: sessao.revision + 1,
       clock_at: new Date(sessao.clock).toISOString(),
-      state: { ...sessao.estado, erro: null },
+      state: { ...sessao.estado, erro: null, ausencia: null },
     }
     const tabela = supabase.from(TABELA)
     const operacao = sessao.revision
@@ -138,6 +140,7 @@ export default function useJornada(userId) {
 
   const agir = (tipo, id, segundos) => {
     if (!atual.current || atual.current.conflito) return
+    if (['qaBonus', 'avancar', 'velocidade', 'horario'].includes(tipo) && atual.current.slot !== SLOT_ACELERADO) return
     medirTempo()
     aplicar({ tipo, id, segundos })
     if (!['tela', 'local'].includes(tipo)) salvar()

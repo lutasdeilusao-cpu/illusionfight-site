@@ -1,13 +1,12 @@
 import { arteJack } from './arte'
+import { localDisponivel } from './engine'
+import { CIDADES, IDS_CIDADES } from './world'
+import Datilo from './Datilo'
 
-const SELOS = {
-  concluida: 'nav-atividades',
-  viagem: 'nav-viagem',
-  marco: 'nav-diario',
-  compra: 'nav-bolsa',
-  derrota: 'acao-guardar',
-  retirada: 'acao-guardar',
-  interrompida: 'nav-atividades',
+const LOCAL_DA_TAREFA = {
+  bengala: 'paje', onibus: 'onibus', boteco: 'boteco', abrirCais: 'boteco', visitarCais: 'cais', sinal: 'oficina',
+  cais: 'cais', remessa: 'cais', escolherProjeto: 'oficina', torre: 'torre', porto: 'porto', observatorio: 'observatorio',
+  caisNoite: 'cais', embarcadouro: 'embarcadouro', ilha: 'ilha',
 }
 
 function agrupar(eventos) {
@@ -19,35 +18,43 @@ function agrupar(eventos) {
     } else {
       grupos.push({ ...evento, total: evento.total ?? 1 })
     }
-    if (grupos.length === 8) break
+    if (grupos.length === 6) break
   }
   return grupos
 }
 
-export default function Diario({ estado, objetivo, nomeObjetivo, t, dica, eventoNome, duracao }) {
+// Pasta de caso: fotos dos lugares conhecidos, o alvo atual no fio vermelho e as anotações do Jack.
+export default function Diario({ estado, objetivo, nomeObjetivo, t, dica, eventoNome, duracao, nomeLocal, parado }) {
+  const alvo = LOCAL_DA_TAREFA[objetivo]
+  const conhecidos = IDS_CIDADES.flatMap(cidade => {
+    const visitada = cidade === estado.cidade || estado.eventos.some(e => e.tipo === 'viagem' && e.alvo === cidade) || cidade === 'marelia'
+    if (!visitada) return []
+    const vista = { ...estado, cidade }
+    return CIDADES[cidade].locais.filter(local => localDisponivel(vista, local))
+  })
+  const fotos = [...new Set([...(alvo ? [alvo] : []), ...conhecidos])].slice(0, 6)
   const registros = agrupar(estado.eventos)
-  const imagem = arteJack(`local-${objetivo}`) ?? arteJack(`${estado.cidade}-noite`)
   return (
-    <section className="jdb-diario" aria-labelledby="jdb-diario-titulo">
-      <header className="jdb-diario-topo">
-        <img src={arteJack('nav-diario')} alt="" />
-        <h2 id="jdb-diario-titulo">{t('diario')}</h2>
-      </header>
-      <article className="jdb-diario-objetivo">
-        <img src={imagem} alt="" />
-        <div>
-          <small>{t('atual')}</small>
-          <h3>{nomeObjetivo(objetivo, t)}</h3>
-          <p>{dica(objetivo)}</p>
-        </div>
+    <section className="jdb-pasta" aria-labelledby="jdb-pasta-t">
+      <h2 id="jdb-pasta-t" className="jdb-sr">{t('diario')}</h2>
+      <div className="jdb-pasta-mural">
+        {fotos.map((local, i) => (
+          <figure key={local} className="jdb-foto" data-alvo={local === alvo} style={{ '--giro': `${(i % 3 - 1) * 4}deg` }}>
+            <img src={arteJack(`lugar-${local}`)} alt="" />
+            <figcaption>{nomeLocal(local)}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <article className="jdb-pasta-alvo">
+        <small>{t('atual')}</small>
+        <h3>{nomeObjetivo(objetivo, t)}</h3>
+        <Datilo texto={dica(objetivo) || t('final')} parado={parado} />
       </article>
-      <ol className="jdb-diario-registros">
+      <ol className="jdb-pasta-notas">
         {registros.map((evento, i) => (
           <li key={`${evento.segundos}-${i}`}>
-            <img src={arteJack(SELOS[evento.tipo] ?? 'nav-diario')} alt="" />
-            <div><small>{eventoNome(evento)}</small><strong>{nomeObjetivo(evento.alvo, t)}</strong></div>
-            {evento.total > 1 && <span className="jdb-diario-repeticoes">×{evento.total}</span>}
             <time>{duracao(evento.segundos)}</time>
+            <span>{eventoNome(evento)} · {nomeObjetivo(evento.alvo, t)}{evento.total > 1 ? ` ×${evento.total}` : ''}</span>
           </li>
         ))}
       </ol>

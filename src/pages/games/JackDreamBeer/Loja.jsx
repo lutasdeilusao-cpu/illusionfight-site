@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { arteJack } from './arte'
 import { ITENS, LOJAS } from './world'
+import Datilo from './Datilo'
 import './Loja.css'
 
 export default function Loja({ local, estado, t, nomeLocal, descricao, agir, voltar }) {
@@ -25,7 +26,7 @@ export default function Loja({ local, estado, t, nomeLocal, descricao, agir, vol
       </header>
       <figure className="jdb-loja-cena">
         <img className="jdb-loja-arte" src={arteJack(`loja-${local}`)} alt="" />
-        <figcaption aria-live="polite">{t(bengala ? 'falaLoja-bengala' : frase)}</figcaption>
+        <figcaption aria-live="polite"><Datilo texto={t(bengala ? 'falaLoja-bengala' : frase)} /></figcaption>
         <div className="jdb-loja-balcao">
           {bengala ? (
             <button type="button" className="jdb-loja-objeto" onClick={() => agir('interagir')}>
@@ -34,9 +35,9 @@ export default function Loja({ local, estado, t, nomeLocal, descricao, agir, vol
             </button>
           ) : mercadorias.map(id => (
             <button key={id} type="button" className="jdb-loja-objeto" aria-pressed={id === foco}
-              onClick={() => selecionar(id)}>
-              <img src={arteJack(`icone-${id}`)} alt="" />
-              <span>{t(id)}</span>
+              aria-label={t(id)} data-comprado={!!estado.itens[id]} onClick={() => selecionar(id)}>
+              <img src={arteJack(`icone-${id}`) ?? arteJack('nav-bolsa')} alt="" />
+              <span className="jdb-etiqueta">{estado.itens[id] ? '✓' : <><img src={arteJack(`icone-${ITENS[id].moeda}`)} alt="" />{ITENS[id].preco}</>}</span>
             </button>
           ))}
         </div>
