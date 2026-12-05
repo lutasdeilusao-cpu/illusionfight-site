@@ -1499,10 +1499,12 @@
         "facil": "Fácil",
         "medio": "Médio",
         "dificil": "Difícil",
-        "facil_d": "Notas mais lentas, erros doem menos.",
-        "medio_d": "O duelo como foi feito. Vitória paga 1,5×.",
-        "dificil_d": "Notas mais rápidas, erro dói mais. Vitória paga 2,5×.",
-        "marca": "Dificuldade: {{nome}}"
+        "facil_d": "Notas tranquilas. Vitória paga 1,3×.",
+        "medio_d": "Notas rápidas, erro dói. Vitória paga 2×.",
+        "dificil_d": "Pra quem quer suar: notas muito rápidas, erro dói muito. Vitória paga 3×.",
+        "marca": "Dificuldade: {{nome}}",
+        "muito_facil": "Muito fácil",
+        "muito_facil_d": "Notas bem lentas, erros doem pouco. Pra curtir a história."
       },
       "como_jogar": {
         "titulo": "Como jogar",

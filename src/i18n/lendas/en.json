@@ -1499,10 +1499,12 @@
         "facil": "Easy",
         "medio": "Medium",
         "dificil": "Hard",
-        "facil_d": "Slower notes, mistakes hurt less.",
-        "medio_d": "The duel as designed. Wins pay 1.5×.",
-        "dificil_d": "Faster notes, mistakes hurt more. Wins pay 2.5×.",
-        "marca": "Difficulty: {{nome}}"
+        "facil_d": "Relaxed notes. Wins pay 1.3×.",
+        "medio_d": "Fast notes, mistakes hurt. Wins pay 2×.",
+        "dificil_d": "For those who want to sweat: very fast notes, mistakes hurt a lot. Wins pay 3×.",
+        "marca": "Difficulty: {{nome}}",
+        "muito_facil": "Very easy",
+        "muito_facil_d": "Very slow notes, mistakes barely hurt. To enjoy the story."
       },
       "como_jogar": {
         "titulo": "How to play",

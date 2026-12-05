@@ -44,18 +44,20 @@ const DERROTAS_PRA_OFERECER = 2
 // `nivel` na escolha: o rival (cara, música, arena) é o da `luta`, mas a
 // dificuldade (pistas, velocidade, vida, golpes) vem da etapa `nivel` — assim
 // cada Veia sobe do fácil ao difícil sem trocar quem você enfrenta.
-// Dificuldade da campanha: escolhida uma vez, antes da 1ª luta; marca no save
-// (DIF_FACIL | DIF_MEDIO | DIF_DIFICIL). Médio = o duelo como foi feito.
+// Dificuldade da campanha: escolhida uma vez, antes da 1ª luta; marca no save.
+// 4 níveis (Isaias, 05/12/2026: "o médio é praticamente fácil... cria um difícil mais acima").
+// `antiga`: a marca do sistema de 3 níveis que equivale a este (o ajuste não muda pra quem já escolheu).
 // voo > 1 = notas mais lentas; dano = peso do erro; vida = vida do rival; premio = grana.
 export const DIFICULDADES = {
-  facil: { flag: 'DIF_FACIL', voo: 1.25, dano: 0.6, vida: 0.85, premio: 1 },
-  medio: { flag: 'DIF_MEDIO', voo: 1, dano: 1, vida: 1, premio: 1.5 },
-  dificil: { flag: 'DIF_DIFICIL', voo: 0.85, dano: 1.5, vida: 1.15, premio: 2.5 },
+  muito_facil: { flag: 'DIF_1', antiga: 'DIF_FACIL', voo: 1.25, dano: 0.6, vida: 0.85, premio: 1 },
+  facil: { flag: 'DIF_2', antiga: 'DIF_MEDIO', voo: 1, dano: 1, vida: 1, premio: 1.3 },
+  medio: { flag: 'DIF_3', antiga: 'DIF_DIFICIL', voo: 0.85, dano: 1.5, vida: 1.15, premio: 2 },
+  dificil: { flag: 'DIF_4', voo: 0.74, dano: 2.1, vida: 1.3, premio: 3 },
 }
-export const dificuldadeDe = save => Object.keys(DIFICULDADES).find(k => save?.flags?.[DIFICULDADES[k].flag]) || null
+export const dificuldadeDe = save => Object.keys(DIFICULDADES).find(k => save?.flags?.[DIFICULDADES[k].flag] || save?.flags?.[DIFICULDADES[k].antiga]) || null
 const aplicarDificuldade = (ficha, dif) => {
   const d = DIFICULDADES[dif]
-  if (!d || dif === 'medio') return ficha
+  if (!d || (d.voo === 1 && d.dano === 1 && d.vida === 1)) return ficha
   return { ...ficha, voo: ficha.voo * d.voo, dano: ficha.dano * d.dano, vida: Math.round(ficha.vida * d.vida) }
 }
 const fichaDe = (id, encontro, facil, nivel, dif) => aplicarDificuldade(fichaBase(id, encontro, facil, nivel), dif)
