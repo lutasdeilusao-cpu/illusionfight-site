@@ -15,6 +15,7 @@ import { Batalha, ResultadoBatalha, TipoExpedicao } from './Batalha'
 import Bolsa from './Bolsa'
 import Loja from './Loja'
 import Diario from './Diario'
+import Slots from './Slots'
 import { CONFRONTOS, NIVEL_MAX, fatorPremio, nivelAberto, nivelDe, nivelMinimoDaRota, trechoAtual } from './combate'
 import { nivelDoBando } from './progressao'
 import { AvisosNivel, XpMembro } from './Progresso'
@@ -73,7 +74,7 @@ export default function JackPreview() {
   const { setReaderMode } = useReader()
   const { t, descricao, dica: dicaBase, nomeLocal } = useMemo(() => linguagem(locale), [locale])
   const { user } = useAuth()
-  const { estado, slot, acelerada, agir, abrir, sair, salvar, carregar, registros, status } = useJornada(user?.id)
+  const { estado, slot, acelerada, agir, abrir, apagar, sair, salvar, carregar, registros, status } = useJornada(user?.id)
   // QA (só no modo acelerado do admin): o bot lê o estado para decidir o que tocar na tela; nunca escreve por aqui
   useEffect(() => {
     if (!acelerada) return undefined
@@ -82,6 +83,7 @@ export default function JackPreview() {
   }, [acelerada, estado])
   const [dentro, setDentro] = useState(false)
   const [opcoes, setOpcoes] = useState(false)
+  const [escolhendoSlot, setEscolhendoSlot] = useState(false)
   const [preferencias, setPreferencias] = useState(carregarPreferencias)
   silenciar(preferencias.mudo)
   const alterarPreferencia = (chave, valor) => {
@@ -92,8 +94,6 @@ export default function JackPreview() {
   const container = useRef(null)
   const { tela, velocidade, segundos, cidade, local, saldo } = estado
   const ativo = slot !== null && !['intro', 'producao', 'batalha', 'resultado'].includes(tela)
-  const slotNormal = [1, 2, 3].find(id => registros[id]) ?? 1
-  const slotEntrada = modoQA ? SLOT_ACELERADO : slotNormal
   const entradaDoJogo = tela === 'titulo'
   const rotaAtual = tela === 'batalha' ? estado.batalha : tela === 'resultado' ? estado.resultado : null
   const distanciaFundo = rotaAtual?.desfecho === 'vitoria' ? 100 : rotaAtual?.distancia ?? 0
@@ -292,13 +292,18 @@ export default function JackPreview() {
             preferencias={preferencias} alterar={alterarPreferencia} fechar={() => setOpcoes(false)} />
         ) : (
           <>
-        {entradaDoJogo && (
+        {entradaDoJogo && escolhendoSlot && (
+          <Slots registros={registros} t={t} nomeLocal={nomeLocal} ocupado={status === 'carregando'}
+            abrir={id => { setEscolhendoSlot(false); abrir(id) }} apagar={apagar} voltar={() => setEscolhendoSlot(false)} />
+        )}
+        {entradaDoJogo && !escolhendoSlot && (
           <section className="jdb-titulo">
             <h1>{logo ? <img src={logo} alt="Jack Dream Beer" /> : 'Jack Dream Beer'}</h1>
             <div className="jdb-titulo-acoes jdb-preview-acoes">
               <button type="button" className="jdb-preview-principal"
-                disabled={status === 'carregando' || status === 'erroSave'} onClick={() => abrir(slotEntrada)}>
-                {modoQA ? t('modoAcelerado') : t(registros[slotEntrada] ? 'continuar' : 'inicio')}
+                disabled={status === 'carregando' || status === 'erroSave'}
+                onClick={() => (modoQA ? abrir(SLOT_ACELERADO) : setEscolhendoSlot(true))}>
+                {modoQA ? t('modoAcelerado') : t('inicio')}
               </button>
               {!modoQA && (
                 <button type="button" disabled={status === 'carregando' || status === 'erroSave'}

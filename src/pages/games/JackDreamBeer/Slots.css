@@ -1,0 +1,48 @@
+.jdb-slots {
+  display: grid;
+  gap: .9rem;
+  width: min(100%, 24rem);
+  margin-inline: auto;
+}
+
+.jdb-slots h2 { text-align: center; }
+
+.jdb-slots ol {
+  display: grid;
+  gap: .7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jdb-slot {
+  display: grid;
+  gap: .6rem;
+  padding: .75rem;
+  background: #102630;
+  border: 9px solid transparent;
+  border-image: url('./arte/painel.webp') 15 fill / 9px stretch;
+}
+
+.jdb-slot-info {
+  display: grid;
+  gap: .2rem;
+}
+
+.jdb-slot-info span { color: #b9cad3; }
+
+.jdb-slot-acoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .5rem;
+}
+
+.jdb-slot-acoes button { min-height: 48px; }
+.jdb-slot-acoes button:only-child { grid-column: 1 / -1; }
+
+.jdb-slot-perigo {
+  background: #6b1620;
+  color: #ffe3e3;
+}
+
+.jdb-slots-voltar { min-height: 48px; }
