@@ -1492,6 +1492,17 @@
         "aceitar": "Facilitar la pelea",
         "recusar": "Intentar de forma normal",
         "marca": "Usó batalla facilitada"
+      },
+      "dificuldade": {
+        "titulo": "Elige la dificultad",
+        "texto": "Vale para toda la campaña y no cambia después. Cuanto más difícil, más plata paga cada victoria.",
+        "facil": "Fácil",
+        "medio": "Medio",
+        "dificil": "Difícil",
+        "facil_d": "Notas más lentas, los errores duelen menos.",
+        "medio_d": "El duelo como fue hecho. La victoria paga 1,5×.",
+        "dificil_d": "Notas más rápidas, el error duele más. La victoria paga 2,5×.",
+        "marca": "Dificultad: {{nome}}"
       }
     }
   }

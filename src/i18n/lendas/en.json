@@ -1492,6 +1492,17 @@
         "aceitar": "Make the fight easier",
         "recusar": "Try it the normal way",
         "marca": "Used easy battle"
+      },
+      "dificuldade": {
+        "titulo": "Choose the difficulty",
+        "texto": "It holds for the whole campaign and can't be changed later. The harder it is, the more cash each win pays.",
+        "facil": "Easy",
+        "medio": "Medium",
+        "dificil": "Hard",
+        "facil_d": "Slower notes, mistakes hurt less.",
+        "medio_d": "The duel as designed. Wins pay 1.5×.",
+        "dificil_d": "Faster notes, mistakes hurt more. Wins pay 2.5×.",
+        "marca": "Difficulty: {{nome}}"
       }
     }
   }

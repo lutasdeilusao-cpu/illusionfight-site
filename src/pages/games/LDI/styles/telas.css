@@ -120,3 +120,7 @@ html.ld-teclado .ld-rodape__btn:focus img { filter: drop-shadow(0 0 6px var(--lk
 /* batalha facilitada: a oferta (usa a janela da pausa) e a marca no diário e no fim da jornada */
 .ld-facil__texto { margin: 0; text-align: center; font: 800 1.05rem/1.4 var(--lk-letra); color: #cfe0ea; }
 .ld-diario__facil, .ld-fim__facil { margin: 4px 0; font: 800 .85rem var(--lk-letra); letter-spacing: .08em; text-transform: uppercase; color: var(--lk-ambar); }
+/* escolha da dificuldade (1ª luta): 3 botões com nome + o que muda */
+.ld-dificuldade__opcao { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; }
+.ld-dificuldade__opcao b { font-size: 1.15rem; }
+.ld-dificuldade__opcao small { font: 700 0.82rem/1.25 var(--lk-letra); opacity: 0.85; text-transform: none; letter-spacing: 0; }

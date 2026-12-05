@@ -173,8 +173,8 @@ export function Lutadores({ partida }) {
   }
   return (
     <div className="lp-lutadores" data-inimigo={id} aria-hidden="true">
-      <div className="lp-sprite" data-conjura={Boolean(cenaPoder)} data-quadro={ofensiva >= 0 ? ofensiva + 1 : 0} data-golpe={ofensiva === 1 ? tipo : undefined} style={jogador} />
-      <div className="lp-sprite lp-sprite--rival" data-quadro={etapaBot >= 0 ? etapaBot + 1 : 0} style={rival} />
+      <div className="lp-sprite" data-aura={Boolean(cenaPoder || tempo < partida.poderAte) || undefined} data-conjura={Boolean(cenaPoder)} data-quadro={ofensiva >= 0 ? ofensiva + 1 : 0} data-golpe={ofensiva === 1 ? tipo : undefined} style={jogador} />
+      <div className="lp-sprite lp-sprite--rival" data-aura={defesas.some(n => n.rajada && tempo >= n.hora - 0.8 && tempo < n.hora + 0.3) || undefined} data-quadro={etapaBot >= 0 ? etapaBot + 1 : 0} style={rival} />
       <Magias ataque={ataque} rajada={rajada} tempo={tempo} cenaPoder={cenaPoder}
         barreira={partida.poderAtivo === 'barreira' && tempo < partida.poderAte} />
     </div>

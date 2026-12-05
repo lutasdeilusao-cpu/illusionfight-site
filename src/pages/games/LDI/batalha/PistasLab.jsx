@@ -801,7 +801,7 @@ export default function PistasLab({
         <>
           <div className="lp-placar lp-placar--luta">
             <div className="lp-lado">
-              <span key={`j${partida.danoJogador}`} className="lp-retrato lp-retrato--jogador" data-dano={partida.tempo - partida.danoJogador < 0.4 || undefined} aria-hidden="true"><span style={{ backgroundImage: `url("${retratoJogador}")` }} /></span>
+              <span key={`j${partida.danoJogador}`} className="lp-retrato lp-retrato--jogador" data-aura={poderAtivo || Boolean(cenaPoder) || undefined} data-dano={partida.tempo - partida.danoJogador < 0.4 || undefined} aria-hidden="true"><span style={{ backgroundImage: `url("${retratoJogador}")` }} /></span>
               <div className="lp-lado__info">
                 <span className="lp-nome">{texto('voce')}</span>
                 <Barra texto={texto('voce')} vida={partida.vida} total={vidaMaxima} />
@@ -815,7 +815,7 @@ export default function PistasLab({
                 <Barra texto={adversario} vida={partida.inimigo} total={partida.inimigoMax} inimigo />
                 {partida.rounds > 1 && <Medalhas ganhos={partida.placar.rival} precisa={VITORIAS_ROUND} />}
               </div>
-              <span key={`r${partida.danoRobo}`} className="lp-retrato lp-retrato--rival" data-dano={(partida.tempo >= partida.danoRobo && partida.tempo - partida.danoRobo < 0.4) || undefined} aria-hidden="true"><span><Oponente id={duelo.inimigo} /></span></span>
+              <span key={`r${partida.danoRobo}`} className="lp-retrato lp-retrato--rival" data-aura={rajadaAtiva || undefined} data-dano={(partida.tempo >= partida.danoRobo && partida.tempo - partida.danoRobo < 0.4) || undefined} aria-hidden="true"><span><Oponente id={duelo.inimigo} /></span></span>
             </div>
           </div>
           <div className="lp-rajada" data-rajada={rajadaAtiva} hidden={!duelo.rajadas.length}

@@ -43,7 +43,22 @@ const DERROTAS_PRA_OFERECER = 2
 // `nivel` na escolha: o rival (cara, música, arena) é o da `luta`, mas a
 // dificuldade (pistas, velocidade, vida, golpes) vem da etapa `nivel` — assim
 // cada Veia sobe do fácil ao difícil sem trocar quem você enfrenta.
-const fichaDe = (id, encontro, facil, nivel) => {
+// Dificuldade da campanha: escolhida uma vez, antes da 1ª luta; marca no save
+// (DIF_FACIL | DIF_MEDIO | DIF_DIFICIL). Médio = o duelo como foi feito.
+// voo > 1 = notas mais lentas; dano = peso do erro; vida = vida do rival; premio = grana.
+export const DIFICULDADES = {
+  facil: { flag: 'DIF_FACIL', voo: 1.25, dano: 0.6, vida: 0.85, premio: 1 },
+  medio: { flag: 'DIF_MEDIO', voo: 1, dano: 1, vida: 1, premio: 1.5 },
+  dificil: { flag: 'DIF_DIFICIL', voo: 0.85, dano: 1.5, vida: 1.15, premio: 2.5 },
+}
+export const dificuldadeDe = save => Object.keys(DIFICULDADES).find(k => save?.flags?.[DIFICULDADES[k].flag]) || null
+const aplicarDificuldade = (ficha, dif) => {
+  const d = DIFICULDADES[dif]
+  if (!d || dif === 'medio') return ficha
+  return { ...ficha, voo: ficha.voo * d.voo, dano: ficha.dano * d.dano, vida: Math.round(ficha.vida * d.vida) }
+}
+const fichaDe = (id, encontro, facil, nivel, dif) => aplicarDificuldade(fichaBase(id, encontro, facil, nivel), dif)
+const fichaBase = (id, encontro, facil, nivel) => {
   const rival = DUELOS.find(i => i.inimigo === id)
   const molde = nivel ? DUELOS.find(i => i.inimigo === nivel) : null
   const base = molde ? { ...molde, inimigo: rival.inimigo, musica: rival.musica, batida: rival.batida, primeira: rival.primeira, fim: rival.primeira + molde.compassos * 8 * rival.batida } : rival
@@ -68,6 +83,7 @@ export default function Game() {
   const [menu, setMenu] = useState(false) // menu de pausa (☰)
   const [jogo, setJogo] = useState(null) // escolha com `jogo` (jogos/ do Lendas)
   const [luta, setLuta] = useState(null) // { escolha, tentativa, abertura, vs }
+  const dificuldade = dificuldadeDe(save)
   const [escolhaAberta, setEscolhaAberta] = useState(false)
   const [bonusEnergia, setBonusEnergia] = useState(0)
   const [avisoEncontro, setAvisoEncontro] = useState(null)
@@ -190,7 +206,8 @@ export default function Game() {
     const b = bolsoDe(save)
     const tutorial = luta.escolha.luta === TUTORIAL.id
     const pv = tutorial ? b.pv : resultado === 'vitoria' ? Math.max(1, vida) : Math.round(PV_MAX * PV_DERROTA)
-    const premio = resultado === 'vitoria' && !tutorial ? sortearPremio(luta.escolha.luta) : {}
+    const sorteio = resultado === 'vitoria' && !tutorial ? sortearPremio(luta.escolha.luta) : {}
+    const premio = sorteio.grana ? { ...sorteio, grana: Math.round(sorteio.grana * (DIFICULDADES[dificuldade]?.premio || 1)) } : sorteio
     mudarBolso({ ...b, pv, grana: b.grana + (premio.grana || 0), pocoes: b.pocoes + (premio.pocoes || 0) })
     if (premio.grana) setAvisoPremio(t('games.ldi.bolso.ganhou_grana', { n: premio.grana }))
     else if (premio.pocoes) setAvisoPremio(t('games.ldi.bolso.ganhou_pocao'))
@@ -219,7 +236,7 @@ export default function Game() {
   const aceitarFacil = () => { ganhar({ flags: ['BATALHA_FACILITADA'], itens: [], pistas: [] }); setLuta(l => ({ ...l, facil: true, oferta: false })) }
   const recusarFacil = () => setLuta(l => ({ ...l, recusou: true, oferta: false }))
   useEffect(() => {
-    if (!luta?.vs) return
+    if (!luta?.vs || !dificuldade) return
     const timer = setTimeout(() => {
       if (autoVitoria) {
         setAvisoPremio(t('games.ldi.jogo.auto_venceu'))
@@ -227,7 +244,7 @@ export default function Game() {
       } else setLuta(atual => ({ ...atual, vs: false, oferta: !atual.encontro && !atual.facil && !atual.recusou && (derrotas.current[atual.escolha.luta] || 0) >= DERROTAS_PRA_OFERECER }))
     }, autoVitoria ? 1100 : 1900)
     return () => clearTimeout(timer)
-  }, [luta, autoVitoria]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [luta, autoVitoria, dificuldade]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Desafio sem caminho próprio pra quem perde (next_falha ausente ou igual ao
   // next_scene) é obrigatório: perdeu, recomeça do zero até vencer (Isaias,
@@ -390,7 +407,7 @@ export default function Game() {
           </motion.div>
         )}
         {/* Antes da luta: splash page de quadrinho, você contra ele. A luta carrega por baixo. */}
-        {luta?.vs && (
+        {luta?.vs && dificuldade && (
           <motion.div key="vs" className="ld-vs" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, scale: 1.15 }}>
             <motion.span className="ld-vs__voce" initial={{ x: -200 }} animate={{ x: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 20 }}>{save.nome}</motion.span>
             <motion.b className="ld-vs__x" initial={{ scale: 3, rotate: -30, opacity: 0 }} animate={{ scale: 1, rotate: -8, opacity: 1 }} transition={{ delay: 0.25, type: 'spring', stiffness: 300, damping: 12 }}>VS</motion.b>
@@ -400,6 +417,21 @@ export default function Game() {
         )}
       </AnimatePresence>
 
+      {/* 1ª luta da campanha: escolhe a dificuldade (uma vez só, vale até o fim) */}
+      {luta && !dificuldade && (
+        <div className="ld-pausa ld-dificuldade" role="dialog" aria-label={t('games.ldi.dificuldade.titulo')}>
+          <div className="lk-painel ld-pausa__caixa">
+            <h2 className="ld-pausa__titulo">{t('games.ldi.dificuldade.titulo')}</h2>
+            <p className="ld-facil__texto">{t('games.ldi.dificuldade.texto')}</p>
+            {Object.entries(DIFICULDADES).map(([k, d]) => (
+              <button key={k} type="button" className={`lk-botao ${k === 'medio' ? 'lk-botao--principal ld-pausa__continuar' : 'lk-botao--papel'} ld-dificuldade__opcao`} onClick={() => ganhar({ flags: [d.flag], itens: [], pistas: [] })}>
+                <b>{t(`games.ldi.dificuldade.${k}`)}</b>
+                <small>{t(`games.ldi.dificuldade.${k}_d`)}</small>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
       {/* perdeu a mesma luta 2 vezes: oferece a batalha facilitada (fica marcado na jornada) */}
       {luta?.oferta && (
         <div className="ld-pausa ld-facil" role="dialog" aria-label={t('games.ldi.facil.titulo')}>
@@ -411,9 +443,9 @@ export default function Game() {
           </div>
         </div>
       )}
-      {luta && !luta.vs && !luta.oferta && !autoVitoria && (
+      {luta && dificuldade && !luta.vs && !luta.oferta && !autoVitoria && (
         <div className="ld-luta">
-          <PistasLab key={`${luta.tentativa}-${luta.facil ? 'f' : 'n'}`} ficha={fichaDe(luta.escolha.luta, luta.encontro, luta.facil, luta.escolha.nivel)}
+          <PistasLab key={`${luta.tentativa}-${luta.facil ? 'f' : 'n'}`} ficha={fichaDe(luta.escolha.luta, luta.encontro, luta.facil, luta.escolha.nivel, dificuldade)}
             vidaMaxima={PV_MAX} tutorial={luta.escolha.luta === TUTORIAL.id} podeBarreira={Boolean(save.veia)} energiaInicial={luta.encontro ? 0 : bonusEnergia} vidaInicial={luta.escolha.luta === TUTORIAL.id ? PV_MAX : bolsoDe(save).pv}
             onSair={() => {
               if (luta.abertura) navigate('/games/ldi')
@@ -470,6 +502,7 @@ function Fim({ t, save, onSair, onVoltarEscolha }) {
         <p className="ld-fim__veia"><img className="ld-emblema-mini" src={emblemaDe(veia.id)} alt="" /> {t(`games.ldi.veias.${veia.id}.nome`)} · {t('games.ldi.fim.habilidades', { n: save.habilidades.length })}</p>
       )}
       <p className="ld-fim__decisoes">{t('games.ldi.fim.decisoes', { n: save.diario.length })}</p>
+      {dificuldade && <p className="ld-fim__facil">{t('games.ldi.dificuldade.marca', { nome: t(`games.ldi.dificuldade.${dificuldade}`) })}</p>}
       {save.flags?.BATALHA_FACILITADA && <p className="ld-fim__facil">{t('games.ldi.facil.marca')}</p>}
       {onVoltarEscolha && <button type="button" className="lk-botao lk-botao--papel" onClick={onVoltarEscolha}>{t('games.ldi.jogo.voltar_escolha')}</button>}
       <p className="ld-fim__replay">{t('games.ldi.fim.replay')}</p>
