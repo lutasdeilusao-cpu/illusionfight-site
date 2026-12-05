@@ -271,7 +271,15 @@
         "proximo": "Próximo duelo",
         "repetir": "Repetir duelo",
         "duelo_etapa": "Duelo {n} de {total}",
-        "escolher": "Voltar ao duelo"
+        "escolher": "Voltar ao duelo",
+        "poder": "Poder",
+        "tecla_espaco": "Espaço",
+        "impulso_desc": "Seus golpes batem em dobro",
+        "barreira_desc": "Os golpes do rival tiram menos",
+        "afobado": "Afobado! Golpe no ar",
+        "round": "Round",
+        "round_seu": "Round seu!",
+        "round_rival": "Round do rival"
       },
       "batalha": {
         "lab": "Laboratório",
@@ -449,6 +457,9 @@
               "0": "O vigia abriu o armário do 47 com a chave dele.",
               "1": "Ele não saiu andando: foi levado à força, sem o óculos e sem o moletom.",
               "2": "Alguém esperou nervoso aqui e queimou o recado das 03:47."
+            },
+            "esc": {
+              "armario1": "Vazio. Só cheiro de meia velha."
             }
           },
           "cartorio": {
@@ -729,7 +740,10 @@
               "2": "O dinheiro do cofre pagou pra arena olhar pro lado.",
               "3": "As contas coletadas são gente."
             }
-          }
+          },
+          "abrir": "Abrir",
+          "levantar": "Levantar",
+          "vazio": "Nada aqui."
         },
         "tipos": {
           "investigacao": "Investigação",

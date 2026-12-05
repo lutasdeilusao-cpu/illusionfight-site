@@ -135,11 +135,6 @@
   padding-inline: 5px;
   background: var(--lp-placa) center / 100% 100%;
 }
-.lp-poder select {
-  border: 1px solid #6976a0;
-  background-color: #111d36;
-  font: 800 .99rem/1 var(--lp-letra);
-}
 .lp-page .lp-acionar {
   color: #fff3cb;
   background: linear-gradient(#29315c88, #150f22c2), var(--lp-neutro) center / 100% 100%;
@@ -271,3 +266,124 @@
   .lp-vida[data-critica='true'] .lp-hp { animation: none; }
   .lp-hp__rastro { transition: none; }
 }
+
+/* Escolha do poder: a luta congela e dois cartões perguntam qual soltar */
+.lp-escolha-poder {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: 12px;
+  padding: 12px;
+  background: #070b15d0;
+}
+.lp-escolha-poder h2 {
+  margin: 0;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: #ffd06e;
+  text-shadow: 0 2px 0 #000, 0 0 10px #ff9d3d88;
+}
+.lp-escolha-poder > div { display: flex; gap: 12px; justify-content: center; }
+.lp-page .lp-cartao-poder {
+  width: min(42vw, 168px);
+  aspect-ratio: 1;
+  display: grid;
+  grid-template-rows: 1fr auto auto auto;
+  justify-items: center;
+  gap: 2px;
+  padding: 14px 10px 12px;
+  border: 0;
+  color: #f0fcff;
+  background: url('./sprites/visual-card-medio.webp') center / 100% 100% no-repeat;
+  cursor: pointer;
+  animation: lp-cartao-entra .18s ease-out both;
+}
+.lp-cartao-poder:hover, .lp-cartao-poder:focus-visible { transform: scale(1.05); filter: drop-shadow(0 0 10px #ffd06e); outline: none; }
+.lp-cartao-poder:active { transform: scale(.96); }
+.lp-cartao-poder__icone {
+  width: 64%;
+  aspect-ratio: 1;
+  background: url('./sprites/magias.webp') no-repeat;
+  background-size: 300% 200%;
+  animation: lp-cartao-pulsa 1s ease-in-out infinite alternate;
+}
+.lp-cartao-poder--impulso .lp-cartao-poder__icone { background-position: 0% 100%; }
+.lp-cartao-poder--barreira .lp-cartao-poder__icone { background-position: 100% 100%; }
+.lp-cartao-poder strong { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.15rem; text-transform: uppercase; text-shadow: 0 2px 0 #000; }
+.lp-cartao-poder small { font-size: .72rem; line-height: 1.15; color: #bfe9ff; text-shadow: 0 1px 2px #000; }
+.lp-cartao-poder kbd { font: 800 .8rem 'Barlow Condensed', sans-serif; padding: 1px 8px; border-radius: 4px; background: #ffd06e; color: #1a1020; }
+@media (pointer: coarse) { .lp-cartao-poder kbd { display: none; } }
+@keyframes lp-cartao-entra { from { transform: scale(.7); opacity: 0; } }
+@keyframes lp-cartao-pulsa { to { transform: scale(1.08); filter: drop-shadow(0 0 8px #ffd06eaa); } }
+
+/* Barra de energia do poder (arte): enche, pulsa cheia, pega fogo em uso */
+.lp-energia {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 900 / 94;
+  max-height: 46px;
+  --lp-j-esq: 10.5%;
+  --lp-j-dir: 3.7%;
+  --lp-j-topo: 32%;
+  --lp-j-base: 28.5%;
+}
+.lp-energia > span { position: absolute; pointer-events: none; }
+.lp-energia__calha, .lp-energia__cheia {
+  left: var(--lp-j-esq); right: var(--lp-j-dir); top: var(--lp-j-topo); bottom: var(--lp-j-base);
+  background: url('./sprites/poder-vazia.webp') center / 100% 100% no-repeat;
+}
+.lp-energia__cheia {
+  background-image: url('./sprites/poder-cheia.webp');
+  clip-path: inset(0 calc((1 - var(--lp-carga)) * 100%) 0 0);
+  transition: clip-path .25s ease-out;
+  animation: lp-energia-corre 1.6s linear infinite;
+}
+.lp-energia__moldura { inset: 0; background: url('./sprites/poder-moldura.webp') center / 100% 100% no-repeat; }
+.lp-energia[data-cheia='true'] .lp-energia__cheia { animation: lp-energia-pulsa .55s ease-in-out infinite alternate; }
+.lp-energia[data-cheia='true'] .lp-energia__moldura { animation: lp-energia-brilho .55s ease-in-out infinite alternate; }
+.lp-energia[data-ativo='true'] .lp-energia__cheia { transition: none; animation: lp-energia-pulsa .18s steps(2) infinite; }
+.lp-energia__fogo {
+  bottom: 55%;
+  left: calc(var(--lp-j-esq) + (100% - var(--lp-j-esq) - var(--lp-j-dir)) * var(--lp-carga) * (var(--i) * 0.28 + 0.1));
+  width: 22px;
+  aspect-ratio: 120 / 148;
+  background: url('./sprites/poder-fogo.webp') 0 0 / 300% 100% no-repeat;
+  transform-origin: 50% 100%;
+  animation: lp-fogo-quadros .3s steps(1) infinite, lp-fogo-sobe .6s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -.13s);
+}
+.lp-energia[data-ativo='true'] .lp-energia__fogo { width: 28px; }
+@keyframes lp-energia-corre { 50% { filter: brightness(1.25) saturate(1.2); } }
+@keyframes lp-energia-pulsa { from { filter: brightness(1); } to { filter: brightness(1.55) saturate(1.3) drop-shadow(0 0 6px #ffb347); } }
+@keyframes lp-energia-brilho { to { filter: drop-shadow(0 0 7px #ffd06e) drop-shadow(0 0 14px #ff7ad9aa); } }
+@keyframes lp-fogo-quadros { 0% { background-position: 0 0; } 33% { background-position: 50% 0; } 66% { background-position: 100% 0; } }
+@keyframes lp-fogo-sobe { from { transform: scaleY(.85); } to { transform: scaleY(1.12) translateY(-2px); } }
+
+/* Rounds: medalhas embaixo das barras de vida */
+.lp-placar:has(.lp-rounds) { flex-wrap: wrap; }
+.lp-rounds { flex: 1 0 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: -2px; }
+.lp-rounds small { font: 800 .8rem/1 var(--lp-letra); color: #ffd06e; text-transform: uppercase; letter-spacing: .06em; text-shadow: 0 1px 0 #000; }
+.lp-medalhas { display: flex; gap: 3px; }
+.lp-medalhas img { width: 20px; height: auto; }
+
+/* Cartão entre rounds */
+.lp-anuncio {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, #070b15a8, #070b15e0 70%);
+}
+.lp-anuncio__peca { display: grid; justify-items: center; gap: 6px; animation: lp-anuncio-bate .35s cubic-bezier(.2, 1.6, .4, 1) both; }
+.lp-anuncio__peca img { width: min(86%, 420px); height: auto; filter: drop-shadow(0 6px 14px #000c); }
+.lp-anuncio__peca strong { font: 800 1.6rem/1 var(--lp-letra); color: #fff3cb; text-transform: uppercase; text-shadow: 0 2px 0 #000, 0 0 14px #ffb347; }
+.lp-anuncio__numero { font: 900 clamp(5rem, 28vw, 9rem)/1 var(--lp-letra); color: #e9fbff; -webkit-text-stroke: 4px #0a0a14; paint-order: stroke fill; text-shadow: 0 6px 0 #0a0a14, 0 0 28px #4fe6ff, 0 0 50px #ff5fd2; }
+@keyframes lp-anuncio-bate { from { transform: scale(2.2); opacity: 0; } 60% { opacity: 1; } }

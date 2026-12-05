@@ -271,7 +271,15 @@
         "proximo": "Siguiente duelo",
         "repetir": "Repetir duelo",
         "duelo_etapa": "Duelo {n} de {total}",
-        "escolher": "Volver al duelo"
+        "escolher": "Volver al duelo",
+        "poder": "Poder",
+        "tecla_espaco": "Espacio",
+        "impulso_desc": "Tus golpes pegan el doble",
+        "barreira_desc": "Los golpes del rival quitan menos",
+        "afobado": "¡Atolondrado! Golpe al aire",
+        "round": "Round",
+        "round_seu": "¡Round tuyo!",
+        "round_rival": "Round del rival"
       },
       "batalha": {
         "lab": "Laboratorio",
@@ -449,6 +457,9 @@
               "0": "El guardia abrió el casillero del 47 con su llave.",
               "1": "No salió caminando: se lo llevaron a la fuerza, sin lentes y sin sudadera.",
               "2": "Alguien esperó nervioso aquí y quemó el mensaje de las 03:47."
+            },
+            "esc": {
+              "armario1": "Vacío. Solo olor a calcetín viejo."
             }
           },
           "cartorio": {
@@ -729,7 +740,10 @@
               "2": "El dinero de la caja fuerte pagó para que la arena mirara a otro lado.",
               "3": "Las cuentas recolectadas son gente."
             }
-          }
+          },
+          "abrir": "Abrir",
+          "levantar": "Levantar",
+          "vazio": "Nada aquí."
         },
         "tipos": {
           "investigacao": "Investigación",

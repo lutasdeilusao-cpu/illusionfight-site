@@ -124,8 +124,7 @@
         "luta": 5,
         "flags_set": [
           "CAO_RANKED"
-        ],
-        "nivel": 2
+        ]
       }
     ]
   },
@@ -325,8 +324,7 @@
         "luta": 7,
         "da": [
           "dossie"
-        ],
-        "nivel": 4
+        ]
       }
     ]
   },
@@ -390,8 +388,7 @@
         "label": "Pelear por tu propio dinero",
         "next_scene": "4.cao.rico",
         "luta": 8,
-        "next_falha": "4.2_derrota",
-        "nivel": 6
+        "next_falha": "4.2_derrota"
       }
     ]
   },
@@ -410,8 +407,7 @@
         "label": "Pelear frente a la feria",
         "next_scene": "4.cao.golpe",
         "luta": 8,
-        "next_falha": "4.2_derrota",
-        "nivel": 6
+        "next_falha": "4.2_derrota"
       }
     ]
   },
@@ -429,8 +425,7 @@
         "label": "Pelear en la oscuridad",
         "next_scene": "4.cao.queimado",
         "luta": 8,
-        "next_falha": "4.2_derrota",
-        "nivel": 6
+        "next_falha": "4.2_derrota"
       }
     ]
   },

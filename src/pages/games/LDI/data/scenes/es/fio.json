@@ -199,8 +199,7 @@
         "next_scene": "2.fio.1",
         "flags_set": [
           "FIO_RANKED"
-        ],
-        "nivel": 2
+        ]
       }
     ]
   },
@@ -464,8 +463,7 @@
         "id": "A",
         "label": "Pelear con la Sombra Digital",
         "next_scene": "4.fio.1",
-        "luta": 7,
-        "nivel": 4
+        "luta": 7
       }
     ]
   },
@@ -486,8 +484,7 @@
         "luta": 7,
         "flags_set": [
           "FIO_VISTO"
-        ],
-        "nivel": 4
+        ]
       }
     ]
   },
@@ -526,8 +523,7 @@
         "label": "Pelear con él afuera, de la forma normal",
         "next_scene": "4.fio.remendo",
         "luta": 8,
-        "next_falha": "4.2_derrota",
-        "nivel": 6
+        "next_falha": "4.2_derrota"
       }
     ]
   },
@@ -545,8 +541,7 @@
         "label": "Pelear",
         "next_scene": "4.fio.remendo",
         "luta": 8,
-        "next_falha": "4.2_derrota",
-        "nivel": 6
+        "next_falha": "4.2_derrota"
       }
     ]
   },

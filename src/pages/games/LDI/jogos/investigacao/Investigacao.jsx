@@ -8,6 +8,9 @@
 // Caso com `comodos`: vários cômodos ligados por portas (setas desenhadas com o
 // nome do destino); anda-se de um pro outro e as pistas de todos vão pro mesmo
 // quadro. Caso sem `comodos` é um cômodo só (fundo/objetos no próprio caso).
+// Esconderijo (`esconderijos` no cômodo): armário, gaveta, grade… Tocar abre
+// (a arte `aberto` cobre o pedaço do fundo) e o objeto com `dentro: <id>` só
+// aparece depois disso; esconderijo sem nada dentro mostra o aviso de vazio.
 // Termina com onFim({ ok, flags, itens, pistas }). Toque, teclado e controle.
 import { useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -34,7 +37,8 @@ export default function Investigacao({ t, caso: casoId, onFim }) {
     if (!fora.size) return base
     return { ...base, comodos, objetos, deducoes: base.deducoes.filter(d => !d.pistas.some(p => fora.has(p))) }
   }, [casoId]) // eslint-disable-line react-hooks/exhaustive-deps
-  const comodos = useMemo(() => caso.comodos || { unico: { fundo: caso.fundo, proporcao: caso.proporcao, objetos: caso.objetos, portas: [] } }, [caso])
+  const comodos = useMemo(() => caso.comodos || { unico: { fundo: caso.fundo, proporcao: caso.proporcao, objetos: caso.objetos, esconderijos: caso.esconderijos, portas: [] } }, [caso])
+  const [abertos, setAbertos] = useState([]) // esconderijos já abertos
   const todos = useMemo(() => Object.values(comodos).flatMap(c => c.objetos), [comodos])
   const [onde, setOnde] = useState(caso.inicio || 'unico')
   const [chega, setChega] = useState(null) // de que lado da sala você entra (0 = esquerda, 1 = direita)
@@ -83,6 +87,12 @@ export default function Investigacao({ t, caso: casoId, onFim }) {
       pistas: feitas.map(i => T(`deducao.${i}`)),
     })
   }
+  const abrir = e => {
+    somEscolha()
+    setAbertos(l => [...l, e.id])
+    if (!todos.some(o => o.dentro === e.id)) setAviso(t(`games.ldi.jogos.investigacao.${casoId}.esc.${e.id}`, { defaultValue: G('vazio') }))
+  }
+  const visivel = o => !o.dentro || abertos.includes(o.dentro)
   const recomecar = () => { setOnde(caso.inicio || 'unico'); setChega(null); setFase('vasculhar'); setAchados([]); setAberto(null); setSel(null); setFeitas([]); setTentadas([]); setErros(0) }
   const esfriou = erros >= caso.erros
   const tudo = feitas.length === caso.deducoes.length
@@ -104,7 +114,11 @@ export default function Investigacao({ t, caso: casoId, onFim }) {
           {caso.comodos && <p className="ldj-invest__comodo">{T(`comodo.${onde}`)}</p>}
           <Panorama key={onde} proporcao={aqui.proporcao} inicio={chega ?? aqui.inicio ?? 0.5} rotulo={T('titulo')}>
             <img className="ldj-invest__fundo" src={aqui.fundo} alt="" draggable="false" />
-            {aqui.objetos.map(o => (
+            {(aqui.esconderijos || []).map(e => abertos.includes(e.id)
+              ? <img key={e.id} className="ldj-invest__aberto" src={e.aberto} alt="" draggable="false" style={{ left: `${e.ax}%`, top: `${e.ay}%`, width: `${e.aw}%` }} />
+              : <button key={e.id} type="button" tabIndex={-1} className="ldj-invest__esconde" style={{ left: `${e.x}%`, top: `${e.y}%`, width: `${e.w}%`, height: `${e.h}%` }}
+                  onClick={() => abrir(e)} aria-label={G(e.acao || 'abrir')} />)}
+            {aqui.objetos.filter(visivel).map(o => (
               <button key={o.id} type="button" tabIndex={-1} className={`ldj-invest__obj${achados.includes(o.id) ? ' is-visto' : ''}`}
                 style={{ left: `${o.x}%`, top: `${o.y}%`, width: `${o.w}%` }} onClick={() => examinar(o)} aria-label={T(`obj.${o.id}.nome`)}>
                 <img src={o.arte} alt="" draggable="false" />

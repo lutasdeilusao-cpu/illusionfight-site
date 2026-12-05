@@ -18,15 +18,25 @@ export function limiteAdiantado(voo, curso) {
   return TOLERANCIA + Math.max(FOLGA_ADIANTADA, (voo - TOLERANCIA) * folga / (CENTRO_ALVO - MEIA_FAIXA))
 }
 
-// Intervalo positivo significa que a nota ainda está chegando.
-export function notaNoTempo(intervalo, adiantado = TOLERANCIA + FOLGA_ADIANTADA) {
-  return intervalo >= -TOLERANCIA && intervalo <= adiantado
+// Atrasado: vale enquanto qualquer pedaço da nota ainda toca a faixa
+// (o centro já passou do fim da faixa, mas a borda de cima ainda está dentro).
+export function limiteAtrasado(curso) {
+  if (!curso?.height) return TOLERANCIA + FOLGA_ADIANTADA
+  const raio = Math.min(DIAMETRO_NOTA, curso.width * 0.76) / 2
+  // folga de 2 quadros a mais: o que o olho vê encostando na faixa ainda vale
+  const folga = (raio + MARGEM_CONTATO + 8) / curso.height * 100
+  return TOLERANCIA + Math.max(FOLGA_ADIANTADA, folga * VOO / CENTRO_ALVO)
 }
 
-export function faseDaNota(intervalo, adiantado) {
+// Intervalo positivo significa que a nota ainda está chegando.
+export function notaNoTempo(intervalo, adiantado = TOLERANCIA + FOLGA_ADIANTADA, atrasado = limiteAtrasado()) {
+  return intervalo >= -atrasado && intervalo <= adiantado
+}
+
+export function faseDaNota(intervalo, adiantado, atrasado) {
   const distancia = Math.abs(intervalo)
   if (distancia <= PERFEITO) return 'verde'
-  if (notaNoTempo(intervalo, adiantado)) return 'amarelo'
+  if (notaNoTempo(intervalo, adiantado, atrasado)) return 'amarelo'
   const alerta = intervalo > 0 ? Math.max(ALERTA, adiantado + 0.06) : ALERTA
   if (distancia <= alerta) return 'vermelho'
   return undefined
@@ -43,7 +53,8 @@ export function posicaoDaNota(intervalo, voo) {
 
 export const VIDA = 100
 const COMPASSOS = 6
-const BOTOES = { 2: ['F', 'J'], 3: ['F', 'J', 'K'], 4: ['D', 'F', 'J', 'K'] }
+// teclas vizinhas no QWERTY, uma por dedo da mão direita (começa no H)
+const BOTOES = { 2: ['H', 'J'], 3: ['H', 'J', 'K'], 4: ['H', 'J', 'K', 'L'] }
 
 const ETAPAS = [
   {

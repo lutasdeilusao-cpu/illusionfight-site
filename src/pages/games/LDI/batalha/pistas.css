@@ -260,17 +260,6 @@
   gap: 10px;
   --lp-poder-cor: #b8aaff;
 }
-.lp-poder:has(select) { grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px; }
-.lp-poder select {
-  box-sizing: border-box;
-  min-height: 44px;
-  max-width: 100%;
-  border: 1px solid #585278;
-  padding: 4px;
-  background: #1b1930;
-  color: #eef;
-  font: 700 .78rem var(--font-body, system-ui);
-}
 .lp-subiu { color: #ffd783; }
 .lp-nivel-atual { color: #aaddff; font-size: .8rem; }
 .lp-poder[data-pronto='true'], .lp-poder[data-ativo='true'] { --lp-poder-cor: #ffd06e; }
@@ -329,3 +318,16 @@
 @media (pointer: coarse) {
   .lp-acionar kbd { display: none; }
 }
+
+/* cada erro: a base da pista acende vermelho por um instante */
+.lp-erro-flash {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 64px;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 70%, #ff3b5ccc, #ff3b5c33 60%, transparent 80%);
+  box-shadow: 0 0 22px 6px #ff3b5c99, inset 0 0 0 2px #ff647f;
+  animation: lp-erro-flash .38s ease-out both;
+}
+@keyframes lp-erro-flash { from { opacity: 1; } to { opacity: 0; } }

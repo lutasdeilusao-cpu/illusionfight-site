@@ -1,0 +1,152 @@
+/* Redesign do Duelo (12/2026): placar de luta com retrato, barras de arte,
+   pista ocupando a altura, rodapé com SAIR + som. Só posiciona as artes. */
+
+/* a luta ocupa a tela inteira: o ringue cresce e empurra o rodapé pro fim */
+.lp-page { gap: 8px; }
+.lp-page .lp-ringue { flex: 1 1 auto; height: auto; min-height: 380px; }
+.lp-page .lp-menu { flex: 1 1 auto; }
+
+/* ── placar ───────────────────────────────────────────── */
+.lp-lado .lp-vida__linha b { font-size: .62rem; }
+.lp-page .lp-placar--luta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+  background: none;
+}
+.lp-lado { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.lp-lado--rival { justify-content: flex-end; }
+.lp-lado__info { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.lp-lado--rival .lp-lado__info { justify-items: end; }
+.lp-lado__info .lp-vida { width: 100%; }
+.lp-lado__info .lp-vida__linha span { display: none; } /* o nome vai na placa */
+.lp-nome {
+  justify-self: start;
+  max-width: 100%;
+  padding: 3px 18px 4px 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 800 .95rem/1 var(--lp-letra);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #eafcff;
+  text-shadow: 0 1px 0 #000, 0 0 8px #3fd6ff88;
+  background: url('./sprites/placa-nome.webp') center / 100% 100% no-repeat;
+}
+.lp-lado--rival .lp-nome { justify-self: end; padding: 3px 12px 4px 18px; color: #ffe4ea; text-shadow: 0 1px 0 #000, 0 0 8px #ff4f7a88; transform: scaleX(-1); }
+.lp-lado--rival .lp-nome { transform: none; background-image: url('./sprites/placa-nome.webp'); }
+
+.lp-retrato {
+  position: relative;
+  flex: none;
+  width: clamp(46px, 13vw, 64px);
+  aspect-ratio: 1;
+  background: url('./sprites/retrato-jogador.webp') center / 100% 100% no-repeat;
+}
+.lp-retrato--rival { background-image: url('./sprites/retrato-rival.webp'); }
+.lp-retrato > span {
+  position: absolute;
+  inset: 13%;
+  overflow: hidden;
+  z-index: -1;
+  background-color: #0b1626;
+}
+.lp-retrato { isolation: isolate; }
+/* rosto: o atlas do lutador ampliado, mostrando cabeça e ombro */
+.lp-retrato--jogador > span { background-repeat: no-repeat; background-size: 560% 560%; background-position: 18% 3%; }
+.lp-retrato--rival .lp-etapa__retrato { position: absolute; left: 50%; top: 0; width: 260%; transform: translateX(-46%); }
+
+.lp-round-atual {
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 12vw, 58px);
+  aspect-ratio: 1;
+  font-family: var(--lp-letra);
+  background: url('./sprites/hud-emblema.webp') center / contain no-repeat;
+}
+.lp-round-atual small { font-size: .55rem; color: #9fe9ff; text-transform: uppercase; letter-spacing: .08em; margin-top: 4px; }
+.lp-round-atual b { font-size: 1.35rem; line-height: .8; color: #ffd06e; text-shadow: 0 2px 0 #000; margin-bottom: 6px; }
+.lp-lado .lp-medalhas img { width: 16px; }
+
+/* ── poder do rival (arte) ───────────────────────────── */
+.lp-page .lp-rajada {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 900 / 152;
+  max-height: 40px;
+  padding: 0;
+  background: none;
+}
+.lp-rajada > span { position: absolute; pointer-events: none; }
+.lp-rajada__moldura { inset: 0; background: url('./sprites/poder-rival-moldura.webp') center / 100% 100% no-repeat; }
+.lp-rajada__cheia {
+  left: 4%; right: 13.5%; top: 26%; bottom: 31%;
+  background: url('./sprites/poder-rival-cheia.webp') center / 100% 100% no-repeat;
+  clip-path: inset(0 calc((1 - var(--lp-carga)) * 100%) 0 0);
+  transition: clip-path .2s linear;
+}
+.lp-rajada[data-rajada='true'] .lp-rajada__cheia { animation: lp-energia-pulsa .2s steps(2) infinite; }
+.lp-rajada[data-rajada='true'] .lp-rajada__moldura { filter: drop-shadow(0 0 8px #ff2d55); }
+.lp-rajada small {
+  position: absolute;
+  left: 6%; top: 50%;
+  transform: translateY(-50%);
+  font: 800 .7rem/1 var(--lp-letra);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #ffd7df;
+  text-shadow: 0 1px 2px #000, 0 0 4px #000;
+}
+
+/* ── pista: notas novas e faixa de acerto de arte ────── */
+.lp-page .lp-nota { border: 0; background: none; box-shadow: none; }
+.lp-page .lp-nota img { width: 100%; height: 100%; filter: drop-shadow(0 2px 3px #000a); }
+.lp-page .lp-nota--rajada img { filter: hue-rotate(160deg) saturate(1.5) drop-shadow(0 0 6px #ff5f5f); }
+.lp-page .lp-nota--valida { outline: 0; }
+.lp-page .lp-nota--valida img { filter: brightness(1.25) drop-shadow(0 0 7px #fff8) drop-shadow(0 2px 3px #000a); }
+.lp-page .lp-alvo {
+  border: 0;
+  left: -3px; right: -3px;
+  background: url('./sprites/pista-alvo.webp') center / 100% 100% no-repeat;
+  box-shadow: none;
+}
+.lp-page .lp-pista[data-fase] .lp-alvo { background: url('./sprites/pista-alvo.webp') center / 100% 100% no-repeat; filter: drop-shadow(0 0 8px var(--lp-sinal)) brightness(1.2); }
+
+/* ── rodapé: SAIR + som ─────────────────────────────── */
+.lp-rodape { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.lp-rodape .lp-voltar { align-self: auto; }
+.lp-page .lp-rodape .lp-som { min-width: 44px; min-height: 44px; padding: 6px; display: grid; place-items: center; }
+.lp-rodape .lp-som img { width: 22px; height: 22px; }
+
+/* ── cartão de fim ──────────────────────────────────── */
+.lp-page .lp-resultado__cartao {
+  border: 0;
+  border-image: none;
+  background: url('./sprites/fim-painel.webp') center / 100% 100% no-repeat;
+  padding: 22px 22px 24px;
+}
+.lp-resultado__titulo { width: 92%; height: auto; margin: -6px auto 4px; display: block; filter: drop-shadow(0 4px 10px #000c); animation: lp-anuncio-bate .4s cubic-bezier(.2, 1.6, .4, 1) both; }
+.lp-resultado__rounds { margin: 0 0 6px; text-align: center; font: 800 1rem/1 var(--lp-letra); color: #ffd06e; text-transform: uppercase; }
+
+/* contagem de arte */
+.lp-anuncio__peca img.lp-anuncio__numero { width: min(46%, 210px); }
+
+/* VFX de arte no acerto (na altura da nota) e no erro (na base da pista) */
+.lp-explosao-nota .lp-vfx {
+  position: absolute;
+  left: 50%; top: var(--lp-impacto-y, 85%);
+  width: 150%;
+  max-width: 120px;
+  height: auto;
+  display: block;
+  transform: translate(-50%, -50%) scale(.4);
+  animation: lp-vfx-estoura .34s ease-out both;
+  pointer-events: none;
+  z-index: 3;
+}
+@keyframes lp-vfx-estoura { 40% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); } to { opacity: 0; transform: translate(-50%, -50%) scale(1.35); } }
+.lp-erro-flash img { position: absolute; left: 50%; top: 35%; width: 80%; max-width: 76px; transform: translate(-50%, -50%) rotate(-8deg); animation: lp-vfx-estoura .38s ease-out both; }

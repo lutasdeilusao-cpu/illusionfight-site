@@ -47,9 +47,20 @@ export function alternarMudo() {
 // marca o tempo das notas.
 let faixa = null
 // `adiado`: só carrega; quem chama dá o play quando a luta estiver pronta.
+// A CDN não responde Range: áudio em streaming não deixa pular pro trecho do
+// round. Baixar a faixa inteira (blob) deixa o seek livre; precarregar antes
+// da luta e o tocarMusica usa a cópia local se já chegou.
+const musicasLocais = new Map()
+export function precarregarMusica(url) {
+  if (!url || musicasLocais.has(url)) return musicasLocais.get(url)
+  const p = fetch(url).then(r => r.blob()).then(b => { const local = URL.createObjectURL(b); musicasLocais.set(url, local); return local }).catch(() => { musicasLocais.delete(url) })
+  musicasLocais.set(url, p)
+  return p
+}
 export function tocarMusica(url, velocidade = 1, adiado = false) {
   pararMusica()
-  faixa = new Audio(url)
+  const local = musicasLocais.get(url)
+  faixa = new Audio(typeof local === 'string' ? local : url)
   faixa.preload = 'auto'
   faixa.playbackRate = velocidade
   faixa.volume = 0.6 * volMusica
@@ -214,4 +225,16 @@ export function somBatida(passo, quando = 0) {
     tom(t, { f0: 240, f1: 170, dur: 0.11, vol: 0.6, tipo: 'triangle' })
   }
   sopro(t, { dur: passo % 2 ? 0.02 : 0.035, vol: passo % 2 ? 0.07 : 0.13, filtro: 'highpass', f0: 7500 })
+}
+
+// Vozes de luta (grunhidos, Gemini-TTS): nem todo golpe grita, pra não cansar.
+// quem: 'jogador' | 'rival'; tipo: 'golpe' (bateu) | 'dor' (apanhou)
+const CHANCE_VOZ = { golpe: 0.4, dor: 0.75 }
+const ultimaVoz = { jogador: 0, rival: 0 }
+export function somVoz(quem, tipo, quando = 0) {
+  if (!ctx) return
+  const agora = ctx.currentTime
+  if (agora - ultimaVoz[quem] < 0.35 || Math.random() > CHANCE_VOZ[tipo]) return
+  ultimaVoz[quem] = agora
+  amostra(`voz${quem}${tipo}`, { vol: quem === 'jogador' ? 0.9 : 0.8, quando, tom: quem === 'rival' ? 0.92 : 1.02 })
 }
