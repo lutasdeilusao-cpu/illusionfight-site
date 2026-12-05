@@ -1,7 +1,7 @@
 {
   "games": {
     "ldi": {
-      "titulo": "LEYENDAS DEL LDI",
+      "titulo": "LDI LEYENDAS",
       "sub": "Temporada 1 · Descubrimiento",
       "veia_termo": "Vena",
       "veia_explica": "(tu línea de conocimiento)",
@@ -279,7 +279,16 @@
         "afobado": "¡Atolondrado! Golpe al aire",
         "round": "Round",
         "round_seu": "¡Round tuyo!",
-        "round_rival": "Round del rival"
+        "round_rival": "Round del rival",
+        "juntas": "¡Dos teclas juntas!",
+        "precisao": "Precisión",
+        "novo_recorde": "¡Nuevo récord!",
+        "recorde": "Récord",
+        "round_ganho": "Ganó",
+        "round_perdido": "Perdió",
+        "batalhas": "Batallas",
+        "rejogar": "Rejugar",
+        "bloqueada": "Bloqueada"
       },
       "batalha": {
         "lab": "Laboratorio",

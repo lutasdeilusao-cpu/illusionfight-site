@@ -122,41 +122,76 @@ const ETAPAS = [
   },
 ]
 
-export const DUELOS = ETAPAS.map(({ musica: faixa, compassos = COMPASSOS, ...ficha }) => {
+// Cada round dura ~24 s no Bot de Treino até ~46 s no último (tempo é um dos 3 eixos
+// de dificuldade, com a velocidade — voo — e o número de pistas).
+const SEGUNDOS_ROUND = [24, 30, 32, 34, 36, 38, 40, 43, 46]
+
+export const DUELOS = ETAPAS.map(({ musica: faixa, compassos = COMPASSOS, ...ficha }, indice) => {
   const { musica, bpm } = INIMIGOS.find(i => i.id === (faixa ?? ficha.inimigo))
   const batida = 60 / bpm
   const primeira = musica.entrada / musica.velocidade
   const velocidade = ficha.pistas === 2 ? 'lenta' : ficha.pistas === 3 ? 'media' : 'rapida'
-  return { ...ficha, musica, batida, primeira, velocidade, compassos, teclas: BOTOES[ficha.pistas], fim: primeira + compassos * 8 * batida }
+  const compassosRound = Math.max(3, Math.min(12, Math.round(SEGUNDOS_ROUND[indice] / (8 * batida))))
+  // notas juntas (estilo acorde): duplas a partir do 4º duelo, triplas nos de 4 pistas
+  const acordes = indice >= 3 ? (ficha.pistas >= 4 ? 3 : 2) : 0
+  return { ...ficha, etapa: indice, musica, batida, primeira, velocidade, compassos, compassosRound, acordes, teclas: BOTOES[ficha.pistas], fim: primeira + compassosRound * 8 * batida }
 })
 
-export function criarNotas(duelo) {
-  const notas = Array.from({ length: duelo.compassos }, (_, bloco) =>
-    duelo.frases[bloco < Math.min(2, duelo.compassos - 1) ? 0 : 1].map(([batida, pista, tipo], i) => ({
-      id: bloco * 16 + i,
-      batida: bloco * 8 + batida,
-      pista,
-      defesa: tipo === 'd',
-      tipo: tipo === 'd' ? 'defesa' : tipo === 'c' ? 'chute' : 'soco',
-      voo: duelo.voo,
-    })),
-  ).flat().filter(n => !duelo.rajadas.some(inicio => n.batida >= inicio && n.batida < inicio + 2))
+// gerador fixo: a mesma luta e o mesmo round dão sempre a mesma sequência (dá pra decorar)
+function sementeDe(...n) {
+  let x = n.reduce((h, v) => Math.imul(h ^ (v + 0x9e37), 2654435761) >>> 0, 0x2545f491)
+  return () => { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; return (x >>> 0) / 4294967296 }
+}
 
-  duelo.rajadas.forEach((inicio, rodada) => {
+// Sequência de um round. Round 1 = as frases da ficha (o último compasso de cada
+// bloco de 4 é uma variação). Rounds 2 e 3 mantêm o ritmo das frases (2 inverte a
+// ordem delas, 3 troca golpes) mas as pistas vêm da semente do round: nunca repetem o round 1. Rodadas de rajada e
+// acordes entram em batidas fixas. Tudo determinístico.
+export function criarNotas(duelo, round = 1) {
+  const P = duelo.pistas
+  const rnd = sementeDe(duelo.etapa ?? duelo.inimigo, round, P)
+  const total = duelo.compassosRound ?? duelo.compassos
+  const pista = p => round === 2 ? P - 1 - p : round === 3 ? (p + 1) % P : p
+  const tipoDe = (t, i) => round === 3 && t !== 'd' ? (i % 3 === 1 ? (t === 'c' ? undefined : 'c') : t) : t
+  const ordem = round === 2 ? [1, 0] : [0, 1]
+  const notas = []
+  for (let bloco = 0; bloco < total; bloco++) {
+    let frase = duelo.frases[ordem[bloco < Math.min(2, total - 1) ? 0 : 1]]
+    if (round > 1 || bloco % 4 === 3) { // rounds 2 e 3 (e a variação do round 1): mesmo ritmo, pistas sorteadas pela semente do round, sem repetir a anterior
+      let ant = -1
+      frase = frase.map(([b, p, t]) => { let q = Math.floor(rnd() * P); if (q === ant) q = (q + 1) % P; ant = q; return [b, q, t] })
+    } else frase = frase.map(([b, p, t], i) => [b, pista(p), tipoDe(t, i)])
+    frase.forEach(([batida, p, tipo], i) => notas.push({ id: bloco * 32 + i, batida: bloco * 8 + batida, pista: p, tipo }))
+  }
+  // rajadas do rival: as batidas da ficha, repetidas a cada 48 batidas se o round for mais longo
+  const fimBatidas = total * 8
+  const rajadas = []
+  for (let base = 0; base < fimBatidas; base += 48) for (const r of duelo.rajadas) if (base + r + 2 < fimBatidas) rajadas.push(base + r)
+  let lista = notas.filter(n => !rajadas.some(inicio => n.batida >= inicio - 0.5 && n.batida < inicio + 2))
+  // acordes: na cabeça dos compassos ímpares, a nota ganha parceira(s) em outra pista
+  if (duelo.acordes) {
+    const extras = []
+    for (const n of lista) {
+      const bloco = Math.floor(n.batida / 8)
+      if (n.batida !== bloco * 8 || bloco % 2 === 0) continue
+      const tam = duelo.acordes === 3 && bloco % 4 === 3 ? 3 : 2
+      const livres = Array.from({ length: P }, (_, q) => q).filter(q => q !== n.pista)
+      n.acorde = `a${bloco}`
+      for (let k = 1; k < tam; k++) {
+        const q = livres.splice(Math.floor(rnd() * livres.length), 1)[0]
+        extras.push({ ...n, id: n.id + 16 + k, pista: q })
+      }
+    }
+    lista = lista.concat(extras)
+  }
+  lista = lista.map(n => ({ ...n, defesa: n.tipo === 'd', tipo: n.tipo === 'd' ? 'defesa' : n.tipo === 'c' ? 'chute' : 'soco', voo: duelo.voo }))
+  rajadas.forEach((inicio, rodada) => {
     for (let passo = 0; passo < 3; passo++) {
-      notas.push({
-        id: 100 + rodada * 3 + passo,
-        batida: inicio + passo * 0.5,
-        pista: (rodada + passo) % duelo.pistas,
-        defesa: true,
-        tipo: 'defesa',
-        rajada: true,
-        voo: VOO_RAJADA,
-      })
+      lista.push({ id: 1000 + rodada * 3 + passo, passo, batida: inicio + passo * 0.5, pista: (rodada + passo + round) % P, defesa: true, tipo: 'defesa', rajada: true, voo: VOO_RAJADA })
     }
   })
-  return notas.sort((a, b) => a.batida - b.batida)
-    .map(n => ({ ...n, hora: duelo.primeira + n.batida * duelo.batida }))
+  return lista.sort((a, b) => a.batida - b.batida || a.pista - b.pista)
+    .map(n => ({ ...n, round, hora: duelo.primeira + n.batida * duelo.batida }))
 }
 
 // Abre espaço para as notas voltarem do topo, em batidas inteiras para manter

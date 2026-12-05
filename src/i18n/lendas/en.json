@@ -1,7 +1,7 @@
 {
   "games": {
     "ldi": {
-      "titulo": "LDI LEGENDS",
+      "titulo": "IF LEGENDS",
       "sub": "Season 1 · Discovery",
       "veia_termo": "Vein",
       "veia_explica": "(your line of knowledge)",
@@ -279,7 +279,16 @@
         "afobado": "Button mashing! Swung at air",
         "round": "Round",
         "round_seu": "Your round!",
-        "round_rival": "Rival takes the round"
+        "round_rival": "Rival takes the round",
+        "juntas": "Two keys at once!",
+        "precisao": "Accuracy",
+        "novo_recorde": "New record!",
+        "recorde": "Best",
+        "round_ganho": "Won",
+        "round_perdido": "Lost",
+        "batalhas": "Battles",
+        "rejogar": "Replay",
+        "bloqueada": "Locked"
       },
       "batalha": {
         "lab": "Lab",

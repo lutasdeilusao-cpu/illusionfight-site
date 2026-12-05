@@ -1,7 +1,7 @@
 {
   "games": {
     "ldi": {
-      "titulo": "LENDAS DO LDI",
+      "titulo": "LDI LENDAS",
       "sub": "Temporada 1 · Descobrimento",
       "veia_termo": "Veia",
       "veia_explica": "(a sua linha de conhecimento)",
@@ -279,7 +279,16 @@
         "afobado": "Afobado! Golpe no ar",
         "round": "Round",
         "round_seu": "Round seu!",
-        "round_rival": "Round do rival"
+        "round_rival": "Round do rival",
+        "juntas": "Duas teclas juntas!",
+        "precisao": "Precisão",
+        "novo_recorde": "Novo recorde!",
+        "recorde": "Recorde",
+        "round_ganho": "Venceu",
+        "round_perdido": "Perdeu",
+        "batalhas": "Batalhas",
+        "rejogar": "Rejogar",
+        "bloqueada": "Bloqueada"
       },
       "batalha": {
         "lab": "Laboratório",

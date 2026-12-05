@@ -20,9 +20,10 @@ import { arteDe } from './components/Narrativa'
 import './Lendas.css'
 import './styles/kit.css'
 import './styles/titulo.css'
+import { logoDoJogo } from './logo'
 
 export default function Lobby() {
-  const { t } = useLanguage()
+  const { t, locale } = useLanguage()
   const { user } = useAuth()
   const navigate = useNavigate()
   const { setReaderMode } = useReader()
@@ -102,7 +103,7 @@ export default function Lobby() {
             exit={{ rotateY: -100, opacity: 0, transition: { duration: 0.55, ease: [0.55, 0, 0.75, 0.3] } }}>
             <header className="ld-capa__cabeca">
               <span className="ld-capa__num">Nº 1</span>
-              <h1>{t('games.ldi.titulo')}</h1>
+              <h1><img className="ld-capa__logo" src={logoDoJogo(locale)} alt={t('games.ldi.titulo')} /></h1>
               <span className="ld-capa__selo">{t('games.ldi.sub')}</span>
             </header>
             <span className="ld-capa__preco">{t('games.ldi.titulo_tela.gratis')}</span>
