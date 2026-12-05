@@ -68,6 +68,7 @@ const DANO_ATAQUE_PERDIDO = 0.6 // ataque perdido: o rival contra-ataca com 60% 
 const TOLERANCIA_ERROS = [0.4, 0.35, 0.3, 0.27, 0.25, 0.22, 0.2, 0.18, 0.15]
 const DANO_RAJADA = 0.5 // cada nota da rajada é uma parte do poder: a rajada inteira não pode levar a vida toda
 const DANO_AFOBADO = 0.5 // martelar / duas teclas fora de acorde: aviso que dói, sem tirar meia vida
+const DANO_JUNTAS = 0.25 // cada tecla a mais fora de acorde: daninho, e a tecla continua valendo
 const ADIANTADO_SEM_MARTELO = 0.45 // s: toque antes da nota chegar na pista dela
 const MARTELO_TOQUES = 3
 const MARTELO_JANELA = 0.6
@@ -360,11 +361,11 @@ export default function PistasLab({
     return VIDA / Math.max(4, jogo.notas.length * tolerancia) * facil
   }
 
-  function afobar(jogo, pista, tempo, chave = 'afobado') {
+  function afobar(jogo, pista, tempo, chave = 'afobado', fator = DANO_AFOBADO) {
     jogo.erros++
     jogo.combo = 0
     jogo.comboPoder = 0
-    const dano = Math.round(danoErro(jogo) * DANO_AFOBADO * vidaMaxima / VIDA)
+    const dano = Math.max(1, Math.round(danoErro(jogo) * fator * vidaMaxima / VIDA))
     jogo.vida = Math.max(0, jogo.vida - dano)
     jogo.danoJogador = tempo
     jogo.aviso = { chave, hora: tempo, pista, fase: 'vermelho', id: `afob-${tempo}`, efeito: 'dano', dano }
@@ -592,12 +593,11 @@ export default function PistasLab({
     jogo.ultimoToque = { pista, tempo, hora: nota?.hora }
     // vale se as duas teclas acharam nota e elas chegam juntas (acorde marcado ou coincidência)
     const juntasValem = nota && ultimo?.hora != null && Math.abs(nota.hora - ultimo.hora) < NOTAS_JUNTAS
-    if (ultimo && ultimo.pista !== pista && Math.abs(tempo - ultimo.tempo) < JANELA_JUNTAS && !ultimo.punido
+    // tecla a mais fora de acorde: dano pequeno a cada uma, mas a tecla segue valendo (nunca trava)
+    if (ultimo && ultimo.pista !== pista && Math.abs(tempo - ultimo.tempo) < JANELA_JUNTAS
       && !juntasValem && !jogo.guia.some(n => !n.resolvida)) {
-      jogo.ultimoToque.punido = true
-      afobar(jogo, pista, tempo, 'juntas')
-      if (!checarNocaute(jogo)) setQuadro(q => q + 1)
-      return
+      afobar(jogo, pista, tempo, 'juntas', DANO_JUNTAS)
+      if (checarNocaute(jogo)) return
     }
     if (!nota) {
       if (jogo.guia.some(n => !n.resolvida)) return
