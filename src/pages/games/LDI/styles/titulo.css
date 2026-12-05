@@ -41,6 +41,7 @@
   margin: 0; font: 400 min(3.2rem, 12cqw)/.92 'Bring Race', var(--font-display); color: var(--lk-ciano);
   text-shadow: 3px 3px 0 var(--lk-roxo);
 }
+.ld-capa__logo { display: block; width: min(78%, 360px); height: auto; margin: 0 auto; filter: drop-shadow(0 6px 14px #000c); }
 .ld-capa__selo { display: inline-block; margin-top: 6px; font: 800 .9rem var(--lk-letra); letter-spacing: .14em; text-transform: uppercase; color: #cfe9f2; }
 .ld-capa__num {
   position: absolute; left: 4px; top: 4px; width: 46px; height: 46px; display: grid; place-items: center;

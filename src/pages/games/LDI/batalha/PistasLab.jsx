@@ -9,7 +9,6 @@ import beco from './sprites/elenco-arena-beco.webp'
 import ringue from './sprites/elenco-arena-ringue.webp'
 import arenaNull from './sprites/elenco-arena-null.webp'
 import { Cartela, Faiscas, Impacto, Lutadores, Oponente, precarregarImpacto } from './ImpactoPistas'
-import luta from '../assets/ui/icone-luta.webp'
 import somIcone from '../assets/ui/op-efeitos.webp'
 import mudoIcone from '../assets/ui/op-mudo.webp'
 import botao from './sprites/botao-fliperama.webp'
@@ -19,12 +18,14 @@ import anuncioRound1 from './sprites/anuncio-round1.webp'
 import anuncioRound2 from './sprites/anuncio-round2.webp'
 import anuncioFinal from './sprites/anuncio-roundfinal.webp'
 import anuncioLuta from './sprites/anuncio-luta.webp'
+import seloVs from './sprites/anuncio-vs.webp'
 import tagKo from './sprites/tag-ko.webp'
 import vfxAcerto from './sprites/vfx-acerto.webp'
 import vfxPerfeito from './sprites/vfx-perfeito.webp'
 import vfxDefesa from './sprites/vfx-defesa.webp'
 import vfxErro from './sprites/vfx-erro.webp'
-import retratoJogador from './sprites/protagonista-soco.webp'
+import { logoDoJogo } from '../logo'
+import retratoJogador from './sprites/retrato-ghost.webp'
 import conta3 from './sprites/anuncio-3.webp'
 import conta2 from './sprites/anuncio-2.webp'
 import conta1 from './sprites/anuncio-1.webp'
@@ -39,13 +40,17 @@ import './visualPistas.css'
 import './redesignPistas.css'
 import { BOTOES_PISTAS, ROTULOS_PISTAS, useGamepadPistas } from './controlePistas'
 
-// Rounds: a música é cortada em trechos de 16 batidas; quem vencer 2 leva.
-// Cada round o rival tem 80% da vida da ficha (nocaute só jogando quase perfeito); acabou o trecho sem
-// nocaute, ganha quem tiver mais vida (em proporção). Vida volta cheia.
-const BATIDAS_ROUND = 16
+// Rounds: melhor de 3. Cada round a música recomeça do início com uma sequência
+// própria (round 1, 2 e 3 são diferentes, mas sempre as mesmas: dá pra decorar).
+// O rival aguenta ~85% dos golpes do round; acabou a sequência sem nocaute, ganha
+// quem tiver mais vida (em proporção). Vida volta cheia.
 const VITORIAS_ROUND = 2
-const FRACAO_VIDA_ROUND = 0.8
-const ANUNCIO = { ko: 1500, titulo: 1300, conta: 600, luta: 700 } // ms de cada parte do cartão
+const ROUNDS = 3
+const FRACAO_GOLPES_ROUND = 0.85
+const ANUNCIO = { vs: 2400, ko: 1500, titulo: 1300, conta: 600, luta: 700 } // ms de cada parte do cartão
+const FOLGA_MUSICA = 0.8 // s entre o FIGHT! e a primeira nota aparecer no topo
+const JANELA_JUNTAS = 0.07 // duas teclas em menos que isso = apertou junto
+const DANO_ATAQUE_PERDIDO = 0.6 // ataque perdido: o rival contra-ataca com 60% do golpe dele
 const MARTELO_TOQUES = 3
 const MARTELO_JANELA = 0.6
 const ICONES = { soco: icoSoco, chute: icoChute, defesa: icoDefesa }
@@ -61,6 +66,7 @@ const DANO_BASE = 12
 
 const CORTE_PODER_MS = 900
 const CHAVE_NIVEL = 'ldi-pistas-progressao'
+const CHAVE_RECORDES = 'ldi-pistas-recordes'
 
 function lerNivel() {
   try { return Math.min(DUELOS.length, Math.max(1, parseInt(localStorage.getItem(CHAVE_NIVEL), 10) || 1)) }
@@ -77,9 +83,11 @@ function Medalhas({ ganhos, precisa }) {
 }
 
 // Cartão entre rounds, montado pelo tempo que passou desde que abriu
-function Anuncio({ anuncio, rounds, texto }) {
+function Anuncio({ anuncio, rounds, texto, apresentacao }) {
   let t = performance.now() - anuncio.inicio
   let peca
+  if (anuncio.vs && t < ANUNCIO.vs) return <div className="lp-anuncio lp-anuncio--vs" aria-live="assertive">{apresentacao}</div>
+  if (anuncio.vs) t -= ANUNCIO.vs
   if (anuncio.vencedor && t < ANUNCIO.ko) peca = { chave: 'ko', el: <><img src={tagKo} alt="" /><strong>{texto(anuncio.vencedor === 'jogador' ? 'round_seu' : 'round_rival')}</strong></> }
   else {
     if (anuncio.vencedor) t -= ANUNCIO.ko
@@ -89,7 +97,7 @@ function Anuncio({ anuncio, rounds, texto }) {
     } else if (t < ANUNCIO.titulo + 3 * ANUNCIO.conta) {
       const n = 3 - Math.floor((t - ANUNCIO.titulo) / ANUNCIO.conta)
       peca = { chave: `c${n}`, el: <img className="lp-anuncio__numero" src={[conta1, conta2, conta3][n - 1]} alt={String(n)} /> }
-    } else peca = { chave: 'luta', el: <img src={anuncioLuta} alt="Luta!" /> }
+    } else peca = { chave: 'luta', el: <img src={anuncioLuta} alt="Fight!" /> }
   }
   return <div className="lp-anuncio" aria-live="assertive"><div key={peca.chave} className="lp-anuncio__peca">{peca.el}</div></div>
 }
@@ -116,7 +124,7 @@ export default function PistasLab({
   onResultado, onSair, podeBarreira = true, tutorial = false,
 }) {
   const campanha = Boolean(ficha)
-  const { t } = useLanguage()
+  const { t, locale } = useLanguage()
   const { setReaderMode } = useReader()
   const [nivelJogador, setNivelJogador] = useState(() => campanha ? 1 : lerNivel())
   const [nivel, setNivel] = useState(nivelJogador - 1)
@@ -143,6 +151,7 @@ export default function PistasLab({
   const duelo = ficha ?? DUELOS[nivel]
   const barreiraLiberada = campanha ? podeBarreira : nivelJogador >= 2
   const texto = chave => t(`games.ldi.pistas.${chave}`)
+  const recordes = (() => { try { return JSON.parse(localStorage.getItem(CHAVE_RECORDES)) || {} } catch { return {} } })()
   const adversario = t(`games.ldi.batalha.inimigos.${duelo.inimigo}.nome`)
 
   useEffect(() => {
@@ -167,7 +176,36 @@ export default function PistasLab({
     return () => observar.disconnect()
   }, [partida])
 
+  function anotarRound(jogo, vencedor) {
+    const base = jogo.inicioRound || { acertos: 0, erros: 0, melhor: 0 }
+    jogo.relatorio = [...(jogo.relatorio || []), {
+      round: jogo.round, vencedor,
+      acertos: jogo.acertos - base.acertos, erros: jogo.erros - base.erros,
+      notas: jogo.notas.filter(n => !n.pulada).length,
+      vida: Math.round(100 * jogo.vida / jogo.vidaRound),
+    }]
+  }
+
+  // estrelas: perdeu = 0; venceu = 1; 85%+ de precisão = 2; 95%+ = 3. Recorde gravado por luta.
+  function avaliar(jogo, resultado) {
+    const total = jogo.acertos + jogo.erros
+    const precisao = total ? jogo.acertos / total : 0
+    const estrelas = resultado !== 'vitoria' ? 0 : precisao >= 0.95 ? 3 : precisao >= 0.85 ? 2 : 1
+    const chave = campanha ? `c${jogo.ficha.inimigo}` : `n${jogo.indice}`
+    let recordes = {}
+    try { recordes = JSON.parse(localStorage.getItem(CHAVE_RECORDES)) || {} } catch { /* sem armazenamento */ }
+    const antes = recordes[chave] || { estrelas: 0, precisao: 0 }
+    const novo = estrelas > antes.estrelas || (estrelas === antes.estrelas && precisao > antes.precisao)
+    if (novo) {
+      recordes[chave] = { estrelas, precisao }
+      try { localStorage.setItem(CHAVE_RECORDES, JSON.stringify(recordes)) } catch { /* sem armazenamento */ }
+    }
+    jogo.avaliacao = { estrelas, precisao, recorde: novo ? null : antes, novo: novo && total > 0 }
+  }
+
   function encerrar(jogo, resultado) {
+    if (jogo.rounds > 1 && jogo.relatorio?.length < jogo.round) anotarRound(jogo, resultado === 'vitoria' ? 'jogador' : 'rival')
+    avaliar(jogo, resultado)
     jogo.resultado = resultado
     pararMusica()
     if (resultado === 'vitoria') {
@@ -182,31 +220,53 @@ export default function PistasLab({
     setQuadro(q => q + 1)
   }
 
-  // cartão entre rounds: (K.O. de quem venceu) → ROUND N → 3, 2, 1 → LUTA!
+  // vida do rival por round: ~85% dos golpes da sequência (a ficha ainda escala: encontro, modo fácil)
+  function vidaRivalDoRound(jogo) {
+    const golpes = jogo.notas.filter(n => !n.defesa).length
+    const escala = jogo.ficha.vida / (DUELOS[jogo.ficha.etapa]?.vida || jogo.ficha.vida)
+    return Math.max(DANO_BASE * 3, Math.round(golpes * DANO_BASE * FRACAO_GOLPES_ROUND * escala))
+  }
+
+  // cartão do round: (VS no 1º | K.O. de quem venceu) → ROUND N → 3, 2, 1 → FIGHT!
+  // A música recomeça do zero e toca por baixo do cartão; ela entra no ponto em
+  // que a primeira nota só aparece FOLGA_MUSICA depois do FIGHT!.
   function abrirAnuncio(jogo, round, vencedor) {
     jogo.audio.pause()
-    jogo.anuncio = { inicio: performance.now(), round, vencedor, dur: (vencedor ? ANUNCIO.ko : 0) + ANUNCIO.titulo + 3 * ANUNCIO.conta + ANUNCIO.luta }
-    if (round > 1) {
-      const { ficha } = jogo
-      // notas que sobraram do round que acabou saem sem contar
-      for (const n of jogo.notas) if (!n.resolvida && n.round < round) { n.resolvida = true; n.pulada = true }
-      // a música volta um pouco antes do trecho do round, pras notas caírem
-      const voo = Math.max(...jogo.notas.filter(n => n.round === round).map(n => n.voo), ficha.voo)
-      const alvo = Math.max(jogo.tempo, ficha.primeira + (round - 1) * BATIDAS_ROUND * ficha.batida - voo - 1)
-      jogo.tempo = alvo
-      jogo.tempoAudio = alvo
-      try { jogo.audio.currentTime = alvo * ficha.musica.velocidade } catch { /* áudio sem seek: segue no relógio */ }
-      jogo.seekAlvo = alvo
-      jogo.vida = jogo.vidaRound
-      jogo.inimigo = jogo.inimigoMax
-      jogo.combo = 0
-      jogo.poderAte = 0
-      jogo.poderAtivo = null
-      jogo.aviso = null
+    const { ficha } = jogo
+    const vs = round === 1 && !tutorial
+    const dur = (vs ? ANUNCIO.vs : 0) + (vencedor ? ANUNCIO.ko : 0) + ANUNCIO.titulo + 3 * ANUNCIO.conta + ANUNCIO.luta
+    if (round > 1 || !jogo.notas.length) {
+      jogo.notas = criarNotas(ficha, round)
+      jogo.defesas = jogo.notas.filter(n => n.defesa)
+      jogo.rajadas = jogo.notas.filter(n => n.rajada && n.passo === 0)
+      jogo.fim = ficha.primeira + (ficha.compassosRound ?? ficha.compassos) * 8 * ficha.batida
     }
+    const voo = Math.max(...jogo.notas.map(n => n.voo))
+    const primeiraNoTopo = Math.min(...jogo.notas.map(n => n.hora - n.voo))
+    // segundos de música que cabem embaixo do cartão (o K.O. fica em silêncio)
+    const musicaNoCartao = (dur - (vencedor ? ANUNCIO.ko : 0)) / 1000
+    const inicio = Math.max(0, primeiraNoTopo - FOLGA_MUSICA - musicaNoCartao)
+    const espera = Math.max(0, musicaNoCartao - (primeiraNoTopo - FOLGA_MUSICA - inicio))
+    jogo.anuncio = { inicio: performance.now(), round, vencedor, vs, dur, musicaEm: performance.now() + ((vencedor ? ANUNCIO.ko : 0) / 1000 + espera) * 1000, tocando: false }
+    jogo.tempo = inicio
+    jogo.tempoAudio = inicio
+    jogo.batidaAnterior = -1
+    try { jogo.audio.currentTime = inicio * ficha.musica.velocidade } catch { /* sem seek: segue no relógio */ }
+    jogo.seekAlvo = inicio
+    jogo.vida = jogo.vidaRound ?? jogo.vida
+    jogo.inimigoMax = vidaRivalDoRound(jogo)
+    jogo.inimigo = jogo.inimigoMax
+    jogo.combo = 0
+    jogo.poderAte = 0
+    jogo.poderAtivo = null
+    jogo.aviso = null
+    jogo.ultimoToque = null
+    jogo.inicioRound = { acertos: jogo.acertos, erros: jogo.erros }
+    void voo
   }
 
   function fecharRound(jogo, vencedor) {
+    anotarRound(jogo, vencedor)
     jogo.placar[vencedor]++
     if (jogo.placar[vencedor] >= VITORIAS_ROUND || jogo.round >= jogo.rounds) {
       encerrar(jogo, jogo.placar.jogador > jogo.placar.rival ? 'vitoria' : 'derrota')
@@ -237,23 +297,20 @@ export default function PistasLab({
     const audio = tocarMusica(ficha.musica.url, ficha.musica.velocidade)
     audio.volume *= 0.76
     const inicio = performance.now()
-    const notas = criarNotas(ficha)
+    const notas = criarNotas(ficha, 1)
     const jogo = {
       audio, avancouEm: inicio, tempoAudio: 0, tempo: 0, batidaAnterior: -1, relogioLocal: null,
       notas, defesas: notas.filter(n => n.defesa), ficha, indice, nivelJogador, vida: Math.max(1, Math.min(vidaInicial, vidaMaxima)), inimigo: ficha.vida,
       guia: tutorial ? notas.slice(0, 4) : [], espera: null,
       ataque: null, danoJogador: -Infinity, danoRobo: -Infinity, cenaPoder: null,
-      poderEscolhido: poder, poderAtivo: null, rajadas: notas.filter(n => n.rajada && (n.id - 100) % 3 === 0),
+      poderEscolhido: poder, poderAtivo: null, rajadas: notas.filter(n => n.rajada && n.passo === 0),
       acertos: 0, erros: 0, combo: 0, melhor: 0, resultado: null, aviso: null,
       carga: energiaInicial, comboPoder: 0, hyperNota: null, poderAte: 0, reentradaAte: 0, fim: ficha.fim,
     }
-    jogo.rounds = Math.max(1, Math.ceil(ficha.compassos * 8 / BATIDAS_ROUND))
+    jogo.rounds = tutorial ? 1 : ROUNDS
     jogo.round = 1
     jogo.placar = { jogador: 0, rival: 0 }
     jogo.vidaRound = jogo.vida
-    jogo.inimigoMax = jogo.rounds > 1 ? Math.round(jogo.inimigo * FRACAO_VIDA_ROUND) : jogo.inimigo
-    jogo.inimigo = jogo.inimigoMax
-    for (const n of notas) n.round = Math.min(jogo.rounds, Math.floor(n.batida / BATIDAS_ROUND) + 1)
     abrirAnuncio(jogo, 1, null)
     estado.current = jogo
     setNivel(indice)
@@ -271,14 +328,14 @@ export default function PistasLab({
     setNivel(nivelJogador - 1)
   }
 
-  function afobar(jogo, pista, tempo) {
+  function afobar(jogo, pista, tempo, chave = 'afobado') {
     jogo.erros++
     jogo.combo = 0
     jogo.comboPoder = 0
     const dano = Math.round(jogo.ficha.dano * vidaMaxima / VIDA)
     jogo.vida = Math.max(0, jogo.vida - dano)
     jogo.danoJogador = tempo
-    jogo.aviso = { chave: 'afobado', hora: tempo, pista, fase: 'vermelho', id: `afob-${tempo}`, efeito: 'dano', dano }
+    jogo.aviso = { chave, hora: tempo, pista, fase: 'vermelho', id: `afob-${tempo}`, efeito: 'dano', dano }
     somApanhou()
     somVoz('jogador', 'dor', 0.05)
   }
@@ -293,8 +350,10 @@ export default function PistasLab({
       chave: cedo ? 'cedo' : nota.defesa ? 'apanhou' : 'perdeu_golpe',
       hora: tempo, pista: nota.pista, fase: 'vermelho', id: nota.id,
     }
-    if (nota.defesa) {
-      const base = Math.round((jogo.ficha.dano + (nota.rajada ? 4 : 0)) * vidaMaxima / VIDA)
+    {
+      // todo erro custa vida: defesa perdida = golpe cheio; ataque perdido = contra-ataque mais fraco
+      const golpe = nota.defesa ? jogo.ficha.dano + (nota.rajada ? 4 : 0) : Math.max(1, jogo.ficha.dano * DANO_ATAQUE_PERDIDO)
+      const base = Math.round(golpe * vidaMaxima / VIDA)
       const protegido = jogo.poderAtivo === 'barreira' && tempo < jogo.poderAte
       const dano = protegido ? Math.ceil(base / 2) : base
       if (protegido && !cedo) jogo.aviso.chave = 'barreira_reduziu'
@@ -329,13 +388,14 @@ export default function PistasLab({
       if (estado.current !== partida || partida.resultado) return
       const { audio, cenaPoder, ficha } = partida
       if (partida.anuncio) {
-        if (agora < partida.anuncio.inicio + partida.anuncio.dur) {
+        const an = partida.anuncio
+        if (!an.tocando && agora >= an.musicaEm) { an.tocando = true; retomarRelogio(partida, agora) }
+        if (agora >= an.inicio + an.dur) partida.anuncio = null
+        else if (!an.tocando) {
           setQuadro(q => q + 1)
           raf = requestAnimationFrame(atualizar)
           return
         }
-        partida.anuncio = null
-        retomarRelogio(partida, agora)
       }
       if (cenaPoder) {
         if (agora < cenaPoder.fim) {
@@ -390,8 +450,8 @@ export default function PistasLab({
       if (partida.rounds > 1) {
         if (checarNocaute(partida)) { raf = requestAnimationFrame(atualizar); return }
         // acabou o trecho do round sem nocaute: decide na vida que sobrou
-        const fimRound = ficha.primeira + partida.round * BATIDAS_ROUND * ficha.batida + limiteAtrasado(dimensao.current) + 0.1
-        const restam = partida.notas.some(n => !n.resolvida && n.round === partida.round)
+        const fimRound = partida.fim + limiteAtrasado(dimensao.current) + 0.1
+        const restam = partida.notas.some(n => !n.resolvida)
         if (!restam || partida.tempo >= fimRound) {
           fecharRound(partida, partida.vida / partida.vidaRound >= partida.inimigo / partida.inimigoMax ? 'jogador' : 'rival')
           if (partida.resultado) return
@@ -475,6 +535,16 @@ export default function PistasLab({
     if (tempo < jogo.reentradaAte) return
     // a nota mais antiga dentro da janela (ordem de chegada, não de lista: rajada e nota comum dividem a pista)
     const nota = jogo.notas.filter(n => !n.resolvida && n.pista === pista && notaNoTempo(n.hora - tempo, limiteAdiantado(n.voo, dimensao.current), limiteAtrasado(dimensao.current))).sort((x, y) => x.hora - y.hora)[0]
+    // duas teclas juntas só valem em acorde (notas que chegam juntas); fora disso é punição
+    const ultimo = jogo.ultimoToque
+    jogo.ultimoToque = { pista, tempo, acorde: nota?.acorde }
+    if (ultimo && ultimo.pista !== pista && Math.abs(tempo - ultimo.tempo) < JANELA_JUNTAS && !ultimo.punido
+      && !(nota?.acorde && nota.acorde === ultimo.acorde) && !jogo.guia.some(n => !n.resolvida)) {
+      jogo.ultimoToque.punido = true
+      afobar(jogo, pista, tempo, 'juntas')
+      if (!checarNocaute(jogo)) setQuadro(q => q + 1)
+      return
+    }
     if (!nota) {
       if (jogo.guia.some(n => !n.resolvida)) return
       // martelar: toque solto não pune, mas 3+ toques vazios em 0,6 s é afobado
@@ -633,8 +703,7 @@ export default function PistasLab({
     <main className="lp-page" ref={raiz} data-gamepad={gamepad || undefined} style={{ '--lp-arena': `url("${ARENAS[duelo.inimigo]}")` }}>
       {!partida ? (
         <section className="lp-menu">
-          <img className="lp-menu__icone" src={luta} alt="" />
-          <p>{texto('instrucoes')}</p>
+          <img className="lp-menu__logo" src={logoDoJogo(locale)} alt={t('games.ldi.titulo')} />
           <div className="lp-legenda">{Object.entries(ICONES).map(([tipo, icone]) => <span key={tipo}><img src={icone} alt="" />{texto(tipo)}</span>)}</div>
           <div className="lp-selecao lp-etapa" data-velocidade={duelo.velocidade}>
             <Oponente id={duelo.inimigo} />
@@ -645,6 +714,27 @@ export default function PistasLab({
             </div>
           </div>
           <button type="button" className="lp-primario" onClick={() => iniciar()}>{texto('lutar')}</button>
+          {!campanha && (
+            <nav className="lp-lista" aria-label={texto('batalhas')}>
+              <p className="lp-lista__titulo">{texto('batalhas')}</p>
+              <ol>
+                {DUELOS.map((d, i) => {
+                  const livre = i < nivelJogador || (import.meta.env.DEV && window.__lpLivre)
+                  const rec = recordes[`n${i}`]
+                  return (
+                    <li key={i}>
+                      <button type="button" className="lp-lista__item" disabled={!livre} aria-current={i === nivel || undefined} onClick={() => setNivel(i)}>
+                        <span className="lp-lista__num">{i + 1}</span>
+                        <span className="lp-lista__nome">{livre ? t(`games.ldi.batalha.inimigos.${d.inimigo}.nome`) : texto('bloqueada')}</span>
+                        <span className="lp-lista__estrelas">{[1, 2, 3].map(k => <img key={k} src={k <= (rec?.estrelas || 0) ? medalhaAcesa : medalhaApagada} alt="" />)}</span>
+                        <small>{rec ? `${Math.round(rec.precisao * 100)}%` : ''}</small>
+                      </button>
+                    </li>
+                  )
+                })}
+              </ol>
+            </nav>
+          )}
           <div className="lp-rodape">
             {campanha && <button type="button" className="lp-secundario" onClick={sair}>{t('games.ldi.batalha.sair')}</button>}
             {botaoSom}
@@ -654,7 +744,7 @@ export default function PistasLab({
         <>
           <div className="lp-placar lp-placar--luta">
             <div className="lp-lado">
-              <span className="lp-retrato lp-retrato--jogador" aria-hidden="true"><span style={{ backgroundImage: `url("${retratoJogador}")` }} /></span>
+              <span key={`j${partida.danoJogador}`} className="lp-retrato lp-retrato--jogador" data-dano={partida.tempo - partida.danoJogador < 0.4 || undefined} aria-hidden="true"><span style={{ backgroundImage: `url("${retratoJogador}")` }} /></span>
               <div className="lp-lado__info">
                 <span className="lp-nome">{texto('voce')}</span>
                 <Barra texto={texto('voce')} vida={partida.vida} total={vidaMaxima} />
@@ -664,11 +754,11 @@ export default function PistasLab({
             {partida.rounds > 1 && <span className="lp-round-atual"><small>{texto('round')}</small><b>{partida.round}</b></span>}
             <div className="lp-lado lp-lado--rival">
               <div className="lp-lado__info">
-                <span className="lp-nome">{adversario}</span>
+                <span className="lp-nome" data-longo={String(adversario).length > 10 || undefined}>{adversario}</span>
                 <Barra texto={adversario} vida={partida.inimigo} total={partida.inimigoMax} inimigo />
                 {partida.rounds > 1 && <Medalhas ganhos={partida.placar.rival} precisa={VITORIAS_ROUND} />}
               </div>
-              <span className="lp-retrato lp-retrato--rival" aria-hidden="true"><span><Oponente id={duelo.inimigo} /></span></span>
+              <span key={`r${partida.danoRobo}`} className="lp-retrato lp-retrato--rival" data-dano={(partida.tempo >= partida.danoRobo && partida.tempo - partida.danoRobo < 0.4) || undefined} aria-hidden="true"><span><Oponente id={duelo.inimigo} /></span></span>
             </div>
           </div>
           <div className="lp-rajada" data-rajada={rajadaAtiva} hidden={!duelo.rajadas.length}
@@ -736,7 +826,7 @@ export default function PistasLab({
                         <Faiscas key={aviso.id} tipo={aviso.efeito} y={aviso.y} icone={ICONES[aviso.tipo]} arte={aviso.fase === 'vermelho' ? null : aviso.tipo === 'defesa' ? vfxDefesa : aviso.fase === 'verde' ? vfxPerfeito : vfxAcerto} />
                       )}
                       {notas.map(n => (
-                        <span key={n.id} className={`lp-nota lp-nota--${n.tipo}${n.rajada ? ' lp-nota--rajada' : ''}${poderAtivo && n.hora < partida.poderAte ? ' lp-nota--poder' : ''}${notaNoTempo(n.hora - partida.tempo, limiteAdiantado(n.voo, dimensao.current), limiteAtrasado(dimensao.current)) ? ' lp-nota--valida' : ''}`}
+                        <span key={n.id} className={`lp-nota lp-nota--${n.tipo}${n.acorde ? ' lp-nota--acorde' : ''}${n.rajada ? ' lp-nota--rajada' : ''}${poderAtivo && n.hora < partida.poderAte ? ' lp-nota--poder' : ''}${notaNoTempo(n.hora - partida.tempo, limiteAdiantado(n.voo, dimensao.current), limiteAtrasado(dimensao.current)) ? ' lp-nota--valida' : ''}`}
                           style={{ '--lp-y': `${posicaoDaNota(n.hora - partida.tempo, n.voo)}%` }}>
                           <img src={ICONES[n.tipo]} alt="" />
                         </span>
@@ -769,12 +859,45 @@ export default function PistasLab({
                 </div>
               </section>
             )}
-            {partida.anuncio && !resultado && <Anuncio anuncio={partida.anuncio} rounds={partida.rounds} texto={texto} />}
+            {partida.anuncio && !resultado && <Anuncio anuncio={partida.anuncio} rounds={partida.rounds} texto={texto} apresentacao={(
+              <div className="lp-vs">
+                <div className="lp-vs__lado lp-vs__lado--jogador">
+                  <span className="lp-retrato lp-retrato--jogador"><span style={{ backgroundImage: `url("${retratoJogador}")` }} /></span>
+                  <b className="lp-nome">{texto('voce')}</b>
+                </div>
+                <img className="lp-vs__selo" src={seloVs} alt="VS" />
+                <div className="lp-vs__lado lp-vs__lado--rival">
+                  <span className="lp-retrato lp-retrato--rival"><span><Oponente id={duelo.inimigo} /></span></span>
+                  <b className="lp-nome" data-longo={String(adversario).length > 10 || undefined}>{adversario}</b>
+                </div>
+              </div>
+            )} />}
             {resultado && (
               <section className="lp-resultado" aria-live="polite">
                 <div className="lp-resultado__cartao" data-resultado={resultado}>
                   <img className="lp-resultado__titulo" src={{ vitoria: fimVitoria, derrota: fimDerrota, tempo: fimTempo }[resultado] || fimTempo} alt={texto(resultado)} />
+                  {partida.avaliacao && (
+                    <div className="lp-estrelas" aria-label={`${partida.avaliacao.estrelas}/3`}>
+                      {[1, 2, 3].map(i => <img key={i} src={i <= partida.avaliacao.estrelas ? medalhaAcesa : medalhaApagada} alt="" style={{ animationDelay: `${0.3 + i * 0.25}s` }} />)}
+                      <p>{texto('precisao')} {Math.round(partida.avaliacao.precisao * 100)}%{partida.avaliacao.novo ? ` · ${texto('novo_recorde')}` : partida.avaliacao.recorde ? ` · ${texto('recorde')} ${Math.round(partida.avaliacao.recorde.precisao * 100)}%` : ''}</p>
+                    </div>
+                  )}
                   {partida.rounds > 1 && <p className="lp-resultado__rounds">{texto('round')}s {partida.placar.jogador} × {partida.placar.rival}</p>}
+                  {partida.relatorio?.length > 0 && (
+                    <table className="lp-relatorio">
+                      <tbody>
+                        {partida.relatorio.map(r => (
+                          <tr key={r.round} data-vencedor={r.vencedor}>
+                            <th>R{r.round}</th>
+                            <td>{r.vencedor === 'jogador' ? texto('round_ganho') : texto('round_perdido')}</td>
+                            <td>{r.acertos}/{r.notas}</td>
+                            <td>{r.erros} {texto('erros').toLowerCase()}</td>
+                            <td>{r.vida}% HP</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  )}
                   <dl className="lp-resultado__numeros">
                     <div><dt>{texto('acertos')}</dt><dd>{partida.acertos}</dd></div>
                     <div><dt>{texto('erros')}</dt><dd>{partida.erros}</dd></div>

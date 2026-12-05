@@ -14,7 +14,7 @@ import '../styles/opcoes.css'
 // poções e o ponto de recuperação), tempo do quadro, sair e, só no servidor de
 // desenvolvimento, a vitória automática.
 // O pé da página fica livre: nada cobre a leitura.
-export default function MenuPausa({ t, bolso, onBolso, tempo, onTempo, auto, onAuto, onDiario, onOpcoes, onSair, onFechar, onVoltarEscolha }) {
+export default function MenuPausa({ t, bolso, onBolso, tempo, onTempo, auto, onAuto, onDiario, onOpcoes, onBatalhas, onSair, onFechar, onVoltarEscolha }) {
   const { pv, grana, pocoes } = bolso || {}
   const cheio = pv >= PV_MAX
   // seletor nasce no Continuar; Esc/B fecha. Só ao ABRIR (onFechar muda a
@@ -52,6 +52,7 @@ export default function MenuPausa({ t, bolso, onBolso, tempo, onTempo, auto, onA
           <button type="button" className="lk-botao lk-botao--papel" onClick={onTempo}>{t('games.ldi.jogo.tempo_quadro', { s: tempo })}</button>
           {onAuto && <button type="button" className={`lk-botao lk-botao--papel${auto ? ' is-on' : ''}`} onClick={onAuto} aria-pressed={auto}><img src={icoLuta} alt="" />{t(auto ? 'games.ldi.pausa.auto_on' : 'games.ldi.pausa.auto_off')}</button>}
         </div>
+        {onBatalhas && <button type="button" className="lk-botao lk-botao--papel" onClick={onBatalhas}>{t('games.ldi.pistas.batalhas')}</button>}
         {onOpcoes && <button type="button" className="lk-botao lk-botao--papel" onClick={onOpcoes}><img src={icoOpcoes} alt="" />{t('games.ldi.opcoes.titulo')}</button>}
         <button type="button" className="lk-botao lk-botao--papel" data-qa="sair" onClick={onSair}><img src={icoSair} alt="" />{t('games.ldi.jogo.sair')}</button>
       </motion.div>

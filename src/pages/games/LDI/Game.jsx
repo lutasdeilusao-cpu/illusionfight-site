@@ -376,7 +376,7 @@ export default function Game() {
         {menu && (
           <MenuPausa key="menu" t={t} bolso={save.veia ? bolsoDe(save) : null} onBolso={m => mudarBolso({ ...bolsoDe(save), ...m })}
             tempo={tempoQuadro} onTempo={trocarTempo} auto={autoVitoria} onAuto={VITORIA_AUTO_DISPONIVEL ? trocarAuto : null}
-            onVoltarEscolha={ultimaEscolha && onVoltarEscolha} onDiario={() => { setMenu(false); setDiario(true) }} onOpcoes={() => { setMenu(false); setOpcoes(true) }} onSair={() => navigate('/games/ldi')} onFechar={() => setMenu(false)} />
+            onVoltarEscolha={ultimaEscolha && onVoltarEscolha} onDiario={() => { setMenu(false); setDiario(true) }} onOpcoes={() => { setMenu(false); setOpcoes(true) }} onBatalhas={() => navigate('/games/ldi/luta/pistas')} onSair={() => navigate('/games/ldi')} onFechar={() => setMenu(false)} />
         )}
         {opcoes && <Opcoes key="opcoes" t={t} onFechar={() => setOpcoes(false)} />}
         {/* A história da página acabou: a escolha sobe pro centro da tela, por cima do quadrinho. */}
