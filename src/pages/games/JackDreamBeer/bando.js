@@ -9,16 +9,16 @@
 // consulta, validação e alternância de equipamento. Peças ocupadas ficam com o dono atual.
 // efeitosDoClima(estado, id?), atributosMembro(estado, id): ficha para a UI e para a travessia.
 // Em combate.js: criarBatalhaDeBando(estado, rota, { nivel, anterior }?), passoCombate(batalha,
-// { cerveja, comando }?), resumirCombate(batalha), filaDeTurnos(batalha) e
-// podeComandarCombate(batalha, { tipo, id? }, cerveja). A ficha da luta vem de batalha.combatentes.
+// { estoque, curaAuto, comando }?), resumirCombate(batalha), filaDeTurnos(batalha) e
+// podeComandarCombate(batalha, { tipo, id, item? }, estoque). A ficha vem de batalha.combatentes.
 // ultimo.golpes registra atacante, alvo e dano de cada acerto. Derrotado encerra o encontro.
-// Gole é { id, cura } e participantes lista os membros que executaram o combo.
+// Cura indica membro, item e pontos recuperados. Participantes lista quem executou o combo.
 // Em engine.js: migrarEstadoJack(estado, schemaVersion), recrutarPorMarco(estado, rota?),
 // simular(estado, rota, nivel?), perigo(estado, rota, nivel?) e reduzir(estado, acao).
-// simular recebe o saldo após a entrada; perigo desconta a entrada para montar a previsão do bilhete.
+// A simulação e a previsão do bilhete seguem o estoque e a opção de cura automática.
 // Ações: formacao com party (ou id = lista); ordem com delta e motivo (ou id = motivo,
 // extra = delta); equipar/melhorar com id = item e membro opcional (ou extra = membro);
-// gole/especial com id opcional do membro. O hook agir(tipo, id, extra) aceita esses atalhos.
+// Cura e especial recebem o id do membro. A cura também recebe o item em extra.
 
 import { ESPACOS, ITENS, MEMBROS } from './world.js'
 import { clima, eNoite } from './tempo.js'
@@ -193,7 +193,6 @@ export function atributosMembro(estado, id) {
     vida, ataque, defesa, velocidade: base.velocidade, sorte: (base.sorte ?? 0) + (bonus.sorte ?? 0),
     critico: bonus.critico ?? 0,
     cargaMax: ativo('isqueiro') ? 3 : base.cargaMax,
-    cura: (ativo('patua') ? 15 : 10) + 2 * m('acessorio') + poder('acessorio'),
     emboscada: fx.emboscada, frio: fx.frio,
   }
 }

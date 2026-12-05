@@ -68,8 +68,16 @@ export const ITENS = {
 // poder = degrau do item (1 começo … 5 fim): soma atributo e multiplica o ganho da melhoria
 for (const item of Object.values(ITENS)) item.equipamento = !!item.espaco
 
+export const LOJA_CURA = 'ultimoGole'
+export const ITENS_CURA = {
+  cafe: { preco: 3, nivelMin: 1, limite: 10, cura: .25 },
+  caldo: { preco: 9, nivelMin: 10, limite: 6, cura: .5 },
+  ressaca: { preco: 24, nivelMin: 25, limite: 3, cura: 1, reanima: .5 },
+}
+
 export const LOJAS = {
   paje: ['fermentador', 'mochila', 'patua', 'socoIngles'],
+  [LOJA_CURA]: Object.keys(ITENS_CURA),
   penhores: ['engradado', 'capa', 'fedora', 'guardaChuva', 'dadosViciados', 'malaFalsa'],
   barbearia: ['navalhaAlfaiate', 'jaquetaCouro', 'luvasVermelhas', 'garrafaBriga', 'manoplaCorrente', 'cassetete'],
   delegacia: ['quepe', 'distintivo', 'katana', 'baralhoMarcado', 'jaquetaDiabo', 'capaPolicia'],

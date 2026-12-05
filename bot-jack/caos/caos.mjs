@@ -6,10 +6,10 @@ import { criarRegistro, criarSorteio } from './registro.mjs'
 import { criarNavegador, seletorJogo, trocarDocumento } from './navegador.mjs'
 import { acionar, ATALHOS, cliqueVazio, PAD, pontoDoAlvo, rolar, teclaOuControle } from './entradas.mjs'
 import { criarCampanha, t } from './campanha.mjs'
-import { abaNoFundo, alterarTela, deslocarRelogio, redeLenta } from './perturbacoes.mjs'
+import { abaNoFundo, alterarTela, celularLento, deslocarRelogio, redeLenta } from './perturbacoes.mjs'
 import {
   alvoTransacao, efeito, observar, resumir, testarEsc, testarTab,
-  verificarEstado, verificarSave, verificarSpam, verificarVisual, vigiarProgresso,
+  verificarEstado, verificarLuta, verificarSave, verificarSpam, verificarVisual, vigiarProgresso,
 } from './oraculos.mjs'
 
 const CONTROLE = ['D-baixo', 'D-direita', 'A', 'B', 'Start']
@@ -114,7 +114,10 @@ async function executar(config) {
         return ok
       }
     }
-    const inerte = opcoes.testar === false || ['hover', 'longo'].includes(opcoes.gesto) ||
+    // Duplo toque em algo que abre e fecha (summary, aria-expanded, aria-pressed) volta ao estado inicial de propósito
+    const alterna = opcoes.gesto === 'duplo' && await primeira.evaluate(el =>
+      el.matches('summary, [aria-expanded], [aria-pressed]')).catch(() => false)
+    const inerte = alterna || opcoes.testar === false || ['hover', 'longo'].includes(opcoes.gesto) ||
       await primeira.evaluate(el => el.getAttribute('aria-pressed') === 'true' && !el.closest('.jdb-ticket'))
     const antes = inerte ? null : await efeito(tab)
     const ok = await executarClique()
@@ -415,6 +418,24 @@ async function executar(config) {
       acao('Rede lenta via CDP · 950ms e 45/20 kB/s')
       return redeLenta(aba, async () => { await agir(); await espera(6500) })
     }
+    if (tipo === 'celular-lento') {
+      acao('Celular fraco · CPU 6x mais lenta + rede 3G')
+      return celularLento(aba, async () => { await agir(); await espera(6500); await verificarLuta(aba, bug) })
+    }
+    if (tipo === 'idioma') {
+      // Jogador troca o idioma do site no meio do jogo: nada pode quebrar nem ficar sem tradução
+      const lingua = sorteio.escolher(['en', 'es', 'pt'])
+      acao(`Trocar idioma para ${lingua} no meio do jogo`)
+      const antes = salvo()
+      await aba.page.evaluate(l => { localStorage.setItem('ldi-locale', l); localStorage.setItem('locale', l) }, lingua)
+      await aba.page.goto(aba.page.url().replace(/\/(pt|en|es)\//, `/${lingua}/`)).catch(() => {})
+      await espera(3500)
+      const cru = await aba.page.evaluate(() => [...document.querySelectorAll('.jdb-preview *')]
+        .map(el => el.childNodes.length === 1 && el.firstChild.nodeType === 3 ? el.textContent.trim() : '')
+        .filter(t => /^[a-z]+[A-Z][A-Za-z]+$/.test(t)).slice(0, 8)).catch(() => [])
+      for (const chave of cru) await bug('texto-sem-traducao', 'média', `Chave de texto crua na tela em ${lingua} · ${chave}`)
+      return compararRetomada(antes, aba.estado)
+    }
     if (tipo === 'falhas-supabase') {
       acao('Supabase · abortar aleatoriamente 40% das chamadas REST')
       const restaurar = await navegador.interromperSupabase(aba, criarSorteio(`${config.semente}:rede:${rodada}`))
@@ -464,6 +485,7 @@ async function executar(config) {
       return alterarTela(aba, ajuste, async () => {
         await espera(250)
         await verificarVisual(aba, bug)
+        await verificarLuta(aba, bug)
       })
     }
     if (tipo === 'acessibilidade') {
@@ -552,6 +574,7 @@ async function executar(config) {
         if (aba.falha || aba.page.isClosed()) throw new Error('A aba foi encerrada durante a ação')
         if (!await aba.page.locator(seletorJogo).isVisible()) {
           await verificarVisual(aba, bug)
+          await verificarLuta(aba, bug)
           acao('Retornar ao jogo após sair da rota')
           await navegador.navegar(aba)
         }
@@ -564,6 +587,7 @@ async function executar(config) {
         progresso(estado, bug)
         if (aba.tela) visitas.set(t(aba.tela), (visitas.get(t(aba.tela)) ?? 0) + 1)
         await verificarVisual(aba, bug)
+        await verificarLuta(aba, bug)
         if (!aba.ultimoPrint || rodada % 5 === 0) {
           aba.ultimoPrint = await aba.page.screenshot({ timeout: 1000 }).catch(() => aba.ultimoPrint)
         }

@@ -52,7 +52,7 @@ export const sfx = {
   soco() { ruido(.09, .9, 2400); tom('square', 180, 60, .09, .5) },
   ferido() { tom('square', 320, 90, .16, .55); ruido(.12, .5, 900) },
   especial() { tom('sawtooth', 120, 900, .18, .5); tom('square', 900, 200, .3, .4, .16); ruido(.35, .8, 3200, .16) },
-  gole() { [0, .07, .14].forEach((d, i) => tom('triangle', 500 + i * 140, 700 + i * 140, .07, .5, d)) },
+  cura() { [0, .07, .14].forEach((d, i) => tom('triangle', 500 + i * 140, 700 + i * 140, .07, .5, d)) },
   queda() { tom('square', 300, 40, .4, .5); ruido(.3, .4, 600, .05) },
   espolio() { tom('square', 880, 880, .06, .35); tom('square', 1320, 1320, .1, .35, .06) },
   vitoria() { [523, 659, 784, 1047].forEach((f, i) => tom('square', f, f, .14, .4, i * .11)) },

@@ -10,9 +10,10 @@ import {
   bloqueioDestino, bloqueioLocal, bloqueioRota, clima, destinoLiberado, eNoite, interacaoLocal, limiteAuto, PRIMEIRA_CERVEJA,
   obstaculoParaIniciar, perigo, proximoHorario, rotaLiberada, tarefaAtual, treinoAtual, VELOCIDADES,
 } from './engine'
-import { CIDADES, ESPOLIO_DO_RIVAL, IDS_CIDADES, LOCAL_DA_TAREFA, LOJAS, LOCAIS_DAS_ROTAS, ROTAS, SERVICOS } from './world'
+import { CIDADES, ESPOLIO_DO_RIVAL, IDS_CIDADES, LOCAL_DA_TAREFA, LOJAS, LOJA_CURA, LOCAIS_DAS_ROTAS, ROTAS, SERVICOS } from './world'
 import { linguagem, textoBloqueio } from './text'
 import { Batalha, ResultadoBatalha, TipoExpedicao } from './Batalha'
+import { AlternarCura } from './Cura'
 import Bolsa from './Bolsa'
 import Loja from './Loja'
 import Diario from './Diario'
@@ -116,7 +117,7 @@ export default function JackPreview() {
   const localDoCartao = CIDADES[cidade].locais.includes(localTocado) ? localTocado : local
   const travaDoLocal = bloqueioLocal(estado, localDoCartao)
   const rotasDoCartao = LOCAIS_DAS_ROTAS[localDoCartao] ?? []
-  const travaDasRotas = rotasDoCartao.length && rotasDoCartao.every(id => !rotaLiberada(estado, id))
+  const travaDasRotas = localDoCartao !== LOJA_CURA && rotasDoCartao.length && rotasDoCartao.every(id => !rotaLiberada(estado, id))
     ? bloqueioRota(estado, rotasDoCartao[0]) : null
   const motivoLocal = textoBloqueio(travaDoLocal ?? travaDasRotas, t)
   const noite = eNoite(segundos)
@@ -509,7 +510,9 @@ export default function JackPreview() {
         {tela === 'bolsa' && <Bolsa estado={estado} t={t} descricao={descricao} agir={agir} />}
 
         {tela === 'batalha' && estado.batalha && (
-          <Batalha batalha={estado.batalha} membros={estado.bando.membros} velocidade={velocidade} cerveja={saldo.cerveja} t={t} agir={agir} />
+          <Batalha batalha={estado.batalha} membros={estado.bando.membros} velocidade={velocidade}
+            estoque={estado.estoqueCura} curaAuto={estado.curaAuto} nivelBando={nivelDoBando(estado)}
+            tutorialCuraVisto={estado.flags.tutorialCura} t={t} agir={agir} />
         )}
 
         {tela === 'resultado' && estado.resultado && <ResultadoBatalha resultado={estado.resultado} t={t} agir={agir} />}
@@ -538,6 +541,7 @@ export default function JackPreview() {
                 </button>
               )}
               {pip.suportado && <button type="button" className="jdb-janela-mini" aria-pressed={!!pip.janela} onClick={pip.alternar}>{t('janelaMini')}</button>}
+              <AlternarCura ativa={estado.curaAuto} t={t} agir={agir} />
               <button type="button" onClick={() => setOpcoes(true)}>{t('opcoes')}</button>
               <button type="button" onClick={sair}>{t('titulo')}</button>
               {acelerada && <button type="button" onClick={() => { if (window.confirm(t('confirmar'))) abrir(slot, true) }}>{t('reiniciar')}</button>}

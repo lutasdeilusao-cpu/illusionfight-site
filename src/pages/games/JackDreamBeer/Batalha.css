@@ -153,13 +153,17 @@
   gap: .35rem;
 }
 
-.jdb-luta-ficha {
+.jdb-preview button.jdb-luta-ficha {
   display: grid;
   gap: .24rem;
   min-width: 0;
+  min-height: 44px;
   padding: .3rem .4rem;
   border: 1px solid var(--if-edge);
-  background: #081119ec;
+  border-image: none;
+  background: var(--noite);
+  color: var(--if-ink);
+  text-shadow: none;
   box-shadow: inset 0 2px var(--jdb-assinatura);
   overflow-wrap: anywhere;
   font-size: .8em;
@@ -180,21 +184,48 @@
 .jdb-luta-condicao { justify-content: space-between; }
 .jdb-luta-vida { font-variant-numeric: tabular-nums; }
 
-.jdb-luta-membro[data-selecionado="true"] { border-color: var(--jdb-assinatura); }
+.jdb-preview button.jdb-luta-membro:is(:focus-visible, :hover, :active, [aria-pressed="true"]) {
+  border-color: var(--jdb-assinatura);
+  border-image: none;
+  background: var(--noite);
+  color: var(--if-ink);
+  text-shadow: none;
+}
 .jdb-luta-membro[data-ko="true"] { --jdb-assinatura: var(--segundo); opacity: .72; }
 
-.jdb-luta-alvo {
-  min-width: 0;
-  max-width: 55%;
-  min-height: 44px;
-  padding: .2rem .4rem;
-  color-scheme: dark;
-  border: 1px solid var(--if-edge);
-  background: var(--noite);
-  color: inherit;
-  font: inherit;
-  font-size: .85em;
+.jdb-luta-acoes-membro {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .3rem;
+  margin-block: .35rem;
 }
+
+.jdb-preview button.jdb-luta-acao-membro {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  min-width: 0;
+  min-height: 44px;
+  padding: .25rem .35rem;
+  border: 1px solid var(--if-edge);
+  border-image: none;
+  background: var(--noite);
+  text-align: start;
+  font-size: .8em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.jdb-preview button.jdb-luta-acao-membro:enabled:is(:focus-visible, :hover, :active) {
+  border-color: var(--if-cyan);
+  border-image: none;
+  background: var(--noite);
+}
+
+.jdb-preview button.jdb-luta-acao-membro:disabled { border-image: none; }
+.jdb-luta-acao-membro > img { width: 1.9rem; height: 1.9rem; object-fit: contain; }
+.jdb-luta-acao-membro small { display: block; margin-top: .12rem; color: var(--segundo); }
+.jdb-luta-rodape > .jdb-preview-acoes { margin-top: .35rem; }
 
 .jdb-luta-cargas { display: flex; gap: 2px; }
 .jdb-luta-cargas i { flex: 1; height: 4px; background: #2e3547; }
@@ -498,8 +529,6 @@ button.jdb-luta-recuar { min-height: 44px; font-size: .8em; }
 @media (prefers-reduced-motion: reduce) { .jdb-luta-palco, .jdb-fx-impacto, .jdb-fx-espolio { animation: none; } .jdb-fx-flash { display: none; } }
 .jdb-luta-dano:is([data-efeito="impacto"], [data-efeito="especial"], [data-efeito="bando"]) { text-shadow: 0 2px 0 #000, 0 0 8px #ff4fd8; }
 .jdb-luta-dano[data-efeito="ferida"] { color: #ff5a6e; text-shadow: 0 2px 0 #000; }
-
-.jdb-travessia .jdb-medalha-g small { color: var(--if-cyan); }
 
 /* Tela de batalha centralizada na vertical (safe center: nunca corta em tela baixa) */
 .jdb-preview[data-tela="batalha"] { align-content: safe center; }

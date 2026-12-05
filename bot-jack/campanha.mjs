@@ -32,7 +32,9 @@ export default async (p, foto) => {
   const doca = nome => clicar(p.locator(`.jdb-doca button[aria-label="${t(nome)}"]`), 600)
   const fotoMarco = async nome => { await p.screenshot({ path: OUT + nome + '.png' }) }
 
-  // fecha avisos (ausência, resultado de luta)
+  const pularCura = () => clicar(p.locator('[data-jdb-pular-cura]:visible'), 150)
+
+  // Fecha avisos de ausência, resultado de luta e tutorial de cura.
   async function limpar() {
     const e = await est()
     if (e && e.tela !== 'mapa' && e.tela !== 'batalha' && !e.resultado) {
@@ -41,6 +43,7 @@ export default async (p, foto) => {
     }
     if (e?.resultado) { await clicar(p.getByRole('button', { name: /^continuar$/i })); }
     for (let i = 0; i < 3 && await p.locator('.jdb-ausencia').count(); i++) await clicar(p.locator('.jdb-ausencia button').last(), 500)
+    await pularCura()
   }
 
   // ---- começo do zero
@@ -94,6 +97,7 @@ export default async (p, foto) => {
     let fotografou = false
     while (Date.now() - inicio < 120000) {
       const e = await est()
+      if (!e.flags.tutorialCura) await pularCura()
       if (!fotografou && e?.tela === 'batalha' && e.batalha?.inimigos?.some(inimigo => inimigo.vida > 0) &&
           await p.locator('.jdb-percurso-rival[data-caiu="false"]').count()) {
         await fotoMarco(`luta-${rota}`)
@@ -113,8 +117,8 @@ export default async (p, foto) => {
     let e = await est()
     for (const [loja, itens] of Object.entries(W.LOJAS)) for (const id of itens) {
       e = await est()
-      if (e.itens[id] || !E.destinoLiberado(e, bairroDe(loja)) || B.restricaoDeCompra(e, id)) continue
       const it = W.ITENS[id]
+      if (!it || e.itens[id] || !E.destinoLiberado(e, bairroDe(loja)) || B.restricaoDeCompra(e, id)) continue
       if ((e.saldo[it.moeda] ?? 0) < it.preco + 10) continue
       if (!(await irPara(loja))) continue
       await clicar(p.locator(`.jdb-loja-objeto[aria-label="${t(id)}"]`), 300)
@@ -148,6 +152,32 @@ export default async (p, foto) => {
       }
     }
     await doca('mapa')
+  }
+
+  async function prepararCura() {
+    let e = await est()
+    if (!e.curaAuto && await doca('menu')) {
+      if (await clicar(p.getByRole('button', { name: t('curaAuto'), pressed: false }))) nota('ligou cura automática')
+      await doca('mapa')
+      e = await est()
+    }
+    if (!E.localDisponivel(e, W.LOJA_CURA)) return
+    const itens = Object.entries(W.ITENS_CURA).filter(([id, item]) =>
+      e.estoqueCura[id] < Math.ceil(E.limiteEstoqueCura(e, id) / 2) && e.saldo.cerveja >= item.preco + 10)
+    if (!itens.length || !(await irPara(W.LOJA_CURA))) return
+    await pularCura()
+    for (const [id, item] of itens) {
+      if (!(await clicar(p.locator(`.jdb-loja-item-cura[data-cura-item="${id}"]`), 150))) continue
+      const comprar = p.locator(`[data-comprar-cura="${id}"]`)
+      const limite = E.limiteEstoqueCura(await est(), id)
+      let comprados = 0
+      for (let i = 0; i < limite; i++) {
+        const antes = await est()
+        if (antes.estoqueCura[id] >= limite || antes.saldo.cerveja < item.preco + 10 || !(await clicar(comprar, 650))) break
+        comprados++
+      }
+      if (comprados) nota(`reabasteceu ${id} · estoque ${(await est()).estoqueCura[id]}/${limite}`)
+    }
   }
 
   async function ligarAutos() {
@@ -188,10 +218,11 @@ export default async (p, foto) => {
         if (alvo === 'bengala') await clicar(p.locator('.jdb-loja-objeto').filter({ hasText: new RegExp(t('bengala'), 'i') }), 500)
         else await clicar(p.locator('.jdb-acao-grande'), 600)
       }
-    } else if (E.rotaLiberada(e, alvo) && !e.batalha && (!C.CONFRONTOS[alvo] || E.perigo(e, alvo, 1) <= 1)) {
+    } else if (E.rotaLiberada(e, alvo) && !e.batalha && (!C.CONFRONTOS[alvo] || E.perigo(e, alvo, 1) <= 2)) {
       await lutar(alvo, 1)
     }
     await comprarEquiparMelhorar()
+    await prepararCura()
     await ligarAutos()
     // O nível e o XP da party contam como progresso enquanto ela farma.
     const progresso = JSON.stringify([rot, e.nivelDoBando, e.bando.party.map(id => e.bando.membros[id].xp)])
