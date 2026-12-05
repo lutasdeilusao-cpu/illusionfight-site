@@ -124,12 +124,12 @@ function Barra({ texto, vida, total, inimigo }) {
 
 export default function PistasLab({
   ficha, vidaInicial = VIDA, vidaMaxima = VIDA, energiaInicial = 0,
-  onResultado, onSair, podeBarreira = true, tutorial = false,
+  onResultado, onSair, podeBarreira = true, tutorial = false, admin = false,
 }) {
   const campanha = Boolean(ficha)
   const { t, locale } = useLanguage()
   const { setReaderMode } = useReader()
-  const [nivelJogador, setNivelJogador] = useState(() => campanha ? 1 : lerNivel())
+  const [nivelJogador, setNivelJogador] = useState(() => campanha ? 1 : admin ? DUELOS.length : lerNivel())
   const [nivel, setNivel] = useState(nivelJogador - 1)
   const [poder, setPoder] = useState('impulso')
   const [partida, setPartida] = useState(null)
