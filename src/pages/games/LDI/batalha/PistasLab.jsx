@@ -282,6 +282,7 @@ export default function PistasLab({
     jogo.combo = 0
     jogo.poderAte = 0
     jogo.poderAtivo = null
+    if (round > 1) { jogo.guia = []; jogo.espera = null } // tutorial: a explicação nota a nota é só no round 1
     jogo.reentradaAte = 0 // o relógio volta a zero: a trava da volta do poder do round anterior não vale mais
     jogo.hyperNota = null
     jogo.aviso = null
@@ -332,7 +333,7 @@ export default function PistasLab({
       acertos: 0, erros: 0, combo: 0, melhor: 0, resultado: null, aviso: null,
       carga: energiaInicial, comboPoder: 0, hyperNota: null, poderAte: 0, reentradaAte: 0, fim: ficha.fim,
     }
-    jogo.rounds = tutorial ? 1 : ROUNDS
+    jogo.rounds = ROUNDS // o tutorial também é melhor de 3; a explicação nota a nota só no round 1
     jogo.round = 1
     jogo.placar = { jogador: 0, rival: 0 }
     jogo.vidaRound = jogo.vida
