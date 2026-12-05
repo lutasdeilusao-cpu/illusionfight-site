@@ -50,7 +50,25 @@ const FRACAO_GOLPES_ROUND = 0.85
 const ANUNCIO = { vs: 2400, ko: 1500, titulo: 1300, conta: 600, luta: 700 } // ms de cada parte do cartão
 const FOLGA_MUSICA = 0.8 // s entre o FIGHT! e a primeira nota aparecer no topo
 const JANELA_JUNTAS = 0.07 // duas teclas em menos que isso = apertou junto
+// Registro de QA (só no servidor local): manda tecla/nota pro receptor em 127.0.0.1:5199
+const REGISTRO = import.meta.env.DEV ? [] : null
+function registrar(ev) {
+  if (!REGISTRO) return
+  REGISTRO.push({ ms: Math.round(performance.now()), ...ev })
+  if (REGISTRO.length >= 20 || ev.tipo === 'fim') {
+    const lote = REGISTRO.splice(0)
+    fetch('http://127.0.0.1:5199', { method: 'POST', mode: 'no-cors', body: JSON.stringify(lote) }).catch(() => {})
+  }
+}
+const notaCurta = n => n && { id: n.id, pista: n.pista, hora: +n.hora.toFixed(3), rajada: !!n.rajada, defesa: !!n.defesa, acorde: n.acorde }
+const NOTAS_JUNTAS = 0.12 // notas com chegada mais perto que isso contam como acorde
 const DANO_ATAQUE_PERDIDO = 0.6 // ataque perdido: o rival contra-ataca com 60% do golpe dele
+// quanto do round dá pra errar antes de cair (fração das notas), por luta: o dano
+// de cada erro sai disso, nunca de um número fixo (round mais longo = erro mais barato)
+const TOLERANCIA_ERROS = [0.4, 0.35, 0.3, 0.27, 0.25, 0.22, 0.2, 0.18, 0.15]
+const DANO_RAJADA = 0.5 // cada nota da rajada é uma parte do poder: a rajada inteira não pode levar a vida toda
+const DANO_AFOBADO = 0.5 // martelar / duas teclas fora de acorde: aviso que dói, sem tirar meia vida
+const ADIANTADO_SEM_MARTELO = 0.45 // s: toque antes da nota chegar na pista dela
 const MARTELO_TOQUES = 3
 const MARTELO_JANELA = 0.6
 const ICONES = { soco: icoSoco, chute: icoChute, defesa: icoDefesa }
@@ -129,7 +147,7 @@ export default function PistasLab({
   const campanha = Boolean(ficha)
   const { t, locale } = useLanguage()
   const { setReaderMode } = useReader()
-  const [nivelJogador, setNivelJogador] = useState(() => campanha ? 1 : admin ? DUELOS.length : lerNivel())
+  const [nivelJogador, setNivelJogador] = useState(() => campanha ? 1 : admin || (import.meta.env.DEV && location.search.includes('livre')) ? DUELOS.length : lerNivel())
   const [nivel, setNivel] = useState(nivelJogador - 1)
   const [poder, setPoder] = useState('impulso')
   const [partida, setPartida] = useState(null)
@@ -210,6 +228,7 @@ export default function PistasLab({
     if (jogo.rounds > 1 && jogo.relatorio?.length < jogo.round) anotarRound(jogo, resultado === 'vitoria' ? 'jogador' : 'rival')
     avaliar(jogo, resultado)
     jogo.resultado = resultado
+    registrar({ tipo: "fim", resultado, round: jogo.round, acertos: jogo.acertos, erros: jogo.erros })
     pararMusica()
     if (resultado === 'vitoria') {
       somNocaute()
@@ -262,6 +281,8 @@ export default function PistasLab({
     jogo.combo = 0
     jogo.poderAte = 0
     jogo.poderAtivo = null
+    jogo.reentradaAte = 0 // o relógio volta a zero: a trava da volta do poder do round anterior não vale mais
+    jogo.hyperNota = null
     jogo.aviso = null
     jogo.ultimoToque = null
     jogo.inicioRound = { acertos: jogo.acertos, erros: jogo.erros }
@@ -331,11 +352,19 @@ export default function PistasLab({
     setNivel(nivelJogador - 1)
   }
 
+  // dano de um erro "cheio" (defesa perdida), na escala de VIDA
+  function danoErro(jogo) {
+    const base = DUELOS[jogo.ficha.etapa ?? jogo.indice]
+    const tolerancia = TOLERANCIA_ERROS[jogo.ficha.etapa ?? jogo.indice] ?? 0.25
+    const facil = base?.dano ? jogo.ficha.dano / base.dano : 1 // batalha facilitada: metade
+    return VIDA / Math.max(4, jogo.notas.length * tolerancia) * facil
+  }
+
   function afobar(jogo, pista, tempo, chave = 'afobado') {
     jogo.erros++
     jogo.combo = 0
     jogo.comboPoder = 0
-    const dano = Math.round(jogo.ficha.dano * vidaMaxima / VIDA)
+    const dano = Math.round(danoErro(jogo) * DANO_AFOBADO * vidaMaxima / VIDA)
     jogo.vida = Math.max(0, jogo.vida - dano)
     jogo.danoJogador = tempo
     jogo.aviso = { chave, hora: tempo, pista, fase: 'vermelho', id: `afob-${tempo}`, efeito: 'dano', dano }
@@ -344,6 +373,7 @@ export default function PistasLab({
   }
 
   function errar(jogo, nota, tempo, cedo = false) {
+    registrar({ tipo: cedo ? 'cedo' : 'perdida', t: +tempo.toFixed(3), round: jogo.round, nota: notaCurta(nota), vida: jogo.vida })
     nota.resolvida = true
     nota.passou = !cedo
     jogo.erros++
@@ -355,7 +385,8 @@ export default function PistasLab({
     }
     {
       // todo erro custa vida: defesa perdida = golpe cheio; ataque perdido = contra-ataque mais fraco
-      const golpe = nota.defesa ? jogo.ficha.dano + (nota.rajada ? 4 : 0) : Math.max(1, jogo.ficha.dano * DANO_ATAQUE_PERDIDO)
+      const cheio = danoErro(jogo)
+      const golpe = nota.rajada ? cheio * DANO_RAJADA : nota.defesa ? cheio : Math.max(1, cheio * DANO_ATAQUE_PERDIDO)
       const base = Math.round(golpe * vidaMaxima / VIDA)
       const protegido = jogo.poderAtivo === 'barreira' && tempo < jogo.poderAte
       const dano = protegido ? Math.ceil(base / 2) : base
@@ -393,7 +424,11 @@ export default function PistasLab({
       if (partida.anuncio) {
         const an = partida.anuncio
         if (!an.tocando && agora >= an.musicaEm) { an.tocando = true; retomarRelogio(partida, agora) }
-        if (agora >= an.inicio + an.dur) partida.anuncio = null
+        if (agora >= an.inicio + an.dur) {
+          // a música podia estar marcada pra depois do FIGHT! (1ª nota muito cedo): liga agora
+          if (!an.tocando) { an.tocando = true; retomarRelogio(partida, agora) }
+          partida.anuncio = null
+        }
         else if (!an.tocando) {
           setQuadro(q => q + 1)
           raf = requestAnimationFrame(atualizar)
@@ -532,6 +567,20 @@ export default function PistasLab({
 
   function tocar(pista) {
     const jogo = estado.current
+    if (REGISTRO && jogo) {
+      const antes = { a: jogo.acertos, e: jogo.erros, v: jogo.vida }
+      const t0 = jogo.anuncio ? null : tempoAtual(jogo)
+      const perto = t0 == null ? [] : jogo.notas.filter(n => !n.resolvida && Math.abs(n.hora - t0) < 0.6).map(n => ({ ...notaCurta(n), dt: +(n.hora - t0).toFixed(3) }))
+      tocarDeVerdade(pista)
+      const res = jogo.acertos > antes.a ? 'acerto' : jogo.erros > antes.e ? 'erro' : 'ignorado'
+      registrar({ tipo: 'tecla', pista, t: t0 == null ? null : +t0.toFixed(3), round: jogo.round, res, aviso: jogo.aviso?.chave, vida: jogo.vida, estado: jogo.anuncio ? 'anuncio' : jogo.cenaPoder ? 'cenaPoder' : jogo.escolhendo ? 'escolhendo' : jogo.espera ? 'espera' : t0 < jogo.reentradaAte ? 'reentrada' : 'luta', perto })
+      return
+    }
+    tocarDeVerdade(pista)
+  }
+
+  function tocarDeVerdade(pista) {
+    const jogo = estado.current
     if (!jogo || jogo.resultado || jogo.cenaPoder || jogo.escolhendo || jogo.anuncio) return
     const tempo = jogo.espera ? jogo.tempo : tempoAtual(jogo)
     if (jogo.espera && pista !== jogo.espera.pista) return
@@ -540,9 +589,11 @@ export default function PistasLab({
     const nota = jogo.notas.filter(n => !n.resolvida && n.pista === pista && notaNoTempo(n.hora - tempo, limiteAdiantado(n.voo, dimensao.current), limiteAtrasado(dimensao.current))).sort((x, y) => x.hora - y.hora)[0]
     // duas teclas juntas só valem em acorde (notas que chegam juntas); fora disso é punição
     const ultimo = jogo.ultimoToque
-    jogo.ultimoToque = { pista, tempo, acorde: nota?.acorde }
+    jogo.ultimoToque = { pista, tempo, hora: nota?.hora }
+    // vale se as duas teclas acharam nota e elas chegam juntas (acorde marcado ou coincidência)
+    const juntasValem = nota && ultimo?.hora != null && Math.abs(nota.hora - ultimo.hora) < NOTAS_JUNTAS
     if (ultimo && ultimo.pista !== pista && Math.abs(tempo - ultimo.tempo) < JANELA_JUNTAS && !ultimo.punido
-      && !(nota?.acorde && nota.acorde === ultimo.acorde) && !jogo.guia.some(n => !n.resolvida)) {
+      && !juntasValem && !jogo.guia.some(n => !n.resolvida)) {
       jogo.ultimoToque.punido = true
       afobar(jogo, pista, tempo, 'juntas')
       if (!checarNocaute(jogo)) setQuadro(q => q + 1)
@@ -551,8 +602,10 @@ export default function PistasLab({
     if (!nota) {
       if (jogo.guia.some(n => !n.resolvida)) return
       // martelar: toque solto não pune, mas 3+ toques vazios em 0,6 s é afobado
+      // toque adiantado de uma nota que já vem chegando na pista não é martelar
+      const chegando = jogo.notas.some(n => !n.resolvida && n.pista === pista && n.hora > tempo && n.hora - tempo < ADIANTADO_SEM_MARTELO)
       jogo.vazios = (jogo.vazios || []).filter(h => tempo - h < MARTELO_JANELA)
-      jogo.vazios.push(tempo)
+      if (!chegando) jogo.vazios.push(tempo)
       if (jogo.vazios.length >= MARTELO_TOQUES) {
         jogo.vazios = []
         afobar(jogo, pista, tempo)
@@ -612,6 +665,7 @@ export default function PistasLab({
   useEffect(() => {
     if (!partida) return
     function tecla(e) {
+      registrar({ tipo: 'keydown', key: e.key, repeat: e.repeat, alvo: e.target?.tagName, escolhendo: !!estado.current?.escolhendo, resultado: estado.current?.resultado || null })
       if (e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.target?.matches?.('select')) return
       const tecla = e.key.toUpperCase()
       // Espaço pede o poder (abre a escolha); U solta o Impulso, I a Barreira
