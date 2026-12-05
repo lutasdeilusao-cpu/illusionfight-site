@@ -66,7 +66,9 @@
         "encontro_perdeu": "Escapou por pouco. A história segue.",
         "auto_venceu": "Vitória automática",
         "requer_item": "🔒 Precisa de: {item}",
-        "requer_grana": "🔒 Precisa de $ {n}"
+        "requer_grana": "🔒 Precisa de $ {n}",
+        "deslize_obrigatorio": "Pra história seguir, você precisa vencer esse desafio.",
+        "deslize_voltar": "Voltar à escolha"
       },
       "decisao": {
         "eyebrow": "Decisão",

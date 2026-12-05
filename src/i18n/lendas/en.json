@@ -66,7 +66,9 @@
         "encontro_perdeu": "Barely got away. The story goes on.",
         "auto_venceu": "Automatic win",
         "requer_item": "🔒 Needs: {item}",
-        "requer_grana": "🔒 Needs $ {n}"
+        "requer_grana": "🔒 Needs $ {n}",
+        "deslize_obrigatorio": "For the story to go on, you need to beat this challenge.",
+        "deslize_voltar": "Back to the choice"
       },
       "decisao": {
         "eyebrow": "Decision",
