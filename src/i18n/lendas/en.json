@@ -613,6 +613,9 @@
           "fechar_assim": "Close it anyway",
           "ir_para": "Go to: {lugar}",
           "abrigo": {
+            "esc": {
+              "armario": "Empty. Just a hanger and the smell of someone's coat."
+            },
             "titulo": "The Broken-Into Hideout",
             "intro": "Four rooms. Someone got in tonight. Walk the house: whoever comes in always forgets something.",
             "comodo": {

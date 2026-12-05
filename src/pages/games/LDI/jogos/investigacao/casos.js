@@ -84,18 +84,39 @@ import mu_log from './arte/mural-log.webp'
 import mu_chave from './arte/mural-chave.webp'
 import mu_cracha from './arte/mural-cracha.webp'
 import mu_carretel from './arte/mural-carretel.webp'
+import esc_cubo47_fundo_cama from './arte/cubo47-fundo-cama-aberto.webp'
+import esc_cubo47_fundo_gaveta from './arte/cubo47-fundo-gaveta-aberto.webp'
+import esc_cartorio_fundo_gaveta from './arte/cartorio-fundo-gaveta-aberto.webp'
+import esc_cartorio_fundo_arquivo from './arte/cartorio-fundo-arquivo-aberto.webp'
+import esc_abrigo_sala_almofada from './arte/abrigo-sala-almofada-aberto.webp'
+import esc_abrigo_quarto_cama from './arte/abrigo-quarto-cama-aberto.webp'
+import esc_abrigo_quarto_gaveta from './arte/abrigo-quarto-gaveta-aberto.webp'
+import esc_abrigo_quarto_armario from './arte/abrigo-quarto-armario-aberto.webp'
+import esc_abrigo_deposito_caixote from './arte/abrigo-deposito-caixote-aberto.webp'
+import esc_leste_escritorio_cofre from './arte/leste-escritorio-cofre-aberto.webp'
+import esc_leste_escritorio_arquivo from './arte/leste-escritorio-arquivo-aberto.webp'
+import esc_leste_seguranca_gaveta from './arte/leste-seguranca-gaveta-aberto.webp'
+import esc_leste_corredor_armario from './arte/leste-corredor-armario-aberto.webp'
+import esc_leste_recepcao_balcao from './arte/leste-recepcao-balcao-aberto.webp'
+import esc_deposito_patio_conteiner from './arte/deposito-patio-conteiner-aberto.webp'
+import esc_deposito_galpao_caixote from './arte/deposito-galpao-caixote-aberto.webp'
+import esc_deposito_servidores_rack from './arte/deposito-servidores-rack-aberto.webp'
 
 export const CASOS = {
   cubo47: {
     fundo: fundoCubo47,
     proporcao: 16 / 9,
     objetos: [
-      { id: 'tenis', arte: tenis, x: 35, y: 74, w: 7 },
+      { id: 'tenis', arte: tenis, x: 11.5, y: 70.0, w: 7, dentro: 'cama' },
       { id: 'quadro', arte: quadro, x: 70, y: 28, w: 6, item: 'foto_rasgada' },
       { id: 'caneca', arte: caneca, x: 45, y: 34.5, w: 3.4, semFlag: 'FARO_ATRASADO' }, // chegou atrasado: levaram o café
-      { id: 'cracha', arte: cracha, x: 78.5, y: 18.5, w: 3.6, item: 'cracha_leste' },
+      { id: 'cracha', arte: cracha, x: 51.5, y: 47.5, w: 3.6, item: 'cracha_leste', dentro: 'gaveta' },
       { id: 'calendario', arte: calendario, x: 79, y: 42, w: 5 },
       { id: 'display', arte: display, x: 31, y: 35.5, w: 4.6 },
+    ],
+    esconderijos: [
+      { id: 'gaveta', x: 42, y: 40, w: 16, h: 26, aberto: esc_cubo47_fundo_gaveta, ax: 42, ay: 40, aw: 16 },
+      { id: 'cama', acao: 'levantar', x: 0, y: 40, w: 30, h: 60, aberto: esc_cubo47_fundo_cama, ax: 0, ay: 40, aw: 30 },
     ],
     deducoes: [
       { pistas: ['caneca', 'display'], flag: 'FARO_FUGIU' },
@@ -140,10 +161,14 @@ export const CASOS = {
     objetos: [
       { id: 'pasta', arte: cPasta, x: 40, y: 49, w: 7 },
       { id: 'carimbo', arte: cCarimbo, x: 54, y: 51, w: 5 },
-      { id: 'oculos', arte: cOculos, x: 46, y: 57.5, w: 5 },
+      { id: 'oculos', arte: cOculos, x: 23.5, y: 77.5, w: 5, dentro: 'gaveta' },
       { id: 'digitais', arte: cDigitais, x: 84.5, y: 57, w: 5 },
       { id: 'leitor', arte: cLeitor, x: 24.8, y: 33, w: 3.5 },
-      { id: 'foto_metade', arte: cFoto, x: 88, y: 45, w: 3.6 },
+      { id: 'foto_metade', arte: cFoto, x: 4.2, y: 36.0, w: 3.6, dentro: 'arquivo' },
+    ],
+    esconderijos: [
+      { id: 'arquivo', x: 0, y: 26, w: 12, h: 20, aberto: esc_cartorio_fundo_arquivo, ax: 0, ay: 26, aw: 12 },
+      { id: 'gaveta', x: 19, y: 60, w: 14, h: 35, aberto: esc_cartorio_fundo_gaveta, ax: 19, ay: 60, aw: 14 },
     ],
     deducoes: [
       { pistas: ['digitais', 'leitor'], flag: 'FARO_INVASAO' },
@@ -164,8 +189,11 @@ export const CASOS = {
           { id: 'pegada', arte: ab_pegada, x: 28, y: 76, w: 7 },
           { id: 'alfinete', arte: ab_alfinete, x: 69, y: 26, w: 4 },
           { id: 'pastel', arte: ab_pastel, x: 30.5, y: 45.5, w: 3 },
-          { id: 'rastreador', arte: ab_rastreador, x: 49, y: 64, w: 3.2 },
+          { id: 'rastreador', arte: ab_rastreador, x: 11.4, y: 79.0, w: 3.2, dentro: 'almofada' },
           { id: 'caneca', arte: ab_caneca, x: 58, y: 53, w: 2.8 },
+        ],
+        esconderijos: [
+          { id: 'almofada', acao: 'levantar', x: 0, y: 58, w: 26, h: 42, aberto: esc_abrigo_sala_almofada, ax: 0, ay: 58, aw: 26 },
         ],
         portas: [{ para: 'corredor', x: 93, y: 62, chega: 0 }],
       },
@@ -184,8 +212,13 @@ export const CASOS = {
       quarto: {
         fundo: ab_quarto, proporcao: 2,
         objetos: [
-          { id: 'bilhete', arte: ab_bilhete, x: 46, y: 51, w: 4 },
-          { id: 'cigarro', arte: ab_cigarro, x: 86, y: 49, w: 4.5 },
+          { id: 'bilhete', arte: ab_bilhete, x: 50.0, y: 56.0, w: 4, dentro: 'cama' },
+          { id: 'cigarro', arte: ab_cigarro, x: 70.8, y: 68.0, w: 4.5, dentro: 'gaveta' },
+        ],
+        esconderijos: [
+          { id: 'armario', x: 19, y: 16, w: 17, h: 62, aberto: esc_abrigo_quarto_armario, ax: 19, ay: 16, aw: 17 },
+          { id: 'gaveta', x: 66, y: 52, w: 14, h: 32, aberto: esc_abrigo_quarto_gaveta, ax: 66, ay: 52, aw: 14 },
+          { id: 'cama', acao: 'levantar', x: 35, y: 40, w: 34, h: 32, aberto: esc_abrigo_quarto_cama, ax: 35, ay: 40, aw: 34 },
         ],
         portas: [{ para: 'corredor', x: 7, y: 62, chega: 0.5 }],
       },
@@ -193,8 +226,11 @@ export const CASOS = {
         fundo: ab_deposito, proporcao: 2,
         objetos: [
           { id: 'fechadura', arte: ab_fechadura, x: 92, y: 45, w: 4 },
-          { id: 'chaveiro', arte: ab_chaveiro, x: 47, y: 86, w: 3.5 },
+          { id: 'chaveiro', arte: ab_chaveiro, x: 33.8, y: 56.0, w: 3.5, dentro: 'caixote' },
           { id: 'cabo', arte: ab_cabo, x: 64, y: 62, w: 5 },
+        ],
+        esconderijos: [
+          { id: 'caixote', x: 19, y: 40, w: 33, h: 32, aberto: esc_abrigo_deposito_caixote, ax: 19, ay: 40, aw: 33 },
         ],
         portas: [{ para: 'corredor', x: 9, y: 62, chega: 1 }],
       },
@@ -215,9 +251,12 @@ export const CASOS = {
       recepcao: {
         fundo: le_recepcao, proporcao: 2, inicio: 0.2,
         objetos: [
-          { id: 'ingresso', arte: le_ingresso, x: 40, y: 50, w: 4 },
+          { id: 'ingresso', arte: le_ingresso, x: 66.5, y: 60.0, w: 4, dentro: 'balcao' },
           { id: 'cartao', arte: le_cartao, x: 10, y: 78, w: 4 },
           { id: 'copo', arte: le_copo, x: 63, y: 47, w: 2.4 },
+        ],
+        esconderijos: [
+          { id: 'balcao', x: 30, y: 52, w: 52, h: 32, aberto: esc_leste_recepcao_balcao, ax: 30, ay: 52, aw: 52 },
         ],
         portas: [{ para: 'corredor', x: 90, y: 58, chega: 0 }],
       },
@@ -225,8 +264,11 @@ export const CASOS = {
         fundo: le_corredor, proporcao: 2,
         objetos: [
           { id: 'lente', arte: le_lente, x: 27, y: 82, w: 4 },
-          { id: 'chave_vermelha', arte: le_chave_vermelha, x: 22, y: 48, w: 2.6 },
+          { id: 'chave_vermelha', arte: le_chave_vermelha, x: 22.2, y: 56.0, w: 2.6, dentro: 'armario' },
           { id: 'pendrive', arte: le_pendrive, x: 34, y: 62, w: 3 },
+        ],
+        esconderijos: [
+          { id: 'armario', x: 17, y: 34, w: 13, h: 44, aberto: esc_leste_corredor_armario, ax: 17, ay: 34, aw: 13 },
         ],
         portas: [
           { para: 'recepcao', x: 10, y: 60, chega: 1 },
@@ -237,10 +279,14 @@ export const CASOS = {
       escritorio: {
         fundo: le_escritorio, proporcao: 2,
         objetos: [
-          { id: 'envelope', arte: le_envelope, x: 18.5, y: 32, w: 5 },
+          { id: 'envelope', arte: le_envelope, x: 20.0, y: 33.0, w: 5, dentro: 'cofre' },
           { id: 'caderno', arte: le_caderno, x: 46, y: 57, w: 4 },
-          { id: 'foto_aperto', arte: le_foto_aperto, x: 36, y: 30, w: 3.6 },
+          { id: 'foto_aperto', arte: le_foto_aperto, x: 35.7, y: 54.0, w: 3.6, dentro: 'arquivo' },
           { id: 'caneca_sol', arte: le_caneca_sol, x: 73, y: 58, w: 3 },
+        ],
+        esconderijos: [
+          { id: 'arquivo', x: 33, y: 36, w: 9, h: 36, aberto: esc_leste_escritorio_arquivo, ax: 33, ay: 36, aw: 9 },
+          { id: 'cofre', x: 16, y: 16, w: 13, h: 34, aberto: esc_leste_escritorio_cofre, ax: 16, ay: 16, aw: 13 },
         ],
         portas: [{ para: 'corredor', x: 6, y: 58, chega: 0.5 }],
       },
@@ -248,7 +294,10 @@ export const CASOS = {
         fundo: le_seguranca, proporcao: 2,
         objetos: [
           { id: 'luva', arte: le_luva, x: 52, y: 62, w: 5 },
-          { id: 'pager', arte: le_pager, x: 86, y: 60, w: 3.4 },
+          { id: 'pager', arte: le_pager, x: 86.3, y: 72.0, w: 3.4, dentro: 'gaveta' },
+        ],
+        esconderijos: [
+          { id: 'gaveta', x: 82, y: 56, w: 12, h: 32, aberto: esc_leste_seguranca_gaveta, ax: 82, ay: 56, aw: 12 },
         ],
         portas: [{ para: 'corredor', x: 12, y: 60, chega: 1 }],
       },
@@ -272,7 +321,10 @@ export const CASOS = {
           { id: 'pegada_barro', arte: de_pegada_barro, x: 40, y: 76, w: 6 },
           { id: 'cadeado', arte: de_cadeado, x: 6, y: 44, w: 5 },
           { id: 'botao_sobretudo', arte: de_botao_sobretudo, x: 62, y: 72, w: 2.4 },
-          { id: 'cigarro_pixel', arte: de_cigarro_pixel, x: 24, y: 68, w: 4 },
+          { id: 'cigarro_pixel', arte: de_cigarro_pixel, x: 29.0, y: 42.0, w: 4, dentro: 'conteiner' },
+        ],
+        esconderijos: [
+          { id: 'conteiner', x: 22, y: 26, w: 18, h: 32, aberto: esc_deposito_patio_conteiner, ax: 22, ay: 26, aw: 18 },
         ],
         portas: [{ para: 'galpao', x: 86, y: 58, chega: 0 }],
       },
@@ -282,7 +334,10 @@ export const CASOS = {
           { id: 'etiqueta', arte: de_etiqueta, x: 33, y: 36, w: 3.4 },
           { id: 'pe_de_cabra', arte: de_pe_de_cabra, x: 52, y: 74, w: 5 },
           { id: 'drone', arte: de_drone, x: 70, y: 80, w: 6 },
-          { id: 'prancheta', arte: de_prancheta, x: 22, y: 58, w: 3.4 },
+          { id: 'prancheta', arte: de_prancheta, x: 25.8, y: 65.0, w: 3.4, dentro: 'caixote' },
+        ],
+        esconderijos: [
+          { id: 'caixote', x: 18, y: 52, w: 19, h: 26, aberto: esc_deposito_galpao_caixote, ax: 18, ay: 52, aw: 19 },
         ],
         portas: [
           { para: 'patio', x: 7, y: 58, chega: 1 },
@@ -292,10 +347,13 @@ export const CASOS = {
       servidores: {
         fundo: de_servidores, proporcao: 2172 / 724,
         objetos: [
-          { id: 'lamina', arte: de_lamina, x: 24, y: 46, w: 5 },
+          { id: 'lamina', arte: de_lamina, x: 31.5, y: 54.0, w: 5, dentro: 'rack' },
           { id: 'cubo', arte: de_cubo, x: 58, y: 58, w: 3 },
           { id: 'foto_metade', arte: de_foto_metade, x: 74, y: 62, w: 3 },
           { id: 'botao_emergencia', arte: de_botao_emergencia, x: 87, y: 52, w: 3 },
+        ],
+        esconderijos: [
+          { id: 'rack', x: 26, y: 28, w: 16, h: 52, aberto: esc_deposito_servidores_rack, ax: 26, ay: 28, aw: 16 },
         ],
         portas: [{ para: 'galpao', x: 4, y: 60, chega: 1 }],
       },

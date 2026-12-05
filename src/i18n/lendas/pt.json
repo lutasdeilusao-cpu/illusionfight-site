@@ -613,6 +613,9 @@
           "fechar_assim": "Fechar assim mesmo",
           "ir_para": "Ir para: {lugar}",
           "abrigo": {
+            "esc": {
+              "armario": "Vazio. Só um cabide e o cheiro do sobretudo de alguém."
+            },
             "titulo": "O Abrigo Invadido",
             "intro": "Quatro cômodos. Alguém entrou essa noite. Ande pela casa: quem entra sempre esquece alguma coisa.",
             "comodo": {

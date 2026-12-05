@@ -613,6 +613,9 @@
           "fechar_assim": "Cerrar así",
           "ir_para": "Ir a: {lugar}",
           "abrigo": {
+            "esc": {
+              "armario": "Vacío. Solo una percha y el olor del abrigo de alguien."
+            },
             "titulo": "El Refugio Invadido",
             "intro": "Cuatro cuartos. Alguien entró esta noche. Recorre la casa: quien entra siempre olvida algo.",
             "comodo": {
