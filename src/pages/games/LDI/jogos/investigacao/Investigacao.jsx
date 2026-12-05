@@ -27,7 +27,11 @@ import './investigacao.css'
 
 const chave = (a, b) => [a, b].sort().join('+')
 // sem nada novo por 3 min: oferece dica (no dev, ?dica encurta pra 5 s, pro teste)
-const TRAVADO_MS = import.meta.env.DEV && typeof location !== 'undefined' && location.search.includes('dica') ? 5000 : 3 * 60 * 1000
+const DEV_DICA = import.meta.env.DEV && typeof location !== 'undefined' && location.search.includes('dica')
+const TRAVADO_MS = DEV_DICA ? 5000 : 3 * 60 * 1000
+// recusou: pergunta de novo depois de 5 min; na 3ª pergunta dá pra desligar a
+// dica SÓ daquele cômodo (no resto do jogo ela continua valendo)
+const DE_NOVO_MS = DEV_DICA ? 7000 : 5 * 60 * 1000
 
 export default function Investigacao({ t, caso: casoId, onFim }) {
   // objeto com `semFlag` some quando o save tem essa flag (ex.: perdeu o rastro,
@@ -71,12 +75,22 @@ export default function Investigacao({ t, caso: casoId, onFim }) {
   const [dica, setDica] = useState(null) // { pista } no cômodo | { par: [a, b] } no quadro
   const marcarNovo = () => { novidade.current = Date.now() }
   useEffect(() => { marcarNovo() }, [achados.length, abertos.length, feitas.length, visitados.length])
+  const [recusas, setRecusas] = useState({}) // { <cômodo ou 'quadro'>: n }
+  const [semDica, setSemDica] = useState([]) // cômodos onde a pessoa desligou a dica
+  const lugarDica = fase === 'quadro' ? 'quadro' : onde
   useEffect(() => {
     const tm = setInterval(() => {
-      if (!perguntaDica && !aberto && Date.now() - novidade.current >= TRAVADO_MS) setPerguntaDica(true)
-    }, 5000)
+      if (semDica.includes(lugarDica)) return
+      const espera = recusas[lugarDica] ? DE_NOVO_MS : TRAVADO_MS
+      if (!perguntaDica && !aberto && Date.now() - novidade.current >= espera) setPerguntaDica(true)
+    }, 2000)
     return () => clearInterval(tm)
-  }, [perguntaDica, aberto])
+  }, [perguntaDica, aberto, recusas, semDica, lugarDica])
+  const recusarDica = desligar => {
+    setPerguntaDica(false); marcarNovo()
+    setRecusas(r => ({ ...r, [lugarDica]: (r[lugarDica] || 0) + 1 }))
+    if (desligar) setSemDica(l => [...l, lugarDica])
+  }
   // a pista que falta: primeiro as que fecham dedução ainda não feita
   const faltando = () => {
     const usadas = caso.deducoes.filter((_, i) => !feitas.includes(i)).flatMap(d => d.pistas)
@@ -157,7 +171,7 @@ export default function Investigacao({ t, caso: casoId, onFim }) {
           <p className="ldj__dica">{T('intro')}</p>
           {/* cenário grande: arrasta de um lado pro outro (dedo, mouse, setas) */}
           {caso.comodos && <p className="ldj-invest__comodo">{T(`comodo.${onde}`)}</p>}
-          <Panorama key={`${onde}-${foco}`} proporcao={aqui.proporcao} inicio={chega ?? aqui.inicio ?? 0.5} rotulo={T('titulo')}>
+          <Panorama key={`${onde}-${foco}`} proporcao={aqui.proporcao} inicio={chega ?? aqui.inicio ?? 0.5} alto={aqui.alto} inicioY={aqui.inicioY} rotulo={T('titulo')}>
             <img className="ldj-invest__fundo" src={aqui.fundo} alt="" draggable="false" />
             {(aqui.esconderijos || []).map(e => abertos.includes(e.id)
               ? <img key={e.id} className="ldj-invest__aberto" src={e.aberto} alt="" draggable="false" style={{ left: `${e.ax}%`, top: `${e.ay}%`, width: `${e.aw}%` }} />
@@ -232,7 +246,8 @@ export default function Investigacao({ t, caso: casoId, onFim }) {
               <b>{G('dica_titulo')}</b>
               <p>{G('dica_pergunta')}</p>
               <button type="button" className="lk-botao lk-botao--principal" onClick={darDica}>{G('dica_sim')}</button>
-              <button type="button" className="lk-botao lk-botao--papel" onClick={() => { setPerguntaDica(false); marcarNovo() }}>{G('dica_nao')}</button>
+              <button type="button" className="lk-botao lk-botao--papel" onClick={() => recusarDica(false)}>{G('dica_nao')}</button>
+              {(recusas[lugarDica] || 0) >= 2 && <button type="button" className="ldj-dica__desligar" onClick={() => recusarDica(true)}>{G('dica_desligar')}</button>}
             </div>
           </motion.div>
         )}

@@ -863,7 +863,8 @@
           "dica_aqui": "Dica: tá aqui. Repara no que tá piscando.",
           "dica_quadro": "Dica: liga os dois cartões que estão piscando.",
           "dica_volta": "Dica: ainda falta pista. Volta pro cômodo e procura.",
-          "dica_quadro_ja": "Você já achou tudo. Monta o quadro."
+          "dica_quadro_ja": "Você já achou tudo. Monta o quadro.",
+          "dica_desligar": "Não quero mais dica aqui"
         },
         "tipos": {
           "investigacao": "Investigação",

@@ -23,3 +23,13 @@
 /* Mouse virtual (teclado/controle): a lupa desenhada; o centro da lente é o ponto do clique */
 .ldj-pano__lupa { position: absolute; z-index: 5; width: 72px; height: auto; transform: translate(-50%, -50%); pointer-events: none; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .8)); }
 .ldj-pano.tem-lupa .ldj-pano__rolo { cursor: none; }
+
+/* Sala alta: rola nos dois eixos; a janela tem a altura de sempre e a cena é --alto vezes maior */
+.ldj-pano.is-alto .ldj-pano__rolo { overflow-y: auto; touch-action: none; height: calc(min(54dvh, 480px) + 24px); }
+.ldj-pano.is-alto .ldj-pano__cena { height: calc(min(54dvh, 480px) * var(--alto)); }
+.ldj-pano__seta.is-cima, .ldj-pano__seta.is-baixo { left: 50%; margin: 0 0 0 -24px; }
+.ldj-pano__seta.is-cima { top: 2px; }
+.ldj-pano__seta.is-baixo { top: auto; bottom: 2px; }
+.ldj-pano__seta.is-cima img { transform: rotate(90deg); }
+.ldj-pano__seta.is-baixo img { transform: rotate(90deg); }
+.ldj-pano__seta.is-cima:active, .ldj-pano__seta.is-baixo:active { transform: scale(.9); }

@@ -863,7 +863,8 @@
           "dica_aqui": "Pista: está aquí. Fíjate en lo que parpadea.",
           "dica_quadro": "Pista: une las dos tarjetas que parpadean.",
           "dica_volta": "Pista: todavía falta algo. Vuelve al cuarto y busca.",
-          "dica_quadro_ja": "Ya encontraste todo. Arma el tablero."
+          "dica_quadro_ja": "Ya encontraste todo. Arma el tablero.",
+          "dica_desligar": "No quiero más pistas aquí"
         },
         "tipos": {
           "investigacao": "Investigación",

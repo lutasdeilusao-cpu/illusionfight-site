@@ -863,7 +863,8 @@
           "dica_aqui": "Hint: it's right here. Look at what's blinking.",
           "dica_quadro": "Hint: connect the two blinking cards.",
           "dica_volta": "Hint: you're still missing a clue. Go back to the room and search.",
-          "dica_quadro_ja": "You found everything. Build the board."
+          "dica_quadro_ja": "You found everything. Build the board.",
+          "dica_desligar": "No more hints in this room"
         },
         "tipos": {
           "investigacao": "Investigation",
