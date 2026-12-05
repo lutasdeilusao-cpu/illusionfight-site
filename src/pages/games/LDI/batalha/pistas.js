@@ -124,6 +124,9 @@ const ETAPAS = [
 
 // Cada round dura ~24 s no Bot de Treino até ~46 s no último (tempo é um dos 3 eixos
 // de dificuldade, com a velocidade — voo — e o número de pistas).
+// segundos mínimos entre uma nota e a próxima, do Bot de Treino ao último duelo
+// (no celular ainda multiplica pela FOLGA_CELULAR do PistasLab)
+const ESPACO_MINIMO = [0.9, 0.7, 0.6, 0.55, 0.5, 0.46, 0.42, 0.4, 0.38]
 const SEGUNDOS_ROUND = [24, 30, 32, 34, 36, 38, 40, 43, 46]
 
 export const DUELOS = ETAPAS.map(({ musica: faixa, compassos = COMPASSOS, ...ficha }, indice) => {
@@ -147,7 +150,7 @@ function sementeDe(...n) {
 // bloco de 4 é uma variação). Rounds 2 e 3 mantêm o ritmo das frases (2 inverte a
 // ordem delas, 3 troca golpes) mas as pistas vêm da semente do round: nunca repetem o round 1. Rodadas de rajada e
 // acordes entram em batidas fixas. Tudo determinístico.
-export function criarNotas(duelo, round = 1) {
+export function criarNotas(duelo, round = 1, { folga = 1 } = {}) {
   const P = duelo.pistas
   const rnd = sementeDe(duelo.etapa ?? duelo.inimigo, round, P)
   const total = duelo.compassosRound ?? duelo.compassos
@@ -167,7 +170,7 @@ export function criarNotas(duelo, round = 1) {
   const fimBatidas = total * 8
   const rajadas = []
   for (let base = 0; base < fimBatidas; base += 48) for (const r of duelo.rajadas) if (base + r + 2 < fimBatidas) rajadas.push(base + r)
-  let lista = notas.filter(n => !rajadas.some(inicio => n.batida >= inicio - 0.5 && n.batida < inicio + 2))
+  let lista = notas.filter(n => !rajadas.some(inicio => n.batida >= inicio - 0.5 && n.batida < inicio + 3))
   // acordes: na cabeça dos compassos ímpares, a nota ganha parceira(s) em outra pista
   if (duelo.acordes) {
     const extras = []
@@ -185,13 +188,28 @@ export function criarNotas(duelo, round = 1) {
     lista = lista.concat(extras)
   }
   lista = lista.map(n => ({ ...n, defesa: n.tipo === 'd', tipo: n.tipo === 'd' ? 'defesa' : n.tipo === 'c' ? 'chute' : 'soco', voo: duelo.voo }))
+  // os 3 golpes da rajada vêm a cada meia batida; se isso ficar mais apertado que o espaço mínimo, a cada batida
+  const passoRajada = duelo.batida * 0.5 >= (ESPACO_MINIMO[duelo.etapa] ?? 0.4) * folga ? 0.5 : 1
   rajadas.forEach((inicio, rodada) => {
     for (let passo = 0; passo < 3; passo++) {
-      lista.push({ id: 1000 + rodada * 3 + passo, passo, batida: inicio + passo * 0.5, pista: (rodada + passo + round) % P, defesa: true, tipo: 'defesa', rajada: true, voo: VOO_RAJADA })
+      lista.push({ id: 1000 + rodada * 3 + passo, passo, batida: inicio + passo * passoRajada, pista: (rodada + passo + round) % P, defesa: true, tipo: 'defesa', rajada: true, voo: VOO_RAJADA })
     }
   })
-  return lista.sort((a, b) => a.batida - b.batida || a.pista - b.pista)
-    .map(n => ({ ...n, round, hora: duelo.primeira + n.batida * duelo.batida }))
+  lista.sort((a, b) => a.batida - b.batida || a.pista - b.pista)
+  // espaçamento mínimo entre notas (acorde conta como uma só), rajada inclusive
+  const minimo = (ESPACO_MINIMO[duelo.etapa] ?? 0.4) * folga
+  const ficou = []
+  let ultima = -Infinity
+  for (const n of lista) {
+    const hora = n.batida * duelo.batida
+    const mesmaVez = ficou.length && ficou.at(-1).batida === n.batida
+    if (mesmaVez || hora - ultima >= minimo - 1e-6) {
+      if (mesmaVez && !ficou.at(-1).acorde && !n.acorde) continue // duas notas na mesma batida só valem como acorde
+      ficou.push(n)
+      ultima = hora
+    }
+  }
+  return ficou.map(n => ({ ...n, round, hora: duelo.primeira + n.batida * duelo.batida }))
 }
 
 // Abre espaço para as notas voltarem do topo, em batidas inteiras para manter

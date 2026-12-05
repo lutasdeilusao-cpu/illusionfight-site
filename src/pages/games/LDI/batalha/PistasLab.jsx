@@ -66,6 +66,9 @@ const DANO_BASE = 12
 
 const CORTE_PODER_MS = 900
 const CHAVE_NIVEL = 'ldi-pistas-progressao'
+// no celular (toque) o dedo anda mais: notas 25% mais espaçadas
+const FOLGA_CELULAR = 1.25
+const folgaNotas = () => (typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches ? FOLGA_CELULAR : 1)
 const CHAVE_RECORDES = 'ldi-pistas-recordes'
 
 function lerNivel() {
@@ -236,7 +239,7 @@ export default function PistasLab({
     const vs = round === 1 && !tutorial
     const dur = (vs ? ANUNCIO.vs : 0) + (vencedor ? ANUNCIO.ko : 0) + ANUNCIO.titulo + 3 * ANUNCIO.conta + ANUNCIO.luta
     if (round > 1 || !jogo.notas.length) {
-      jogo.notas = criarNotas(ficha, round)
+      jogo.notas = criarNotas(ficha, round, { folga: folgaNotas() })
       jogo.defesas = jogo.notas.filter(n => n.defesa)
       jogo.rajadas = jogo.notas.filter(n => n.rajada && n.passo === 0)
       jogo.fim = ficha.primeira + (ficha.compassosRound ?? ficha.compassos) * 8 * ficha.batida
@@ -297,7 +300,7 @@ export default function PistasLab({
     const audio = tocarMusica(ficha.musica.url, ficha.musica.velocidade)
     audio.volume *= 0.76
     const inicio = performance.now()
-    const notas = criarNotas(ficha, 1)
+    const notas = criarNotas(ficha, 1, { folga: folgaNotas() })
     const jogo = {
       audio, avancouEm: inicio, tempoAudio: 0, tempo: 0, batidaAnterior: -1, relogioLocal: null,
       notas, defesas: notas.filter(n => n.defesa), ficha, indice, nivelJogador, vida: Math.max(1, Math.min(vidaInicial, vidaMaxima)), inimigo: ficha.vida,
