@@ -232,7 +232,7 @@
   grid-template-columns: 76px 1fr;
   gap: .6rem;
   align-items: start;
-  padding: .55rem .7rem;
+  padding: .55rem 17% .55rem .7rem;
   border: 14px solid transparent;
   border-image: url("./arte/ui-ticket.webp") 22% 10% fill / 14px 18px stretch;
   text-align: left;
@@ -246,7 +246,8 @@
 .jdb-ficha[data-sinal="+"] { color: #8dff9a; }
 .jdb-ficha[data-sinal="−"] { color: #ff9a9a; }
 .jdb-ticket progress { width: 100%; height: 8px; margin-top: .35rem; accent-color: var(--ciano); }
-.jdb-ticket .jdb-expedicao-status { display: flex; align-items: center; gap: .4rem; font-size: .85rem; color: var(--ciano); }
+.jdb-ticket-corpo { min-width: 0; }
+.jdb-ticket .jdb-expedicao-status { display: flex; flex-wrap: wrap; min-width: 0; align-items: center; gap: .4rem; font-size: .85rem; color: var(--ciano); }
 .jdb-ticket .jdb-expedicao-status progress { flex: 1; margin: 0; }
 .jdb-ticket-acoes { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .45rem; }
 .jdb-ticket-acoes button { display: inline-flex; align-items: center; gap: .3rem; }
