@@ -1,5 +1,5 @@
-import { CONFRONTOS, efeitosDoClima, equipados, itemAtivo, novaBatalha, atravessar } from './combate.js'
-import { CIDADES, ITENS, LOJAS, ROTAS, SERVICOS } from './world.js'
+import { CONFRONTOS, NIVEL_MAX, efeitosDoClima, equipados, fatorPremio, itemAtivo, nivelAberto, nivelDe, novaBatalha, atravessar } from './combate.js'
+import { CIDADES, ITENS, LOJAS, ESPOLIOS, MELHORIA_MAX, ROTAS, SERVICOS, custoMelhoria } from './world.js'
 
 const MAX_AUSENCIA = 8 * 60 * 60
 export const PRIMEIRA_CERVEJA = 2
@@ -17,6 +17,10 @@ export function novaPartida() {
     batalha: null,
     resultado: null,
     flags: {},
+    espolio: {},
+    niveis: {},
+    nivelEscolhido: {},
+    melhorias: {},
     concluidas: {},
     rotas: {},
     eventos: [],
@@ -87,13 +91,18 @@ export function rotaLiberada(estado, id) {
     case 'caisNoite': return !!estado.flags.lenteInstalada
     case 'rotaBoteco':
     case 'rotaOficina': return !!estado.flags[id]
+    case 'becos': return !!estado.concluidas.onibus
+    case 'ferrovia': return !!estado.concluidas.cais
+    case 'telhados': return estado.ato >= 3
+    case 'mina': return !!estado.concluidas.porto
+    case 'geleira': return !!estado.concluidas.caisNoite
     case 'ilha': return !!estado.flags.ilhaAberta && !estado.concluidas.ilha
     default: return false
   }
 }
 
-function premioDaRota(estado, id) {
-  const premio = { ...ROTAS[id].premio }
+function premioDaRota(estado, id, nivel = CONFRONTOS[id] ? nivelDe(estado, id) : 1) {
+  const premio = Object.fromEntries(Object.entries(ROTAS[id].premio).map(([m, v]) => [m, Math.round(v * fatorPremio(nivel))]))
   if (itemAtivo(estado, 'mochila') && premio.cerveja) premio.cerveja += 4
   if (itemAtivo(estado, 'engradado') && id === 'remessa') premio.material += 1
   return premio
@@ -138,8 +147,62 @@ function concluirRodada(estado, id) {
       rotas: { ...estado.rotas, [id]: { auto: false, estado: 'interrompida', proximo: null } },
     }, 'interrompida', id)
   }
+  if (CONFRONTOS[id]) return lutaAutomatica(estado, id, atividade)
   const atualizado = creditarRota(estado, id)
   return atividade.auto && id !== 'ilha' ? iniciarRodada(atualizado, id, true) : atualizado
+}
+
+function somarEspolio(estado, espolio = {}) {
+  const atual = { ...(estado.espolio ?? {}) }
+  for (const [id, n] of Object.entries(espolio)) atual[id] = (atual[id] ?? 0) + n
+  return { ...estado, espolio: atual }
+}
+
+function abrirNivel(estado, id, nivel) {
+  if (id === 'ilha' || nivel >= NIVEL_MAX || nivelAberto(estado, id) > nivel) return estado
+  return { ...estado, niveis: { ...(estado.niveis ?? {}), [id]: nivel + 1 } }
+}
+
+// Simula a travessia inteira com a política do Jack (gole com vida baixa, especial quando carrega).
+export function simular(estado, rota, nivel = nivelDe(estado, rota)) {
+  let b = { ...novaBatalha(estado, rota), nivel }
+  let cerveja = estado.saldo.cerveja
+  for (let i = 0; i < 3000 && b.vida > 0 && b.distancia < 100; i++) {
+    if (b.vidaRival != null && b.vida <= b.vidaMax * .35 && b.goles < GOLE.maximo && cerveja >= GOLE.custo) {
+      cerveja -= GOLE.custo
+      b = { ...b, vida: Math.min(b.vidaMax, b.vida + b.cura), goles: b.goles + 1 }
+      continue
+    }
+    const especial = b.vidaRival != null && b.carga >= b.cargaMax
+    b = atravessar(especial ? { ...b, especial: true } : b)
+  }
+  return { venceu: b.vida > 0, vida: b.vida / b.vidaMax, goles: b.goles, espolio: b.espolio, distancia: b.distancia }
+}
+
+// 0 = tranquilo … 3 = Jack não volta
+export function perigo(estado, rota, nivel) {
+  const r = simular(estado, rota, nivel)
+  if (!r.venceu) return 3
+  if (r.goles >= 2 || r.vida < .3) return 2
+  if (r.goles || r.vida < .7) return 1
+  return 0
+}
+
+function lutaAutomatica(estado, id, atividade) {
+  const nivel = nivelDe(estado, id)
+  const r = simular(estado, id, nivel)
+  // a rota automática farma no nível escolhido; se perder, desce um nível e continua
+  let atual = somarEspolio({ ...estado, saldo: ajustarSaldo(estado.saldo, { cerveja: r.goles * GOLE.custo }, -1) }, r.espolio)
+  atual = { ...atual, nivelEscolhido: { ...(atual.nivelEscolhido ?? {}), [id]: r.venceu ? nivel : Math.max(1, nivel - 1) } }
+  if (!r.venceu) {
+    const caiu = registrar({
+      ...atual,
+      rotas: { ...atual.rotas, [id]: { auto: false, estado: 'derrota', proximo: null } },
+    }, 'derrota', id)
+    return atividade.auto && nivel > 1 ? iniciarRodada(caiu, id, true) : caiu
+  }
+  atual = creditarRota(abrirNivel(atual, id, nivel), id)
+  return atividade.auto ? iniciarRodada(atual, id, true) : atual
 }
 
 function creditarRota(estado, id) {
@@ -175,14 +238,16 @@ function encerrarBatalha(estado, desfecho) {
   const base = {
     ...estado,
     batalha: null,
-    resultado: { rota: id, desfecho, origem: batalha.origem, distancia: batalha.distancia, premio: venceu ? premioDaRota(estado, id) : {} },
+    resultado: { rota: id, desfecho, origem: batalha.origem, distancia: batalha.distancia, nivel: batalha.nivel ?? 1,
+      premio: venceu ? premioDaRota(estado, id, batalha.nivel ?? 1) : {}, espolio: batalha.espolio ?? {} },
     tela,
   }
-  if (venceu) return { ...creditarRota(base, id), tela }
+  const comEspolio = somarEspolio(base, batalha.espolio)
+  if (venceu) return { ...creditarRota(abrirNivel(comEspolio, id, batalha.nivel ?? 1), id), tela }
   return registrar({
-    ...base,
-    saldo: ajustarSaldo(base.saldo, ROTAS[id].custo),
-    rotas: { ...base.rotas, [id]: { auto: false, estado: desfecho, proximo: null } },
+    ...comEspolio,
+    saldo: ajustarSaldo(comEspolio.saldo, ROTAS[id].custo),
+    rotas: { ...comEspolio.rotas, [id]: { auto: false, estado: desfecho, proximo: null } },
   }, desfecho, id)
 }
 
@@ -328,8 +393,25 @@ export function reduzir(estado, acao) {
     case 'especial':
       if (!base.batalha || (base.batalha.carga ?? 0) < (base.batalha.cargaMax ?? CARGA_ESPECIAL) || base.batalha.vidaRival == null) return estado
       return { ...base, batalha: { ...base.batalha, especial: true } }
+    case 'nivel': {
+      const nivel = acao.extra
+      if (!CONFRONTOS[id] || nivel < 1 || nivel > nivelAberto(base, id)) return estado
+      return { ...base, nivelEscolhido: { ...(base.nivelEscolhido ?? {}), [id]: nivel } }
+    }
+    case 'melhorar': {
+      const atual = base.melhorias?.[id] ?? 0
+      if (!ITENS[id]?.espaco || !base.itens[id] || atual >= MELHORIA_MAX) return estado
+      const custo = custoMelhoria(id, atual)
+      const bolso = { ...base.saldo, ...(base.espolio ?? {}) }
+      if (!Object.entries(custo).every(([m, n]) => (bolso[m] ?? 0) >= n)) return { ...base, erro: 'saldo' }
+      const saldo = { ...base.saldo }
+      const espolio = { ...(base.espolio ?? {}) }
+      for (const [m, n] of Object.entries(custo)) (m in saldo ? saldo : espolio)[m] -= n
+      return registrar({ ...base, saldo, espolio, melhorias: { ...(base.melhorias ?? {}), [id]: atual + 1 } }, 'melhoria', id)
+    }
     case 'qaBonus':
-      return { ...base, saldo: ajustarSaldo(base.saldo, { cerveja: 100, notas: 30, fragmentos: 20, material: 1, lente: 1 }) }
+      return somarEspolio({ ...base, saldo: ajustarSaldo(base.saldo, { cerveja: 100, notas: 30, fragmentos: 20, material: 1, lente: 1 }) },
+        Object.fromEntries(ESPOLIOS.map(id => [id, 3])))
     case 'velocidade': return VELOCIDADES.includes(id) ? { ...base, velocidade: id } : estado
     case 'horario': return avancar(base, proximoHorario(base.segundos))
     case 'interagir': return interagir(base)

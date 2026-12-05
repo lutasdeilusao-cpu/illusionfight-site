@@ -12,9 +12,10 @@ export function carregarPreferencias() {
     return {
       texto: TAMANHOS.includes(anterior?.texto) ? anterior.texto : 100,
       movimento: anterior?.movimento === true,
+      mudo: anterior?.mudo === true,
     }
   } catch {
-    return { texto: 100, movimento: false }
+    return { texto: 100, movimento: false, mudo: false }
   }
 }
 
@@ -65,6 +66,10 @@ export function OpcoesJack({ t, locale, changeLocale, preferencias, alterar, fec
       <label className="jdb-opcao-movimento">
         <input type="checkbox" checked={preferencias.movimento}
           onChange={evento => alterar('movimento', evento.target.checked)} /> {t('movimento')}
+      </label>
+      <label className="jdb-opcao-movimento">
+        <input type="checkbox" checked={!!preferencias.mudo}
+          onChange={evento => alterar('mudo', evento.target.checked)} /> {t('semSom')}
       </label>
       <button type="button" data-jdb-voltar onClick={fechar}>{t('voltar')}</button>
     </section>

@@ -7,15 +7,15 @@ import { useLanguage } from '../../../context/LanguageContext'
 import { useReader } from '../../../context/ReaderContext'
 import {
   clima, destinoLiberado, eNoite, interacaoLocal, limiteAuto, PRIMEIRA_CERVEJA,
-  proximoHorario, rotaLiberada, tarefaAtual, VELOCIDADES,
+  perigo, proximoHorario, rotaLiberada, tarefaAtual, VELOCIDADES,
 } from './engine'
-import { CIDADES, IDS_CIDADES, LOJAS, LOCAIS_DAS_ROTAS, ROTAS, SERVICOS } from './world'
+import { CIDADES, ESPOLIO_DO_RIVAL, IDS_CIDADES, LOJAS, LOCAIS_DAS_ROTAS, ROTAS, SERVICOS } from './world'
 import { linguagem } from './text'
 import { Batalha, ResultadoBatalha, TipoExpedicao } from './Batalha'
 import Bolsa from './Bolsa'
 import Loja from './Loja'
 import Diario from './Diario'
-import { CONFRONTOS, trechoAtual } from './combate'
+import { CONFRONTOS, fatorPremio, nivelAberto, nivelDe, trechoAtual } from './combate'
 import Cena, { fundoCidade } from './Cena'
 import { pontoDoLocal } from './caminhada'
 import Chuva from './Chuva'
@@ -24,11 +24,14 @@ import { Ausencia, MiniJack, useAusencia, useAvisos, usePip } from './Vigia'
 import { arteJack } from './arte'
 import useEntradaPreview from './useEntradaPreview'
 import useJornada, { SLOT_ACELERADO } from './useJornada'
+import { silenciar } from './Som'
 import { carregarPreferencias, guardarPreferencias, Introducao, OpcoesJack } from './Apresentacao'
 import './JackPreview.css'
 import './JackNoir.css'
 
 const TELAS = ['mapa', 'viagem', 'atividades', 'bolsa', 'diario', 'menu']
+
+const espolioDaRota = id => [...new Set(CONFRONTOS[id].map(e => ESPOLIO_DO_RIVAL[e.rival]).filter(Boolean))]
 
 const LOCAL_DA_TAREFA = {
   bengala: 'paje', onibus: 'onibus', boteco: 'boteco', abrirCais: 'boteco', visitarCais: 'estacao', sinal: 'oficina',
@@ -77,6 +80,7 @@ export default function JackPreview() {
   const [dentro, setDentro] = useState(false)
   const [opcoes, setOpcoes] = useState(false)
   const [preferencias, setPreferencias] = useState(carregarPreferencias)
+  silenciar(preferencias.mudo)
   const alterarPreferencia = (chave, valor) => {
     const novas = { ...preferencias, [chave]: valor }
     setPreferencias(novas)
@@ -109,6 +113,7 @@ export default function JackPreview() {
   const objetivoAqui = localObjetivo && CIDADES[cidade].locais.includes(localObjetivo) && objetivo !== 'visitarCais'
   const destaque = objetivoAqui ? localObjetivo : null
   const tempoAgora = clima(cidade, segundos)
+  const listaExpedicoes = Object.keys(ROTAS).filter(id => estado.rotas[id] || rotaLiberada(estado, id))
   const rodando = {}
   for (const [lugar, ids] of Object.entries(LOCAIS_DAS_ROTAS)) {
     for (const id of ids) {
@@ -155,7 +160,7 @@ export default function JackPreview() {
     const emPercurso = estado.batalha?.rota === id
     const tempo = atividade?.proximo == null ? null : atividade.proximo - segundos
     const rota = ROTAS[id]
-    const imagem = arteJack(`luta-${id}`) ?? arteJack(id === 'boteco' || id === 'rotaBoteco' ? 'local-boteco' :
+    const imagem = arteJack(`luta-${id}`) ?? arteJack(`via-${id}-1`) ?? arteJack(id === 'boteco' || id === 'rotaBoteco' ? 'local-boteco' :
       id === 'rotaOficina' ? 'local-oficina' : 'local-cais')
     const total = tempo === null ? 0 : Math.max(1, atividade.proximo - (atividade.inicio ?? atividade.proximo - rota.duracao))
     const fichas = (objeto, sinal) => Object.entries(objeto).map(([moeda, valor]) => (
@@ -163,6 +168,11 @@ export default function JackPreview() {
         {arteJack(`icone-${moeda}`) ? <img src={arteJack(`icone-${moeda}`)} alt={t(moeda)} /> : t(moeda)}{sinal}{valor}
       </span>
     ))
+    const farm = CONFRONTOS[id] && id !== 'ilha' && rotaLiberada(estado, id)
+    const nivel = farm ? nivelDe(estado, id) : 1
+    const aberto = farm ? nivelAberto(estado, id) : 1
+    const risco = farm ? perigo(estado, id, nivel) : 0
+    const premioVisto = Object.fromEntries(Object.entries(rota.premio).map(([m, v]) => [m, Math.round(v * fatorPremio(nivel))]))
     const estadoTicket = emPercurso ? 'batalha' : atividade?.estado ?? 'livre'
     return (
       <article className="jdb-ticket" data-estado={estadoTicket} data-auto={!!atividade?.auto} key={id}>
@@ -173,8 +183,23 @@ export default function JackPreview() {
             <img className="jdb-ticket-tipo" src={arteJack(CONFRONTOS[id] ? 'acao-golpear' : 'nav-viagem')} alt={t(CONFRONTOS[id] ? 'confronto' : 'entrega')} />
             {!CONFRONTOS[id] && <span className="jdb-ficha"><img src={arteJack('estado-tempo')} alt="" />{duracao(rota.duracao)}</span>}
             {fichas(rota.custo, '−')}
-            {fichas(rota.premio, '+')}
+            {fichas(premioVisto, '+')}
           </div>
+          {farm && (
+            <div className="jdb-ticket-nivel">
+              <button type="button" aria-label={t('nivelAnterior')} disabled={nivel <= 1} onClick={() => agir('nivel', id, nivel - 1)}>◀</button>
+              <span>{t('nivel')} {nivel}<small>/{aberto}</small></span>
+              <button type="button" aria-label={t('nivelSeguinte')} disabled={nivel >= aberto} onClick={() => agir('nivel', id, nivel + 1)}>▶</button>
+              <span className="jdb-perigo" data-perigo={risco} title={t(`perigo-${risco}`)}>
+                {'☠'.repeat(Math.max(1, risco))}<small>{t(`perigo-${risco}`)}</small>
+              </span>
+            </div>
+          )}
+          {farm && (
+            <div className="jdb-ticket-espolio" aria-label={t('espolio')}>
+              {espolioDaRota(id).map(e => <img key={e} src={arteJack(`espolio-${e}`)} alt={t(e)} title={t(e)} />)}
+            </div>
+          )}
           {emPercurso && <progress max={100} value={estado.batalha.distancia} aria-label={t('progressoPercurso')} />}
           {atividade && (
             <div className="jdb-expedicao-status">
@@ -423,7 +448,7 @@ export default function JackPreview() {
             <p className="jdb-vagas">{t('vagasAuto')}: {Array.from({ length: limiteAuto(estado) }, (_, i) => (
               <img key={i} src={arteJack('nav-atividades')} alt="" data-livre={i >= automaticas} />
             ))}</p>
-            {Object.keys(estado.rotas).length ? Object.keys(estado.rotas).map(id => mostrarRota(id, true)) : <p>{t('nenhuma')}</p>}
+            {listaExpedicoes.length ? listaExpedicoes.map(id => mostrarRota(id, true)) : <p>{t('nenhuma')}</p>}
           </section>
         )}
 
