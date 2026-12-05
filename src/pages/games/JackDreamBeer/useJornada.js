@@ -190,6 +190,16 @@ export default function useJornada(userId) {
     if (!['tela', 'local'].includes(tipo)) salvar()
   }
 
+  // Apaga o save de um slot (começar do zero). O slot aberto não pode ser apagado.
+  const apagar = async id => {
+    if (!userId || atual.current?.slot === id) return false
+    setStatus('carregando')
+    const { error } = await supabase.from(TABELA_SAVES).delete().eq('user_id', userId).eq('slot', id)
+    if (error) { setStatus('erroSave'); return false }
+    await carregar()
+    return true
+  }
+
   const sair = async () => {
     if (!atual.current?.conflito && !(await salvar())) return
     atual.current = null
@@ -221,5 +231,5 @@ export default function useJornada(userId) {
     }
   }, [slot, medirTempo, retomar, salvar])
 
-  return { estado, agir, abrir, sair, salvar, carregar, registros, status, slot, acelerada: slot === SLOT_ACELERADO }
+  return { estado, agir, abrir, apagar, sair, salvar, carregar, registros, status, slot, acelerada: slot === SLOT_ACELERADO }
 }
