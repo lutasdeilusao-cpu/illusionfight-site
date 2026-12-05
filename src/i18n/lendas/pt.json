@@ -1503,6 +1503,107 @@
         "medio_d": "O duelo como foi feito. Vitória paga 1,5×.",
         "dificil_d": "Notas mais rápidas, erro dói mais. Vitória paga 2,5×.",
         "marca": "Dificuldade: {{nome}}"
+      },
+      "como_jogar": {
+        "titulo": "Como jogar",
+        "proximo": "Próximo",
+        "comecar": "Bora",
+        "pular": "Pular",
+        "pular_todas": "Já conheço o jogo: pular todas as explicações",
+        "investigacao": {
+          "titulo": "Investigação",
+          "p1": "Arraste a cena pra olhar tudo. Os objetos que importam só brilham quando você chega perto: toque neles pra examinar.",
+          "p2": "Armário, gaveta, grade: toque pra abrir. Às vezes tem pista escondida lá dentro. Setas com nome levam pra outro cômodo.",
+          "p3": "Depois, no quadro, ligue duas pistas com o fio vermelho pra testar uma dedução. Ligação errada esfria o caso — pense antes."
+        },
+        "rastro": {
+          "titulo": "Seguir o rastro",
+          "p1": "De cada cruzamento saem pegadas iguais: elas só mostram por onde dá pra ir. Quem decide é o que ficou no chão perto de cada saída.",
+          "p2": "Toque no que ficou no chão pra examinar e siga o que bate com o suspeito. As pegadas secam com o tempo: secou ou errou o caminho, o rastro esfria.",
+          "p3": "No fim não tem porta marcada: toque nas entradas possíveis até a certa acender."
+        },
+        "diferencas": {
+          "titulo": "Alguém mexeu aqui",
+          "p1": "Você vê o cômodo DEPOIS. Segure o botão pra espiar como era ANTES.",
+          "p2": "Toque onde mudou. Toque em lugar errado gasta uma chance."
+        },
+        "log": {
+          "titulo": "Ler o log",
+          "p1": "Quase toda linha do registro é rotina. Algumas estão tortas: credencial que não existe, dono desconectado, hora fora de ordem.",
+          "p2": "Marque só as linhas tortas e depois analise. Marcar linha inocente estraga a dedução."
+        },
+        "descosturar": {
+          "titulo": "Descosturar a página",
+          "p1": "Você vê a página como código. Quando ela RODAR, você atravessa quadro por quadro — e vigia ou câmera no caminho te pega.",
+          "p2": "Antes de rodar, recorte um elemento de um quadro e cole em outro (ou jogue na margem). Cartão no quadro da porta abre ela.",
+          "p3": "Cada recorte deixa rastro. Rastro cheio, o ICE te acha: use o mínimo de cortes."
+        },
+        "rede": {
+          "titulo": "Rede",
+          "p1": "Toque numa placa pra girar o cabo. Leve a energia do núcleo até a porta trancada por um caminho contínuo — as placas ligadas acendem.",
+          "p2": "Cada giro deixa rastro. Passou do limite, o ICE chega: pense antes de girar."
+        },
+        "fuga": {
+          "titulo": "Andar sem rastro",
+          "p1": "É por turnos: você anda uma casa (toque na casa vizinha ou use as setas) e o ICE anda um passo na ronda dele. Ficar parado também vale.",
+          "p2": "O ICE enxerga as casas à frente dele, e parede corta a visão. Terminar o turno na vista dele = pego.",
+          "p3": "Chegue na saída. Cartão K abre as portas D — sem ele, porta é parede."
+        },
+        "telhados": {
+          "titulo": "Telhados",
+          "p1": "Você corre sozinho. Quando o anel fechar no obstáculo, é a hora: caixa d'água e vão = PULAR (toque em cima, ↑). Varal = ROLAR (toque embaixo, ↓).",
+          "p2": "Errou ou não fez nada, perde fôlego. Fôlego zerado, o alvo escapa."
+        },
+        "golpe": {
+          "titulo": "Ler o golpe",
+          "p1": "O adversário mostra a pose por um instante. Ombro caindo = soco (bloqueio ALTO). Quadril girando = chute (bloqueio BAIXO).",
+          "p2": "Corpo mexendo com o pé plantado é finta: ESPERE e contra-ataque. A cada rodada o tempo pra decidir encurta."
+        },
+        "aguentar": {
+          "titulo": "Aguentar",
+          "p1": "O saco volta contra você no ritmo. SEGURE o botão (ou Espaço) pra levantar a guarda bem na hora do impacto.",
+          "p2": "Segurar gasta fôlego: solte entre uma batida e outra pra recuperar. Sem fôlego, a guarda cai sozinha."
+        },
+        "rolo": {
+          "titulo": "O Rolo",
+          "p1": "Cada barraca tem as trocas dela: o que ela quer e o que ela dá. Compre barato aqui, troque caro ali.",
+          "p2": "Cada troca gasta uma hora da noite e a barraca não repete o negócio. Amanheceu sem o que a história pede, perdeu o rolo."
+        },
+        "labia": {
+          "titulo": "Lábia",
+          "p1": "Olhe a cara da pessoa (desconfiada, calma, rindo, irritada) e escolha o TOM da próxima frase antes do tempo acabar.",
+          "p2": "Cada pessoa tem o seu jeito: o tom certo faz ela subir um degrau até ficar convencida. Errou ou demorou, ela irrita e a paciência cai.",
+          "p3": "Paciência zerada = conversa queimada. Preste atenção no que funcionou com ela."
+        },
+        "sintonizar": {
+          "titulo": "Sintonizar o eco",
+          "p1": "Em cada antena, gire o dial (arraste ou ←/→) até o chiado virar voz: a onda na tela fica limpa.",
+          "p2": "Segure o sinal limpo um instante pra travar a antena. Ela desenha no mapa a linha de onde a voz vem.",
+          "p3": "Com as linhas de todas as antenas, toque no mapa onde elas se cruzam. Errou o lugar, gasta uma tentativa."
+        },
+        "separar": {
+          "titulo": "Separar as vozes",
+          "p1": "A voz chega misturada com ruído. Mexa nos dois botões (FREQUÊNCIA e FASE) até a onda de cancelamento bater com o ruído.",
+          "p2": "Segure o encaixe um instante pra limpar aquele ruído. O sinal tem tempo: acabou antes, a voz se perde."
+        },
+        "duelo_poder": {
+          "titulo": "Poder",
+          "p1": "Cada acerto enche a barra de poder lá embaixo. Cheia, toque em ATIVAR PODER (ou Espaço).",
+          "p2": "IMPULSO (U): por um tempo, cada golpe que você acerta bate em dobro. Acerte notas seguidas no poder pra estender."
+        },
+        "duelo_barreira": {
+          "titulo": "Barreira",
+          "p1": "Agora o poder tem duas opções. BARREIRA (I): por um tempo, todo golpe que você levar dói metade."
+        },
+        "duelo_rajada": {
+          "titulo": "Rajada do rival",
+          "p1": "Este rival também tem poder: a barra vermelha lá em cima enche com o tempo.",
+          "p2": "Quando aparecer RAJADA RIVAL, vem uma sequência de defesas rápidas. Defenda cada uma — nota que passar dói."
+        },
+        "duelo_acorde": {
+          "titulo": "Notas juntas",
+          "p1": "Quando duas (ou três) notas chegam juntas, aperte as teclas delas ao mesmo tempo. Tecla a mais, fora disso, tira um pouco de vida."
+        }
       }
     }
   }

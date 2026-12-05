@@ -124,3 +124,16 @@ html.ld-teclado .ld-rodape__btn:focus img { filter: drop-shadow(0 0 6px var(--lk
 .ld-dificuldade__opcao { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; }
 .ld-dificuldade__opcao b { font-size: 1.15rem; }
 .ld-dificuldade__opcao small { font: 700 0.82rem/1.25 var(--lk-letra); opacity: 0.85; text-transform: none; letter-spacing: 0; }
+/* "Como jogar" (1ª vez de cada jogo/mecânica): cartão no centro, ação embaixo, Pular sempre à vista */
+.ld-como { z-index: 60; }
+.ld-como .ld-pausa__caixa { gap: 12px; }
+.ld-como__selo { align-self: center; padding: 2px 12px; font: 800 .75rem var(--lk-letra); letter-spacing: .14em; text-transform: uppercase; color: var(--lk-ambar); border: 1px solid currentColor; border-radius: 999px; }
+.ld-como__texto { margin: 0; min-height: 5.6em; text-align: center; font: 700 1.08rem/1.45 var(--lk-letra); color: #e3f1f8; animation: ld-como-entra .25s ease-out both; }
+@keyframes ld-como-entra { from { opacity: 0; transform: translateY(6px); } }
+.ld-como__pontos { display: flex; justify-content: center; gap: 6px; }
+.ld-como__pontos i { width: 8px; height: 8px; border-radius: 50%; background: #ffffff33; }
+.ld-como__pontos i[data-on] { background: var(--lk-ciano); box-shadow: 0 0 6px var(--lk-ciano); }
+.ld-como__pular { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.ld-como__pular .lk-botao { width: 100%; }
+.ld-como__todas { background: none; border: 0; padding: 6px; font: 700 .8rem var(--lk-letra); color: #9fb6c4; text-decoration: underline; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .ld-como__texto { animation: none; } }
