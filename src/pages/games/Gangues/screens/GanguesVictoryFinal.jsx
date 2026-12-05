@@ -1,14 +1,18 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
+import GanguesCutsceneFinal from './GanguesCutsceneFinal'
 import './GanguesVictoryFinal.css'
 
-// Confronto final contra o Retalho (O Costura), na Laje — canon: Marélia não
-// fica com você. O Alan nunca aparece no jogo: só é citado como nome do
-// futuro. Mesmo esqueleto do relatório de luta: texto numa chapa que rola e
+// Fim da campanha, depois do Retalho (O Costura) cair na Laje — canon:
+// Marélia não fica com você. Primeiro a cutscene em quadrinho, depois o texto
+// final. Mesmo esqueleto do relatório de luta: texto numa chapa que rola e
 // os botões presos embaixo.
 export default function GanguesVictoryFinal({ t, gangName, podeRecrutar, recrutar, onNavigate }) {
+  const [cutscene, setCutscene] = useState(true)
   const suaGangue = gangName || t('games.gangues.report.your_gang')
   const paragrafos = (t('games.gangues.story.final.paragrafos') || []).map(par =>
     String(par).replace(/\{gangue\}/g, suaGangue))
+  if (cutscene) return <GanguesCutsceneFinal t={t} onFim={() => setCutscene(false)} />
   return (
     <main className="gang-fim">
       <motion.header className="gang-fim__topo" initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>

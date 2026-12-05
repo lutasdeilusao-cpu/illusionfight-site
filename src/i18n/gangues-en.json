@@ -887,7 +887,7 @@
         "1453": "The Turk's Hand",
         "1454": "Strongbox",
         "1455": "Biggest Shard",
-        "1456": "Shadow's Name",
+        "1456": "Old Man's Name",
         "1457": "Whole Block",
         "1458": "Grand Master Key",
         "1459": "Second Mother",
@@ -4212,7 +4212,7 @@
             "you've got a blade too, huh 😳"
           ],
           "player_near_death": [
-            "the Baixada's mine since Sombra fell 😈",
+            "the Baixada's mine since the Old Man fell 😈",
             "come take the rest 🙏"
           ],
           "enemy_near_death": [
@@ -4394,8 +4394,8 @@
           "bonde_sinal": "Red-Light Crew",
           "cobranca_turco": "The Shakedown",
           "os_gato": "The Splice",
-          "sombra_rubra": "Crimson Shadow",
-          "sombra_fria": "Cold Shadow",
+          "sombra_rubra": "Crimson Ditch",
+          "sombra_fria": "Cold Ditch",
           "os_restos": "The Leftovers",
           "bonde_predio": "Tower Crew",
           "os_andar_de_cima": "Upstairs",
@@ -4438,7 +4438,7 @@
         "territorios": {
           "pista": {
             "nome": "The Track",
-            "desc": "The raw asphalt down below. Kids chasing chains, selling gum, eyes everywhere. Rato de Pista with no big dreams, Bonde do Sinal cashing in on information. Nobody heavy yet — but every flag holder walked here first. The Patchwork did. A kid named Alan will walk it too, somewhere else — his turn just hasn't come yet. Now it's your turn."
+            "desc": "The raw asphalt down below. Kids chasing chains, selling gum, eyes everywhere. Rato de Pista with no big dreams, Bonde do Sinal cashing in on information. Nobody heavy yet — but every flag holder walked here first. The Patchwork did. Now it's your turn."
           },
           "feira": {
             "nome": "The Market",
@@ -4446,7 +4446,7 @@
           },
           "baixada": {
             "nome": "The Lowside",
-            "desc": "Across the train tracks. The Shadow's crew split three ways when he died. Crimson, Cold and the Leftovers bite each other before they bite you."
+            "desc": "Across the train tracks. The Old Man of the Ditch's crew split three ways when he died. Crimson, Cold and the Leftovers bite each other before they bite you."
           },
           "vila": {
             "nome": "The Projects",
@@ -4468,13 +4468,42 @@
         "falas": {
           "ponto": "{territorio}. This spot belongs to {gangue}, pal. {suaGangue} doesn't walk through here for free."
         },
+        "cutscene": {
+          "p01": "Y'all think you won something?",
+          "p02": "I stitched six hoods together. Six. Stitch by stitch.",
+          "p03_som": "SNAP",
+          "p03": "Thread don't hold nothing by itself. Whoever pulls it does.",
+          "p04_som": "FWOOSH",
+          "p05": "Your turn to pull now. Let's see you hold it.",
+          "p06": "He fell... the Patchwork fell!",
+          "p07a": "Two weeks later, the map cracked again.",
+          "p07b": "Nobody holds Marélia. Not even him.",
+          "p08": "But the legend of the stitching stayed.",
+          "p09": "Ten years later, someone would learn from it.",
+          "tocar": "Tap to continue",
+          "pular": "Skip",
+          "temporada": "End of season one",
+          "p11": "And Marélia's gonna have a real king.",
+          "p10": "One day, one of you is gonna climb to the top of this whole damn thing.",
+          "p12": "The stitching fell, kid. But the idea stayed in the air.",
+          "intro": {
+            "i01": "Marélia. Seven districts.",
+            "i02": "One owner.",
+            "i03": "They say he stitched the city together, piece by piece.",
+            "i04": "Every district pays the cut.",
+            "i05": "Whoever doesn't pay, disappears.",
+            "i06": "Year 10. The Track.",
+            "i07": "Wanna climb, kid? Start at the bottom.",
+            "shhk": "SHHK!"
+          }
+        },
         "final": {
           "code": "THE CLIMB ENDS HERE",
           "titulo": "MARÉLIA WON'T STITCH",
           "paragrafos": [
             "{gangue} put the Patchwork down on the Rooftop. All of Marélia saw it.",
             "And then you understood what he already knew. Two weeks and the map was split again — blocks pulling one way, spots pulling another. Nobody holds this city. He didn't. You didn't.",
-            "Years later a kid with weird hair would do what neither of you could. His name was Alan. But that's another story — and you're in it, right at the start."
+            "But the legend of the stitching stayed. Ten years later, someone would learn from it. That's another story — and you're in it, right at the start."
           ]
         }
       },
@@ -4587,8 +4616,8 @@
           "fase_2_nome": "PHASE 2 · THE QUILT",
           "fase_3_nome": "PHASE 3 · THE PATCHWORK",
           "linhas_titulo": "THE PATCHWORK'S THREADS",
-          "linhas_sobram": "{n} thread(s) still stitched: +{n} Wallop and Hide on him",
-          "linhas_todas": "every thread cut",
+          "linhas_sobram": "{n} thread(s) still stitched: +{b} Wallop and Hide on him",
+          "linhas_todas": "every thread cut: only +{b} Wallop and Hide on him",
           "ultima_guarda": {
             "nome": "Last Watch",
             "sub": "nothing gets past unseen",
@@ -4798,7 +4827,7 @@
               "nome": "The Patchwork's thread in the Lowside",
               "sub": "Fine Stitch, across the train tracks",
               "fala": [
-                "The Shadow's three shards answer to him. Through my hand.",
+                "The Old Man's three shards answer to him. Through my hand.",
                 "Come cut it. The train doesn't wait and neither do I."
               ],
               "escolhas": {
@@ -5701,7 +5730,7 @@
         "pista": {
           "chegada": [
             "This is the Pista, kid. The asphalt down below — the root of it all.",
-            "Everybody worth something today crawled on this ground first. The Patchwork started here. A kid named Alan is going to start the same way, somewhere else — his turn just hasn't come yet. Now it's your turn to prove you're not just another face.",
+            "Everybody worth something today crawled on this ground first. The Patchwork started here. And someday someone bigger than him will rise from this same ground. Now it's your turn to prove you're not just another face.",
             "Take the kids' spots, get your name running mouth to mouth. When the whole Pista knows you exist, Coal comes down out of the dark to face you — and that's when you find out if you've got what it takes.",
             "Move. Touch whatever's lighting up."
           ],
@@ -6427,7 +6456,7 @@
           },
           "chegada": [
             "This is the Lowside, kid. The other side of the train tracks.",
-            "When Shadow went into the ditch, his crew split in three: Sangria, Ice and Leftover. There's a loudmouth here who says he runs it all — calls himself Gut-Stabber and never stops running.",
+            "When the Old Man went into the ditch, his crew split in three: Sangria, Ice and Leftover. There's a loudmouth here who says he runs it all — calls himself Gut-Stabber and never stops running.",
             "Nobody respects you for free here. Every fight you win is respect in your account.",
             "And watch the train: when it whistles, get off the tracks."
           ],
@@ -6436,7 +6465,7 @@
           "checklist_passagem": "The old man woke up. Go to the entrance and face the real owner of the Lowside.",
           "hint_cafe_falta": "The loudmouth spilled it: the Lowside's owner is the old man at the entrance. Get a coffee at Dona Cida's bakery.",
           "hint_cafe_pronto": "Coffee in hand. Take it to the old man at the entrance.",
-          "pich": "SHADOW LIVES",
+          "pich": "OLD MAN LIVES",
           "grafite": "THE TRAIN\nDOESN'T WAIT",
           "trem_apito": "🚨 TRAIN COMING",
           "trem_atropelo": "The train brushed past — the crew took a hit and got thrown off the tracks.",
@@ -6524,7 +6553,7 @@
             "nome": "Gut-Stabber (?)",
             "sub": "the last henchman left",
             "fala": [
-              "Nobody beats Shadow's Name. Nobody!",
+              "Nobody beats Old Man's Name. Nobody!",
               "If you get past him… no, you're not getting past him."
             ]
           },
@@ -6644,9 +6673,9 @@
         "1204": "Runs illegal power hookups — vanishes among the stalls.",
         "1205": "Works the stall by day, collects by night.",
         "1206": "Collects an old debt only he remembers.",
-        "1207": "Devotee of the dead Shadow, still \"talks to him\".",
+        "1207": "Devotee of the dead Old Man, still \"talks to him\".",
         "1208": "Recycles weapons from junk — unpredictable damage.",
-        "1209": "Lives near where the Shadow fell, the others avoid him.",
+        "1209": "Lives near where the Old Man fell, the others avoid him.",
         "1210": "Strangles with a clothesline, improvised weapon.",
         "1211": "Access to every unit, valuable information.",
         "1212": "Undercover — looks like an ordinary resident.",
@@ -6666,7 +6695,7 @@
         "1305": "Knows what every resident owes, uses it as a mind game.",
         "1306": "\"Weighs\" everything — people included, literally.",
         "1307": "Claims to be the rightful successor, no one agrees.",
-        "1308": "The angriest of the Shadow's three shards.",
+        "1308": "The angriest of the Old Man's three shards.",
         "1309": "The calculating shard — doesn't miss.",
         "1310": "Runs the ground floor.",
         "1311": "Runs a whole floor.",
@@ -6710,7 +6739,7 @@
         "1464": "Scissors' right hand, never misses the final cut.",
         "1500": "Vanishes mid-street, strikes in the dark. Boss of the Track.",
         "1501": "Logs everything, collects everything. Breaks an arm before the face.",
-        "1502": "Took the whole Lowsides when the Shadow fell in the ditch.",
+        "1502": "Took the whole Lowsides when the Old Man fell in the ditch.",
         "1503": "Lives on the tenth floor — you arrive already tired.",
         "1504": "Raised half the kids around here. Knows where to hit to hurt without harm.",
         "1505": "Doesn't fight out of anger — fights because the math works out.",
@@ -6769,12 +6798,12 @@
         "2235": "Doubles the debt if the deadline passes — collects with a metal club.",
         "2236": "Knocks on the door before the boss really collects — street collector from the market.",
         "2237": "\"Weighs\" everything — including people, literally, with an iron scale.",
-        "2301": "The bravest piece of Sombra's shattered faction — sharp knife, zero patience.",
+        "2301": "The bravest piece of the Old Man's shattered faction — sharp knife, zero patience.",
         "2302": "Recycles scrap weapons — pipe in hand, unpredictable damage.",
         "2303": "The youngest of the shards, still proving worth with a short chain.",
         "2304": "Recycles scrap weapons — beat-up pipe, unpredictable damage.",
         "2305": "The most desperate piece of the shattered faction — has nothing left to lose.",
-        "2306": "The most calculated piece of Sombra's old faction — doesn't rush, doesn't miss.",
+        "2306": "The most calculated piece of the Old Man's old faction — doesn't rush, doesn't miss.",
         "2307": "Few attacks, but precise — long needle on the Retalho line in the Baixada.",
         "2401": "Main entrance lookout, warns the whole crew — he sees everything and says nothing to cops.",
         "2402": "Fights for any small reason, always alert and ready to shout.",
@@ -7045,6 +7074,8 @@
       "log_passiva": "🛡 {nome}'s passive: {talento} came into play.",
       "log_status": "😵 {alvo} is now {status}.",
       "log_cura": "💚 {nome} used {talento} on {alvo} (+{n} Grit).",
+      "log_costura_levanta": "🧵 {nome} stitched {alvo} back into the fight (+{n} Grit).",
+      "log_costura_cura": "🧵 {nome} stitched himself up (+{n} Grit).",
       "status": {
         "1": {
           "nome": "Dozing",
@@ -7277,7 +7308,7 @@
         "305": "The brand's misspelled, but it runs just the same. Nobody in the Lowside asks where it came from.",
         "306": "Real silver — so they say. It jingles when its owner walks, and everyone knows he's arrived.",
         "307": "The fridge door that broke in '98. Doesn't keep anything cold, but it takes a punch beautifully.",
-        "308": "A courier's helmet with a half-peeled Shadow sticker. It's saved more heads than a lot of doctors.",
+        "308": "A courier's helmet with a half-peeled Old Man sticker. It's saved more heads than a lot of doctors.",
         "309": "Chunks of truck tire sewn into a vest. Heavy, smelly, and nothing gets through.",
         "310": "PVC pipe cut and strapped to the arm. Cheap, ugly, works.",
         "311": "A work boot with the steel toe poking through. Step on a show-off's foot and the message is sent.",

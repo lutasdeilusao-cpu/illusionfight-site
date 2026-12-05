@@ -70,7 +70,7 @@ export default function GanguesVictory({ onNavigate }) {
     )
   }
 
-  // ── Confronto final contra o Alan — canon: Marelia não fica com você ──
+  // ── Confronto final contra o Retalho — canon: Marélia não fica com você ──
   if (confrontoFinal && victory) {
     return <GanguesVictoryFinal t={t} gangName={store.gangName} podeRecrutar={podeRecrutar} recrutar={recrutar} onNavigate={onNavigate} />
   }

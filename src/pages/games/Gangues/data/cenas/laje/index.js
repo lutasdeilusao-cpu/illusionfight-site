@@ -16,6 +16,8 @@ import { INTERIORES_LAJE } from './interiores.js'
 import { FUNDO_LAJE, FUNDO_INT_LAJE, comFundos } from './fundos.js'
 import { POS_LAJE, ENTRY_ZONES_LAJE } from './posicoes.js'
 
+// O Retalho sempre tem esse bônus de Porrada e Couro; cada linha que sobrou soma +1.
+export const LAJE_BONUS_BASE = 2
 const linhaCortada = (l, cenaProgresso) => Boolean(cenaProgresso?.[l.cena]?.resolvidos?.[l.id])
 
 import { LAJE_POOL_RUA } from './pools.js'
@@ -46,18 +48,23 @@ export const CENA_LAJE = {
 
   // A barra das linhas (GanguesBaixadaHud → BarraLinhas).
   linhas: { lista: LAJE_LINHAS, cortada: linhaCortada },
-  // Fase final: +1 de Porrada e +1 de Couro por linha que sobrou.
+  // Fase final: bônus base de Porrada e Couro + 1 por linha que sobrou.
   ajusteChefe(prog, flags, cenaProgresso) {
     const sobrou = LAJE_LINHAS.filter(l => !linhaCortada(l, cenaProgresso)).length
-    return sobrou ? { A: sobrou, D: sobrou } : null
+    return { A: LAJE_BONUS_BASE + sobrou, D: LAJE_BONUS_BASE + sobrou }
   },
+
+  // O topo não tem volta: sair dele (ou perder lá em cima e ser levado pra
+  // birosca) antes de vencer o Retalho desfaz as fases — sobe de novo do começo.
+  // Vencer uma fase devolve metade do PV de cada um (segundo fôlego pra próxima).
+  topoSemVolta: { interior: 'topo', reinicia: ['fase_costura', 'fase_colcha'], curaEntreFases: 0.5 },
 
   chefe: {
     id: 'boss',
     poiNo: 'laje-chefe',
     tipo: 'treta',
     // A fase 3: O Retalho 100 + a escolta (~75 cada) — GANGUES_CHEFE_BUDGET.laje.
-    nivelRec: 100,
+    nivelRec: 99,
     enemy: 1600,
     boss: 'costura',
     // A Coroa da Laje (133, épico) na vitória — o fim do jogo.

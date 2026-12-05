@@ -1,6 +1,7 @@
 // Peças visuais da Baixada: a linha do trem (dentro do mundo) e a Barra de
 // Respeito (no topo da tela). Só aparecem em cena que tem `trem` / `respeito`.
 
+import { LAJE_BONUS_BASE } from '../../data/cenas/laje/index.js'
 /** Os trilhos na faixa do trem, o apito piscando e o trem cruzando a tela. */
 export function TremFaixa({ trem, fase, t }) {
   return (
@@ -73,7 +74,7 @@ export function BarraLinhas({ cena, cenaProgresso, t }) {
     <div className="gang-respeito gang-caderno">
       <small>{t('games.gangues.cena.laje.linhas_titulo')}</small>
       <span className="gang-respeito__barra">{cortadas.map((c, i) => <i key={i} className={c ? 'is-comprado' : 'is-batido'} />)}</span>
-      <em>{t(sobram ? 'games.gangues.cena.laje.linhas_sobram' : 'games.gangues.cena.laje.linhas_todas', { n: sobram })}</em>
+      <em>{t(sobram ? 'games.gangues.cena.laje.linhas_sobram' : 'games.gangues.cena.laje.linhas_todas', { n: sobram, b: sobram + LAJE_BONUS_BASE })}</em>
     </div>
   )
 }

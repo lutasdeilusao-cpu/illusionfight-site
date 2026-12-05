@@ -456,9 +456,9 @@ const pontosDoCorpo = e => ['A', 'H', 'D', 'PV', 'PM'].reduce((s, k) => s + (Num
  *  `pool` da rua, 2–3 pontos abaixo do inimigo principal da luta (a mesma
  *  regra do 2º corpo de uma dupla), sem repetir molde enquanto der. Bando
  *  que já veio maior fica como está. */
-export function completarBandoMinimo(bando, { territorioId, pool, enemiesData }) {
+export function completarBandoMinimo(bando, { territorioId, pool, enemiesData, semFolga = false }) {
   const piso = GANGUES_MIN_INIMIGOS[territorioId] || 1
-  const minimo = piso > 1 ? piso + GANGUES_FOLGA_BANDO[Math.floor(Math.random() * GANGUES_FOLGA_BANDO.length)] : piso
+  const minimo = piso > 1 && !semFolga ? piso + GANGUES_FOLGA_BANDO[Math.floor(Math.random() * GANGUES_FOLGA_BANDO.length)] : piso
   if (!bando?.length || bando.length >= minimo || !pool?.length) return bando
   const lider = bando[0]
   const pontosLider = pontosDoCorpo(lider)

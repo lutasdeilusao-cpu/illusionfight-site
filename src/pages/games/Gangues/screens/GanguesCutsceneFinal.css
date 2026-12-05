@@ -1,0 +1,117 @@
+@font-face { font-family: 'Barlow Condensed LDI'; src: url('/fonts/BarlowCondensed-ExtraBold.ttf') format('truetype'); font-weight: 800; font-display: swap; }
+
+/* Cutscene final: página de quadrinho que se monta. Os painéis são recortados
+   em diagonal (clip-path no recorte) e o brilho roxo em volta de cada um faz
+   a borda neon na fresta. A ação (tocar) fica no rodapé. */
+.gang-cut {
+  position: fixed; inset: 0 var(--app-gutter); z-index: 31;
+  display: flex; flex-direction: column; gap: 10px;
+  padding: calc(var(--guest-notice-h, 0px) + var(--radio-nina-top-h, 0px) + 12px) 10px max(12px, calc(env(safe-area-inset-bottom, 0px) + 8px));
+  background: var(--gang-breu);
+  overflow: hidden; overscroll-behavior: none; touch-action: manipulation;
+  cursor: pointer; user-select: none;
+}
+.gang-cut__pagina {
+  position: relative; flex: 1 1 auto; min-height: 0;
+}
+.gang-cut__painel { position: absolute; margin: 0; filter: drop-shadow(0 0 1.5px var(--if-violet)) drop-shadow(0 0 5px var(--if-violet)); }
+.gang-cut__recorte { position: absolute; inset: 0; overflow: hidden; background: var(--gang-preto); }
+.gang-cut__recorte img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+
+/* enquadramento da arte dentro do recorte */
+.gang-cut__painel--p01 img { object-position: center 26%; }
+.gang-cut__painel--p01 .gang-cut__fala { max-width: 42%; }
+.gang-cut__painel--p04 img { object-position: center 30%; }
+
+/* molde a: largo em cima, dois embaixo; corte sobe pra direita */
+.gang-cut__pagina--a .gang-cut__painel--1 { top: 0; left: 0; width: 100%; height: 46%; }
+.gang-cut__pagina--a .gang-cut__painel--1 .gang-cut__recorte { clip-path: polygon(0 0, 100% 0, 100% 84%, 0 100%); }
+.gang-cut__pagina--a .gang-cut__painel--2 { top: 39%; left: 0; width: 55%; height: 61%; }
+.gang-cut__pagina--a .gang-cut__painel--2 .gang-cut__recorte { clip-path: polygon(0 13.9%, 100% 7.2%, 85.5% 100%, 0 100%); }
+.gang-cut__pagina--a .gang-cut__painel--3 { top: 39%; left: 46%; width: 54%; height: 61%; }
+.gang-cut__pagina--a .gang-cut__painel--3 .gang-cut__recorte { clip-path: polygon(19.4% 7%, 100% 1.8%, 100% 100%, 4.6% 100%); }
+/* molde b: dois, corte desce pra direita */
+.gang-cut__pagina--b .gang-cut__painel--1 { top: 0; left: 0; width: 100%; height: 58%; }
+.gang-cut__pagina--b .gang-cut__painel--1 .gang-cut__recorte { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 86%); }
+.gang-cut__pagina--b .gang-cut__painel--2 { top: 48%; left: 0; width: 100%; height: 52%; }
+.gang-cut__pagina--b .gang-cut__painel--2 .gang-cut__recorte { clip-path: polygon(0 6.5%, 100% 22%, 100% 100%, 0 100%); }
+/* molde d: dois, corte sobe pra direita */
+.gang-cut__pagina--d .gang-cut__painel--1 { top: 0; left: 0; width: 100%; height: 58%; }
+.gang-cut__pagina--d .gang-cut__painel--1 .gang-cut__recorte { clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%); }
+.gang-cut__pagina--d .gang-cut__painel--2 { top: 48%; left: 0; width: 100%; height: 52%; }
+.gang-cut__pagina--d .gang-cut__painel--2 .gang-cut__recorte { clip-path: polygon(0 22%, 100% 6.5%, 100% 100%, 0 100%); }
+/* molde c: detalhe em cima, plano final grande embaixo */
+.gang-cut__pagina--c .gang-cut__painel--1 { top: 0; left: 0; width: 100%; height: 40%; }
+.gang-cut__pagina--c .gang-cut__painel--1 .gang-cut__recorte { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 82%); }
+.gang-cut__pagina--c .gang-cut__painel--2 { top: 32%; left: 0; width: 100%; height: 68%; }
+.gang-cut__pagina--c .gang-cut__painel--2 .gang-cut__recorte { clip-path: polygon(0 3.4%, 100% 14%, 100% 100%, 0 100%); }
+
+/* falas: o balão e a legenda são arte (assets/arte/final), o jogo só põe o
+   texto. A arte é uma <img> atrás da letra, pra poder espelhar a cauda sem espelhar
+   a letra. Letra oficial: Barlow Condensed ExtraBold, caixa alta. */
+.gang-cut__fala {
+  position: absolute; max-width: 66%; margin: 0; padding: 20px 26px 32px;
+  font: 800 1.08rem/1.08 'Barlow Condensed LDI', 'Barlow Condensed', sans-serif;
+  text-transform: uppercase; text-align: center;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .6));
+}
+.gang-cut__balao { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; }
+.gang-cut__fala > span { position: relative; z-index: 1; display: block; }
+.gang-cut__fala--retalho { color: var(--if-violet); }
+.gang-cut__fala--baixo-esq:not([class*=legenda]), .gang-cut__fala--baixo-dir:not([class*=legenda]) { padding: 32px 26px 20px; }
+.gang-cut__pagina--a .gang-cut__painel--2 .gang-cut__fala { max-width: 88%; }
+.gang-cut__fala--morador, .gang-cut__fala--veio { color: var(--if-amber); }
+/* cauda do lado de quem fala: no canto direito, espelha a arte */
+.gang-cut__fala--alto-dir .gang-cut__balao, .gang-cut__fala--baixo-dir .gang-cut__balao { transform: scaleX(-1); }
+.gang-cut__fala--legenda, .gang-cut__fala--legenda-fim { color: var(--if-amber); padding: 14px 20px; text-align: left; }
+.gang-cut__fala--legenda .gang-cut__balao, .gang-cut__fala--legenda-fim .gang-cut__balao { transform: none; }
+.gang-cut__fala--legenda-fim { font-size: 1rem; letter-spacing: .08em; text-align: center; color: var(--if-violet); }
+.gang-cut__som { position: absolute; width: 46%; height: auto; pointer-events: none; }
+.gang-cut__fala--alto-esq { top: 14%; left: 5%; }
+.gang-cut__fala--alto-dir { top: 14%; right: 5%; }
+.gang-cut__fala--baixo-esq { bottom: 6%; left: 5%; }
+.gang-cut__fala--baixo-dir { bottom: 6%; right: 5%; }
+/* fala com lugar próprio: o balão fica acima de quem fala e a cauda cai na
+   boca dele (a cauda da arte sai do canto de baixo à esquerda) */
+.gang-cut__fala.gang-cut__fala--p01 { top: 4%; left: 30%; max-width: 50%; }
+.gang-cut__fala.gang-cut__fala--p06 { top: 38%; left: 32%; max-width: 54%; }
+.gang-cut__fala.gang-cut__fala--p05 { bottom: 4%; left: 30%; }
+.gang-cut__fala.gang-cut__fala--p12 { top: 3%; left: 2%; right: auto; max-width: 46%; }
+.gang-cut__fala.gang-cut__fala--p11 { top: 12%; right: 4%; max-width: 84%; }
+.gang-cut__painel--2 .gang-cut__fala--alto-esq, .gang-cut__painel--2 .gang-cut__fala--alto-dir { top: 26%; }
+
+.gang-cut__rodape { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; }
+.gang-cut__dica { font: 700 .8rem var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--text-secondary); }
+.gang-cut__pular {
+  min-height: 44px; padding: 0 18px; border: 1px solid var(--if-violet); background: transparent;
+  font: 800 .8rem var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--if-violet); cursor: pointer;
+}
+
+/* fim da temporada: tudo escuro, logo do jogo grande, o texto e a marca */
+.gang-cut__fim {
+  position: absolute; inset: 0; z-index: 5;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+  padding: 24px; background: #000;
+}
+.gang-cut__fim { overflow: hidden; }
+.gang-cut__fim > * { position: relative; z-index: 1; }
+.gang-cut__fim > .gang-cut__fim-bg { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.gang-cut__fim > .gang-cut__fim-veu { position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse 70% 38% at 50% 45%, rgba(0,0,0,.72), rgba(0,0,0,.25) 70%, transparent), linear-gradient(transparent 70%, rgba(0,0,0,.5)); }
+.gang-cut__fim-jogo { width: min(96%, 460px); height: auto; filter: drop-shadow(0 0 24px rgba(168, 85, 247, .55)); }
+.gang-cut__fim-texto {
+  margin: 0; text-align: center; color: var(--if-amber);
+  font: 800 2.1rem/1.05 'Barlow Condensed LDI', 'Barlow Condensed', sans-serif; text-transform: uppercase;
+  text-shadow: 0 0 18px rgba(245, 166, 35, .45);
+}
+.gang-cut__fim-ldi { width: min(62%, 260px); height: auto; opacity: .9; }
+
+/* tempestade de retalhos (VFX do painel p04) */
+.gang-cut__tempestade { position: absolute; inset: 0; z-index: 4; overflow: hidden; pointer-events: none; }
+.gang-cut__clarao { position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 10%, #f3e8ff, rgba(168, 85, 247, .7) 40%, transparent 75%); mix-blend-mode: screen; }
+.gang-cut__retalho { position: absolute; width: 22%; height: auto; filter: drop-shadow(0 0 6px rgba(168, 85, 247, .8)); }
+.gang-cut__pagina--treme { animation: gang-cut-treme .5s cubic-bezier(.36, .07, .19, .97) .05s 1 both; }
+@keyframes gang-cut-treme {
+  10%, 90% { translate: -2px 1px; } 20%, 80% { translate: 4px -2px; }
+  30%, 50%, 70% { translate: -6px 3px; } 40%, 60% { translate: 6px -3px; } 100% { translate: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) { .gang-cut__retalho { display: none; } .gang-cut__pagina--treme { animation: none; } }

@@ -887,7 +887,7 @@
         "1453": "Mano del Turco",
         "1454": "Caja Fuerte",
         "1455": "Pedazo Mayor",
-        "1456": "Nombre del Sombra",
+        "1456": "Nombre del Viejo",
         "1457": "Bloque Entero",
         "1458": "Llave Maestra Mayor",
         "1459": "Segunda Madre",
@@ -4212,7 +4212,7 @@
             "tú también tienes filo, ¿eh? 😳"
           ],
           "player_near_death": [
-            "la Baixada es mía desde que cayó Sombra 😈",
+            "la Baixada es mía desde que cayó el Viejo 😈",
             "ven a tomar el resto 🙏"
           ],
           "enemy_near_death": [
@@ -4394,8 +4394,8 @@
           "bonde_sinal": "La Banda del Semáforo",
           "cobranca_turco": "El Cobro",
           "os_gato": "Los Gato",
-          "sombra_rubra": "Sombra Roja",
-          "sombra_fria": "Sombra Fría",
+          "sombra_rubra": "Zanjón Rojo",
+          "sombra_fria": "Zanjón Frío",
           "os_restos": "Los Restos",
           "bonde_predio": "La Banda de los Bloques",
           "os_andar_de_cima": "Los de Arriba",
@@ -4438,7 +4438,7 @@
         "territorios": {
           "pista": {
             "nome": "La Pista",
-            "desc": "El asfalto crudo de abajo. Chicos corriendo atrás de cadenas, vendiendo chicle, con el ojo en todo. La Rato de Pista sin sueños grandes, el Bonde do Sinal haciendo plata con información. Nadie de peso todavía — pero todo dueño de bandera pisó acá primero. El Retazo pisó. Un chico llamado Alan también va a pisar, más adelante — solo que a él todavía no le tocó. Ahora es tu turno."
+            "desc": "El asfalto crudo de abajo. Chicos corriendo atrás de cadenas, vendiendo chicle, con el ojo en todo. La Rato de Pista sin sueños grandes, el Bonde do Sinal haciendo plata con información. Nadie de peso todavía — pero todo dueño de bandera pisó acá primero. El Retazo pisó. Ahora es tu turno."
           },
           "feira": {
             "nome": "La Feria",
@@ -4446,7 +4446,7 @@
           },
           "baixada": {
             "nome": "La Bajada",
-            "desc": "Al otro lado de las vías. La facción del Sombra se partió en tres cuando murió. Roja, Fría y los Restos se muerden entre sí antes de morderte a ti."
+            "desc": "Al otro lado de las vías. La facción del Viejo del Zanjón se partió en tres cuando murió. Roja, Fría y los Restos se muerden entre sí antes de morderte a ti."
           },
           "vila": {
             "nome": "El Conjunto",
@@ -4468,13 +4468,42 @@
         "falas": {
           "ponto": "{territorio}. Ese punto es de {gangue}, hermano. {suaGangue} no pasa de aquí gratis."
         },
+        "cutscene": {
+          "p01": "¿Ustedes creen que ganaron algo?",
+          "p02": "Yo cosí seis barrios. Seis. Puntada por puntada.",
+          "p03_som": "TRAC",
+          "p03": "El hilo no sostiene nada solo. Sostiene el que tira.",
+          "p04_som": "FIUUUSH",
+          "p05": "Ahora tiren ustedes. Quiero ver si aguantan.",
+          "p06": "Cayó... ¡cayó el Retazo!",
+          "p07a": "Dos semanas después, el mapa se partió otra vez.",
+          "p07b": "Nadie sostiene Marélia. Ni él pudo.",
+          "p08": "Pero la leyenda de la costura quedó.",
+          "p09": "Diez años después, alguien iba a aprender de ella.",
+          "tocar": "Toca para seguir",
+          "pular": "Saltar",
+          "temporada": "Fin de la primera temporada",
+          "p11": "Y Marélia va a tener un rey de verdad.",
+          "p10": "Un día, uno de ustedes va a subir hasta la cima de toda esta mierda.",
+          "p12": "La costura cayó, muchacho. Pero la idea se quedó en el aire.",
+          "intro": {
+            "i01": "Marélia. Siete barrios.",
+            "i02": "Un dueño.",
+            "i03": "Dicen que cosió la ciudad, pedazo por pedazo.",
+            "i04": "Cada barrio paga su cuota.",
+            "i05": "Quien no paga, desaparece.",
+            "i06": "Año 10. La Pista.",
+            "i07": "¿Quieres subir, muchacho? Empieza desde abajo.",
+            "shhk": "¡SHHK!"
+          }
+        },
         "final": {
           "code": "LA SUBIDA TERMINA AQUÍ",
           "titulo": "MARÉLIA NO COSE",
           "paragrafos": [
             "{gangue} tumbó al Retazo en la Azotea. Marélia entera lo vio.",
             "Y ahí entendiste lo que él ya sabía. Dos semanas y el mapa estaba partido otra vez — barrios para un lado, puntos para el otro. Nadie sostiene esta ciudad. Él no. Tú tampoco.",
-            "Años después un chico de pelo raro iba a lograr lo que ninguno de los dos pudo. Se llamaba Alan. Pero esa es otra historia — y estás en ella, justo al principio."
+            "Pero la leyenda de la costura quedó. Diez años después, alguien iba a aprender de ella. Esa es otra historia — y estás en ella, justo al principio."
           ]
         }
       },
@@ -4587,8 +4616,8 @@
           "fase_2_nome": "FASE 2 · LA COLCHA",
           "fase_3_nome": "FASE 3 · EL RETAZO",
           "linhas_titulo": "LOS HILOS DEL RETAZO",
-          "linhas_sobram": "{n} hilo(s) todavía cosido(s): +{n} de Trompada y Cuero para él",
-          "linhas_todas": "todos los hilos cortados",
+          "linhas_sobram": "{n} hilo(s) todavía cosido(s): +{b} de Trompada y Cuero para él",
+          "linhas_todas": "todos los hilos cortados: solo +{b} de Trompada y Cuero para él",
           "ultima_guarda": {
             "nome": "Última Guardia",
             "sub": "nada pasa sin ser visto",
@@ -4798,7 +4827,7 @@
               "nome": "El hilo del Retazo en la Bajada",
               "sub": "Costura Fina, del otro lado del tren",
               "fala": [
-                "Los tres pedazos de la Sombra le responden a él. Por mi mano.",
+                "Los tres pedazos del Viejo le responden a él. Por mi mano.",
                 "Ven a cortarlo. El tren no espera y yo tampoco."
               ],
               "escolhas": {
@@ -5701,7 +5730,7 @@
         "pista": {
           "chegada": [
             "Esta es la Pista, chico. El asfalto de abajo — la raíz de todo.",
-            "Todo el que hoy es alguien empezó rasguñando este piso. El Retazo empezó acá. Un chico llamado Alan también va a arrancar así, en otro lado — solo que a él todavía no le tocó. Ahora te toca demostrar que no eres uno más.",
+            "Todo el que hoy es alguien empezó rasguñando este piso. El Retazo empezó acá. Y algún día va a salir de este mismo piso alguien más grande que él. Ahora te toca demostrar que no eres uno más.",
             "Toma los puntos de la pibada, haz correr tu nombre boca a boca. Cuando toda la Pista sepa que existes, Carbón baja de la oscuridad a encararte de frente — ahí vas a saber si tienes madera.",
             "Dale. Toca todo lo que se prenda."
           ],
@@ -6427,7 +6456,7 @@
           },
           "chegada": [
             "Esta es la Bajada, chico. Del otro lado de las vías del tren.",
-            "Cuando el Sombra cayó al zanjón, su banda se partió en tres: la Sangría, el Hielo y la Sobra. Hay un creído acá que dice que manda en todo — se hace llamar Perfora-Tripas y vive escapando.",
+            "Cuando el Viejo cayó al zanjón, su banda se partió en tres: la Sangría, el Hielo y la Sobra. Hay un creído acá que dice que manda en todo — se hace llamar Perfora-Tripas y vive escapando.",
             "Acá nadie te respeta gratis. Cada pelea que ganas es respeto en tu cuenta.",
             "Y ojo con el tren: cuando pita, sal de las vías."
           ],
@@ -6436,7 +6465,7 @@
           "checklist_passagem": "El viejo se despertó. Ve a la entrada a enfrentar al dueño de la Bajada.",
           "hint_cafe_falta": "El creído lo largó: el dueño de la Bajada es el viejo de la entrada. Conseguí un café en la panadería de Doña Cida.",
           "hint_cafe_pronto": "Café en la mano. Llévalo al viejo de la entrada.",
-          "pich": "SOMBRA VIVE",
+          "pich": "VIEJO VIVE",
           "grafite": "EL TREN NO\nESPERA",
           "trem_apito": "🚨 VIENE EL TREN",
           "trem_atropelo": "El tren pasó rozando — la tropa se comió un golpe y salió despedida de las vías.",
@@ -6524,7 +6553,7 @@
             "nome": "El Perfora-Tripas (?)",
             "sub": "el último matón que quedó",
             "fala": [
-              "¡Nadie le gana al Nombre del Sombra! ¡Nadie!",
+              "¡Nadie le gana al Nombre del Viejo! ¡Nadie!",
               "Si pasas por él… no, no vas a pasar."
             ]
           },
@@ -6644,9 +6673,9 @@
         "1204": "Hace conexiones clandestinas de luz — se pierde entre los puestos.",
         "1205": "Atiende el puesto de día, cobra de noche.",
         "1206": "Cobra una deuda vieja que sólo él recuerda.",
-        "1207": "Devoto del Sombra muerto, aún \"habla con él\".",
+        "1207": "Devoto del Viejo muerto, aún \"habla con él\".",
         "1208": "Recicla armas de chatarra — daño impredecible.",
-        "1209": "Vive cerca de donde cayó el Sombra, los demás lo evitan.",
+        "1209": "Vive cerca de donde cayó el Viejo, los demás lo evitan.",
         "1210": "Estrangula con cuerda de tendedero, arma improvisada.",
         "1211": "Acceso a cada piso, información valiosa.",
         "1212": "Infiltrado — parece un vecino común.",
@@ -6666,7 +6695,7 @@
         "1305": "Sabe lo que debe cada vecino, lo usa como arma psicológica.",
         "1306": "\"Pesa\" todo — gente incluida, literalmente.",
         "1307": "Se dice sucesor legítimo, nadie lo reconoce.",
-        "1308": "El pedazo más bravo de los tres del Sombra.",
+        "1308": "El pedazo más bravo de los tres del Viejo.",
         "1309": "El pedazo calculador — no falla.",
         "1310": "Controla la planta baja.",
         "1311": "Manda un piso entero.",
@@ -6710,7 +6739,7 @@
         "1464": "Mano derecha de Tijera, nunca falla el corte final.",
         "1500": "Se esfuma en plena calle, pega en lo oscuro. Jefe de la Pista.",
         "1501": "Anota todo, cobra todo. Rompe un brazo antes que la cara.",
-        "1502": "Se quedó con toda la Bajada cuando el Sombra cayó a la zanja.",
+        "1502": "Se quedó con toda la Bajada cuando el Viejo cayó a la zanja.",
         "1503": "Vive en el décimo piso — llegas ya cansado.",
         "1504": "Crió a la mitad de los niños de la zona. Sabe dónde pegar para doler sin dañar.",
         "1505": "No pelea por rabia — pelea porque la cuenta cuadra así.",
@@ -6769,12 +6798,12 @@
         "2235": "Duplica la deuda si se pasa el plazo — cobra con macana de metal.",
         "2236": "Golpea la puerta antes de que el jefe cobre en serio — cobrador de calle del mercado.",
         "2237": "\"Pesa\" todo — incluida la gente, literalmente, con una balanza de hierro.",
-        "2301": "El pedazo más bravo de la facción rota del Sombra — cuchillo afilado, cero paciencia.",
+        "2301": "El pedazo más bravo de la facción rota del Viejo — cuchillo afilado, cero paciencia.",
         "2302": "Recicla armas de chatarra — tubo en mano, daño imprevisible.",
         "2303": "El más joven de los pedazos, aún probando su valor con cadena corta.",
         "2304": "Recicla armas de chatarra — tubo gastado, daño imprevisible.",
         "2305": "El pedazo más desesperado de la facción rota — no tiene nada que perder.",
-        "2306": "El pedazo más calculador de la antigua facción del Sombra — no se apura, no falla.",
+        "2306": "El pedazo más calculador de la antigua facción del Viejo — no se apura, no falla.",
         "2307": "Pocos ataques, pero certeros — aguja larga en la línea del Retalho en la Baixada.",
         "2401": "Vigía de la entrada principal, avisa a toda la banda — ve todo y no dice nada a la policía.",
         "2402": "Pelea por cualquier motivo pequeño, siempre alerta y listo para dar el grito.",
@@ -7045,6 +7074,8 @@
       "log_passiva": "🛡 Pasiva de {nome}: {talento} entró en juego.",
       "log_status": "😵 {alvo} quedó {status}.",
       "log_cura": "💚 {nome} usó {talento} en {alvo} (+{n} de Aguante).",
+      "log_costura_levanta": "🧵 {nome} cosió a {alvo} de vuelta a la pelea (+{n} de Aguante).",
+      "log_costura_cura": "🧵 {nome} se cosió (+{n} de Aguante).",
       "status": {
         "1": {
           "nome": "Pajareando",
@@ -7277,7 +7308,7 @@
         "305": "La marca está mal escrita, pero corre igual. Nadie en la Bajada pregunta de dónde salió.",
         "306": "Plata de verdad — dicen. Tintinea cuando el dueño camina, y todos saben que llegó.",
         "307": "La puerta de la heladera que se rompió en el 98. Ya no enfría nada, pero aguanta trompadas de lujo.",
-        "308": "Casco de motoquero con la calcomanía del Sombra medio arrancada. Salvó más cabezas que muchos médicos.",
+        "308": "Casco de motoquero con la calcomanía del Viejo medio arrancada. Salvó más cabezas que muchos médicos.",
         "309": "Pedazos de neumático de camión cosidos en un chaleco. Pesado, apestoso, y nadie pasa.",
         "310": "Caño de PVC cortado y atado al brazo. Barato, feo, funciona.",
         "311": "Bota de obra con la puntera de acero asomando. Pisas el pie del creído y el mensaje llega.",

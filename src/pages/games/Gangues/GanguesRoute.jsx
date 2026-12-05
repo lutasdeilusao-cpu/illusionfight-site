@@ -30,6 +30,7 @@ import { gerarBandoInimigo, gerarBandoChefe, gerarBandoRevezamento, suavizarPrim
 import { ajustarPontosFixo, GANGUES_FRUSTRACAO_LIMIAR } from './data/ganguesDificuldade.js'
 import GuestNotice from '../../../components/GuestNotice/GuestNotice'
 import enemiesData from './data/gangues-enemies.json'
+import { GANGUES_TERRITORIO_POR_ID } from './data/ganguesTerritorios.js'
 import { montarBandoFixo } from './data/ganguesBandoFixo.js'
 import { useModoControle } from './hooks/ganguesControle'
 import GanguesTitulo from './screens/GanguesTitulo'
@@ -350,7 +351,9 @@ export default function GanguesRoute() {
     // Mínimo de inimigos do bairro (GANGUES_MIN_INIMIGOS): vale pra toda luta,
     // inclusive Rinha e Clube; os que faltam entram como capangas mais fracos.
     const bairroDaLuta = alvo.clube ? alvo.voltar?.territorioId : alvo.territorioId
-    if (!alvo.bandoFixo?.length) enemyTeam = completarBandoMinimo(enemyTeam, { territorioId: bairroDaLuta, pool: CENAS_POR_ID[bairroDaLuta]?.poolCapangas, enemiesData })
+    if (!alvo.bandoFixo?.length) enemyTeam = completarBandoMinimo(enemyTeam, { territorioId: bairroDaLuta, pool: CENAS_POR_ID[bairroDaLuta]?.poolCapangas, enemiesData, semFolga: Boolean(alvo.isChefe && GANGUES_TERRITORIO_POR_ID[alvo.territorioId]?.chefe?.bandoExato) })
+    // Chefe com COSTURA (o Retalho na luta final): levanta caído a cada 3 rodadas (costuraDoChefe).
+    if (alvo.isChefe && GANGUES_TERRITORIO_POR_ID[alvo.territorioId]?.chefe?.costura && enemyTeam[0]) enemyTeam = [{ ...enemyTeam[0], costura: true }, ...enemyTeam.slice(1)]
     // Ajuste na ficha do LÍDER desta luta (vem da cena — ver iniciarTreta em
     // GanguesCena.jsx): o ponto fraco do chefe (Feira: −2 Couro com as 3
     // páginas da caderneta) ou o inimigo mais forte contra devedor (+1 Pique).

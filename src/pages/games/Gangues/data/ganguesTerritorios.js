@@ -173,7 +173,7 @@ export const GANGUES_TERRITORIOS = [
       { id: 'laje-2', gangue: 'bonde_costura', enemy: 1320, pontosFixo: proximoDegrauLadder() },
       { id: 'laje-3', gangue: 'bonde_costura', enemy: 1463, pontosFixo: proximoDegrauLadder() },
     ],
-    chefe: { id: 'laje-chefe', gangue: 'bonde_costura', enemy: 1600, boss: 'costura', ehFinal: true },
+    chefe: { id: 'laje-chefe', gangue: 'bonde_costura', enemy: 1600, boss: 'costura', ehFinal: true, costura: true, bandoExato: true },
   },
 ]
 

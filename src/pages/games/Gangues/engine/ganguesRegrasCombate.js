@@ -124,3 +124,31 @@ export function aplicarItem(lista, actorKey, alvoKey, delta) {
     return { ...c, ...cura, statuses }
   })
 }
+
+/** A COSTURA do chefe (inimigo com `costura`, o Retalho na luta final): a cada
+ *  3 rodadas fechadas ele levanta o capanga caído mais forte com 40% do PV (até
+ *  3 vezes na luta); sem ninguém no chão, recupera 12% do próprio PV.
+ *  Devolve { lista, evento } ou null quando não age nesta rodada. */
+export const COSTURA_A_CADA = 3
+export const COSTURA_MAX = 3
+export function costuraDoChefe(lista, rodadaFechada) {
+  if (!rodadaFechada || rodadaFechada % COSTURA_A_CADA !== 0) return null
+  const chefe = lista.find(c => c.side === 'enemy' && c.costura && c.pv > 0)
+  if (!chefe) return null
+  const caidos = lista.filter(c => c.side === 'enemy' && c.pv <= 0 && c.key !== chefe.key)
+  const feitas = chefe.costurasFeitas || 0
+  if (caidos.length && feitas < COSTURA_MAX) {
+    const alvo = [...caidos].sort((a, b) => b.pvMax - a.pvMax)[0]
+    const pv = Math.max(1, Math.round(alvo.pvMax * 0.4))
+    return {
+      lista: lista.map(c => c.key === alvo.key ? { ...c, pv, statuses: [] } : c.key === chefe.key ? { ...c, costurasFeitas: feitas + 1 } : c),
+      evento: { type: 'costura', side: 'enemy', actorKey: chefe.key, targetKey: alvo.key, curado: pv, levantou: true },
+    }
+  }
+  if (chefe.pv >= chefe.pvMax) return null
+  const cura = Math.min(chefe.pvMax - chefe.pv, Math.max(1, Math.round(chefe.pvMax * 0.12)))
+  return {
+    lista: lista.map(c => c.key === chefe.key ? { ...c, pv: c.pv + cura } : c),
+    evento: { type: 'costura', side: 'enemy', actorKey: chefe.key, targetKey: chefe.key, curado: cura, levantou: false },
+  }
+}

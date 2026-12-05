@@ -201,6 +201,25 @@ export default function createGanguesBiroscaSlice(set, get) {
       return true
     },
 
+    // Segundo fôlego (fase vencida no topo sem volta): cada um da tropa,
+    // inclusive quem caiu, recupera `frac` do PV máximo, sem passar do máximo.
+    curarTropaFracao: (frac) => {
+      const pvAtualPorId = Object.fromEntries(get()._deficitTropa().map(d => [d.id, d]))
+      const aplicar = m => {
+        const norm = normalizeGanguesLoadout(m)
+        const attrs = getGanguesAttributesWithEquip(norm.attributes)
+        const res = applyGanguesEquipResources(getGanguesResources(norm.combat_path, attrs?.PV, attrs?.PM), norm.attributes?.equipment)
+        const atual = Math.max(0, res.pvMax - (pvAtualPorId[m.id]?.pv || 0))
+        return { ...m, attributes: { ...m.attributes, pv_atual: Math.min(res.pvMax, atual + Math.round(res.pvMax * frac)) } }
+      }
+      set(state => {
+        const roster = state.roster.map(aplicar)
+        const byId = new Map(roster.map(m => [m.id, m]))
+        return { roster, activeParty: state.activeParty.map(m => byId.get(m.id) || m) }
+      })
+      get().saveParticipantProgress(get().roster.map(m => m.id))
+    },
+
     // Choque do Quadro de Luz (Feira): tira `n` de PV de cada um da tropa,
     // sem nunca derrubar ninguém (fica com pelo menos 1).
     choqueTropa: (n) => {
