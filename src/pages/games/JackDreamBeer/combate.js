@@ -2,7 +2,7 @@ import { CONFRONTOS_MASMORRAS, MASMORRAS, TRECHOS_MASMORRAS } from './masmorras.
 import { ALBUM, CONFRONTOS_ALBUM, ROTAS_ALBUM, TRECHOS_ALBUM } from './album.js'
 import { NIVEL_MURO, NIVEL_PERSONAGEM_MAX, nivelDoBando, nivelMinimoDoDegrau } from './progressao.js'
 import { CIDADES, ESPOLIO_DO_RIVAL, ITENS_CURA, LOCAL_DA_TAREFA, ROTAS } from './world.js'
-import { atributosMembro, FAIXAS } from './bando.js'
+import { atributosMembro, FAIXAS, vidaDisponivel } from './bando.js'
 
 export { atributosMembro, efeitosDoClima, equipados, itemAtivo, melhoria } from './bando.js'
 
@@ -273,7 +273,6 @@ function soltarEspolio(batalha, encontro) {
 export const CARGA_ESPECIAL = 4
 export const LIMITE_PASSOS = 3000
 const LIMIAR_CURA_AUTO = .3
-const REGENERACAO_TRECHO = .1
 const ORDEM_CURA_AUTO = ['cafe', 'caldo', 'ressaca']
 
 // Em 36 unidades da linha do tempo, rápida age 9 vezes, média 6 e lenta 4.
@@ -296,11 +295,11 @@ export function criarBatalhaDeBando(estado, rota, { anterior, nivel = anterior?.
     const atributos = atributosMembro(estado, id)
     const salvo = anterior?.combatentes?.find(membro => membro.id === id)
       ?? (id === 'jack' ? anterior : null)
-    const vida = salvo?.vida ?? atributos.vida
+    const vida = salvo?.vida ?? vidaDisponivel(estado, id, atributos.vida)
     return {
       ...atributos, ...Object.fromEntries(Object.keys(atributos)
         .filter(campo => salvo?.[campo] != null).map(campo => [campo, salvo[campo]])),
-      id, faixa: FAIXAS[i], vida, vidaMax: salvo?.vidaMax ?? atributos.vida,
+      id, faixa: FAIXAS[i], vida, vidaInicial: salvo?.vidaInicial ?? salvo?.vidaMax ?? vida, vidaMax: salvo?.vidaMax ?? atributos.vida,
       carga: salvo?.carga ?? 0, proximoTurno: salvo?.proximoTurno ?? INTERVALO[atributos.velocidade],
       golpes: salvo?.golpes ?? 0, ko: vida <= 0, alvo: null,
     }
@@ -567,6 +566,9 @@ export function passoCombate(batalha, { estoque = {}, curaAuto = false, comando 
   if (desfechoDoCombate(batalha)) return batalha
   const confronto = encontroAtual(batalha)
   const lutando = batalha.vidaRival != null && !!confronto
+  if (lutando && batalha.aproximando) {
+    return { ...batalha, passo: batalha.passo + 1, proximo: batalha.proximo + SEGUNDOS_POR_PASSO, aproximando: false }
+  }
   const vivos = lutando ? batalha.combatentes.filter(membro => !membro.ko) : []
   const prontos = vivos.filter(especialPronto)
   const antecipado = alvoDoEspecial(batalha, comando)
@@ -580,7 +582,6 @@ export function passoCombate(batalha, { estoque = {}, curaAuto = false, comando 
   if (manual) return aplicarCura(base, manual, comando.item)
   const auto = curaAuto && lutando && !antecipado && !combo ? curaAutomatica(batalha, estoque) : null
   if (auto) return aplicarCura(base, auto.alvo, auto.item)
-  if (lutando && batalha.aproximando) return { ...base, aproximando: false, comando }
   if (lutando) return lutar(batalha, base, confronto, { vivos, prontos, antecipado, esperando, combo })
   const trecho = trechoAtual(batalha.rota, batalha.distancia)
   const distancia = Math.min(trecho.fim, confronto?.inicio ?? 100, batalha.distancia + 100 / batalha.duracao)
@@ -589,11 +590,7 @@ export function passoCombate(batalha, { estoque = {}, curaAuto = false, comando 
     return { ...base, inimigos: [], saindoDoTrecho: true }
   }
   const mudouTrecho = naSaida && distancia < 100
-  const combatentes = mudouTrecho ? batalha.combatentes.map(membro => membro.ko ? membro : {
-    ...membro, vida: Math.min(membro.vidaMax,
-      membro.vida + Math.max(1, Math.round(membro.vidaMax * REGENERACAO_TRECHO))),
-  }) : batalha.combatentes
-  const caminhada = projetarJack({ ...base, distancia, combatentes, inimigos: [], saindoDoTrecho: false })
+  const caminhada = projetarJack({ ...base, distancia, inimigos: [], saindoDoTrecho: false })
   if (!mudouTrecho && distancia === confronto?.inicio) {
     return iniciarEncontro(caminhada, confronto)
   }

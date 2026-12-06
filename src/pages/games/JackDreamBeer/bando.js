@@ -196,3 +196,8 @@ export function atributosMembro(estado, id) {
     emboscada: fx.emboscada, frio: fx.frio,
   }
 }
+
+
+export function vidaDisponivel(estado, id, maxima = atributosMembro(estado, id).vida) {
+  return Math.max(0, maxima - (estado.bando?.membros[id]?.ferimentos ?? 0))
+}

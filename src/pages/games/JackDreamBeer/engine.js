@@ -3,7 +3,7 @@ import { MARCOS_ALBUM, ROTAS_ALBUM, progressoMarcoAlbum, rotaAlbumLiberada } fro
 import { CONFRONTOS, DEGRAU, criarBatalhaDeBando, fatorPremio, nivelAberto, nivelDe, nivelMinimoDaRota,
   ordenarCombatentes, passoCombate, podeComandarCombate, resumirCombate, SEGUNDOS_POR_PASSO, VERSAO_PERCURSO } from './combate.js'
 import { ajustarOrdemDoBando, atributosMembro, efeitosDoClima, equipados, equiparMembro, formarBando,
-  itemAtivoNoBando, novoBando, podeEquipar, recrutarMembro, restricaoDeCompra } from './bando.js'
+  itemAtivoNoBando, novoBando, podeEquipar, recrutarMembro, restricaoDeCompra, vidaDisponivel } from './bando.js'
 import { CIDADES, ITENS, ITENS_CURA, LOJAS, LOJA_CURA, ESPOLIOS, MELHORIA_MAX, ROTAS, SERVICOS, custoMelhoria } from './world.js'
 import { NIVEL_MURO, darXpAoBando, donoExclusivo, nivelDoBando, nivelMinimoDoItem, xpDaVitoria } from './progressao.js'
 import { MISSOES, atualizarMissoes } from './missoes.js'
@@ -295,6 +295,7 @@ export function obstaculoParaIniciar(estado, id) {
   if (estado.batalha) return 'rotaComBatalha'
   if (estado.rotas[id]?.proximo != null) return 'rotaEmCurso'
   if (CONFRONTOS[id] && estado.resultado) return 'rotaComResultado'
+  if (CONFRONTOS[id] && !bandoPodeLutar(estado)) return 'bandoFerido'
   if (!podePagar(estado.saldo, ROTAS[id].custo)) return 'saldo'
   return null
 }
@@ -307,11 +308,43 @@ function premioDaRota(estado, id, nivel = CONFRONTOS[id] ? nivelDe(estado, id) :
   return premio
 }
 
+const SEGUNDOS_DESCANSO_POR_HP = 20
+
+function bandoPodeLutar(estado) {
+  return estado.bando.party.some(id => vidaDisponivel(estado, id) > 0)
+}
+
+function guardarFerimentos(estado, batalha) {
+  const membros = { ...estado.bando.membros }
+  for (const combatente of batalha.combatentes) {
+    const { id, vida, vidaInicial, vidaMax } = combatente
+    const membro = membros[id]
+    const anterior = membro.ferimentos ?? 0
+    const ferimentos = Math.max(0, Math.min(atributosMembro(estado, id).vida,
+      anterior + (vidaInicial ?? vidaMax - anterior) - vida))
+    if (ferimentos !== anterior) membros[id] = { ...membro, ferimentos }
+  }
+  return { ...estado, bando: { ...estado.bando, membros } }
+}
+
+function descansarBando(estado, segundos) {
+  const { bando } = estado
+  if (segundos <= 0 || estado.batalha || Object.values(estado.rotas).some(rota => rota.batalha) ||
+    !Object.values(bando.membros).some(membro => membro.ferimentos > 0)) return estado
+  const descanso = (bando.descanso ?? 0) + segundos
+  const cura = Math.floor(descanso / SEGUNDOS_DESCANSO_POR_HP)
+  const membros = cura ? Object.fromEntries(Object.entries(bando.membros).map(([id, membro]) =>
+    [id, membro.ferimentos > 0 ? { ...membro, ferimentos: Math.max(0, membro.ferimentos - cura) } : membro])) : bando.membros
+  return { ...estado, bando: { ...bando, membros, descanso: descanso % SEGUNDOS_DESCANSO_POR_HP } }
+}
+
 function iniciarRodada(estado, id, auto) {
   estado = aplicarOrdem(estado)
   const rota = ROTAS[id]
-  if (!podePagar(estado.saldo, rota.custo)) {
-    if (!auto) return { ...estado, erro: 'saldo' }
+  const erro = CONFRONTOS[id] && !bandoPodeLutar(estado) ? 'bandoFerido'
+    : !podePagar(estado.saldo, rota.custo) ? 'saldo' : null
+  if (erro) {
+    if (!auto) return { ...estado, erro }
     return registrar({
       ...estado,
       rotas: { ...estado.rotas, [id]: { auto: false, estado: 'interrompida', proximo: null } },
@@ -491,7 +524,7 @@ function lutaAutomatica(estado, id, atividade, batalha, r) {
   const { nivel } = batalha
   const espolio = espolioDaLuta(r, id, batalha.nivelDoBando, atividade.inicio)
   const premio = r.venceu ? premioDaRota(estado, id, nivel, batalha.combatentes.map(membro => membro.id)) : {}
-  let atual = creditarPremio(estado, espolio)
+  let atual = creditarPremio(guardarFerimentos(estado, batalha), espolio)
   atual = atualizarMissoes(registrarRivais(atual, r.rivais))
   const manteveNivel = nivelDe(atual, id) === nivel
   if (!r.venceu && manteveNivel && nivel > 1) {
@@ -526,6 +559,7 @@ function creditarRota(estado, id, premio = premioDaRota(estado, id)) {
 
 function abrirBatalha(estado, id) {
   estado = aplicarOrdem(estado)
+  if (!bandoPodeLutar(estado)) return { ...estado, erro: 'bandoFerido' }
   const { custo } = ROTAS[id]
   if (!podePagar(estado.saldo, custo)) return { ...estado, erro: 'saldo' }
 
@@ -547,7 +581,7 @@ function encerrarBatalha(estado, desfecho) {
   const premio = venceu ? premioDaRota(estado, id, batalha.nivel ?? 1, batalha.combatentes.map(membro => membro.id)) : {}
   const espolio = espolioDaLuta(batalha, id, batalha.nivelDoBando, batalha.inicio)
   const base = {
-    ...estado,
+    ...guardarFerimentos(estado, batalha),
     batalha: null,
     resultado: { rota: id, desfecho, origem: batalha.origem, distancia: batalha.distancia, nivel: batalha.nivel ?? 1,
       premio, espolio: espolio ?? {} },
@@ -623,6 +657,7 @@ export function avancar(estado, intervalo) {
       const { lotes, cervejaria } = produzirMalte(atual.cervejaria, decorrido)
       atual = { ...atual, cervejaria, saldo: ajustarSaldo(atual.saldo, { puroMalte: lotes }) }
     }
+    atual = descansarBando(atual, decorrido)
     for (const [id, rota] of eventos) {
       if (rota.batalha) atual = seguirRodada(atual, id, rota)
       else if (rota.proximo <= proximosSegundos) atual = concluirRodada(atual, id)

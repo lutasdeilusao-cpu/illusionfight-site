@@ -280,6 +280,7 @@
 .jdb-percurso-rival[data-entrada="true"] {
   animation: jdb-rival-entrada calc(var(--jdb-passo-tempo) * .9) linear;
 }
+.jdb-luta-palco[data-saindo] :is(.jdb-luta-cenario, .jdb-luta-chao) { transition: none; }
 .jdb-luta-palco[data-saindo] .jdb-percurso-membro { left: calc(100% + var(--jdb-altura-sprite)); }
 
 .jdb-luta-setor {

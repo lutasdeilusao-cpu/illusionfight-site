@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { arteJack } from './arte'
 import { FolhaMembro, RetratoMembro } from './Batalha'
-import { atributosMembro, equipados, efeitosDoClima, itemAtivo, restricaoDoItem } from './bando'
+import { atributosMembro, equipados, efeitosDoClima, itemAtivo, restricaoDoItem, vidaDisponivel } from './bando'
 import { DadosDoItem, XpMembro } from './Progresso'
 import { ESPACOS, ESPOLIOS, ITENS, MELHORIA_MAX, custoMelhoria } from './world'
 import { IconeMoeda } from './IconeCerveja'
@@ -64,7 +64,7 @@ export default function Bolsa({ estado, t, descricao, agir }) {
       )}
       <XpMembro membro={estado.bando.membros[membro]} t={t} detalhado />
       <dl className="jdb-maleta-atributos">
-        <div><dt><img src={arteJack('estado-vida')} alt={t('vida')} /></dt><dd>{atributos.vida}</dd></div>
+        <div><dt><img src={arteJack('estado-vida')} alt={t('vida')} /></dt><dd>{vidaDisponivel(estado, membro, atributos.vida)}/{atributos.vida}</dd></div>
         <div><dt><img src={arteJack('acao-golpear')} alt={t('ataque')} /></dt><dd>{atributos.ataque}</dd></div>
         <div><dt><img src={arteJack('acao-guardar')} alt={t('defesa')} /></dt><dd>{atributos.defesa}</dd></div>
       </dl>
