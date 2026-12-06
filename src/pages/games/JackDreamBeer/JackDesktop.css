@@ -1,0 +1,177 @@
+@media (min-width: 900px) {
+  #root:has(.jdb-preview) { max-width: none; }
+
+  .jdb-preview {
+    height: 100dvh;
+    grid-template-rows: minmax(0, 1fr);
+    overflow: hidden;
+  }
+
+  .jdb-preview .jdb-fundo {
+    filter: brightness(.85) saturate(.95);
+    opacity: .75;
+    transform: none;
+  }
+
+  .jdb-preview[data-tela="titulo"] .jdb-fundo { object-position: center 40%; }
+
+  .jdb-preview .jdb-preview-pagina {
+    max-height: 100%;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .jdb-preview:not([data-tela="titulo"]):not([data-tela="intro"]) .jdb-preview-pagina {
+    min-height: 0;
+    align-self: stretch;
+    padding: 1rem;
+  }
+
+  .jdb-preview:not([data-tela="titulo"]):not([data-tela="intro"]) .jdb-preview-pagina[data-colunas="true"] {
+    display: grid;
+    width: min(100%, 112rem);
+    grid-template-columns: clamp(10rem, 16%, 16rem) minmax(0, 1fr) clamp(14rem, 23%, 23rem);
+    grid-template-rows: repeat(5, auto) minmax(0, 1fr);
+    gap: .75rem 1rem;
+    align-items: start;
+    align-content: start;
+    scroll-padding-block: 4.25rem 1rem;
+  }
+
+  .jdb-preview-pagina[data-colunas="true"] > .jdb-preview-erro { grid-column: 1 / -1; grid-row: 2; }
+  .jdb-preview-pagina[data-colunas="true"] > .jdb-preview-erro ~ .jdb-preview-erro { grid-row: 7; }
+
+  .jdb-preview .jdb-doca {
+    position: sticky;
+    inset: 0 auto auto;
+    grid-area: 1 / 1 / 2 / -1;
+    justify-content: flex-start;
+    align-items: center;
+    gap: .3rem;
+    padding: .3rem;
+    min-height: 0;
+    border: 1px solid var(--if-edge);
+  }
+
+  .jdb-preview .jdb-doca button {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: .3rem;
+    padding: .15rem .6rem;
+    min-height: 40px;
+    border: 1px solid transparent;
+  }
+
+  .jdb-preview .jdb-doca button img { width: 30px; height: 30px; padding: 4px; }
+  .jdb-preview .jdb-doca button span { font-size: .95rem; }
+  .jdb-preview .jdb-doca button[aria-pressed="true"] {
+    border-color: var(--if-edge);
+    box-shadow: inset 0 -2px var(--if-cyan);
+  }
+
+  .jdb-preview .jdb-hud {
+    position: static;
+    display: grid;
+    grid-area: 3 / 1;
+    grid-template-columns: minmax(0, 1fr) auto;
+    text-align: left;
+    padding: .45rem .4rem;
+  }
+
+  .jdb-hud-botoes:empty { display: none; }
+  .jdb-preview .jdb-hud-botoes { grid-column: 2; }
+  /* no desktop os níveis já aparecem nos cartões dos membros */
+  .jdb-preview .jdb-hud-party { display: none; }
+  .jdb-preview .jdb-pendencia-manual { grid-area: 4 / 1; }
+
+  .jdb-centro,
+  .jdb-luta-cena,
+  .jdb-mundo[data-dentro="false"] > .jdb-cena,
+  .jdb-mundo[data-interior-distribuido="true"] .jdb-interior-palco,
+  .jdb-automaticas-espera {
+    display: block;
+    min-width: 0;
+    grid-area: 3 / 2 / 7;
+  }
+
+  .jdb-centro[data-distribuido="true"],
+  .jdb-travessia,
+  .jdb-luta-rodape,
+  .jdb-mundo[data-dentro="false"],
+  .jdb-mundo[data-interior-distribuido="true"],
+  .jdb-mundo[data-interior-distribuido="true"] .jdb-interior { display: contents; }
+
+  .jdb-mundo[data-dentro="false"] > .jdb-cena {
+    width: min(100%, calc(clamp(26rem, 100dvh - 8rem, 55rem) * 2 / 3));
+    max-width: none;
+    max-height: none;
+    height: auto;
+    aspect-ratio: 2 / 3;
+  }
+
+  .jdb-mundo[data-dentro="false"] > .jdb-balao-rua,
+  .jdb-interior-controles,
+  .jdb-luta-controles {
+    grid-area: 3 / 3;
+    min-width: 0;
+  }
+
+  .jdb-interior-controles { display: grid; gap: .5rem; }
+
+  .jdb-lateral {
+    display: grid;
+    grid-area: 4 / 3 / 7;
+    gap: .75rem;
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+
+  .jdb-lateral:empty { display: none; }
+  .jdb-lateral .jdb-preview-painel { padding: .75rem; }
+  .jdb-lateral h2 { font-size: 1.1rem; }
+  .jdb-lateral-expedicao {
+    display: grid;
+    gap: .2rem;
+    padding: .5rem 0;
+    border-bottom: 1px solid var(--if-edge);
+  }
+  .jdb-lateral-expedicao:last-child { border-bottom: 0; padding-bottom: 0; }
+
+  .jdb-luta-palco {
+    --jdb-altura-sprite: 104px;
+    height: clamp(23rem, 58dvh, 43rem);
+  }
+
+  .jdb-luta-palco [data-faixa="frente"] { --jdb-profundidade: 4%; }
+  .jdb-luta-palco [data-faixa="meio"] { --jdb-profundidade: 23%; --jdb-escala-faixa: 1; }
+  .jdb-luta-palco [data-faixa="tras"] { --jdb-profundidade: 42%; --jdb-escala-faixa: 1; }
+  .jdb-luta-cena { container-type: inline-size; }
+
+  @container (min-width: 960px) {
+    .jdb-luta-palco { --jdb-altura-sprite: clamp(104px, round(down, 20dvh, 104px), 208px); }
+  }
+
+  .jdb-luta-bando {
+    grid-area: 5 / 1 / 7;
+    grid-auto-flow: row;
+    gap: .45rem;
+  }
+
+  .jdb-luta-controles {
+    display: grid;
+    gap: .5rem;
+    padding: .6rem;
+    background: var(--noite);
+    border: 1px solid var(--if-edge);
+  }
+
+  .jdb-luta-controles > .jdb-preview-acoes { margin: 0; }
+  .jdb-luta-acoes-membro { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .jdb-luta-ficha .jdb-luta-condicao { flex-wrap: wrap; column-gap: .3rem; }
+  .jdb-preview .jdb-interior-palco { max-height: 58dvh; }
+  .jdb-preview .jdb-ausencia { position: absolute; overscroll-behavior: none; }
+  .jdb-preview:has(.jdb-ausencia) .jdb-preview-pagina { overflow: hidden; }
+  .jdb-preview .jdb-avisos-nivel { position: absolute; inset-inline: 0; top: 4.7rem; }
+}

@@ -9,7 +9,7 @@ import { migrarEstadoJack, novaPartida, reduzir, VERSAO_SAVE } from '../engine.j
 // Isola as dependências de navegador. A restauração e o avanço de tempo usam o motor real.
 const stubs = {
   react: 'export const useCallback = fn => fn, useEffect = () => {}, useRef = current => ({ current }), useState = valor => [valor, novo => globalThis.estadoDoTeste?.(valor, novo)]',
-  '../../../lib/supabase': 'export const supabase = new Proxy({}, { get: (_, chave) => globalThis.supabaseDoTeste[chave] })',
+  '../../../lib/supabase': 'export const SUPABASE_URL = "https://teste.supabase.co"; export const SUPABASE_ANON_KEY = "chave"; export const supabase = new Proxy({}, { get: (_, chave) => globalThis.supabaseDoTeste[chave] })',
   './Vigia': 'export const comparar = (antes, depois) => ({ antes: antes.segundos, depois: depois.segundos })',
 }
 const hooks = registerHooks({
