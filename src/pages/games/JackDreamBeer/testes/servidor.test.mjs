@@ -9,7 +9,7 @@ const dependencias = {
   react: `export const useCallback = fn => fn, useRef = current => ({ current })
     export const useEffect = efeito => { globalThis.efeitosDaJornada?.push(efeito) }
     export const useState = valor => [valor ?? globalThis.slotDaJornada ?? null, () => {}]`,
-  '../../../lib/supabase': `export const supabase = new Proxy({}, {
+  '../../../lib/supabase': `export const SUPABASE_URL = "https://teste.supabase.co"; export const SUPABASE_ANON_KEY = "chave"; export const supabase = new Proxy({}, {
     get: (_, chave) => {
       const cliente = globalThis.clienteSupabaseDoTeste
       const valor = cliente[chave]

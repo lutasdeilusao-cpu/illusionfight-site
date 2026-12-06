@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { avancar, bloqueioLocal, limiteEstoqueCura, novaPartida, perigo, recrutarPorMarco, reduzir, simular } from '../engine.js'
+import { avancar, bloqueioLocal, limiteEstoqueCura, migrarEstadoJack, novaPartida, perigo, recrutarPorMarco, reduzir, simular,
+  VERSAO_SAVE } from '../engine.js'
 import { atributosMembro, donoDoItem, podeEquipar, recrutarMembro } from '../bando.js'
 import { ALBUM } from '../album.js'
 import { CONFRONTOS, criarBatalhaDeBando, filaDeTurnos, LIMITE_PASSOS, nivelAberto, passoCombate, resumirCombate } from '../combate.js'
@@ -455,6 +456,59 @@ test('a rota automática consome o estoque da partida conforme a opção de cura
   assert.deepEqual(avancar(automatica, duracao).estoqueCura, simulado.estoqueCura)
   const desligada = reduzir(automatica, { tipo: 'curaAuto', id: false })
   assert.deepEqual(avancar(desligada, duracao).estoqueCura, estado.estoqueCura)
+})
+
+test('duas rotas automáticas mostram passos reais, continuam fora do palco e reiniciam ao premiar', () => {
+  const estado = { ...partida(3, 26), concluidas: { onibus: 1, becos: 1 } }
+  const onibus = reduzir(estado, { tipo: 'auto', id: 'onibus', extra: 'assistir' })
+  const inicial = reduzir(onibus, { tipo: 'auto', id: 'becos' })
+  assert.equal(inicial.tela, 'automaticas')
+  const rotas = ['onibus', 'becos']
+  let atual = avancar(inicial, 1)
+  for (const id of rotas) {
+    const atividade = inicial.rotas[id]
+    const { batalha } = atual.rotas[id]
+    let esperada = atividade.batalha
+    assert.ok(batalha.passo > 0)
+    for (let i = 0; i < batalha.passo; i++) esperada = passoCombate(esperada)
+    assert.deepEqual(batalha, esperada)
+    assert.ok(batalha.distancia > 0)
+  }
+
+  let viuChegada = false
+  let viuGolpe = false
+  atual = reduzir(atual, { tipo: 'tela', id: 'bolsa' })
+  while (atual.segundos < inicial.rotas.becos.proximo) {
+    atual = avancar(atual, 1)
+    viuChegada ||= atual.rotas.becos.batalha.inimigos.some(inimigo => inimigo.vida > 0)
+    viuGolpe ||= !!atual.rotas.becos.batalha.ultimo?.golpes.some(golpe => golpe.dano > 0)
+  }
+  assert.ok(viuChegada)
+  assert.ok(viuGolpe)
+  assert.equal(atual.tela, 'bolsa')
+  const retomada = reduzir(atual, { tipo: 'tela', id: 'automaticas' })
+  assert.deepEqual(retomada.rotas, avancar(inicial, atual.segundos).rotas)
+  assert.equal(retomada.batalha, null)
+  assert.equal(retomada.resultado, null)
+  for (const id of rotas) {
+    assert.equal(retomada.concluidas[id], 2)
+    assert.equal(retomada.rotas[id].batalha.inicio, inicial.rotas[id].proximo)
+    assert.equal(retomada.resultadosAuto[id].desfecho, 'vitoria')
+    assert.ok(retomada.resultadosAuto[id].xp > 0)
+    assert.ok(retomada.resultadosAuto[id].premio.cerveja > 0)
+  }
+})
+
+test('o save com cronômetro retoma a travessia na posição atual sem cobrar outra saída', () => {
+  const estado = { ...partida(1, 10), segundos: 18, concluidas: { onibus: 1 },
+    rotas: { onibus: { auto: true, estado: 'andamento', inicio: 0, proximo: 36 } } }
+  const salvo = migrarEstadoJack(estado, VERSAO_SAVE)
+  assert.equal(salvo.segundos, 18)
+  assert.deepEqual(salvo.saldo, estado.saldo)
+  assert.ok(salvo.rotas.onibus.batalha.distancia > 0)
+  assert.ok(salvo.rotas.onibus.batalha.distancia < 100)
+  assert.deepEqual(migrarEstadoJack(JSON.parse(JSON.stringify(salvo)), VERSAO_SAVE).rotas, salvo.rotas)
+  assert.equal(avancar(salvo, 18).concluidas.onibus, 2)
 })
 
 test('impasse no teto não dá vitória, prêmio ou nível', () => {

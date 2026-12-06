@@ -41,6 +41,7 @@ export function novaPartida() {
     melhorias: bando.membros.jack.melhorias,
     concluidas: {},
     rotas: {},
+    resultadosAuto: {},
     ultimaTransacao: 0,
     eventos: [],
     tela: 'titulo',
@@ -329,10 +330,11 @@ function iniciarRodada(estado, id, auto) {
   if (fx.chuva && !itemAtivoNoBando(estado, 'capa')) fator *= 1.2
   if (fx.frio) fator *= 1.3
   const duracao = Math.ceil(rota.duracao * fator)
+  const atividade = { auto, estado: 'andamento', inicio, proximo: inicio + duracao }
   return {
     ...estado,
     saldo: ajustarSaldo(estado.saldo, rota.custo, -1),
-    rotas: { ...estado.rotas, [id]: { auto, estado: 'andamento', inicio, proximo: inicio + duracao } },
+    rotas: { ...estado.rotas, [id]: CONFRONTOS[id] ? prepararRodada(estado, id, atividade) : atividade },
   }
 }
 
@@ -346,7 +348,6 @@ function concluirRodada(estado, id) {
       rotas: { ...estado.rotas, [id]: { auto: false, estado: 'interrompida', proximo: null } },
     }, 'interrompida', id)
   }
-  if (CONFRONTOS[id]) return lutaAutomatica(estado, id, atividade)
   const atualizado = creditarRota(estado, id)
   return atividade.auto ? iniciarRodada(atualizado, id, true) : atualizado
 }
@@ -439,13 +440,11 @@ function espolioDaLuta(resultado, rota, nivel, inicio) {
 const previsoes = new Map()
 const LIMITE_PREVISOES = 256
 
-function preverCombate(estado, rota, nivel) {
-  const atual = aplicarOrdem(estado)
-  const batalha = criarBatalhaDeBando(atual, rota, { nivel })
-  const chave = JSON.stringify([rota, nivel, efeitosDoClima(atual).tempo, atual.estoqueCura, atual.curaAuto, batalha.combatentes])
+function preverBatalha(batalha, estoque, curaAuto) {
+  const chave = JSON.stringify([batalha.rota, batalha.nivel, estoque, curaAuto, batalha.combatentes])
   const previsao = previsoes.get(chave)
   if (previsao) return previsao
-  const resultado = simularBatalha(batalha, atual.estoqueCura, atual.curaAuto)
+  const resultado = simularBatalha(batalha, estoque, curaAuto)
   if (previsoes.size >= LIMITE_PREVISOES) previsoes.delete(previsoes.keys().next().value)
   previsoes.set(chave, resultado)
   return resultado
@@ -453,31 +452,63 @@ function preverCombate(estado, rota, nivel) {
 
 // 0 = tranquilo … 3 = o bando não completa a travessia.
 export function perigo(estado, rota, nivel = nivelDe(estado, rota)) {
-  const r = preverCombate(estado, rota, nivel)
+  const atual = aplicarOrdem(estado)
+  const r = preverBatalha(criarBatalhaDeBando(atual, rota, { nivel }), atual.estoqueCura, atual.curaAuto)
   if (!r.venceu) return 3
   if (r.curas >= 2 || r.vida < .3) return 2
   if (r.curas || r.vida < .7) return 1
   return 0
 }
 
-function lutaAutomatica(estado, id, atividade) {
-  estado = aplicarOrdem(estado)
-  const nivel = nivelDe(estado, id)
-  const r = preverCombate(estado, id, nivel)
-  // a rota automática farma no nível escolhido; se perder, desce um nível e continua
-  let atual = creditarPremio({ ...estado, estoqueCura: r.estoqueCura },
-    espolioDaLuta(r, id, nivelDoBando(estado), atividade.inicio))
+function prepararRodada(estado, id, atividade) {
+  const batalha = criarBatalhaDeBando({ ...estado, segundos: atividade.inicio, tela: 'automaticas' }, id)
+  const { passos } = preverBatalha(batalha, estado.estoqueCura, estado.curaAuto)
+  // Distribui os turnos pela duração original da expedição.
+  return { ...atividade, batalha, ritmo: passos / Math.max(1, atividade.proximo - atividade.inicio) }
+}
+
+function seguirRodada(estado, id, atividade) {
+  let { batalha } = atividade
+  let { estoqueCura } = estado
+  const deveConcluir = estado.segundos >= atividade.proximo
+  const previstos = Math.floor((estado.segundos - atividade.inicio) * atividade.ritmo + 1e-9)
+  const alvo = deveConcluir ? Math.max(previstos, batalha.passo + 1) : previstos
+  while (batalha.passo < alvo) {
+    const proxima = passoCombate(batalha, { estoque: estoqueCura, curaAuto: estado.curaAuto })
+    if (proxima === batalha) break
+    estoqueCura = debitarCura(estoqueCura, proxima)
+    batalha = proxima
+  }
+  if (deveConcluir) {
+    const resultado = resumirCombate(batalha)
+    if (resultado.desfecho) return lutaAutomatica({ ...estado, estoqueCura }, id, atividade, batalha, resultado)
+  } else if (batalha === atividade.batalha) return estado
+  const proximo = deveConcluir ? estado.segundos + 1 : atividade.proximo
+  return { ...estado, estoqueCura, rotas: { ...estado.rotas, [id]: { ...atividade, batalha, proximo } } }
+}
+
+function lutaAutomatica(estado, id, atividade, batalha, r) {
+  const { nivel } = batalha
+  const espolio = espolioDaLuta(r, id, batalha.nivelDoBando, atividade.inicio)
+  const premio = r.venceu ? premioDaRota(estado, id, nivel, batalha.combatentes.map(membro => membro.id)) : {}
+  let atual = creditarPremio(estado, espolio)
   atual = atualizarMissoes(registrarRivais(atual, r.rivais))
-  atual = { ...atual, nivelEscolhido: { ...(atual.nivelEscolhido ?? {}), [id]: r.venceu ? nivel : Math.max(1, nivel - 1) } }
+  const manteveNivel = nivelDe(atual, id) === nivel
+  if (!r.venceu && manteveNivel && nivel > 1) {
+    atual = { ...atual, nivelEscolhido: { ...atual.nivelEscolhido, [id]: nivel - 1 } }
+  }
+  const ganho = r.venceu ? xpDaRota(atual, id, nivel) : { estado: atual, xp: 0 }
+  atual = { ...ganho.estado, resultadosAuto: { ...atual.resultadosAuto,
+    [id]: { segundos: estado.segundos, desfecho: r.desfecho, premio, espolio, xp: ganho.xp } } }
+  // A derrota reduz o perigo da próxima rodada. No nível 1, a expedição para.
   if (!r.venceu) {
     const caiu = registrar({
       ...atual,
       rotas: { ...atual.rotas, [id]: { auto: false, estado: r.desfecho, proximo: null } },
     }, r.desfecho, id)
-    return atividade.auto && nivel > 1 ? iniciarRodada(caiu, id, true) : caiu
+    return atividade.auto && (nivel > 1 || !manteveNivel) ? iniciarRodada(caiu, id, true) : caiu
   }
-  const premio = premioDaRota(atual, id, nivel)
-  atual = creditarRota(xpDaRota(atual, id, nivel).estado, id, premio)
+  atual = creditarRota(atual, id, premio)
   return atividade.auto ? iniciarRodada(atual, id, true) : atual
 }
 
@@ -536,13 +567,29 @@ function encerrarBatalha(estado, desfecho) {
 }
 
 export function restaurarPercurso(estado) {
-  if (!estado.batalha || (estado.batalha.versaoPercurso === VERSAO_PERCURSO &&
-      Array.isArray(estado.batalha.inimigos))) return estado
-  return { ...estado, batalha: criarBatalhaDeBando(estado, estado.batalha.rota, { anterior: estado.batalha }) }
+  let atual = estado
+  const precisaRestaurar = batalha => batalha.versaoPercurso !== VERSAO_PERCURSO || !Array.isArray(batalha.inimigos)
+  if (estado.batalha && precisaRestaurar(estado.batalha)) {
+    atual = { ...atual, batalha: criarBatalhaDeBando(atual, estado.batalha.rota, { anterior: estado.batalha }) }
+  }
+  for (const [id, atividade] of Object.entries(atual.rotas ?? {})) {
+    if (atividade.estado !== 'andamento' || !CONFRONTOS[id] || !Number.isFinite(atividade.proximo)) continue
+    if (!atividade.batalha) {
+      const inicio = atividade.inicio ?? Math.max(0, atividade.proximo - ROTAS[id].duracao)
+      const rodada = prepararRodada(atual, id, { ...atividade, inicio })
+      atual = seguirRodada({ ...atual, rotas: { ...atual.rotas, [id]: rodada } }, id, rodada)
+    } else if (precisaRestaurar(atividade.batalha)) {
+      const batalha = criarBatalhaDeBando(atual, id, { anterior: atividade.batalha })
+      atual = { ...atual, rotas: { ...atual.rotas, [id]: { ...atividade, batalha } } }
+    }
+  }
+  return atual
 }
 
 export { CARGA_ESPECIAL } from './combate.js'
 export const limiteAuto = estado => Math.min(3, estado.ato)
+export const rotasAssistiveis = estado => Object.keys(estado.rotas)
+  .filter(id => CONFRONTOS[id] && (estado.rotas[id].auto || estado.rotas[id].batalha))
 
 function seguirPercurso(estado) {
   const batalha = passoCombate(estado.batalha, { estoque: estado.estoqueCura, curaAuto: estado.curaAuto })
@@ -560,7 +607,10 @@ export function avancar(estado, intervalo) {
     const eventos = Object.entries(atual.rotas)
       .filter(([, rota]) => Number.isFinite(rota.proximo))
       .sort(([nomeA, a], [nomeB, b]) => a.proximo - b.proximo || nomeA.localeCompare(nomeB))
-    const proximosSegundos = Math.max(atual.segundos, Math.min(fim, eventos[0]?.[1].proximo ?? fim, atual.batalha?.proximo ?? fim))
+    const curaDisputada = atual.curaAuto && eventos.some(([, rota]) => rota.batalha) &&
+      Object.values(atual.estoqueCura).some(total => total > 0)
+    const proximosSegundos = Math.max(atual.segundos, Math.min(fim, eventos[0]?.[1].proximo ?? fim,
+      atual.batalha?.proximo ?? fim, curaDisputada ? atual.segundos + 1 : fim))
     const decorrido = proximosSegundos - atual.segundos
     const produzido = Math.floor(proximosSegundos * produzPorMinuto(atual) / 60) -
       Math.floor(atual.segundos * produzPorMinuto(atual) / 60)
@@ -574,7 +624,8 @@ export function avancar(estado, intervalo) {
       atual = { ...atual, cervejaria, saldo: ajustarSaldo(atual.saldo, { puroMalte: lotes }) }
     }
     for (const [id, rota] of eventos) {
-      if (rota.proximo <= proximosSegundos) atual = concluirRodada(atual, id)
+      if (rota.batalha) atual = seguirRodada(atual, id, rota)
+      else if (rota.proximo <= proximosSegundos) atual = concluirRodada(atual, id)
     }
     if (atual.batalha?.proximo <= proximosSegundos) atual = seguirPercurso(atual)
   }
@@ -825,8 +876,10 @@ function reduzirAcao(estado, acao) {
       }
       if (!rotaLiberada(base, id) || !base.concluidas[id]) return estado
       if (Object.values(base.rotas).filter(atividade => atividade.auto).length >= limiteAuto(base)) return { ...base, erro: 'limite' }
-      if (rota?.proximo != null) return { ...base, rotas: { ...base.rotas, [id]: { ...rota, auto: true } } }
-      return iniciarRodada(base, id, true)
+      const rodada = rota?.proximo != null
+        ? { ...base, rotas: { ...base.rotas, [id]: { ...rota, auto: true } } }
+        : iniciarRodada(base, id, true)
+      return acao.extra === 'assistir' && rodada.rotas[id]?.auto ? { ...rodada, tela: 'automaticas' } : rodada
     }
     default: return estado
   }

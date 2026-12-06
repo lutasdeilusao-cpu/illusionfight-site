@@ -4,8 +4,10 @@ export default function useEntradaPreview(container) {
   useEffect(() => {
     let quadro
     let anterior = []
-    const botoes = () => [...(container.current?.querySelectorAll('button:not(:disabled), a[href], summary, [data-jdb-movimento]') ?? [])]
+    const visiveis = seletor => [...(container.current?.querySelectorAll(seletor) ?? [])]
       .filter(elemento => elemento.getClientRects().length > 0)
+    const botoes = () => visiveis('button:not(:disabled), a[href], summary, [data-jdb-movimento]')
+    const botoesDoca = () => visiveis('.jdb-doca button')
     const mover = passo => {
       const lista = botoes()
       if (!lista.length) return
@@ -17,10 +19,10 @@ export default function useEntradaPreview(container) {
       if (!focoDaPagina || evento.altKey || evento.ctrlKey || evento.metaKey) return
       const atalho = { e: 'y', p: 'y' }[evento.key.toLowerCase()]
       if (atalho && !evento.target.matches('input, select')) {
-        container.current?.querySelector(`[data-jdb-atalho="${atalho}"]:not(:disabled)`)?.click()
+        visiveis(`[data-jdb-atalho="${atalho}"]:not(:disabled)`)[0]?.click()
       }
-      if (/^[1-6]$/.test(evento.key) && !evento.target.matches('input, select')) {
-        container.current?.querySelectorAll('.jdb-doca button')[Number(evento.key) - 1]?.click()
+      if (/^[1-7]$/.test(evento.key) && !evento.target.matches('input, select')) {
+        botoesDoca()[Number(evento.key) - 1]?.click()
       }
       if (evento.key === 'Escape') {
         const voltar = container.current?.querySelector('[data-jdb-voltar]')
@@ -53,16 +55,16 @@ export default function useEntradaPreview(container) {
         } else if (container.current?.contains(foco)) foco.click()
         else mover(1)
       }
-      const doca = [...(container.current?.querySelectorAll('.jdb-doca button') ?? [])]
+      const doca = botoesDoca()
       const docaAtual = doca.findIndex(b => b.getAttribute('aria-pressed') === 'true')
-      if (atual[6] && !anterior[6]) container.current?.querySelector('[data-jdb-atalho="y"]:not(:disabled)')?.click()
+      if (atual[6] && !anterior[6]) visiveis('[data-jdb-atalho="y"]:not(:disabled)')[0]?.click()
       if (atual[7] && !anterior[7] && doca.length) doca[(docaAtual - 1 + doca.length) % doca.length].click()
       if (atual[8] && !anterior[8] && doca.length) doca[(docaAtual + 1) % doca.length].click()
       if (atual[9] && !anterior[9]) doca.at(-1)?.click()
       if (atual[5] && !anterior[5]) {
         const voltar = container.current?.querySelector('[data-jdb-voltar]')
         if (voltar) voltar.click()
-        else container.current?.querySelector('.jdb-doca button')?.focus()
+        else doca[0]?.focus()
       }
       anterior = atual
       quadro = window.requestAnimationFrame(controle)

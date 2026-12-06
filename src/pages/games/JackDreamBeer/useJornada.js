@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { supabase } from '../../../lib/supabase'
-import { MAX_AUSENCIA, TIPOS_TRANSACAO, VERSAO_SAVE, avancar, migrarEstadoJack, novaPartida, reduzir, restaurarPercurso } from './engine.js'
+import { SUPABASE_ANON_KEY, SUPABASE_URL, supabase } from '../../../lib/supabase'
+import { MAX_AUSENCIA, TIPOS_TRANSACAO, VERSAO_SAVE, avancar, migrarEstadoJack, novaPartida, reduzir, restaurarPercurso,
+  rotasAssistiveis } from './engine.js'
 import { TABELA_SAVES, agoraDoServidor, criarRelogioServidor } from './tempoServidor.js'
 import { comparar } from './Vigia'
 
@@ -9,6 +10,28 @@ const BLOCO_AUSENCIA = 30 * 60
 const INTERVALO_REPETICAO = 600
 const LIMITE_GRAVACAO = 8000
 const FILA_DE_GRAVACAO = { current: Promise.resolve() }
+const CHAVE_SESSAO = `sb-${new URL(SUPABASE_URL).hostname.split('.')[0]}-auth-token`
+
+// F5 ou fechar a aba: o navegador cancela fetch comum. Esta gravação sai na hora, síncrona, com keepalive
+// (termina mesmo com a página fechada) e o mesmo filtro de revisão do save normal.
+function salvarSaindo(sessao, userId) {
+  if (!sessao?.revision || sessao.conflito || !userId) return false
+  let token = null
+  try { token = JSON.parse(localStorage.getItem(CHAVE_SESSAO) || 'null')?.access_token } catch { /* sem sessão */ }
+  if (!token) return false
+  const filtro = `user_id=eq.${userId}&slot=eq.${sessao.slot}&revision=eq.${sessao.revision}&schema_version=lte.${VERSAO_SAVE}`
+  const corpo = {
+    schema_version: VERSAO_SAVE, revision: sessao.revision + 1, clock_at: 'now',
+    state: { ...sessao.estado, avisosNivel: {}, resultadosAuto: {}, erro: null, ausencia: null,
+      idGravacao: crypto.randomUUID?.() ?? crypto.getRandomValues(new Uint32Array(4)).join('-') },
+  }
+  fetch(`${SUPABASE_URL}/rest/v1/${TABELA_SAVES}?${filtro}`, {
+    method: 'PATCH', keepalive: true,
+    headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+    body: JSON.stringify(corpo),
+  }).catch(() => {})
+  return true
+}
 
 export const SLOT_ACELERADO = 4
 // Save acelerado: o slot de QA do bot ou um save de admin criado com a opção acelerada
@@ -33,13 +56,14 @@ export async function restaurar(registro, agora) {
   if (!registro) return { estado: reduzir(novaPartida(), { tipo: 'comecar' }), clock: agora, revision: 0 }
   const salvo = migrarEstadoJack(registro.state, registro.schema_version)
   const tela = salvo.batalha ? 'batalha' : salvo.resultado ? 'resultado'
-    : ['intro', 'producao'].includes(salvo.tela) ? salvo.tela : salvo.concluidas?.ilha ? 'final' : 'mapa'
+    : ['intro', 'producao'].includes(salvo.tela) ? salvo.tela
+      : salvo.concluidas?.ilha ? 'final' : rotasAssistiveis(salvo).length ? 'automaticas' : 'mapa'
   const estado = restaurarPercurso({ ...novaPartida(), ...salvo, erro: null, tela })
   // O cabeçalho Date tem precisão de segundos. Compara os carimbos na mesma escala.
   const salvoEm = Math.floor(Date.parse(registro.clock_at) / 1000) * 1000
   const segundos = segundosDecorridos(agora, salvoEm)
   const avancado = await avancarEmBlocos(estado, segundos)
-  return { estado: { ...avancado, ausencia: comparar(estado, avancado) }, clock: agora, revision: registro.revision }
+  return { estado: { ...avancado, resultadosAuto: {}, ausencia: comparar(estado, avancado) }, clock: agora, revision: registro.revision }
 }
 
 export default function useJornada(userId) {
@@ -82,6 +106,7 @@ export default function useJornada(userId) {
       const segundos = segundosDecorridos(agora, sessao.clock, velocidade)
       if (segundos < 1) return
       sessao.estado = await avancarEmBlocos(sessao.estado, segundos)
+      if (segundos > 1) sessao.estado = { ...sessao.estado, resultadosAuto: {} }
       sessao.clock = segundos === MAX_AUSENCIA ? agora : sessao.clock + segundos * 1000 / velocidade
       if (atual.current === sessao) setEstado(sessao.estado)
     }
@@ -121,7 +146,7 @@ export default function useJornada(userId) {
           // O banco resolve o horário e o identificador distingue uma resposta perdida de outro escritor.
           clock_at: 'now',
           state: {
-            ...sessao.estado, avisosNivel: {}, erro: null, ausencia: null,
+            ...sessao.estado, avisosNivel: {}, resultadosAuto: {}, erro: null, ausencia: null,
             idGravacao: crypto.randomUUID?.() ?? crypto.getRandomValues(new Uint32Array(4)).join('-'),
           },
         },
@@ -268,19 +293,23 @@ export default function useJornada(userId) {
     const voltarDoCache = evento => { if (evento.persisted) retomar(atual.current) }
     const voltarRede = () => { salvar() }
     document.addEventListener('visibilitychange', mudarVisibilidade)
-    window.addEventListener('pagehide', salvar)
+    // Saída de verdade grava com keepalive; página guardada no cache do navegador volta viva e salva normal
+    const sair = evento => {
+      if (evento.persisted || !salvarSaindo(atual.current, userId)) salvar()
+    }
+    window.addEventListener('pagehide', sair)
     window.addEventListener('pageshow', voltarDoCache)
     window.addEventListener('online', voltarRede)
     return () => {
       clearInterval(intervalo)
       clearInterval(autosave)
       document.removeEventListener('visibilitychange', mudarVisibilidade)
-      window.removeEventListener('pagehide', salvar)
+      window.removeEventListener('pagehide', sair)
       window.removeEventListener('pageshow', voltarDoCache)
       window.removeEventListener('online', voltarRede)
       salvar()
     }
-  }, [slot, medirTempo, retomar, salvar])
+  }, [slot, userId, medirTempo, retomar, salvar])
 
   return { estado, agir, abrir, apagar, sair, salvar, carregar, registros, status, slot, acelerada: slot === SLOT_ACELERADO || estado.acelerada === true }
 }
