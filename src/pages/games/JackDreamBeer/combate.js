@@ -308,7 +308,7 @@ export function criarBatalhaDeBando(estado, rota, { anterior, nivel = anterior?.
   const etapa = anterior?.etapa ?? CONFRONTOS[rota].filter(encontro => encontro.inicio < distancia).length
   const batalha = projetarJack({
     rota, percurso: true, versaoPercurso: VERSAO_PERCURSO, nivel,
-    distancia, etapa, passo: anterior?.passo ?? 0, espolio: anterior?.espolio ?? {},
+    distancia, etapa, saindoDoTrecho: anterior?.saindoDoTrecho ?? false, passo: anterior?.passo ?? 0, espolio: anterior?.espolio ?? {},
     capangasDerrotados: anterior?.capangasDerrotados ?? 0,
     nivelDoBando: anterior?.nivelDoBando ?? nivelDoBando(estado),
     inicio: anterior?.inicio ?? estado.segundos,
@@ -580,15 +580,19 @@ export function passoCombate(batalha, { estoque = {}, curaAuto = false, comando 
   const auto = curaAuto && lutando && !antecipado && !combo ? curaAutomatica(batalha, estoque) : null
   if (auto) return aplicarCura(base, auto.alvo, auto.item)
   if (lutando) return lutar(batalha, base, confronto, { vivos, prontos, antecipado, esperando, combo })
-  const distancia = Math.min(confronto?.inicio ?? 100, batalha.distancia + 100 / batalha.duracao)
-  const trechosAndados = TRECHOS[batalha.rota]
-    .filter(trecho => trecho.inicio > batalha.distancia && trecho.inicio <= distancia).length
-  const combatentes = trechosAndados ? batalha.combatentes.map(membro => membro.ko ? membro : {
+  const trecho = trechoAtual(batalha.rota, batalha.distancia)
+  const distancia = Math.min(trecho.fim, confronto?.inicio ?? 100, batalha.distancia + 100 / batalha.duracao)
+  const naSaida = distancia === trecho.fim
+  if (naSaida && !batalha.saindoDoTrecho && !trecho.transporte) {
+    return { ...base, inimigos: [], saindoDoTrecho: true }
+  }
+  const mudouTrecho = naSaida && distancia < 100
+  const combatentes = mudouTrecho ? batalha.combatentes.map(membro => membro.ko ? membro : {
     ...membro, vida: Math.min(membro.vidaMax,
-      membro.vida + Math.max(1, Math.round(membro.vidaMax * REGENERACAO_TRECHO)) * trechosAndados),
+      membro.vida + Math.max(1, Math.round(membro.vidaMax * REGENERACAO_TRECHO))),
   }) : batalha.combatentes
-  const caminhada = projetarJack({ ...base, distancia, combatentes, inimigos: [] })
-  if (distancia === confronto?.inicio) {
+  const caminhada = projetarJack({ ...base, distancia, combatentes, inimigos: [], saindoDoTrecho: false })
+  if (!mudouTrecho && distancia === confronto?.inicio) {
     return iniciarEncontro(caminhada, confronto)
   }
   return caminhada

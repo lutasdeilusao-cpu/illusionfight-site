@@ -7,6 +7,7 @@ import { ALBUM } from '../album.js'
 import { CONFRONTOS, criarBatalhaDeBando, filaDeTurnos, LIMITE_PASSOS, nivelAberto, passoCombate, resumirCombate } from '../combate.js'
 import { ITENS_CURA, LOJA_CURA, ROTAS } from '../world.js'
 import { DIA } from '../tempo.js'
+import { marcasDoPalco } from '../palco.js'
 
 function partida(quantidade = 1, nivel = 1) {
   const estado = novaPartida()
@@ -415,7 +416,14 @@ test('a caminhada recupera 10% ao cruzar um trecho, preservando o nocaute', () =
   const entrada = criarBatalhaDeBando(estado, 'becos', { anterior: { etapa: 2, distancia: 32, combatentes: [
     { id: 'kim', vida: 0 }, { id: 'jack', vida: 10 }, { id: 'nina', vida: 23 },
   ] } })
-  const recuperado = passoCombate(entrada)
+  const saindo = passoCombate(entrada)
+  assert.equal(saindo.distancia, entrada.distancia)
+  assert.equal(marcasDoPalco(saindo).saindo, true)
+  assert.ok(marcasDoPalco(saindo).x > 100)
+  const recuperado = passoCombate(saindo)
+  assert.equal(recuperado.distancia, 33)
+  assert.equal(marcasDoPalco(recuperado).saindo, false)
+  assert.ok(marcasDoPalco(recuperado).x < 0)
   assert.deepEqual(recuperado.combatentes.map(membro => membro.vida), [0, 13, 24])
   assert.equal(recuperado.combatentes[0].ko, true)
   assert.deepEqual(passoCombate(recuperado).combatentes, recuperado.combatentes)
