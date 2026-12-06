@@ -434,7 +434,7 @@ html:has(.jdb-preview[data-com-doca="true"]) {
 }
 .jdb-balao-rua { flex: none; }
 .jdb-ausencia-caixa { border-left-width: 16px; border-image-width: 14px 16px 14px 96px; padding-left: 96px; }
-.jdb-ausencia-caixa .jdb-balao-retrato { left: 14px; top: 50%; translate: 0 -50%; width: 72px; height: 72px; object-fit: contain; }
+.jdb-ausencia-caixa .jdb-balao-retrato { left: 2px; top: 2px; width: 70px; height: calc(100% - 16px); translate: none; object-fit: cover; object-position: 50% 20%; }
 
 /* ---------- Maleta (bolsa) ---------- */
 .jdb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
