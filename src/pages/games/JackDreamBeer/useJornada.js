@@ -4,6 +4,7 @@ import { MAX_AUSENCIA, TIPOS_TRANSACAO, VERSAO_SAVE, avancar, migrarEstadoJack, 
   rotasAssistiveis } from './engine.js'
 import { TABELA_SAVES, agoraDoServidor, criarRelogioServidor } from './tempoServidor.js'
 import { comparar } from './Vigia'
+import { recuperarRascunho } from './recuperacaoSave.js'
 
 const CAMPOS = 'slot,revision,schema_version,clock_at,state'
 const BLOCO_AUSENCIA = 30 * 60
@@ -12,25 +13,45 @@ const LIMITE_GRAVACAO = 8000
 const FILA_DE_GRAVACAO = { current: Promise.resolve() }
 const CHAVE_SESSAO = `sb-${new URL(SUPABASE_URL).hostname.split('.')[0]}-auth-token`
 
-// F5 ou fechar a aba: o navegador cancela fetch comum. Esta gravação sai na hora, síncrona, com keepalive
-// (termina mesmo com a página fechada) e o mesmo filtro de revisão do save normal.
+const chaveRascunho = (userId, slot) => `jdb-rascunho:${userId}:${slot}`
+
+function estadoParaGravar(estado) {
+  return { ...estado, avisosNivel: {}, resultadosAuto: {}, erro: null, ausencia: null,
+    idGravacao: crypto.randomUUID?.() ?? crypto.getRandomValues(new Uint32Array(4)).join('-') }
+}
+
+function lerRascunho(userId, slot) {
+  try { return JSON.parse(sessionStorage.getItem(chaveRascunho(userId, slot)) || 'null') }
+  catch { return null }
+}
+
+function escreverRascunho(sessao, userId) {
+  if (!sessao || sessao.conflito || !userId) return null
+  const dados = {
+    schema_version: VERSAO_SAVE, revision: sessao.revision + 1,
+    clock_at: new Date(sessao.clock).toISOString(),
+    state: estadoParaGravar(sessao.estado),
+  }
+  const rascunho = { dados, idBase: sessao.idGravacao, idEmTransito: sessao.envio?.dados.state.idGravacao }
+  try { sessionStorage.setItem(chaveRascunho(userId, sessao.slot), JSON.stringify(rascunho)) }
+  catch { /* O servidor continua sendo a fonte do save quando não há armazenamento na aba. */ }
+  return dados
+}
+
+// O keepalive pode perder a disputa para o autosave em trânsito. O rascunho
+// permite recuperar os segundos e ações mais recentes ao recarregar a aba.
 function salvarSaindo(sessao, userId) {
-  if (!sessao?.revision || sessao.conflito || !userId) return false
+  const dados = escreverRascunho(sessao, userId)
+  if (!dados || !sessao.revision) return
   let token = null
   try { token = JSON.parse(localStorage.getItem(CHAVE_SESSAO) || 'null')?.access_token } catch { /* sem sessão */ }
-  if (!token) return false
+  if (!token) return
   const filtro = `user_id=eq.${userId}&slot=eq.${sessao.slot}&revision=eq.${sessao.revision}&schema_version=lte.${VERSAO_SAVE}`
-  const corpo = {
-    schema_version: VERSAO_SAVE, revision: sessao.revision + 1, clock_at: 'now',
-    state: { ...sessao.estado, avisosNivel: {}, resultadosAuto: {}, erro: null, ausencia: null,
-      idGravacao: crypto.randomUUID?.() ?? crypto.getRandomValues(new Uint32Array(4)).join('-') },
-  }
   fetch(`${SUPABASE_URL}/rest/v1/${TABELA_SAVES}?${filtro}`, {
     method: 'PATCH', keepalive: true,
     headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-    body: JSON.stringify(corpo),
+    body: JSON.stringify({ ...dados, clock_at: 'now' }),
   }).catch(() => {})
-  return true
 }
 
 export const SLOT_ACELERADO = 4
@@ -145,10 +166,7 @@ export default function useJornada(userId) {
           revision: sessao.revision + 1,
           // O banco resolve o horário e o identificador distingue uma resposta perdida de outro escritor.
           clock_at: 'now',
-          state: {
-            ...sessao.estado, avisosNivel: {}, resultadosAuto: {}, erro: null, ausencia: null,
-            idGravacao: crypto.randomUUID?.() ?? crypto.getRandomValues(new Uint32Array(4)).join('-'),
-          },
+          state: estadoParaGravar(sessao.estado),
         },
       }
       const { estado, dados } = sessao.envio
@@ -173,6 +191,7 @@ export default function useJornada(userId) {
         return false
       }
       sessao.revision = data.revision
+      sessao.idGravacao = data.state.idGravacao
       sessao.envio = null
       if (retentativa && sessao.estado !== estado) sessao.repetir = true
       setRegistros(anteriores => ({ ...anteriores, [sessao.slot]: data }))
@@ -218,7 +237,9 @@ export default function useJornada(userId) {
       // Um save remoto só pode ser reconciliado com outra referência do servidor.
       if (agora === null) throw new Error('Relógio do servidor indisponível')
       const relogio = criarRelogioServidor(agora)
-      const sessao = await restaurar(reiniciar ? null : data, agora)
+      const rascunho = reiniciar ? null : lerRascunho(userId, id)
+      const sessao = await restaurar(reiniciar ? null : recuperarRascunho(data, rascunho, VERSAO_SAVE), agora)
+      sessao.idGravacao = data?.state?.idGravacao ?? null
       sessao.agora = relogio
       sessao.revision = data?.revision ?? sessao.revision
       sessao.slot = id
@@ -269,6 +290,7 @@ export default function useJornada(userId) {
     setStatus('carregando')
     const { error } = await supabase.from(TABELA_SAVES).delete().eq('user_id', userId).eq('slot', id)
     if (error) { setStatus('erroSave'); return false }
+    try { sessionStorage.removeItem(chaveRascunho(userId, id)) } catch { /* armazenamento indisponível */ }
     await carregar()
     return true
   }
@@ -287,7 +309,10 @@ export default function useJornada(userId) {
     const intervalo = setInterval(atualizar, 250)
     const autosave = setInterval(salvar, 5000)
     const mudarVisibilidade = () => {
-      if (document.visibilityState === 'hidden') salvar()
+      if (document.visibilityState === 'hidden') {
+        escreverRascunho(atual.current, userId)
+        salvar()
+      }
       else retomar(atual.current)
     }
     const voltarDoCache = evento => { if (evento.persisted) retomar(atual.current) }
@@ -295,7 +320,8 @@ export default function useJornada(userId) {
     document.addEventListener('visibilitychange', mudarVisibilidade)
     // Saída de verdade grava com keepalive; página guardada no cache do navegador volta viva e salva normal
     const sair = evento => {
-      if (evento.persisted || !salvarSaindo(atual.current, userId)) salvar()
+      if (evento.persisted) salvar()
+      else salvarSaindo(atual.current, userId)
     }
     window.addEventListener('pagehide', sair)
     window.addEventListener('pageshow', voltarDoCache)
@@ -307,6 +333,7 @@ export default function useJornada(userId) {
       window.removeEventListener('pagehide', sair)
       window.removeEventListener('pageshow', voltarDoCache)
       window.removeEventListener('online', voltarRede)
+      escreverRascunho(atual.current, userId)
       salvar()
     }
   }, [slot, userId, medirTempo, retomar, salvar])

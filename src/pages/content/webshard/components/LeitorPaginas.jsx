@@ -41,7 +41,7 @@ export default function LeitorPaginas({ paginas, proporcao, onPagina, onToque, u
           width={largura}
           height={altura}
           loading={i < 2 ? 'eager' : 'lazy'}
-          fetchpriority={i === 0 ? 'high' : undefined}
+          fetchPriority={i === 0 ? 'high' : undefined}
           decoding="async"
           alt={t('webShard.leitor.pagina', { n: p.numero })}
         />

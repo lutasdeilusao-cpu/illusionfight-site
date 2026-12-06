@@ -104,7 +104,7 @@ function Destaque({ t }) {
     <section className="hs-hero" onTouchStart={inicio} onTouchEnd={fim} aria-roledescription="carousel">
       {DESTAQUES.map((x, i) => (
         <img key={x.key} className={`hs-hero__arte${i === ativo ? ' is-ativa' : ''}`} src={x.arte} alt=""
-          loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" />
+          loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : undefined} decoding="async" />
       ))}
       <div className="hs-hero__sombra" aria-hidden="true" />
       <div className="hs-hero__info" key={d.key}>
