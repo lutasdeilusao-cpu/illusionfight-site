@@ -182,7 +182,7 @@ export function Batalha({ batalha, membros, velocidade, estoque, curaAuto, nivel
         <h2 id="jdb-luta-titulo">{t(trecho.nome)}</h2>
         <span>{Math.floor(distancia)}%</span>
       </header>
-      <figure key={trecho.arte} className="jdb-luta-palco" data-transporte={!!trecho.transporte}
+      <figure key={trecho.arte} className="jdb-luta-palco" data-transporte={!!trecho.transporte} data-lutando={(lutando && !chegou) || undefined}
         data-tremor={combo || ultimo?.especial ? 'forte' : ultimo?.recebeu ? 'leve' : undefined} data-passo={passo % 2}
         ref={elemento => elemento?.style.setProperty('--jdb-passo-tempo', `${1000 / velocidade}ms`)}>
         <img className="jdb-luta-cenario" src={arteJack(trecho.arte)} alt=""
@@ -198,7 +198,7 @@ export function Batalha({ batalha, membros, velocidade, estoque, curaAuto, nivel
             </div>}
             {aliadosNoPalco.map(lugar => (
               <Combatente key={lugar.id} membro={lugar.membro} golpe={lugar.ataque} lugar={lugar}
-                lutando={lutando || !!ultimo?.derrotado} passo={passo} t={t} ferida={lugar.ferida}
+                lutando={(lutando && !chegou) || !!ultimo?.derrotado} passo={passo} t={t} ferida={lugar.ferida}
                 cura={cura?.id === lugar.id ? cura.cura : 0} />
             ))}
             {rivaisNoPalco.map((inimigo, i) => (

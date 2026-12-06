@@ -536,3 +536,6 @@ button.jdb-luta-recuar { min-height: 44px; font-size: .8em; }
 
 /* Tela de batalha centralizada na vertical (safe center: nunca corta em tela baixa) */
 .jdb-preview[data-tela="batalha"] { align-content: safe center; }
+
+/* Na luta o mundo para: cenário e chão não terminam o passo deslizando por baixo de quem já está em guarda */
+.jdb-luta-palco[data-lutando="true"] :is(.jdb-luta-cenario, .jdb-luta-chao, .jdb-percurso-membro) { transition: none; }
