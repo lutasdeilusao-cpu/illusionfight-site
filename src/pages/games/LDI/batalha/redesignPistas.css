@@ -270,3 +270,6 @@
   100% { filter: none; }
 }
 @media (prefers-reduced-motion: reduce) { .lp-sprite--rival[data-fase] { animation: none; } }
+/* admin: lista das teclas que não acertaram, no cartão do fim */
+.lp-resultado__diag { text-align: left; font-size: .72rem; max-height: 30vh; overflow: auto; margin: .4rem 0; color: #cfe; }
+.lp-resultado__diag ol { margin: .3rem 0 0 1.2rem; padding: 0; font-family: ui-monospace, monospace; }
