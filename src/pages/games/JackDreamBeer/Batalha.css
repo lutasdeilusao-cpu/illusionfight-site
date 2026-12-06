@@ -399,8 +399,8 @@
 }
 
 @keyframes jdb-luta-numero {
-  from { transform: translateY(10px); opacity: 1; }
-  to { transform: translateY(-18px); opacity: 0; }
+  from { visibility: visible; transform: translateY(10px); opacity: 1; }
+  to { visibility: visible; transform: translateY(-18px); opacity: 0; }
 }
 
 .jdb-percurso-estado {
@@ -521,6 +521,8 @@ button.jdb-luta-recuar { min-height: 44px; font-size: .8em; }
   animation: jdb-fx-quadros .3s steps(1) both;
 }
 .jdb-luta-dano:not(.jdb-luta-cura), .jdb-fx-impacto:not([data-efeito="cura"]) {
+  visibility: hidden;
+  animation-fill-mode: forwards;
   animation-delay: min(.4s, calc(var(--jdb-passo-tempo) * .2));
 }
 
@@ -534,12 +536,14 @@ button.jdb-luta-recuar { min-height: 44px; font-size: .8em; }
   color: #e83952;
   background: currentColor;
   box-shadow: 5px -4px currentColor, -4px -7px #9f1e35, 9px 1px #9f1e35;
-  animation: jdb-fx-sangue .38s steps(5) both;
+  visibility: hidden;
+  animation: jdb-fx-sangue .38s steps(5) forwards;
   animation-delay: min(.4s, calc(var(--jdb-passo-tempo) * .2));
   pointer-events: none;
 }
 
 @keyframes jdb-fx-sangue {
+  from, to { visibility: visible; }
   from { opacity: 0; transform: translate(0, 0); }
   25% { opacity: 1; }
   to { opacity: 0; transform: translate(13px, -9px) scale(1.5); }
@@ -549,7 +553,7 @@ button.jdb-luta-recuar { min-height: 44px; font-size: .8em; }
 .jdb-fx-impacto[data-efeito="bando"] { background-image: url('./arte/fx-bando.webp'); width: 110%; bottom: 3%; animation-duration: .55s; }
 .jdb-fx-impacto[data-efeito="ferida"] { filter: hue-rotate(160deg) saturate(1.4); }
 .jdb-fx-impacto[data-efeito="cura"] { background-image: url('./arte/fx-cura.webp'); animation-duration: .6s; }
-@keyframes jdb-fx-quadros { 0% { background-position: 0 0; } 33% { background-position: 50% 0; } 66% { background-position: 100% 0; } 100% { background-position: 100% 0; opacity: 0; } }
+@keyframes jdb-fx-quadros { 0% { visibility: visible; background-position: 0 0; } 33% { background-position: 50% 0; } 66% { background-position: 100% 0; } 100% { visibility: visible; background-position: 100% 0; opacity: 0; } }
 
 .jdb-fx-flash { position: absolute; inset: 0; z-index: 4; background: #fff; mix-blend-mode: overlay; pointer-events: none; animation: jdb-fx-flash .35s ease-out both; }
 .jdb-fx-flash[data-bando="true"] { mix-blend-mode: screen; animation-duration: .24s; }
@@ -591,6 +595,9 @@ button.jdb-luta-recuar { min-height: 44px; font-size: .8em; }
 
 /* Na luta o mundo para: cenário e chão não terminam o passo deslizando por baixo de quem já está em guarda */
 .jdb-luta-palco[data-lutando="true"] :is(.jdb-luta-cenario, .jdb-luta-chao, .jdb-percurso-membro) { transition: none; }
+
+.jdb-preview[data-sem-movimento="true"] .jdb-luta-dano { visibility: visible; }
+@media (prefers-reduced-motion: reduce) { .jdb-luta-dano { visibility: visible; } }
 
 .jdb-preview[data-sem-movimento="true"] :is(.jdb-luta-setor, .jdb-fx-sangue) { display: none; }
 @media (prefers-reduced-motion: reduce) {
