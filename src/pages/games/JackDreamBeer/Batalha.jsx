@@ -2,12 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import { arteJack } from './arte'
 import { sfx } from './Som'
 import { ITENS_CURA, ROTAS } from './world'
-import { CONFRONTOS, TRECHOS, encontroAtual, podeComandarCombate, trechoAtual } from './combate'
+import { CONFRONTOS, TRECHOS, encontroAtual, podeComandarCombate } from './combate'
 import { AlternarCura, IconeCura, TutorialCura } from './Cura'
 import { IconeMoeda } from './IconeCerveja'
 import { XpMembro } from './Progresso'
 import './Batalha.css'
 import { FAIXAS } from './bando'
+import { marcasDoPalco } from './palco'
 
 const ARTES_MEMBRO = { jack: 'jack-percurso', kim: 'kim-diabo-percurso', nina: 'nina-percurso' }
 
@@ -67,18 +68,19 @@ function posicionar(x, escala) {
   }
 }
 
-function Impacto({ dano, cura, tipo, passo }) {
+function Impacto({ dano, cura, tipo, passo, sangue }) {
   if (!(dano || cura)) return null
   return (
     <span className="jdb-efeitos-alvo" aria-hidden="true">
       <span key={`fx-${passo}`} className="jdb-fx-impacto" data-efeito={tipo} />
+      {sangue && dano > 0 && <span key={`sangue-${passo}`} className="jdb-fx-sangue" />}
       {dano > 0 && <span key={`dano-${passo}`} className="jdb-luta-dano" data-efeito={tipo}>−{dano}</span>}
       {cura > 0 && <span key={`cura-${passo}`} className="jdb-luta-dano jdb-luta-cura">+{cura}</span>}
     </span>
   )
 }
 
-function Combatente({ membro, golpe, lutando, passo, lugar, cura, ferida, t }) {
+function Combatente({ membro, golpe, lutando, passo, lugar, cura, ferida, sangue, t }) {
   const acao = membro.ko ? 'ko' : golpe ? golpe.especial ? 'forte' : 'golpe' : lutando ? 'guarda' : 'passo'
   return (
     <div className="jdb-percurso-membro" data-membro={membro.id} data-faixa={lugar.faixa}
@@ -87,14 +89,14 @@ function Combatente({ membro, golpe, lutando, passo, lugar, cura, ferida, t }) {
       <div className="jdb-vida-no-palco">
         <MedidorVida vida={membro.vida} maxima={membro.vidaMax} nome={`${t(`membro-${membro.id}`)} · ${t('vida')}`} />
       </div>
-      <Impacto dano={ferida} cura={cura} tipo={cura ? 'cura' : 'ferida'} passo={passo} />
+      <Impacto dano={ferida} cura={cura} tipo={cura ? 'cura' : 'ferida'} passo={passo} sangue={sangue} />
     </div>
   )
 }
 
 function Rival({ inimigo, golpe, acertos, chegou, entrada, combo, espolio, passo, t }) {
   const caiu = !inimigo.vida
-  const acao = caiu ? 'cair' : golpe ? 'golpe' : acertos.length ? 'atingido' : 'parado'
+  const acao = caiu ? 'cair' : golpe ? 'golpe' : acertos.length ? 'atingido' : chegou ? 'andando' : 'parado'
   const dano = acertos.reduce((total, acerto) => total + acerto.dano, 0)
   const efeito = combo ? 'bando' : acertos.some(acerto => acerto.especial) ? 'especial' : 'impacto'
   return (
@@ -107,17 +109,13 @@ function Rival({ inimigo, golpe, acertos, chegou, entrada, combo, espolio, passo
       <div className="jdb-vida-no-palco">
         <MedidorVida vida={inimigo.vida} maxima={inimigo.vidaMax} nome={`${t(inimigo.rival)} · ${t('vida')}`} />
       </div>
-      <Impacto dano={dano} tipo={efeito} passo={passo} />
+      <Impacto dano={dano} tipo={efeito} passo={passo} sangue />
       {espolio && <img className="jdb-fx-espolio" src={arteJack(`espolio-${espolio}`)} alt="" />}
     </div>
   )
 }
 
-function coordenada(distancia, trecho) {
-  return 15 + 217 * (distancia - trecho.inicio) / (trecho.fim - trecho.inicio)
-}
-
-function lugaresNasFaixas(atores, centro, lado) {
+function lugaresNasFaixas(atores, centro) {
   const ocupacao = {}
   const totais = {}
   for (const ator of atores) totais[ator.faixa] = (totais[ator.faixa] ?? 0) + 1
@@ -128,9 +126,9 @@ function lugaresNasFaixas(atores, centro, lado) {
     const recuo = { frente: 5, meio: -3, tras: 13 }[ator.faixa] ?? 0
     const espaco = 16
     const largura = (totais[ator.faixa] - 1) * espaco
-    const inicio = Math.max(12, Math.min(88 - largura, centro + recuo * lado - largura / 2))
-    const coluna = lado < 0 ? totais[ator.faixa] - 1 - indice : indice
-    return { ...ator, x: inicio + coluna * espaco }
+    const ajuste = atores.length === 1 ? 0 : recuo
+    const inicio = centro - ajuste - largura / 2
+    return { ...ator, x: inicio + indice * espaco }
   })
 }
 
@@ -140,16 +138,16 @@ export function Batalha({ batalha, membros, velocidade, estoque, curaAuto, nivel
   const [alvoEscolhido, setAlvoEscolhido] = useState(null)
   const [inimigosAoMontar] = useState(() => new Set(inimigos.map(inimigo => inimigo.id)))
   const alvo = combatentes.find(membro => membro.id === alvoEscolhido)
-  const cura = ultimo?.cura
-  const golpes = ultimo?.golpes ?? []
-  const trecho = trechoAtual(rota, distancia)
+  const [eventoAoMontar] = useState(() => ultimo)
+  const evento = ultimo === eventoAoMontar ? null : ultimo
+  const cura = evento?.cura
+  const golpes = evento?.golpes ?? []
+  const { trecho, x: posicaoBando, camera, saindo } = marcasDoPalco(batalha)
   const restantes = inimigos.filter(inimigo => inimigo.vida > 0)
   const lutando = restantes.length > 0
+  const emCombate = lutando || !!evento?.derrotado
   const principal = inimigos[0]
   const encontro = encontroAtual(batalha)
-  const frenteMundo = coordenada(distancia, trecho)
-  const camera = Math.min(150, Math.max(0, frenteMundo - 38))
-  const posicaoBando = Math.min(40, Math.max(18, frenteMundo - camera))
   // Fora da luta cada membro volta para a própria faixa: ninguém anda em cima do outro
   const faixaDeOrigem = Object.fromEntries(combatentes.map((membro, i) => [membro.id, FAIXAS[i % FAIXAS.length]]))
   const aliadosNoPalco = lugaresNasFaixas(combatentes.map(membro => {
@@ -158,16 +156,20 @@ export function Batalha({ batalha, membros, velocidade, estoque, curaAuto, nivel
     const adversario = restantes.find(inimigo => inimigo.id === membro.alvo)
     return {
       id: membro.id, membro, ataque, alvo: ataque?.alvo ?? membro.alvo,
-      faixa: !lutando ? faixaDeOrigem[membro.id]
+      faixa: !emCombate ? faixaDeOrigem[membro.id]
         : ataque?.faixa ?? feridas.find(golpe => golpe.atacante)?.faixa ?? adversario?.faixa ?? membro.faixa,
+      sangue: feridas.some(golpe => golpe.atacante),
       ferida: feridas.reduce((total, golpe) => total + golpe.dano, 0),
     }
-  }), posicaoBando, -1)
-  const rivaisNoPalco = lugaresNasFaixas(inimigos
+  }), posicaoBando)
+  const rivaisNoPalco = inimigos
     .filter(inimigo => inimigo.vida > 0 || golpes.some(golpe => golpe.alvo === inimigo.id))
-    .map(inimigo => ({ ...inimigo, faixa: golpes.find(golpe => golpe.alvo === inimigo.id)?.faixa ?? inimigo.faixa })),
-  61, 1)
-  const combo = Boolean(ultimo?.combo)
+    .map(inimigo => {
+      const acerto = golpes.find(golpe => golpe.alvo === inimigo.id)
+      const aliado = aliadosNoPalco.find(lugar => lugar.id === (acerto?.atacante ?? inimigo.alvo))
+      return { ...inimigo, faixa: acerto?.faixa ?? inimigo.faixa, x: (aliado?.x ?? posicaoBando) + 13 }
+    })
+  const combo = Boolean(evento?.combo)
 
   const ouvido = useRef(ultimo)
   useEffect(() => {
@@ -195,8 +197,8 @@ export function Batalha({ batalha, membros, velocidade, estoque, curaAuto, nivel
           <span>{Math.floor(distancia)}%</span>
         </header>
         <div className="jdb-luta-moldura">
-          <figure key={trecho.arte} className="jdb-luta-palco" data-transporte={!!trecho.transporte} data-lutando={(lutando && !chegou) || undefined}
-            data-tremor={combo || ultimo?.especial ? 'forte' : ultimo?.recebeu ? 'leve' : undefined} data-passo={passo % 2}
+          <figure key={trecho.inicio} className="jdb-luta-palco" data-transporte={!!trecho.transporte} data-lutando={(lutando && !chegou) || undefined} data-saindo={saindo || undefined}
+            data-tremor={combo || evento?.especial ? 'forte' : evento?.recebeu ? 'leve' : undefined} data-passo={passo % 2}
             ref={elemento => elemento?.style.setProperty('--jdb-passo-tempo', `${1000 / velocidade}ms`)}>
             <img className="jdb-luta-cenario" src={arteJack(trecho.arte)} alt=""
               ref={trecho.transporte ? undefined : posicionar(-camera)} />
@@ -205,22 +207,23 @@ export function Batalha({ batalha, membros, velocidade, estoque, curaAuto, nivel
             ) : (
               <>
                 <div className="jdb-luta-chao" aria-hidden="true" ref={posicionar(-camera)} />
+                <figcaption className="jdb-luta-setor" aria-hidden="true">{t(trecho.nome)}</figcaption>
                 {!!inimigos.length && <div className="jdb-encontro">
                   <strong>{t(principal.rival)}</strong>
                   <span>{t('inimigosRestantes').replace('{vivos}', restantes.length).replace('{total}', inimigos.length)}</span>
                 </div>}
                 {aliadosNoPalco.map(lugar => (
                   <Combatente key={lugar.id} membro={lugar.membro} golpe={lugar.ataque} lugar={lugar}
-                    lutando={(lutando && !chegou) || !!ultimo?.derrotado} passo={passo} t={t} ferida={lugar.ferida}
+                    lutando={emCombate && !chegou} passo={passo} t={t} ferida={lugar.ferida} sangue={lugar.sangue}
                     cura={cura?.id === lugar.id ? cura.cura : 0} />
                 ))}
                 {rivaisNoPalco.map((inimigo, i) => (
                   <Rival key={inimigo.id} inimigo={inimigo} chegou={chegou} combo={combo} passo={passo} t={t}
-                    entrada={!automatica || !inimigosAoMontar.has(inimigo.id)}
-                    espolio={i === 0 ? ultimo?.espolio : null} golpe={golpes.find(golpe => golpe.atacante === inimigo.id)}
+                    entrada={!inimigosAoMontar.has(inimigo.id) || chegou}
+                    espolio={i === 0 ? evento?.espolio : null} golpe={golpes.find(golpe => golpe.atacante === inimigo.id)}
                     acertos={golpes.filter(golpe => golpe.alvo === inimigo.id)} />
                 ))}
-                {(combo || ultimo?.especial) && <span key={`flash-${passo}`} className="jdb-fx-flash" data-bando={combo} aria-hidden="true" />}
+                {(combo || evento?.especial) && <span key={`flash-${passo}`} className="jdb-fx-flash" data-bando={combo} aria-hidden="true" />}
                 {combo && <span className="jdb-luta-combo" role="status">{t('golpeDoBando')}</span>}
               </>
             )}

@@ -252,7 +252,7 @@
   height: calc(var(--jdb-altura-sprite) * var(--jdb-escala-faixa, 1) * var(--jdb-escala, 1));
   translate: -50% 0;
   aspect-ratio: 144 / 104;
-  transition: left min(.3s, var(--jdb-passo-tempo)) linear, bottom min(.27s, var(--jdb-passo-tempo)) ease-out;
+  transition: left calc(var(--jdb-passo-tempo) * .92) linear, bottom min(.27s, var(--jdb-passo-tempo)) ease-out;
 }
 
 .jdb-luta-palco [data-faixa="meio"] {
@@ -277,15 +277,34 @@
 
 .jdb-vida-no-palco meter { height: 5px; }
 .jdb-percurso-rival[data-caiu="true"] .jdb-vida-no-palco { visibility: hidden; }
-.jdb-percurso-rival { animation: jdb-rival-entrada 1.1s linear both; }
-.jdb-percurso-rival:is([data-caiu="true"], [data-entrada="false"]) { animation: none; }
-.jdb-percurso-rival[data-entrada="false"] .jdb-percurso-rival-sprite[data-acao="parado"] > img { animation: none; }
-.jdb-travessia[data-automatica="true"] .jdb-percurso-rival[data-entrada="true"][data-caiu="false"] {
-  animation-duration: min(.75s, var(--jdb-passo-tempo));
+.jdb-percurso-rival[data-entrada="true"] {
+  animation: jdb-rival-entrada calc(var(--jdb-passo-tempo) * .9) linear;
+}
+.jdb-luta-palco[data-saindo] .jdb-percurso-membro { left: calc(100% + var(--jdb-altura-sprite)); }
+
+.jdb-luta-setor {
+  position: absolute;
+  inset: 33% 0 auto;
+  z-index: 5;
+  width: fit-content;
+  margin-inline: auto;
+  padding: .42rem .85rem;
+  background: #0b1320ee;
+  border-block: 1px solid var(--dourado-escuro);
+  color: var(--ouro);
+  font-weight: 800;
+  text-align: center;
+  pointer-events: none;
+  animation: jdb-luta-setor min(2.8s, calc(var(--jdb-passo-tempo) * 2.8)) ease-out both;
+}
+
+@keyframes jdb-luta-setor {
+  0%, 100% { opacity: 0; }
+  12%, 73% { opacity: 1; }
 }
 
 @keyframes jdb-rival-entrada {
-  from { left: 112%; }
+  from { left: calc(100% + var(--jdb-altura-sprite)); }
 }
 
 :is(.jdb-percurso-sprite, .jdb-percurso-rival-sprite) {
@@ -306,17 +325,18 @@
 }
 
 .jdb-percurso-rival-sprite > img { width: 300%; height: 100%; }
-.jdb-percurso-rival .jdb-percurso-rival-sprite[data-acao="parado"] > img { animation: jdb-rival-passo .42s step-end 3; }
-.jdb-percurso-rival-sprite[data-acao="golpe"] > img { animation: jdb-rival-golpe min(.55s, var(--jdb-passo-tempo)) step-end both; }
-.jdb-percurso-rival-sprite[data-acao="cair"] { animation: jdb-rival-cair min(.55s, var(--jdb-passo-tempo)) ease-out both; }
+.jdb-percurso-rival[data-entrada="true"] .jdb-percurso-rival-sprite[data-acao="andando"] > img { animation: jdb-rival-passo .42s step-end infinite; }
+.jdb-percurso-rival-sprite[data-acao="golpe"] > img { animation: jdb-rival-golpe min(.72s, var(--jdb-passo-tempo)) step-end both; }
+.jdb-percurso-rival-sprite[data-acao="cair"] { animation: jdb-rival-cair min(.72s, var(--jdb-passo-tempo)) ease-out both; }
 
 @keyframes jdb-rival-passo {
   50% { translate: -33.333% 0; }
 }
 
 @keyframes jdb-rival-golpe {
-  25% { translate: -69.667% 0; }
-  75% { translate: -33.333% 0; }
+  23% { translate: -33.333% 0; }
+  40% { translate: -66.6667% 0; }
+  72% { translate: -33.333% 0; }
 }
 
 @keyframes jdb-rival-cair {
@@ -331,10 +351,10 @@
 .jdb-percurso-sprite[data-acao="passo"] > img { animation: jdb-percurso-passo .56s step-end infinite; }
 .jdb-percurso-sprite:not([data-acao="passo"]) > img { translate: 0 -50%; }
 .jdb-percurso-membro > .jdb-percurso-sprite:is([data-acao="golpe"], [data-acao="forte"]) {
-  animation: jdb-luta-avanco min(.5s, var(--jdb-passo-tempo)) steps(3) both;
+  animation: jdb-luta-avanco min(.72s, var(--jdb-passo-tempo)) steps(3) both;
 }
-.jdb-percurso-sprite[data-acao="golpe"] > img { animation: jdb-percurso-golpe min(.5s, var(--jdb-passo-tempo)) step-end both; }
-.jdb-percurso-sprite[data-acao="forte"] > img { animation: jdb-percurso-forte min(.5s, var(--jdb-passo-tempo)) step-end both; }
+.jdb-percurso-sprite[data-acao="golpe"] > img { animation: jdb-percurso-golpe min(.72s, var(--jdb-passo-tempo)) step-end both; }
+.jdb-percurso-sprite[data-acao="forte"] > img { animation: jdb-percurso-forte min(.72s, var(--jdb-passo-tempo)) step-end both; }
 .jdb-percurso-membro > .jdb-percurso-sprite[data-acao="ko"] {
   transform-origin: 52% 81%;
   transform: translate(-7%, 4%) rotate(-88deg);
@@ -361,7 +381,7 @@
 }
 
 @keyframes jdb-luta-avanco {
-  32%, 48% { transform: translateX(26%); }
+  36%, 53% { transform: translateX(18%); }
 }
 
 .jdb-luta-dano {
@@ -499,6 +519,31 @@ button.jdb-luta-recuar { min-height: 44px; font-size: .8em; }
   background-size: 300% 100%; background-repeat: no-repeat; image-rendering: pixelated; pointer-events: none;
   animation: jdb-fx-quadros .3s steps(1) both;
 }
+.jdb-luta-dano:not(.jdb-luta-cura), .jdb-fx-impacto:not([data-efeito="cura"]) {
+  animation-delay: min(.24s, calc(var(--jdb-passo-tempo) * .28));
+}
+
+.jdb-fx-sangue {
+  position: absolute;
+  left: 52%;
+  bottom: 38%;
+  z-index: 4;
+  width: 3px;
+  height: 3px;
+  color: #e83952;
+  background: currentColor;
+  box-shadow: 5px -4px currentColor, -4px -7px #9f1e35, 9px 1px #9f1e35;
+  animation: jdb-fx-sangue .38s steps(5) both;
+  animation-delay: min(.24s, calc(var(--jdb-passo-tempo) * .28));
+  pointer-events: none;
+}
+
+@keyframes jdb-fx-sangue {
+  from { opacity: 0; transform: translate(0, 0); }
+  25% { opacity: 1; }
+  to { opacity: 0; transform: translate(13px, -9px) scale(1.5); }
+}
+
 .jdb-fx-impacto[data-efeito="especial"] { background-image: url('./arte/fx-especial.webp'); width: 98%; bottom: 4%; animation-duration: .45s; }
 .jdb-fx-impacto[data-efeito="bando"] { background-image: url('./arte/fx-bando.webp'); width: 110%; bottom: 3%; animation-duration: .55s; }
 .jdb-fx-impacto[data-efeito="ferida"] { filter: hue-rotate(160deg) saturate(1.4); }
@@ -545,3 +590,8 @@ button.jdb-luta-recuar { min-height: 44px; font-size: .8em; }
 
 /* Na luta o mundo para: cenário e chão não terminam o passo deslizando por baixo de quem já está em guarda */
 .jdb-luta-palco[data-lutando="true"] :is(.jdb-luta-cenario, .jdb-luta-chao, .jdb-percurso-membro) { transition: none; }
+
+.jdb-preview[data-sem-movimento="true"] :is(.jdb-luta-setor, .jdb-fx-sangue) { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  :is(.jdb-luta-setor, .jdb-fx-sangue) { display: none; }
+}
