@@ -4,7 +4,7 @@ import { avancar, bloqueioLocal, limiteEstoqueCura, migrarEstadoJack, novaPartid
   VERSAO_SAVE } from '../engine.js'
 import { atributosMembro, donoDoItem, podeEquipar, recrutarMembro } from '../bando.js'
 import { ALBUM } from '../album.js'
-import { CONFRONTOS, criarBatalhaDeBando, filaDeTurnos, LIMITE_PASSOS, nivelAberto, passoCombate, resumirCombate } from '../combate.js'
+import { CONFRONTOS, criarBatalhaDeBando, filaDeTurnos, LIMITE_PASSOS, nivelAberto, passoCombate, resumirCombate, SEGUNDOS_POR_PASSO } from '../combate.js'
 import { ITENS_CURA, LOJA_CURA, ROTAS } from '../world.js'
 import { DIA } from '../tempo.js'
 import { marcasDoPalco } from '../palco.js'
@@ -28,6 +28,7 @@ function emLuta(quantidade, porMembro = {}, campos = {}) {
     ...batalha,
     combatentes: batalha.combatentes.map(membro => ({ ...membro, ...porMembro[membro.id] })),
   })
+  batalha = passoCombate(batalha)
   return { ...batalha, inimigos: batalha.inimigos.map(inimigo => ({ ...inimigo, vida: 1000, vidaMax: 1000 })) }
 }
 
@@ -260,9 +261,10 @@ test('Carvão barra o nível 3 com estoque cheio e cede depois do treino', () =>
   assert.equal(simular(comPatua, 'becos', 1).venceu, false)
 
   let treino = reduzir(primeira, { tipo: 'resultado' })
-  treino = reduzir(treino, { tipo: 'auto', id: 'onibus' })
-  while (treino.bando.membros.jack.nivel < 5 && treino.rotas.onibus.auto) {
-    treino = avancar(treino, Math.min(300, treino.rotas.onibus.proximo - treino.segundos))
+  for (let i = 0; i < 500 && treino.bando.membros.jack.nivel < 5; i++) {
+    treino = avancar(treino, 20 * atributosMembro(treino, 'jack').vida)
+    treino = fecharRota(treino, 'onibus')
+    treino = reduzir(treino, { tipo: 'resultado' })
   }
   assert.equal(treino.bando.membros.jack.nivel, 5)
   treino = reduzir(treino, { tipo: 'local', id: LOJA_CURA })
@@ -271,6 +273,7 @@ test('Carvão barra o nível 3 com estoque cheio e cede depois do treino', () =>
     assert.ok(compra.estoqueCura.cafe > treino.estoqueCura.cafe)
     treino = compra
   }
+  treino = avancar(treino, 20 * atributosMembro(treino, 'jack').vida)
   assert.equal(fecharRota(treino, 'becos').resultado.desfecho, 'vitoria')
 })
 
@@ -411,7 +414,7 @@ test('ressaca reanima a meia vida e devolve um turno ao membro', () => {
   assert.equal(passoCombate(entrada, { ...politica, comando: { tipo: 'cura', id: 'jack', item: 'ressaca' } }).vida, 25)
 })
 
-test('a caminhada recupera 10% ao cruzar um trecho, preservando o nocaute', () => {
+test('a travessia conserva os ferimentos e só o bando se move na saída', () => {
   const estado = partida(3)
   const entrada = criarBatalhaDeBando(estado, 'becos', { anterior: { etapa: 2, distancia: 32, combatentes: [
     { id: 'kim', vida: 0 }, { id: 'jack', vida: 10 }, { id: 'nina', vida: 23 },
@@ -420,13 +423,47 @@ test('a caminhada recupera 10% ao cruzar um trecho, preservando o nocaute', () =
   assert.equal(saindo.distancia, entrada.distancia)
   assert.equal(marcasDoPalco(saindo).saindo, true)
   assert.ok(marcasDoPalco(saindo).x > 100)
+  assert.equal(marcasDoPalco(saindo).camera, marcasDoPalco(entrada).camera)
   const recuperado = passoCombate(saindo)
   assert.equal(recuperado.distancia, 33)
   assert.equal(marcasDoPalco(recuperado).saindo, false)
   assert.ok(marcasDoPalco(recuperado).x < 0)
-  assert.deepEqual(recuperado.combatentes.map(membro => membro.vida), [0, 13, 24])
+  assert.deepEqual(recuperado.combatentes.map(membro => membro.vida), [0, 10, 23])
   assert.equal(recuperado.combatentes[0].ko, true)
   assert.deepEqual(passoCombate(recuperado).combatentes, recuperado.combatentes)
+})
+
+test('a próxima expedição mantém o dano e o descanso recupera vida aos poucos', () => {
+  const saida = reduzir(partida(), { tipo: 'rota', id: 'onibus' })
+  let emCurso = saida
+  while (emCurso.batalha && emCurso.batalha.vida === saida.batalha.vida) emCurso = avancar(emCurso, 1)
+  assert.ok(emCurso.batalha.vida < saida.batalha.vida)
+  const vida = emCurso.batalha.vida
+  const retirou = reduzir(emCurso, { tipo: 'retirada' })
+  const naRua = reduzir(retirou, { tipo: 'resultado' })
+  assert.equal(reduzir(naRua, { tipo: 'rota', id: 'onibus' }).batalha.vida, vida)
+  assert.equal(reduzir(avancar(naRua, 20), { tipo: 'rota', id: 'onibus' }).batalha.vida, vida + 1)
+})
+
+test('a câmera só acompanha depois que Jack entra no quadro em cada trecho', () => {
+  let batalha = criarBatalhaDeBando(partida(1, 49), 'onibus')
+  const acompanhados = new Set()
+  for (let i = 0; i < LIMITE_PASSOS; i++) {
+    const anterior = marcasDoPalco(batalha)
+    const proxima = passoCombate(batalha)
+    if (proxima === batalha) break
+    batalha = proxima
+    const quadro = marcasDoPalco(batalha)
+    if (quadro.trecho.transporte) continue
+    if (quadro.trecho.inicio !== anterior.trecho.inicio) {
+      assert.equal(quadro.camera, 0)
+      assert.ok(quadro.x < 0)
+    } else if (anterior.camera === 0 && quadro.camera > 0) {
+      assert.ok(anterior.x >= 30)
+      acompanhados.add(quadro.trecho.inicio)
+    }
+  }
+  assert.equal(acompanhados.size, 3)
 })
 
 test('replay congelado é determinístico e igual na tela, fora dela e na simulação', () => {
@@ -472,7 +509,7 @@ test('duas rotas automáticas mostram passos reais, continuam fora do palco e re
   const inicial = reduzir(onibus, { tipo: 'auto', id: 'becos' })
   assert.equal(inicial.tela, 'automaticas')
   const rotas = ['onibus', 'becos']
-  let atual = avancar(inicial, 1)
+  let atual = avancar(inicial, SEGUNDOS_POR_PASSO)
   for (const id of rotas) {
     const atividade = inicial.rotas[id]
     const { batalha } = atual.rotas[id]
@@ -516,7 +553,7 @@ test('o save com cronômetro retoma a travessia na posição atual sem cobrar ou
   assert.ok(salvo.rotas.onibus.batalha.distancia > 0)
   assert.ok(salvo.rotas.onibus.batalha.distancia < 100)
   assert.deepEqual(migrarEstadoJack(JSON.parse(JSON.stringify(salvo)), VERSAO_SAVE).rotas, salvo.rotas)
-  assert.equal(avancar(salvo, 18).concluidas.onibus, 2)
+  assert.equal(avancar(salvo, salvo.rotas.onibus.proximo - salvo.segundos).concluidas.onibus, 2)
 })
 
 test('impasse no teto não dá vitória, prêmio ou nível', () => {
@@ -525,7 +562,7 @@ test('impasse no teto não dá vitória, prêmio ou nível', () => {
   const proxima = passoCombate(batalha)
   assert.equal(resumirCombate(proxima).desfecho, 'impasse')
   assert.equal(passoCombate(proxima), proxima)
-  const encerrado = avancar({ ...estado, batalha }, 1)
+  const encerrado = avancar({ ...estado, batalha }, SEGUNDOS_POR_PASSO)
   assert.equal(encerrado.resultado.desfecho, 'impasse')
   assert.ok(!encerrado.concluidas.onibus)
   assert.deepEqual(encerrado.bando, estado.bando)

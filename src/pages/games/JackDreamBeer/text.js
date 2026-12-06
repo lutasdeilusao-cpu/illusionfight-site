@@ -42,6 +42,7 @@ const textos = {
   bloqueioVitoria: ['Conclua primeiro: {alvo}.', 'Complete {alvo} first.', 'Completa primero: {alvo}.'],
   bloqueioMarco: ['Cumpra primeiro: {alvo}.', 'Finish this objective first: {alvo}.', 'Cumple primero este objetivo: {alvo}.'],
   rotaComBatalha: ['Termine a travessia em andamento.', 'Finish the current run first.', 'Termina primero la travesía en curso.'],
+  bandoFerido: ['O bando precisa descansar. Cada membro recupera 1 de vida a cada 20 segundos fora das expedições.', 'The crew needs to rest. Each member recovers 1 HP every 20 seconds outside expeditions.', 'La banda necesita descansar. Cada miembro recupera 1 de vida cada 20 segundos fuera de las expediciones.'],
   rotaEmCurso: ['A saída já está em andamento.', 'This run is already in progress.', 'La salida ya está en curso.'],
   rotaComResultado: ['Veja o relatório da última travessia primeiro.', 'View the last run’s report first.', 'Consulta primero el informe de la última travesía.'],
   indoParaLocal: ['Indo para {local}…', 'Heading to {local}…', 'Yendo a {local}…'],

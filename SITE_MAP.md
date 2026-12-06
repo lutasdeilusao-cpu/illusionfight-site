@@ -1,7 +1,7 @@
 # ILLUSIONFIGHT.COM — MAPA DO SITE E DO PROJETO
 
 > Referência do estado atual do projeto para navegação humana e contexto de IA.
-> `SITE_VERSION` **10.487.82**.
+> `SITE_VERSION` **10.487.83**.
 > Última atualização: 23/10/2026.
 > Este documento descreve só o que existe hoje. Histórico de mudanças não pertence aqui.
 > Regras de trabalho, arquivos proibidos e decisões arquiteturais: `AGENTS.md`.
@@ -136,7 +136,7 @@ Componentes montados globalmente por `App.jsx`: `AnalyticsPageView`, `AfinidadeT
 | `/games/ldi/luta/pistas` | Teste de duelos rítmicos de 2, 3 e 4 pistas | `src/pages/games/LDI/batalha/PistasLab.jsx` | Link direto, fora do sitemap |
 | `/games/ldi/luta` | Laboratório da luta rítmica | `src/pages/games/LDI/batalha/BatalhaLab.jsx` | Só admin (a própria página confere; no dev abre para todos) |
 | `/games/ldi/jogos` | Laboratório dos jogos do Lendas (todos os jogos das Veias, direto) | `src/pages/games/LDI/jogos/JogosLab.jsx` | Só admin (no dev abre para todos) |
-| `/games/jackcandy` | Jack Dream Beer 0.14.4 (campanha Marelia 1951, oficial) | `src/pages/games/JackDreamBeer/JackPreview.jsx` | só admin (fora do catálogo); `/games/jackdreambeer/preview` redireciona |
+| `/games/jackcandy` | Jack Dream Beer 0.14.5 (campanha Marelia 1951, oficial) | `src/pages/games/JackDreamBeer/JackPreview.jsx` | só admin (fora do catálogo); `/games/jackdreambeer/preview` redireciona |
 | `/games/minigames` | Coleção MiniGames | `src/pages/games/MiniGames/MiniGames.jsx` | só admin (fora do catálogo) |
 | `/games/ldi-gangues` | LDI Gangues | `src/pages/games/Gangues/GanguesRoute.jsx` | |
 | `/games/ldi-tatics` | Arena LDI Tatics | `src/pages/games/ArenaTatics/ArenaTaticsRoute.jsx` | só admin (fora do catálogo) |
@@ -426,10 +426,10 @@ Fonte única: `src/config/version.js`. Versão atual de cada módulo.
 
 | Constante | Módulo | Versão |
 |---|---|---:|
-| `SITE_VERSION` | Site global | **10.487.82** |
+| `SITE_VERSION` | Site global | **10.487.83** |
 | `PP_VERSION` | Pesadelo Particular | 2.3.2 |
 | `LDI_VERSION` | Lendas do LDI | **3.56.1** |
-| `JACK_PREVIEW_VERSION` | Jack Dream Beer (campanha Marelia 1951) | 0.14.4 |
+| `JACK_PREVIEW_VERSION` | Jack Dream Beer (campanha Marelia 1951) | 0.14.5 |
 | `JACK_VERSION` | Jack Dream Beer | 5.4.1 |
 | `GANGUES_VERSION` | LDI Gangues | **3.130.0** |
 | `TAMA_VERSION` | Tamagoshi LDI | 3.4.2 |

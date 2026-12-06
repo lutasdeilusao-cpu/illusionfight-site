@@ -3,7 +3,7 @@ import { CONFRONTOS, trechoAtual } from './combate.js'
 // As marcações de palco mantêm cada encontro perto do centro, com espaço
 // para a passagem pelas bordas. A posição é derivada do percurso salvo.
 export function marcasDoPalco(batalha) {
-  const { rota, distancia, saindoDoTrecho, inimigos } = batalha
+  const { rota, distancia, duracao, saindoDoTrecho, inimigos } = batalha
   const trecho = trechoAtual(rota, distancia)
   const encontros = CONFRONTOS[rota].filter(({ inicio }) => inicio >= trecho.inicio && inicio < trecho.fim)
   const marcas = [
@@ -21,6 +21,12 @@ export function marcasDoPalco(batalha) {
     : (distancia - antes.distancia) / (depois.distancia - antes.distancia)
   const xAtual = distancia === trecho.inicio && !inimigos.length ? marcas[0].x
     : antes.x + (depois.x - antes.x) * progresso
-  const camera = 150 * (distancia - trecho.inicio) / (trecho.fim - trecho.inicio)
+  // O cenário só acompanha depois que o passo anterior já trouxe Jack para dentro do quadro.
+  const entrada = marcas[1]
+  const visivel = trecho.inicio + (entrada.distancia - trecho.inicio) *
+    (30 - marcas[0].x) / (entrada.x - marcas[0].x)
+  const inicioCamera = visivel + 100 / duracao
+  const camera = inicioCamera >= trecho.fim ? 0
+    : 150 * Math.max(0, distancia - inicioCamera) / (trecho.fim - inicioCamera)
   return { trecho, x: saindoDoTrecho ? marcas.at(-1).x : xAtual, camera, saindo: saindoDoTrecho }
 }
