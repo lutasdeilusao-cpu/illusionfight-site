@@ -14,7 +14,7 @@ import '../styles/opcoes.css'
 // poções e o ponto de recuperação), tempo do quadro, sair e, só no servidor de
 // desenvolvimento, a vitória automática.
 // O pé da página fica livre: nada cobre a leitura.
-export default function MenuPausa({ t, bolso, onBolso, tempo, onTempo, auto, onAuto, onDiario, onOpcoes, onBatalhas, onSair, onFechar, onVoltarEscolha }) {
+export default function MenuPausa({ t, bolso, itens = [], onBolso, tempo, onTempo, auto, onAuto, onDiario, onOpcoes, onBatalhas, onSair, onFechar, onVoltarEscolha }) {
   const { pv, grana, pocoes } = bolso || {}
   const cheio = pv >= PV_MAX
   // seletor nasce no Continuar; Esc/B fecha. Só ao ABRIR (onFechar muda a
@@ -45,6 +45,11 @@ export default function MenuPausa({ t, bolso, onBolso, tempo, onTempo, auto, onA
               <button type="button" className="lk-botao lk-botao--papel" disabled={cheio || pocoes < 1} onClick={() => onBolso({ pv: Math.min(PV_MAX, pv + CURA_POCAO), pocoes: pocoes - 1 })}>{t('games.ldi.bolso.usar', { n: CURA_POCAO })}</button>
               <button type="button" className="lk-botao lk-botao--papel" disabled={grana < PRECO_POCAO} onClick={() => onBolso({ grana: grana - PRECO_POCAO, pocoes: pocoes + 1 })}>{t('games.ldi.bolso.comprar', { n: PRECO_POCAO })}</button>
             </div>
+            {itens.length > 0 && (
+              <ul className="ld-pausa__itens" aria-label="Itens no bolso">
+                {itens.map(id => <li key={id}>{id.replace(/_/g, ' ')}</li>)}
+              </ul>
+            )}
           </section>
         )}
 

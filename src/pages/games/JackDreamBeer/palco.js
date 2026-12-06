@@ -14,7 +14,8 @@ export function marcasDoPalco(batalha) {
     })),
     { distancia: trecho.fim, x: 139 },
   ]
-  const segunda = marcas.findIndex((marca, i) => i > 0 && distancia <= marca.distancia)
+  const idx = marcas.findIndex((marca, i) => i > 0 && distancia <= marca.distancia)
+  const segunda = idx === -1 ? marcas.length - 1 : idx
   const antes = marcas[segunda - 1]
   const depois = marcas[segunda]
   const progresso = antes.distancia === depois.distancia ? 1

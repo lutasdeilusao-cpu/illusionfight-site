@@ -93,7 +93,7 @@ test('recruta em save adiantado e preserva travessia ativa antes da ausência', 
   const { estado: depois } = await restaurar(registro(salvo, 1, 1), agora)
   assert.deepEqual(depois.ausencia, { antes: 60, depois: 61 })
   assert.equal(depois.batalha.passo, 43)
-  assert.equal(depois.batalha.proximo, 62)
+  assert.equal(depois.batalha.proximo, 63)
   assert.equal(depois.batalha.ultimo.especial, true)
   assert.equal(depois.batalha.ultimo.atacante, 'jack')
   assert.deepEqual(depois.espolio, { dente: 3 })

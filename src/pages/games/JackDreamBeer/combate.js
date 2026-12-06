@@ -211,6 +211,7 @@ const CAPANGA = { vida: .6, dano: .6, intervalo: 9 }
 const VIDA_POR_TAMANHO_DO_BANDO = [1, .78, .58]
 export const VERSAO_PERCURSO = 4
 export const SEGUNDOS_POR_PASSO = 2
+export const SEGUNDOS_POR_PASSO_ANDANDO = 1
 
 export function trechoAtual(rota, distancia) {
   const trechos = TRECHOS[rota]
@@ -576,7 +577,8 @@ export function passoCombate(batalha, { estoque = {}, curaAuto = false, comando 
   const combo = !antecipado && prontos.length >= 2 && !esperando
   // A cura passa um passo da espera sem gastar carga. Fora da luta a espera fica pausada.
   const esperaCombo = batalha.esperaCombo + Number(esperando)
-  const base = { ...batalha, passo: batalha.passo + 1, proximo: batalha.proximo + SEGUNDOS_POR_PASSO,
+  const segundosPasso = lutando ? SEGUNDOS_POR_PASSO : SEGUNDOS_POR_PASSO_ANDANDO
+  const base = { ...batalha, passo: batalha.passo + 1, proximo: batalha.proximo + segundosPasso,
     ultimo: null, comando: null, especial: false, esperaCombo }
   const manual = comando?.tipo === 'cura' ? alvoDaCura(batalha, comando, estoque) : null
   if (manual) return aplicarCura(base, manual, comando.item)
