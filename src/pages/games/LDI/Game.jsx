@@ -320,7 +320,7 @@ export default function Game() {
     return () => clearTimeout(tm)
   }, [pronto, escolhaAberta, cena?.id])
 
-  if (save.status !== 'ativo') return <Fim t={t} save={save} onVoltarEscolha={ultimaEscolha && onVoltarEscolha} onSair={() => navigate('/games/ldi')} />
+  if (save.status !== 'ativo') return <Fim t={t} save={save} dificuldade={dificuldade} onVoltarEscolha={ultimaEscolha && onVoltarEscolha} onSair={() => navigate('/games/ldi')} />
   if (!cena) return <div className="ld-page ld-carregando">{t('games.ldi.jogo.carregando')}</div>
 
   const veia = veiaPorId(save.veia)
@@ -401,7 +401,7 @@ export default function Game() {
         )}
         {diario && <Diario key="diario" t={t} save={save} onFechar={() => setDiario(false)} />}
         {menu && (
-          <MenuPausa key="menu" t={t} bolso={save.veia ? bolsoDe(save) : null} onBolso={m => mudarBolso({ ...bolsoDe(save), ...m })}
+          <MenuPausa key="menu" t={t} bolso={save.veia ? bolsoDe(save) : null} itens={save.flags?.itens || []} onBolso={m => mudarBolso({ ...bolsoDe(save), ...m })}
             tempo={tempoQuadro} onTempo={trocarTempo} auto={autoVitoria} onAuto={VITORIA_AUTO_DISPONIVEL ? trocarAuto : null}
             onVoltarEscolha={ultimaEscolha && onVoltarEscolha} onDiario={() => { setMenu(false); setDiario(true) }} onOpcoes={() => { setMenu(false); setOpcoes(true) }} onBatalhas={() => navigate('/games/ldi/luta/pistas')} onSair={() => navigate('/games/ldi')} onFechar={() => setMenu(false)} />
         )}
@@ -498,7 +498,7 @@ export default function Game() {
   )
 }
 
-function Fim({ t, save, onSair, onVoltarEscolha }) {
+function Fim({ t, save, dificuldade, onSair, onVoltarEscolha }) {
   const veia = veiaPorId(save.veia)
   const s = save.status
   return (

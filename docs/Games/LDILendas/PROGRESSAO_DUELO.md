@@ -104,3 +104,13 @@ O Bot de Treino tem dois trechos de oito batidas e 60 PV. A última nota chega p
 - **Corrigido (QA de teclado):** o menu do duelo e o cartão de resultado abriam sem nada selecionado, e o Enter não fazia nada: quem joga só no teclado ficava preso no "Lutar". Agora o `PistasLab` seleciona o botão principal (Lutar / Continuar) quando esses painéis aparecem.
 - **Batalha facilitada (Claude, pedido do Isaias):** depois de 2 derrotas na mesma luta, o `Game.jsx` oferece a versão facilitada da ficha (`voo` ×1,35, vida do rival ×0,6, dano ×0,5, sem rajadas) e marca `BATALHA_FACILITADA` no save. A vitória automática ficou só no servidor de desenvolvimento.
 - **Para decidir (QA):** o Bot de Treino tem 8 notas. Quem acerta as 4 guiadas e erra 3 das outras não consegue mais o nocaute e fica esperando o tempo esgotar com as pistas vazias. Na QA isso virou derrota em série no tutorial. Sugestão: o tutorial não ter derrota por tempo (ou repetir as frases até o nocaute).
+
+## Matriz de QA — Teclado e Gamepad nas 5 Veias Oficiais (`--auto 0`)
+
+| Veia oficial | ID | Teclado (`--auto 0`) | Gamepad físico (`--auto 0`) | Encontros / Salvamento | Observações |
+|---|---|---|---|---|---|
+| **Fio Solto** | `fio` | Pendente | Pendente | Pendente | Cobrir fases novas, rivais únicos e `NULL_ENTITY` |
+| **Lona** | `lona` | Pendente | Pendente | Pendente | Cobrir lutas da Veia e telemetria |
+| **Faro** | `faro` | Pendente | Pendente | Pendente | 7 painéis reintegrados em `c7c74550b` (Delegada) |
+| **Cão** | `cao` | Pendente | Pendente | Pendente | Cobrir minigame `Rolo` + lutas sem auto-vitória |
+| **Estática** | `est` | Pendente | Pendente | Pendente | Cobrir banheiro do Cubo 47, chuveiros, cartório e rolagem |
