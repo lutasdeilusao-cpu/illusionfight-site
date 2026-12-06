@@ -1,7 +1,7 @@
 import { MASMORRAS, masmorraLiberada } from './masmorras.js'
 import { MARCOS_ALBUM, ROTAS_ALBUM, progressoMarcoAlbum, rotaAlbumLiberada } from './album.js'
 import { CONFRONTOS, DEGRAU, criarBatalhaDeBando, fatorPremio, nivelAberto, nivelDe, nivelMinimoDaRota,
-  ordenarCombatentes, passoCombate, podeComandarCombate, resumirCombate, VERSAO_PERCURSO } from './combate.js'
+  ordenarCombatentes, passoCombate, podeComandarCombate, resumirCombate, SEGUNDOS_POR_PASSO, VERSAO_PERCURSO } from './combate.js'
 import { ajustarOrdemDoBando, atributosMembro, efeitosDoClima, equipados, equiparMembro, formarBando,
   itemAtivoNoBando, novoBando, podeEquipar, recrutarMembro, restricaoDeCompra } from './bando.js'
 import { CIDADES, ITENS, ITENS_CURA, LOJAS, LOJA_CURA, ESPOLIOS, MELHORIA_MAX, ROTAS, SERVICOS, custoMelhoria } from './world.js'
@@ -463,8 +463,8 @@ export function perigo(estado, rota, nivel = nivelDe(estado, rota)) {
 function prepararRodada(estado, id, atividade) {
   const batalha = criarBatalhaDeBando({ ...estado, segundos: atividade.inicio, tela: 'automaticas' }, id)
   const { passos } = preverBatalha(batalha, estado.estoqueCura, estado.curaAuto)
-  // Distribui os turnos pela duração original da expedição.
-  return { ...atividade, batalha, ritmo: passos / Math.max(1, atividade.proximo - atividade.inicio) }
+  const duracao = Math.max(atividade.proximo - atividade.inicio, passos * SEGUNDOS_POR_PASSO)
+  return { ...atividade, batalha, proximo: atividade.inicio + duracao, ritmo: passos / duracao }
 }
 
 function seguirRodada(estado, id, atividade) {

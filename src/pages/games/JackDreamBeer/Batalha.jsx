@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { arteJack } from './arte'
 import { sfx } from './Som'
 import { ITENS_CURA, ROTAS } from './world'
-import { CONFRONTOS, TRECHOS, encontroAtual, podeComandarCombate } from './combate'
+import { CONFRONTOS, TRECHOS, SEGUNDOS_POR_PASSO, podeComandarCombate } from './combate'
 import { AlternarCura, IconeCura, TutorialCura } from './Cura'
 import { IconeMoeda } from './IconeCerveja'
 import { XpMembro } from './Progresso'
@@ -147,7 +147,6 @@ export function Batalha({ batalha, membros, velocidade, estoque, curaAuto, nivel
   const lutando = restantes.length > 0
   const emCombate = lutando || !!evento?.derrotado
   const principal = inimigos[0]
-  const encontro = encontroAtual(batalha)
   // Fora da luta cada membro volta para a própria faixa: ninguém anda em cima do outro
   const faixaDeOrigem = Object.fromEntries(combatentes.map((membro, i) => [membro.id, FAIXAS[i % FAIXAS.length]]))
   const aliadosNoPalco = lugaresNasFaixas(combatentes.map(membro => {
@@ -171,23 +170,23 @@ export function Batalha({ batalha, membros, velocidade, estoque, curaAuto, nivel
     })
   const combo = Boolean(evento?.combo)
 
+  const instanteImpacto = Math.min(480, SEGUNDOS_POR_PASSO * 200 / velocidade)
   const ouvido = useRef(ultimo)
   useEffect(() => {
     if (!ultimo || ouvido.current === ultimo) return undefined
     ouvido.current = ultimo
     if (ultimo.cura) { sfx.cura(); return undefined }
-    if (ultimo.especial) sfx.especial()
-    else if (ultimo.dano) sfx.soco()
     const sons = []
-    if (ultimo.recebeu) sons.push(setTimeout(sfx.ferido, 160))
-    if (ultimo.golpes?.some(golpe => golpe.queda)) sons.push(setTimeout(sfx.queda, 120))
-    if (ultimo.espolio) sons.push(setTimeout(sfx.espolio, 380))
+    if (ultimo.especial || ultimo.dano) sons.push(setTimeout(ultimo.especial ? sfx.especial : sfx.soco, instanteImpacto))
+    if (ultimo.recebeu) sons.push(setTimeout(sfx.ferido, instanteImpacto))
+    if (ultimo.golpes?.some(golpe => golpe.queda)) sons.push(setTimeout(sfx.queda, instanteImpacto + 120))
+    if (ultimo.espolio) sons.push(setTimeout(sfx.espolio, instanteImpacto + 240))
     return () => sons.forEach(clearTimeout)
-  }, [ultimo])
+  }, [ultimo, instanteImpacto])
 
   const nomeAlvo = alvo ? t(`membro-${alvo.id}`) : ''
   const podeUsar = (tipo, item) => podeComandarCombate(batalha, { tipo, id: alvo?.id, item }, estoque)
-  const chegou = lutando && !ultimo && distancia === encontro?.inicio
+  const chegou = lutando && batalha.aproximando === true
   return (
     <section className="jdb-luta jdb-travessia" aria-labelledby="jdb-luta-titulo" data-automatica={automatica}>
       <div className="jdb-luta-cena">
@@ -199,7 +198,7 @@ export function Batalha({ batalha, membros, velocidade, estoque, curaAuto, nivel
         <div className="jdb-luta-moldura">
           <figure key={trecho.inicio} className="jdb-luta-palco" data-transporte={!!trecho.transporte} data-lutando={(lutando && !chegou) || undefined} data-saindo={saindo || undefined}
             data-tremor={combo || evento?.especial ? 'forte' : evento?.recebeu ? 'leve' : undefined} data-passo={passo % 2}
-            ref={elemento => elemento?.style.setProperty('--jdb-passo-tempo', `${1000 / velocidade}ms`)}>
+            ref={elemento => elemento?.style.setProperty('--jdb-passo-tempo', `${SEGUNDOS_POR_PASSO * 1000 / velocidade}ms`)}>
             <img className="jdb-luta-cenario" src={arteJack(trecho.arte)} alt=""
               ref={trecho.transporte ? undefined : posicionar(-camera)} />
             {trecho.transporte ? (

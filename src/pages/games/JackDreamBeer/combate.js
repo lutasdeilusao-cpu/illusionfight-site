@@ -210,6 +210,7 @@ const catalogoPorRota = Object.fromEntries(Object.entries(CONFRONTOS).map(([rota
 const CAPANGA = { vida: .6, dano: .6, intervalo: 9 }
 const VIDA_POR_TAMANHO_DO_BANDO = [1, .78, .58]
 export const VERSAO_PERCURSO = 4
+export const SEGUNDOS_POR_PASSO = 2
 
 export function trechoAtual(rota, distancia) {
   const trechos = TRECHOS[rota]
@@ -313,7 +314,7 @@ export function criarBatalhaDeBando(estado, rota, { anterior, nivel = anterior?.
     nivelDoBando: anterior?.nivelDoBando ?? nivelDoBando(estado),
     inicio: anterior?.inicio ?? estado.segundos,
     custo: anterior?.custo ?? ROTAS[rota].custo,
-    origem: anterior?.origem ?? estado.tela, proximo: anterior?.proximo ?? estado.segundos + 1,
+    origem: anterior?.origem ?? estado.tela, proximo: anterior?.proximo ?? estado.segundos + SEGUNDOS_POR_PASSO,
     duracao: anterior?.duracao ?? ROTAS[rota].duracao,
     ultimo: migrarUltimo(anterior?.ultimo, rota, etapa), combatentes,
     inimigos: [], vidaRival: null, proximoRival: anterior?.proximoRival ?? INTERVALO.media,
@@ -347,7 +348,7 @@ function iniciarEncontro(batalha, encontro, vidaAnterior = encontro.vida) {
       proximoTurno: batalha.proximoRival + (capanga ? CAPANGA.intervalo - INTERVALO.media : 0),
     }
   })
-  return aplicarAlvos({ ...batalha, inimigos })
+  return aplicarAlvos({ ...batalha, inimigos, aproximando: true })
 }
 
 function aplicarAlvos(batalha) {
@@ -573,12 +574,13 @@ export function passoCombate(batalha, { estoque = {}, curaAuto = false, comando 
   const combo = !antecipado && prontos.length >= 2 && !esperando
   // A cura passa um passo da espera sem gastar carga. Fora da luta a espera fica pausada.
   const esperaCombo = batalha.esperaCombo + Number(esperando)
-  const base = { ...batalha, passo: batalha.passo + 1, proximo: batalha.proximo + 1,
+  const base = { ...batalha, passo: batalha.passo + 1, proximo: batalha.proximo + SEGUNDOS_POR_PASSO,
     ultimo: null, comando: null, especial: false, esperaCombo }
   const manual = comando?.tipo === 'cura' ? alvoDaCura(batalha, comando, estoque) : null
   if (manual) return aplicarCura(base, manual, comando.item)
   const auto = curaAuto && lutando && !antecipado && !combo ? curaAutomatica(batalha, estoque) : null
   if (auto) return aplicarCura(base, auto.alvo, auto.item)
+  if (lutando && batalha.aproximando) return { ...base, aproximando: false, comando }
   if (lutando) return lutar(batalha, base, confronto, { vivos, prontos, antecipado, esperando, combo })
   const trecho = trechoAtual(batalha.rota, batalha.distancia)
   const distancia = Math.min(trecho.fim, confronto?.inicio ?? 100, batalha.distancia + 100 / batalha.duracao)

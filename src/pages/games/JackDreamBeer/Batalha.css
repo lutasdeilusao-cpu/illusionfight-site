@@ -326,8 +326,8 @@
 
 .jdb-percurso-rival-sprite > img { width: 300%; height: 100%; }
 .jdb-percurso-rival[data-entrada="true"] .jdb-percurso-rival-sprite[data-acao="andando"] > img { animation: jdb-rival-passo .42s step-end infinite; }
-.jdb-percurso-rival-sprite[data-acao="golpe"] > img { animation: jdb-rival-golpe min(.72s, var(--jdb-passo-tempo)) step-end both; }
-.jdb-percurso-rival-sprite[data-acao="cair"] { animation: jdb-rival-cair min(.72s, var(--jdb-passo-tempo)) ease-out both; }
+.jdb-percurso-rival-sprite[data-acao="golpe"] > img { animation: jdb-rival-golpe min(1s, calc(var(--jdb-passo-tempo) * .5)) step-end both; }
+.jdb-percurso-rival-sprite[data-acao="cair"] { animation: jdb-rival-cair min(.7s, calc(var(--jdb-passo-tempo) * .35)) ease-out min(.4s, calc(var(--jdb-passo-tempo) * .2)) both; }
 
 @keyframes jdb-rival-passo {
   50% { translate: -33.333% 0; }
@@ -351,10 +351,10 @@
 .jdb-percurso-sprite[data-acao="passo"] > img { animation: jdb-percurso-passo .56s step-end infinite; }
 .jdb-percurso-sprite:not([data-acao="passo"]) > img { translate: 0 -50%; }
 .jdb-percurso-membro > .jdb-percurso-sprite:is([data-acao="golpe"], [data-acao="forte"]) {
-  animation: jdb-luta-avanco min(.72s, var(--jdb-passo-tempo)) steps(3) both;
+  animation: jdb-luta-avanco min(1s, calc(var(--jdb-passo-tempo) * .5)) steps(3) both;
 }
-.jdb-percurso-sprite[data-acao="golpe"] > img { animation: jdb-percurso-golpe min(.72s, var(--jdb-passo-tempo)) step-end both; }
-.jdb-percurso-sprite[data-acao="forte"] > img { animation: jdb-percurso-forte min(.72s, var(--jdb-passo-tempo)) step-end both; }
+.jdb-percurso-sprite[data-acao="golpe"] > img { animation: jdb-percurso-golpe min(1s, calc(var(--jdb-passo-tempo) * .5)) step-end both; }
+.jdb-percurso-sprite[data-acao="forte"] > img { animation: jdb-percurso-forte min(1s, calc(var(--jdb-passo-tempo) * .5)) step-end both; }
 .jdb-percurso-membro > .jdb-percurso-sprite[data-acao="ko"] {
   transform-origin: 52% 81%;
   transform: translate(-7%, 4%) rotate(-88deg);
@@ -369,13 +369,14 @@
 
 @keyframes jdb-percurso-golpe {
   25% { translate: -25% -50%; }
+  40% { translate: -50% -50%; }
   65% { translate: -75% -50%; }
   90% { translate: 0 -50%; }
 }
 
 @keyframes jdb-percurso-forte {
   15% { translate: -25% -50%; }
-  30% { translate: -50% -50%; }
+  40% { translate: -50% -50%; }
   70% { translate: -75% -50%; }
   90% { translate: 0 -50%; }
 }
@@ -520,7 +521,7 @@ button.jdb-luta-recuar { min-height: 44px; font-size: .8em; }
   animation: jdb-fx-quadros .3s steps(1) both;
 }
 .jdb-luta-dano:not(.jdb-luta-cura), .jdb-fx-impacto:not([data-efeito="cura"]) {
-  animation-delay: min(.24s, calc(var(--jdb-passo-tempo) * .28));
+  animation-delay: min(.4s, calc(var(--jdb-passo-tempo) * .2));
 }
 
 .jdb-fx-sangue {
@@ -534,7 +535,7 @@ button.jdb-luta-recuar { min-height: 44px; font-size: .8em; }
   background: currentColor;
   box-shadow: 5px -4px currentColor, -4px -7px #9f1e35, 9px 1px #9f1e35;
   animation: jdb-fx-sangue .38s steps(5) both;
-  animation-delay: min(.24s, calc(var(--jdb-passo-tempo) * .28));
+  animation-delay: min(.4s, calc(var(--jdb-passo-tempo) * .2));
   pointer-events: none;
 }
 
@@ -576,7 +577,7 @@ button.jdb-luta-recuar { min-height: 44px; font-size: .8em; }
 @keyframes jdb-fx-espolio { 0% { translate: -50% 30%; opacity: 0; scale: .4; } 25% { translate: -50% -60%; opacity: 1; scale: 1.15; } 70% { translate: -50% -80%; opacity: 1; scale: 1; } 100% { translate: -50% -140%; opacity: 0; } }
 
 /* O rival pisca ao levar o golpe. */
-.jdb-percurso-rival-sprite[data-acao="atingido"] { animation: jdb-rival-pisca .18s; }
+.jdb-percurso-rival-sprite[data-acao="atingido"] { animation: jdb-rival-pisca .18s min(.4s, calc(var(--jdb-passo-tempo) * .2)); }
 @keyframes jdb-rival-pisca { 0%, 60% { filter: brightness(3) saturate(0) drop-shadow(0 3px 2px #03060ce6); } }
 
 .jdb-preview[data-sem-movimento="true"] :is(.jdb-luta-palco, .jdb-fx-impacto, .jdb-fx-flash, .jdb-fx-espolio) { animation: none; }
