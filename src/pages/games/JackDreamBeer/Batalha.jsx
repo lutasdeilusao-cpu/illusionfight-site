@@ -120,8 +120,8 @@ function lugaresNasFaixas(atores, centro, lado) {
   return atores.map(ator => {
     const indice = ocupacao[ator.faixa] ?? 0
     ocupacao[ator.faixa] = indice + 1
-    // Faixa do fundo fica um pouco mais para trás, como num beat'em up: ninguém tampa o de trás
-    const recuo = { frente: 0, meio: 7, tras: 14 }[ator.faixa] ?? 0
+    // Bando solto, sem fila nem escada: o do meio vai mais à frente e o de trás fica recuado
+    const recuo = { frente: 5, meio: -3, tras: 13 }[ator.faixa] ?? 0
     return { ...ator, x: centro + (indice * 12 + recuo) * lado }
   })
 }
@@ -139,7 +139,7 @@ export function Batalha({ batalha, membros, velocidade, estoque, curaAuto, nivel
   const encontro = encontroAtual(batalha)
   const frenteMundo = coordenada(distancia, trecho)
   const camera = Math.min(150, Math.max(0, frenteMundo - 38))
-  const posicaoBando = Math.min(39, Math.max(15, frenteMundo - camera))
+  const posicaoBando = Math.min(40, Math.max(18, frenteMundo - camera))
   // Fora da luta cada membro volta para a própria faixa: ninguém anda em cima do outro
   const faixaDeOrigem = Object.fromEntries(combatentes.map((membro, i) => [membro.id, FAIXAS[i % FAIXAS.length]]))
   const aliadosNoPalco = lugaresNasFaixas(combatentes.map(membro => {

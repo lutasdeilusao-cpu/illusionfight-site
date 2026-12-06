@@ -8,6 +8,8 @@ const CAMPOS = 'slot,revision,schema_version,clock_at,state'
 const BLOCO_AUSENCIA = 30 * 60
 const INTERVALO_REPETICAO = 600
 const LIMITE_GRAVACAO = 8000
+const FILA_DE_GRAVACAO = { current: Promise.resolve() }
+
 export const SLOT_ACELERADO = 4
 // Save acelerado: o slot de QA do bot ou um save de admin criado com a opção acelerada
 const ehAcelerado = sessao => sessao?.slot === SLOT_ACELERADO || sessao?.estado?.acelerada === true
@@ -46,7 +48,8 @@ export default function useJornada(userId) {
   const [registros, setRegistros] = useState({})
   const [status, setStatus] = useState('carregando')
   const atual = useRef(null)
-  const fila = useRef(Promise.resolve())
+  // Fila única do módulo: sair da tela e voltar cria outro hook, mas abrir o save espera a última gravação
+  const fila = FILA_DE_GRAVACAO
   const abrindo = useRef(false)
 
   const carregar = useCallback(async () => {
