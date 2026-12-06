@@ -133,7 +133,7 @@ export default function Musicas() {
           {/* ── 1. A Rádio Nina ── */}
           <section className={`mu-radio${noAr ? ' is-no-ar' : ''}${tocando ? ' is-tocando' : ''}`} aria-label={t('pages.musicas.radio_titulo')}>
             <div className="mu-radio__arte">
-              <img src={arteRadio} alt="" fetchpriority="high" decoding="async" />
+              <img src={arteRadio} alt="" fetchPriority="high" decoding="async" />
             </div>
             <div className="mu-radio__conteudo">
               <span className="mu-radio__selo">

@@ -127,10 +127,11 @@ export function criarNavegador(config, registro, denunciar, guardarAborto) {
         if ((page.url().includes('/login') && !escrita(req)) || ignorarFalhaDeRede(falha) ||
           (!escrita(req) && aba.offline && /ERR_INTERNET_DISCONNECTED/.test(erro)) || metodosInjetados.has(req)) return
         const mensagem = `${req.method()} ${endpoint(req.url())} · ${erro}`
-        if (abortoDeSaveEmNavegacao(falha)) {
-          let estado
-          try { estado = req.postDataJSON()?.state } catch { /* Pode faltar o corpo da requisição cancelada. */ }
-          guardarAborto(aba, mensagem, estado)
+        const saveInterrompido = escrita(req) && (
+          (aba.offline && erro === 'net::ERR_INTERNET_DISCONNECTED') || abortoDeSaveEmNavegacao(falha)
+        )
+        if (saveInterrompido) {
+          guardarAborto(aba, mensagem)
         }
         else void denunciar(aba, 'requisicao-falhou', 'média', mensagem)
       })

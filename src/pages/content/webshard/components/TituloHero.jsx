@@ -21,8 +21,8 @@ export default function TituloHero({ titulo, texto, eyebrow, as: Titulo = 'h2', 
     <section className={compacto ? 'ws-hero ws-hero--compacto' : 'ws-hero'} style={{ '--ws-cor': titulo.cor }}>
       <div className="ws-hero__arte">
         {capa && (href
-          ? <Link to={href} className="ws-hero__arte-link" tabIndex={-1}><img src={capa} alt={nome} fetchpriority="high" decoding="async" /></Link>
-          : <img src={capa} alt={nome} fetchpriority="high" decoding="async" />)}
+          ? <Link to={href} className="ws-hero__arte-link" tabIndex={-1}><img src={capa} alt={nome} fetchPriority="high" decoding="async" /></Link>
+          : <img src={capa} alt={nome} fetchPriority="high" decoding="async" />)}
       </div>
       <div className="ws-hero__conteudo">
         {eyebrow && <span className="ws-hero__eyebrow">{eyebrow}</span>}

@@ -79,16 +79,18 @@ async function executar(config) {
   const desativado = alvo => alvo.evaluate(el => el.matches(':disabled,[aria-disabled=true]'))
   const pelaTela = tab => tab.movel ? 'toque' : 'mouse'
 
-  function guardarAborto(tab, mensagem, estado) {
+  function guardarAborto(tab, mensagem) {
     if (!abortos.has(tab)) abortos.set(tab, [])
-    abortos.get(tab).push({ mensagem, estado })
+    abortos.get(tab).push({ mensagem })
   }
 
-  async function classificarAbortos(tab, saveIntegro, retomado, falhar) {
+  async function classificarAbortos(tab, saveIntegro, retomado) {
     const escritas = abortos.get(tab)
     abortos.delete(tab)
-    for (const { mensagem, estado } of escritas ?? []) {
-      const integro = saveIntegro && (!retomado || !estado || verificarSave(estado, retomado, falhar))
+    for (const { mensagem } of escritas ?? []) {
+      // Um PATCH cancelado não confirmou progresso. Compare o estado
+      // retomado com o último save aceito, nunca com um escritor perdedor.
+      const integro = saveIntegro && Boolean(retomado)
       await denunciar(tab, 'requisicao-falhou', 'média', mensagem, undefined, integro ? 'ruido-provavel' : undefined)
     }
   }
@@ -221,7 +223,7 @@ async function executar(config) {
     }
     const depois = vivo ?? salvo(tab)
     const falhar = (categoria, gravidade, mensagem, detalhes) => denunciar(tab, categoria, gravidade, mensagem, detalhes)
-    await classificarAbortos(origem, verificarSave(antes, depois, falhar), depois, falhar)
+    await classificarAbortos(origem, verificarSave(antes, depois, falhar), depois)
     if (localAnterior && depois && localAnterior.segundos > depois.segundos + 1 && (!antes || localAnterior.segundos > antes.segundos)) {
       registro.log(`Retomada · estado em memória ${localAnterior.segundos}s, retomado ${depois.segundos}s, último save confirmado ${antes?.segundos ?? '?'}s`)
     }

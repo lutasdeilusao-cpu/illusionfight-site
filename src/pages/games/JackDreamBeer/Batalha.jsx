@@ -119,12 +119,18 @@ function coordenada(distancia, trecho) {
 
 function lugaresNasFaixas(atores, centro, lado) {
   const ocupacao = {}
+  const totais = {}
+  for (const ator of atores) totais[ator.faixa] = (totais[ator.faixa] ?? 0) + 1
   return atores.map(ator => {
     const indice = ocupacao[ator.faixa] ?? 0
     ocupacao[ator.faixa] = indice + 1
     // Bando solto, sem fila nem escada: o do meio vai mais à frente e o de trás fica recuado
     const recuo = { frente: 5, meio: -3, tras: 13 }[ator.faixa] ?? 0
-    return { ...ator, x: centro + (indice * 12 + recuo) * lado }
+    const espaco = 16
+    const largura = (totais[ator.faixa] - 1) * espaco
+    const inicio = Math.max(12, Math.min(88 - largura, centro + recuo * lado - largura / 2))
+    const coluna = lado < 0 ? totais[ator.faixa] - 1 - indice : indice
+    return { ...ator, x: inicio + coluna * espaco }
   })
 }
 
