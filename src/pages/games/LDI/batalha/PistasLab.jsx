@@ -153,6 +153,8 @@ export default function PistasLab({
   const { t, locale } = useLanguage()
   const { setReaderMode } = useReader()
   // admin (e ?livre no dev) testa tudo: os 9 duelos e os rivais de cada Veia
+  // registro das teclas que falharam: admin, ou ?diag no dev
+  const diag = admin || (import.meta.env.DEV && typeof location !== 'undefined' && location.search.includes('diag'))
   const LISTA = admin || (import.meta.env.DEV && typeof location !== 'undefined' && location.search.includes('livre')) ? LISTA_ADMIN : DUELOS
   const [nivelJogador, setNivelJogador] = useState(() => campanha ? 1 : LISTA !== DUELOS ? LISTA.length : lerNivel())
   const [nivel, setNivel] = useState(nivelJogador - 1)
@@ -579,6 +581,16 @@ export default function PistasLab({
 
   function tocar(pista) {
     const jogo = estado.current
+    // admin: anota toda tecla que não virou acerto, com as notas que estavam na pista
+    // (aparece no cartão do fim: é o que o Isaias manda print quando "a nota falhou")
+    if (diag && jogo) {
+      const antes = jogo.acertos
+      const t0 = jogo.anuncio ? null : tempoAtual(jogo)
+      const perto = t0 == null ? [] : jogo.notas.filter(n => !n.resolvida && n.pista === pista && Math.abs(n.hora - t0) < 0.6).map(n => `${n.rajada ? 'R' : ''}${Math.round((t0 - n.hora) * 1000)}`)
+      tocarDeVerdade(pista)
+      if (jogo.acertos === antes) (jogo.diag ||= []).push(`R${jogo.round} ${jogo.ficha.teclas[pista]} t${t0 == null ? '-' : t0.toFixed(2)} ${jogo.anuncio ? 'anuncio' : jogo.cenaPoder ? 'poder' : jogo.escolhendo ? 'escolhendo' : t0 < jogo.reentradaAte ? 'reentrada' : jogo.aviso?.chave || 'nada'} [${perto.join(' ') || 'sem nota'}]`)
+      return
+    }
     if (REGISTRO && jogo) {
       const antes = { a: jogo.acertos, e: jogo.erros, v: jogo.vida }
       const t0 = jogo.anuncio ? null : tempoAtual(jogo)
@@ -695,7 +707,7 @@ export default function PistasLab({
         return
       }
       const pista = partida.ficha.teclas.indexOf(tecla)
-      if (pista < 0) return
+      if (pista < 0) { if (diag && estado.current && /^[a-z]$/i.test(e.key)) (estado.current.diag ||= []).push(`tecla fora: ${e.key} (${e.code})`); return }
       e.preventDefault()
       tocar(pista)
     }
@@ -965,6 +977,13 @@ export default function PistasLab({
                         ))}
                       </tbody>
                     </table>
+                  )}
+                  {diag && (
+                    <details className="lp-resultado__diag">
+                      <summary>Teclas que não acertaram: {partida.diag?.length || 0}</summary>
+                      <small>ms = quanto depois (+) ou antes (−) da hora da nota; R = nota do combo</small>
+                      <ol>{(partida.diag || []).slice(-40).map((d, i) => <li key={i}>{d}</li>)}</ol>
+                    </details>
                   )}
                   <dl className="lp-resultado__numeros">
                     <div><dt>{texto('acertos')}</dt><dd>{partida.acertos}</dd></div>
