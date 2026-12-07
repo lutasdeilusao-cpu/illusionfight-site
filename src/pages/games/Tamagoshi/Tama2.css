@@ -1005,3 +1005,9 @@
   color: #fff;
   border-color: transparent;
 }
+
+.t2-sel-bottom-cta {
+  display: flex;
+  justify-content: center;
+  padding: 4px 0 8px;
+}
