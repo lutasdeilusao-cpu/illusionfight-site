@@ -670,4 +670,79 @@ Object.assign(textos, {
     'The Accountant sells everything the King got bored of. Dream-level deals, Jack — literally.',
     'El Contador vende todo lo que aburrió al Rey. Ofertas de ensueño, Jack — literalmente.',
   ],
+  'falaJack-rato': [
+    'Nossa, que rato maluco! Nunca vi um rato tão grande!',
+    'Whoa, what a crazy rat! Never seen a rat this huge!',
+    '¡Vaya rata loca! ¡Nunca vi una rata tan grande!',
+  ],
+  'falaJack-corvoEscoria': [
+    'Um corvo de terno sujo? Até os urubus aqui têm marra!',
+    'A crow in a dirty suit? Even the birds here have attitude!',
+    '¿Un cuervo con traje sucio? ¡Hasta los pájaros aquí tienen pose!',
+  ],
+  'falaJack-gatoBeco': [
+    'Xô, bichano! Esse gato tá me olhando como se eu devesse pensão!',
+    'Shoo, kitty! This cat’s glaring at me like I owe it rent!',
+    '¡Fuera, michi! ¡Este gato me mira como si le debiera la renta!',
+  ],
+  'falaJack-malandro': [
+    'Aí, parceiro, baixa essa navalha que meu bigode não tá no seguro!',
+    'Hey pal, put that razor down—my mustache isn’t insured!',
+    '¡Oye socio, baja esa navaja que mi bigote no tiene seguro!',
+  ],
+  'falaJack-policial': [
+    'Calma, seu guarda! Eu juro que a cerveja era só pra fins medicinais!',
+    'Easy, officer! I swear the beer was strictly medicinal!',
+    '¡Calma, oficial! ¡Juro que la cerveza era solo con fines medicinales!',
+  ],
+  'falaJack-agiota': [
+    'Ih, lá vem cobrança! Avisa que hoje eu tô pagando só em promessa!',
+    'Uh-oh, debt collector! Tell him I’m only paying in promises today!',
+    '¡Uy, viene el cobrador! ¡Avísale que hoy solo pago con promesas!',
+  ],
+  'falaJack-capanga': [
+    'Ô, armário de terno! Vai com calma que eu sou trabalhador autônomo!',
+    'Whoa, wardrobe in a suit! Take it easy, I’m self-employed!',
+    '¡Eh, ropero con traje! ¡Despacio, que soy trabajador autónomo!',
+  ],
+  'falaJack-punguista': [
+    'Tira a mão do meu bolso, malandro! Aí só tem boleto e sonho!',
+    'Hands off my pockets, pal! All I’ve got are bills and dreams!',
+    '¡Saca la mano de mi bolsillo, listo! ¡Ahí solo hay deudas y sueños!',
+  ],
+  'falaJack-caoFuligem': [
+    'Cachorro defumado?! Esse sonho tá precisando de um banho!',
+    'A smoked hound?! This dream seriously needs a bath!',
+    '¿Un perro ahumado?! ¡Este sueño necesita un baño urgente!',
+  ],
+  'falaJack-gaivota': [
+    'Sai pra lá, gaivota folgada! Eu não sou pastel de feira!',
+    'Back off, cheeky gull! I’m not a boardwalk snack!',
+    '¡Fuera, gaviota fresca! ¡No soy empanada de puerto!',
+  ],
+  'falaJack-lobo': [
+    'Um lobo na cidade?! Nem no carnaval eu vi uma fantasia dessas!',
+    'A wolf in the city?! Never saw a costume like that even at carnival!',
+    '¿Un lobo en la ciudad?! ¡Ni en carnaval vi un disfraz así!',
+  ],
+  'falaJack-guardaMargem': [
+    'Calma, seu guarda! Eu só tô passando, nem estacionei!',
+    'Easy, guard! I’m just passing through, didn’t even park!',
+    '¡Calma, guardia! ¡Solo voy de paso, ni estacioné!',
+  ],
+  'falaJack-vigia': [
+    'Ei, vigia, apaga essa lanterna que eu fico feio na foto!',
+    'Hey lookout, kill that lamp—I look terrible in flash photos!',
+    '¡Eh, vigía, apaga esa lámpara que salgo feo en la foto!',
+  ],
+  'falaJack-kronos': [
+    'Então você é o chefão? Achei que era mais alto, sem ofensa!',
+    'So you’re the big boss? Thought you’d be taller, no offense!',
+    '¿Así que tú eres el jefe? ¡Pensé que eras más alto, sin ofender!',
+  ],
+  'falaJack-padrao': [
+    'Que sonho maluco é esse?! Só queria tomar minha gelada em paz!',
+    'What a crazy dream! I just wanted to drink my cold one in peace!',
+    '¡Qué sueño tan loco! ¡Solo quería tomar mi cerveza en paz!',
+  ],
 })

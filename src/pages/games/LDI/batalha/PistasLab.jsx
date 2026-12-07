@@ -80,6 +80,18 @@ const ICONES = { soco: icoSoco, chute: icoChute, defesa: icoDefesa }
 const ARENAS = { 1: academia, 2: beco, 3: academia, 4: ringue, 5: ringue, 6: ringue, 7: arenaNull, 8: arenaNull, 9: registro }
 const arenaDe = id => ARENAS[id] ?? ARENAS[ELENCO_VEIA[id]?.arena]
 
+const KO_ARQUIVOS = import.meta.glob('./sprites/ko-*.webp', { eager: true, import: 'default' })
+const KO_SLUGS = {
+  2: 'stormbyte', 3: 'lutadora', 4: 'stormbyte', 5: 'ghostpulse', 6: 'ironveil',
+  7: 'sombradigital', 8: 'nullentity', 10: 'zelador', 12: 'gerente', 13: 'vigia',
+  14: 'sentinela', 15: 'navalha', 16: 'patch', 17: 'prensa', 18: 'recuperador',
+  19: 'droneronda', 20: 'pupilo', 21: 'brutamontes', 22: 'parceira', 23: 'rainha',
+  24: 'icecabine', 25: 'palito', 26: 'agulha', 27: 'mascate', 28: 'fiscal',
+  29: 'cobrador', 30: 'arremate', 31: 'valvula', 32: 'radiotres', 33: 'portadora',
+  34: 'cortasinal',
+}
+const koSpriteDe = id => KO_ARQUIVOS[`./sprites/ko-${KO_SLUGS[id]}.webp`]
+
 const CARGA_MAX = 100
 const MARCOS_PODER = [4, 5, 6]
 const HYPER = MARCOS_PODER.at(-1)
@@ -199,7 +211,11 @@ export default function PistasLab({
 
   useEffect(() => () => pararMusica(), [])
 
-  useEffect(() => { precarregarImpacto(duelo.inimigo) }, [duelo.inimigo])
+  useEffect(() => {
+    precarregarImpacto(duelo.inimigo)
+    const koSrc = koSpriteDe(duelo.inimigo)
+    if (koSrc) { new Image().src = koSrc }
+  }, [duelo.inimigo])
   useEffect(() => { precarregarMusica(duelo.musica?.url) }, [duelo.musica?.url])
 
   useEffect(() => {
@@ -970,6 +986,13 @@ export default function PistasLab({
             )} />}
             {resultado && partida.koFinalAte && performance.now() < partida.koFinalAte && (
               <div className="lp-anuncio lp-anuncio--ko-final" aria-live="assertive">
+                {resultado === 'vitoria' && koSpriteDe(duelo.inimigo) && (
+                  <div
+                    className="lp-ko-sprite"
+                    aria-hidden="true"
+                    style={{ backgroundImage: `url("${koSpriteDe(duelo.inimigo)}")` }}
+                  />
+                )}
                 <div className="lp-anuncio__peca">
                   <img src={tagKo} alt="K.O." />
                 </div>

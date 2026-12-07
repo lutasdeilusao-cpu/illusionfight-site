@@ -530,7 +530,26 @@ html:has(.jdb-preview[data-com-doca="true"]) {
 
 /* ---------- Loja: balcão ---------- */
 .jdb-loja-cena { position: relative; }
-.jdb-loja-cena figcaption { font-family: "Special Elite", "Courier New", monospace; background: #070b16dd !important; border: 1px solid #ff4fd866; }
+.jdb-loja-cena figcaption {
+  font-family: "Special Elite", "Courier New", monospace;
+  color: #141118;
+  background: #f6eedb !important;
+  border: 2px solid #141118;
+  border-radius: 10px;
+  box-shadow: 4px 4px 0 #070b16, 0 0 12px #ff4fd844;
+}
+.jdb-balao::after {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 16px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 7px 10px 7px 0;
+  border-color: transparent #59e6ff88 transparent transparent;
+  pointer-events: none;
+}
 .jdb-preview .jdb-loja-objeto { position: relative; display: grid; place-items: center; width: 64px; height: 64px; min-height: 0; padding: 6px; border: 0; border-image: none; background: none; filter: drop-shadow(0 4px 0 #000a); }
 .jdb-preview .jdb-loja-objeto > img { width: 100%; height: 100%; object-fit: contain; }
 .jdb-preview .jdb-loja-objeto[aria-pressed="true"] { filter: drop-shadow(0 0 8px #ff4fd8); transform: translateY(-4px); }

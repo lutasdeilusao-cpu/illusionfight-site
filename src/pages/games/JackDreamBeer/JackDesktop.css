@@ -24,18 +24,18 @@
   .jdb-preview:not([data-tela="titulo"]):not([data-tela="intro"]) .jdb-preview-pagina {
     min-height: 0;
     align-self: stretch;
-    padding: 1rem;
+    padding: .6rem .85rem;
   }
 
   .jdb-preview:not([data-tela="titulo"]):not([data-tela="intro"]) .jdb-preview-pagina[data-colunas="true"] {
     display: grid;
-    width: min(100%, 112rem);
-    grid-template-columns: clamp(10rem, 16%, 16rem) minmax(0, 1fr) clamp(14rem, 23%, 23rem);
+    width: min(100%, 118rem);
+    grid-template-columns: clamp(9.5rem, 14%, 14.5rem) minmax(0, 1fr) clamp(13rem, 20%, 20rem);
     grid-template-rows: repeat(5, auto) minmax(0, 1fr);
-    gap: .75rem 1rem;
+    gap: .5rem .85rem;
     align-items: start;
     align-content: start;
-    scroll-padding-block: 4.25rem 1rem;
+    scroll-padding-block: 3.5rem 1rem;
   }
 
   .jdb-preview-pagina[data-colunas="true"] > .jdb-preview-erro { grid-column: 1 / -1; grid-row: 2; }
@@ -47,8 +47,8 @@
     grid-area: 1 / 1 / 2 / -1;
     justify-content: flex-start;
     align-items: center;
-    gap: .3rem;
-    padding: .3rem;
+    gap: .25rem;
+    padding: .2rem .3rem;
     min-height: 0;
     border: 1px solid var(--if-edge);
   }
@@ -58,14 +58,14 @@
     flex: 0 0 auto;
     align-items: center;
     justify-content: center;
-    gap: .3rem;
-    padding: .15rem .6rem;
-    min-height: 40px;
+    gap: .28rem;
+    padding: .1rem .5rem;
+    min-height: 34px;
     border: 1px solid transparent;
   }
 
-  .jdb-preview .jdb-doca button img { width: 30px; height: 30px; padding: 4px; }
-  .jdb-preview .jdb-doca button span { font-size: .95rem; }
+  .jdb-preview .jdb-doca button img { width: 24px; height: 24px; padding: 2px; }
+  .jdb-preview .jdb-doca button span { font-size: .86rem; }
   .jdb-preview .jdb-doca button[aria-pressed="true"] {
     border-color: var(--if-edge);
     box-shadow: inset 0 -2px var(--if-cyan);
@@ -141,16 +141,29 @@
 
   .jdb-luta-palco {
     --jdb-altura-sprite: 104px;
-    height: clamp(23rem, 58dvh, 43rem);
+    height: clamp(28rem, 70dvh, 52rem);
   }
 
   .jdb-luta-palco [data-faixa="frente"] { --jdb-profundidade: 4%; }
   .jdb-luta-palco [data-faixa="meio"] { --jdb-profundidade: 23%; --jdb-escala-faixa: 1; }
   .jdb-luta-palco [data-faixa="tras"] { --jdb-profundidade: 42%; --jdb-escala-faixa: 1; }
-  .jdb-luta-cena { container-type: inline-size; }
+  .jdb-luta-cena {
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    container-type: inline-size;
+  }
+  .jdb-luta-cena > .jdb-luta-moldura { order: 1; }
+  .jdb-luta-cena > .jdb-luta-topo {
+    order: 2;
+    margin: 0;
+    padding: .2rem .5rem;
+    font-size: .86rem;
+  }
+  .jdb-luta-cena > .jdb-percurso-estado { order: 3; }
 
   @container (min-width: 960px) {
-    .jdb-luta-palco { --jdb-altura-sprite: clamp(104px, round(down, 20dvh, 104px), 208px); }
+    .jdb-luta-palco { --jdb-altura-sprite: clamp(104px, round(down, 22dvh, 104px), 208px); }
   }
 
   .jdb-luta-bando {
@@ -170,7 +183,8 @@
   .jdb-luta-controles > .jdb-preview-acoes { margin: 0; }
   .jdb-luta-acoes-membro { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .jdb-luta-ficha .jdb-luta-condicao { flex-wrap: wrap; column-gap: .3rem; }
-  .jdb-preview .jdb-interior-palco { max-height: 58dvh; }
+  .jdb-preview .jdb-interior-palco { max-height: 70dvh; }
+  .jdb-preview .jdb-loja-topo { margin-bottom: .35rem; font-size: .9rem; }
   .jdb-preview .jdb-ausencia { position: absolute; overscroll-behavior: none; }
   .jdb-preview:has(.jdb-ausencia) .jdb-preview-pagina { overflow: hidden; }
   .jdb-preview .jdb-avisos-nivel { position: absolute; inset-inline: 0; top: 4.7rem; }
