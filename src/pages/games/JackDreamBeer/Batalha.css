@@ -752,11 +752,155 @@ button.jdb-luta-recuar { min-height: 44px; font-size: .8em; }
 }
 
 
-/* Arte real da moldura HUD Art-Déco 1951 no mobile e desktop */
+/* ==========================================================================
+   HUD Art-Déco 1951 — Encaixe preciso em hud-barra-hp-heroi.webp (879x309)
+   ========================================================================== */
 .jdb-luta-membro {
-  background: url('./arte/hud-barra-hp-heroi.webp') center / 100% 100% no-repeat, linear-gradient(180deg, rgba(22, 18, 28, 0.92), rgba(12, 10, 18, 0.96)) !important;
-  border-color: rgba(212, 168, 79, 0.55) !important;
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: 420px !important;
+  aspect-ratio: 879 / 309 !important;
+  padding: 0 !important;
+  margin: 0 auto !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
 }
+
+/* Moldura dourada Art-Déco por cima dos encaixes (retrato + HP + XP) */
+.jdb-luta-membro::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('./arte/hud-barra-hp-heroi.webp') center / 100% 100% no-repeat;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* 1) Retrato encaixado na janela esquerda da moldura */
+.jdb-luta-membro .jdb-luta-retrato {
+  position: static !important;
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.jdb-luta-membro .jdb-retrato-membro {
+  position: absolute !important;
+  left: 8.2% !important;
+  top: 21.5% !important;
+  width: 21.0% !important;
+  height: 57.5% !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 4px !important;
+  background-color: #140c18 !important;
+  z-index: 1 !important;
+}
+
+/* Nome do herói alinhado na parte esquerda da barra de HP */
+.jdb-luta-membro .jdb-luta-retrato strong {
+  position: absolute !important;
+  left: 34.0% !important;
+  top: 32.5% !important;
+  height: 21% !important;
+  display: flex !important;
+  align-items: center !important;
+  z-index: 4 !important;
+  font-size: clamp(11px, 3vw, 14px) !important;
+  color: #fff7ed !important;
+  text-shadow: 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000 !important;
+  pointer-events: none !important;
+}
+
+/* 2) Barra de HP encaixada na fenda superior */
+.jdb-luta-membro > meter {
+  position: absolute !important;
+  left: 31.8% !important;
+  top: 31.2% !important;
+  width: 61.5% !important;
+  height: 23.5% !important;
+  margin: 0 !important;
+  z-index: 1 !important;
+  border-radius: 2px !important;
+  background: #1b0c14 !important;
+  clip-path: polygon(0 0, 96% 0, 100% 50%, 96% 100%, 0 100%);
+}
+.jdb-luta-membro > meter::-webkit-meter-bar {
+  height: 100% !important;
+  background: #1b0c14 !important;
+  border: none !important;
+}
+
+/* Números de HP (ex: 25/25) alinhados à direita dentro da barra de HP */
+.jdb-luta-membro .jdb-luta-condicao {
+  position: absolute !important;
+  right: 9.5% !important;
+  top: 32.5% !important;
+  height: 21% !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  z-index: 4 !important;
+  margin: 0 !important;
+  pointer-events: none !important;
+}
+
+.jdb-luta-membro .jdb-luta-condicao span {
+  font-size: clamp(10px, 2.7vw, 13px) !important;
+  color: #fef3c7 !important;
+  text-shadow: 1px 1px 0 #000, -1px -1px 0 #000 !important;
+}
+
+/* Esconde o texto secundário "À caminho" de dentro da barra para não poluir */
+.jdb-luta-membro .jdb-luta-condicao > span:last-child {
+  display: none !important;
+}
+
+/* 3) Barra inferior (XP / Nível) encaixada na fenda inferior */
+.jdb-luta-membro .jdb-luta-cargas {
+  display: none !important;
+}
+
+.jdb-luta-membro .jdb-xp {
+  position: absolute !important;
+  left: 36.2% !important;
+  top: 64.8% !important;
+  width: 50.0% !important;
+  height: 14.5% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  z-index: 2 !important;
+  background: #101624 !important;
+  clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%);
+}
+
+.jdb-luta-membro .jdb-xp meter {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 1 !important;
+}
+
+.jdb-luta-membro .jdb-xp span,
+.jdb-luta-membro .jdb-xp strong {
+  position: relative !important;
+  z-index: 4 !important;
+  padding-left: 14px !important;
+  font-size: clamp(9px, 2.4vw, 11px) !important;
+  color: #e0f2fe !important;
+  text-shadow: 1px 1px 0 #000 !important;
+  line-height: 1 !important;
+}
+
+/* Encontro (container de inimigos) fica limpo, sem esticar moldura de barra única */
 .jdb-encontro {
-  background: url('./arte/hud-barra-hp-rival.webp') center / 100% 100% no-repeat, linear-gradient(180deg, rgba(30, 14, 20, 0.92), rgba(14, 8, 14, 0.96)) !important;
+  background: rgba(16, 10, 18, 0.85) !important;
+  border: 1px solid rgba(212, 168, 79, 0.4) !important;
 }
