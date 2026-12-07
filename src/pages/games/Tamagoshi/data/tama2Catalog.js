@@ -9,6 +9,17 @@ import sheetAlion from '../arte/tama-alion-6x.webp'
 import sheetIndye from '../arte/tama-indye-6x.webp'
 import sheetPopystar from '../arte/tama-popystar-6x.webp'
 
+import animKroniki from '../arte/tama-kronik-anim.webp'
+import animNinka from '../arte/tama-ninka-anim.webp'
+import animKroum from '../arte/tama-kroum-anim.webp'
+import animDraken from '../arte/tama-draken-anim.webp'
+import animKaiser from '../arte/tama-kaiser-anim.webp'
+import animLenna from '../arte/tama-lenna-anim.webp'
+import animYawaru from '../arte/tama-yawaru-anim.webp'
+import animAlion from '../arte/tama-alion-anim.webp'
+import animIndye from '../arte/tama-indye-anim.webp'
+import animPopystar from '../arte/tama-popystar-anim.webp'
+
 import { PERSONALIDADES } from './personalidades'
 import { FALAS_CRIATURA as FALAS_PT } from './falas-criatura-pt'
 
@@ -32,6 +43,7 @@ export const TAMA2_CRIATURAS = [
     emoji: '⏰',
     cor: '#EF4444',
     sheet: sheetKroniki,
+    animSheet: animKroniki,
     tagline: 'Impaciente, briguento e viciado em pontualidade.',
     carinhoFalas: [
       'Ei! Tira a mão... tá, mais um pouquinho vai.',
@@ -52,6 +64,7 @@ export const TAMA2_CRIATURAS = [
     emoji: '🐉',
     cor: '#8B5CF6',
     sheet: sheetNinka,
+    animSheet: animNinka,
     tagline: 'Estrategista silenciosa com charme misterioso.',
     carinhoFalas: [
       'Interessante. Seu nível de afeto é aceitável.',
@@ -72,6 +85,7 @@ export const TAMA2_CRIATURAS = [
     emoji: '👹',
     cor: '#DC2626',
     sheet: sheetKroum,
+    animSheet: animKroum,
     tagline: 'Casca grossa por fora, manteiga derretida por dentro.',
     carinhoFalas: [
       'EU SOU TEMÍVEL! ...ai, atrás da orelha não, que eu derreto.',
@@ -92,6 +106,7 @@ export const TAMA2_CRIATURAS = [
     emoji: '👻',
     cor: '#EC4899',
     sheet: sheetDraken,
+    animSheet: animDraken,
     tagline: 'Dramático, apegado e apaixonado por atenção.',
     carinhoFalas: [
       'Aaaah, eu sabia que você me amava!!',
@@ -112,6 +127,7 @@ export const TAMA2_CRIATURAS = [
     emoji: '💧',
     cor: '#0EA5E9',
     sheet: sheetKaiser,
+    animSheet: animKaiser,
     tagline: 'Sensível, leal e sempre de olho no seu humor.',
     carinhoFalas: [
       'Tava precisando tanto desse cafuné...',
@@ -132,6 +148,7 @@ export const TAMA2_CRIATURAS = [
     emoji: '📡',
     cor: '#F43F5E',
     sheet: sheetLenna,
+    animSheet: animLenna,
     tagline: 'Conectada em tudo, tagarela e cheia de carinho.',
     carinhoFalas: [
       'Sinal de amor recebido em 100%! ❤️',
@@ -152,6 +169,7 @@ export const TAMA2_CRIATURAS = [
     emoji: '🎨',
     cor: '#10B981',
     sheet: sheetYawaru,
+    animSheet: animYawaru,
     tagline: 'Artista sonhador que vê poesia em cada biscoito.',
     carinhoFalas: [
       'O afeto é a tinta mais rara da existência.',
@@ -172,6 +190,7 @@ export const TAMA2_CRIATURAS = [
     emoji: '🦁',
     cor: '#F59E0B',
     sheet: sheetAlion,
+    animSheet: animAlion,
     tagline: 'Energia pura, corajoso e transforma tudo em festa.',
     carinhoFalas: [
       'EBA!! CARINHO DE CAMPEÃO!!',
@@ -192,6 +211,7 @@ export const TAMA2_CRIATURAS = [
     emoji: '🔥',
     cor: '#F97316',
     sheet: sheetIndye,
+    animSheet: animIndye,
     tagline: 'Espoleta, engraçado e sempre com uma ideia maluca.',
     carinhoFalas: [
       'Ôpa! Cafuné grátis? Aceito dois!',
@@ -212,6 +232,7 @@ export const TAMA2_CRIATURAS = [
     emoji: '⭐',
     cor: '#D946EF',
     sheet: sheetPopystar,
+    animSheet: animPopystar,
     tagline: 'Estrela pop do santuário, brilhante e super falante.',
     carinhoFalas: [
       'Fãs amam, eu amo, todo mundo brilha! ✨',
