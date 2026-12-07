@@ -740,7 +740,6 @@ button.jdb-luta-recuar { min-height: 44px; font-size: .8em; }
   background-repeat: no-repeat;
   background-size: 400% 100%;
   background-position: 0% 50%;
-  mix-blend-mode: screen;
   pointer-events: none;
   z-index: 6;
   image-rendering: pixelated;
@@ -750,4 +749,14 @@ button.jdb-luta-recuar { min-height: 44px; font-size: .8em; }
   0% { background-position: 0% 50%; opacity: 1; }
   90% { background-position: 100% 50%; opacity: 1; }
   100% { background-position: 100% 50%; opacity: 0; }
+}
+
+
+/* Arte real da moldura HUD Art-Déco 1951 no mobile e desktop */
+.jdb-luta-membro {
+  background: url('./arte/hud-barra-hp-heroi.webp') center / 100% 100% no-repeat, linear-gradient(180deg, rgba(22, 18, 28, 0.92), rgba(12, 10, 18, 0.96)) !important;
+  border-color: rgba(212, 168, 79, 0.55) !important;
+}
+.jdb-encontro {
+  background: url('./arte/hud-barra-hp-rival.webp') center / 100% 100% no-repeat, linear-gradient(180deg, rgba(30, 14, 20, 0.92), rgba(14, 8, 14, 0.96)) !important;
 }

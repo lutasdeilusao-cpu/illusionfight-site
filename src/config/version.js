@@ -6,12 +6,12 @@
  */
 
 // ── Site ──────────────────────────────────────────
-export const SITE_VERSION = '10.487.89'
+export const SITE_VERSION = '10.487.90'
 
 // ── Games ─────────────────────────────────────────
 export const PP_VERSION        = '2.3.2'
 export const LDI_VERSION       = '3.57.6'
-export const JACK_PREVIEW_VERSION = '0.14.9'
+export const JACK_PREVIEW_VERSION = '0.14.10'
 export const JACK_VERSION      = '5.4.1'
 export const GANGUES_VERSION   = '3.130.0'
 
