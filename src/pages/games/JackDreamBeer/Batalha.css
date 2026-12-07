@@ -604,3 +604,19 @@ button.jdb-luta-recuar { min-height: 44px; font-size: .8em; }
 @media (prefers-reduced-motion: reduce) {
   :is(.jdb-luta-setor, .jdb-fx-sangue) { display: none; }
 }
+
+
+/* Estilo Beat 'em Up clássico (Streets of Rage / Captain Commando): palco limpo sem barra de HP em cima dos sprites */
+.jdb-vida-no-palco {
+  display: none !important;
+}
+.jdb-luta-dano {
+  font-weight: 900;
+  text-shadow: 2px 2px 0 #000, -1px -1px 0 #000, 0 0 8px rgba(255, 80, 60, 0.75);
+  animation: jdbBeatEmUpPop 0.55s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+}
+@keyframes jdbBeatEmUpPop {
+  0% { opacity: 0; transform: translateY(6px) scale(0.7); }
+  25% { opacity: 1; transform: translateY(-10px) scale(1.28); }
+  100% { opacity: 0; transform: translateY(-28px) scale(0.95); }
+}

@@ -241,10 +241,26 @@ const textos = {
   semEquipamento: ['Seu equipamento vai aparecer aqui.', 'Your equipment will appear here.', 'Tu equipo aparecerá aquí.'],
   comprar: ['Comprar', 'Buy', 'Comprar'],
   lojaEntregue: ['Já está na sua bolsa.', 'It’s in your bag.', 'Ya está en tu bolsa.'],
-  'falaLoja-bengala': ['Leve minha bengala, Jack. Vai precisar dela quando descer do ônibus.', 'Take my cane, Jack. You’ll need it when you get off the bus.', 'Llévate mi bastón, Jack. Lo necesitarás al bajar del autobús.'],
-  'falaLoja-paje': ['Cerveja boa se faz com tempo. Dá uma olhada no balcão.', 'Good beer takes time. Have a look at the counter.', 'La buena cerveza lleva tiempo. Echa un vistazo al mostrador.'],
-  'falaLoja-guiche': ['Se for levar carga pelo cais, este engradado aguenta a viagem.', 'If you’re hauling cargo through the wharf, this crate will hold up.', 'Si vas a llevar carga por el muelle, este cajón aguanta el viaje.'],
-  'falaLoja-porto': ['O frio da Ilha corta pela roupa. Tenho um sobretudo que aguenta.', 'The island cold cuts right through your clothes. I have a coat that can take it.', 'El frío de la isla atraviesa la ropa. Tengo un abrigo que lo resiste.'],
+  'falaLoja-bengala': [
+    'Ei, Jack, é perigoso ir sozinho... mas eu não vou te ajudar não, cara. Leva essa bengala — e calma aí, só pra te avisar: ela é emprestada!',
+    'Hey Jack, it’s dangerous to go alone... but I’m not coming with you, pal. Take this cane — and hey, just so we’re clear: you’re borrowing it!',
+    'Oye Jack, es peligroso ir solo... pero no pienso acompañarte, amigo. Llévate este bastón — y espera, que quede claro: ¡es prestado!',
+  ],
+  'falaLoja-paje': [
+    'Cerveja boa leva tempo, Jack — mas como você não tem paciência nem pra esperar o ônibus, dá logo uma olhada no balcão!',
+    'Good beer takes time, Jack — but since you don’t even have the patience to wait for a bus, just look at the counter!',
+    'La buena cerveza lleva tiempo, Jack — pero como no tienes paciencia ni para esperar el autobús, ¡mira ya el mostrador!',
+  ],
+  'falaLoja-guiche': [
+    'Vai carregar cerveja no braço, malandro? Leva esse engradado antes que você derrube tudo no cais e chore.',
+    'Planning to haul beer in your arms, wise guy? Grab this crate before you drop it all on the wharf and cry.',
+    '¿Piensas cargar cerveza en brazos, listo? Llévate este cajón antes de que lo tires todo en el muelle y te pongas a llorar.',
+  ],
+  'falaLoja-porto': [
+    'O frio da Ilha congela até conversa fiada, Jack. Leva esse sobretudo antes que teu charme vire picolé.',
+    'The island cold freezes even smooth talk, Jack. Grab this coat before your charm turns into a popsicle.',
+    'El frío de la isla congela hasta la labia, Jack. Llévate este abrigo antes de que tu encanto se vuelva paleta.',
+  ],
   loja: ['Loja', 'Shop', 'Tienda'],
   comprado: ['Adquirido', 'Purchased', 'Adquirido'],
   projetos: ['Projetos da Oficina', 'Workshop projects', 'Proyectos del taller'],
@@ -624,10 +640,34 @@ Object.assign(dicas, {
     'Sube el grupo al nivel {nivel} (farmea en {rota}).'],
 })
 Object.assign(textos, {
-  'falaLoja-penhores': ['Tudo aqui já foi de alguém. Agora pode ser seu.', 'Everything here belonged to someone. Now it can be yours.', 'Todo aquí fue de alguien. Ahora puede ser tuyo.'],
-  'falaLoja-ultimoGole': ['Café no balcão, remédio pra viagem.', 'Coffee at the counter, remedies for the road.', 'Café en la barra, remedios para el camino.'],
-  'falaLoja-barbearia': ['Navalha afiada corta barba e conversa fiada.', 'A sharp razor cuts beards and small talk.', 'Navaja afilada corta barbas y charlas.'],
-  'falaLoja-delegacia': ['Equipamento apreendido. Ninguém vai sentir falta.', 'Seized gear. Nobody will miss it.', 'Equipo incautado. Nadie lo echará de menos.'],
-  'falaLoja-capela': ['Até santo precisa de casaco no inverno do Morro.', 'Even saints need a coat in the Hill’s winter.', 'Hasta los santos necesitan abrigo en el Cerro.'],
-  'falaLoja-escritorio': ['O Contador vende o que o Rei não quer mais.', 'The Accountant sells what the King no longer wants.', 'El Contador vende lo que el Rey ya no quiere.'],
+  'falaLoja-penhores': [
+    'Tudo aqui já foi de alguém que perdeu a aposta. Relaxa, Jack, não vou perguntar de onde veio seu dinheiro.',
+    'Everything here belonged to someone who lost a bet. Relax, Jack, I won’t ask where your cash came from.',
+    'Todo aquí fue de alguien que perdió una apuesta. Tranquilo, Jack, no preguntaré de dónde salió tu dinero.',
+  ],
+  'falaLoja-ultimoGole': [
+    'Café preto pra acordar defunto e remédio pra aguentar porrada. Vai encarar ou vai ficar só no cheiro?',
+    'Black coffee strong enough to wake the dead and remedies for taking punches. Buying or just sniffing?',
+    'Café negro para despertar muertos y remedios para aguantar golpes. ¿Compras o solo vienes a oler?',
+  ],
+  'falaLoja-barbearia': [
+    'Navalha afiada corta barba, bigode e malandro folgado. Senta aí que eu dou um trato nesse teu estilo duvidoso.',
+    'A sharp razor cuts beards, mustaches, and cocky hustlers. Sit down and let me fix that questionable style.',
+    'Navaja afilada corta barbas, bigotes y listillos. Siéntate que te arreglo ese estilo dudoso.',
+  ],
+  'falaLoja-delegacia': [
+    'Material "apreendido" no estoque da delegacia. Se alguém perguntar, Jack, você achou no chão.',
+    '“Seized” gear from the precinct locker. If anyone asks, Jack, you found it on the sidewalk.',
+    'Equipo “incautado” del depósito policial. Si alguien pregunta, Jack, te lo encontraste en la calle.',
+  ],
+  'falaLoja-capela': [
+    'Até santo bate o queixo no inverno do Morro, meu filho. Leva um casaco antes que você vire assombração.',
+    'Even saints shiver in the Hill’s winter, my son. Take a coat before you turn into a ghost.',
+    'Hasta los santos tiemblan en el invierno del Cerro, hijo. Llévate un abrigo antes de volverte fantasma.',
+  ],
+  'falaLoja-escritorio': [
+    'O Contador vende tudo o que o Rei enjoou. Promoção de sonho, Jack — literalmente.',
+    'The Accountant sells everything the King got bored of. Dream-level deals, Jack — literally.',
+    'El Contador vende todo lo que aburrió al Rey. Ofertas de ensueño, Jack — literalmente.',
+  ],
 })

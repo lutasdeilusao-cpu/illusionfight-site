@@ -3,8 +3,8 @@
 
 export const NIVEL_PERSONAGEM_MAX = 60
 
-// XP pedido para sair do nível n para o n+1.
-export const xpParaSubir = n => Math.round(308 * n ** 2)
+// XP pedido para sair do nível n para o n+1 (early-game 1–5 mais ágil pra dar recompensa rápida).
+export const xpParaSubir = n => (n <= 5 ? Math.round(140 * n ** 2) : Math.round(308 * n ** 2))
 
 // Especificação de cada personagem: quanto cada nível soma
 export const CRESCIMENTO = {
