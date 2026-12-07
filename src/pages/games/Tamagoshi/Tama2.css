@@ -3,15 +3,19 @@
    ========================================================================== */
 
 .t2-root {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
   min-height: 100dvh;
-  width: 100%;
+  width: 100vw;
   background: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 65%, #090d16 100%);
   color: #f8fafc;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   display: flex;
   flex-direction: column;
+  overflow-y: auto;
   overflow-x: hidden;
-  padding-bottom: 64px;
+  padding-bottom: 24px;
 }
 
 /* ── Spritesheet 3x2 (6 Reações) ── */
@@ -1010,4 +1014,24 @@
   display: flex;
   justify-content: center;
   padding: 4px 0 8px;
+}
+
+/* Polish Mobile: garante que 3 pets + dica caibam 100% centralizados sem cortar */
+@media (max-width: 520px) {
+  .t2-stage-pets.count-3 {
+    gap: 0;
+  }
+  .t2-stage-pets.count-3 .t2-stage-slot.is-side .t2-sprite-wrap {
+    width: 94px !important;
+    height: 94px !important;
+  }
+  .t2-stage-pets.count-3 .t2-stage-slot.is-center .t2-sprite-wrap {
+    width: 158px !important;
+    height: 158px !important;
+  }
+  .t2-stage-tip {
+    max-width: 96%;
+    text-align: center;
+    line-height: 1.3;
+  }
 }
