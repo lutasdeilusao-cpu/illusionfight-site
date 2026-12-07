@@ -32,6 +32,11 @@ const AREAS = {
     es: () => import('./lendas/es.json'),
     en: () => import('./lendas/en.json'),
   },
+  tama: {
+    pt: () => import('./tama/pt.json'),
+    es: () => import('./tama/es.json'),
+    en: () => import('./tama/en.json'),
+  },
   creators: {
     pt: () => import('./creators/pt.json'),
     es: () => import('./creators/es.json'),
@@ -66,6 +71,7 @@ export async function carregarArea(area, locale) {
 export function areaDaRota(pathname) {
   if (pathname.startsWith('/games/ldi-arena')) return 'prototype'
   if (/^\/games\/ldi(\/|$)/.test(pathname)) return 'lendas'
+  if (/^\/games\/tamagoshi(\/|$)/.test(pathname)) return 'tama'
   if (/^\/games\/./.test(pathname)) return 'games'
   if (pathname.startsWith('/lab') || pathname.startsWith('/prototype')) return 'prototype'
   if (pathname.startsWith('/creators')) return 'creators'

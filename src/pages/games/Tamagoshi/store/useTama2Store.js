@@ -2,10 +2,24 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import {
   TAMA2_CRIATURAS,
-  gerarFalaContextual,
-  gerarBanterEntrePets,
+  criarFalaBanter,
+  criarFalaDesc,
+  criarFalaSistema,
   getCriaturaById,
 } from '../data/tama2Catalog'
+import {
+  BAU_DIARIO_RECOMPENSA,
+  DECAY_RATES,
+  MINIGAME_BONUS_PRIMEIRA_DIA,
+  MINIGAME_DERROTA_CONSOLO,
+  MINIGAME_DIFICULDADES,
+  STREAK_RECOMPENSAS,
+  TAMA_MINIGAMES,
+  calcularMultiplicadores,
+  dataLocalHoje,
+  dataLocalOntem,
+  getItemMercado,
+} from '../data/tama2Economy'
 
 const clamp = (v, min = 0, max = 100) => Math.max(min, Math.min(max, v))
 
@@ -23,38 +37,50 @@ function criarPet(criaturaId) {
     vinculoNivel: 1,
     reacao: 'feliz',
     reacaoAte: 0,
-    fala: gerarFalaContextual(c.id, 'conversa'),
+    falaDesc: criarFalaDesc('conversa'),
     falaAte: Date.now() + 6500,
     dormindo: false,
     ultimoTick: Date.now(),
   }
 }
 
-function criarMissoesIniciais() {
+function criarMissoesDiarias() {
   return [
-    { id: 'carinho', titulo: 'Faça 3 carinhos', meta: 3, atual: 0, recompensa: 30, concluida: false },
-    { id: 'cuidado', titulo: 'Cuide 2 vezes (comida/banho/brincar)', meta: 2, atual: 0, recompensa: 40, concluida: false },
-    { id: 'conversa', titulo: 'Converse com seu grupo 2 vezes', meta: 2, atual: 0, recompensa: 35, concluida: false },
+    { id: 'carinho',  meta: 3, atual: 0, recompensa: 30, concluida: false },
+    { id: 'cuidado',  meta: 2, atual: 0, recompensa: 40, concluida: false },
+    { id: 'conversa', meta: 2, atual: 0, recompensa: 35, concluida: false },
+    { id: 'minigame', meta: 1, atual: 0, recompensa: 50, concluida: false },
   ]
 }
 
-function evoluirVinculo(pet, ganhoXp) {
-  let xp = pet.vinculoXp + ganhoXp
+function evoluirVinculo(pet, ganhoXp, xpMult = 1) {
+  const xpEfetivo = Math.round(ganhoXp * xpMult)
+  let xp = pet.vinculoXp + xpEfetivo
   let nivel = pet.vinculoNivel
-  while (xp >= nivel * 100 && nivel < 10) {
+  let subiu = false
+  let bonusNivelMoedas = 0
+  while (xp >= nivel * 100 && nivel < 20) {
     xp -= nivel * 100
     nivel += 1
+    subiu = true
+    bonusNivelMoedas += nivel * 25
   }
-  return { vinculoXp: Math.min(xp, nivel * 100), vinculoNivel: nivel }
+  return {
+    vinculoXp: Math.min(xp, nivel * 100),
+    vinculoNivel: nivel,
+    subiu,
+    bonusNivelMoedas,
+    xpEfetivo,
+  }
 }
 
-function atualizarMissoes(missoes, moedas, tipo) {
+function atualizarMissoes(missoes, moedas, tipo, moedasMult = 1) {
   let novasMoedas = moedas
-  const atualizadas = missoes.map((m) => {
+  const atualizadas = (missoes || criarMissoesDiarias()).map((m) => {
     if (m.id !== tipo || m.concluida) return m
     const prox = Math.min(m.meta, m.atual + 1)
     const concluiu = prox >= m.meta
-    if (concluiu) novasMoedas += m.recompensa
+    if (concluiu) novasMoedas += Math.round(m.recompensa * moedasMult)
     return { ...m, atual: prox, concluida: concluiu }
   })
   return { missoes: atualizadas, moedas: novasMoedas }
@@ -75,6 +101,10 @@ export function calcularPeriodoDia(forcedTimeOfDay) {
   return 'noite'
 }
 
+export function podeResgatarCheckin(ultimoCheckin) {
+  return ultimoCheckin !== dataLocalHoje()
+}
+
 export const useTama2Store = create(
   persist(
     (set, get) => ({
@@ -82,24 +112,55 @@ export const useTama2Store = create(
       activeIndex: 0,
       screen: 'titulo', // 'titulo' | 'selecao' | 'santuario'
       soundEnabled: true,
-      timeScale: 1, // 1 | 10 | 60 | 300
-      forcedTimeOfDay: 'auto', // 'auto' | 'dia' | 'tarde' | 'noite'
+      notificationsEnabled: true,
+      notificationsPrompted: false,
+      timeScale: 1,
+      forcedTimeOfDay: 'auto',
       qaOpen: false,
       moedas: 100,
-      missoes: criarMissoesIniciais(),
-      banter: null, // { speakerUid, text, expiresAt }
+      inventario: { fruta_doce: 1 },
+      upgrades: [],
+      missoes: criarMissoesDiarias(),
+      missoesData: dataLocalHoje(),
+      bauDiarioResgatado: false,
+      streakDias: 0,
+      ultimoCheckin: null,
+      minigameRecordes: {},
+      minigamePrimeiraVitoriaData: null,
+      ultimoToast: null, // { key, params, ts }
 
       setScreen: (screen) => set({ screen }),
       toggleSound: () => set((s) => ({ soundEnabled: !s.soundEnabled })),
+      setNotificationsEnabled: (v) => set({ notificationsEnabled: Boolean(v) }),
+      setNotificationsPrompted: (v) => set({ notificationsPrompted: Boolean(v) }),
       setQaOpen: (qaOpen) => set({ qaOpen }),
       toggleQa: () => set((s) => ({ qaOpen: !s.qaOpen })),
       setTimeScale: (timeScale) => set({ timeScale }),
       setForcedTimeOfDay: (forcedTimeOfDay) => set({ forcedTimeOfDay }),
+      limparToast: () => set({ ultimoToast: null }),
+
+      verificarNovoDia: () =>
+        set((s) => {
+          const hoje = dataLocalHoje()
+          if (s.missoesData === hoje && s.missoes?.length === 4) return s
+          return {
+            missoes: criarMissoesDiarias(),
+            missoesData: hoje,
+            bauDiarioResgatado: false,
+          }
+        }),
 
       setActiveIndex: (idx) =>
         set((s) => ({
           activeIndex: clamp(idx, 0, Math.max(0, s.pets.length - 1)),
         })),
+
+      focarPetPorUid: (uid) =>
+        set((s) => {
+          const idx = s.pets.findIndex((p) => p.uid === uid)
+          if (idx === -1) return s
+          return { activeIndex: idx, screen: 'santuario' }
+        }),
 
       ciclarPet: (delta) =>
         set((s) => {
@@ -111,16 +172,10 @@ export const useTama2Store = create(
       adotarPet: (criaturaId) =>
         set((s) => {
           if (s.pets.length >= 3) return s
-          if (s.pets.some((p) => p.criaturaId === criaturaId)) {
-            const idx = s.pets.findIndex((p) => p.criaturaId === criaturaId)
-            return { activeIndex: idx }
-          }
-          const novo = criarPet(criaturaId)
-          const pets = [...s.pets, novo]
-          return {
-            pets,
-            activeIndex: pets.length - 1,
-          }
+          const idxExist = s.pets.findIndex((p) => p.criaturaId === criaturaId)
+          if (idxExist !== -1) return { activeIndex: idxExist }
+          const pets = [...s.pets, criarPet(criaturaId)]
+          return { pets, activeIndex: pets.length - 1 }
         }),
 
       removerPet: (uid) =>
@@ -130,6 +185,15 @@ export const useTama2Store = create(
             pets,
             activeIndex: clamp(s.activeIndex, 0, Math.max(0, pets.length - 1)),
             screen: pets.length === 0 ? 'selecao' : s.screen,
+          }
+        }),
+
+      renomearPet: (uid, apelido) =>
+        set((s) => {
+          const limpo = String(apelido || '').trim().slice(0, 18)
+          if (!limpo) return s
+          return {
+            pets: s.pets.map((p) => (p.uid === uid ? { ...p, apelido: limpo } : p)),
           }
         }),
 
@@ -143,87 +207,340 @@ export const useTama2Store = create(
           }
         }),
 
-      executarAcao: (acao) =>
-        set((s) => {
-          const pet = s.pets[s.activeIndex]
-          if (!pet) return s
-          const now = Date.now()
-          let updated = { ...pet, dormindo: false }
-          let tipoMissao = 'cuidado'
-          let xpGanho = 18
+      resgatarCheckinDiario: () => {
+        const s = get()
+        const hoje = dataLocalHoje()
+        if (s.ultimoCheckin === hoje) return null
+        const ontem = dataLocalOntem()
+        const proxStreak = s.ultimoCheckin === ontem ? ((s.streakDias % 7) + 1) : 1
+        const premio = STREAK_RECOMPENSAS[proxStreak - 1] || STREAK_RECOMPENSAS[0]
+        const { moedasMult } = calcularMultiplicadores(s.upgrades)
+        const moedasGanhas = Math.round(premio.moedas * moedasMult)
+        const novoInv = { ...(s.inventario || {}) }
+        if (premio.itemBonus) {
+          novoInv[premio.itemBonus] = (novoInv[premio.itemBonus] || 0) + 1
+        }
+        set({
+          streakDias: proxStreak,
+          ultimoCheckin: hoje,
+          moedas: s.moedas + moedasGanhas,
+          inventario: novoInv,
+          ultimoToast: {
+            key: 'tama.bonus.checkinResgatado',
+            params: { dia: proxStreak, moedas: moedasGanhas },
+            ts: Date.now(),
+          },
+        })
+        return { dia: proxStreak, moedas: moedasGanhas, itemBonus: premio.itemBonus || null }
+      },
 
-          if (acao === 'alimentar') {
-            updated.fome = clamp(pet.fome + 32)
-            updated.energia = clamp(pet.energia + 6)
-            updated.reacao = 'comendo'
-            updated.reacaoAte = now + 3500
-            updated.fala = gerarFalaContextual(pet.criaturaId, 'alimentar')
-          } else if (acao === 'brincar') {
-            updated.diversao = clamp(pet.diversao + 34)
-            updated.energia = clamp(pet.energia - 10)
-            updated.fome = clamp(pet.fome - 6)
-            updated.reacao = 'brincando'
-            updated.reacaoAte = now + 3800
-            updated.fala = gerarFalaContextual(pet.criaturaId, 'brincar')
-            xpGanho = 22
-          } else if (acao === 'banhar') {
-            updated.higiene = clamp(pet.higiene + 38)
-            updated.diversao = clamp(pet.diversao + 8)
-            updated.reacao = 'banho'
-            updated.reacaoAte = now + 3500
-            updated.fala = gerarFalaContextual(pet.criaturaId, 'banho')
-          } else if (acao === 'dormir') {
-            const vaiDormir = !pet.dormindo
-            updated.dormindo = vaiDormir
-            updated.energia = vaiDormir ? clamp(pet.energia + 25) : pet.energia
-            updated.reacao = vaiDormir ? 'sono' : 'feliz'
-            updated.reacaoAte = vaiDormir ? now + 5000 : now + 2000
-            updated.fala = vaiDormir
-              ? gerarFalaContextual(pet.criaturaId, 'sono')
-              : 'Acordei renovado! Vamos aprontar?'
-            xpGanho = 12
-          } else if (acao === 'carinho') {
-            updated.diversao = clamp(pet.diversao + 12)
-            updated.reacao = 'feliz'
-            updated.reacaoAte = now + 2600
-            updated.fala = gerarFalaContextual(pet.criaturaId, 'carinho')
-            tipoMissao = 'carinho'
-            xpGanho = 25
-          } else if (acao === 'cutucar') {
-            updated.diversao = clamp(pet.diversao + 8)
-            updated.reacao = 'brincando'
-            updated.reacaoAte = now + 2400
-            updated.fala = gerarFalaContextual(pet.criaturaId, 'cutucar')
-            tipoMissao = 'carinho'
-            xpGanho = 15
-          } else if (acao === 'conversar') {
-            updated.diversao = clamp(pet.diversao + 10)
-            updated.reacao = 'feliz'
-            updated.reacaoAte = now + 2800
-            updated.fala = gerarFalaContextual(pet.criaturaId, 'conversa')
-            tipoMissao = 'conversa'
-            xpGanho = 20
-          }
+      resgatarBauDiario: () => {
+        const s = get()
+        if (s.bauDiarioResgatado) return false
+        const todasFeitas = (s.missoes || []).length > 0 && s.missoes.every((m) => m.concluida)
+        if (!todasFeitas) return false
+        const { moedasMult, xpMult } = calcularMultiplicadores(s.upgrades)
+        const moedasGanhas = Math.round(BAU_DIARIO_RECOMPENSA.moedas * moedasMult)
+        let extraNivel = 0
+        const pets = s.pets.map((p) => {
+          const vinc = evoluirVinculo(p, BAU_DIARIO_RECOMPENSA.xpTodos, xpMult)
+          extraNivel += vinc.bonusNivelMoedas
+          return { ...p, vinculoXp: vinc.vinculoXp, vinculoNivel: vinc.vinculoNivel }
+        })
+        set({
+          pets,
+          moedas: s.moedas + moedasGanhas + extraNivel,
+          bauDiarioResgatado: true,
+        })
+        return true
+      },
 
-          updated.falaAte = now + 5500
-          const vinc = evoluirVinculo(updated, xpGanho)
-          updated = { ...updated, ...vinc }
+      comprarItemMercado: (itemId) => {
+        const s = get()
+        const item = getItemMercado(itemId)
+        if (!item) return { ok: false, motivo: 'invalido' }
+        if (item.permanente && (s.upgrades || []).includes(itemId)) {
+          return { ok: false, motivo: 'ja_possui' }
+        }
+        if (s.moedas < item.preco) {
+          return { ok: false, motivo: 'sem_moedas' }
+        }
+        if (item.permanente) {
+          set({
+            moedas: s.moedas - item.preco,
+            upgrades: [...(s.upgrades || []), itemId],
+          })
+        } else {
+          const inv = { ...(s.inventario || {}) }
+          inv[itemId] = (inv[itemId] || 0) + 1
+          set({
+            moedas: s.moedas - item.preco,
+            inventario: inv,
+          })
+        }
+        return { ok: true }
+      },
 
-          const pets = s.pets.map((p, i) => (i === s.activeIndex ? updated : p))
-          const { missoes, moedas } = atualizarMissoes(s.missoes, s.moedas + 5, tipoMissao)
+      usarItemMercado: (itemId) => {
+        const s = get()
+        const pet = s.pets[s.activeIndex]
+        const item = getItemMercado(itemId)
+        if (!pet || !item || item.permanente) return false
+        const qty = s.inventario?.[itemId] || 0
+        if (qty <= 0) return false
 
-          return { pets, missoes, moedas }
-        }),
+        const now = Date.now()
+        const ef = item.efeitos || {}
+        const { moedasMult, xpMult } = calcularMultiplicadores(s.upgrades)
+        const reacao = item.categoria === 'comida'
+          ? 'comendo'
+          : itemId === 'soneca_dourada'
+            ? 'feliz'
+            : 'banho'
+        const evento = item.categoria === 'comida' ? 'alimentar' : 'banho'
+
+        const updatedBase = {
+          ...pet,
+          dormindo: false,
+          fome: clamp(pet.fome + (ef.fome || 0)),
+          higiene: clamp(pet.higiene + (ef.higiene || 0)),
+          diversao: clamp(pet.diversao + (ef.diversao || 0)),
+          energia: clamp(pet.energia + (ef.energia || 0)),
+          reacao,
+          reacaoAte: now + 3800,
+          falaDesc: criarFalaDesc(evento),
+          falaAte: now + 5500,
+        }
+        const vinc = evoluirVinculo(updatedBase, ef.xp || 25, xpMult)
+        const updated = {
+          ...updatedBase,
+          vinculoXp: vinc.vinculoXp,
+          vinculoNivel: vinc.vinculoNivel,
+        }
+
+        const novoInv = { ...(s.inventario || {}) }
+        if (qty <= 1) delete novoInv[itemId]
+        else novoInv[itemId] = qty - 1
+
+        const { missoes, moedas } = atualizarMissoes(
+          s.missoes,
+          s.moedas + vinc.bonusNivelMoedas,
+          'cuidado',
+          moedasMult
+        )
+        const pets = s.pets.map((p, i) => (i === s.activeIndex ? updated : p))
+        const toast = vinc.subiu
+          ? {
+              key: 'tama.bonus.subiuNivel',
+              params: {
+                nome: updated.apelido || getCriaturaById(updated.criaturaId).nome,
+                nivel: vinc.vinculoNivel,
+                moedas: vinc.bonusNivelMoedas,
+              },
+              ts: now,
+            }
+          : s.ultimoToast
+
+        set({ pets, inventario: novoInv, missoes, moedas, ultimoToast: toast })
+        return true
+      },
+
+      consumirEnergiaMinigame: (gameId) => {
+        const s = get()
+        const pet = s.pets[s.activeIndex]
+        const mg = TAMA_MINIGAMES.find((g) => g.id === gameId)
+        if (!pet || !mg) return false
+        if (pet.energia < mg.custoEnergia) return false
+        const pets = s.pets.map((p, i) =>
+          i === s.activeIndex
+            ? { ...p, dormindo: false, energia: clamp(p.energia - mg.custoEnergia) }
+            : p
+        )
+        set({ pets })
+        return true
+      },
+
+      registrarResultadoMinigame: ({ gameId, difficulty = 'easy', venceu, tempoMs = 0 }) => {
+        const s = get()
+        const pet = s.pets[s.activeIndex]
+        if (!pet) return null
+        const now = Date.now()
+        const { moedasMult, xpMult } = calcularMultiplicadores(s.upgrades)
+        const cfg = MINIGAME_DIFICULDADES[difficulty] || MINIGAME_DIFICULDADES.easy
+        const hoje = dataLocalHoje()
+
+        let moedasBase = venceu ? cfg.moedas : MINIGAME_DERROTA_CONSOLO.moedas
+        const diversaoGanho = venceu ? cfg.diversao : MINIGAME_DERROTA_CONSOLO.diversao
+        const xpGanho = venceu ? cfg.xp : MINIGAME_DERROTA_CONSOLO.xp
+
+        let bonusPrimeiroDia = 0
+        let novaPrimeiraData = s.minigamePrimeiraVitoriaData
+        if (venceu && s.minigamePrimeiraVitoriaData !== hoje) {
+          bonusPrimeiroDia = MINIGAME_BONUS_PRIMEIRA_DIA
+          novaPrimeiraData = hoje
+        }
+
+        const moedasGanhas = Math.round((moedasBase + bonusPrimeiroDia) * moedasMult)
+        const recKey = `${gameId}_${difficulty}`
+        const novosRecordes = { ...(s.minigameRecordes || {}) }
+        let novoRecorde = false
+        if (venceu && tempoMs > 0 && (!novosRecordes[recKey] || tempoMs < novosRecordes[recKey])) {
+          novosRecordes[recKey] = tempoMs
+          novoRecorde = true
+        }
+
+        const updatedBase = {
+          ...pet,
+          dormindo: false,
+          diversao: clamp(pet.diversao + diversaoGanho),
+          fome: clamp(pet.fome - 4),
+          reacao: venceu ? 'brincando' : 'feliz',
+          reacaoAte: now + 3800,
+          falaDesc: criarFalaDesc('brincar'),
+          falaAte: now + 5500,
+        }
+        const vinc = evoluirVinculo(updatedBase, xpGanho, xpMult)
+        const updated = {
+          ...updatedBase,
+          vinculoXp: vinc.vinculoXp,
+          vinculoNivel: vinc.vinculoNivel,
+        }
+
+        const pets = s.pets.map((p, i) => (i === s.activeIndex ? updated : p))
+        const afterMissao = venceu
+          ? atualizarMissoes(s.missoes, s.moedas + moedasGanhas + vinc.bonusNivelMoedas, 'minigame', moedasMult)
+          : { missoes: s.missoes, moedas: s.moedas + moedasGanhas + vinc.bonusNivelMoedas }
+
+        set({
+          pets,
+          moedas: afterMissao.moedas,
+          missoes: afterMissao.missoes,
+          minigameRecordes: novosRecordes,
+          minigamePrimeiraVitoriaData: novaPrimeiraData,
+          ultimoToast: vinc.subiu
+            ? {
+                key: 'tama.bonus.subiuNivel',
+                params: {
+                  nome: updated.apelido || getCriaturaById(updated.criaturaId).nome,
+                  nivel: vinc.vinculoNivel,
+                  moedas: vinc.bonusNivelMoedas,
+                },
+                ts: now,
+              }
+            : s.ultimoToast,
+        })
+
+        return {
+          moedasGanhas,
+          bonusPrimeiroDia,
+          diversaoGanho,
+          xpGanho: vinc.xpEfetivo,
+          novoRecorde,
+          subiuNivel: vinc.subiu,
+        }
+      },
+
+      executarAcao: (acao, opts = {}) => {
+        const s = get()
+        const pet = s.pets[s.activeIndex]
+        if (!pet) return { subiuNivel: false }
+        const now = Date.now()
+        const { moedasMult, xpMult } = calcularMultiplicadores(s.upgrades)
+
+        // Se usou comida premium da mochila durante o Alimentar
+        if (acao === 'alimentar' && opts.itemId && (s.inventario?.[opts.itemId] || 0) > 0) {
+          get().usarItemMercado(opts.itemId)
+          return { subiuNivel: false, usouItem: true }
+        }
+
+        let updated = { ...pet, dormindo: false }
+        let tipoMissao = 'cuidado'
+        let xpGanho = 18
+
+        if (acao === 'alimentar') {
+          updated.fome = clamp(pet.fome + 32)
+          updated.energia = clamp(pet.energia + 6)
+          updated.reacao = 'comendo'
+          updated.reacaoAte = now + 3500
+          updated.falaDesc = criarFalaDesc('alimentar')
+        } else if (acao === 'brincar') {
+          updated.diversao = clamp(pet.diversao + 34)
+          updated.energia = clamp(pet.energia - 10)
+          updated.fome = clamp(pet.fome - 6)
+          updated.reacao = 'brincando'
+          updated.reacaoAte = now + 3800
+          updated.falaDesc = criarFalaDesc('brincar')
+          xpGanho = 22
+        } else if (acao === 'banhar') {
+          updated.higiene = clamp(pet.higiene + 38)
+          updated.diversao = clamp(pet.diversao + 8)
+          updated.reacao = 'banho'
+          updated.reacaoAte = now + 3500
+          updated.falaDesc = criarFalaDesc('banho')
+        } else if (acao === 'dormir') {
+          const vaiDormir = !pet.dormindo
+          updated.dormindo = vaiDormir
+          updated.energia = vaiDormir ? clamp(pet.energia + 25) : pet.energia
+          updated.reacao = vaiDormir ? 'sono' : 'feliz'
+          updated.reacaoAte = vaiDormir ? now + 5000 : now + 2000
+          updated.falaDesc = vaiDormir ? criarFalaDesc('sono') : criarFalaSistema('acordei')
+          xpGanho = 12
+        } else if (acao === 'carinho') {
+          updated.diversao = clamp(pet.diversao + 12)
+          updated.reacao = 'feliz'
+          updated.reacaoAte = now + 2600
+          updated.falaDesc = criarFalaDesc('carinho')
+          tipoMissao = 'carinho'
+          xpGanho = 25
+        } else if (acao === 'cutucar') {
+          updated.diversao = clamp(pet.diversao + 8)
+          updated.reacao = 'brincando'
+          updated.reacaoAte = now + 2400
+          updated.falaDesc = criarFalaDesc('cutucar')
+          tipoMissao = 'carinho'
+          xpGanho = 15
+        } else if (acao === 'conversar') {
+          updated.diversao = clamp(pet.diversao + 10)
+          updated.reacao = 'feliz'
+          updated.reacaoAte = now + 2800
+          updated.falaDesc = criarFalaDesc('conversa')
+          tipoMissao = 'conversa'
+          xpGanho = 20
+        }
+
+        updated.falaAte = now + 5500
+        const vinc = evoluirVinculo(updated, xpGanho, xpMult)
+        updated = { ...updated, vinculoXp: vinc.vinculoXp, vinculoNivel: vinc.vinculoNivel }
+
+        const pets = s.pets.map((p, i) => (i === s.activeIndex ? updated : p))
+        const ganhoMoedas = Math.round(5 * moedasMult) + vinc.bonusNivelMoedas
+        const { missoes, moedas } = atualizarMissoes(s.missoes, s.moedas + ganhoMoedas, tipoMissao, moedasMult)
+
+        const toast = vinc.subiu
+          ? {
+              key: 'tama.bonus.subiuNivel',
+              params: {
+                nome: updated.apelido || getCriaturaById(updated.criaturaId).nome,
+                nivel: vinc.vinculoNivel,
+                moedas: vinc.bonusNivelMoedas,
+              },
+              ts: now,
+            }
+          : s.ultimoToast
+
+        set({ pets, missoes, moedas, ultimoToast: toast })
+        return { subiuNivel: vinc.subiu }
+      },
 
       dispararBanter: () =>
         set((s) => {
+          const now = Date.now()
           if (s.pets.length < 2) {
             const pet = s.pets[s.activeIndex]
             if (!pet) return s
-            const now = Date.now()
             const pets = s.pets.map((p, i) =>
               i === s.activeIndex
-                ? { ...p, fala: 'Se você adotar mais um amigo, a gente faz a festa aqui!', falaAte: now + 5500 }
+                ? { ...p, falaDesc: criarFalaSistema('adotarMaisUm'), falaAte: now + 5500 }
                 : p
             )
             return { pets }
@@ -231,52 +548,47 @@ export const useTama2Store = create(
           const idxA = Math.floor(Math.random() * s.pets.length)
           let idxB = Math.floor(Math.random() * s.pets.length)
           if (idxB === idxA) idxB = (idxA + 1) % s.pets.length
-          const petA = s.pets[idxA]
           const petB = s.pets[idxB]
-          const now = Date.now()
-          const texto = gerarBanterEntrePets(petA, petB)
+          const nomeB = petB.apelido || getCriaturaById(petB.criaturaId).nome
           const pets = s.pets.map((p, i) =>
-            i === idxA ? { ...p, fala: texto, falaAte: now + 6000, reacao: 'feliz', reacaoAte: now + 3000 } : p
+            i === idxA
+              ? { ...p, falaDesc: criarFalaBanter(nomeB), falaAte: now + 6000, reacao: 'feliz', reacaoAte: now + 3000 }
+              : p
           )
-          return {
-            pets,
-            banter: { speakerUid: petA.uid, text: texto, expiresAt: now + 6000 },
-          }
+          return { pets }
         }),
 
       tick: () =>
         set((s) => {
           if (s.pets.length === 0) return s
           const now = Date.now()
-          // Taxa base bem suave (1x) para não punir; acelera no Modo Acelerado (10x / 60x / 300x)
-          // Mais pets aumentam levemente a responsabilidade!
-          const fatorResponsabilidade = 1 + (s.pets.length - 1) * 0.18
-          const pets = s.pets.map((pet) => {
-            const dtSec = Math.min(3600, Math.max(0, (now - (pet.ultimoTick || now)) / 1000))
-            if (dtSec < 0.5) return pet
-            const scaledMin = (dtSec * s.timeScale * fatorResponsabilidade) / 60
+          const { decayMult } = calcularMultiplicadores(s.upgrades)
+          const fatorResp = (1 + (s.pets.length - 1) * DECAY_RATES.fatorPetExtra) * decayMult
+          const piso = DECAY_RATES.offlinePiso
 
-            const fome = clamp(pet.fome - scaledMin * 0.65)
-            const higiene = clamp(pet.higiene - scaledMin * 0.45)
-            const diversao = clamp(pet.diversao - scaledMin * 0.55)
+          const pets = s.pets.map((pet) => {
+            const dtSec = Math.min(DECAY_RATES.offlineCapSegundos, Math.max(0, (now - (pet.ultimoTick || now)) / 1000))
+            if (dtSec < 0.5) return pet
+            const scaledMin = (dtSec * s.timeScale * fatorResp) / 60
+
+            const fome = clamp(pet.fome - scaledMin * DECAY_RATES.fome, piso, 100)
+            const higiene = clamp(pet.higiene - scaledMin * DECAY_RATES.higiene, piso, 100)
+            const diversao = clamp(pet.diversao - scaledMin * DECAY_RATES.diversao, piso, 100)
             const energia = pet.dormindo
-              ? clamp(pet.energia + scaledMin * 2.4)
-              : clamp(pet.energia - scaledMin * 0.4)
+              ? clamp(pet.energia + scaledMin * DECAY_RATES.energiaDormindoGanho, piso, 100)
+              : clamp(pet.energia - scaledMin * DECAY_RATES.energia, piso, 100)
 
             const dormindo = pet.dormindo && energia < 98
-            const reacao = resolverReacaoNatural(
-              { ...pet, fome, higiene, diversao, energia, dormindo },
-              now
-            )
+            const reacao = resolverReacaoNatural({ ...pet, fome, higiene, diversao, energia, dormindo }, now)
 
-            let fala = pet.fala
+            let falaDesc = pet.falaDesc
             let falaAte = pet.falaAte
             if (now > falaAte) {
               if (fome < 25) {
-                fala = gerarFalaContextual(pet.criaturaId, 'fome')
+                falaDesc = criarFalaDesc('fome')
                 falaAte = now + 6000
               } else if (Math.random() < 0.06) {
-                fala = gerarFalaContextual(pet.criaturaId, 'conversa')
+                falaDesc = criarFalaDesc('conversa')
                 falaAte = now + 5000
               }
             }
@@ -289,7 +601,7 @@ export const useTama2Store = create(
               energia,
               dormindo,
               reacao,
-              fala,
+              falaDesc,
               falaAte,
               ultimoTick: now,
             }
@@ -297,98 +609,78 @@ export const useTama2Store = create(
           return { pets }
         }),
 
-      // ── Ferramentas da HUD de Teste / Modo Acelerado ──
+      // ── Ferramentas QA (visiveis apenas em DEV / VITE_ENABLE_QA) ──
       forcarReacao: (reacao) =>
         set((s) => {
-          const pet = s.pets[s.activeIndex]
-          if (!pet) return s
           const now = Date.now()
-          const mapEvento = {
-            feliz: 'carinho',
-            comendo: 'alimentar',
-            brincando: 'brincar',
-            banho: 'banho',
-            sono: 'sono',
-            fome: 'fome',
+          const mapEvento = { feliz: 'carinho', comendo: 'alimentar', brincando: 'brincar', banho: 'banho', sono: 'sono', fome: 'fome' }
+          return {
+            pets: s.pets.map((p, i) =>
+              i === s.activeIndex
+                ? { ...p, reacao, reacaoAte: now + 8000, falaDesc: criarFalaDesc(mapEvento[reacao] || 'conversa'), falaAte: now + 6500 }
+                : p
+            ),
           }
-          const pets = s.pets.map((p, i) =>
-            i === s.activeIndex
-              ? {
-                  ...p,
-                  reacao,
-                  reacaoAte: now + 8000,
-                  fala: gerarFalaContextual(p.criaturaId, mapEvento[reacao] || 'conversa'),
-                  falaAte: now + 6500,
-                }
-              : p
-          )
-          return { pets }
         }),
 
       drenarBarras: () =>
         set((s) => {
           const now = Date.now()
-          const pets = s.pets.map((p, i) =>
-            i === s.activeIndex
-              ? {
-                  ...p,
-                  fome: 14,
-                  diversao: 18,
-                  higiene: 16,
-                  energia: 20,
-                  dormindo: false,
-                  reacao: 'fome',
-                  reacaoAte: now + 6000,
-                  fala: gerarFalaContextual(p.criaturaId, 'critico'),
-                  falaAte: now + 6000,
-                }
-              : p
-          )
-          return { pets }
+          return {
+            pets: s.pets.map((p, i) =>
+              i === s.activeIndex
+                ? { ...p, fome: 14, diversao: 18, higiene: 16, energia: 20, dormindo: false, reacao: 'fome', reacaoAte: now + 6000, falaDesc: criarFalaDesc('critico'), falaAte: now + 6000 }
+                : p
+            ),
+          }
         }),
 
       encherTudo: () =>
         set((s) => {
           const now = Date.now()
-          const pets = s.pets.map((p) => ({
-            ...p,
-            fome: 100,
-            diversao: 100,
-            higiene: 100,
-            energia: 100,
-            dormindo: false,
-            reacao: 'feliz',
-            reacaoAte: now + 4000,
-            fala: 'Tô 100% recarregado e feliz da vida! ✨',
-            falaAte: now + 5000,
-          }))
-          return { pets }
+          return {
+            pets: s.pets.map((p) => ({
+              ...p, fome: 100, diversao: 100, higiene: 100, energia: 100, dormindo: false,
+              reacao: 'feliz', reacaoAte: now + 4000, falaDesc: criarFalaSistema('recarregado'), falaAte: now + 5000,
+            })),
+          }
         }),
 
       subirAmizade: () =>
         set((s) => {
           const pet = s.pets[s.activeIndex]
           if (!pet) return s
-          const vinc = evoluirVinculo(pet, pet.vinculoNivel * 100)
-          const pets = s.pets.map((p, i) =>
-            i === s.activeIndex
-              ? {
-                  ...p,
-                  ...vinc,
-                  reacao: 'feliz',
-                  reacaoAte: Date.now() + 4000,
-                  fala: `Nível de Amizade ${vinc.vinculoNivel}!! Somos inseparáveis! ❤️`,
-                  falaAte: Date.now() + 5500,
-                }
-              : p
-          )
-          return { pets }
+          const now = Date.now()
+          const vinc = evoluirVinculo(pet, pet.vinculoNivel * 100, 1)
+          return {
+            moedas: s.moedas + vinc.bonusNivelMoedas,
+            pets: s.pets.map((p, i) =>
+              i === s.activeIndex
+                ? { ...p, vinculoXp: vinc.vinculoXp, vinculoNivel: vinc.vinculoNivel, reacao: 'feliz', reacaoAte: now + 4000, falaDesc: criarFalaSistema('nivelAmizade', { nivel: vinc.vinculoNivel }), falaAte: now + 5500 }
+                : p
+            ),
+          }
         }),
 
-      resetarMissoes: () => set({ missoes: criarMissoesIniciais() }),
+      resetarMissoes: () =>
+        set({ missoes: criarMissoesDiarias(), missoesData: dataLocalHoje(), bauDiarioResgatado: false }),
     }),
     {
       name: 'ldi_tama_v2',
+      merge: (persisted, current) => {
+        const merged = { ...current, ...(persisted || {}) }
+        if (!Array.isArray(merged.missoes) || merged.missoes.length < 4) {
+          merged.missoes = criarMissoesDiarias()
+        }
+        if (!merged.inventario || typeof merged.inventario !== 'object') {
+          merged.inventario = { fruta_doce: 1 }
+        }
+        if (!Array.isArray(merged.upgrades)) merged.upgrades = []
+        if (!merged.minigameRecordes || typeof merged.minigameRecordes !== 'object') {
+          merged.minigameRecordes = {}
+        }
+        return merged
+      },
     }
   )
 )

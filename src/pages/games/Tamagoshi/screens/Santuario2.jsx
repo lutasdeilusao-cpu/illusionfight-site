@@ -2,25 +2,39 @@ import { useEffect, useState } from 'react'
 import bgDia from '../arte/cenario-dia.webp'
 import bgTarde from '../arte/cenario-tarde.webp'
 import bgNoite from '../arte/cenario-noite.webp'
-import { getCriaturaById } from '../data/tama2Catalog'
-import { calcularPeriodoDia, resolverReacaoNatural, useTama2Store } from '../store/useTama2Store'
+import { useLanguage } from '../../../../context/LanguageContext'
+import { platform } from '../../../../platform'
+import { getCriaturaById, resolverFalaPet } from '../data/tama2Catalog'
+import { BAU_DIARIO_RECOMPENSA, STREAK_RECOMPENSAS } from '../data/tama2Economy'
+import {
+  calcularPeriodoDia,
+  podeResgatarCheckin,
+  resolverReacaoNatural,
+  useTama2Store,
+} from '../store/useTama2Store'
+import { sincronizarNotificacoesTama } from '../engine/tamaNotifications'
+import { sfx } from '../sfx'
 import TamaSprite6x from '../components/TamaSprite6x'
 import AtividadeInterativa from '../components/AtividadeInterativa'
+import MercadoModal from '../components/MercadoModal'
+import MinigamesModal from '../components/MinigamesModal'
 import { useTamaInput } from '../components/useTamaInput'
 
 const CENARIOS = {
-  dia: { img: bgDia, label: '☀️ Manhã Ensolarada' },
-  tarde: { img: bgTarde, label: '🌅 Fim de Tarde' },
-  noite: { img: bgNoite, label: '🌙 Noite Estrelada' },
+  dia:   { img: bgDia,   key: 'tama.cenarios.dia' },
+  tarde: { img: bgTarde, key: 'tama.cenarios.tarde' },
+  noite: { img: bgNoite, key: 'tama.cenarios.noite' },
 }
 
 const ACOES = [
-  { id: 'alimentar', emoji: '🍖', label: 'Alimentar', keyHint: '1' },
-  { id: 'brincar',   emoji: '🎮', label: 'Brincar',   keyHint: '2' },
-  { id: 'banhar',    emoji: '🛁', label: 'Banho',     keyHint: '3' },
-  { id: 'dormir',    emoji: '💤', label: 'Dormir',    keyHint: '4' },
-  { id: 'carinho',   emoji: '❤️', label: 'Carinho',   keyHint: 'C / X' },
-  { id: 'conversar', emoji: '💬', label: 'Conversar', keyHint: 'T / Y' },
+  { id: 'alimentar', emoji: '🍖' },
+  { id: 'brincar',   emoji: '🎮' },
+  { id: 'banhar',    emoji: '🛁' },
+  { id: 'dormir',    emoji: '💤' },
+  { id: 'carinho',   emoji: '❤️' },
+  { id: 'conversar', emoji: '💬' },
+  { id: 'mercado',   emoji: '🏪' },
+  { id: 'minigames', emoji: '🕹️' },
 ]
 
 function StatBar({ icon, label, value, color }) {
@@ -42,6 +56,7 @@ function StatBar({ icon, label, value, color }) {
 }
 
 export default function Santuario2() {
+  const { t, locale } = useLanguage()
   const {
     pets,
     activeIndex,
@@ -56,14 +71,28 @@ export default function Santuario2() {
     forcedTimeOfDay,
     moedas,
     missoes,
+    bauDiarioResgatado,
+    streakDias,
+    ultimoCheckin,
+    ultimoToast,
+    notificationsPrompted,
+    setNotificationsEnabled,
+    setNotificationsPrompted,
+    resgatarCheckinDiario,
+    resgatarBauDiario,
+    renomearPet,
+    limparToast,
     tick,
   } = useTama2Store()
 
   const [hearts, setHearts] = useState([])
   const [now, setNow] = useState(Date.now())
-  const [atividade, setAtividade] = useState(null) // 'alimentar' | 'banhar' | 'brincar' | null
+  const [atividade, setAtividade] = useState(null)
+  const [mercadoOpen, setMercadoOpen] = useState(false)
+  const [minigamesOpen, setMinigamesOpen] = useState(false)
+  const [editandoNome, setEditandoNome] = useState(false)
+  const [novoNome, setNovoNome] = useState('')
 
-  // Loop de simulação (roda a cada 1s para atualizar barras e Modo Acelerado)
   useEffect(() => {
     const id = setInterval(() => {
       tick()
@@ -72,7 +101,6 @@ export default function Santuario2() {
     return () => clearInterval(id)
   }, [tick])
 
-  // Conversa espontânea entre pets quando há 2 ou 3 no santuário
   useEffect(() => {
     if (pets.length < 2) return
     const id = setInterval(() => {
@@ -81,8 +109,27 @@ export default function Santuario2() {
     return () => clearInterval(id)
   }, [pets.length, dispararBanter])
 
+  useEffect(() => {
+    if (!ultimoToast) return
+    const id = setTimeout(() => limparToast(), 3600)
+    return () => clearTimeout(id)
+  }, [ultimoToast, limparToast])
+
+  // Botao Voltar fecha modais do Santuario antes de sair da tela
+  useEffect(() => {
+    if (!platform.features.supportsHardwareBack) return
+    return platform.navigation.onBackButton(() => {
+      if (atividade) { setAtividade(null); return true }
+      if (mercadoOpen) { setMercadoOpen(false); return true }
+      if (minigamesOpen) { setMinigamesOpen(false); return true }
+      if (editandoNome) { setEditandoNome(false); return true }
+      return false
+    })
+  }, [atividade, mercadoOpen, minigamesOpen, editandoNome])
+
   const activePet = pets[activeIndex] || pets[0]
   const activeCriatura = activePet ? getCriaturaById(activePet.criaturaId) : null
+  const activeNome = activePet?.apelido || activeCriatura?.nome || ''
 
   const spawnHeart = (emoji = '❤️') => {
     const id = Date.now() + Math.random()
@@ -93,21 +140,62 @@ export default function Santuario2() {
   }
 
   const handleAction = (acaoId) => {
+    if (acaoId === 'mercado') {
+      sfx.clique()
+      platform.haptics.impact('light')
+      setMercadoOpen(true)
+      return
+    }
+    if (acaoId === 'minigames') {
+      sfx.clique()
+      platform.haptics.impact('light')
+      setMinigamesOpen(true)
+      return
+    }
     if (acaoId === 'alimentar' || acaoId === 'banhar' || acaoId === 'brincar') {
+      sfx.clique()
+      platform.haptics.impact('light')
       setAtividade(acaoId)
       return
     }
-    executarAcao(acaoId)
+    const res = executarAcao(acaoId)
+    if (res?.subiuNivel) {
+      sfx.levelUp()
+      platform.haptics.notification('success')
+    } else {
+      sfx.sucesso()
+      platform.haptics.impact('light')
+    }
     if (acaoId === 'carinho') spawnHeart('❤️')
     else if (acaoId === 'conversar') spawnHeart('💬')
+    sincronizarNotificacoesTama(useTama2Store.getState(), t)
   }
 
-  const handleConcluirAtividade = (modo) => {
+  const handleConcluirAtividade = (modo, opts = {}) => {
     setAtividade(null)
-    executarAcao(modo)
+    const res = executarAcao(modo, opts)
+    if (res?.subiuNivel) {
+      sfx.levelUp()
+      platform.haptics.notification('success')
+    } else {
+      sfx.conclusao()
+      platform.haptics.notification('success')
+    }
     if (modo === 'alimentar') spawnHeart('🍖')
     else if (modo === 'banhar') spawnHeart('✨')
     else if (modo === 'brincar') spawnHeart('⭐')
+    sincronizarNotificacoesTama(useTama2Store.getState(), t)
+  }
+
+  const handleAtivarNotifPrompt = async () => {
+    sfx.clique()
+    setNotificationsPrompted(true)
+    const perm = await platform.notifications.requestPermission()
+    setNotificationsEnabled(perm === 'granted')
+    if (perm === 'granted') {
+      platform.haptics.notification('success')
+      sincronizarNotificacoesTama(useTama2Store.getState(), t)
+    }
   }
 
   const { focusIndex, inputMode, gamepadName } = useTamaInput({
@@ -127,7 +215,7 @@ export default function Santuario2() {
     onPetAction: () => handleAction('carinho'),
     onTalkAction: () => handleAction('conversar'),
     onToggleQa: toggleQa,
-    enabled: !qaOpen && !atividade,
+    enabled: !qaOpen && !atividade && !mercadoOpen && !minigamesOpen && !editandoNome,
   })
 
   if (!activePet || !activeCriatura) return null
@@ -136,12 +224,18 @@ export default function Santuario2() {
   const cenario = CENARIOS[periodo] || CENARIOS.dia
   const xpMeta = activePet.vinculoNivel * 100
   const xpPct = Math.min(100, Math.round((activePet.vinculoXp / xpMeta) * 100))
+  const falaAtual = now < activePet.falaAte ? resolverFalaPet(activePet, locale, t) : ''
+
+  const temCheckin = podeResgatarCheckin(ultimoCheckin)
+  const proxDia = (streakDias % 7) + 1
+  const premioHoje = STREAK_RECOMPENSAS[proxDia - 1] || STREAK_RECOMPENSAS[0]
+  const todasMissoesFeitas = (missoes || []).length > 0 && missoes.every((m) => m.concluida)
+  const mostrarPromptNotif = platform.features.supportsLocalNotifications && !notificationsPrompted
 
   return (
     <div className="t2-santuario" data-periodo={periodo}>
-      {/* Barra Superior */}
       <header className="t2-topbar">
-        <div className="t2-pet-tabs" role="tablist" aria-label="Bichinhos adotados">
+        <div className="t2-pet-tabs" role="tablist" aria-label={t('tama.santuario.tabsAria')}>
           {pets.map((p, i) => {
             const c = getCriaturaById(p.criaturaId)
             const alerta = p.fome < 30 || p.higiene < 25 || p.diversao < 25
@@ -152,46 +246,119 @@ export default function Santuario2() {
                 aria-selected={i === activeIndex}
                 className={`t2-pet-tab ${i === activeIndex ? 'is-active' : ''} ${alerta ? 'is-alert' : ''}`}
                 style={{ '--pet-color': c.cor }}
-                onClick={() => setActiveIndex(i)}
+                onClick={() => {
+                  sfx.clique()
+                  setActiveIndex(i)
+                }}
               >
                 <span>{c.emoji}</span>
-                <span>{c.nome}</span>
-                <small>Nv.{p.vinculoNivel}</small>
+                <span>{p.apelido || c.nome}</span>
+                <small>{t('tama.santuario.nivelCurto', { nivel: p.vinculoNivel })}</small>
               </button>
             )
           })}
           {pets.length < 3 && (
             <button className="t2-pet-tab is-add" onClick={() => setScreen('selecao')}>
-              + Adotar ({pets.length}/3)
+              {t('tama.santuario.adotarMais', { count: pets.length })}
             </button>
           )}
         </div>
 
         <div className="t2-top-meta">
-          <span className="t2-pill">{cenario.label}</span>
-          <span className="t2-pill is-coin">🪙 {moedas}</span>
-          {timeScale > 1 && <span className="t2-pill is-speed">⚡ {timeScale}x</span>}
-          {gamepadName && <span className="t2-pad-badge">🎮 Gamepad</span>}
-          <button className="t2-btn-icon" onClick={() => setScreen('titulo')} title="Tela Inicial">
+          <span className="t2-pill">{t(cenario.key)}</span>
+          <button
+            type="button"
+            className="t2-pill is-coin is-clickable"
+            onClick={() => setMercadoOpen(true)}
+            title={t('tama.mercado.titulo')}
+          >
+            🪙 {moedas}
+          </button>
+          {platform.features.showQaTools && timeScale > 1 && (
+            <span className="t2-pill is-speed">⚡ {timeScale}x</span>
+          )}
+          {gamepadName && <span className="t2-pad-badge">{t('tama.santuario.gamepadBadge')}</span>}
+          <button
+            className="t2-btn-icon"
+            onClick={() => {
+              sfx.clique()
+              setScreen('titulo')
+            }}
+            title={t('tama.santuario.telaInicialTitle')}
+          >
             🏠
           </button>
-          <button className="t2-btn-icon" onClick={toggleQa} title="Opções & Modo Acelerado (H / Start)">
+          <button
+            className="t2-btn-icon"
+            onClick={() => {
+              sfx.clique()
+              toggleQa()
+            }}
+            title={t('tama.santuario.opcoesTitle')}
+          >
             ⚙️
           </button>
         </div>
       </header>
 
-      {/* Layout Principal: Palco + Painel Lateral no PC (empilhado no Mobile) */}
+      {ultimoToast && (
+        <div className="t2-global-toast" role="status">
+          {t(ultimoToast.key, ultimoToast.params)}
+        </div>
+      )}
+
+      {mostrarPromptNotif && (
+        <div className="t2-notif-banner">
+          <div>
+            <strong>{t('tama.notificacoesPrompt.titulo')}</strong>
+            <p>{t('tama.notificacoesPrompt.texto')}</p>
+          </div>
+          <div className="t2-notif-actions">
+            <button type="button" className="t2-btn-primary t2-btn-sm" onClick={handleAtivarNotifPrompt}>
+              {t('tama.notificacoesPrompt.ativar')}
+            </button>
+            <button
+              type="button"
+              className="t2-btn-ghost t2-btn-sm"
+              onClick={() => setNotificationsPrompted(true)}
+            >
+              {t('tama.notificacoesPrompt.agoraNao')}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {temCheckin && (
+        <div className="t2-checkin-banner">
+          <div className="t2-checkin-info">
+            <strong>{t('tama.bonus.checkinTitulo', { dia: proxDia })}</strong>
+            {premioHoje.itemBonus && <span>{t('tama.bonus.checkinDia7Extra')}</span>}
+          </div>
+          <button
+            type="button"
+            className="t2-btn-primary t2-btn-sm"
+            onClick={() => {
+              const res = resgatarCheckinDiario()
+              if (res) {
+                sfx.levelUp()
+                platform.haptics.notification('success')
+                spawnHeart('🎁')
+              }
+            }}
+          >
+            {t('tama.bonus.checkinBotao', { moedas: premioHoje.moedas })}
+          </button>
+        </div>
+      )}
+
       <main className="t2-main-grid">
-        {/* PALCO DO SANTUÁRIO */}
         <section
           className="t2-stage"
           style={{ backgroundImage: `url(${cenario.img})` }}
-          aria-label="Santuário dos bichinhos"
+          aria-label={t('tama.santuario.palcoAria')}
         >
           <div className="t2-stage-vignette" />
 
-          {/* Corações e partículas flutuantes */}
           <div className="t2-particles" aria-hidden="true">
             {hearts.map((h) => (
               <span key={h.id} className="t2-particle" style={{ left: `${h.x}%` }}>
@@ -200,19 +367,18 @@ export default function Santuario2() {
             ))}
           </div>
 
-          {/* Balão de fala do pet ativo */}
-          {activePet.fala && now < activePet.falaAte && (
-            <div className="t2-speech-bubble" key={activePet.fala}>
-              <strong>{activeCriatura.nome}:</strong> “{activePet.fala}”
+          {falaAtual && (
+            <div className="t2-speech-bubble" key={`${activePet.uid}-${activePet.falaAte}`}>
+              <strong>{activeNome}:</strong> “{falaAtual}”
             </div>
           )}
 
-          {/* Todos os pets (1 a 3) juntos no tapete */}
           <div className={`t2-stage-pets count-${pets.length}`}>
             {pets.map((p, i) => {
               const isFocus = i === activeIndex
               const reacao = resolverReacaoNatural(p, now)
               const c = getCriaturaById(p.criaturaId)
+              const pNome = p.apelido || c.nome
               return (
                 <div key={p.uid} className={`t2-stage-slot ${isFocus ? 'is-center' : 'is-side'}`}>
                   <TamaSprite6x
@@ -220,29 +386,36 @@ export default function Santuario2() {
                     reacao={reacao}
                     size={isFocus ? 200 : 128}
                     active={isFocus}
-                    title={isFocus ? 'Clique para carinho • Duplo clique para cócegas!' : `Trocar para ${c.nome}`}
+                    title={
+                      isFocus
+                        ? t('tama.santuario.dicaCarinhoTitle')
+                        : t('tama.santuario.trocarPara', { nome: pNome })
+                    }
                     onClick={() => {
                       if (isFocus) handleAction('carinho')
-                      else setActiveIndex(i)
+                      else {
+                        sfx.clique()
+                        setActiveIndex(i)
+                      }
                     }}
                     onDoubleClick={() => {
                       if (isFocus) {
+                        sfx.sucesso()
+                        platform.haptics.impact('medium')
                         executarAcao('cutucar')
                         spawnHeart('😆')
                       }
                     }}
                   />
                   <span className="t2-slot-name">
-                    {c.nome} {isFocus ? '★' : ''}
+                    {pNome} {isFocus ? '★' : ''}
                   </span>
                 </div>
               )
             })}
           </div>
 
-          <div className="t2-stage-tip">
-            Toque no <strong>{activeCriatura.nome}</strong> para fazer carinho • Duplo toque para cócegas!
-          </div>
+          <div className="t2-stage-tip">{t('tama.santuario.dicaToque', { nome: activeNome })}</div>
 
           {atividade && (
             <AtividadeInterativa
@@ -254,29 +427,67 @@ export default function Santuario2() {
           )}
         </section>
 
-        {/* PAINEL DE STATUS + VÍNCULO + MISSÕES */}
         <aside className="t2-sidebar">
           <div className="t2-card-panel">
             <div className="t2-pet-header">
               <div>
-                <h2>
-                  {activeCriatura.emoji} {activeCriatura.nome}
-                </h2>
+                {editandoNome ? (
+                  <form
+                    className="t2-rename-form"
+                    onSubmit={(e) => {
+                      e.preventDefault()
+                      renomearPet(activePet.uid, novoNome)
+                      setEditandoNome(false)
+                      sfx.sucesso()
+                    }}
+                  >
+                    <input
+                      type="text"
+                      className="t2-rename-input"
+                      value={novoNome}
+                      maxLength={18}
+                      placeholder={t('tama.bonus.renomearPlaceholder')}
+                      onChange={(e) => setNovoNome(e.target.value)}
+                      autoFocus
+                    />
+                    <button type="submit" className="t2-btn-mini">
+                      {t('tama.bonus.salvar')}
+                    </button>
+                    <button type="button" className="t2-btn-mini" onClick={() => setEditandoNome(false)}>
+                      ✕
+                    </button>
+                  </form>
+                ) : (
+                  <div className="t2-pet-title-row">
+                    <h2>
+                      {activeCriatura.emoji} {activeNome}
+                    </h2>
+                    <button
+                      type="button"
+                      className="t2-btn-rename"
+                      title={t('tama.bonus.renomearTitle')}
+                      onClick={() => {
+                        setNovoNome(activeNome)
+                        setEditandoNome(true)
+                      }}
+                    >
+                      ✏️
+                    </button>
+                  </div>
+                )}
                 <span className="t2-pers-tag" style={{ background: activeCriatura.cor }}>
-                  {activeCriatura.tipo}
+                  {t(`tama.tipos.${activeCriatura.tipo}`)}
                 </span>
               </div>
               <button className="t2-btn-mini" onClick={() => setScreen('selecao')}>
-                Trocar Grupo
+                {t('tama.santuario.trocarGrupo')}
               </button>
             </div>
 
             <div className="t2-bond-box">
               <div className="t2-stat-head">
-                <span>💖 Amizade Nível {activePet.vinculoNivel}</span>
-                <strong>
-                  {activePet.vinculoXp}/{xpMeta} XP
-                </strong>
+                <span>{t('tama.santuario.amizadeNivel', { nivel: activePet.vinculoNivel })}</span>
+                <strong>{t('tama.santuario.xpFormato', { xp: activePet.vinculoXp, meta: xpMeta })}</strong>
               </div>
               <div className="t2-stat-track">
                 <div className="t2-stat-fill is-bond" style={{ width: `${xpPct}%` }} />
@@ -284,20 +495,20 @@ export default function Santuario2() {
             </div>
 
             <div className="t2-stats-list">
-              <StatBar icon="🍖" label="Fome" value={activePet.fome} color="#F59E0B" />
-              <StatBar icon="🎮" label="Diversão" value={activePet.diversao} color="#8B5CF6" />
-              <StatBar icon="🛁" label="Higiene" value={activePet.higiene} color="#06B6D4" />
-              <StatBar icon="⚡" label="Energia" value={activePet.energia} color="#10B981" />
+              <StatBar icon="🍖" label={t('tama.stats.fome')} value={activePet.fome} color="#F59E0B" />
+              <StatBar icon="🎮" label={t('tama.stats.diversao')} value={activePet.diversao} color="#8B5CF6" />
+              <StatBar icon="🛁" label={t('tama.stats.higiene')} value={activePet.higiene} color="#06B6D4" />
+              <StatBar icon="⚡" label={t('tama.stats.energia')} value={activePet.energia} color="#10B981" />
             </div>
           </div>
 
           <div className="t2-card-panel">
-            <h3 className="t2-panel-title">🎯 Missões Rápidas (30s)</h3>
+            <h3 className="t2-panel-title">{t('tama.santuario.missoesTitulo')}</h3>
             <ul className="t2-missions">
-              {missoes.map((m) => (
+              {(missoes || []).map((m) => (
                 <li key={m.id} className={m.concluida ? 'is-done' : ''}>
                   <span>
-                    {m.concluida ? '✅' : '⬜'} {m.titulo}
+                    {m.concluida ? '✅' : '⬜'} {t(`tama.missoes.${m.id}`)}
                   </span>
                   <strong>
                     {m.atual}/{m.meta}
@@ -305,21 +516,48 @@ export default function Santuario2() {
                 </li>
               ))}
             </ul>
+            <div className="t2-chest-wrap">
+              {bauDiarioResgatado ? (
+                <span className="t2-chest-done">{t('tama.missoes.bauAberto')}</span>
+              ) : todasMissoesFeitas ? (
+                <button
+                  type="button"
+                  className="t2-btn-primary t2-btn-full"
+                  onClick={() => {
+                    if (resgatarBauDiario()) {
+                      sfx.levelUp()
+                      platform.haptics.notification('success')
+                      spawnHeart('🎁')
+                    }
+                  }}
+                >
+                  {t('tama.missoes.bauPronto', { moedas: BAU_DIARIO_RECOMPENSA.moedas })}
+                </button>
+              ) : (
+                <span className="t2-chest-hint">{t('tama.missoes.bauFalta')}</span>
+              )}
+            </div>
           </div>
         </aside>
       </main>
 
-      {/* DOCK DE AÇÕES (Mobile-First no polegar + Teclado/Gamepad) */}
       <footer className="t2-dock-wrap">
-        <div className="t2-action-dock">
+        <div className="t2-action-dock t2-action-dock-8">
           {ACOES.map((a, idx) => {
             const focused = inputMode !== 'pointer' && focusIndex === idx
-            const label = a.id === 'dormir' && activePet.dormindo ? 'Acordar' : a.label
+            const label =
+              a.id === 'mercado'
+                ? t('tama.dock.mercado')
+                : a.id === 'minigames'
+                  ? t('tama.dock.minigames')
+                  : a.id === 'dormir' && activePet.dormindo
+                    ? t('tama.acoes.acordar')
+                    : t(`tama.acoes.${a.id}`)
             return (
               <button
                 key={a.id}
                 type="button"
-                className={`t2-action-btn ${focused ? 'is-focused' : ''}`}
+                className={`t2-action-btn ${a.id === 'mercado' || a.id === 'minigames' ? 'is-feature' : ''} ${focused ? 'is-focused' : ''}`}
                 onClick={() => handleAction(a.id)}
               >
                 <span className="t2-action-emoji">{a.emoji}</span>
@@ -328,11 +566,16 @@ export default function Santuario2() {
             )
           })}
         </div>
-        <div className="t2-input-hint">
-          <span>⌨️ Setas/WASD + Enter • 1-3 Trocar Pet • C Carinho • T Falar • H QA</span>
-          <span>🎮 D-Pad + A • LB/RB Trocar Pet • X Carinho • Y Falar • Start QA</span>
-        </div>
+        {(gamepadName || platform.features.showPointerHints) && (
+          <div className="t2-input-hint">
+            <span>{t('tama.santuario.dicaTeclado')}</span>
+            <span>{t('tama.santuario.dicaGamepad')}</span>
+          </div>
+        )}
       </footer>
+
+      <MercadoModal open={mercadoOpen} onClose={() => setMercadoOpen(false)} />
+      <MinigamesModal open={minigamesOpen} onClose={() => setMinigamesOpen(false)} />
     </div>
   )
 }

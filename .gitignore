@@ -50,6 +50,10 @@ _*.mjs
 docs/Marketing/
 docs/Business/
 
+# Arquitetura e esteira mobile — tecnologia proprietária, só local
+docs/Mobile/
+mobile/
+
 # Compilado de todas as histórias: só local (o repositório é público)
 docs/Historias/Illusion-Fight-Todas-as-Historias.md
 deploy-saida.log

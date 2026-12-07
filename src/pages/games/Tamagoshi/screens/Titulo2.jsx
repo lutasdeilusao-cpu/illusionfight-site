@@ -1,28 +1,42 @@
 import { useNavigate } from 'react-router-dom'
 import bgTitulo from '../arte/titulo-tama.webp'
+import { useLanguage } from '../../../../context/LanguageContext'
+import { platform } from '../../../../platform'
 import { useTama2Store } from '../store/useTama2Store'
+import { sfx } from '../sfx'
 import TamaSprite6x from '../components/TamaSprite6x'
 import { useTamaInput } from '../components/useTamaInput'
 
 export default function Titulo2() {
   const navigate = useNavigate()
+  const { t } = useLanguage()
   const { pets, setScreen, setQaOpen, qaOpen } = useTama2Store()
   const temSave = pets.length > 0
+  const petWord = pets.length === 1 ? t('tama.titulo.petSingular') : t('tama.titulo.petPlural')
 
   const menuItems = [
     ...(temSave
-      ? [{ id: 'continuar', emoji: '▶', label: `Continuar (${pets.length} ${pets.length === 1 ? 'pet' : 'pets'})`, primary: true }]
+      ? [{ id: 'continuar', emoji: '▶', label: t('tama.titulo.continuar', { count: pets.length, petWord }), primary: true }]
       : []),
-    { id: 'novo', emoji: '✨', label: temSave ? 'Trocar / Adotar Bichinhos' : 'Novo Jogo', primary: !temSave },
-    { id: 'opcoes', emoji: '⚙️', label: 'Opções' },
-    { id: 'sair', emoji: '🚪', label: 'Sair para LDI Games' },
+    {
+      id: 'novo',
+      emoji: '✨',
+      label: temSave ? t('tama.titulo.trocarAdotar') : t('tama.titulo.novoJogo'),
+      primary: !temSave,
+    },
+    { id: 'opcoes', emoji: '⚙️', label: t('tama.titulo.opcoes') },
+    ...(platform.features.showExitToPortal
+      ? [{ id: 'sair', emoji: '🚪', label: t('tama.titulo.sairPortal') }]
+      : []),
   ]
 
   const executarMenu = (id) => {
+    sfx.clique()
+    platform.haptics.impact('light')
     if (id === 'continuar') setScreen('santuario')
     else if (id === 'novo') setScreen('selecao')
     else if (id === 'opcoes') setQaOpen(true)
-    else if (id === 'sair') navigate('/games')
+    else if (id === 'sair' && platform.features.showExitToPortal) navigate('/games')
   }
 
   const { focusIndex, inputMode, gamepadName } = useTamaInput({
@@ -35,7 +49,6 @@ export default function Titulo2() {
     enabled: !qaOpen,
   })
 
-  // Mostra os pets salvos ou um trio simpático de boas-vindas
   const previewIds = temSave ? pets.map((p) => p.criaturaId) : [8, 4, 10]
 
   return (
@@ -44,9 +57,9 @@ export default function Titulo2() {
 
       <div className="t2-titulo-content">
         <div className="t2-logo-wrap">
-          <span className="t2-logo-eyebrow">LUTAS DE ILUSÃO</span>
-          <h1 className="t2-logo-title">LDI TAMA</h1>
-          <p className="t2-logo-sub">Santuário de Companheiros Virtuais</p>
+          <span className="t2-logo-eyebrow">{t('tama.brand.eyebrow')}</span>
+          <h1 className="t2-logo-title">{t('tama.brand.title')}</h1>
+          <p className="t2-logo-sub">{t('tama.brand.subtitle')}</p>
         </div>
 
         <div className="t2-titulo-pets" aria-hidden="true">
@@ -61,7 +74,7 @@ export default function Titulo2() {
           ))}
         </div>
 
-        <nav className="t2-titulo-menu" aria-label="Menu principal">
+        <nav className="t2-titulo-menu" aria-label={t('tama.titulo.menuAria')}>
           {menuItems.map((item, idx) => {
             const focused = inputMode !== 'pointer' && focusIndex === idx
             return (
@@ -78,10 +91,14 @@ export default function Titulo2() {
           })}
         </nav>
 
-        <div className="t2-titulo-footer">
-          {gamepadName && <span className="t2-pad-badge">🎮 Gamepad conectado</span>}
-          <span className="t2-titulo-hint">🖱️ Mouse/Toque • ⌨️ Setas + Enter • 🎮 D-Pad + A</span>
-        </div>
+        {(gamepadName || platform.features.showPointerHints) && (
+          <div className="t2-titulo-footer">
+            {gamepadName && <span className="t2-pad-badge">🎮 {t('tama.titulo.gamepadConectado')}</span>}
+            {platform.features.showPointerHints && (
+              <span className="t2-titulo-hint">{t('tama.titulo.dicaControles')}</span>
+            )}
+          </div>
+        )}
       </div>
     </div>
   )

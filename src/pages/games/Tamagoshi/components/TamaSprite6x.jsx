@@ -1,3 +1,4 @@
+import { useLanguage } from '../../../../context/LanguageContext'
 import { getCriaturaById, REACOES_GRID } from '../data/tama2Catalog'
 
 // Linhas do sprite sheet animado 4x4 (0% = Idle, 33.333% = Comendo, 66.666% = Brincando, 100% = Banho)
@@ -18,10 +19,12 @@ export default function TamaSprite6x({
   onDoubleClick,
   title,
 }) {
+  const { t } = useLanguage()
   const criatura = getCriaturaById(criaturaId)
   const cell = REACOES_GRID[reacao] || REACOES_GRID.feliz
   const animRowY = ANIM_4X4_ROWS[reacao]
   const usarAnim4x4 = Boolean(criatura.animSheet && animRowY !== undefined)
+  const reacaoLabel = t(`tama.reacoes.${reacao}`)
 
   return (
     <div
@@ -40,7 +43,7 @@ export default function TamaSprite6x({
             backgroundImage: `url(${criatura.animSheet})`,
             '--row-y': animRowY,
           }}
-          aria-label={`${criatura.nome} (${cell.label})`}
+          aria-label={`${criatura.nome} (${reacaoLabel})`}
         />
       ) : (
         <div
@@ -49,7 +52,7 @@ export default function TamaSprite6x({
             backgroundImage: `url(${criatura.sheet})`,
             backgroundPosition: cell.pos,
           }}
-          aria-label={`${criatura.nome} (${cell.label})`}
+          aria-label={`${criatura.nome} (${reacaoLabel})`}
         />
       )}
       {reacao === 'sono' && <span className="t2-fx-zzz">💤</span>}
