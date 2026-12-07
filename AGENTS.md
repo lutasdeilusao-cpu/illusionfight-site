@@ -1,361 +1,54 @@
-# AGENTS.md — Illusion Fight Site
-
-## 🔴 SEMPRE NA MAIN — NUNCA ABRIR BRANCH
-
-Todo trabalho é feito **direto na `main`**. Não criar branch, não trabalhar em
-worktree de outra branch, não aceitar branch automática de sessão (ex.
-`claude/...`). Antes de começar QUALQUER tarefa: `git fetch`, `git status` e
-`git branch -a` — se existir branch com commits que não estão na `main`,
-**avisar o Isaias antes de fazer qualquer coisa** e trazer pra `main`.
-
-Por quê (29/09/2026): uma sessão trabalhou 39 commits numa branch
-(`claude/affectionate-euler-z8xmiz` — a Feira jogável, farm, ferreiro...)
-enquanto outra trabalhava na `main`. As duas publicavam no MESMO site: o
-deploy da `main` derrubou a Feira do ar sem ninguém perceber, e juntar as duas
-linhas custou um merge de 30 arquivos em conflito resolvido trecho por trecho.
-Branch paralela + deploy compartilhado = trabalho perdido no ar.
-
-## Mandatory workflow for every code change
-
-No exceptions. Every modification to any game file:
-
-> **⚠️ O VERSION NUMBER VEM PRIMEIRO — NÃO PULE ESTA ETAPA**
-
-1. **🔴 BUMP THE VERSION** — Abra `C:\Users\isaia\Downloads\BRANDS\Lutas de Ilusão\SiteLDI\src\config\version.js` e **INCREMENTE** a versão do jogo/site modificado.
-   > **Regra absoluta:** toda task que toca **qualquer arquivo** do projeto sobe `SITE_VERSION` patch obrigatoriamente, sem exceção. Se a task também mexe em um jogo específico, sobe a versão do jogo **e** a do site.
-2. **🔴 Update `SITE_MAP.md`** — Atualize o número da versão na tabela de rotas
-3. **Preparar o pacote** (sempre nesta ordem, se qualquer um falhar: parar e corrigir):
-   ```bash
-   node scripts/gangues-css-audit.cjs          # auditoria de CSS do Gangues (ERRO barra o deploy)
-   npm run build                               # vite build + prerender; sourcemap:true obrigatório
-   node scripts/restaurar-preview-privado.cjs  # repõe as páginas do /preview-privado no dist/
-   python scripts/site-r2.py                   # sobe pro R2 o que fica fora do pacote (no Linux: python3 com boto3)
-   grep -l "X.Y.Z" dist/assets/index-*.js      # a versão NOVA tem que estar dentro do bundle
-   ```
-4. **Commit da fonte** — `git add` só dos arquivos da task (nunca `git add -A` às cegas: no Linux a pasta do Windows mostra centenas de arquivos "modificados" só por quebra de linha) e `git commit -m "<desc> + vX.Y.Z"`
-5. **`git push`**
-6. **🔴 DEPLOY NA MÃO, SÓ COM GIT — não existe script de deploy** (Isaias, 25/11/2026: os scripts `deploy-gh-pages.cjs` e `deploy.py` foram apagados; `npm run deploy` não existe mais). O branch `gh-pages` tem um worktree em `.gh-pages-worktree/`:
-   ```bash
-   cd .gh-pages-worktree                       # se não existir: git worktree add .gh-pages-worktree gh-pages
-   git fetch origin gh-pages && git reset --hard origin/gh-pages
-   cp -r ../dist/. .                           # copia por cima: os assets da versão anterior FICAM (aba aberta com a versão velha ainda pede eles)
-   # 🔴 NÃO SUBIR LIXO (Isaias, 04/12/2026): sem limpeza o gh-pages chegou a 1,19 GB (limite do Pages = 1 GB,
-   # deploy de 10 min). O gh-pages-limpar.py abaixo é obrigatório em todo deploy.
-   git add -A
-   git status --short | grep '^D'              # não pode ter nada apagado; se tiver: git checkout HEAD -- <arquivo>
-   python3 ../scripts/gh-pages-limpar.py --apagar   # tira de assets/ o lixo de builds velhos que nada usa (mantém as abas dos 3 últimos deploys)
-   git add -A                                  # agora só podem aparecer apagados dentro de assets/
-   GRAPHIFY_SKIP_HOOK=1 git commit -m "Deploy vX.Y.Z"
-   git push origin HEAD:gh-pages
-   ```
-   No Linux o worktree foi criado pelo Windows (o arquivo `.git` dele aponta pra `C:/...`): rodar os comandos com `GIT_DIR="$PWD/../.git/worktrees/-gh-pages-worktree" GIT_WORK_TREE="$PWD"` exportados, sem mexer no worktree.
-7. **🔴 CONFERIR NO AR ANTES DE DIZER QUE ESTÁ PRONTO** — nunca dizer "pronto", "publicado" ou "no ar" antes disso. Baixar `https://illusionfight.com/?v=<timestamp>` (cache-buster), achar o `assets/index-*.js` que a página pede, baixar ele também com cache-buster e confirmar que a string do `SITE_VERSION` novo está dentro (`grep`). O GitHub Pages leva 1–2 min: repetir a cada ~15s até aparecer. Também abrir/baixar a página do que mudou e conferir a mudança em si, não só a versão. Hash de arquivo igual NÃO prova nada (Contador de Merda #005 na Bíblia).
-   O navegador de quem já abriu o site guarda a página por até 10 min (`Cache-Control: max-age=600` do Pages) — por isso o produto tem ATUALIZAÇÃO FORÇADA (pedido do Isaias, tipo loja de app): a vinheta do `index.html` pergunta ao servidor sem cache qual build está no ar e recarrega antes de mostrar o produto; depois `src/lib/versaoNova.js` confere ao voltar pra aba e a cada 5 min — na navegação comum recarrega na hora; dentro de um jogo, no painel `/admin` ou com a pessoa digitando num campo, espera a próxima troca de tela fora dessas situações (`pontoSeguro`, chamado no `App`). Uma recarga por build, sem laço. Não remover. Sempre fechar o relatório com o link direto do que mudou.
-
-> **📋 AO FINAL, O RELATÓRIO DEVE INCLUIR:**
-> ```
-> | Versão | Antes | Depois |
-> |--------|-------|--------|
-> | SITE_VERSION | X.X.X | → **Y.Y.Y** |
-> ```
-
-## Stack
-
-- **Vite 8** + **React 19** (JSX only, no TypeScript)
-- **React Router 7** (client-side routing)
-- **Zustand 5** (state management per game)
-- **Framer Motion 12** (animations)
-- **Supabase** (`@supabase/supabase-js` v2) — auth, realtime, save persistence
-- **gh-pages** — deploy to GitHub Pages branch
-- **react-helmet-async** — per-page `<title>`
-- **react-markdown** — book chapter rendering
-- **Zero CSS-in-JS** — every component has a matching `.css` file. No `style={{}}` in JSX.
-- **No lint, no typecheck.** Only verification is `npm run build`.
-
-## Environment
-
-- `.env` sets `VITE_DEBUG=true` (dev)
-- `.env.production` sets `VITE_DEBUG=false`
-- **Domínio oficial:** `https://illusionfight.com/` (GitHub Pages + CNAME)
-- Vite base: `/` (custom domain)
-- Supabase project: `dvxfrzixtetdzmdrzkpx.supabase.co` — client initialized in `src/lib/supabase.js` with anon key
-
-## 🤖 Custom Agents
-
-O projeto possui agentes personalizados em `.github/agents/`:
-
-| Agente | Arquivo | Trigger | Descrição |
-|--------|---------|---------|-----------|
-| **LDI** | `.github/agents/ldi.agent.md` | `/ldi` | Workflow completo de versionamento + deploy. Sem micro-commits. Toda alteração → bump version → build → commit → push → deploy + relatório. |
-
-## Deploy commands (must run in this order)
-
-```
-# Não existe mais script de deploy (nem npm run deploy). Ver o passo a passo manual
-# no "Mandatory workflow" acima: preparar → commit → push → gh-pages na mão → conferir no ar.
-```
-
-`npm run dev` starts the Vite dev server. `npm run preview` previews the production build locally.
-
-## SPA on GitHub Pages
-
-`public/404.html` catches 404s, extracts the original path, and redirects to `/?/<path>`. A script in `index.html` head restores the clean URL via `history.replaceState`. Do not remove or break either file.
-
-## Version constants (every game has its own)
-
-| Game | Constant | File |
-|---|---|---|
-| Site global | `SITE_VERSION` | `src/config/version.js` |
-| Pesadelo Particular | `PP_VERSION` | `src/config/version.js` |
-| Lendas do LDI | `LDI_VERSION` | `src/config/version.js` |
-| Jack Dream Candy | `JACK_VERSION` | `src/config/version.js` |
-| LDI Gangues | `GANGUES_VERSION` | `src/config/version.js` |
-| Arena LDI Tatics | `TATICS_VERSION` | `src/config/version.js` |
-| MiniGames | `MINIGAMES_VERSION` | `src/config/version.js` |
-| Top Trumps SP | `TS_VERSION` | `src/config/version.js` |
-| Top Trumps MP | `TM_VERSION` | `src/config/version.js` |
-
-> **⚠️ Atenção:** A partir de Julho 2026, TODAS as versões estão centralizadas em `src/config/version.js`. As versões individuais nos arquivos de jogo agora são imports desse único arquivo.
-
-Each logs to console on mount: `[LDI] versão carregada: X.X.X`, etc.
-
-
-
-At the end of every task, deliver a **report table** with the version changes **highlighted**:
-
-```
-| Arquivo | O que mudou | Versão |
-|---|---|---|
-| `src/config/version.js` | TATICS_VERSION bump | X.X.X → **Y.Y.Y** |
-| `src/config/version.js` | SITE_VERSION bump | X.X → **Y.Y** |
-| `SITE_MAP.md` | Versão atualizada | ✅ |
-| **Commit** | `abc1234` — `desc + vY.Y.Y` | ✅ |
-| **Deploy** | Status | ✅/❌ |
-```
-
-## Conduct rules
-
-- **Never** overwrite entire arrays — add items instead
-- **Never** remove diagnostic `console.log`s unless asked
-- **Never** use inline `style={{}}` for visual properties — keep it in CSS
-- **Always** verify no existing files were destroyed before deploy
-- **Always** check ALL cards are present when modifying `src/pages/Extras.jsx`
-- **Always** read `SITE_MAP.md` before changes that affect routes or versions
-- **Read `SITE_MAP.md` first** for route tables, component inventory, data file locations, and z-index layer map before navigating the codebase
-- **Arquivos proibidos — nunca tocar**:
-  - `e2e/routes.spec.js`
-  > ArenaTestbed não tem mais restrição de arquivos proibidos (revisado em 11/07/2026 — V1 do combate foi deletado, V2 é a única versão ativa, protótipo em desenvolvimento normal).
-
-## Decisões e Hurdles Documentados
-
-As decisões do Gangues e do Lendas moram em `.claude/rules/gangues.md` e `.claude/rules/lendas.md`, carregadas sozinhas quando o trabalho toca os arquivos desses jogos. Em outra ferramenta, ler esses arquivos antes de mexer nos jogos.
-
-Registro vivo de problemas já resolvidos no projeto para o agente não repetir os mesmos erros.
-
-- **Canvas height não se comporta como div em flex** — sempre medir o pai, nunca o canvas
-- **FK profiles_id_fkey** — insert em profiles só após SIGNED_IN, nunca no signUp direto
-- **emailRedirectTo** deve ser URL fixa `https://illusionfight.com/login`, nunca `window.location.origin`
-- **Nunca migrar para nova biblioteca de rendering sem ganho visual comprovado** (lição Pixi.js)
-- **Sempre `maybeSingle()`** em vez de `single()` no Supabase para evitar erro em resultado vazio
-- **Glob path quebra silenciosamente ao mover componente de pasta** — `import.meta.glob` usa caminho relativo ao arquivo atual. Se o componente é movido (ex: `src/pages/` → `src/pages/content/`), o glob `'../data/**/*.md'` não acha mais nada, mas não dá erro — só retorna vazio. Sempre verificar paths de `import.meta.glob` após refactors que movem arquivos.
-- **notificationManager.queue persiste em localStorage entre sessões** — achievements enfileirados por um usuário logado permanecem na fila após logout. Quando o guest continua navegando, `UnifiedNotification` encontra as notificações stale e exibe popup de achievement. A correção é limpar (`clearByType('achievement')`) na transição `user → null` em `AchievementsContext`. As notificações LDI tip não são afetadas.
-- **LINGUAGEM VISUAL ÚNICA — a base é a navbar** — o portal tem UMA linguagem, extraída da navbar/drawer e codificada em `src/styles/design-system.css` (importado por `index.css`). O visitante tem que sentir que está no mesmo aplicativo o tempo todo: nada de cada área ter paleta, fonte e efeito próprios. Antes eram 4 âmbares (`#f5a623`, `#e8853a`, `#f4a227`, `#ffae32`) e 4 cianos (`#00b4d8`, `#00eeff`, `#00e5ff`, `#18dafb`) espalhados — hoje são `--if-amber` e `--if-cyan`/`--if-teal`. **Nunca escreva hex novo numa página**: use os tokens. Os gestos de assinatura são o canto chanfrado (`clip-path` cortando o topo direito, nunca `border-radius`), o eyebrow mono (só o rótulo, SEM prefixo "IF //" — removido do projeto inteiro a pedido do Isaias, 30/09/2026; nunca reintroduzir), o índice numerado, a varredura de luz no hover e a barra ativa `inset 2px`. Primitivas prontas: `.if-panel`, `.if-btn`, `.if-field`, `.if-eyebrow`, `.if-item`, `.if-badge`, `.if-divider`, `.if-stagger`.
-- **Cor em canvas não aceita `var()`** — `ctx.fillStyle = 'var(--if-cyan)'` não pinta nada e falha em silêncio. A unificação de paleta vale para CSS e para `style={{}}` de JSX; motores de jogo que desenham em canvas (`drawCombatBoard.js`, `particles.js`, `GridCanvas.jsx`) continuam com hex literal de propósito.
-- **i18n é carregado por idioma e por área** — `src/i18n/locales.js` expõe `carregarCore(locale)`, `carregarArea(area, locale)` e `areaDaRota(pathname)`; o `LanguageProvider` baixa só o núcleo do idioma ativo e puxa a área pesada quando a rota entra nela. Antes os 3 idiomas inteiros entravam no bundle (~356K) para servir um. Estrutura: `i18n/core/<lang>.json` (navegação, home, histórias, conta — sempre), `i18n/games/<lang>.json` (strings de dentro dos jogos, inclui pp e toptrumps), `i18n/prototype/<lang>.json`, e `gangues-<lang>.json` à parte via `useGanguesI18n()`. O Lendas do LDI tem JSON só dele: `i18n/lendas/<lang>.json` (área `lendas`, carregada nas rotas `/games/ldi*`); texto novo do Lendas vai sempre lá, nunca em `games/<lang>.json`. **Chave nova vai no arquivo da área, nunca num monolito**; e tem que existir nos 3 idiomas.
-- **VISÃO DESKTOP DO PORTAL** — de 900px pra cima, o portal alarga (`html.is-wide`, `--app-w: 1280px`; capítulo de texto `html.is-leitura`, 760px). A classe vem de `ModoTela` em `App.jsx`, e toda regra de desktop fica em `src/styles/desktop.css`, dentro do `@media (min-width: 900px)`. O celular não muda. Jogos (`/games/*`), leitor de quadrinho e laboratório continuam na coluna de 480px; o `/admin` alarga como o portal (Tarefas vira quadro com as 5 colunas lado a lado), e as regras abaixo de coluna única valem para eles.
-- **JOGOS E LEITOR SÃO MOBILE ONLY — uma visão só, a do celular** — não é mobile-first, é mobile e ponto. Não importa a plataforma que acessa: num monitor de 1920px o site é o MESMO app de celular, numa coluna centralizada, com o resto da tela servindo de moldura. Não existe visão desktop, nem "versão desktop do componente X", nem breakpoint que revela algo a mais em tela grande. A coluna é `#root` em `src/index.css` (`--app-w: 480px`, NUNCA mude) e toda página herda — não repita `max-width` por página. Vale para TODA página, jogo, overlay e componente.
-- **MANDAMENTO: tudo usável com UMA MÃO** (Isaias, 04/10/2026: "tudo dentro do projeto pode ser lido, mexido e utilizado apenas com uma mão"). A pessoa segura o celular e usa só o dedão. Todo controle de jogo e toda ação principal mora na metade de baixo da tela, ao alcance do dedão; nada que precise de duas mãos (segurar com uma e desenhar/arrastar com a outra), nem gesto que exige pinça. Leitura (placar, vida, texto) pode ficar em cima; ação, embaixo. Vale pra toda página, jogo e overlay novos — conferir antes de entregar.
-- **Mobile only: as quatro armadilhas** — media query, unidade `vw`, `position: fixed` e `background-attachment: fixed` medem o VIEWPORT, não a coluna; num desktop enxergam 1920px e quebram a visão única. (1) `@media`: `max-width` ≥ 480 é sempre verdadeiro dentro da coluna → desembrulhe o bloco; `min-width` ≥ 480 é estilo desktop → apague. Só sobrevive query abaixo de 480 ou não-dimensional (`prefers-reduced-motion`, `orientation`). (2) `vw`: `78vw` num desktop = 1497px — use `calc(78 * var(--app-vw) / 100)`, inclusive dentro de `clamp()` de fonte. (3) `position: fixed`: cola na borda da tela — confine com `left/right: var(--app-gutter)` (bloco pronto no `index.css`); painel ancorado à direita, como o drawer, leva só `right`. Foi assim que a Rádio Nina parou de atravessar o monitor inteiro. (4) `background-attachment: fixed` + `background-size: cover`: o `cover` é calculado contra o VIEWPORT, não contra a caixa do elemento — a parede oficial do Gangues (`.gang-brickwall-bg`/`.gang-saves`) vinha gigante/cortada em qualquer desktop sem emulador (celular de verdade não via o bug, viewport ≈ coluna). Use `scroll` sempre que o background precisar bater com a coluna. Detalhes na Bíblia §4.
-- **Kernel Games: padding mínimo, espaço máximo** — dentro do container portrait, cada pixel conta:
-  - `.sr-arena` / arena: padding 8px (não 16px). O cálculo de tileSize no JS deve bater com o CSS (`clientWidth - 16` para padding 8px).
-  - `.sr-hud` / `.cp-hud`: padding 6px 12px (não 8px 16px)
-  - `.cp-game-body`: padding 8px 6px 6px (não 16px 14px 12px)
-  - Margens de elementos de menu: 24px (não 40px)
-  - Keyboard: sem max-width no container, teclas sem max-width individual, `flex: 1` distribui igualmente, min-height 44px
-- **Kernel Games: CSS mobile-first NÃO é media query no fim** — o layout deve ser pensado para retrato desde o início. Adicionar `@media (min-width: 600px)` com overrides no final do CSS é trabalho superficial e NÃO será aceito. O container .kg-page com max-width já resolve a adaptação.
-- **CSS de jogo nunca pode usar seletor de elemento global** — regras como `header {}` vazam porque os CSS importados pelo Vite são globais. Sempre limitar pelo wrapper do jogo (`.kp-wrapper header`) e manter classes prefixadas; um `header { display:flex }` do Kernel Panic quebrou o cabeçalho do lobby multiplayer.
-- **Cascata CSS deve ser validada no bundle final do Vite** — CSS importado por um componente filho pode aparecer antes do CSS base importado pelo componente pai. Um modificador com a mesma especificidade pode funcionar numa concatenação manual e ser sobrescrito em produção. Modificadores críticos de layout devem usar especificidade suficiente ou ficar depois da regra base; o teste deve carregar o CSS gerado em `dist/assets/` e conferir os estilos computados e o comportamento real no Playwright. Caso conhecido: `.gang-page` sobrescreveu o scroll mobile de `.gang-page--training` na Zona de Treinamento.
-- **Kernel Games: hierarquia de botão Voltar** — dentro do gameplay: `setPhase('select')` + cleanup (volta ao menu de dificuldade). No menu de dificuldade: `onBack` prop → `navigate('/games')` (volta ao catálogo Kernel Games).
-- **Isaias exige revisão visual real, não checklist burocrática** — toda mudança de CSS/layout deve ser pensada e testada visualmente. Valores arbitrários sem intenção de uso de espaço serão rejeitados. Se o agente não tem certeza do resultado visual, deve ler os CSS existentes e entender o fluxo de layout antes de editar.
-- **ID de conteúdo é NÚMERO, nunca nome/slug** — vale pra TODO catálogo de dado do jogo (personagens, itens, poções, equipamento, inimigos, cartas...). O código só referencia por `id` numérico; um `slug` opcional serve só de leitura humana no arquivo de dados. O nome exibido mora no i18n (`games.<jogo>.<catalogo>.itens.<id>` nos 3 idiomas), então renomear "Colete de Couro" → "Colete de Pano" é editar só o JSON de idioma, sem tocar em código nem em id nem em save. Faixas de id separadas por catálogo quando dois alimentam o mesmo lugar (ex. Gangues: consumível 1–99, equipamento 101+). Precedente: catálogo dos 30 personagens (`ldi_gangues_30_personagens_v1.json`, ids 1–30). Erro cometido e corrigido em set/2026 no 1º catálogo de equipamento (ids eram `colete_couro` etc.).
-- **Branch paralela derrubou a Feira do ar (29/09/2026)** — ver a regra "SEMPRE NA MAIN" no topo. Toda sessão trabalha na `main`; se achar branch com commits fora da `main`, avisa e traz antes de qualquer deploy (o deploy de uma linha apaga do ar o que só existe na outra).
-- **Deploy falhando/lento = gancho do graphify dentro da pasta do deploy** (13/10/2026: o dia inteiro a 1ª tentativa de deploy morria e a 2ª passava, e demorava). O `post-commit` do graphify roda em TODO commit do repositório, inclusive no commit de deploy no branch `gh-pages`: reconstruía o grafo do site compilado inteiro (700+ arquivos minificados) em segundo plano, segurando arquivos da pasta `.gh-pages-worktree` — o `git reset/rm/clean` do deploy seguinte falhava no Windows. (O script de deploy foi apagado em 25/11/2026; o que fica de lição: no commit do `gh-pages` usar `GRAPHIFY_SKIP_HOOK=1`.) Na época o script passou a rodar todo git com `GRAPHIFY_SKIP_HOOK=1`, apaga `graphify-out` da pasta do deploy, mede o tempo de cada etapa, tenta de novo uma vez a etapa que falhar dizendo qual foi, e avisa se passar de 5 minutos. Deploy demorando mais de 5 min = tem problema: investigar, nunca só rodar de novo. Segundo culpado no mesmo dia: o servidor de desenvolvimento do Vite (`npm run dev`) vigiava a pasta do deploy, que fica dentro do projeto (2 GB de memória, horas de CPU, arquivos presos no `git rm`) — `vite.config.js` ignora `.gh-pages-worktree`, `dist` e `graphify-out` no `server.watch`.
-- **Deploy sem commit = deploy perdido** — o workflow obrigatório é bump → build → commit → push → deploy. Pular commit/push faz o código-fonte não acompanhar o build publicado. NUNCA pular commit + push da fonte antes de publicar o `gh-pages`.
-- **Vinheta de abertura cobre TODA carga, detectando cache de verdade — não "1x por dia"** (pedido do Isaias em 12/09/2026: reportou ver texto cru piscando antes do site carregar "de vez em quando"; correção de rumo do próprio Isaias depois: a 1ª versão do fix usava `localStorage['ldi-intro-day']`, um gatilho por calendário que não tem nada a ver com cache real — ele pediu pra trocar por detecção de cache de verdade). Causa raiz: `#root` chega pro navegador com HTML estático de SEO (gerado por `scripts/prerender-routes.js`, texto sem estilo real, existe só pra Google/crawlers) até o bundle React montar por cima; a vinheta (`#ldi-intro` em `index.html`) existe justamente pra cobrir esse vão. Mecanismo final: o chunk de entrada tem hash de conteúdo no nome (`index-HASH.js`, igual em toda rota — Vite não muda o hash se o código não mudou), `scripts/prerender-routes.js` extrai esse hash e grava em `<meta name="ldi-build">`; o script da vinheta compara com `localStorage['ldi-intro-build']` (hash do último build que **terminou de montar com sucesso**, gravado só no evento `ldi:ready` real, nunca no teto de segurança). Hash bate = bundle quase certo já em cache (deploy não mudou) → modo silencioso, sem som, `MIN=0`, some assim que `ldi:ready` dispara. Hash não bate ou nunca visitou = cache miss de verdade (deploy novo ou 1ª visita) → show completo (logo animado, som, mínimo 2s/600ms reduced-motion). Teto de 4s como rede de segurança nos dois casos. Não trocar essa detecção por calendário/sessão de novo — o ponto inteiro é reagir ao cache real do navegador, não a um relógio.
-- **Todo overlay `position:fixed` de tela cheia precisa de `overscroll-behavior:none` (+ `touch-action:none` se bloqueia interação)** — regra geral, não só do combate do Gangues. `overflow:hidden` no elemento/ancestral só bloqueia scroll PROGRAMÁTICO (JS/wheel); num toque real (Android/iOS) o dedo ainda consegue arrastar a página e disparar o bounce/rubber-band nativo do navegador, que aparece como "scroll" por um instante (lateral ou embaixo) mesmo sem overflow de layout nenhum. Já apareceu 2x: no log de combate do Gangues (`.gang-log-area`, `overflow-y:auto` sem a propriedade) e na vinheta de abertura + trava de orientação (`#ldi-intro`/`#ldi-rotate-lock` em `index.html`, `html.ldi-intro-on { overflow:hidden }` sem a propriedade — Isaias reportou "scroll lateral e embaixo" ao recarregar). Ao criar qualquer overlay fixed de tela cheia (modal, splash, lock screen), incluir `overscroll-behavior:none` de cara — não esperar reportarem.
-- **Scroll indevido não é sempre overflow de CSS — pode ser scroll-chaining sem `overscroll-behavior`** (Isaias reportou scroll durante a batalha do Gangues no Galaxy A52, 12/09/2026). Antes de mexer em layout, testei via debug hook temporário (`window.__ganguesDebugFightN`, removido depois) o combate 1v1 e 6v6 "Briga em Multidão" — em ambos o `.gang-combat` (flex column, `max-height:800px`, `overflow:hidden`) coube o conteúdo certinho, sem overflow real. A causa era outra: `.gang-log-area` (chat do combate) tem `overflow-y:auto` sem `overscroll-behavior` — um swipe que chega na borda do log "vaza" pro documento e o Android dispara o bounce/pull-to-refresh nativo na tela inteira, mesmo com `.gang-page`/`.gang-combat` em `overflow:hidden` (que só bloqueia scroll programático/wheel, não o scroll-chaining por toque). Fix: `overscroll-behavior: contain` + `-webkit-overflow-scrolling: touch` em `.gang-log-area`, e `overscroll-behavior: none` no `.gang-page` como defesa extra — mesmo padrão já usado em `GanguesAlbum.css`/`Tamagoshi.css`. Lição: qualquer área com `overflow-y: auto` dentro de uma página mobile-only `position:fixed` PRECISA de `overscroll-behavior`, senão o scroll dela pode escapar pra página inteira em toque real (não reproduz em mouse/desktop).
-- **`npm run build` LIMPA `dist/` INTEIRO — qualquer arquivo colado manualmente ali (fora de `src`/`public`) some no próximo deploy, sem erro nenhum** (bug real: a página privada `/preview-privado/webtoon-00-comparar`, `src/pages/preview/WebtoonCompare.jsx`, quebrou entre 12 e 13/09/2026 — Isaias usou com o sócio, no dia seguinte via ícone de imagem quebrada). Causa: `predeploy` roda `npm run build`, o Vite limpa `dist/` (`emptyOutDir` padrão) antes de gerar de novo; as 2 imagens dessa página (~90MB/~28MB, grandes demais pro git principal) nunca fizeram parte do build — tinham sido coladas manualmente em `dist/preview-privado/` uma vez e publicadas. Qualquer deploy de rotina depois disso (pra QUALQUER outra mudança do site, sem relação nenhuma com essa página) silenciosamente as apaga do ar. Recuperadas do próprio histórico do branch `gh-pages` (nunca é reescrito/squashado, cada deploy só soma um commit novo) — por isso um commit antigo com os arquivos originais sempre sobrevive lá, mesmo depois de sumirem do HEAD. Corrigido de vez: `scripts/restaurar-preview-privado.cjs` reextrai os arquivos de um commit fixo do `gh-pages` e recopia pra `dist/preview-privado/`, rodado na preparação do pacote (passo 3 do workflow), depois do build. Lição geral: **nunca** colar arquivo manualmente dentro de `dist/` esperando que sobreviva a um deploy normal; se for inevitável (arquivo grande demais pro git), automatizar a reposição num script da preparação do pacote, não confiar em alguém lembrar. Atualização 13/09/2026: Isaias pediu pra recortar as 2 imagens unificadas (um scroll gigante com todas as páginas coladas) em páginas individuais pra comparar com o sócio — dividido por altura igual usando a contagem de página já conhecida (32/37), confirmado visualmente que nenhum corte cai no meio de painel (a versão antiga inclusive bateu EXATO: 47360px ÷ 37 = 1280px, confirmando que essa é a altura real de página usada na montagem original). O script de restauração e o commit fixo do `gh-pages` foram atualizados pra guardar as 69 páginas individuais em vez dos 2 arquivos unificados.
-- **Sistema de notificação: CTA de conta e "dicas" LDI Tip DESLIGADOS — achievement/troféu e Rádio Nina continuam intactos** (pedido do Isaias em 13/09/2026: achou o sistema, que ele mesmo pediu no passado, chato e invasivo demais jogando de verdade — "vira uma piscina de notificação"; temporário, ele quer repensar o conceito depois. Correção de escopo no mesmo dia: a 1ª versão desligou TUDO incluindo o toast de conquista — ele voltou pra deixar claro "não é pra mexer em conquistas/troféis, não é pra mexer na Rádio Nina, é os outros"). Arquitetura: 3 produtores (`AchievementsContext.jsx` push de `achievement`/`cta_conta`, `LDINotification.jsx` push de `ldi_tip` a cada 5min, `notificationStore.js`/Tamagoshi push de `ldi_tip`) alimentam uma fila única em `localStorage` (`notificationManager.js`), lida por `UnifiedNotification.jsx` (montado globalmente em `App.jsx`). A Rádio Nina é **completamente separada**: seu convite (`RadioNina.jsx`) escreve direto em `window.__ninaPendingNotification`, nunca passa pelo `notificationManager` — só é renderizado pelo mesmo `UnifiedNotification.jsx` (branch `nina_music`, prioridade sobre a fila). Gate final em `notificationManager.push()`: `TIPOS_DESATIVADOS = Set(['cta_conta', 'ldi_tip'])`, seletivo por tipo — `achievement` passa direto (grava no Supabase E mostra o toast, normal), só `cta_conta`/`ldi_tip` são descartados antes de entrar na fila. Reativar um tipo: tirá-lo do Set.
-- **Framer Motion: `key` novo sozinho NÃO impede animação de montagem — precisa de `initial={false}`** (Isaias reportou 2 bugs na navegação de interiores do Gangues em 13/09/2026: preso numa porta que só passa numa posição certinha, e ao sair "sou lançado num lugar vazio antes de assentar"). Causa 1 (porta estreita): as portas de saída dos interiores (`interiores.js`) tinham vão de parede de só ~70px — com `PLAYER_RADIUS=18` e movimento em grade `TILE=20` (`ganguesCenaMotor.js`), sobravam só 2 colunas exatas pra atravessar sem colidir; alargado pra 160px (~7 colunas) nas 7 portas/saídas afetadas. Causa 2 (teleporte): `GangMarker` (`GanguesCenaAtores.jsx`, `motion.div` com `animate={{left,top}}`) troca de `local` (rua↔interior) muda `player` de um espaço de coordenada pequeno (mundo do cômodo) pra um gigante (`WORLD` da rua) na mesma atualização de estado — sem cuidado, o Framer Motion anima a transição INTEIRA entre os dois espaços incompatíveis, o glitch visual relatado. Primeira tentativa (dar `key={local?...}` ao `GangMarker` pra forçar remontagem) **não bastou**: confirmado via Playwright com polling `requestAnimationFrame` no `style.left/top` que mesmo remontado o componente ainda animava a partir de um valor medido do DOM (perto de 0,0), não do alvo. Fix real: `initial={false}` no `motion.div` — só afeta a PRIMEIRA pintura de cada montagem (o passo a passo normal, na mesma instância, continua suave via `animate`+`transition`). Qualquer `motion.div` de posição que pode remontar com coordenadas de espaços diferentes (troca de mapa/cena/mundo) precisa de `initial={false}`, não só de uma `key` nova.
-- **`position:fixed` dentro de um card animado por Framer Motion fica PRESO no stacking context dele — `z-index` alto não resolve** (bug real achado 13/09/2026 escrevendo os tutoriais contextuais de descanso/Clube da Luta do Gangues: `GangTip`, `position:fixed; z-index:9998`, renderizava visualmente por cima do modal, mas clicar no botão "próximo" fechava o modal INTEIRO em vez de avançar o tutorial). Causa: qualquer ancestral com `transform` (todo `motion.div` do Framer Motion aplica um em animação — `.gang-cena-modal-card` no caso) vira um **containing block novo pra elementos `position:fixed`** — o descendente `fixed` deixa de ser fixo à viewport e passa a competir de `z-index` só DENTRO do stacking context desse ancestral, não mais globalmente. Um `z-index:9998` que deveria vencer qualquer coisa da página fica preso perdendo pra um backdrop irmão (`.gang-cena-modal-bg`) que está FORA desse stacking context capturado. Sintoma sutil: o elemento aparece corretamente na tela (parece que "z-index alto funcionou"), mas o CLIQUE vai pro elemento errado — muito fácil de não notar sem testar a interação de verdade. Corrigido na raiz: `GangTip.jsx` agora usa `createPortal(..., document.body)`, escapando qualquer ancestral transformado — protege todo uso futuro do componente, não só o caso que quebrou. Regra geral: **todo overlay `position:fixed`/`position:absolute` com z-index alto que pode ser montado dentro de algo animado por Framer Motion (ou qualquer `transform`/`filter`/`will-change:transform`) deveria usar portal pro `<body>`**, não confiar só no z-index.
-- **Trava de orientação vale só dentro dos jogos** (classe `html.ldi-jogo`, ligada no `index.html` e no `ModoTela`); portal e painel giram normal. Histórico abaixo:
-- **Trava de orientação — o produto inteiro é só vertical, nunca horizontal** (pedido do Isaias em 12/09/2026, depois de girar o celular e a UI quebrar). Não existe API confiável de orientation-lock pra site comum: `screen.orientation.lock()` só funciona em PWA instalada em fullscreen e só em Chrome/Android, falha silenciosamente em todo o resto. Solução: overlay bloqueante em `index.html` (`#ldi-rotate-lock`), fora do React, ativado via `@media (orientation: landscape) and (hover: none) and (pointer: coarse)` — o filtro `hover:none + pointer:coarse` restringe a touchscreen (celular/tablet físico); um monitor de desktop widescreen também é `orientation: landscape` sempre, então **nunca** usar só `orientation: landscape` sozinho ou isso quebra a visão desktop (que já é a coluna mobile centralizada, ver regra mobile-only). Texto pt/en/es escolhido por `localStorage['ldi-locale']`, igual ao script da vinheta `#ldi-intro` — esse trecho vive fora do i18n React de propósito, roda antes do bundle carregar. `manifest.webmanifest` também ganhou `"orientation": "portrait-primary"` pra quando o app é instalado como PWA (efeito real só em Android/Chrome). Não remover nem trocar por JS orientation-lock sem entender esse histórico.
-- **Rádio Nina: prefetch da próxima faixa NÃO respeita mais "economia de dados" — travava a rádio em segundo plano** (pedido do Isaias, 13/09/2026: "toda hora tenho que ligar a tela e voltar pro app pra próxima música tocar... quando eu volto ele começa a próxima música"). Sintoma bateu certinho com a hipótese: a troca de faixa (`avancar()`/`tocarIndice()`, `useRadioNina.js`) rodava em segundo plano (senão a "próxima" música não estaria pronta assim que ele reabria), mas o `play()` da faixa nova ficava sem tocar até o app voltar pro primeiro plano. Causa provável: `prefetch()` baixa a PRÓXIMA faixa com antecedência (assim que a atual começa a tocar) só pra fazer o Service Worker (`sw.js`) gravar ela no Cache Storage (disco) — isso faz a troca de faixa depender só de leitura de disco, sem rede, o que deveria funcionar igual em 1º ou 2º plano. Só que o `prefetch()` tinha um `if (navigator.connection?.saveData) return` — com o "economia de dados" do Android ligado (comum no público do site), o prefetch NUNCA rodava, então a faixa nova só ia pra rede na hora exata da troca; rede de aba em segundo plano/tela apagada é despriorizada/atrasada pelo navegador, então esse fetch novo trava sem soltar nem "canplay" nem erro até o app voltar a primeiro plano (o que dispara o `retomar()` do listener de `visibilitychange`/`focus`, aí sim a música toca). Corrigido: removida a checagem de `saveData` do `prefetch()` — o total de dados baixados no fim das contas é o mesmo, a única diferença é baixar um pouco antes (com a aba ainda em 1º plano) em vez de exatamente na hora da troca. Adicionado também um vigia periódico (`setInterval` de 8s, throttled pelo navegador pra ~1x/min em 2º plano, mas ainda assim uma rede de segurança) tentando `audio.play()` de novo sozinho enquanto `querTocarRef` seguir verdadeiro — cobre qualquer outro caso em que nenhum evento (`canplay`/`loadeddata`/`visibilitychange`/`focus`) dispare a retomada. Limite real: navegador pode congelar a aba inteira depois de tempo demais em 2º plano — isso não é 100% contornável via JS de site comum (diferente de app nativo), mas as duas correções juntas devem cobrir a esmagadora maioria dos casos reportados.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- **WEB SHARD (/webtoon) é multi-título e dado-dirigido — título novo entra só com dado** (redesign de 24/09/2026, v10.282.0). A UI nunca lê `episodios.json`/`webshard-titulos.json` direto: tudo passa por `src/lib/webshard/catalogo.js` (títulos, capítulos, rotas, URLs de página com fallback de idioma via `paginas_faltando`). Lutas de Ilusão mantém as URLs legadas `/webtoon/:id` (indexadas); os demais títulos usam `/webtoon/:slug/:cap` — quem decide é `rotaCapitulo()`. Título com `visivel: "admin"` (Heróis da Cidade hoje) só aparece pra admin. Páginas novas vão em WebP em `public/webtoon/<cap>/<idioma>/` (PNG original de ~2,7MB/página é pesado demais pro repo). O site NÃO serve essas páginas pelo GitHub Pages: elas moram no bucket R2 `webshard`, servido pelo Worker `webshardillusionfight.lutasdeilusao.workers.dev` (`WEBSHARD_CDN` em `catalogo.js`), com o mesmo caminho de pasta. `scripts/webshard-r2.py` sobe o que falta (roda no `scripts/deploy.py` e no `publicar_v2.py` antes do build) e `scripts/tirar-webtoon-dist.cjs` tira as imagens do `dist` — sem isso o pacote do deploy passava de 650 MB e o GitHub Pages estourava o tempo. Página nova que não foi pro R2 aparece quebrada no ar. Reações de fim de capítulo são anônimas (hash SHA-256 de um id aleatório do navegador), passam SÓ pelas RPCs `webshard_reagir`/`webshard_contagem` (migration 042, tabela sem policy) e ficam pendentes no localStorage se a RPC falhar, reenviando depois. Totais só aparecem pra admin, de propósito (sem efeito manada no "lixo"). Título com `visivel: "so_admin"` só aparece pro administrador (creator não vê; hoje Mar de Cinzas e Mundo das Sombras), e capítulo `so_admin` sem `creator` só o admin lê. Capítulo com `versoes` (o mesmo capítulo desenhado de jeitos diferentes) vira uma leitura por versão (`01-codex`, páginas em `<pasta>/<versão>/pt`) — `abrirVersoes` no catálogo; versão nova = entrada em `versoes` + a pasta de páginas.
-
-
-
-
-
-- **Música: a Rádio Nina é o tocador ÚNICO do site (v10.322.0)** — o motor (`useRadioNina`) roda uma vez no `RadioNinaProvider` (main.jsx); a barra/bolinha (`RadioNina.jsx`, carga adiada), a página `/musicas` e a seção de músicas da Home comandam o mesmo tocador por `useRadio()`. Nunca chamar `useRadioNina()` direto num componente (criaria um segundo áudio). Catálogo único: `data/musicas.json`, uma entrada por música (sem id repetido), `arquivo` = o nome do arquivo no R2 (Worker `illusionfightsongs`) quando a música toca na rádio; o título da rádio vem daí. Música nova: subir o mp3 no R2 e pôr o `arquivo` na entrada do catálogo — o que está no R2 e não no catálogo aparece em "Só na Rádio Nina".
-- **Recomendação de histórias (v10.323.0)** — motor em `lib/historias/recomendacoes.js` (personagens por história, ligações curadas, "além das histórias" = jogo/WEB SHARD/Rádio Nina, pontuação explicada no topo do arquivo) + histórico em `lib/historias/historico.js` (localStorage `ldi-historico-leitura`: conveniência de leitura, não save de jogo). O `LeitorCapitulo` recebe `historia`/`capId`/`completa` das 3 páginas, registra abertura e leitura (≥95% do texto) e mostra `RecomendacaoFim` quando não há próximo capítulo; a Home mostra `PraVoce` (continuar · porque você leu X · acabou de sair) só pra quem já leu algo. História nova: pôr os personagens e as ligações dela nas tabelas do motor.
-- **Capa própria de conto** (02/10/2026): arquivo em `src/assets/images/contos/capas/<id>.webp`, 960×1635 (o padrão vertical do WEB SHARD — capa do Mar de Cinzas 960×1635, páginas 960×1639, miniaturas 640×1091 e 240×410), sem texto na arte (o site é em 3 idiomas; o título vem da interface). O catálogo pega sozinho (`CAPAS_CONTO`); conto sem arquivo usa a capa da coleção. Depois rodar `CHROMIUM_PATH=/opt/pw-browsers/chromium node scripts/gerar-og-contos.cjs` pra miniatura do WhatsApp usar a capa nova. Capa gerada no ChatGPT a partir das folhas de personagem (frente/costas/perfis, fundo branco), citando cada referência pelo nome do arquivo no prompt.
-- **Miniatura de compartilhamento por rota** — `ogImage` numa rota do `scripts/prerender-routes.js` troca `og:image`/`twitter:image` do HTML estático (o que o WhatsApp lê; o Helmet do React não conta). Contos: `public/og/contos/<id>.jpg`, gerados por `node scripts/gerar-og-contos.cjs` — rodar de novo quando entrar conto novo.
-- **Log de depuração das contas admin** (30/09/2026, Isaias: "tudo que eu fizer no jogo com a minha conta... e a do Rafael"). Migration 046 (`debug_logs`, só RPC `debug_log_registrar`/`debug_log_ler`, grava só se `profiles.is_admin`); `src/lib/debugLog.js` (fila → lote a cada 5 s, captura erro/promise/console.error/warn, troca de rota), ligado pelo `DebugLogTracker` no App; `store/ganguesDebugLog.js` embrulha as ações do store do Gangues e registra o diff de grana, rep, dívida, luta, roster, inventário, cena. Leitura: `/admin` → aba Logs (filtro por conta/sessão/tipo, "copiar sessão" em JSON pra colar pro Claude). Conta comum nunca liga nada. Ação nova do store de alta frequência (a cada passo/render) → pôr em `ACOES_IGNORADAS`.
-- **Leitor de texto ÚNICO: `src/components/Leitor/`** (30/09/2026, v10.311.0 — Isaias: "a arena interna de leitura tá muito feia"). Antes eram três cópias de ~200 linhas (LivroCapitulo, ContoCapitulo, ObraCapitulo), cada uma com seu painel "Aa". Hoje as três páginas só resolvem o DADO (qual .md, quem pode ler, anterior/próximo, o que é específico do tipo — conquista do cap. 1 e rolagem salva no livro) e entregam pro `LeitorCapitulo`, que é só apresentação. Peças: `LeitorBarra` (some ao descer, fio de progresso sempre visível), `LeitorAjustes` (gaveta: tamanho, fonte, espaçamento — a antiga "largura" saiu, mobile only), `LeitorFim` (fim do capítulo + reações + card do próximo), `leitorMarkdown` (tira o `# CAPÍTULO` do .md porque o cabeçalho já mostra; `---` vira quebra de cena; parágrafo que é só `**NOME**` em maiúsculo vira a marca de quem fala — contos narrados a dois), `useLeitorPreferencias`, `useProgressoLeitura`. As **reações** são as do WEB SHARD (`components/Reacoes`, mesma RPC `webshard_reagir` da migration 042, sem migration nova), com chave por tipo: `livro-lutas-de-ilusao`, `conto-<id>`, `obra-<id>` + o id do capítulo. `useBarraAutoOculta` subiu pra `src/hooks/` (WEB SHARD e leitor usam). Capítulo de texto novo = só dado; nunca criar outra página de leitura.
-- **NENHUM save local de jogo — progresso só na conta (nuvem)** (Isaias, 29/09/2026: "não é para ter nenhum tipo de save local... é para a pessoa criar um compromisso de criar a conta"). Quem joga sem conta perde tudo ao recarregar, cair a internet ou fechar — de propósito. Removidos no mesmo dia: o cache `jack_cache_*` do Jack Dream Candy (servia até de save de convidado), o `tama_save_*` do Tamagoshi e a cópia `ldi-toptrumps-deck-*` do Top Trumps (só gravava, nunca lia). O que PODE ficar no `localStorage`: preferência de interface (idioma, leitor, cookies, velocidade/automático do Gangues, posição da bolinha), nunca progresso. Recordes do MiniGames (`ldi-minigames-recordes`) e histórico do Enduro (`enduro-historico`) ainda são locais — pendente de decisão do Isaias.
-
-- **A rota do painel NUNCA conta visita** (Isaias, 30/09/2026): além do `desligado()` do `painelColeta.js`, a migration 045 põe um gatilho em `painel_eventos` que descarta qualquer linha com rota `/admin*` ou `/central-if-7k2q*` (celular com versão velha em cache) e apaga o que já tinha sido contado. Trocou a rota do painel de novo? Atualiza o gatilho junto.
-- **Painel de administrador em rota escondida (`ROTA_PAINEL` em `src/lib/painelColeta.js`, hoje `/admin` — a antiga tela `/admin` de auditoria de compartilhamentos foi apagada em 30/09/2026 a pedido do Isaias e a rota passou pro painel)** (Isaias, 30/09/2026 — "um verdadeiro SaaS, analítico nosso, em tempo real, com financeiro"). Sem link em lugar nenhum, fora do sitemap/prerender, `noindex`; quem não é admin vê a página de "não encontrada". Admin = `profiles.is_admin` (Isaias, gramikgames, rafaelhoje1) — a migration 043 tem um trigger que impede usuário comum de se marcar admin (antes dava). Coleta própria: `painelColeta.js` espelha `trackEvent`/`trackPageView` (analytics.js) + um ping a cada 15s com a aba visível, em lote pro RPC `painel_registrar` (a tabela `painel_eventos` não tem policy — só as funções escrevem/leem). **Dado enxuto**: o ping não vira linha (só estica `visto_ate` do último registro) e evento igual seguido vira `repeticoes`; saiu e voltou = linha nova. Aparelho o mais específico possível (Client Hints: modelo, versão do Android/Windows; UA no resto) e região pela ipwho.is só com cookies aceitos — o IP nunca é gravado. IP de quem abre o painel entra em `painel_ips_excluidos` e para de contar. Financeiro: o webhook do Stripe agora grava cada pagamento/falha/reembolso/cancelamento em `painel_pagamentos` (idempotente pelo id do evento); custos são cadastrados no próprio painel (`painel_custos`). Abas: Visão (KPIs, séries, funil, páginas, origem, aparelho, lugar, conteúdo, eventos, com filtros), Agora (online, atualiza 10s), Sessões (lista + trilha de cada visita, ao vivo), Financeiro (receita por moeda, MRR, assinantes, movimento, custos e resultado). Métrica nova = campo novo no evento + agregação no `painel_dados`, nunca outra tabela.
-
-- **Home redesenhada (30/09/2026, v10.314.0 — Isaias: "a porta de entrada tem que ser épica... mostrando coisa que nem existe")**. Ordem: `HeroSlideshow` (o banner rotativo de 5 artes — **NUNCA tirar**: o redesign trocou ele por um `HomeHero` estático e o Isaias mandou voltar no mesmo dia, "tem que manter o banner"; o `HomeHero` foi apagado; refeito na v10.315.4: palco fixo 2:3, arte casada com o slide pelo conteúdo — Kim na loja de doces = livro, trio = WEB SHARD, fliperama = jogos, banda = músicas, tablet = loja —, barrinhas estilo stories cujo fim da animação CSS (`--hero-tempo`) é o que avança o slide, segurar pausa, arrastar troca, fora da tela não gira, e a contagem de dias pro lançamento no topo) → `HomeGames` (os 2 jogos com arte própria: Gangues com lutadores de corpo inteiro na parede oficial + logo por idioma, Super Trunfo com 3 cartas em leque) → `HomeHistorias` (capa oficial `capa-illusion-tales.webp` + lista dos contos liberados + todos os capítulos da linha principal que já têm capa) → WEB SHARD (`LatestEpisodes`, só capítulo com `paginas > 0`) → músicas → apoio → redes → newsletter. **Regra: conteúdo que já existe aparece pra todo mundo, mesmo bloqueado** (Isaias, 12/10/2026: "deixar claro que já existe muito conteúdo") — capa real em preto e branco, sem link, com selo "em breve"; o liberado abre normal. Vale pra todo o portal (capítulos do livro na Home, WEB SHARD, títulos com `visivel: "previa"` como Heróis da Cidade). O que continua proibido é placeholder sem conteúdo: capa vazia, card de algo que ainda não tem arte. Removidos: `BookChaptersRow`, `StoryProgress` (carrossel de jogo em card de texto) e `CharactersRow` (elenco — Isaias: "não precisamos disso mais").
-
-- **Espanhol do projeto = NEUTRO LATINO-AMERICANO, sempre** (Isaias, 30/09/2026, depois da tradução dos 7 contos sair misturada: o 01/03 com "vos"/"che" argentino, o 06 com gíria mexicana "vocho"/"me vale madre"). Vale pra TODO texto em espanhol — contos, livro, obras, i18n, jogos. Tuteo ("tú"), nunca voseo ("vos", "sos", "tenés"); sem regionalismo marcado de um país só ("güey", "carnal", "chamaco", "che", "boludo", "vocho", "chingada", "lana" = dinheiro). Gíria e palavrão continuam — adaptação livre, nunca tradução literal (a regra de gíria do GDD §13 segue valendo) —, só que escolhendo a forma que qualquer latino-americano entende ("carajo", "hermano", "pelea", "dinero"). Inglês = americano natural. Tradução de conto: sempre ADAPTAR piada, trocadilho, medida e gíria pro idioma, nunca palavra por palavra.
-
-- **Tudo que é história mora em `src/data/historias/`** (reorganizado em 30/09/2026 — Isaias: "essa hierarquia de pastas tá bem confusa"). `lutas-de-ilusao/{pt,en,es}/capitulo-NN.md` + `lutas-de-ilusao.json` (linha principal), `contos/<id>/{pt,en,es}/NN.md` + `contos.json` (cada conto numa pasta com os 3 idiomas dentro — antes era o contrário, idioma por fora), `obras/<slug>/{pt,en,es}/` + `obras.json`. A antiga `src/data/livro/` e os `*-index.json` soltos em `src/data/` não existem mais. Os 3 leitores (`LivroCapitulo`/`ContoCapitulo`/`ObraCapitulo`), a Home, a busca e o prerender apontam pra cá — ao mover de novo, conferir cada `import.meta.glob` (falha em silêncio).
-
-
-
-- **`public/.nojekyll` é obrigatório** (04/10/2026: o Lendas abria em tela preta no ar). O GitHub Pages roda o Jekyll por padrão, e o Jekyll não serve arquivo cujo nome começa com `_`. O Vite/rolldown gera chunks assim (`_rolldown_dynamic_import_helper-*.js`): o arquivo está no branch `gh-pages`, mas o site devolve 404 e todo jogo que importa esse chunk quebra (Lendas, Kernel Games). O `.nojekyll` desliga o Jekyll. Não apagar. Tela preta só no ar e não no dev: procurar 404 de chunk no navegador antes de mexer em código.
-
-- **Área Creator (`/creators`) — módulo `src/pages/creators/`.** Tag `is_creator` + `creator_ate` (validade) no perfil (migration 052); o usuário nunca se marca sozinho (trigger `proteger_creator`), só admin pela aba **Creators** do painel (RPC `admin_definir_creator`/`admin_listar_creators`). O que o creator lê é marcado NO DADO com `"creator": true` no capítulo (`lutas-de-ilusao.json`, `obras.json`); `estaDisponivel` (config/site.js) abre esses itens pra quem tem a tag ativa, e o WEB SHARD abre tudo que tem página (`useWebshardAcesso`). Liberar capítulo novo pro creator = pôr `"creator": true` no dado, sem código. A experiência: porta com login próprio → termos (proibido republicar conteúdo completo) e interesses na 1ª visita → mesa onde a NeoGuide serve cardápio por assunto, temas ("sobre o que eu posso falar?"), artes, ficha técnica e dúvidas. Tudo dado-dirigido em `data/creatorsCardapio.js`; textos em `i18n/creators/<lang>.json`. Conta de teste: `creator@illusionfight.com`.
-- **Histórias do Autor (`/historias/autor`, porta em `/autor`)** — a vida real do Isaias em capítulos, em 1ª pessoa, crua (palavrão, gíria, sem glamour). Entra só com dado: `src/data/historias/autor.json` + `src/data/historias/autor/{pt,en,es}/NN.md`; o catálogo só lista capítulo que já tem o `.md` em pt. Capítulo exclusivo de creator = `"creator": true` + datas 2099 (a linha mostra "Exclusivo para creators e imprensa" e o hub não põe em "próximos"); abrir pro público = trocar as datas. Cada capítulo fecha ligando a história real à ficção. Capítulo com tema pesado leva `"sensivel": true` (selo na miniatura e na linha de capítulo) + aviso no resumo e em blockquote `> ⚠️` no topo do `.md` e de novo antes do trecho pesado. Texto no ritmo curto (uma ideia por linha, `---` entre momentos), sem nome de gente real.
-- **Leitor de capítulo tem que reagir ao perfil carregando** — `LivroCapitulo`/`ObraCapitulo`/`ContoCapitulo` decidem "liberado?" num efeito; o perfil chega depois do 1º render, então a dependência do efeito é o booleano `aberto` (resultado da regra de acesso), nunca só `isAdmin`. Antes, assinante ou creator que abria o capítulo direto pelo link via "não publicado".
-
-- **Música dentro do texto (livro, contos, obras)** — a letra vai num bloco de código com a linguagem `letra`: uma linha por verso no formato `KIM: verso` (também `JACK`, `NINA`, `KIM E JACK`, `TODOS`), linha começando com `>` é rubrica (o que acontece no palco, quem grita "sua vez") e linha em branco separa estrofes. Cada voz sai na cor do personagem (Kim ciano, Jack verde, Nina rosa, coro âmbar). Pra ouvir junto, um parágrafo só com o link `[Nome da música](/radio-nina/<id em musicas.json>)` vira um botão que abre o convite da Nina e toca a música na Rádio Nina (respeita o cadeado do calendário). Componentes em `components/Leitor/LeitorMusica.jsx`. A narração em volta descreve o instrumento (baqueta, riff, dedilhado) e o que os personagens sentem; a letra nunca fica dentro de parágrafo comum.
-
-## 🔴 Proibido histórico de mudanças no produto
-
-Histórico de mudanças não existe no produto, de maneira alguma (Isaias, 03/10/2026). Documentação em código e em arquivos do produto (comentários, `SITE_MAP.md`, comentários em `version.js`, CSS, dados) serve só para duas coisas: **definir que algo existe** ou **explicar de forma simples como algo funciona**. Qualquer outra coisa é proibida — "antes era X", "corrigido em", "pedido do fulano em tal data", número de versão em comentário, "redesign de", "substitui o antigo", bug que já foi resolvido. O histórico mora no `git log`. Ao encontrar histórico em qualquer arquivo do produto, retire na hora.
-
-
-- **Botão invisível também recebe toque** — `opacity: 0` não tira o elemento do caminho do dedo. O "voltar ao topo" do site ficava invisível no canto de baixo à direita e roubava o toque do botão Automático da Multidão. Todo elemento escondido por opacidade leva `visibility: hidden; pointer-events: none`.
-
-
-- **Calendário = cronograma de ciclos, e ele nasce das datas reais** — toda data de liberação é dia **15 ou 30** (28/29 em fevereiro), pra todo nível e toda obra; nada de dia 8 ou dia 1. O hiato é o MÊS inteiro (faixa no topo do mês na tela), não um dia de lançamento. a temporada anda em ciclos de 4 meses: 3 lançando + 1 de hiato (fev, jun, out na T1). Histórias: assinante recebe 1 capítulo a cada 15 dias (dias 15 e 30); só no lançamento da temporada começa com 2 (na volta do hiato é 1 normal, ele já leu o Mundo das Sombras); conta grátis e público recebem **no máximo 1 capítulo por vaga, nunca 2 de uma vez** (cada um sai na 1ª vaga livre pelo menos 15 dias depois do nível anterior), e nada de Lutas de Ilusão/WEB SHARD no mês de hiato — eles têm que receber menos que o assinante, é o que sustenta a assinatura. WEB SHARD: assinante recebe 1 por mês (dia 15 dos meses de lançamento, sem começar com 2), com a mesma defasagem de 15 e 30 dias. No mês de hiato o assinante recebe um **WEB SHARD especial** no dia 15 (especiais numerados em ordem de data: E1 fev, E2 jun, E3 out; conteúdo a definir, conta e público sem data). **Especial de terror** do LDI: história em 2 partes no fim do ano — assinante 15/11 e 15/12/2027, conta 1 mês depois, público 15 dias depois da conta (E4 e E5).. Hiato: assinante recebe Mundo das Sombras no dia 15 (no 1º hiato, caps 1 e 2 em 15 e 28/02) e um conto inteiro no dia 30 (Sonata no fim do 1º ciclo, 30/01); a conta recebe 1 capítulo do Mundo das Sombras por hiato no dia 30 (3 na T1); público nunca vê Mundo das Sombras. Depois do último hiato, enquanto conta e público terminam o livro, o assinante recebe os contos restantes de 15 em 15 dias (até 30/12/2027); o **público fica em hiato seco** — nada no mês de hiato (o capítulo que cairia ali sai no dia 15 da volta do ciclo) e Mundo das Sombras sem data pública na T1, pra ele sentir a falta e ter motivo pra criar conta/assinar. Mar de Cinzas só "em avaliação" (datas 2099). **Contos ficam abertos pra todos até 31/10/2026** (`BETA_CONTOS_PUBLICO` + `antesDoFechamento()`, `config/trial.js`) **e fecham sozinhos em 01/11**, quando o produto fecha pra preparar o lançamento de 15/11; depois disso ficam fechados (data 2099) e entram como peça do calendário, um conto inteiro de uma vez, pro assinante, onde ele ficaria sem nada (Sonata de uma Briga em 30/01/2027, o fim do 1º ciclo).  `data/season-one-schedule.js` monta o calendário a partir do `liberacao` de cada capítulo — mudou data, muda no índice editorial, nunca numa lista à parte.
-- **Lançamento sem data = `LAUNCH_DATE = null`** (`config/launch.js`, com `LAUNCH_ANO` pro texto). Enquanto não houver data, toda liberação futura dos índices editoriais, do `season-one-schedule.js` e do `radio-nina.config.json` fica 80 anos à frente (15/11/2026 → 15/11/2106), com ordem e ritmo dos ciclos intactos; o "nunca" 2099 que ficaria antes do assinante deslocado vira 2199 pra cascata assinante ≤ conta ≤ público fechar. A Home e a faixa do topo mostram "Lançamento em 2027", Assinar fica fechado e o calendário mostra só a ordem dos drops. Ao marcar a data: preencher `LAUNCH_DATE` e deslocar as datas de volta pelo mesmo número de anos (ajustando a distância até a data nova).
-- **Músicas da T1: 9, uma por mês nos meses de lançamento** — músicas próprias do universo (cantadas pela banda do Kim, do Jack, da Nina e dos próximos integrantes). Sai exclusiva na Rádio Nina pro assinante no dia 15; conta grátis 1 mês depois; público 2 meses depois; só depois vai pras plataformas. Datas em `MUSICAS_T1` (`data/season-one-schedule.js`). A Rádio Nina respeita o calendário pelo `bloqueios` de `radio-nina.config.json` (`podeOuvir` em `useRadioNina.js`): a 1ª música, a abertura "Lutas de Ilusão" nos 3 idiomas, toca pra todos até 31/10/2026, só pra assinante a partir de 01/11, pra conta em 15/12 e pro público em 15/01/2027; a 2ª, "O Dia Depois do Julgamento", do mesmo jeito com conta em 15/01 e público em 15/02/2027. Música nova da T1 que já existir no servidor entra ali com as datas dela. Nos hiatos sai o **videoclipe** de uma das músicas mais ouvidas pelos assinantes (dia 15, link exclusivo de assinante, depois público no YouTube — `CLIPES_T1`). As músicas são canônicas: citadas e tocadas na história (a aba Músicas do calendário diz isso). Música travada mostra **cadeado** (só depois de `fecha_em`, nunca antes): página /musicas, seção da Home e app da Rádio Nina, com a data em que libera e o convite pra assinar (`travaDe`/`travadas` do `useRadio()`).
-- **Jogos da T1: só Gangues, Lendas e Super Trunfo no catálogo** — os outros (Jack Dream Beer, Tactics, Tama, Duelo, Pesadelo, MiniGames, Kernel) saem do catálogo, do SEO/sitemap e dos links do site, e a rota é embrulhada em `<SoAdmin>` (App.jsx): quem não é admin volta pra `/games`. Jogo novo entra de volta tirando o `<SoAdmin>`, pondo na vitrine e no `FIXAS` do SEO. Ordem de lançamento no `GAMES_ROADMAP`, por quadrimestre: 1º (15/11/2026) Super Trunfo, Gangues, Lendas; 2º (15/03/2027) Tama, Jack Dream Beer, LDI Arena (hexagonal, ainda não isométrico); 3º (15/07/2027) Duelo, RPG 32 bits, LDI Isométrico. Kernel Games ficam fora até o sócio mandar o calendário deles.
-
-## 🔴 Prompt e roteiro de quadrinho: sem script
-
-Construir, corrigir e revisar prompt e roteiro é trabalho de leitura e escrita à mão, página por página, feito pelo agente principal. Nunca usar script para montar, preencher, corrigir ou revisar esse texto. O revisor do Codex confere o prompt pronto e não substitui a leitura.
-
-## 🔴 Produção de quadrinho: `docs/WEBSHARD/MANDAMENTOS_WEBSHARD.md` PRIMEIRO, toda vez
-
-**OBRIGATÓRIO antes de gerar qualquer imagem de quadrinho: ler e reler `docs/WEBSHARD/MANDAMENTOS_WEBSHARD.md`. São os mandamentos do WEB SHARD e vencem qualquer outro guia.**
-
-Qualquer trabalho em quadrinho (WEB SHARD da linha principal e dos contos, Mundo das Sombras, Mar de Cinzas, Heróis da Cidade, especiais) começa lendo `docs/WEBSHARD/MANDAMENTOS_WEBSHARD.md`. São as regras mais críticas do projeto, e elas vencem qualquer outro guia. Ao instruir um agente para produzir quadrinho, mande ele ler esse arquivo antes de tudo.
-
-Ordem de leitura (só dois documentos):
-1. `MANDAMENTOS_WEBSHARD.md` (inclui ferramentas, fila e fichas);
-2. o guia do produto (`LDI_GUIA_DE_PRODUCAO.md`, `MDS_GUIA_DE_PRODUCAO.md`, `HDC_GUIA_DE_PRODUCAO.md`, `Especiais/`).
-
-Onde vai o aprendizado novo:
-- erro de produção, ferramenta ou truque de imagem, em `MANDAMENTOS_WEBSHARD.md`;
-- regra de um produto só, no guia dele.
-
-Cada regra fica num lugar só: os outros arquivos apontam pra ela.
-
-## Trabalho braçal vai pros modelos de fora (economia de token)
-
-A decisão, a edição de código, a revisão e tudo que vai pro ar continuam com o agente principal. O trabalho braçal (varrer e resumir código, ler log grande, extrair lista de chaves/arquivos, transcrever balão de página, rascunhar tradução) vai pra uma API de modelo externo, e o agente principal confere o resultado antes de usar.
-
-Ordem de uso pra texto: **1º NVIDIA, 2º Google, 3º DeepSeek** (a DeepSeek é crédito pago, fica por último). Chaves em `.env.local` (fora do git): `NVIDIA_NIM_API_KEY`, `GEMINI_API_KEY_GAMEDEV`/`_LDI`/`_EMAIL2`, `DEEPSEEK_API_KEY`. Clientes e testes prontos em `Lutas de Ilusão/LAB-NVIDIA/` (`nim.py`, `gemini.py`, `chaves.py`; avaliação em `RESULTADOS.md`).
-
-- **NVIDIA** (`https://integrate.api.nvidia.com/v1`, formato OpenAI): `moonshotai/kimi-k3` pra transcrever balão, rascunhar tradução e ler código com cuidado; `openai/gpt-oss-20b` pra extração rápida de código. Da lista pública, a maioria dá 404; os que respondem estão em `LAB-NVIDIA/02_todos.json`.
-- **Google** (`generativelanguage.googleapis.com`): `gemini-3-flash-preview` — o mais rápido e certeiro em código, tradução boa. Três contas, uma chave cada: estourou uma, passa pra próxima.
-- **DeepSeek** (`https://api.deepseek.com`): `deepseek-flash`. Pensa antes de responder: `max_tokens` alto, senão volta vazio. Fraca em gíria.
-
-Tradução de qualquer modelo é rascunho: o agente principal revisa gíria, peso de palavrão e quem fala (todos já erraram isso no teste).
-
-**Página traduzida (WEB SHARD): SEMPRE o Gemini (Nano Banana 2) primeiro; o Codex só entra quando o Gemini falhar ou errar a mesma página duas vezes** (Isaias, 08/10/2026). Transcrever os balões do PT antes de adaptar é trabalho braçal (NVIDIA → Google), mas a adaptação de gíria, palavrão e regionalismo é sempre do agente principal. `gemini-3.1-flash-image` pela chave `GEMINI_API_KEY_PANORAMA` (a única das contas Google com cota de imagem; nas outras a cota grátis de imagem pela API é zero), pedindo `imageConfig.imageSize: "2K"` e redimensionando pro tamanho exato do PT. Mesmo prompt de LOCALIZAÇÃO do Codex. Script: `LAB-NVIDIA/traduz_gemini.py <cap> <EN|ES> <pasta dos prompts> NN…` → salva `<L>/NN_gemini.png`; conferir e renomear pra `NN.png` igual ao fluxo do Codex. Nos testes: arte idêntica, texto certo até em página com 6 balões e palavrão. Quando trava ou erra, o Codex (`codex exec -m gpt-5.6-terra`) é o reserva. Não servem: FLUX Kontext da NVIDIA (só imagens de exemplo) e os modelos grátis do Pollinations (`POLLINATIONS_API_KEY`) — o MAI Image 2.6 acertou página leve, mas o filtro de conteúdo barra briga e palavrão.
-
-## Regra Anti-Over-Engineering
-
-Antes de criar **mais de 2 arquivos novos** para resolver qualquer problema, o agente deve apresentar a proposta e aguardar aprovação explícita.
-
-## Regra de Tamanho de Arquivo
-
-Todo arquivo tocado com **mais de 500 linhas** deve ser avaliado para extração antes de adicionar mais código. Propor a extração, não executar sem aprovação.
-
-> Limite subiu de 300 para **500 linhas** (Isaias, 26/09/2026): "300 linhas vai que nem água em CSS". Vale para JS, JSX e CSS.
-
-**`ganguesEncontros.js` não é mais exceção** (27/09/2026, v3.67.2): chegou a 525 linhas com a Feira e foi dividido — as tabelas dos chefes (com todo o histórico de calibração) foram pra `data/ganguesChefes.js` e o bando do Clube da Luta pro módulo `clube/`. Hoje tem ~395 linhas. Lição: "exceção documentada" vale pro tamanho da época; cresceu, reavalia.
-
-## Segurança é hábito, não fase
-
-Nenhum commit pode passar com:
-- String hardcoded visível ao usuário
-- CSS inline (`style={{}}` para propriedades visuais)
-- Chave i18n faltando em **PT/EN/ES**
-- Insert direto em tabela Supabase fora do listener correto
-
-## Este documento é trabalho em progresso
-
-AGENTS.md **deve crescer** a cada problema novo resolvido no projeto. A cada task concluída com uma decisão relevante de arquitetura, o agente **deve propor adição** ao AGENTS.md.
-
-## Architecture notes
-
-- **Lobby multiplayer compartilhado é a entrada oficial dos jogos** — a rota `/games/multiplayer/lobby` e `useSharedLobbyMachine` cuidam apenas de acionar a fila oficial do jogo, observar a sala devolvida e encaminhar os usuários confirmados. Cada game aponta seu menu para essa rota com `game` e `mode`, fornece um adaptador próprio e mantém sua máquina de partida independente. Presence não é fonte de verdade para matchmaking. No Top Trumps, `entrar_fila_publica` é a autoridade para criar/conciliar a sala; o cliente nunca procura e reutiliza uma sala anterior antes da RPC. A rota legada `/games/toptrumps/lobby` existe somente como redirect de compatibilidade.
-- **Lobby multiplayer: encontro não navega imediatamente** — `MATCHED` inicia uma preparação visual de 5 segundos controlada por `useSharedLobbyMachine`. A UI informa que o rival foi encontrado e que os jogadores estão sendo sincronizados; o adaptador do jogo só recebe `onMatch(salaId)` quando a contagem chega a zero. IDs de sala, chaves de fila e linguagem de diagnóstico ficam apenas nos logs, nunca na interface final.
-- **Top Trumps MP: state machine é a autoridade única do turno** — mudanças de fase, início/fim da apresentação do resultado, confirmações dos jogadores e liberação da próxima rodada devem passar exclusivamente por `useMultiplayerTurnMachine`. Eventos do Supabase, presença, animações e timers apenas despacham eventos; é proibido alterar a fase diretamente ou manter um segundo cronômetro de resultado fora da máquina. Os dois jogadores devem assinar o mesmo tópico de presença por sala (`presenca-partida-${salaId}`); incluir `userId` no nome separa os clientes e impede confirmações mútuas.
-- **Top Trumps MP: barreira curta antes da escolha** — ao entrar em `jogando` ou mudar `turno_atual`, a interação permanece bloqueada por 2 segundos para conciliar turno, carta e autoridade entre os clientes. O cronômetro de escolha de 30 segundos começa somente depois dessa liberação. Não remover a barreira sem substituir sua garantia de consistência.
-- **Top Trumps MP: URLs de salas encerradas são efêmeras** — a tela final registra em `sessionStorage` um prazo local de 30 segundos por `salaId`. Durante esse prazo, reload na mesma aba preserva o relatório; sem prazo ativo ou depois de expirar, qualquer acesso a uma sala `encerrada` redireciona imediatamente para `/games/toptrumps`. O botão final e o retorno automático também removem o prazo e voltam ao início do Top Trumps, nunca ao catálogo `/games`.
-- **Top Trumps MP: PPT tem prazo obrigatório** — cada cliente dispõe de 30 segundos para escolher pedra, papel ou tesoura. No zero, o próprio cliente envia uma opção aleatória por `escolherPPT`; o guard síncrono `pptEscolhiRef` impede envio manual e automático duplicado.
-
-- **Top Trumps: artes oficiais centralizadas** — toda arte de personagem deve usar o nome `card-NN.png` em `src/assets/images/cards/characters/`, com `NN` correspondente ao `id` existente nos catálogos `supertrunfo-pt.json`, `supertrunfo-en.json` e `supertrunfo-es.json`. Componentes devem resolver a imagem exclusivamente por `src/lib/topTrumpsCardImages.js`; é proibido recriar mapas manuais de imports por card. Ao adicionar uma arte, validar que os IDs dos três catálogos coincidem, que o resolvedor encontra todas as imagens e que nenhuma cai em `card-fallback.png`.
-- **Game pages** (`/games/ldi`, `/games/jackcandy`, `/games/toptrumps`, etc.) have their own data/, store/, components/ subdirectories with independent Zustand stores. They do not share state.
-- **i18n** uses `LanguageContext` (persisted as `ldi-locale` in localStorage) with JSON files in `src/i18n/`. The `t("key.path")` function resolves translations.
-- **ReaderContext** wraps the app — when `readerMode` is true, Navbar and TrialBanner are hidden (used by WebtoonEpisodio and LivroCapitulo).
-- **z-index layers** are defined and must not collide: SearchModal (2000), AchievementToast (1500), Navbar (1000), TrialBanner (998), CookieBanner (200), LDINotification (150), ScrollToTop (100), MusicSection dropdown (50).
-- **Book chapters** are `.md` files in `src/data/historias/lutas-de-ilusao/{lang}/` loaded via `import.meta.glob`. Publication control is in `src/data/historias/lutas-de-ilusao.json` (`publicado: true/false`).
-- **Webtoon pages** live in `public/webtoon/` (not `src/assets/`) because they need direct URL access.
-- **All other assets** go in `src/assets/` and are imported (Vite processes and hashes them).
-- **Supabase migrations** are in `supabase/migrations/`. Files 001-003 exist only on the remote database; the repo has `004_jack_v3.sql` and `005_pesadelo_particular.sql`. All tables use RLS with `auth.uid() = user_id`.
-- **Fichas system** — virtual currency managed by `FichasContext`. Games gate access via `useFichaGate` hook and `ModalSemFichas` component.
-
-## graphify
-
-This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
-
-When the user types `/graphify`, use the installed graphify skill or instructions before doing anything else.
-
-Rules:
-- For codebase questions, first run `graphify query "<question>"` when graphify-out/graph.json exists. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts. These return a scoped subgraph, usually much smaller than GRAPH_REPORT.md or raw grep output.
-- Dirty graphify-out/ files are expected after hooks or incremental updates; dirty graph files are not a reason to skip graphify. Only skip graphify if the task is about stale or incorrect graph output, or the user explicitly says not to use it.
-- If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
-- Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
-- After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
-
-- **"Recomendados pra você" da Home = algoritmo por USO do portal inteiro (v10.327.0)** (Isaias, 01/10/2026: "estilo Netflix... baseado no que o usuário mais costuma acessar... as primeiras quase certas, depois as genéricas"). `lib/recomendacao/afinidade.js` conta visitas + tempo de tela por item (`itemDaRota`: gangues, trunfo, webshard, radio, `historia:<slug>`), com meia-vida de 14 dias; o `AfinidadeTracker` (App) registra. Com conta, placar + histórico de leitura vão pra `perfil_afinidade` (migration 047, RLS só o dono) e são mesclados ao logar em outro aparelho. A pontuação mora em `recomendadosPraVoce` (`lib/historias/recomendacoes.js`, regras no comentário): favorito > porque leu X > categoria > novidade > popular; o cartão mostra o motivo que mais pesou. Sem uso, a fileira vira "Comece por aqui". Item novo do portal (jogo, área) = rota em `itemDaRota` + entrada em `EXTRAS_PORTAL`/`CAPA_EXTRA` + `POPULAR`.
-- **Idioma inicial = o do APARELHO (v10.328.0)** (Isaias, 01/10/2026). `idiomaDoNavegador()` (`context/LanguageProvider.jsx`) percorre `navigator.languages`: pt → português, es → espanhol, qualquer outra língua → inglês (o padrão continua inglês). A conta ainda manda (`perfil.locale`), e os scripts do `index.html` (vinheta, trava de orientação) usam a mesma regra. O HTML estático de SEO continua em inglês, que é a língua em que o Google rastreia.
-- **SEO: o capítulo vai pro HTML estático** — `trechoLivre()` (`scripts/prerender-routes.js`) põe no HTML o capítulo inteiro, igual ao que o visitante lê no site, e só de capítulo já liberado, com o convite de conta no fim. Capítulo de conto e de obra é schema `Chapter` (`isPartOf` com o livro certo), o hub do conto é `Book` e lista todos os capítulos liberados, a Home tem `Organization` com as 4 redes (`sameAs`), e o WEB SHARD manda a 1ª página como `og:image` + `<img alt>`.
-- **Leitura sem trava de conta** — visitante lê qualquer capítulo liberado ao público até o fim (livro, contos, obras, WEB SHARD). No fim, quem não tem conta vê o `ConviteConta` (conta grátis = capítulos novos antes da versão pública + aviso por e-mail). Enquanto o leitor está aberto (`readerMode`) nada aparece por cima do texto: sem aviso de cookies, bolinha/convite da Rádio Nina, toast de conquista ou botão de voltar ao topo (`App.jsx`); a música continua tocando.
-- **SEO em 3 idiomas por ENDEREÇO (v10.329.0)** (Isaias, 01/10/2026). O site tem três versões para o Google: inglês na raiz, português em `/pt/...` e espanhol em `/es/...`. Cada página aponta para si mesma (`canonical`) e para as outras duas (`hreflang`, com `x-default` em inglês), e o sitemap traz as três com `xhtml:link`. Os textos das páginas fixas, de jogo, da Home e os rótulos ficam em `scripts/seo-textos.js`, escritos para o que as pessoas digitam na busca ("webtoon brasileiro", "ler grátis", "jogo de navegador grátis"). Os textos das histórias vêm dos dados (`titulo`/`titulo_<l>`, `resumo_<l>`). No app, `src/lib/idiomaUrl.js` lê o prefixo e o usa como `basename` do roteador. Assim todo `<Link>`/`navigate` sai com o prefixo certo sem mexer em rota nenhuma. O idioma do endereço vale mais que a conta e o aparelho. Trocar o idioma no menu numa versão `/pt`/`/es` leva ao endereço da outra língua, e a escolha vale pela aba (`sessionStorage`). Página nova: entra em `FIXAS` nos 3 idiomas. Nunca pôr `<link rel="canonical">` no Helmet de uma página: ele apontaria para a versão em inglês e anularia a versão traduzida.
-- **O REPOSITÓRIO É PÚBLICO (github.com/lutasdeilusao-cpu/illusionfight-site) — dado sensível nunca vai pro git** (01/10/2026: a lista de contatos de imprensa do PR, `docs/Marketing/`, estava versionada e visível pra qualquer um; Isaias: "vamos dar de graça isso aí não"). `docs/Marketing/` e `docs/Business/` (financeiro, investidores, marketing map) estão no `.gitignore` e saíram do índice (os arquivos ficam só na máquina). Antes de versionar qualquer arquivo novo de contato, e-mail, financeiro, contrato ou dado pessoal: ele vai pro `.gitignore`. Os commits antigos ainda guardam essas listas no histórico — só some de vez reescrevendo o histórico ou deixando o repositório privado.
-- **Primeira análise do painel (02/10/2026, 3 dias de dados) virou 3 ajustes (v10.331.0).**
-  - **Os hubs perdiam quem chegava pelo Google.** Quem entrava por `/historias/` (13 de 29 visitas reais) via só a arte de capa, que ocupava a tela inteira do celular, e saía. O botão "ler agora" ficava abaixo da dobra, embaixo do aviso de cookies. Agora o `TituloHero` aceita `compacto` (arte 16:10 e os botões logo abaixo do nome) e `href` (tocar na arte já abre a leitura). É usado em `/historias` e `/webtoon`. **Regra: em toda vitrine, a ação principal precisa aparecer na 1ª tela de um celular de 390×844 com o aviso de cookies aberto.**
-  - **Não existia recuperação de senha.** Agora o `Login.jsx` tem três modos (entrar, pedir o link, definir a senha nova). O link de recuperação volta para `/login`, a URL já liberada no Auth, e o `#type=recovery`/`PASSWORD_RECOVERY` abre o modo de senha nova. Quando o login dá erro, o link aparece dentro da própria mensagem.
-  - **Painel:** o renderizador do Google se passa por "Nexus 5X Build/MMB29P" sem a palavra "bot". Ele é barrado no navegador (`APARELHO_DE_ROBO`) e no banco (migration 049). O tempo de leitura (`chapter_time`/`webtoon_time`) leva `page_path` da página onde a leitura começou, porque chegava depois da troca de rota e era gravado na página seguinte.
-
-- **SEO: capítulo que o visitante não lê fica fora do Google** — no prerender (`scripts/prerender-routes.js`), capítulo da linha principal, de obra e do Autor só é indexável (e só entra no sitemap) quando `liberacao.publico` já passou; conto segue `contoAberto` (a mesma regra do site: na beta, aberto até `FECHAMENTO_PRE_LANCAMENTO`). Fechado = página existe (prévia do link), com `noindex` e sem texto. Página só com título e resumo o Google recusa ("rastreada/detectada, não indexada") e isso pesa no site inteiro. O deploy seguinte a uma data de liberação já coloca o capítulo de volta, com a metade do texto. Endereços antigos `/livro/<cap>` e `/livro/contos/<conto>/<cap>` têm redirect gerado dos próprios dados; redirect sempre com a barra no fim (sem salto duplo no GitHub Pages).
-
+# AGENTS.md: Lutas de Ilusão (illusionfight.com)
+
+Este arquivo é a **porta de entrada** pra qualquer IA (Claude, Gemini, Codex, Qwen). Ele é curto de propósito: leia aqui as regras que valem sempre e abra **só** o arquivo dedicado do assunto da tarefa. Não leia todos.
+
+## Comece por aqui
+
+1. `git fetch && git status && git branch -a`: sempre na `main` (detalhes em DEPLOY).
+2. Leia [docs/agentes/ESTADO.md](docs/agentes/ESTADO.md): o que está no ar, em andamento e na fila.
+3. Abra o arquivo dedicado do assunto (tabela abaixo).
+4. Ao terminar: atualize o ESTADO.md (substitua, não acumule). Regra nova aprendida com o Isaias vai pro arquivo dedicado do assunto.
+
+## Mapa do conhecimento
+
+| Vai mexer em… | Leia |
+|---|---|
+| Quem faz o quê entre as IAs, como delegar | [docs/agentes/IAS.md](docs/agentes/IAS.md) |
+| Qualquer mudança que vai pro ar (versão, build, commit, deploy) | [docs/agentes/DEPLOY.md](docs/agentes/DEPLOY.md) |
+| Código em geral: stack, arquitetura, hurdles técnicos, limites | [docs/agentes/CODIGO.md](docs/agentes/CODIGO.md) |
+| Páginas do site, leitor, rádio, admin, notificações | [docs/agentes/SITE_PRODUTO.md](docs/agentes/SITE_PRODUTO.md) |
+| Interface de qualquer jogo (mobile, dark, arte, tutorial, telas) | [docs/agentes/UI_JOGOS.md](docs/agentes/UI_JOGOS.md) |
+| LDI Gangues | [docs/agentes/JOGO_GANGUES.md](docs/agentes/JOGO_GANGUES.md) |
+| LDI Lendas | [docs/agentes/JOGO_LENDAS.md](docs/agentes/JOGO_LENDAS.md) |
+| Jack Dream Beer | [docs/agentes/JOGO_JACK.md](docs/agentes/JOGO_JACK.md) |
+| LDI Tama | [docs/agentes/JOGO_TAMA.md](docs/agentes/JOGO_TAMA.md) |
+| LDI Controller (celular como controle) | [docs/agentes/CONTROLLER.md](docs/agentes/CONTROLLER.md) |
+| Outros jogos (Tatics, Arena, Duelo, Top Trumps, minigames) | [docs/agentes/JOGOS_OUTROS.md](docs/agentes/JOGOS_OUTROS.md) |
+| Quadrinhos / WEB SHARD / WEBTOON | [docs/agentes/WEBSHARD.md](docs/agentes/WEBSHARD.md) |
+| Shorts, dublagem, vozes, agenda | [docs/agentes/SHORTS_E_VOZ.md](docs/agentes/SHORTS_E_VOZ.md) |
+| Gerar imagem (ChatGPT via Chrome), Blender/3D | [docs/agentes/IMAGEM_E_CHROME.md](docs/agentes/IMAGEM_E_CHROME.md) |
+| SEO, IndexNow, redes sociais | [docs/agentes/MARKETING_SEO.md](docs/agentes/MARKETING_SEO.md) |
+| Rotas, versões de cada página, inventário de componentes | [SITE_MAP.md](SITE_MAP.md) |
+
+## Regras que valem sempre
+
+- **Sempre na `main`, nunca branch.** Duas linhas publicando no mesmo site já derrubaram a Feira do ar (29/09/2026).
+- **Toda mudança sobe versão**: `SITE_VERSION` (patch) em `src/config/version.js` + a do jogo tocado + `SITE_MAP.md`. Fluxo completo em DEPLOY.
+- **Commit seletivo**: `git add` só dos arquivos da tarefa, nunca `git add -A` (no Linux a pasta do Windows mostra centenas de falsos "modificados").
+- **Commit leva a autoria da IA** no fim: `Feito-por: codex | gemini-neon | qwen-local | claude-sonnet | claude-opus`.
+- **Hierarquia das IAs**: Opus orquestra e revisa; Gemini 4 Neon e Codex são de confiança; Sonnet, Haiku e Qwen local fazem o braçal. Ver IAS.
+- **Nada de texto fixo na tela**: toda string passa pelo i18n em **PT, EN e ES**.
+- **Sem `style={{}}`** pra propriedade visual: CSS em arquivo.
+- **Nunca** sobrescrever array inteiro (adicione itens), nem apagar `console.log` de diagnóstico sem pedido.
+- **Arquivo proibido**: `e2e/routes.spec.js`.
+- **Mais de 500 linhas** no arquivo tocado: proponha extração antes de crescer.
+- **Mais de 2 arquivos novos** pra resolver algo: apresente a proposta e espere aprovação.
+- **Supabase**: `maybeSingle()`, nunca `single()`; insert só no listener correto.
+- **Verificar antes de afirmar**: confira estado (arquivo, processo, log) e no ar antes de dizer "pronto". Ajuste visual só é pronto com print de 360 a 1366 px.
+- **Sem versões de arquivo**: refazer é sobrescrever no mesmo lugar; apagar teste e reprovado.
+- **Render, ffmpeg e Gradle em baixa prioridade** (`nice -n 19 ionice -c3`): já travaram o PC.
+- **Fale português** com o Isaias.
+
+## Este arquivo
+
+Fica curto. Conhecimento novo vai pro arquivo dedicado; aqui só entra regra que vale pra **toda** tarefa ou um link novo no mapa. Assunto novo sem arquivo? Crie `docs/agentes/<ASSUNTO>.md` no mesmo formato (título, "Quando ler", "Atualizado") e linke na tabela.

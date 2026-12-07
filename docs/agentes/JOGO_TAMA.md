@@ -1,0 +1,30 @@
+# LDI Tama (Tamagoshi LDI)
+
+> Quando ler: antes de mexer em `src/pages/games/Tamagoshi/**` ou no QA de caos do Tama.
+> Atualizado: 2026-12-07
+
+## Onde fica
+- Rota: `/games/tamagoshi` (`Tamagoshi.jsx`). Só admin (fora do catálogo da T1); entra no 2º quadrimestre (15/03/2027), junto com Jack e LDI Arena.
+- Código: `src/pages/games/Tamagoshi/` (`screens/` incl. `Titulo2`, `Selecao2`, `Partida`, `Santuario2`, `Alimentar`, `Banhar`, `Brincadeira`, `Passear`, `Gacha`, `Loja`, `Luto`; `components/` incl. `AtividadeInterativa`, `MercadoModal`, `MinigamesModal`, `OpcoesModal`, `QaHudModal`, `TamaSprite6x`, `useTamaInput`; `data/` criaturas, evoluções, `tama2Catalog`, `tama2Economy`, falas pt/en/es; `store/useTama2Store.js`; `arte/` cenários e minis; `engine/tamaNotifications.js`).
+- Versão: `TAMA_VERSION` em [`src/config/version.js`](../../src/config/version.js) (4.4.1 em 07/12/2026).
+- Arte-fonte dos 10 pets (Alion, Draken, Indye, Kaiser, Kronik, Kroum, Lenna, Ninka, PopyStar, Yawaru): `../../../JOGOS/Tamagochi/`.
+
+## Estado atual (v4.x = "Tama 2.0")
+- 10 pets com 6 reações; 3 cenários (Dia/Tarde/Noite); até 3 pets simultâneos; tela inicial (Continuar/Novo Jogo/Opções/Sair) com arte de título; visual HUD "cozy game"; Mercado, 5 minigames, bonificações e notificações; PT/EN/ES dedicado.
+- Sprites sheets animados 4x4 RGBA (16 frames/pet: Idle, Comendo, Brincando, Banho), fundo 100% transparente, validados por pet.
+- Atividades interativas reais: arrastar comida até a boca, esfregar esponja no banho, rebater bolinha 5x (mouse/touch/teclado/gamepad).
+- HUD de QA e Modo Acelerado existem para teste; Esc/Gamepad B fecha Opções.
+
+## Regras de design / decisões
+- Entrada em 4 dispositivos sempre: mouse, touch, teclado, gamepad (`useTamaInput`); toda atividade nova nasce com os quatro.
+- Camada de plataforma em 2 eixos (mobile/desktop); full-screen no desktop não pode esmagar o palco, e 3 pets precisam caber no celular.
+- Sprites sempre RGBA com alpha 0 real (não magenta + recorte; ver [UI_JOGOS](UI_JOGOS.md)); arte pela automação do ChatGPT, nunca pelo Codex.
+- Tutorial na 1ª vez de cada mecânica nova, com Pular ([UI_JOGOS](UI_JOGOS.md)).
+- Sem save local de jogo; progresso só na conta (regra geral do AGENTS.md).
+
+## QA / bot
+- `scripts/qa-tama-caos.mjs` (Playwright; `TAMA_QA_URL`, default o site de produção; gamepad virtual `__MOCK_PAD__`; falha em `pageerror`, `console.error` e assets 4xx de `tama-`/`cenario-`/`titulo-tama`), em viewports mobile e desktop.
+- Problema achado se corrige no jogo; "pronto" só com prints em vários tamanhos.
+
+## Docs relacionados
+- [UI_JOGOS](UI_JOGOS.md) · [BALANCEAMENTO](../Games/BALANCEAMENTO_DE_JOGOS.md) · [SITE_MAP](../../SITE_MAP.md)
