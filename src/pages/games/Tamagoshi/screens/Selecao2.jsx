@@ -101,6 +101,14 @@ export default function Selecao2() {
         })}
       </div>
 
+      {pets.length > 0 && (
+        <div className="t2-sel-bottom-cta">
+          <button className="t2-btn-primary" style={{ width: '100%', maxWidth: 360, padding: '14px 20px', fontSize: '1rem' }} onClick={() => setScreen('santuario')}>
+            ▶ Ir pro Santuário ({pets.length}/3)
+          </button>
+        </div>
+      )}
+
       <footer className="t2-input-hint">
         <span>🖱️ Clique/Toque</span>
         <span>⌨️ Setas/WASD + Enter</span>

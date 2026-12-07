@@ -113,14 +113,13 @@ export const useTama2Store = create(
           if (s.pets.length >= 3) return s
           if (s.pets.some((p) => p.criaturaId === criaturaId)) {
             const idx = s.pets.findIndex((p) => p.criaturaId === criaturaId)
-            return { activeIndex: idx, screen: 'santuario' }
+            return { activeIndex: idx }
           }
           const novo = criarPet(criaturaId)
           const pets = [...s.pets, novo]
           return {
             pets,
             activeIndex: pets.length - 1,
-            screen: 'santuario',
           }
         }),
 

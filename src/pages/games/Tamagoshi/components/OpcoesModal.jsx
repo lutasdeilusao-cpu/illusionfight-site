@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { REACOES_GRID } from '../data/tama2Catalog'
 import { useTama2Store } from '../store/useTama2Store'
@@ -38,6 +38,43 @@ export default function OpcoesModal() {
     setScreen,
     resetarMissoes,
   } = useTama2Store()
+
+  // Permite fechar o modal de Opções com Esc (Teclado) ou B / Start (Gamepad)
+  useEffect(() => {
+    if (!qaOpen) return
+    const onKey = (e) => {
+      if (e.key === 'Escape' || e.key.toLowerCase() === 'h') {
+        e.preventDefault()
+        setQaOpen(false)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+
+    let rafId = 0
+    let prevB = true
+    let prevStart = true
+    const poll = () => {
+      const pads = navigator.getGamepads ? navigator.getGamepads() : []
+      const pad = Array.from(pads || []).find(Boolean)
+      if (pad) {
+        const bDown = Boolean(pad.buttons?.[1]?.pressed)
+        const sDown = Boolean(pad.buttons?.[9]?.pressed)
+        if ((bDown && !prevB) || (sDown && !prevStart)) {
+          setQaOpen(false)
+          return
+        }
+        prevB = bDown
+        prevStart = sDown
+      }
+      rafId = requestAnimationFrame(poll)
+    }
+    rafId = requestAnimationFrame(poll)
+
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      cancelAnimationFrame(rafId)
+    }
+  }, [qaOpen, setQaOpen])
 
   if (!qaOpen) return null
 
