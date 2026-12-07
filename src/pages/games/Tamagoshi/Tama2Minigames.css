@@ -1,0 +1,349 @@
+/* ══════════════════════════════════════════════════════════════
+   Tama2Minigames.css — Visual Cozy Integrado para os 5 Minigames
+   ══════════════════════════════════════════════════════════════ */
+
+.t2-mini-stage-cozy {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  border-radius: 18px;
+  border: 2px solid rgba(251, 191, 36, 0.45);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+}
+
+.t2-mini-stage-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(2px) saturate(1.1);
+  transform: scale(1.04);
+}
+
+.t2-mini-stage-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.84));
+}
+
+.t2-mini-stage-inner {
+  position: relative;
+  z-index: 2;
+  padding: 12px 10px 14px;
+}
+
+.t2-mini-stage-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 6px 12px;
+  margin-bottom: 10px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.68);
+  border: 1px solid rgba(253, 224, 71, 0.32);
+}
+
+.t2-mini-cheer-pet {
+  flex-shrink: 0;
+}
+
+.t2-mini-stage-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.t2-mini-stage-meta strong {
+  font-size: 0.94rem;
+  color: #FEF3C7;
+}
+
+.t2-mini-stage-meta span {
+  font-size: 0.74rem;
+  color: #86EFAC;
+  font-weight: 700;
+}
+
+/* ── Base Cozy dos Puzzles ───────────────────────────────── */
+.t2-puz {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.t2-puz-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(254, 243, 199, 0.16);
+  border: 1px solid rgba(253, 224, 71, 0.45);
+  color: #FEF3C7;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.t2-puz-desc {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #E2E8F0;
+  text-align: center;
+  max-width: 310px;
+}
+
+.t2-puz-status {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  color: #FDE68A;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.t2-puz-status.is-ready {
+  background: rgba(16, 185, 129, 0.28);
+  border-color: rgba(52, 211, 153, 0.75);
+  color: #A7F3D0;
+}
+
+/* ── 1. Ritmo dos Cristais (Simon Says Cozy) ─────────────── */
+.t2-simon-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  width: 100%;
+  max-width: 264px;
+  padding: 12px;
+  border-radius: 22px;
+  background: rgba(20, 83, 45, 0.48);
+  border: 2px solid rgba(134, 239, 172, 0.42);
+  box-shadow: inset 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.t2-crystal-pad {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 24px;
+  border: 3px solid color-mix(in srgb, var(--gem-color) 85%, #fff);
+  background: radial-gradient(
+    circle at 32% 28%,
+    color-mix(in srgb, var(--gem-color) 55%, #fff),
+    color-mix(in srgb, var(--gem-color) 42%, #0F172A) 72%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.12s ease, box-shadow 0.14s ease, filter 0.14s ease;
+  box-shadow: 0 6px 0 rgba(15, 23, 42, 0.6), inset 0 -6px 10px rgba(0, 0, 0, 0.25);
+}
+
+.t2-crystal-shine {
+  position: absolute;
+  top: 10%;
+  left: 16%;
+  width: 44%;
+  height: 22%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.42);
+  transform: rotate(-18deg);
+  pointer-events: none;
+}
+
+.t2-crystal-icon {
+  font-size: 2.1rem;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+}
+
+.t2-crystal-pad.is-lit {
+  transform: scale(1.06);
+  filter: brightness(1.38);
+  background: radial-gradient(circle at 35% 30%, #ffffff, var(--gem-color) 65%);
+  box-shadow: 0 0 26px var(--gem-color), 0 0 44px color-mix(in srgb, var(--gem-color) 70%, #fff);
+}
+
+.t2-crystal-pad.is-err {
+  background: #EF4444;
+  border-color: #FECACA;
+  box-shadow: 0 0 22px #EF4444;
+}
+
+/* ── 2. Quebra-Cabeca da Patinha (Sliding Tiles com Arte) ── */
+.t2-sliding-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.t2-sliding-preview {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid #FDE68A;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+.t2-sliding-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.t2-sliding-frame {
+  width: 100%;
+  max-width: 288px;
+  padding: 8px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #92400E, #78350F);
+  border: 2px solid #FBBF24;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.t2-sliding-grid {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.t2-sliding-tile {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  border: 2px solid rgba(254, 243, 199, 0.65);
+  background-color: #FEF3C7;
+  background-repeat: no-repeat;
+  cursor: pointer;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.t2-sliding-tile.is-correct {
+  border-color: #4ADE80;
+}
+
+.t2-sliding-tile.is-blank {
+  background: rgba(15, 23, 42, 0.45);
+  border: 2px dashed rgba(253, 224, 71, 0.3);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.4);
+  cursor: default;
+}
+
+.t2-sliding-num {
+  position: absolute;
+  top: 4px;
+  left: 5px;
+  padding: 1px 5px;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.72);
+  color: #FEF3C7;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+/* ── 3 & 5. Labirinto do Jardim & Esconde-Esconde Cozy ───── */
+.t2-maze-hud {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.65);
+}
+
+.t2-maze-alert {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #FDE68A;
+  text-align: center;
+}
+
+.t2-maze-alert.is-hot {
+  color: #FDA4AF;
+}
+
+.t2-maze-board {
+  border-radius: 14px;
+  border: 3px solid #4ADE80;
+  background: linear-gradient(135deg, rgba(22, 101, 52, 0.82), rgba(20, 83, 45, 0.88));
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.t2-stealth-board {
+  border-radius: 14px;
+  border: 3px solid #FBBF24;
+  background: rgba(30, 27, 75, 0.78);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.t2-puz-stealth .puzzle-stealth-cell {
+  background: rgba(30, 41, 59, 0.62);
+  border-color: rgba(148, 163, 184, 0.22);
+}
+
+.t2-puz-stealth .puzzle-stealth-cell--vision {
+  background: rgba(251, 191, 36, 0.34);
+  box-shadow: inset 0 0 10px rgba(253, 224, 71, 0.45);
+}
+
+.t2-puz-stealth .puzzle-stealth-cell--camera {
+  background: rgba(245, 158, 11, 0.35);
+}
+
+.t2-puz-stealth .puzzle-stealth-cell--player {
+  background: rgba(56, 189, 248, 0.35);
+}
+
+.t2-puz-stealth .puzzle-stealth-cell--goal {
+  background: rgba(52, 211, 153, 0.35);
+}
+
+/* ── 4. Sintonia Magica (Decoder Cozy) ───────────────────── */
+.t2-puz-decoder .puzzle-decoder-topo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.t2-puz-decoder .puzzle-decoder-onda {
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(253, 224, 71, 0.35);
+}
+
+.t2-puz-decoder .puzzle-decoder-canal {
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.72);
+  border-color: rgba(251, 191, 36, 0.35);
+}
+
+/* ── D-Pad Cozy Arredondado ──────────────────────────────── */
+.t2-cozy-dpad {
+  margin-top: 8px;
+}
+
+.t2-cozy-dpad .puzzle-dpad-btn {
+  border-radius: 14px;
+  background: linear-gradient(180deg, #F59E0B, #B45309);
+  border: 2px solid #FDE68A;
+  color: #FFFBEB;
+  font-weight: 800;
+  box-shadow: 0 4px 0 #78350F;
+}
