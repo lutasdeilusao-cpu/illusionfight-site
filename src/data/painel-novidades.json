@@ -1,440 +1,902 @@
 [
  {
-  "data": "2026-12-02",
-  "area": "Gangues",
-  "texto": "botão de ação da luta com nome pro leitor de tela e dica do foco da Multidão própria pra teclado (pt/en/es)",
-  "versao": "10.484.2"
- },
- {
-  "data": "2026-12-02",
-  "area": "Gangues",
-  "texto": "faixa 'criar conta' fora da navegação do teclado/controle",
-  "versao": "10.484.1"
- },
- {
-  "data": "2026-12-02",
-  "area": null,
-  "texto": "Ver como Admin/Usuário no menu e na navbar (só conta admin); lista de admins num lugar só",
-  "versao": "10.484.0"
- },
- {
-  "data": "2026-12-02",
-  "area": "Home celular",
-  "texto": "redes sociais no destaque, entre os botões e as barrinhas, com o bloco de texto mais alto (LDI-38)",
-  "versao": "10.483.1"
- },
- {
-  "data": "2026-12-02",
-  "area": "Gangues",
-  "texto": "QA exploratório (boneco não anda atrás de modal, tecla presa, atalhos por trás de Opções, idioma sem remontar, Enter na rua sem foco de hover, A atrás do Mete o pé, Esc na pergunta da Multidão, Tab não sai do jogo, analógico preso) + Clube medido pela tropa com teto no chefe + bot usa o Clube pra quitar dívida",
-  "versao": "10.483.1"
- },
- {
-  "data": "2026-12-02",
-  "area": "Admin",
-  "texto": "abre em Números, Projeto com o que entrou/o que falta, Tarefas simples (texto + prints, a fazer/progresso/teste/feito); inicial do celular estilo streaming",
-  "versao": "10.483.0"
- },
- {
-  "data": "2026-12-02",
-  "area": "Gangues",
-  "texto": "dica do Nego Véio — seta alcança o Pular diálogo e WASD não anda com o boneco por trás",
-  "versao": "10.482.2"
- },
- {
-  "data": "2026-12-02",
-  "area": "Gangues",
-  "texto": "dica de tecla legível — selo com o nome da tecla (ENTER, ESC, TAB, F, B) no teclado",
-  "versao": "10.482.1"
- },
- {
-  "data": "2026-12-02",
-  "area": "Gangues",
-  "texto": "mapa de Marélia novo (arte de tela inteira com os 7 bairros), boneco não trava mais no 'Próximo' (convidado/troca de idioma), atalho do menu só no item selecionado e maior",
-  "versao": "10.482.0"
- },
- {
-  "data": "2026-12-02",
-  "area": "Gangues",
-  "texto": "mapa de Marélia na proporção certa, com o céu da cidade cobrindo a tela inteira atrás",
-  "versao": "10.481.9"
- },
- {
-  "data": "2026-12-02",
-  "area": "Gangues",
-  "texto": "mapa de Marélia sobe e ocupa o espaço logo abaixo do título",
-  "versao": "10.481.8"
- },
- {
-  "data": "2026-12-02",
-  "area": "Gangues",
-  "texto": "todas as telas com o conteúdo no centro, Opções refeita no kit e só no título, mouse e teclado com uma seleção só, Voltar nunca sai do jogo (vai pro título)",
-  "versao": "10.481.7"
- },
- {
-  "data": "2026-12-02",
-  "area": "Gangues",
-  "texto": "no teclado/controle uma marca só — o selecionado acende com a arte nova e o ícone do Enter; sai o contorno ciano antigo e o principal/hover acesos",
-  "versao": "10.481.6"
- },
- {
-  "data": "2026-12-02",
-  "area": "Gangues",
-  "texto": "tela de título em todo carregamento + convidado não grava tutorial/dica/guia (recomeça com o Nego Véio explicando, igual o progresso)",
-  "versao": "10.481.5"
- },
- {
-  "data": "2026-12-02",
-  "area": "Gangues",
-  "texto": "caixas de diálogo e painéis no centro da tela + bot não farma Rinha pra pagar dívida",
-  "versao": "10.481.4"
- },
- {
-  "data": "2026-12-02",
-  "area": "Gangues",
-  "texto": "QA de teclado rodada 2 (loja, descanso, ferreiro, papo, diálogo de abertura, voltar de tela, rolagem da ficha) + dica do Nego Véio de convidado não travava mais o jogo + texto da fuga",
-  "versao": "10.481.3"
- },
- {
-  "data": "2026-12-02",
-  "area": "Gangues",
-  "texto": "navegação por teclado revisada (seletor nasce no botão certo em toda tela, setas pelas bordas, Enter aperta o selecionado da camada da frente, Esc volta um nível e devolve o seletor, aviso de conta no kit)",
-  "versao": "10.481.2"
- },
- {
-  "data": "2026-12-02",
-  "area": "Gangues",
-  "texto": "tudo confirma no Enter com o ícone do Enter (ou A/✕ no controle) no botão que ele aperta + dica do Nego Véio recebe o Enter antes da tela de trás + bot reconhece o lobby novo",
-  "versao": "10.481.1"
- },
- {
-  "data": "2026-12-02",
-  "area": "Gangues",
-  "texto": "nada antigo no jogo — luta (KO e fala final num cartão só, menu de ação, dado, roster, sair), fim da luta (relatório, nível, troféu, drops), encontro em 1 tela só antes da luta, lojas/descanso/banca/ferreiro/agiota/bolsa/ficha/minijogos no kit",
-  "versao": "10.481.0"
- },
- {
-  "data": "2026-12-02",
-  "area": "Gangues",
-  "texto": "geral nas telas (saves, fundação, recrutar, lobby, modos, mapa, território, torre, coleção, progressão, clube) no kit novo + analógico só onde o dedo toca + luta sem conversa (só o resultado, carinhas na pista) + direto pro relatório + dica do Nego Véio por cima do golpe e pausa a luta + balança da Feira dá válvula",
-  "versao": "10.480.0"
- },
- {
-  "data": "2026-12-02",
-  "area": "Shorts",
-  "texto": "guia de produção atualizado",
+  "data": "2026-12-07",
+  "area": "docs/agentes",
+  "texto": "alinhamento do APK do Tama com o Gemini Neon (estado, pendências da Play Console, mobile/ fora do git de propósito)",
   "versao": null
  },
  {
-  "data": "2026-12-02",
-  "area": "Gangues",
-  "texto": "redesenho de UI/UX (título, menu-bolinha, analógico flutuante, botão de ação contextual, controles detectados sozinhos, ícones de tecla Kenney, teclas padrão de mercado, guia de objetivo, dicas do Nego Véio, palco da luta, relatório enxuto, kit de arte) + correções da Feira + site-r2 lê .env.local com espaço",
-  "versao": "10.479.0"
- },
- {
-  "data": "2026-11-28",
-  "area": "WEB SHARD",
-  "texto": "personagem ligado à ficha pelo nome do arquivo (nunca Ref N), cor do balão por extenso, novos planos de câmera (médio, close de frente/lado, nuca) e testa_prompt atualizado",
+  "data": "2026-12-07",
+  "area": "Memória unificada das IAs",
+  "texto": "AGENTS.md vira índice curto + docs/agentes/ por assunto, hierarquia Opus/Neon/Codex/braçal, subagentes gemini-neon/codex/qwen-local",
   "versao": null
  },
  {
-  "data": "2026-11-28",
-  "area": "Gangues",
-  "texto": "movimento suave do boneco, E pega o alvo mais perto (porta do túnel x Rasteira), setas do teclado nos minijogos (labirinto/infiltração/quebra-cabeça), policy de update dos tutoriais e bot de QA/gravação",
-  "versao": "10.478.26"
+  "data": "2026-12-07",
+  "area": "LDI Tama 4.4.1",
+  "texto": "visual cozy integrado nos 5 minigames + arte picnic fatiada + PT/EN/ES",
+  "versao": "10.487.100"
  },
  {
-  "data": "2026-11-28",
-  "area": "Webtoon",
-  "texto": "pagina de glitch no meio dos caps 04 e 05 + cap 06 p37 com rabinhos dos baloes corrigidos (PT/EN/ES)",
-  "versao": "10.478.25"
+  "data": "2026-12-07",
+  "area": "LDI Tama 4.4.0",
+  "texto": "camada platform 2 eixos, i18n PT/EN/ES dedicado, Mercado, 5 Minigames, Bonificacoes e Notificacoes",
+  "versao": "10.487.99"
  },
  {
-  "data": "2026-11-25",
-  "area": "Deploy só na mão",
-  "texto": "apaga scripts/deploy-gh-pages.cjs e scripts/deploy.py, tira deploy/predeploy do package.json e reescreve o workflow (AGENTS, Bíblia, agente LDI, SITE_MAP) com o passo a passo manual em git e a conferência no ar antes de dar como pronto",
-  "versao": "10.478.22"
+  "data": "2026-12-07",
+  "area": "LDI Tama 4.3.1",
+  "texto": "Yawaru 4x4 animado regerado com fundo 100% transparente RGBA (10/10 validados)",
+  "versao": "10.487.98"
  },
  {
-  "data": "2026-11-25",
-  "area": "Faixa Open Beta",
-  "texto": "remove .trial-banner do bloco de overlays fixos (left/right deslocava a faixa)",
-  "versao": "10.478.21"
+  "data": "2026-12-07",
+  "area": "LDI Tama 4.3.0",
+  "texto": "10 sprite sheets animados 4x4 RGBA transparentes (16 frames/pet: Idle, Comendo, Brincando, Banho) com animação frame-a-frame",
+  "versao": "10.487.97"
  },
  {
-  "data": "2026-11-13",
-  "area": "WEB SHARD 09 pág. 24",
-  "texto": "bandeiras inventadas no lugar das reais",
-  "versao": "10.478.20"
+  "data": "2026-12-07",
+  "area": "LDI Tama 4.2.0",
+  "texto": "atividades interativas reais (arrastar comida até a boca, esfregar esponja no banho e rebater bolinha 5x) com Mouse/Touch/Teclado/Gamepad",
+  "versao": "10.487.96"
  },
  {
-  "data": "2026-11-13",
-  "area": "WEB SHARD 09 pág. 10",
-  "texto": "data 2XXX no lugar de 2022; 08 em PT revisado",
-  "versao": "10.478.19"
+  "data": "2026-12-07",
+  "area": "LDI Tama 4.1.2",
+  "texto": "fix full-screen Desktop (fim do esmagamento do palco) e encaixe de 3 pets no Mobile validados via QA Caos",
+  "versao": "10.487.95"
  },
  {
-  "data": "2026-11-13",
-  "area": "WEB SHARD 07",
-  "texto": "idiomas en/es ligados",
-  "versao": "10.478.18"
+  "data": "2026-12-07",
+  "area": "Jack Dream Beer 0.14.11",
+  "texto": "encaixe pixel-perfect da HUD Art-Déco 1951 (retrato, HP, XP e clip-path validados em print real)",
+  "versao": "10.487.94"
  },
  {
-  "data": "2026-11-13",
+  "data": "2026-12-07",
+  "area": "LDI Tama 4.1.1",
+  "texto": "QA Chaos Bot (Mouse/Touch/Teclado/Gamepad), fix fechar Opções com Esc/Gamepad B e multi-seleção fluida",
+  "versao": "10.487.93"
+ },
+ {
+  "data": "2026-12-07",
+  "area": "LDI Tama 4.1.0",
+  "texto": "Tela Inicial de jogo (Continuar/Novo Jogo/Opções/Sair), arte título ChatGPT Pro e visual HUD Cozy Game",
+  "versao": "10.487.92"
+ },
+ {
+  "data": "2026-12-07",
+  "area": "LDI Tama 4.0.0 (2.0)",
+  "texto": "10 pets com 6 reações, 3 cenários Dia/Tarde/Noite, até 3 pets simultâneos, HUD QA/Modo Acelerado e Mouse/Touch/Teclado/Gamepad",
+  "versao": "10.487.91"
+ },
+ {
+  "data": "2026-12-07",
   "area": null,
-  "texto": "WEB SHARD 07 em inglês e espanhol (59 páginas cada, capas por idioma)",
-  "versao": "10.478.17"
+  "texto": "Jack Dream Beer 0.14.10 (VFX RGBA transparente sem fundo preto + arte HUD 1951 no mobile)",
+  "versao": "10.487.90"
  },
  {
-  "data": "2026-11-12",
-  "area": "WEB SHARD 07",
-  "texto": "páginas revisadas pelo Isaias, nova página 02 (59 páginas)",
-  "versao": "10.478.16"
- },
- {
-  "data": "2026-11-12",
+  "data": "2026-12-07",
   "area": null,
-  "texto": "WEB SHARD 06 em inglês e espanhol (59 páginas cada, capas por idioma) e título no padrão de Ilusão",
-  "versao": "10.478.15"
+  "texto": "Jack Dream Beer 0.14.9 (HUD Art-Déco 1951, retratos reativos 6x Jack/Kim/Nina, 6 VFX 8-bit)",
+  "versao": "10.487.89"
  },
  {
-  "data": "2026-11-12",
+  "data": "2026-12-07",
   "area": null,
-  "texto": "Registro do R2 com as páginas do WEB SHARD 05 em inglês e espanhol",
-  "versao": "10.478.14"
+  "texto": "LDI Lendas 3.57.6 (30 spritesheets KO + 1.faro.5a-1) + Jack 0.14.8 (balões HQ, reações cômicas, desktop)",
+  "versao": "10.487.88"
  },
  {
-  "data": "2026-11-12",
+  "data": "2026-12-07",
   "area": null,
-  "texto": "WEB SHARD 05 em inglês e espanhol (65 páginas cada, capas por idioma)",
-  "versao": "10.478.14"
+  "texto": "LDI Lendas 3.57.5 (100% das 5 Veias ilustradas: Estática + Cão) + Jack 0.14.7 (XP inicial, palco Beat 'em Up, comédia)",
+  "versao": "10.487.87"
  },
  {
-  "data": "2026-11-11",
-  "area": "Contos",
-  "texto": "Inocentes em inglês e espanhol (131 páginas cada, capas por idioma)",
-  "versao": "10.478.13"
+  "data": "2026-12-07",
+  "area": null,
+  "texto": "LDI Lendas 3.57.4 (123 painéis Faro/Lona/Cao, investigação Faro, intro KOF/KO) + SEO/IndexNow/anti-robô",
+  "versao": "10.487.86"
  },
  {
-  "data": "2026-11-10",
-  "area": "Contos",
-  "texto": "Sonata de uma Briga em inglês e espanhol (85 páginas cada, capas por idioma)",
-  "versao": "10.478.12"
+  "data": "2026-12-06",
+  "area": null,
+  "texto": "Jack 0.14.6 (tela preta e caminhada) + LDI Lendas 3.57.3 (45 painéis Fio Solto, Fim e Bolso)",
+  "versao": "10.487.85"
  },
  {
-  "data": "2026-11-10",
-  "area": "Deploy mais leve",
-  "texto": "presskit, preview privado e músicas de luta do LDI servidos pelo R2 (356→215 MB)",
-  "versao": "10.478.11"
+  "data": "2026-12-06",
+  "area": null,
+  "texto": "Reintegra sete painéis do Faro com a ficha da Delegada",
+  "versao": "10.487.84"
  },
  {
-  "data": "2026-11-10",
-  "area": "LDI Gangues teclado",
-  "texto": "setas ↑↓ seguem a ordem do menu nos painéis (Atacar→Talento→Item→Automático)",
-  "versao": "10.478.10"
+  "data": "2026-12-06",
+  "area": null,
+  "texto": "Trava a câmera nas bordas e conserva os ferimentos do bando",
+  "versao": "10.487.83"
  },
  {
-  "data": "2026-11-10",
-  "area": "LDI Gangues teclado",
-  "texto": "luta navegável (👊 abre no Enter e é o ponto de partida, provocações navegáveis, seletor volta pro 👊)",
-  "versao": "10.478.9"
+  "data": "2026-12-06",
+  "area": null,
+  "texto": "Mostra o dano só no quadro de impacto",
+  "versao": "10.487.82"
  },
  {
-  "data": "2026-11-10",
-  "area": "LDI Gangues teclado",
-  "texto": "seletor sempre visível (classe própria), começa na opção e não no X, dicas da rua pro teclado",
-  "versao": "10.478.8"
+  "data": "2026-12-06",
+  "area": null,
+  "texto": "Desacelera travessias e espera a chegada antes do ataque",
+  "versao": "10.487.81"
  },
  {
-  "data": "2026-11-10",
-  "area": "LDI Gangues teclado",
-  "texto": "some o bloco de controles da rua, briga auto no HUD, menu do topo navegável (M/Esc)",
-  "versao": "10.478.7"
+  "data": "2026-12-06",
+  "area": "Jack Dream Beer",
+  "texto": "encena aproximação e travessia entre setores",
+  "versao": "10.487.80"
  },
  {
-  "data": "2026-11-10",
-  "area": "LDI Gangues",
-  "texto": "modo teclado (pergunta mouse/teclado no PC, navegação por setas com seletor, some analógico/interagir)",
-  "versao": "10.478.6"
+  "data": "2026-12-06",
+  "area": "Jack Dream Beer",
+  "texto": "recupera save após recarga e revisa achados do bot",
+  "versao": "10.487.79"
  },
  {
-  "data": "2026-11-09",
-  "area": "Webtoon",
-  "texto": "capa própria do cap 12 (10.478.5)",
+  "data": "2026-12-06",
+  "area": "Jack 0.14.0",
+  "texto": "automático mostra a batalha real, layout desktop, save no F5 com keepalive",
   "versao": null
  },
  {
-  "data": "2026-11-09",
-  "area": "Webtoon",
-  "texto": "miniaturas dos caps 10-13 e capa com largura fixa no desktop (10.478.4)",
+  "data": "2026-12-06",
+  "area": "LDI Lendas",
+  "texto": "registro das teclas que não acertaram no cartão do fim (admin); robôs de luta com desvio humano, tela de PC, CPU lenta e jogo só pelo olho",
   "versao": null
  },
  {
-  "data": "2026-11-09",
-  "area": "Home desktop",
-  "texto": "hero desce abaixo do menu fixo",
-  "versao": "10.478.3"
+  "data": "2026-12-05",
+  "area": "Site",
+  "texto": "remove páginas de redirecionamento que apontavam para si mesmas (F5 em laço no Jack, Tatics, MiniGames, Pesadelo)",
+  "versao": "10.487.77"
  },
  {
-  "data": "2026-11-09",
-  "area": "Gangues",
-  "texto": "mapa de Marelia refeito no ChatGPT, cada bairro com a cara dele + v10.478.2/",
-  "versao": "3.121.2"
+  "data": "2026-12-05",
+  "area": "Jack Dream Beer",
+  "texto": "retrato do aviso de ausência ocupa a moldura inteira",
+  "versao": "10.487.76"
  },
  {
-  "data": "2026-11-09",
-  "area": "Gangues",
-  "texto": "jogo e telas por cima presos na coluna de 480px no desktop + v10.478.1/",
-  "versao": "3.121.1"
+  "data": "2026-12-05",
+  "area": "Jack Dream Beer",
+  "texto": "arte dos 6 tipos de cerveja e dos 3 prédios",
+  "versao": "10.487.75"
  },
  {
-  "data": "2026-11-09",
-  "area": "Gangues",
-  "texto": "arte oficial nos icones (itens, equipamento, talentos, trofeus, status, pinos, cartas) e cara dos 55 NPCs + v10.478.0/",
-  "versao": "3.121.0"
+  "data": "2026-12-05",
+  "area": "Jack Dream Beer",
+  "texto": "mundo para na luta, Jack anda até o inimigo chegar, sem deslizar",
+  "versao": "10.487.74"
  },
  {
-  "data": "2026-11-09",
-  "area": "Gangues",
-  "texto": "chao da rua com a cara de cada bairro (pedra portuguesa no Alto, terracos no Morro, concreto na Vila e na Laje) + v10.477.1/",
-  "versao": "3.120.1"
+  "data": "2026-12-05",
+  "area": "Jack Dream Beer",
+  "texto": "save não regride ao sair e voltar (fila de gravação única), bando desalinhado no palco",
+  "versao": "10.487.73"
  },
  {
-  "data": "2026-11-08",
-  "area": "Gangues",
-  "texto": "rua dos 7 bairros refeita no ChatGPT (chao novo + 217 telhados no lugar exato do mapa) + v10.477.0/",
-  "versao": "3.120.0"
+  "data": "2026-12-05",
+  "area": "Jack Dream Beer",
+  "texto": "avisos bloqueados explicados, jogo apagado em conflito de save; bot de caos com jogador novo, multitoque, saída da luta, cura e cervejas",
+  "versao": "10.487.72"
  },
  {
-  "data": "2026-11-08",
-  "area": "Jogos",
-  "texto": "overlay de dado preso na coluna de 480px no desktop",
-  "versao": "10.476.2"
+  "data": "2026-12-05",
+  "area": "Jack Dream Beer",
+  "texto": "chão preso ao cenário, inimigos entram andando, faixas em diagonal estilo beat'em up",
+  "versao": "10.487.71"
  },
  {
-  "data": "2026-11-08",
-  "area": "Gangues",
-  "texto": "Mercadao salas 1 e 2 com arte nova e colisao/brigas medidas na arte + v10.476.1/",
-  "versao": "3.119.1"
+  "data": "2026-12-05",
+  "area": "LDI Lendas",
+  "texto": "cômodos novos (banheiro do cubo 47, chuveiros, arquivo do cartório) e salas altas com rolagem vertical (arquivo, poço do abrigo, pilhas do depósito)",
+  "versao": null
  },
  {
-  "data": "2026-11-08",
-  "area": "Gangues",
-  "texto": "os 73 comodos dos 7 bairros refeitos no ChatGPT com mais detalhe + v10.476.0/",
-  "versao": "3.119.0"
+  "data": "2026-12-05",
+  "area": "Jack Dream Beer",
+  "texto": "escada de cervejas (pilsen, puro malte, escura, trigo, barril, cerveja do sonho), diálogo de ausência modal, doca sem quebra",
+  "versao": "10.487.70"
  },
  {
-  "data": "2026-11-08",
-  "area": "Painel",
-  "texto": "localhost e admin fora da contagem de visitas",
-  "versao": "10.475.2"
+  "data": "2026-12-05",
+  "area": "LDI Lendas",
+  "texto": "tira painéis com Delegada fora da ficha (voltam refeitos); fichas em Personagens/Games/Lendas/Personagens",
+  "versao": null
  },
  {
-  "data": "2026-11-08",
-  "area": "Gangues",
-  "texto": "animacao de ataque e dano dos 25 personagens que faltavam, sons genericos pra quem nao tem voz",
-  "versao": "10.475.0"
+  "data": "2026-12-05",
+  "area": "LDI Lendas",
+  "texto": "painéis de graphic novel do Faro (lote 1, 17 painéis)",
+  "versao": null
  },
  {
-  "data": "2026-11-08",
-  "area": "Gangues",
-  "texto": "cabeca e corpo dos 18 personagens que faltavam (ids 13-30), pixel art no ChatGPT",
-  "versao": "10.474.0"
+  "data": "2026-12-05",
+  "area": "LDI Lendas",
+  "texto": "pista aberta fica por cima da seta de porta",
+  "versao": null
  },
  {
-  "data": "2026-11-08",
+  "data": "2026-12-05",
+  "area": "LDI Lendas",
+  "texto": "esconderijos em todas as investigações (gaveta, armário, cofre, lençol, almofada, caixote, contêiner, rack); pistas ficam dentro",
+  "versao": null
+ },
+ {
+  "data": "2026-12-05",
+  "area": "Jack Dream Beer",
+  "texto": "cura individual (café, caldo, ressaca) no lugar do gole + bot de caos com oráculo de luta, celular lento e idioma",
+  "versao": "10.487.69"
+ },
+ {
+  "data": "2026-12-05",
+  "area": "LDI Lendas",
+  "texto": "dica pergunta de novo após 5 min, desligar por cômodo na 3ª; panorama com sala alta (rolagem vertical)",
+  "versao": null
+ },
+ {
+  "data": "2026-12-05",
+  "area": "LDI Lendas",
+  "texto": "dica na investigação após 3 min travado",
+  "versao": null
+ },
+ {
+  "data": "2026-12-05",
+  "area": "Jack Dream Beer",
+  "texto": "luta beat'em up, um inimigo por membro com vida e golpes individuais",
+  "versao": null
+ },
+ {
+  "data": "2026-12-05",
   "area": "Lendas",
-  "texto": "as 161 artes do Lendas refeitas no ChatGPT com fichas novas do elenco",
-  "versao": "10.473.0"
+  "texto": "rivais únicos por Veia (25 novos), dificuldade pelo degrau, NULL_ENTITY em 3 fases",
+  "versao": null
  },
  {
-  "data": "2026-11-07",
-  "area": "Imagens",
-  "texto": "Super Trunfo da Home com arte nova, Radio Nina no estudio em /musicas, personagens refeitos no ChatGPT, capa propria do Autor, tudo em card vertical",
-  "versao": "10.472.0"
+  "data": "2026-12-05",
+  "area": "Jack Dream Beer",
+  "texto": "retrato acompanha a moldura em qualquer tela, ação embaixo do texto no balão, luta para de andar ao encostar no rival, Becos/Carvão pedem nível 3",
+  "versao": "10.487.67"
  },
  {
-  "data": "2026-11-07",
-  "area": "Recomendados",
-  "texto": "Radio Nina e Super Trunfo com arte vertical de card",
-  "versao": "10.471.1"
+  "data": "2026-12-05",
+  "area": "Jack Dream Beer",
+  "texto": "correções do bot de caos (doca inteira, saldo compacto, foco visível, motivo do travado, spam idempotente, save volta após queda), retrato preenchendo a moldura, acelerada escolhida por save (admin) + bot de caos",
+  "versao": "10.487.66"
  },
  {
-  "data": "2026-11-07",
-  "area": "Imagens",
-  "texto": "banners da inicial, Radio Nina, 59 capas de musica em card, artes do Lendas, Super Trunfo e proximos jogos (ChatGPT)",
-  "versao": "10.471.0"
+  "data": "2026-12-05",
+  "area": "Jack Dream Beer",
+  "texto": "3 slots de jogo com apagar save (confirmação no cartão)",
+  "versao": "10.487.65"
  },
  {
-  "data": "2026-11-07",
+  "data": "2026-12-05",
+  "area": "Lendas",
+  "texto": "perdeu o desafio, não avança (tentar de novo ou voltar à escolha); fim dos deslizes",
+  "versao": null
+ },
+ {
+  "data": "2026-12-05",
+  "area": "Lendas",
+  "texto": "dificuldade em 4 níveis (muito fácil / fácil / médio / difícil); saves antigos mantêm o ajuste",
+  "versao": null
+ },
+ {
+  "data": "2026-12-05",
+  "area": "Lendas",
+  "texto": "aura de poder mais alta (labareda esticada), aviso do ringue na frente",
+  "versao": null
+ },
+ {
+  "data": "2026-12-05",
+  "area": "Lendas",
+  "texto": "aura de poder cheia estilo super-saiyajin atrás do lutador, brilho colado no corpo/retrato, nota com energia colada pulsando em cores",
+  "versao": null
+ },
+ {
+  "data": "2026-12-05",
+  "area": "Jack Dream Beer",
+  "texto": "jogo de upagem (XP e nível por personagem, itens exclusivos por nível, muros por nível), álbum com 92 inimigos oficiais, 21 missões, save no servidor",
+  "versao": "10.487.64"
+ },
+ {
+  "data": "2026-12-05",
+  "area": "Lendas",
+  "texto": "\"Como jogar\" na 1ª vez de cada jogo e mecânica do duelo (pular / pular todas), pt/en/es",
+  "versao": null
+ },
+ {
+  "data": "2026-12-05",
+  "area": "Lendas",
+  "texto": "tutorial (1ª luta) também em melhor de 3; explicação nota a nota só no round 1",
+  "versao": null
+ },
+ {
+  "data": "2026-12-05",
+  "area": "Lendas",
+  "texto": "dificuldade da campanha (fácil/médio/difícil, escolhida antes da 1ª luta, grana maior no difícil) + aura de poder nos lutadores, retratos e notas",
+  "versao": null
+ },
+ {
+  "data": "2026-12-05",
+  "area": "Lendas",
+  "texto": "tecla a mais fora de acorde dá daninho e não trava mais a tecla",
+  "versao": null
+ },
+ {
+  "data": "2026-12-05",
+  "area": "Lendas",
+  "texto": "corrige teclas mortas no round 2 (música não ligava depois do FIGHT!, trava do poder presa), dano por tolerância de erros, rajada/afobado mais leves, acorde por chegada + robô jogador",
+  "versao": null
+ },
+ {
+  "data": "2026-12-05",
+  "area": "Lendas",
+  "texto": "rota /games/ldi/luta/admin (só admin) com todas as lutas liberadas",
+  "versao": null
+ },
+ {
+  "data": "2026-12-05",
+  "area": "Jack Dream Beer",
+  "texto": "campanha Marelia 1951 vira o jogo oficial em /games/jackcandy; JackCandy antigo descartado",
+  "versao": "10.487.61"
+ },
+ {
+  "data": "2026-12-05",
+  "area": "painel de novidades",
+  "texto": "as 3 entradas de 02/12 (v10.484.0–10.484.2) que ficaram de fora",
+  "versao": null
+ },
+ {
+  "data": "2026-12-05",
+  "area": "sitemap",
+  "texto": "datas de lastmod atualizadas pelo build",
+  "versao": null
+ },
+ {
+  "data": "2026-12-05",
   "area": null,
-  "texto": "planos do /assinar lado a lado no desktop, perfil desce abaixo da navbar no desktop, roda do carrossel sem erro de listener passivo",
-  "versao": "10.470.3"
+  "texto": "Tira o graphify-out do git (gerado localmente, fica só no .gitignore)",
+  "versao": null
  },
  {
-  "data": "2026-11-07",
-  "area": "Home",
-  "texto": "Escolha seu destino + setas laterais no carrossel",
-  "versao": "10.470.1"
+  "data": "2026-12-05",
+  "area": "Jack Dream Beer 0.10.0",
+  "texto": "campanha Marelia 1951 com bando de 3, 28 lutas e farm de idle RPG",
+  "versao": "10.487.60"
  },
  {
-  "data": "2026-11-07",
-  "area": "Home",
-  "texto": "inicial do celular vira Escolha seu caminho (Quadrinhos, Jogos, Historias, Musicas) + WEB SHARD vira Quadrinhos/Comics/Comics no menu",
-  "versao": "10.470.0"
+  "data": "2026-12-05",
+  "area": "Lendas",
+  "texto": "notas com espaçamento mínimo por luta (mais folga no celular, rajada inclusive) e artes de FIGHT/VITÓRIA/DERROTA/VS/logo sem corte nas bordas",
+  "versao": "10.487.59"
  },
  {
-  "data": "2026-11-07",
+  "data": "2026-12-05",
+  "area": "Lendas",
+  "texto": "Duelo em rounds de verdade (música recomeça, sequência própria e fixa por round), todo erro custa vida, punição de teclas juntas, acordes, apresentação VS e FIGHT!, relatório por round com 1-3 estrelas e recorde, lista de batalhas, logo oficial LDI LENDAS / LDI LEYENDAS / IF LEGENDS, alinhamento do HUD",
+  "versao": "10.487.58"
+ },
+ {
+  "data": "2026-12-05",
+  "area": "Jack Dream Beer",
+  "texto": "5 rotas de farm, níveis 1–5, espólio, melhorias +1 a +5, luta automática simulada, VFX e SFX de batalha e fim do deslize",
+  "versao": "10.487.57"
+ },
+ {
+  "data": "2026-12-05",
   "area": null,
-  "texto": "desliga tradutor automatico do navegador (lingua misturada) + botao Sair no fim do perfil",
-  "versao": "10.469.3"
+  "texto": "Mantém o status da expedição fora do canhoto do bilhete",
+  "versao": "10.487.56"
  },
  {
-  "data": "2026-11-05",
-  "area": "WEB SHARD cap. 13",
-  "texto": "paginas 63-79 refeitas, 65 removida (81 pags)",
-  "versao": "10.469.2"
- },
- {
-  "data": "2026-11-05",
+  "data": "2026-12-05",
   "area": null,
-  "texto": "Mandamentos 24-27 (refs numeradas, correcao, texto entre aspas) + template alinhado + calendario/lancamento",
-  "versao": "10.469.1"
+  "texto": "Centraliza o retrato do Jack no aviso de ausência",
+  "versao": "10.487.55"
  },
  {
-  "data": "2026-11-03",
-  "area": null,
-  "texto": "WEB SHARD cap. 13 (81 paginas, so admin) para revisao",
-  "versao": "10.468.28"
+  "data": "2026-12-05",
+  "area": "Lendas",
+  "texto": "Duelo redesenhado (HJKL, rounds melhor de 3, poder no Espaço com U/I, barra de energia de arte, falas, penalidade de martelar) + robô de precisão + esconderijos no vestiário",
+  "versao": null
  },
  {
-  "data": "2026-11-02",
-  "area": null,
-  "texto": "Plano de camera por pagina no mandamento 8, template e teste",
-  "versao": "10.468.27"
+  "data": "2026-12-04",
+  "area": "Gangues",
+  "texto": "painel do QR do controle confinado à coluna (auditoria de CSS)",
+  "versao": null
  },
  {
-  "data": "2026-11-02",
-  "area": null,
-  "texto": "Teste de prompt do WEB SHARD contra mandamentos e template",
-  "versao": "10.468.26"
+  "data": "2026-12-04",
+  "area": "Cria o LDI Controller",
+  "texto": "celular vira controle do Gangues e do Lendas por QR Code",
+  "versao": null
  },
  {
-  "data": "2026-11-02",
-  "area": null,
-  "texto": "Template de prompt de pagina do WEB SHARD",
-  "versao": "10.468.25"
+  "data": "2026-12-04",
+  "area": "Gangues",
+  "texto": "Laje rebalanceada (QA ~105 min), cutscene final + motor de cutscene em camadas e Intro",
+  "versao": "10.487.55"
  },
  {
-  "data": "2026-11-02",
+  "data": "2026-12-04",
   "area": null,
-  "texto": "Regras criticas renomeadas para MANDAMENTOS_WEBSHARD",
-  "versao": "10.468.24"
+  "texto": "Redesenha o Jack Dream Beer em noir anos 50: cidade com luz por lugar, clima, cena viva, itens, maleta e modo de trabalho",
+  "versao": "10.487.54"
  },
  {
-  "data": "2026-11-02",
+  "data": "2026-12-04",
   "area": null,
-  "texto": "Mandamentos do WEB SHARD nas regras criticas",
-  "versao": "10.468.23"
+  "texto": "Transforma os comerciantes do Jack em cenas de balcão",
+  "versao": "10.487.53"
+ },
+ {
+  "data": "2026-12-04",
+  "area": null,
+  "texto": "Mantém o palco e os indicadores dentro da tela do celular",
+  "versao": null
+ },
+ {
+  "data": "2026-12-04",
+  "area": null,
+  "texto": "Cria percursos e inimigos animados para as expedições do Jack",
+  "versao": "10.487.52"
+ },
+ {
+  "data": "2026-12-04",
+  "area": null,
+  "texto": "Faz Jack percorrer e lutar sozinho nas expedições",
+  "versao": "10.487.51"
+ },
+ {
+  "data": "2026-12-04",
+  "area": null,
+  "texto": "Adiciona batalhas e inventário visual ao Jack",
+  "versao": "10.487.50"
+ },
+ {
+  "data": "2026-12-04",
+  "area": "Lendas 3.56.1",
+  "texto": "duelo — apertar antes da nota chegar não conta erro",
+  "versao": "10.487.49"
+ },
+ {
+  "data": "2026-12-04",
+  "area": "Lendas 3.56.0",
+  "texto": "teclas do duelo lado a lado (pista de 92px, centradas); dificuldade sobe dentro de cada Veia (campo nivel: 1ª luta 2, depois 4 e 6)",
+  "versao": "10.487.48"
+ },
+ {
+  "data": "2026-12-04",
+  "area": "Lendas 3.55.0",
+  "texto": "deslizes — todo desafio tem consequência, aviso a cada derrota (tentar de novo / seguir assim), 3 deslizes fecham o final bom; só 3 obrigatórios",
+  "versao": "10.487.47"
+ },
+ {
+  "data": "2026-12-04",
+  "area": "Lendas 3.54.0",
+  "texto": "desafio sem ramo de derrota é obrigatório; perder o Rastro do Faro tem consequência (1.faro.2b, pista e prova a menos)",
+  "versao": "10.487.46"
+ },
+ {
+  "data": "2026-12-04",
+  "area": "Lendas 3.53.5",
+  "texto": "Rastro — cruzamentos e entradas em cima do desenho (rua, porta, grade, bueiro, porta dos fundos)",
+  "versao": "10.487.45"
+ },
+ {
+  "data": "2026-12-04",
+  "area": "Lendas 3.53.4",
+  "texto": "Rastro — porta de serviço clicável em cima da porta desenhada",
+  "versao": "10.487.44"
+ },
+ {
+  "data": "2026-12-04",
+  "area": "Lendas 3.53.3",
+  "texto": "Rastro — acertar zera as tentativas, itens fora das pegadas e somem depois de anotados",
+  "versao": "10.487.43"
+ },
+ {
+  "data": "2026-12-04",
+  "area": null,
+  "texto": "Restaura foco do teclado ao trocar de cena do Jack",
+  "versao": "10.487.41"
+ },
+ {
+  "data": "2026-12-04",
+  "area": null,
+  "texto": "Redesenha abertura, progressão inicial e ruas do Jack",
+  "versao": "10.487.40"
+ },
+ {
+  "data": "2026-12-04",
+  "area": null,
+  "texto": "Integra arte noir 8-bit ao Jack Dream Beer",
+  "versao": "10.487.39"
+ },
+ {
+  "data": "2026-12-04",
+  "area": null,
+  "texto": "Implementa a campanha nova do Jack Dream Beer",
+  "versao": "10.487.38"
+ },
+ {
+  "data": "2026-12-04",
+  "area": "Deploy",
+  "texto": "limpa assets de builds antigos do gh-pages (não sobe lixo; site estava com 1,19 GB)",
+  "versao": null
+ },
+ {
+  "data": "2026-12-04",
+  "area": "Lendas",
+  "texto": "luta volta a abrir em tela cheia e ícone da luta sem resto de sprite",
+  "versao": "10.487.37"
+ },
+ {
+  "data": "2026-12-04",
+  "area": null,
+  "texto": "Acomoda controles do Jack no celular",
+  "versao": "10.487.36"
+ },
+ {
+  "data": "2026-12-04",
+  "area": null,
+  "texto": "Acelera testes do Jack Dream Beer e destrava a campanha",
+  "versao": "10.487.35"
+ },
+ {
+  "data": "2026-12-04",
+  "area": "Lendas",
+  "texto": "cada parada da leitura automática fica o tempo inteiro do quadro",
+  "versao": "10.487.34"
+ },
+ {
+  "data": "2026-12-04",
+  "area": null,
+  "texto": "Limpa os restos das batalhas antigas do Lendas",
+  "versao": null
+ },
+ {
+  "data": "2026-12-04",
+  "area": "QA Gangues",
+  "texto": "Laje vencida (jogo zerado) — bot aprende a Laje + relatório",
+  "versao": null
+ },
+ {
+  "data": "2026-12-04",
+  "area": "Lendas 3.53.0",
+  "texto": "duelo de ritmo na campanha + correções da QA",
+  "versao": "10.487.33"
+ },
+ {
+  "data": "2026-12-04",
+  "area": "Lendas",
+  "texto": "correções da QA de caos, batalha facilitada e sem vitória automática no site",
+  "versao": null
+ },
+ {
+  "data": "2026-12-04",
+  "area": null,
+  "texto": "Encerra o duelo quando acabam as notas",
+  "versao": "10.487.32"
+ },
+ {
+  "data": "2026-12-04",
+  "area": null,
+  "texto": "Integra o Duelo de Ritmo à campanha do Lendas",
+  "versao": "10.487.31"
+ },
+ {
+  "data": "2026-12-04",
+  "area": "Gangues",
+  "texto": "Rinha do Alto aberta desde a chegada + bot QA joga o Alto (Cinco, porrinha, bilhar)",
+  "versao": "10.487.32"
+ },
+ {
+  "data": "2026-12-04",
+  "area": "Gangues",
+  "texto": "os Cinco do Alto voltam a abrir (colisão de todo pino-personagem)",
+  "versao": "10.487.31"
+ },
+ {
+  "data": "2026-12-03",
+  "area": "Gangues",
+  "texto": "Rinha do Morro aberta desde a chegada + bot QA joga o Morro (avais)",
+  "versao": "10.487.30"
+ },
+ {
+  "data": "2026-12-03",
+  "area": "Gangues QA",
+  "texto": "Vila vencida dentro da meta + bot aprende prêmio de reputação e cura parcial",
+  "versao": null
+ },
+ {
+  "data": "2026-12-03",
+  "area": "Gangues",
+  "texto": "Rinha da Laje aberta desde a chegada na Vila + bot QA pronto pro mundo 4",
+  "versao": "10.487.28"
+ },
+ {
+  "data": "2026-12-03",
+  "area": "Lendas 3.52.0",
+  "texto": "Caô e Estática completas, scroll com âncora e QA de caos",
+  "versao": null
+ },
+ {
+  "data": "2026-12-03",
+  "area": null,
+  "texto": "Finaliza as barras de vida do duelo LDI-54",
+  "versao": "10.487.26"
+ },
+ {
+  "data": "2026-12-03",
+  "area": null,
+  "texto": "Aplica arte final e controles ao duelo rítmico LDI-54",
+  "versao": "10.487.25"
+ },
+ {
+  "data": "2026-12-03",
+  "area": null,
+  "texto": "Anima conjuração e adiciona cartelas de impacto",
+  "versao": "10.487.24"
+ },
+ {
+  "data": "2026-12-03",
+  "area": null,
+  "texto": "Adiciona halo azul e Hyper Combo ao duelo",
+  "versao": "10.487.23"
+ },
+ {
+  "data": "2026-12-03",
+  "area": null,
+  "texto": "Valida a borda das notas e reforça o impacto",
+  "versao": "10.487.22"
+ },
+ {
+  "data": "2026-12-03",
+  "area": "Lendas 3.49.0",
+  "texto": "Lona completa do Ato I ao fim",
+  "versao": null
+ },
+ {
+  "data": "2026-12-03",
+  "area": null,
+  "texto": "Realça os poderes e reabre a pista na ativação",
+  "versao": "10.487.20"
+ },
+ {
+  "data": "2026-12-03",
+  "area": "Lendas 3.47.0",
+  "texto": "Fio Solto completo do Ato I ao fim",
+  "versao": null
+ },
+ {
+  "data": "2026-12-03",
+  "area": null,
+  "texto": "Dá folga para toques adiantados no duelo",
+  "versao": "10.487.18"
+ },
+ {
+  "data": "2026-12-03",
+  "area": null,
+  "texto": "Refina o duelo com impactos, poderes rivais e níveis",
+  "versao": "10.487.17"
+ },
+ {
+  "data": "2026-12-03",
+  "area": null,
+  "texto": "Adiciona barra de poder ao duelo de ritmo",
+  "versao": "10.487.16"
+ },
+ {
+  "data": "2026-12-03",
+  "area": null,
+  "texto": "Isola as traduções do duelo rítmico",
+  "versao": "10.487.15"
+ },
+ {
+  "data": "2026-12-03",
+  "area": null,
+  "texto": "Adiciona farol rítmico e botões de fliperama",
+  "versao": "10.487.14"
+ },
+ {
+  "data": "2026-12-03",
+  "area": null,
+  "texto": "Refina janela de ritmo e anima o duelo da NeoGuide",
+  "versao": "10.487.13"
+ },
+ {
+  "data": "2026-12-03",
+  "area": "Lendas 3.42.0",
+  "texto": "Seguir o rastro refeito (Faro, Ato I)",
+  "versao": null
+ },
+ {
+  "data": "2026-12-03",
+  "area": "Gangues",
+  "texto": "gravações do save em fila e pedidos imediatos juntos numa só (vencer o chefe gravava chefe e domínio em paralelo; se chegassem fora de ordem o domínio do bairro sumia e o próximo mundo não abria)",
+  "versao": "10.487.11"
+ },
+ {
+  "data": "2026-12-03",
+  "area": "Lendas 3.41.0",
+  "texto": "Faro completo do Ato I ao fim, com investigação de vários cômodos",
+  "versao": null
+ },
+ {
+  "data": "2026-12-03",
+  "area": null,
+  "texto": "Cria laboratório de duelos rítmicos em pistas",
+  "versao": "10.487.9"
+ },
+ {
+  "data": "2026-12-03",
+  "area": "Lendas",
+  "texto": "Lona com loop próprio (caminho de 7 cenas com o Mestre Pé-de-Cabra e o StormByte, Aguentar no saco, Telhados em ritmo e Ler o Golpe) e o Mestre com cor na plaquinha de fala",
+  "versao": "10.487.8"
+ },
+ {
+  "data": "2026-12-03",
+  "area": null,
+  "texto": "Adiciona retorno à última escolha no Lendas",
+  "versao": "10.487.7"
+ },
+ {
+  "data": "2026-12-03",
+  "area": "Lendas",
+  "texto": "mantém a última fala à vista durante a espera",
+  "versao": "10.487.6"
+ },
+ {
+  "data": "2026-12-03",
+  "area": "Lendas",
+  "texto": "Rádio Nina nas opções e espera após a última fala",
+  "versao": "10.487.5"
+ },
+ {
+  "data": "2026-12-03",
+  "area": "LDI-52",
+  "texto": "simplifica os cartões e amplia o player do Watch",
+  "versao": "10.487.4"
+ },
+ {
+  "data": "2026-12-03",
+  "area": "LDI-39",
+  "texto": "reações da Nina e do Jack e encaixe do feed",
+  "versao": "10.487.3"
+ },
+ {
+  "data": "2026-12-03",
+  "area": "LDI-39",
+  "texto": "som do Watch, reações e estatísticas",
+  "versao": "10.487.2"
+ },
+ {
+  "data": "2026-12-03",
+  "area": "LDI-39",
+  "texto": "feed vertical com autoplay e artes do Watch",
+  "versao": "10.487.1"
+ },
+ {
+  "data": "2026-12-03",
+  "area": "LDI-39",
+  "texto": "estreia da aba Watch com 10 Shorts com fala",
+  "versao": "10.487.0"
+ },
+ {
+  "data": "2026-12-03",
+  "area": "LDI-51",
+  "texto": "libera espaço para o selo na capa desktop",
+  "versao": "10.486.13"
+ },
+ {
+  "data": "2026-12-03",
+  "area": "LDI-51",
+  "texto": "expande o fundo desktop e estabiliza a coluna do Lendas",
+  "versao": "10.486.12"
+ },
+ {
+  "data": "2026-12-03",
+  "area": "LDI-50",
+  "texto": "respeita o tempo de leitura escolhido",
+  "versao": "10.486.11"
+ },
+ {
+  "data": "2026-12-03",
+  "area": "LDI-49",
+  "texto": "centraliza os ícones no rodapé",
+  "versao": "10.486.10"
+ },
+ {
+  "data": "2026-12-03",
+  "area": "LDI-49",
+  "texto": "arte da bolinha da contagem",
+  "versao": "10.486.9"
+ },
+ {
+  "data": "2026-12-03",
+  "area": "LDI-49",
+  "texto": "contagem da rolagem e ajuste do rodapé do Lendas",
+  "versao": "10.486.8"
+ },
+ {
+  "data": "2026-12-03",
+  "area": "Gangues",
+  "texto": "recruta com nível FIXO pelo mundo que abriu a vaga (Pista 21, Feira 26, Baixada 38...) e o jogo não entra em bairro com vaga aberta no elenco (abre o recrutamento antes); bot cura antes do Clube + regras no BOT_QA_PISTA.md",
+  "versao": "10.486.7"
+ },
+ {
+  "data": "2026-12-03",
+  "area": "Lendas",
+  "texto": "Fio Solto com loop próprio (caminho de 7 cenas com Seu Byte e Patch, Descosturar a página, Rede de energia e Andar sem rastro), rodapé de navegação fixo (Diário · Bolso · Menu), plaquinha com o nome e a cor de quem fala, emblemas das Veias, decisão/fim/avisos/capítulo/VS/linha do sistema no visual novo, recomeçar o caso na investigação e o quadro sempre cabendo na tela",
+  "versao": "10.486.6"
+ },
+ {
+  "data": "2026-12-03",
+  "area": "Gangues",
+  "texto": "birosca não oferece mais o descanso comum com a tropa toda caída (cobrava e não curava ninguém); bot recruta as vagas do elenco (botão novo do lobby) e fecha a janela do celular como controle",
+  "versao": "10.486.5"
+ },
+ {
+  "data": "2026-12-03",
+  "area": "Lendas",
+  "texto": "menu de pausa (☰) e Opções de jogo em arte (volume de efeitos/música, texto 100–150%, tempo do quadro, vitória automática, idioma, controles), mouse virtual (lupa) pra teclado/controle nos cenários, jogos novos do Faro (Seguir o rastro, Alguém mexeu aqui, Ler o log, casos do Vestiário e da Gaveta do 47) com panorama arrastável, laboratório /games/ldi/jogos e os jogos encaixados no caminho do Faro",
+  "versao": "10.486.4"
+ },
+ {
+  "data": "2026-12-03",
+  "area": "Gangues balanceamento",
+  "texto": "Rinha do Trilho aberta desde a chegada na Baixada (com o XP novo a tropa chega da Feira no nível ~31 e o 1º folgado pede 34; sem farm no bairro o jogador ficava preso)",
+  "versao": "10.486.3"
+ },
+ {
+  "data": "2026-12-03",
+  "area": "Lendas",
+  "texto": "tempo do quadro e bolso numa faixa desenhada no pé da página, com espaço reservado na leitura (nenhuma legenda fica escondida)",
+  "versao": "10.486.2"
+ },
+ {
+  "data": "2026-12-03",
+  "area": "Lendas",
+  "texto": "campo de nome com letra escura quando acende em âmbar (legível)",
+  "versao": "10.486.1"
+ },
+ {
+  "data": "2026-12-03",
+  "area": "Lendas",
+  "texto": "redesenho de gibi (capa de revista e sumário, interface toda em arte transparente, Barlow Condensed, dark, centralizado, mobile only), controles por teclado e controle, vitória automática nas lutas, caminho próprio do Faro (5 cenas, Delegada, jogo de investigação point & click com quadro de pistas, itens, grana) e saem os minigames antigos",
+  "versao": "10.486.0"
+ },
+ {
+  "data": "2026-12-03",
+  "area": "Gangues balanceamento",
+  "texto": "XP pela curva do nível (luta justa ~5,5 lutas por nível, Rinha ~11, mais forte rende mais sem degrau) no lugar do XP fixo por inimigo que travava a Rinha (Pista 22 lutas/nível, Baixada 82); tutorial nos 3 idiomas; bot fecha a janela do celular como controle",
+  "versao": "10.485.0"
+ },
+ {
+  "data": "2026-12-03",
+  "area": "LDI Lendas",
+  "texto": "devolve os puzzles locais que saíram incompletos no commit anterior (Game.jsx ainda importa o PuzzleRouter); a remoção volta junto com a troca do import",
+  "versao": null
+ },
+ {
+  "data": "2026-12-03",
+  "area": "Gangues",
+  "texto": "vitória sobre o chefe sempre deixa o bairro dominado (revanche com save sem domínio deixava o próximo mundo trancado pra sempre) + bot: com dívida vai ao Clube, perdeu farma 1 nível; caos não clica no controle do celular e fecha janelas",
+  "versao": "10.484.6"
  }
 ]
