@@ -80,7 +80,8 @@ export const useTama2Store = create(
     (set, get) => ({
       pets: [],
       activeIndex: 0,
-      screen: 'selecao', // 'selecao' | 'santuario'
+      screen: 'titulo', // 'titulo' | 'selecao' | 'santuario'
+      soundEnabled: true,
       timeScale: 1, // 1 | 10 | 60 | 300
       forcedTimeOfDay: 'auto', // 'auto' | 'dia' | 'tarde' | 'noite'
       qaOpen: false,
@@ -89,6 +90,7 @@ export const useTama2Store = create(
       banter: null, // { speakerUid, text, expiresAt }
 
       setScreen: (screen) => set({ screen }),
+      toggleSound: () => set((s) => ({ soundEnabled: !s.soundEnabled })),
       setQaOpen: (qaOpen) => set({ qaOpen }),
       toggleQa: () => set((s) => ({ qaOpen: !s.qaOpen })),
       setTimeScale: (timeScale) => set({ timeScale }),

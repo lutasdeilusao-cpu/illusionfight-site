@@ -161,8 +161,11 @@ export default function Santuario2() {
           <span className="t2-pill is-coin">🪙 {moedas}</span>
           {timeScale > 1 && <span className="t2-pill is-speed">⚡ {timeScale}x</span>}
           {gamepadName && <span className="t2-pad-badge">🎮 Gamepad</span>}
-          <button className="t2-btn-qa" onClick={toggleQa} title="Abrir HUD de Teste (Tecla H / Start)">
-            ⚡ QA / Teste
+          <button className="t2-btn-icon" onClick={() => setScreen('titulo')} title="Tela Inicial">
+            🏠
+          </button>
+          <button className="t2-btn-icon" onClick={toggleQa} title="Opções & Modo Acelerado (H / Start)">
+            ⚙️
           </button>
         </div>
       </header>
