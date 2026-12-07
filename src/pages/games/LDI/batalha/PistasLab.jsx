@@ -109,10 +109,17 @@ function Medalhas({ ganhos, precisa }) {
 }
 
 // Cartão entre rounds, montado pelo tempo que passou desde que abriu
-function Anuncio({ anuncio, rounds, texto, apresentacao }) {
+function Anuncio({ anuncio, rounds, texto, apresentacao, onPular }) {
   let t = performance.now() - anuncio.inicio
   let peca
-  if (anuncio.vs && t < ANUNCIO.vs) return <div className="lp-anuncio lp-anuncio--vs" aria-live="assertive">{apresentacao}</div>
+  if (anuncio.vs && t < ANUNCIO.vs) {
+    return (
+      <div className="lp-anuncio lp-anuncio--vs" aria-live="assertive">
+        {apresentacao}
+        {onPular && <button type="button" className="lp-anuncio__pular" onClick={onPular}>Pular</button>}
+      </div>
+    )
+  }
   if (anuncio.vs) t -= ANUNCIO.vs
   if (anuncio.vencedor && t < ANUNCIO.ko) peca = { chave: 'ko', el: <><img src={tagKo} alt="" /><strong>{texto(anuncio.vencedor === 'jogador' ? 'round_seu' : 'round_rival')}</strong></> }
   else {
@@ -237,6 +244,10 @@ export default function PistasLab({
     if (jogo.rounds > 1 && jogo.relatorio?.length < jogo.round) anotarRound(jogo, resultado === 'vitoria' ? 'jogador' : 'rival')
     avaliar(jogo, resultado)
     jogo.resultado = resultado
+    if (resultado === 'vitoria' || resultado === 'derrota') {
+      jogo.koFinalAte = performance.now() + ANUNCIO.ko
+      setTimeout(() => { if (estado.current === jogo) setQuadro(q => q + 1) }, ANUNCIO.ko + 40)
+    }
     registrar({ tipo: "fim", resultado, round: jogo.round, acertos: jogo.acertos, erros: jogo.erros })
     pararMusica()
     if (resultado === 'vitoria') {
@@ -939,7 +950,12 @@ export default function PistasLab({
                 </div>
               </section>
             )}
-            {partida.anuncio && !resultado && <Anuncio anuncio={partida.anuncio} rounds={partida.rounds} texto={texto} apresentacao={(
+            {partida.anuncio && !resultado && <Anuncio anuncio={partida.anuncio} rounds={partida.rounds} texto={texto} onPular={() => {
+              if (!partida.anuncio) return
+              partida.anuncio.inicio -= ANUNCIO.vs
+              partida.anuncio.musicaEm -= ANUNCIO.vs
+              setQuadro(q => q + 1)
+            }} apresentacao={(
               <div className="lp-vs">
                 <div className="lp-vs__lado lp-vs__lado--jogador">
                   <span className="lp-retrato lp-retrato--jogador"><span style={{ backgroundImage: `url("${retratoJogador}")` }} /></span>
@@ -952,7 +968,14 @@ export default function PistasLab({
                 </div>
               </div>
             )} />}
-            {resultado && (
+            {resultado && partida.koFinalAte && performance.now() < partida.koFinalAte && (
+              <div className="lp-anuncio lp-anuncio--ko-final" aria-live="assertive">
+                <div className="lp-anuncio__peca">
+                  <img src={tagKo} alt="K.O." />
+                </div>
+              </div>
+            )}
+            {resultado && (!partida.koFinalAte || performance.now() >= partida.koFinalAte) && (
               <section className="lp-resultado" aria-live="polite">
                 <div className="lp-resultado__cartao" data-resultado={resultado}>
                   <img className="lp-resultado__titulo" src={{ vitoria: fimVitoria, derrota: fimDerrota, tempo: fimTempo }[resultado] || fimTempo} alt={texto(resultado)} />

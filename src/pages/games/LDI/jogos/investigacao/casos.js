@@ -199,7 +199,7 @@ export const CASOS = {
       { id: 'arquivo', x: 0, y: 26, w: 12, h: 20, aberto: esc_cartorio_fundo_arquivo, ax: 0, ay: 26, aw: 12 },
       { id: 'gaveta', x: 19, y: 60, w: 14, h: 35, aberto: esc_cartorio_fundo_gaveta, ax: 19, ay: 60, aw: 14 },
     ],
-    portas: [{ para: 'arquivo', x: 50, y: 52, chega: 0.4 }],
+    portas: [{ para: 'arquivo', x: 50, y: 34, chega: 0.4 }],
      },
      // arquivo dos fundos: sala ALTA, a câmera começa no chão e sobe até a passarela
      arquivo: {
@@ -230,6 +230,7 @@ export const CASOS = {
           { id: 'pegada', arte: ab_pegada, x: 28, y: 76, w: 7 },
           { id: 'rastreador', arte: ab_rastreador, x: 11.4, y: 79.0, w: 3.2, dentro: 'almofada' },
           { id: 'caneca', arte: ab_caneca, x: 58, y: 53, w: 2.8 },
+          { id: 'pastel', arte: ab_pastel, x: 51, y: 54, w: 3.6 },
         ],
         esconderijos: [
           { id: 'almofada', acao: 'levantar', x: 0, y: 58, w: 26, h: 42, aberto: esc_abrigo_sala_almofada, ax: 0, ay: 58, aw: 26 },
@@ -241,7 +242,6 @@ export const CASOS = {
         fundo: ab_poco, proporcao: 1448 / 1086, alto: 1.7, inicioY: 1,
         objetos: [
           { id: 'alfinete', arte: ab_alfinete, x: 64, y: 34, w: 6 },
-          { id: 'pastel', arte: ab_pastel, x: 24, y: 34.5, w: 4.5 },
         ],
         portas: [{ para: 'sala', x: 30, y: 86, chega: 0.1 }],
       },
