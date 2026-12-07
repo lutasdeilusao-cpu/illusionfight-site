@@ -267,7 +267,7 @@ export default function Game() {
   const fimJogo = res => {
     const ch = jogo
     // perdeu o desafio: não avança (Isaias, 05/12/2026) — tenta de novo ou volta pra escolha
-    if (!res.ok) { setPerdeu({ ch, res }); return }
+    if (!res.ok) { setJogo(null); setPerdeu({ ch, res }); return }
     setJogo(null)
     ganhar(res)
     escolher(ch, !res.ok)

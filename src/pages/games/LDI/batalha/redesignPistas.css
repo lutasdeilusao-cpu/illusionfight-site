@@ -273,3 +273,42 @@
 /* admin: lista das teclas que não acertaram, no cartão do fim */
 .lp-resultado__diag { text-align: left; font-size: .72rem; max-height: 30vh; overflow: auto; margin: .4rem 0; color: #cfe; }
 .lp-resultado__diag ol { margin: .3rem 0 0 1.2rem; padding: 0; font-family: ui-monospace, monospace; }
+
+
+/* Intro KOF (tampa pistas no fundo com 70% + botão Pular) e K.O. final em câmera lenta */
+.lp-anuncio--vs {
+  background: rgba(6, 7, 14, 0.72);
+  backdrop-filter: blur(4px);
+  pointer-events: auto;
+}
+.lp-anuncio__pular {
+  position: absolute;
+  bottom: 14px;
+  right: 16px;
+  z-index: 4;
+  padding: 6px 14px;
+  border: 1px solid rgba(56, 189, 248, 0.75);
+  border-radius: 6px;
+  background: rgba(10, 12, 24, 0.86);
+  color: #e2e8f0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.lp-anuncio__pular:hover,
+.lp-anuncio__pular:focus-visible {
+  background: rgba(56, 189, 248, 0.22);
+  color: #fff;
+}
+.lp-anuncio--ko-final {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, rgba(10, 10, 18, 0.65) 75%);
+  animation: lpKoSlow 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes lpKoSlow {
+  0% { opacity: 0; transform: scale(1.35); }
+  18% { opacity: 1; transform: scale(1); }
+  85% { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 0.92; transform: scale(1.06); }
+}

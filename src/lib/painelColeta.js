@@ -29,7 +29,7 @@ const consentiu = () => ler(localStorage, 'ldi-cookies-accepted') === 'true'
 // Robô não é visita: o Googlebot (Android 6.0.1, "Nexus 5X", EUA) lendo
 // capítulo por capítulo era 29 das 35 sessões do 1º dia e puxava a rejeição
 // pra 97%. Crawler, ferramenta de teste e navegador automatizado ficam de fora.
-const ROBO = /bot|crawl|spider|slurp|mediapartners|lighthouse|headless|pagespeed|prerender|facebookexternalhit|whatsapp|preview/i
+const ROBO = /bot|crawl|spider|slurp|mediapartners|lighthouse|headless|pagespeed|prerender|facebookexternalhit|whatsapp|preview|bytespider|petalbot|gptbot|claudebot|anthropic|ccbot|semrush|ahrefs|mj12bot|dotbot|baiduspider|sogou|360spider|yisouspider|playwright|puppeteer/i
 // O renderizador do Google nem sempre se diz "bot" no navegador: ele finge ser
 // um Nexus 5X com Android 6.0.1 (Build/MMB29P) — passou 6x pelo filtro entre
 // 30/09 e 02/10/2026. Ninguém de verdade usa esse aparelho hoje.
