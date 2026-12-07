@@ -15,6 +15,9 @@ import {
 import { getCriaturaById } from '../data/tama2Catalog'
 import { useTama2Store } from '../store/useTama2Store'
 import { sfx } from '../sfx'
+import TamaSprite6x from './TamaSprite6x'
+import puzzlePicnic from '../arte/puzzle-picnic.webp'
+import '../Tama2Minigames.css'
 
 const MINI_ARTES_GLOB = import.meta.glob('../arte/mini-*.webp', {
   eager: true,
@@ -82,7 +85,9 @@ export default function MinigamesModal({ open, onClose }) {
   if (!open) return null
 
   const activePet = pets[activeIndex] || pets[0]
-  const petNome = activePet?.apelido || (activePet ? getCriaturaById(activePet.criaturaId).nome : '')
+  const activeCriatura = activePet ? getCriaturaById(activePet.criaturaId) : null
+  const petNome = activePet?.apelido || activeCriatura?.nome || ''
+  const petEmoji = activeCriatura?.emoji || '🐾'
   const energiaPet = Math.round(activePet?.energia || 0)
 
   const abrirDificuldade = (g) => {
@@ -132,17 +137,27 @@ export default function MinigamesModal({ open, onClose }) {
   const renderPuzzle = () => {
     if (!jogo) return null
     const props = { onSolve: () => finalizar(true), onFail: () => finalizar(false) }
+    const baseCfg = { theme: 'tama', petEmoji }
     switch (jogo.id) {
       case 'simon':
-        return <PuzzleSimonSays {...props} config={{ difficulty: dif }} />
+        return <PuzzleSimonSays {...props} config={{ ...baseCfg, difficulty: dif }} />
       case 'sliding':
-        return <PuzzleSlidingTiles {...props} config={{ size: dif === 'hard' ? 5 : dif === 'medium' ? 4 : 3 }} />
+        return (
+          <PuzzleSlidingTiles
+            {...props}
+            config={{
+              ...baseCfg,
+              size: dif === 'hard' ? 5 : dif === 'medium' ? 4 : 3,
+              puzzleImage: puzzlePicnic,
+            }}
+          />
+        )
       case 'labirinto':
-        return <PuzzleLabirinto {...props} config={{ difficulty: dif }} />
+        return <PuzzleLabirinto {...props} config={{ ...baseCfg, difficulty: dif }} />
       case 'decoder':
-        return <PuzzleDecoder {...props} config={{ difficulty: dif }} />
+        return <PuzzleDecoder {...props} config={{ ...baseCfg, difficulty: dif }} />
       case 'stealth':
-        return <PuzzleStealthGrid {...props} config={STEALTH_CFG[dif] || STEALTH_CFG.easy} />
+        return <PuzzleStealthGrid {...props} config={{ ...baseCfg, ...(STEALTH_CFG[dif] || STEALTH_CFG.easy) }} />
       default:
         return null
     }
@@ -233,7 +248,28 @@ export default function MinigamesModal({ open, onClose }) {
 
         {fase === 'jogando' && jogo && (
           <div className="t2-mini-stage">
-            <div className="t2-mini-stage-body">{renderPuzzle()}</div>
+            <div className="t2-mini-stage-body t2-mini-stage-cozy">
+              {arteDoMinigame(jogo.id) && (
+                <img src={arteDoMinigame(jogo.id)} alt="" className="t2-mini-stage-bg" decoding="sync" />
+              )}
+              <div className="t2-mini-stage-veil" aria-hidden="true" />
+              <div className="t2-mini-stage-inner">
+                <div className="t2-mini-stage-banner">
+                  {activePet && (
+                    <div className="t2-mini-cheer-pet">
+                      <TamaSprite6x criaturaId={activePet.criaturaId} reacao="brincando" size={56} active />
+                    </div>
+                  )}
+                  <div className="t2-mini-stage-meta">
+                    <strong>
+                      {jogo.emoji} {t(`tama.minigames.catalogo.${jogo.id}.nome`)}
+                    </strong>
+                    <span>{t(`tama.minigames.${dif === 'easy' ? 'facil' : dif === 'medium' ? 'medio' : 'dificil'}`)}</span>
+                  </div>
+                </div>
+                {renderPuzzle()}
+              </div>
+            </div>
             <button type="button" className="t2-btn-ghost" onClick={() => setFase('hub')}>
               {t('tama.minigames.voltarParque')}
             </button>

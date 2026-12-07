@@ -5,9 +5,11 @@ import { sfxMinigames } from './sfx-minigames'
 
 const COLORS = ['#00B4D8', '#FF6B6B', '#22C55E', '#A855F4']
 const COR_NOME = ['azul', 'vermelho', 'verde', 'amarelo']
+const COZY_ICONS = ['💧', '🌸', '🍃', '✨']
 
 export default function PuzzleSimonSays({ onSolve, onFail, config = {} }) {
   const { t } = useLanguage()
+  const isTama = config?.theme === 'tama'
   const difficulty = config?.difficulty || 'easy'
   const maxRounds = difficulty === 'hard' ? 8 : difficulty === 'medium' ? 6 : 5
 
@@ -101,6 +103,39 @@ export default function PuzzleSimonSays({ onSolve, onFail, config = {} }) {
       setRound(r => r + 1)
     }
   }, [])
+
+  if (isTama) {
+    return (
+      <div className="t2-puz t2-puz-simon">
+        <div className="t2-puz-pill">
+          {t('games.minigames.simon.round_label', { n: round + 1, max: maxRounds })}
+        </div>
+        <div className="t2-simon-grid">
+          {[0, 1, 2, 3].map((i) => {
+            const isLit = activeIndex === i
+            const isErr = errorIndex === i
+            return (
+              <button
+                key={i}
+                type="button"
+                className={`t2-crystal-pad t2-crystal-${i} ${isLit ? 'is-lit' : ''} ${isErr ? 'is-err' : ''}`}
+                style={{ '--gem-color': COLORS[i] }}
+                onClick={() => handleColorClick(i)}
+                disabled={phase !== 'input'}
+                aria-label={COR_NOME[i]}
+              >
+                <span className="t2-crystal-shine" aria-hidden="true" />
+                <span className="t2-crystal-icon" aria-hidden="true">{COZY_ICONS[i]}</span>
+              </button>
+            )
+          })}
+        </div>
+        <div className={`t2-puz-status ${phase === 'input' ? 'is-ready' : ''}`}>
+          {phase === 'showing' ? t('games.minigames.simon.observando') : t('games.minigames.simon.repita')}
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div style={{ textAlign: 'center', paddingTop: '1rem' }}>

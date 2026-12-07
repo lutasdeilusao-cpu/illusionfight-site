@@ -190,6 +190,19 @@
       "bonusPrimeiroDia": "🌟 First win of the day bonus: +{bonus} 🪙",
       "ganhos": "+{moedas} 🪙 · +{diversao} 🎮 · +{xp} XP",
       "jogarNovamente": "Play again",
+      "cozy": {
+        "slidingPreview": "Full artwork",
+        "slidingInstrucao": "Slide the wooden tiles to complete the sanctuary picnic!",
+        "labirintoInstrucao": "Guide your pet to the enchanted fountain ⛲!",
+        "abelhaChegando": "🐝 Playful bee arrives in {n}s",
+        "abelhaAlerta": "🐝 The playful bee woke up! Hurry to the fountain!",
+        "decoderInstrucao": "Tune the crystals until every musical wave aligns!",
+        "decoderPronto": "✨ Waves in harmony! Tap to harmonize!",
+        "decoderOk": "✨ Perfect Sanctuary Harmony!",
+        "decoderBotao": "✨ Harmonize Crystals",
+        "stealthInstrucao": "Reach the treat chest 🎁 without stepping into the lantern glow 🏮!",
+        "stealthAchado": "😳 Spotted! The lantern lit you up!"
+      },
       "catalogo": {
         "simon": {
           "nome": "Crystal Rhythm",

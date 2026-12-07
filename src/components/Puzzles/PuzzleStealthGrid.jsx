@@ -68,6 +68,8 @@ function gerarCameras(size, count) {
 
 export default function PuzzleStealthGrid({ onSolve, onFail, config = {} }) {
   const { t } = useLanguage()
+  const isTama = config.theme === 'tama'
+  const petEmoji = config.petEmoji || '🐾'
   const size = config.size || 4
   const hasTimer = config.hasTimer || false
   const timerInicial = config.timerSegundos || 30
@@ -249,16 +251,18 @@ export default function PuzzleStealthGrid({ onSolve, onFail, config = {} }) {
   const zoomScale = zoom === 3 ? viewportPx / (size * cellSize) : zoom === 2 ? 0.65 : 1
 
   return (
-    <div ref={containerRef} className="puzzle-container" data-usa-setas style={{ userSelect: 'none' }}>
-      <div className="puzzle-title">{t('games.minigames.stealth.titulo_jogo')}</div>
-      <p className="puzzle-desc">{t('games.minigames.stealth.instrucao')}</p>
+    <div ref={containerRef} className={`puzzle-container ${isTama ? 't2-puz t2-puz-stealth' : ''}`} data-usa-setas style={{ userSelect: 'none' }}>
+      {!isTama && <div className="puzzle-title">{t('games.minigames.stealth.titulo_jogo')}</div>}
+      <p className={isTama ? 't2-puz-desc' : 'puzzle-desc'}>
+        {isTama ? t('tama.minigames.cozy.stealthInstrucao') : t('games.minigames.stealth.instrucao')}
+      </p>
       {hasTimer && <p className="puzzle-timer">⏱️ {timeLeft}s</p>}
-      {done && !alarm && <p style={{ color: '#22C55E', textAlign: 'center', fontFamily: "'Share Tech Mono',monospace" }}>{t('games.minigames.passou')}</p>}
+      {done && !alarm && <p style={{ color: '#22C55E', textAlign: 'center', fontFamily: isTama ? 'inherit' : "'Share Tech Mono',monospace" }}>{t('games.minigames.passou')}</p>}
 
-      <div ref={viewportRef} className="puzzle-stealth-viewport"
+      <div ref={viewportRef} className={`puzzle-stealth-viewport ${isTama ? 't2-stealth-board' : ''}`}
         style={{ width: viewportPx, height: viewportPx, overflow: isMobile && zoom < 3 ? 'hidden' : 'visible', position: 'relative', margin: '0 auto', cursor: 'crosshair' }}
         onTouchStart={showControls} onClick={showControls}>
-        {toast && <div className="puzzle-stealth-toast">{t('games.minigames.stealth.capturado')}</div>}
+        {toast && <div className="puzzle-stealth-toast">{isTama ? t('tama.minigames.cozy.stealthAchado') : t('games.minigames.stealth.capturado')}</div>}
 
         <div ref={gridRef} className="puzzle-stealth-grid" style={{ gridTemplateColumns: `repeat(${size}, ${cellSize}px)`, transform: `scale(${zoomScale}) translate(${gridOffset.x}px, ${gridOffset.y}px)`, transformOrigin: 'top left', width: size * cellSize, position: 'relative' }}>
           {Array.from({ length: size * size }, (_, i) => {
@@ -279,8 +283,12 @@ export default function PuzzleStealthGrid({ onSolve, onFail, config = {} }) {
 
             return (
               <div key={i} className={cellClass} style={{ width: cellSize, height: cellSize, position: 'relative' }}>
-                {isPlayer ? (isCaught ? '💀' : '🕵️') : isGoal ? <span className="puzzle-stealth-goal-icon">🏁</span> : isCam ? '📹' : ''}
-                {isPegada && !isPlayer && !isGoal && !isCam && <span className="puzzle-stealth-pegada">👣</span>}
+                {isPlayer
+                  ? (isCaught ? (isTama ? '😳' : '💀') : (isTama ? petEmoji : '🕵️'))
+                  : isGoal
+                    ? <span className="puzzle-stealth-goal-icon">{isTama ? '🎁' : '🏁'}</span>
+                    : isCam ? (isTama ? '🏮' : '📹') : ''}
+                {isPegada && !isPlayer && !isGoal && !isCam && <span className="puzzle-stealth-pegada">{isTama ? '🐾' : '👣'}</span>}
               </div>
             )
           })}
@@ -289,9 +297,6 @@ export default function PuzzleStealthGrid({ onSolve, onFail, config = {} }) {
         {showGoalArrow && <div className="puzzle-stealth-goal-arrow">{goalArrowDir}</div>}
       </div>
 
-      {/* Zoom só faz sentido quando a grade é maior que a janela e precisa
-          rolar (grids grandes do MiniGames). Nos grids pequenos — o corre da
-          Pista (5×5) — não aparece: não tem o que enquadrar. */}
       {isMobile && size > viewportCells && (
         <div className="puzzle-stealth-zoom-btns" style={{ opacity: controlsVisible ? 1 : 0.2, transition: 'opacity 0.3s' }}>
           <button onClick={() => { setZoom(z => Math.max(1, z-1)); showControls() }} className="puzzle-stealth-zoom-btn">−</button>
@@ -300,10 +305,7 @@ export default function PuzzleStealthGrid({ onSolve, onFail, config = {} }) {
         </div>
       )}
 
-      {/* D-pad na tela SEMPRE (mobile e desktop) — no celular o swipe no grid
-          existe mas é um alvo pequeno dentro do modal; sem os botões o jogador
-          não descobre como andar. */}
-      <div className="puzzle-dpad">
+      <div className={`puzzle-dpad ${isTama ? 't2-cozy-dpad' : ''}`}>
         <button className="puzzle-dpad-btn puzzle-dpad-btn--up" onClick={() => handleMove(-1,0)} disabled={done} aria-label="cima">▲</button>
         <button className="puzzle-dpad-btn puzzle-dpad-btn--left" onClick={() => handleMove(0,-1)} disabled={done} aria-label="esquerda">◀</button>
         <button className="puzzle-dpad-btn puzzle-dpad-btn--down" onClick={() => handleMove(1,0)} disabled={done} aria-label="baixo">▼</button>

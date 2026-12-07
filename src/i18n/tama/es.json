@@ -190,6 +190,19 @@
       "bonusPrimeiroDia": "🌟 Bono 1ª victoria del día: +{bonus} 🪙",
       "ganhos": "+{moedas} 🪙 · +{diversao} 🎮 · +{xp} XP",
       "jogarNovamente": "Jugar de nuevo",
+      "cozy": {
+        "slidingPreview": "Imagen completa",
+        "slidingInstrucao": "¡Desliza las piezas de madera para armar la escena del picnic!",
+        "labirintoInstrucao": "¡Guía a tu mascota hasta la fuente encantada ⛲!",
+        "abelhaChegando": "🐝 Abejita juguetona aparece en {n}s",
+        "abelhaAlerta": "🐝 ¡La abejita despertó! ¡Corre hacia la fuente!",
+        "decoderInstrucao": "¡Ajusta los cristales hasta alinear todas las ondas musicales!",
+        "decoderPronto": "✨ ¡Ondas en armonía! ¡Toca para sintonizar!",
+        "decoderOk": "✨ ¡Sintonía perfecta del Santuario!",
+        "decoderBotao": "✨ Sintonizar Cristales",
+        "stealthInstrucao": "¡Llega al cofre de premios 🎁 sin pisar la luz de las linternas 🏮!",
+        "stealthAchado": "😳 ¡Te descubrieron! ¡La linterna te iluminó!"
+      },
       "catalogo": {
         "simon": {
           "nome": "Ritmo de los Cristales",

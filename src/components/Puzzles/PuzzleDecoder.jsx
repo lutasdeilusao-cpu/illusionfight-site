@@ -38,6 +38,7 @@ function Waveform({ sliders, travados, solved, heartbeat }) {
 
 export default function PuzzleDecoder({ onSolve, onFail, config = {} }) {
   const { t } = useLanguage()
+  const isTama = config.theme === 'tama'
   const difficulty = config.difficulty || 'easy'
   const cfg = CONFIGS[difficulty]
   const [targets] = useState(() => Array.from({ length: cfg.bars }, gerarAlvo))
@@ -102,9 +103,15 @@ export default function PuzzleDecoder({ onSolve, onFail, config = {} }) {
 
   const urgencia = timeLeft <= 10 ? ' is-urgente' : timeLeft <= 20 ? ' is-aviso' : ''
   return (
-    <div className="puzzle-container">
-      <div className="puzzle-title">{t('games.minigames.decoder.titulo_jogo')}</div>
-      <p className="puzzle-desc">{cfg.bars > 1 ? t('games.minigames.decoder.instrucao_n') : t('games.minigames.decoder.instrucao_1')}</p>
+    <div className={`puzzle-container ${isTama ? 't2-puz t2-puz-decoder' : ''}`}>
+      {!isTama && <div className="puzzle-title">{t('games.minigames.decoder.titulo_jogo')}</div>}
+      <p className={isTama ? 't2-puz-desc' : 'puzzle-desc'}>
+        {isTama
+          ? t('tama.minigames.cozy.decoderInstrucao')
+          : cfg.bars > 1
+            ? t('games.minigames.decoder.instrucao_n')
+            : t('games.minigames.decoder.instrucao_1')}
+      </p>
       <div className="puzzle-decoder-topo">
         <span className={`puzzle-decoder-tempo${urgencia}`}>⏱ {timeLeft}s</span>
         <span className="puzzle-decoder-tentativas">{t('games.minigames.tentativas', { a: attempts, b: cfg.attempts })}</span>
@@ -128,10 +135,12 @@ export default function PuzzleDecoder({ onSolve, onFail, config = {} }) {
         ))}
       </div>
       {solved
-        ? <p className="puzzle-decoder-msg is-ok">{t('games.minigames.decoder.decifrado')}</p>
-        : allAligned && <p className="puzzle-decoder-msg">{t('games.minigames.decoder.alinhado')}</p>}
+        ? <p className="puzzle-decoder-msg is-ok">{isTama ? t('tama.minigames.cozy.decoderOk') : t('games.minigames.decoder.decifrado')}</p>
+        : allAligned && <p className="puzzle-decoder-msg">{isTama ? t('tama.minigames.cozy.decoderPronto') : t('games.minigames.decoder.alinhado')}</p>}
       <div className="puzzle-buttons">
-        <button className="puzzle-btn puzzle-btn--amber" onClick={handleDecode} disabled={done}>{t('games.minigames.decoder.decodificar', { n: attempts, total: cfg.attempts })}</button>
+        <button className={isTama ? 't2-btn-primary t2-btn-full' : 'puzzle-btn puzzle-btn--amber'} onClick={handleDecode} disabled={done}>
+          {isTama ? t('tama.minigames.cozy.decoderBotao') : t('games.minigames.decoder.decodificar', { n: attempts, total: cfg.attempts })}
+        </button>
       </div>
     </div>
   )

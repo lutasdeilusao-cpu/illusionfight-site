@@ -58,6 +58,8 @@ const MAZE_CONFIGS = {
 
 export default function PuzzleLabirinto({ onSolve, onFail, config = {} }) {
   const { t } = useLanguage()
+  const isTama = config.theme === 'tama'
+  const petEmoji = config.petEmoji || '🐾'
   const difficulty = config.difficulty || 'easy'
   const cfg = MAZE_CONFIGS[difficulty]
   const { rows, cols } = cfg
@@ -223,18 +225,28 @@ export default function PuzzleLabirinto({ onSolve, onFail, config = {} }) {
   const timerColor = timeLeft <= 10 ? '#DC143C' : timeLeft <= 20 ? '#F5A623' : '#555'
 
   return (
-    <div ref={containerRef} className="puzzle-container" data-usa-setas style={{ userSelect: 'none' }}>
-      <div className="puzzle-title">{t('games.minigames.labirinto.titulo_jogo')}</div>
-      <p className="puzzle-desc">{t('games.minigames.labirinto.instrucao')}</p>
-      <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0 0.5rem', marginBottom: '0.3rem' }}>
-        <span style={{ fontFamily:"'Share Tech Mono',monospace", fontSize:'0.65rem', color: cfg.timer ? timerColor : '#555', animation: cfg.timer && timeLeft <= 10 ? 'timer-urgent 0.5s infinite' : 'none' }}>
+    <div ref={containerRef} className={`puzzle-container ${isTama ? 't2-puz t2-puz-maze' : ''}`} data-usa-setas style={{ userSelect: 'none' }}>
+      {!isTama && <div className="puzzle-title">{t('games.minigames.labirinto.titulo_jogo')}</div>}
+      <p className={isTama ? 't2-puz-desc' : 'puzzle-desc'}>
+        {isTama ? t('tama.minigames.cozy.labirintoInstrucao') : t('games.minigames.labirinto.instrucao')}
+      </p>
+      <div className={isTama ? 't2-maze-hud' : undefined} style={isTama ? undefined : { display: 'flex', justifyContent: 'space-between', padding: '0 0.5rem', marginBottom: '0.3rem' }}>
+        <span style={{ fontFamily: isTama ? 'inherit' : "'Share Tech Mono',monospace", fontSize: isTama ? '0.8rem' : '0.65rem', color: cfg.timer ? timerColor : isTama ? '#FEF3C7' : '#555', animation: cfg.timer && timeLeft <= 10 ? 'timer-urgent 0.5s infinite' : 'none' }}>
           {cfg.timer ? t('games.minigames.timer', { s: timeLeft }) : t('games.minigames.sliding.movimentos', { n: moves })}
         </span>
-        <span style={{ fontFamily:"'Share Tech Mono',monospace", fontSize:'0.65rem', color:'#555' }}>{difficulty.toUpperCase()} · {rows}×{cols}</span>
+        <span style={{ fontFamily: isTama ? 'inherit' : "'Share Tech Mono',monospace", fontSize: isTama ? '0.78rem' : '0.65rem', color: isTama ? '#BBF7D0' : '#555' }}>{difficulty.toUpperCase()} · {rows}×{cols}</span>
       </div>
-      {!policeActive && policeCountdown > 0 && <p style={{ fontFamily:"'Share Tech Mono',monospace", fontSize:'0.7rem', color:'#DC143C', textAlign:'center', marginBottom:'0.3rem' }}>{t('games.minigames.labirinto.policial_chegando', { n: policeCountdown })}</p>}
-      {policeAlert && <p style={{ fontFamily:"'Share Tech Mono',monospace", fontSize:'0.75rem', color:'#DC143C', textAlign:'center', marginBottom:'0.3rem', animation:'timer-urgent 0.5s infinite' }}>{t('games.minigames.labirinto.policial_alerta')}</p>}
-      <div ref={viewportRef} className="puzzle-stealth-viewport"
+      {!policeActive && policeCountdown > 0 && (
+        <p className={isTama ? 't2-maze-alert' : undefined} style={isTama ? undefined : { fontFamily:"'Share Tech Mono',monospace", fontSize:'0.7rem', color:'#DC143C', textAlign:'center', marginBottom:'0.3rem' }}>
+          {isTama ? t('tama.minigames.cozy.abelhaChegando', { n: policeCountdown }) : t('games.minigames.labirinto.policial_chegando', { n: policeCountdown })}
+        </p>
+      )}
+      {policeAlert && (
+        <p className={isTama ? 't2-maze-alert is-hot' : undefined} style={isTama ? undefined : { fontFamily:"'Share Tech Mono',monospace", fontSize:'0.75rem', color:'#DC143C', textAlign:'center', marginBottom:'0.3rem', animation:'timer-urgent 0.5s infinite' }}>
+          {isTama ? t('tama.minigames.cozy.abelhaAlerta') : t('games.minigames.labirinto.policial_alerta')}
+        </p>
+      )}
+      <div ref={viewportRef} className={`puzzle-stealth-viewport ${isTama ? 't2-maze-board' : ''}`}
         style={{ width: cols * cellPx, height: rows * cellPx, overflow: 'hidden', position: 'relative', margin: '0 auto', cursor: 'crosshair' }}>
         <div style={{ position: 'absolute', top: 0, left: 0, width: cols * cellPx, height: rows * cellPx }}>
           {maze.map((row, r) => row.map((cell, c) => {
@@ -242,27 +254,29 @@ export default function PuzzleLabirinto({ onSolve, onFail, config = {} }) {
             const isPolice = policeActive && policePos.r === r && policePos.c === c
             const isGoal = goalPos.r === r && goalPos.c === c
             const isDica = dica && dicaPath.some(p => p.r === r && p.c === c)
+            const wallColor = isTama ? '#D9F99D' : '#2a2a2a'
+            const bgColor = isTama
+              ? (isPlayer ? 'rgba(251,191,36,0.48)' : isPolice ? 'rgba(244,63,94,0.38)' : isGoal ? 'rgba(56,189,248,0.4)' : isDica ? 'rgba(253,224,71,0.3)' : 'rgba(6,78,59,0.58)')
+              : (isPlayer ? 'rgba(245,166,35,0.2)' : isPolice ? 'rgba(220,20,60,0.25)' : isGoal ? 'rgba(34,197,94,0.15)' : isDica ? 'rgba(168,85,247,0.15)' : '#0a0a0a')
             return (
               <div key={`${r},${c}`} style={{
                 position: 'absolute', top: r * cellPx, left: c * cellPx, width: cellPx, height: cellPx,
-                background: isPlayer ? 'rgba(245,166,35,0.2)' : isPolice ? 'rgba(220,20,60,0.25)' : isGoal ? 'rgba(34,197,94,0.15)' : isDica ? 'rgba(168,85,247,0.15)' : '#0a0a0a',
-                borderTop: cell.n ? '2px solid #2a2a2a' : '2px solid transparent',
-                borderBottom: cell.s ? '2px solid #2a2a2a' : '2px solid transparent',
-                borderRight: cell.e ? '2px solid #2a2a2a' : '2px solid transparent',
-                borderLeft: cell.w ? '2px solid #2a2a2a' : '2px solid transparent',
+                background: bgColor,
+                borderTop: cell.n ? `${isTama ? 3 : 2}px solid ${wallColor}` : `${isTama ? 3 : 2}px solid transparent`,
+                borderBottom: cell.s ? `${isTama ? 3 : 2}px solid ${wallColor}` : `${isTama ? 3 : 2}px solid transparent`,
+                borderRight: cell.e ? `${isTama ? 3 : 2}px solid ${wallColor}` : `${isTama ? 3 : 2}px solid transparent`,
+                borderLeft: cell.w ? `${isTama ? 3 : 2}px solid ${wallColor}` : `${isTama ? 3 : 2}px solid transparent`,
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                fontSize: cellPx * 0.5, transition: 'background 0.15s', boxSizing: 'border-box',
+                fontSize: cellPx * 0.56, transition: 'background 0.15s', boxSizing: 'border-box',
               }}>
-                {isPlayer ? '🕵️' : isPolice ? '👮' : isGoal ? <span className="puzzle-stealth-goal-icon">🚪</span> : ''}
-                {isDica && !isPlayer && !isPolice && !isGoal && <span style={{ opacity: 0.6, fontSize: cellPx * 0.4 }}>👣</span>}
+                {isPlayer ? (isTama ? petEmoji : '🕵️') : isPolice ? (isTama ? '🐝' : '👮') : isGoal ? <span className="puzzle-stealth-goal-icon">{isTama ? '⛲' : '🚪'}</span> : ''}
+                {isDica && !isPlayer && !isPolice && !isGoal && <span style={{ opacity: 0.75, fontSize: cellPx * 0.42 }}>{isTama ? '🐾' : '👣'}</span>}
               </div>
             )
           }))}
         </div>
       </div>
-      {/* Setas na tela SEMPRE (celular e computador) — o arrastar e o
-          teclado continuam valendo, mas não dá pra depender só deles. */}
-      <div className="puzzle-dpad">
+      <div className={`puzzle-dpad ${isTama ? 't2-cozy-dpad' : ''}`}>
         <button className="puzzle-dpad-btn puzzle-dpad-btn--up" onClick={() => handleMove(-1,0)} disabled={done} aria-label="▲">▲</button>
         <button className="puzzle-dpad-btn puzzle-dpad-btn--left" onClick={() => handleMove(0,-1)} disabled={done} aria-label="◀">◀</button>
         <button className="puzzle-dpad-btn puzzle-dpad-btn--down" onClick={() => handleMove(1,0)} disabled={done} aria-label="▼">▼</button>

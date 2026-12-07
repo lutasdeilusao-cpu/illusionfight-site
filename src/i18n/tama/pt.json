@@ -175,6 +175,19 @@
       "bonusPrimeiroDia": "🌟 Bônus 1ª vitória do dia: +{bonus} 🪙",
       "ganhos": "+{moedas} 🪙 · +{diversao} 🎮 · +{xp} XP",
       "jogarNovamente": "Jogar de novo",
+      "cozy": {
+        "slidingPreview": "Imagem completa",
+        "slidingInstrucao": "Deslize as peças de madeira para montar a cena do piquenique!",
+        "labirintoInstrucao": "Guie seu bichinho até a fonte encantada ⛲!",
+        "abelhaChegando": "🐝 Abelhinha brincalhona aparece em {n}s",
+        "abelhaAlerta": "🐝 A abelhinha acordou! Corra pra fonte!",
+        "decoderInstrucao": "Ajuste os cristais até alinhar todas as ondas musicais!",
+        "decoderPronto": "✨ Ondas em harmonia! Toque para sintonizar!",
+        "decoderOk": "✨ Sintonia perfeita do Santuário!",
+        "decoderBotao": "✨ Sintonizar Cristais",
+        "stealthInstrucao": "Chegue ao baú de petiscos 🎁 sem entrar na luz das lanternas 🏮!",
+        "stealthAchado": "😳 Achou! A lanterna iluminou você!"
+      },
       "catalogo": {
         "simon": {
           "nome": "Ritmo dos Cristais",

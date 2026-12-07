@@ -31,6 +31,8 @@ function shuffleSolvable(size) {
 
 export default function PuzzleSlidingTiles({ onSolve, onFail, config = {} }) {
   const { t } = useLanguage()
+  const isTama = config.theme === 'tama'
+  const puzzleImage = config.puzzleImage || null
   const size = config.size || 3
   const total = size * size
   const goal = Array.from({ length: total - 1 }, (_, i) => i + 1).concat(null)
@@ -92,6 +94,56 @@ export default function PuzzleSlidingTiles({ onSolve, onFail, config = {} }) {
     window.addEventListener('keydown', handleKey)
     return () => window.removeEventListener('keydown', handleKey)
   }, [board, blankIdx, done])
+
+  if (isTama) {
+    return (
+      <div className="t2-puz t2-puz-sliding" data-usa-setas>
+        <div className="t2-sliding-top">
+          <div className="t2-puz-pill">{t('games.minigames.sliding.movimentos', { n: moves })}</div>
+          {puzzleImage && (
+            <div className="t2-sliding-preview" title={t('tama.minigames.cozy.slidingPreview')}>
+              <img src={puzzleImage} alt="" />
+            </div>
+          )}
+        </div>
+        <p className="t2-puz-desc">{t('tama.minigames.cozy.slidingInstrucao')}</p>
+
+        <div className="t2-sliding-frame">
+          <div className="t2-sliding-grid" style={{ gridTemplateColumns: `repeat(${size}, 1fr)` }}>
+            {board.map((tile, idx) => {
+              const targetIdx = tile !== null ? tile - 1 : -1
+              const targetRow = targetIdx >= 0 ? Math.floor(targetIdx / size) : 0
+              const targetCol = targetIdx >= 0 ? targetIdx % size : 0
+              const posX = size > 1 ? (targetCol / (size - 1)) * 100 : 0
+              const posY = size > 1 ? (targetRow / (size - 1)) * 100 : 0
+              const isCorrect = tile !== null && tile === goal[idx]
+              return (
+                <motion.button
+                  type="button"
+                  key={tile ?? 'blank'}
+                  className={`t2-sliding-tile ${tile === null ? 'is-blank' : ''} ${isCorrect ? 'is-correct' : ''}`}
+                  style={
+                    tile !== null && puzzleImage
+                      ? {
+                          backgroundImage: `url(${puzzleImage})`,
+                          backgroundSize: `${size * 100}% ${size * 100}%`,
+                          backgroundPosition: `${posX}% ${posY}%`,
+                        }
+                      : undefined
+                  }
+                  onClick={() => tryMove(idx)}
+                  disabled={tile === null || done}
+                  whileTap={tile !== null && !done ? { scale: 0.95 } : {}}
+                >
+                  {tile !== null && <span className="t2-sliding-num">{tile}</span>}
+                </motion.button>
+              )
+            })}
+          </div>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="puzzle-container" data-usa-setas>
