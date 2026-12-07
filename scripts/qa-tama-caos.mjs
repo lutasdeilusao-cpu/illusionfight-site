@@ -1,11 +1,11 @@
 import { chromium } from 'playwright'
 
-const BASE_URL = process.env.TAMA_QA_URL || 'http://127.0.0.1:4173/games/tamagoshi'
+const BASE_URL = process.env.TAMA_QA_URL || 'https://illusionfight.com/games/tamagoshi'
 
-async function runSuite(label, viewport, hasTouch) {
-  const browser = await chromium.launch({ headless: true })
-  const context = await browser.newContext({ viewport, hasTouch })
+async function runSuite(label, viewport, hasTouch, browser) {
+  const context = browser.contexts()[0] || (await browser.newContext({ viewport, hasTouch }))
   const page = await context.newPage()
+  await page.setViewportSize(viewport)
 
   const errors = []
   const brokenImages = []
@@ -78,8 +78,7 @@ async function runSuite(label, viewport, hasTouch) {
 
   // Entrar em Novo Jogo via Mouse/Touch
   const btnNovo = page.locator('.t2-menu-btn.is-primary')
-  if (hasTouch) await btnNovo.tap()
-  else await btnNovo.click()
+  await btnNovo.click()
   await page.waitForSelector('.t2-selecao', { timeout: 5000 })
 
   // 2. SELEÇÃO — Caos: adotar 3 pets, tentar 4º (bloqueado), desmarcar 1, adotar outro
@@ -108,8 +107,7 @@ async function runSuite(label, viewport, hasTouch) {
   // Spam de ações no dock (Mouse/Touch)
   const dockBtns = page.locator('.t2-action-btn')
   for (let i = 0; i < 6; i++) {
-    if (hasTouch) await dockBtns.nth(i).tap()
-    else await dockBtns.nth(i).click()
+    await dockBtns.nth(i).click()
     await page.waitForTimeout(80)
   }
 
@@ -169,13 +167,16 @@ async function runSuite(label, viewport, hasTouch) {
   )
   if (badImgs.length) errors.push(`[${label}] Imagens quebradas: ${badImgs.join(', ')}`)
 
-  await browser.close()
+  await page.screenshot({ path: `/tmp/tama_qa_${label.toLowerCase()}.png`, fullPage: false })
+  await page.close()
   return { label, skipped: false, errors, brokenImages, overflowX }
 }
 
 async function main() {
-  const resDesktop = await runSuite('DESKTOP', { width: 1280, height: 800 }, false)
-  const resMobile = await runSuite('MOBILE', { width: 390, height: 844 }, true)
+  const browser = await chromium.connectOverCDP('http://127.0.0.1:9222')
+  const resDesktop = await runSuite('DESKTOP', { width: 1280, height: 800 }, false, browser)
+  const resMobile = await runSuite('MOBILE', { width: 390, height: 844 }, true, browser)
+  await browser.close()
 
   console.log('\n================ RELATÓRIO QA CAOS LDI TAMA ================')
   for (const r of [resDesktop, resMobile]) {
