@@ -48,11 +48,14 @@ export default function Selecao2() {
 
         <div className="t2-sel-actions">
           {gamepadName && <span className="t2-pad-badge">🎮 Gamepad ativo</span>}
+          <button className="t2-btn-ghost" onClick={() => setScreen('titulo')}>
+            ← Início
+          </button>
           <button className="t2-btn-ghost" onClick={sortearTresPets}>
             🎲 Sortear 3
           </button>
-          <button className="t2-btn-qa" onClick={toggleQa}>
-            ⚡ QA
+          <button className="t2-btn-icon" onClick={toggleQa} title="Opções">
+            ⚙️
           </button>
           {pets.length > 0 && (
             <button className="t2-btn-primary" onClick={() => setScreen('santuario')}>

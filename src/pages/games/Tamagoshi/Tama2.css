@@ -801,3 +801,207 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   TELA INICIAL DE JOGO (TITLE SCREEN) & VISUAL CONSOLE COZY
+   ========================================================================== */
+.t2-titulo {
+  position: relative;
+  min-height: 100dvh;
+  width: 100%;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px;
+}
+
+.t2-titulo-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 35%, rgba(15, 23, 42, 0.2) 0%, rgba(15, 23, 42, 0.72) 100%);
+  pointer-events: none;
+}
+
+.t2-titulo-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+}
+
+.t2-logo-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.t2-logo-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  color: #fde68a;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+  margin-bottom: 4px;
+}
+
+.t2-logo-title {
+  margin: 0;
+  font-size: clamp(2.8rem, 10vw, 4.2rem);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  background: linear-gradient(180deg, #fffbeb 0%, #fde047 52%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 6px 0 rgba(120, 53, 15, 0.92)) drop-shadow(0 14px 24px rgba(0, 0, 0, 0.55));
+}
+
+.t2-logo-sub {
+  margin: 8px 0 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #f8fafc;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+}
+
+.t2-titulo-pets {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  margin: -4px 0;
+}
+
+.t2-titulo-menu {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.t2-menu-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  background: rgba(15, 23, 42, 0.78);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 5px 0 rgba(2, 6, 23, 0.75), 0 10px 24px rgba(0, 0, 0, 0.35);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+}
+
+.t2-menu-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(30, 41, 59, 0.92);
+}
+
+.t2-menu-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 rgba(2, 6, 23, 0.75);
+}
+
+.t2-menu-btn.is-primary {
+  background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 55%, #d97706 100%);
+  color: #1e1b4b;
+  border-color: #fef3c7;
+  box-shadow: 0 5px 0 #92400e, 0 12px 26px rgba(245, 158, 11, 0.45);
+}
+
+.t2-menu-btn.is-primary:hover {
+  background: linear-gradient(180deg, #fde047 0%, #fbbf24 55%, #f59e0b 100%);
+}
+
+.t2-titulo-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.t2-titulo-hint {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: rgba(248, 250, 252, 0.85);
+  background: rgba(15, 23, 42, 0.55);
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+/* Botões icônicos da HUD de Jogo (substitui botão QA) */
+.t2-btn-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  border: 2px solid rgba(254, 243, 199, 0.28);
+  background: linear-gradient(180deg, rgba(51, 65, 85, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%);
+  color: #fff;
+  font-size: 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(2, 6, 23, 0.7);
+  transition: transform 0.14s ease;
+}
+
+.t2-btn-icon:hover {
+  transform: translateY(-2px);
+  border-color: #fde047;
+}
+
+/* Acabamento Cozy Game na HUD do Santuário */
+.t2-topbar,
+.t2-card-panel {
+  border: 2px solid rgba(254, 243, 199, 0.2);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.t2-action-btn {
+  border: 2px solid rgba(254, 243, 199, 0.22);
+  box-shadow: 0 4px 0 rgba(2, 6, 23, 0.75);
+}
+
+.t2-action-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(2, 6, 23, 0.75);
+}
+
+/* Abas do Modal de Opções */
+.t2-opt-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.t2-opt-tab {
+  padding: 9px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(30, 41, 59, 0.75);
+  color: #cbd5e1;
+  font-weight: 800;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.t2-opt-tab.is-on {
+  background: linear-gradient(135deg, #f59e0b, #ec4899);
+  color: #fff;
+  border-color: transparent;
+}
