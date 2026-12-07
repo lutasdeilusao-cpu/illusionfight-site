@@ -1,0 +1,506 @@
+/* ══════════════════════════════════════════════════════════════
+   Tama2Extras.css — Safe Areas Android/iOS, Mercado, Minigames,
+   Bonificacao Diaria, Notificacoes e Polimento Mobile Nativo
+   ══════════════════════════════════════════════════════════════ */
+
+.t2-root {
+  overscroll-behavior: none;
+}
+
+.t2-root.is-native {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.t2-btn-full {
+  width: 100%;
+}
+
+.t2-btn-span-all {
+  grid-column: 1 / -1;
+}
+
+.t2-btn-sm {
+  padding: 8px 12px;
+  font-size: 0.82rem;
+}
+
+.t2-sel-cta-btn {
+  width: 100%;
+  max-width: 360px;
+  padding: 14px 20px;
+  font-size: 1rem;
+}
+
+.t2-particle-xy {
+  bottom: auto;
+}
+
+.t2-opt-warn {
+  margin: 6px 0 0;
+  font-size: 0.78rem;
+  color: #FCA5A5;
+}
+
+.t2-pill.is-clickable {
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  cursor: pointer;
+}
+
+/* ── Toast & Banners ─────────────────────────────────────── */
+.t2-global-toast {
+  margin: 6px 12px 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.92), rgba(5, 150, 105, 0.92));
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+}
+
+.t2-notif-banner,
+.t2-checkin-banner {
+  margin: 8px 12px 0;
+  padding: 10px 14px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.t2-notif-banner {
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #E2E8F0;
+}
+
+.t2-notif-banner p {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  opacity: 0.88;
+}
+
+.t2-notif-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.t2-checkin-banner {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(217, 70, 239, 0.18));
+  border: 1px solid rgba(251, 191, 36, 0.5);
+  color: #FEF3C7;
+}
+
+.t2-checkin-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.85rem;
+}
+
+.t2-checkin-info span {
+  font-size: 0.76rem;
+  color: #FDE68A;
+}
+
+/* ── Renomear Pet & Bau Diario ───────────────────────────── */
+.t2-pet-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.t2-btn-rename {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  padding: 3px 7px;
+  cursor: pointer;
+  font-size: 0.78rem;
+}
+
+.t2-rename-form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.t2-rename-input {
+  width: 130px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(15, 23, 42, 0.85);
+  color: #fff;
+  font-size: 0.85rem;
+}
+
+.t2-chest-wrap {
+  margin-top: 10px;
+  text-align: center;
+}
+
+.t2-chest-done {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #34D399;
+}
+
+.t2-chest-hint {
+  display: inline-block;
+  font-size: 0.76rem;
+  color: #94A3B8;
+}
+
+/* ── Dock com 8 botoes (4x2 no mobile, 8x1 no desktop) ───── */
+.t2-action-dock.t2-action-dock-8 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+@media (min-width: 900px) {
+  .t2-action-dock.t2-action-dock-8 {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+
+.t2-action-btn.is-feature {
+  border-color: rgba(251, 191, 36, 0.48);
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.22), rgba(15, 23, 42, 0.88));
+}
+
+/* ── Mercado Modal ───────────────────────────────────────── */
+.t2-market-panel,
+.t2-mini-panel {
+  max-width: 680px;
+  width: calc(100% - 20px);
+  max-height: 90vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.t2-market-banner {
+  position: relative;
+  width: 100%;
+  height: 120px;
+  border-radius: 14px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  flex-shrink: 0;
+}
+
+.t2-banner-img,
+.t2-thumb-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.t2-market-hero-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.t2-market-hero-right .t2-pill {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.t2-market-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.t2-market-tabs .t2-opt-tab {
+  font-size: 0.72rem;
+  padding: 8px 4px;
+  line-height: 1.2;
+  white-space: normal;
+  word-break: break-word;
+  text-align: center;
+}
+
+.t2-market-toast {
+  padding: 8px 12px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.t2-market-toast.is-ok {
+  background: rgba(16, 185, 129, 0.22);
+  border: 1px solid rgba(16, 185, 129, 0.55);
+  color: #A7F3D0;
+}
+
+.t2-market-toast.is-err {
+  background: rgba(239, 68, 68, 0.22);
+  border: 1px solid rgba(239, 68, 68, 0.55);
+  color: #FECACA;
+}
+
+.t2-market-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.t2-market-empty {
+  text-align: center;
+  padding: 24px 12px;
+  color: #94A3B8;
+  font-size: 0.9rem;
+}
+
+.t2-market-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.t2-market-card.is-owned {
+  border-color: rgba(52, 211, 153, 0.5);
+}
+
+.t2-market-icon {
+  font-size: 1.9rem;
+  width: 44px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.t2-market-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.t2-market-info strong {
+  display: block;
+  font-size: 0.94rem;
+  color: #F8FAFC;
+}
+
+.t2-market-info p {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  color: #CBD5E1;
+}
+
+.t2-market-qty {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #38BDF8;
+}
+
+.t2-market-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.t2-owned-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #34D399;
+}
+
+/* ── Minigames Modal ─────────────────────────────────────── */
+.t2-mini-energy-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  font-size: 0.84rem;
+  color: #D1FAE5;
+  margin-bottom: 12px;
+}
+
+.t2-mini-warn {
+  color: #FCA5A5;
+  font-size: 0.8rem;
+}
+
+.t2-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.t2-mini-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--mini-color, #38BDF8) 45%, transparent);
+  background: rgba(15, 23, 42, 0.82);
+  color: #F8FAFC;
+  cursor: pointer;
+}
+
+.t2-mini-thumb {
+  position: relative;
+  height: 116px;
+  overflow: hidden;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--mini-color, #38BDF8) 38%, #0F172A), #1E293B);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 8px 10px;
+}
+
+.t2-mini-thumb.has-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.05), rgba(15, 23, 42, 0.72));
+}
+
+.t2-mini-emoji,
+.t2-mini-cost {
+  position: relative;
+  z-index: 2;
+}
+
+.t2-mini-emoji {
+  font-size: 1.5rem;
+}
+
+.t2-mini-cost {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.82);
+  color: #FDE68A;
+}
+
+.t2-mini-info {
+  padding: 10px 12px 12px;
+}
+
+.t2-mini-info strong {
+  display: block;
+  font-size: 0.94rem;
+}
+
+.t2-mini-info p {
+  margin: 4px 0 0;
+  font-size: 0.78rem;
+  color: #CBD5E1;
+}
+
+.t2-mini-info small {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 0.72rem;
+  color: #38BDF8;
+}
+
+.t2-mini-dif-wrap,
+.t2-mini-stage,
+.t2-mini-result {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  text-align: center;
+}
+
+.t2-mini-dif-list {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.t2-mini-dif-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 8px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--dif-color, #22C55E) 55%, transparent);
+  background: rgba(15, 23, 42, 0.85);
+  color: #F8FAFC;
+  cursor: pointer;
+}
+
+.t2-mini-dif-btn strong {
+  color: var(--dif-color, #22C55E);
+  font-size: 0.95rem;
+}
+
+.t2-mini-dif-btn span {
+  font-size: 0.76rem;
+  color: #FDE68A;
+}
+
+.t2-mini-dif-btn small {
+  font-size: 0.7rem;
+  color: #94A3B8;
+}
+
+.t2-mini-stage-body {
+  width: 100%;
+  padding: 10px;
+  border-radius: 14px;
+  background: rgba(2, 6, 23, 0.82);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+.t2-mini-result-emoji {
+  font-size: 3rem;
+}
+
+.t2-mini-gains {
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(16, 185, 129, 0.5);
+  color: #A7F3D0;
+  font-weight: 700;
+}
+
+.t2-mini-bonus {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #FDE68A;
+}
+
+.t2-mini-result-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}

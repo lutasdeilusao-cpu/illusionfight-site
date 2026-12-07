@@ -1,0 +1,273 @@
+import { useEffect, useState } from 'react'
+import { useLanguage } from '../../../../context/LanguageContext'
+import { platform } from '../../../../platform'
+import {
+  PuzzleDecoder,
+  PuzzleLabirinto,
+  PuzzleSimonSays,
+  PuzzleSlidingTiles,
+  PuzzleStealthGrid,
+} from '../../../../components/Puzzles'
+import {
+  MINIGAME_DIFICULDADES,
+  TAMA_MINIGAMES,
+} from '../data/tama2Economy'
+import { getCriaturaById } from '../data/tama2Catalog'
+import { useTama2Store } from '../store/useTama2Store'
+import { sfx } from '../sfx'
+
+const MINI_ARTES_GLOB = import.meta.glob('../arte/mini-*.webp', {
+  eager: true,
+  import: 'default',
+})
+
+function arteDoMinigame(id) {
+  const key = `../arte/mini-${id}.webp`
+  return MINI_ARTES_GLOB[key] || null
+}
+
+const STEALTH_CFG = {
+  easy:   { size: 4, hasTimer: true, timerSegundos: 35, cameraCount: 3, visionRange: 2 },
+  medium: { size: 7, hasTimer: true, timerSegundos: 60, cameraCount: 5, visionRange: 2 },
+  hard:   { size: 10, hasTimer: true, timerSegundos: 85, cameraCount: 7, visionRange: 3 },
+}
+
+function formatTempo(ms) {
+  if (!ms) return '--'
+  const s = Math.floor(ms / 1000)
+  const m = Math.floor(s / 60)
+  return m > 0 ? `${m}m ${s % 60}s` : `${s}s`
+}
+
+export default function MinigamesModal({ open, onClose }) {
+  const { t } = useLanguage()
+  const [fase, setFase] = useState('hub') // 'hub' | 'dificuldade' | 'jogando' | 'resultado'
+  const [jogo, setJogo] = useState(null)
+  const [dif, setDif] = useState('easy')
+  const [inicioMs, setInicioMs] = useState(0)
+  const [resultado, setResultado] = useState(null)
+  const [erroEnergia, setErroEnergia] = useState(false)
+
+  const {
+    pets,
+    activeIndex,
+    moedas,
+    minigameRecordes,
+    consumirEnergiaMinigame,
+    registrarResultadoMinigame,
+  } = useTama2Store()
+
+  useEffect(() => {
+    if (!open) {
+      setFase('hub')
+      setJogo(null)
+      setResultado(null)
+      setErroEnergia(false)
+    }
+  }, [open])
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        if (fase === 'hub') onClose()
+        else setFase('hub')
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open, fase, onClose])
+
+  if (!open) return null
+
+  const activePet = pets[activeIndex] || pets[0]
+  const petNome = activePet?.apelido || (activePet ? getCriaturaById(activePet.criaturaId).nome : '')
+  const energiaPet = Math.round(activePet?.energia || 0)
+
+  const abrirDificuldade = (g) => {
+    sfx.clique()
+    setErroEnergia(false)
+    setJogo(g)
+    setFase('dificuldade')
+  }
+
+  const iniciarPartida = (dificuldade) => {
+    if (!jogo) return
+    const ok = consumirEnergiaMinigame(jogo.id)
+    if (!ok) {
+      sfx.erro()
+      platform.haptics.notification('error')
+      setErroEnergia(true)
+      return
+    }
+    sfx.sucesso()
+    platform.haptics.impact('light')
+    setErroEnergia(false)
+    setDif(dificuldade)
+    setInicioMs(Date.now())
+    setResultado(null)
+    setFase('jogando')
+  }
+
+  const finalizar = (venceu) => {
+    const tempoMs = Math.max(500, Date.now() - inicioMs)
+    const resumo = registrarResultadoMinigame({
+      gameId: jogo.id,
+      difficulty: dif,
+      venceu,
+      tempoMs,
+    })
+    if (venceu) {
+      sfx.conclusao()
+      platform.haptics.notification('success')
+    } else {
+      sfx.erro()
+      platform.haptics.impact('medium')
+    }
+    setResultado({ venceu, tempoMs, ...resumo })
+    setFase('resultado')
+  }
+
+  const renderPuzzle = () => {
+    if (!jogo) return null
+    const props = { onSolve: () => finalizar(true), onFail: () => finalizar(false) }
+    switch (jogo.id) {
+      case 'simon':
+        return <PuzzleSimonSays {...props} config={{ difficulty: dif }} />
+      case 'sliding':
+        return <PuzzleSlidingTiles {...props} config={{ size: dif === 'hard' ? 5 : dif === 'medium' ? 4 : 3 }} />
+      case 'labirinto':
+        return <PuzzleLabirinto {...props} config={{ difficulty: dif }} />
+      case 'decoder':
+        return <PuzzleDecoder {...props} config={{ difficulty: dif }} />
+      case 'stealth':
+        return <PuzzleStealthGrid {...props} config={STEALTH_CFG[dif] || STEALTH_CFG.easy} />
+      default:
+        return null
+    }
+  }
+
+  return (
+    <div className="t2-qa-backdrop" onClick={fase === 'jogando' ? undefined : onClose}>
+      <div className="t2-qa-panel t2-mini-panel" onClick={(e) => e.stopPropagation()}>
+        <div className="t2-qa-header">
+          <div>
+            <strong>{t('tama.minigames.titulo')}</strong>
+            <span className="t2-qa-sub">{t('tama.minigames.subtitulo', { nome: petNome })}</span>
+          </div>
+          <div className="t2-market-hero-right">
+            <span className="t2-pill is-coin">🪙 {moedas}</span>
+            <button className="t2-qa-close" onClick={onClose} aria-label={t('tama.opcoes.fecharAria')}>
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <div className="t2-mini-energy-bar">
+          <span>{t('tama.minigames.energiaAtual', { nome: petNome, val: energiaPet })}</span>
+          {erroEnergia && <strong className="t2-mini-warn">{t('tama.minigames.semEnergia', { nome: petNome })}</strong>}
+        </div>
+
+        {fase === 'hub' && (
+          <div className="t2-mini-grid">
+            {TAMA_MINIGAMES.map((g) => {
+              const arte = arteDoMinigame(g.id)
+              const rec = minigameRecordes?.[`${g.id}_easy`]
+              return (
+                <button
+                  key={g.id}
+                  type="button"
+                  className="t2-mini-card"
+                  style={{ '--mini-color': g.cor }}
+                  onClick={() => abrirDificuldade(g)}
+                >
+                  <div className={`t2-mini-thumb ${arte ? 'has-art' : ''}`}>
+                    {arte && <img src={arte} alt="" className="t2-thumb-img" decoding="sync" />}
+                    <span className="t2-mini-emoji">{g.emoji}</span>
+                    <span className="t2-mini-cost">{t('tama.minigames.custoEnergia', { custo: g.custoEnergia })}</span>
+                  </div>
+                  <div className="t2-mini-info">
+                    <strong>{t(`tama.minigames.catalogo.${g.id}.nome`)}</strong>
+                    <p>{t(`tama.minigames.catalogo.${g.id}.desc`)}</p>
+                    {rec && <small>{t('tama.minigames.recorde', { tempo: formatTempo(rec) })}</small>}
+                  </div>
+                </button>
+              )
+            })}
+          </div>
+        )}
+
+        {fase === 'dificuldade' && jogo && (
+          <div className="t2-mini-dif-wrap">
+            <div className="t2-mini-dif-head">
+              <h3>
+                {jogo.emoji} {t(`tama.minigames.catalogo.${jogo.id}.nome`)}
+              </h3>
+              <p>{t('tama.minigames.escolhaDificuldade')}</p>
+            </div>
+            <div className="t2-mini-dif-list">
+              {Object.values(MINIGAME_DIFICULDADES).map((d) => {
+                const labelKey = d.id === 'easy' ? 'facil' : d.id === 'medium' ? 'medio' : 'dificil'
+                const rec = minigameRecordes?.[`${jogo.id}_${d.id}`]
+                return (
+                  <button
+                    key={d.id}
+                    type="button"
+                    className="t2-mini-dif-btn"
+                    style={{ '--dif-color': d.cor }}
+                    onClick={() => iniciarPartida(d.id)}
+                  >
+                    <strong>{t(`tama.minigames.${labelKey}`)}</strong>
+                    <span>{t('tama.minigames.recompensa', { moedas: d.moedas, xp: d.xp })}</span>
+                    {rec && <small>{t('tama.minigames.recorde', { tempo: formatTempo(rec) })}</small>}
+                  </button>
+                )
+              })}
+            </div>
+            <button type="button" className="t2-btn-ghost" onClick={() => setFase('hub')}>
+              {t('tama.minigames.voltarParque')}
+            </button>
+          </div>
+        )}
+
+        {fase === 'jogando' && jogo && (
+          <div className="t2-mini-stage">
+            <div className="t2-mini-stage-body">{renderPuzzle()}</div>
+            <button type="button" className="t2-btn-ghost" onClick={() => setFase('hub')}>
+              {t('tama.minigames.voltarParque')}
+            </button>
+          </div>
+        )}
+
+        {fase === 'resultado' && resultado && jogo && (
+          <div className="t2-mini-result">
+            <div className="t2-mini-result-emoji">{resultado.venceu ? '🏆' : '💫'}</div>
+            <h3>{resultado.venceu ? t('tama.minigames.vitoriaTitulo') : t('tama.minigames.derrotaTitulo')}</h3>
+            {!resultado.venceu && <p>{t('tama.minigames.derrotaSub', { nome: petNome })}</p>}
+            <div className="t2-mini-gains">
+              {t('tama.minigames.ganhos', {
+                moedas: resultado.moedasGanhas,
+                diversao: resultado.diversaoGanho,
+                xp: resultado.xpGanho,
+              })}
+            </div>
+            {resultado.bonusPrimeiroDia > 0 && (
+              <div className="t2-mini-bonus">
+                {t('tama.minigames.bonusPrimeiroDia', { bonus: resultado.bonusPrimeiroDia })}
+              </div>
+            )}
+            <div className="t2-mini-result-actions">
+              <button type="button" className="t2-btn-primary" onClick={() => iniciarPartida(dif)}>
+                {t('tama.minigames.jogarNovamente')}
+              </button>
+              <button type="button" className="t2-btn-ghost" onClick={() => setFase('hub')}>
+                {t('tama.minigames.voltarParque')}
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}

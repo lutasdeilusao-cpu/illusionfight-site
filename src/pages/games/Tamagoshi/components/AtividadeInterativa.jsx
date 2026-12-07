@@ -1,38 +1,40 @@
 import { useEffect, useRef, useState } from 'react'
+import { useLanguage } from '../../../../context/LanguageContext'
+import { platform } from '../../../../platform'
 import { getCriaturaById } from '../data/tama2Catalog'
+import { MERCADO_ITENS } from '../data/tama2Economy'
+import { useTama2Store } from '../store/useTama2Store'
+import { sfx } from '../sfx'
 import TamaSprite6x from './TamaSprite6x'
 
-const COMIDAS = [
-  { id: 'petisco', emoji: '🍖', nome: 'Petisco' },
-  { id: 'fruta',   emoji: '🍓', nome: 'Frutinha' },
-  { id: 'bolinho', emoji: '🧁', nome: 'Bolinho' },
-]
+const COMIDA_BASICA = { id: 'petisco', emoji: '🍖', basica: true }
 
-/**
- * Mini-atividades táteis direto no palco do Santuário:
- * - alimentar: arraste a comida até a boca do bichinho (3 mordidas) ou aperte Espaço/A
- * - banhar: esfregue a esponja sobre o bichinho até limpar 100% (ou mexa Setas/Analógico)
- * - brincar: clique/rebata a bolinha 5 vezes para o bichinho pegar (ou Espaço/A)
- */
 export default function AtividadeInterativa({ modo, pet, onConcluir, onCancelar }) {
+  const { t } = useLanguage()
+  const inventario = useTama2Store((s) => s.inventario)
   const criatura = getCriaturaById(pet.criaturaId)
+  const petNome = pet.apelido || criatura.nome
   const stageRef = useRef(null)
   const petZoneRef = useRef(null)
 
-  const [progresso, setProgresso] = useState(0) // 0..100
+  const comidasDisponiveis = [
+    COMIDA_BASICA,
+    ...MERCADO_ITENS.filter((i) => i.categoria === 'comida' && (inventario?.[i.id] || 0) > 0).map(
+      (i) => ({ id: i.id, emoji: i.emoji, qty: inventario[i.id], basica: false })
+    ),
+  ]
+
+  const [progresso, setProgresso] = useState(0)
   const [fxList, setFxList] = useState([])
   const [mastigando, setMastigando] = useState(false)
 
-  // Estado Alimentar (drag da comida)
-  const [comidaSel, setComidaSel] = useState(COMIDAS[0])
+  const [comidaSel, setComidaSel] = useState(COMIDA_BASICA)
   const [draggingFood, setDraggingFood] = useState(false)
-  const [foodPos, setFoodPos] = useState({ x: 50, y: 82 }) // %
+  const [foodPos, setFoodPos] = useState({ x: 50, y: 82 })
 
-  // Estado Banho (posição da esponja)
   const [scrubPos, setScrubPos] = useState({ x: 50, y: 50 })
   const lastScrubRef = useRef({ x: 0, y: 0, ts: 0 })
 
-  // Estado Brincar (bolinha quicando)
   const [ballPos, setBallPos] = useState({ x: 25, y: 35 })
   const [acertos, setAcertos] = useState(0)
 
@@ -44,33 +46,53 @@ export default function AtividadeInterativa({ modo, pet, onConcluir, onCancelar 
     }, 900)
   }
 
-  // Finaliza automaticamente ao atingir 100%
   useEffect(() => {
     if (progresso >= 100) {
-      const t = setTimeout(() => onConcluir(modo), 550)
-      return () => clearTimeout(t)
+      const timer = setTimeout(
+        () => onConcluir(modo, comidaSel.basica ? {} : { itemId: comidaSel.id }),
+        520
+      )
+      return () => clearTimeout(timer)
     }
-  }, [progresso, modo, onConcluir])
+  }, [progresso, modo, comidaSel, onConcluir])
 
-  // Move a bolinha a cada 1.4s no modo Brincar
   useEffect(() => {
     if (modo !== 'brincar' || progresso >= 100) return
     const id = setInterval(() => {
-      setBallPos({
-        x: 16 + Math.random() * 68,
-        y: 20 + Math.random() * 48,
-      })
+      setBallPos({ x: 16 + Math.random() * 68, y: 20 + Math.random() * 48 })
     }, 1450)
     return () => clearInterval(id)
   }, [modo, progresso])
 
-  // Suporte a Teclado & Gamepad dentro da atividade!
+  const darMordida = () => {
+    sfx.drop()
+    platform.haptics.impact('medium')
+    setMastigando(true)
+    spawnFx(comidaSel.emoji, 50, 42)
+    spawnFx('😋', 56, 34)
+    setProgresso((p) => Math.min(100, p + 34))
+    setTimeout(() => setMastigando(false), 450)
+  }
+
+  const acertarBolinha = () => {
+    sfx.sucesso()
+    platform.haptics.impact('light')
+    const prox = acertos + 1
+    setAcertos(prox)
+    spawnFx('⭐', ballPos.x, ballPos.y)
+    spawnFx('✨', 50, 40)
+    setProgresso(Math.min(100, prox * 20))
+    setBallPos({ x: 16 + Math.random() * 68, y: 20 + Math.random() * 48 })
+  }
+
   useEffect(() => {
     const avancarTeclado = () => {
       if (progresso >= 100) return
       if (modo === 'alimentar') {
         darMordida()
       } else if (modo === 'banhar') {
+        sfx.swipe()
+        platform.haptics.impact('light')
         setProgresso((p) => Math.min(100, p + 14))
         spawnFx('🫧', 35 + Math.random() * 30, 35 + Math.random() * 30)
       } else if (modo === 'brincar') {
@@ -102,9 +124,7 @@ export default function AtividadeInterativa({ modo, pet, onConcluir, onCancelar 
           onCancelar()
           return
         }
-        if (aDown && !prevA) {
-          avancarTeclado()
-        }
+        if (aDown && !prevA) avancarTeclado()
         prevA = aDown
         prevB = bDown
       }
@@ -116,27 +136,7 @@ export default function AtividadeInterativa({ modo, pet, onConcluir, onCancelar 
       window.removeEventListener('keydown', onKey)
       cancelAnimationFrame(rafId)
     }
-  }, [modo, progresso, onCancelar])
-
-  const darMordida = () => {
-    setMastigando(true)
-    spawnFx(comidaSel.emoji, 50, 42)
-    spawnFx('😋', 56, 34)
-    setProgresso((p) => Math.min(100, p + 34))
-    setTimeout(() => setMastigando(false), 450)
-  }
-
-  const acertarBolinha = () => {
-    const prox = acertos + 1
-    setAcertos(prox)
-    spawnFx('⭐', ballPos.x, ballPos.y)
-    spawnFx('✨', 50, 40)
-    setProgresso(Math.min(100, prox * 20))
-    setBallPos({
-      x: 16 + Math.random() * 68,
-      y: 20 + Math.random() * 48,
-    })
-  }
+  }, [modo, progresso, onCancelar, comidaSel, acertos, ballPos])
 
   const handlePointerMove = (e) => {
     const rect = stageRef.current?.getBoundingClientRect()
@@ -146,7 +146,6 @@ export default function AtividadeInterativa({ modo, pet, onConcluir, onCancelar 
 
     if (modo === 'alimentar' && draggingFood) {
       setFoodPos({ x: xPct, y: yPct })
-      // Verifica se chegou na boca/centro do pet
       const petRect = petZoneRef.current?.getBoundingClientRect()
       if (
         petRect &&
@@ -174,6 +173,8 @@ export default function AtividadeInterativa({ modo, pet, onConcluir, onCancelar 
         const dy = Math.abs(e.clientY - lastScrubRef.current.y)
         if (dx + dy > 16 && now - lastScrubRef.current.ts > 90) {
           lastScrubRef.current = { x: e.clientX, y: e.clientY, ts: now }
+          sfx.swipe()
+          platform.haptics.impact('light')
           setProgresso((p) => Math.min(100, p + 9))
           spawnFx('🫧', xPct, yPct)
         }
@@ -192,12 +193,23 @@ export default function AtividadeInterativa({ modo, pet, onConcluir, onCancelar 
           ? 'banho'
           : 'brincando'
 
+  const nomeComidaSel = comidaSel.basica
+    ? t('tama.comidas.petisco')
+    : t(`tama.mercado.itens.${comidaSel.id}.nome`)
+
   const titulo =
     modo === 'alimentar'
-      ? `🍖 Leve ${comidaSel.nome} até a boca de ${criatura.nome}!`
+      ? t('tama.atividade.tituloAlimentar', { comida: nomeComidaSel, nome: petNome })
       : modo === 'banhar'
-        ? `🛁 Esfregue a esponja em ${criatura.nome} até brilhar!`
-        : `🎮 Toque na bolinha para brincar com ${criatura.nome} (${acertos}/5)!`
+        ? t('tama.atividade.tituloBanhar', { nome: petNome })
+        : t('tama.atividade.tituloBrincar', { nome: petNome, acertos })
+
+  const dicaKey =
+    modo === 'alimentar'
+      ? platform.features.showPointerHints ? 'dicaAlimentarFull' : 'dicaAlimentarTouch'
+      : modo === 'banhar'
+        ? platform.features.showPointerHints ? 'dicaBanharFull' : 'dicaBanharTouch'
+        : platform.features.showPointerHints ? 'dicaBrincarFull' : 'dicaBrincarTouch'
 
   return (
     <div
@@ -211,7 +223,7 @@ export default function AtividadeInterativa({ modo, pet, onConcluir, onCancelar 
     >
       <div className="t2-ativ-top">
         <div className="t2-ativ-title">{titulo}</div>
-        <button className="t2-qa-close" onClick={onCancelar} aria-label="Sair da atividade">
+        <button className="t2-qa-close" onClick={onCancelar} aria-label={t('tama.atividade.sairAria')}>
           ✕
         </button>
       </div>
@@ -220,21 +232,21 @@ export default function AtividadeInterativa({ modo, pet, onConcluir, onCancelar 
         <div className="t2-ativ-progress-fill" style={{ width: `${progresso}%` }} />
       </div>
 
-      {/* Partículas da atividade */}
       <div className="t2-particles" aria-hidden="true">
         {fxList.map((f) => (
-          <span key={f.id} className="t2-particle" style={{ left: `${f.x}%`, top: `${f.y}%`, bottom: 'auto' }}>
+          <span key={f.id} className="t2-particle t2-particle-xy" style={{ left: `${f.x}%`, top: `${f.y}%` }}>
             {f.emoji}
           </span>
         ))}
       </div>
 
-      {/* Pet central na atividade */}
       <div
         ref={petZoneRef}
         className={`t2-ativ-pet-zone ${mastigando ? 'is-chomp' : ''}`}
-        onPointerDown={(e) => {
+        onPointerDown={() => {
           if (modo === 'banhar') {
+            sfx.swipe()
+            platform.haptics.impact('light')
             setProgresso((p) => Math.min(100, p + 8))
             spawnFx('🫧', 50, 45)
           }
@@ -249,7 +261,6 @@ export default function AtividadeInterativa({ modo, pet, onConcluir, onCancelar 
         )}
       </div>
 
-      {/* Controles específicos por atividade */}
       {modo === 'alimentar' && (
         <>
           <div
@@ -257,23 +268,32 @@ export default function AtividadeInterativa({ modo, pet, onConcluir, onCancelar 
             style={{ left: `${foodPos.x}%`, top: `${foodPos.y}%` }}
             onPointerDown={(e) => {
               e.currentTarget.setPointerCapture?.(e.pointerId)
+              sfx.drag()
               setDraggingFood(true)
             }}
-            title="Arraste até a boca do bichinho!"
+            title={t('tama.atividade.arrastarTitle')}
           >
             {comidaSel.emoji}
           </div>
           <div className="t2-food-tray">
-            {COMIDAS.map((c) => (
-              <button
-                key={c.id}
-                type="button"
-                className={`t2-food-pill ${comidaSel.id === c.id ? 'is-on' : ''}`}
-                onClick={() => setComidaSel(c)}
-              >
-                {c.emoji} {c.nome}
-              </button>
-            ))}
+            {comidasDisponiveis.map((c) => {
+              const label = c.basica
+                ? t('tama.comidas.petisco')
+                : `${t(`tama.mercado.itens.${c.id}.nome`)} ×${c.qty}`
+              return (
+                <button
+                  key={c.id}
+                  type="button"
+                  className={`t2-food-pill ${comidaSel.id === c.id ? 'is-on' : ''}`}
+                  onClick={() => {
+                    sfx.clique()
+                    setComidaSel(c)
+                  }}
+                >
+                  {c.emoji} {label}
+                </button>
+              )
+            })}
           </div>
         </>
       )}
@@ -294,17 +314,13 @@ export default function AtividadeInterativa({ modo, pet, onConcluir, onCancelar 
           className="t2-bounce-ball"
           style={{ left: `${ballPos.x}%`, top: `${ballPos.y}%` }}
           onPointerDown={acertarBolinha}
-          aria-label="Rebater bolinha"
+          aria-label={t('tama.atividade.rebaterAria')}
         >
           ⚽
         </button>
       )}
 
-      <div className="t2-ativ-hint">
-        {modo === 'alimentar' && 'Arraste a comida até a boca • Teclado/Gamepad: Espaço ou A'}
-        {modo === 'banhar' && 'Segure e esfregue em cima do pet • Teclado/Gamepad: Espaço ou A'}
-        {modo === 'brincar' && 'Clique/toque na bolinha 5x • Teclado/Gamepad: Espaço ou A'}
-      </div>
+      <div className="t2-ativ-hint">{t(`tama.atividade.${dicaKey}`)}</div>
     </div>
   )
 }

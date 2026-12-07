@@ -1,23 +1,31 @@
+import { useLanguage } from '../../../../context/LanguageContext'
+import { platform } from '../../../../platform'
 import { TAMA2_CRIATURAS } from '../data/tama2Catalog'
 import { useTama2Store } from '../store/useTama2Store'
+import { sfx } from '../sfx'
 import TamaSprite6x from '../components/TamaSprite6x'
 import { useTamaInput } from '../components/useTamaInput'
 
-const RESP_LABEL = [
-  { texto: 'Escolha de 1 a 3 bichinhos para começar!', cls: 'is-0' },
-  { texto: '1 bichinho • Ritmo Tranquilo', cls: 'is-1' },
-  { texto: '2 bichinhos • Agito em Dobro (eles conversam entre si!)', cls: 'is-2' },
-  { texto: '3 bichinhos • Caos Fofo! (Alta responsabilidade)', cls: 'is-3' },
+const RESP_KEYS = [
+  { key: 'tama.selecao.resp0', cls: 'is-0' },
+  { key: 'tama.selecao.resp1', cls: 'is-1' },
+  { key: 'tama.selecao.resp2', cls: 'is-2' },
+  { key: 'tama.selecao.resp3', cls: 'is-3' },
 ]
 
 export default function Selecao2() {
+  const { t } = useLanguage()
   const { pets, adotarPet, removerPet, setScreen, sortearTresPets, toggleQa } = useTama2Store()
 
   const handleToggleCriatura = (criaturaId) => {
     const jaTem = pets.find((p) => p.criaturaId === criaturaId)
     if (jaTem) {
+      sfx.swipe()
+      platform.haptics.impact('light')
       removerPet(jaTem.uid)
     } else if (pets.length < 3) {
+      sfx.sucesso()
+      platform.haptics.impact('medium')
       adotarPet(criaturaId)
     }
   }
@@ -35,31 +43,50 @@ export default function Selecao2() {
     enabled: true,
   })
 
-  const resp = RESP_LABEL[pets.length] || RESP_LABEL[3]
+  const resp = RESP_KEYS[pets.length] || RESP_KEYS[3]
 
   return (
     <div className="t2-selecao">
       <header className="t2-sel-header">
         <div className="t2-sel-title-wrap">
-          <span className="t2-badge-v2">LDI TAMA 2.0</span>
-          <h1>Escolha seus Bichinhos</h1>
-          <p className={`t2-resp-pill ${resp.cls}`}>{resp.texto}</p>
+          <span className="t2-badge-v2">{t('tama.brand.badge')}</span>
+          <h1>{t('tama.selecao.titulo')}</h1>
+          <p className={`t2-resp-pill ${resp.cls}`}>{t(resp.key)}</p>
         </div>
 
         <div className="t2-sel-actions">
-          {gamepadName && <span className="t2-pad-badge">🎮 Gamepad ativo</span>}
-          <button className="t2-btn-ghost" onClick={() => setScreen('titulo')}>
-            ← Início
+          {gamepadName && <span className="t2-pad-badge">{t('tama.selecao.gamepadAtivo')}</span>}
+          <button
+            className="t2-btn-ghost"
+            onClick={() => {
+              sfx.clique()
+              setScreen('titulo')
+            }}
+          >
+            {t('tama.selecao.inicio')}
           </button>
-          <button className="t2-btn-ghost" onClick={sortearTresPets}>
-            🎲 Sortear 3
+          <button
+            className="t2-btn-ghost"
+            onClick={() => {
+              sfx.sucesso()
+              platform.haptics.impact('medium')
+              sortearTresPets()
+            }}
+          >
+            {t('tama.selecao.sortear3')}
           </button>
-          <button className="t2-btn-icon" onClick={toggleQa} title="Opções">
+          <button className="t2-btn-icon" onClick={toggleQa} title={t('tama.selecao.opcoesTitle')}>
             ⚙️
           </button>
           {pets.length > 0 && (
-            <button className="t2-btn-primary" onClick={() => setScreen('santuario')}>
-              Ir pro Santuário ({pets.length}/3) →
+            <button
+              className="t2-btn-primary"
+              onClick={() => {
+                sfx.conclusao()
+                setScreen('santuario')
+              }}
+            >
+              {t('tama.selecao.irSantuario', { count: pets.length })}
             </button>
           )}
         </div>
@@ -81,8 +108,8 @@ export default function Selecao2() {
               disabled={bloqueado}
             >
               <div className="t2-card-top">
-                <span className="t2-card-rarity">{c.raridade}</span>
-                {adotado && <span className="t2-card-check">✓ No Grupo</span>}
+                <span className="t2-card-rarity">{t(`tama.raridades.${c.raridadeKey}`)}</span>
+                {adotado && <span className="t2-card-check">{t('tama.selecao.noGrupo')}</span>}
               </div>
 
               <div className="t2-card-sprite">
@@ -93,8 +120,8 @@ export default function Selecao2() {
                 <strong>
                   {c.emoji} {c.nome}
                 </strong>
-                <span className="t2-card-type">{c.tipo}</span>
-                <p>{c.tagline}</p>
+                <span className="t2-card-type">{t(`tama.tipos.${c.tipo}`)}</span>
+                <p>{t(`tama.criaturas.${c.id}.tagline`)}</p>
               </div>
             </button>
           )
@@ -103,17 +130,25 @@ export default function Selecao2() {
 
       {pets.length > 0 && (
         <div className="t2-sel-bottom-cta">
-          <button className="t2-btn-primary" style={{ width: '100%', maxWidth: 360, padding: '14px 20px', fontSize: '1rem' }} onClick={() => setScreen('santuario')}>
-            ▶ Ir pro Santuário ({pets.length}/3)
+          <button
+            className="t2-btn-primary t2-sel-cta-btn"
+            onClick={() => {
+              sfx.conclusao()
+              setScreen('santuario')
+            }}
+          >
+            {t('tama.selecao.irSantuarioBtn', { count: pets.length })}
           </button>
         </div>
       )}
 
-      <footer className="t2-input-hint">
-        <span>🖱️ Clique/Toque</span>
-        <span>⌨️ Setas/WASD + Enter</span>
-        <span>🎮 D-Pad + A (B voltar)</span>
-      </footer>
+      {(gamepadName || platform.features.showPointerHints) && (
+        <footer className="t2-input-hint">
+          <span>{t('tama.selecao.dicaMouse')}</span>
+          <span>{t('tama.selecao.dicaTeclado')}</span>
+          <span>{t('tama.selecao.dicaGamepad')}</span>
+        </footer>
+      )}
     </div>
   )
 }
