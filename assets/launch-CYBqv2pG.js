@@ -1,0 +1,2 @@
+var e=2027,t=[`isaiasgamedev@gmail.com`,`gramikgames@gmail.com`],n=`ldi-ver-como`;function r(){try{return localStorage.getItem(n)===`usuario`}catch{return!1}}var i=(e,n)=>n?.is_admin===!0||t.includes(e||``),a={includes:e=>!r()&&t.includes(e||``)},o=t;export{i as a,n as i,o as n,r as o,e as r,a as t};
+//# sourceMappingURL=launch-CYBqv2pG.js.map
