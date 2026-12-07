@@ -29,6 +29,8 @@ Fonte: `src/config/version.js` (HEAD) e git log dos últimos 4 dias.
 - **Jack Dream Beer: resíduos da visão do Isaias (07/12).** Não confirmado no git: combos e poder especial de Jack, Kim e Nina; HP no topo da tela (o HUD 1951 entrou em 0.14.9/0.14.11, conferir se cobre). Depois de cada bloco, rodar o Bot de Caos do Jack (ver doc `qa-caos-jack` na memória; conferir o comando antes de rodar).
 - Nenhuma outra tarefa de código em execução segundo o git.
 
+- **LDI Tama → APK Play Console (Gemini Neon, conversa `faf0f4b8`):** APK debug 4.4.1 aprovado no QA (390×844, 360×740). Commits 4.4.0/4.4.1 **só locais, sem push nem deploy, por pedido do Isaias**. Falta: (1) sprites dos 4 puzzles no ChatGPT (bloqueado: Chrome deslogado do ChatGPT) → vira 4.4.2; (2) teste no celular do Isaias + tirar a bolinha estilo Pokébola de `puzzle-picnic.webp`/`cenario-dia.webp`; (3) keystore + AAB release (`bundleTamaRelease`), política de privacidade com URL, ficha da loja PT/EN/ES + feature graphic 1024×500 + prints, IARC, Data Safety, teste interno.
+
 ## Fila (numerada, por prioridade)
 1. **Jack:** fechar os resíduos acima e passar o Bot de Caos a cada bloco.
 2. **TikTok e YouTube Shorts:** 199 legendas de TikTok já prontas em `AGENDA_POSTAGENS.csv`. Priorizar cortes com fala (renderam 3x a 5x mais views no YouTube) e agendar a próxima janela de 30 dias do TikTok. Não agendar nada no Instagram (desativado).

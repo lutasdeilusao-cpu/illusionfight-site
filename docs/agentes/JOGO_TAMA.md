@@ -26,5 +26,11 @@
 - `scripts/qa-tama-caos.mjs` (Playwright; `TAMA_QA_URL`, default o site de produção; gamepad virtual `__MOCK_PAD__`; falha em `pageerror`, `console.error` e assets 4xx de `tama-`/`cenario-`/`titulo-tama`), em viewports mobile e desktop.
 - Problema achado se corrige no jogo; "pronto" só com prints em vários tamanhos.
 
+## APK Android (1º app independente, Google Play)
+- Projeto Capacitor em `mobile/` (`appId com.illusionfight.tama`, flavor `tama`, `webDir dist/tama`). **`mobile/` e `docs/Mobile/` ficam no `.gitignore` de propósito** (ordem do Isaias: "tecnologia nossa, fica local"; o repo do site é público). Nunca commitar no SiteLDI.
+- Plataforma: `src/platform/index.js` (2 eixos). Build debug: `mobile/output/tama-vX.Y.Z-debug.apk` (`versionCode` = 4004001 pra 4.4.1).
+- Keystore de release: ainda não existe; vai em `~/.ldi-mobile-secrets/` (`release.keystore` + `keystore.properties`), fora de qualquer git.
+- Gradle sempre em baixa prioridade (`nice -n 19`).
+
 ## Docs relacionados
 - [UI_JOGOS](UI_JOGOS.md) · [BALANCEAMENTO](../Games/BALANCEAMENTO_DE_JOGOS.md) · [SITE_MAP](../../SITE_MAP.md)
