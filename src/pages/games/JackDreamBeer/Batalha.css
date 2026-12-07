@@ -18,8 +18,31 @@
   width: 36px;
   aspect-ratio: 1;
   overflow: hidden;
-  background: #11182a;
-  border: 1px solid var(--jdb-assinatura, var(--if-cyan));
+  background: #0d1220;
+  border: 1px solid #d4af37;
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.35), 0 0 0 1px #060910;
+}
+
+.jdb-retrato-6x {
+  background-repeat: no-repeat;
+  background-size: 300% 200%;
+  image-rendering: pixelated;
+  transition: filter .15s ease, border-color .15s ease;
+}
+
+.jdb-retrato-6x[data-estado="especial"] {
+  border-color: #ffe07a;
+  box-shadow: inset 0 0 0 1px rgba(255, 224, 122, 0.6), 0 0 8px rgba(255, 210, 90, 0.55);
+}
+
+.jdb-retrato-6x[data-estado="dano"] {
+  border-color: #ff4b5c;
+  box-shadow: inset 0 0 0 1px rgba(255, 75, 92, 0.7), 0 0 8px rgba(255, 55, 75, 0.6);
+}
+
+.jdb-retrato-6x[data-estado="ko"] {
+  filter: grayscale(.85) brightness(.72);
+  border-color: #5e6678;
 }
 
 .jdb-retrato-membro > img {
@@ -137,15 +160,22 @@
   justify-content: space-between;
   flex-wrap: wrap;
   column-gap: .5rem;
-  padding: .25rem .45rem;
-  border-bottom: 1px solid var(--if-edge);
-  background: var(--noite);
+  padding: .28rem .55rem;
+  border: 1px solid #c93b4b;
+  border-bottom: 2px solid #d4af37;
+  background: linear-gradient(180deg, rgba(28, 10, 16, 0.94), rgba(11, 14, 24, 0.94));
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.28), 0 4px 12px rgba(0, 0, 0, 0.6);
   text-align: start;
   font-size: .86em;
   line-height: 1.15;
 }
 
-.jdb-encontro span { color: var(--if-cyan); }
+.jdb-encontro strong {
+  color: #f6e7c1;
+  letter-spacing: .03em;
+}
+
+.jdb-encontro span { color: #ff8c7a; font-variant-numeric: tabular-nums; }
 
 .jdb-fala-jack {
   position: absolute;
@@ -208,17 +238,18 @@
 }
 
 .jdb-preview .jdb-luta-ficha {
+  position: relative;
   display: grid;
   gap: .24rem;
   min-width: 0;
   min-height: 44px;
-  padding: .3rem .4rem;
-  border: 1px solid var(--if-edge);
+  padding: .34rem .42rem;
+  border: 1px solid #b58f3d;
   border-image: none;
-  background: var(--noite);
-  color: var(--if-ink);
+  background: linear-gradient(180deg, #131b2c 0%, #090e18 100%);
+  color: #f3ead5;
   text-shadow: none;
-  box-shadow: inset 0 2px var(--jdb-assinatura);
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.24), inset 0 2px 0 var(--jdb-assinatura), 0 4px 12px rgba(0, 0, 0, 0.45);
   overflow-wrap: anywhere;
   font-size: .8em;
   text-align: start;
@@ -230,22 +261,43 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  column-gap: .3rem;
+  column-gap: .32rem;
+  min-width: 0;
 }
 
-.jdb-luta-retrato .jdb-retrato-membro { width: 26px; flex: none; }
-.jdb-luta-retrato strong { color: var(--jdb-assinatura); }
-.jdb-luta-condicao { justify-content: space-between; }
-.jdb-luta-vida { font-variant-numeric: tabular-nums; }
+.jdb-luta-retrato .jdb-retrato-membro { width: 32px; flex: none; }
+.jdb-luta-retrato strong {
+  color: var(--jdb-assinatura);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.jdb-luta-condicao { justify-content: space-between; font-size: .92em; color: #d5ccb8; }
+.jdb-luta-vida { font-variant-numeric: tabular-nums; color: #f6e7c1; font-weight: 700; }
 
 .jdb-preview button.jdb-luta-membro:is(:focus-visible, :hover, :active, [aria-pressed="true"]) {
-  border-color: var(--jdb-assinatura);
+  border-color: #f0cf7b;
   border-image: none;
-  background: var(--noite);
-  color: var(--if-ink);
+  background: linear-gradient(180deg, #1a243a 0%, #0d1422 100%);
+  box-shadow: inset 0 0 0 1px rgba(240, 207, 123, 0.45), inset 0 2px 0 var(--jdb-assinatura), 0 0 12px rgba(212, 175, 55, 0.25);
+  color: #fff6e0;
   text-shadow: none;
 }
-.jdb-luta-membro[data-ko="true"] { --jdb-assinatura: var(--segundo); opacity: .72; }
+.jdb-luta-membro[data-especial="true"] {
+  border-color: #f2cc6b;
+  box-shadow: inset 0 0 0 1px rgba(242, 204, 107, 0.4), inset 0 2px 0 var(--jdb-assinatura), 0 0 10px rgba(242, 204, 107, 0.22);
+}
+.jdb-luta-membro[data-dano="true"] {
+  border-color: #d94154;
+}
+.jdb-luta-membro[data-ko="true"] { --jdb-assinatura: var(--segundo); border-color: #464e60; opacity: .72; }
+
+@media (max-width: 480px) {
+  .jdb-luta-bando { gap: .24rem; }
+  .jdb-preview .jdb-luta-ficha { padding: .26rem .3rem; font-size: .74em; gap: .18rem; }
+  .jdb-luta-retrato .jdb-retrato-membro { width: 26px; }
+}
 
 .jdb-luta-acoes-membro {
   display: grid;
@@ -285,10 +337,16 @@
 .jdb-luta-cargas i { flex: 1; height: 4px; background: #2e3547; }
 .jdb-luta-cargas i[data-cheio="true"] { background: var(--jdb-assinatura); }
 
-.jdb-luta meter { display: block; width: 100%; height: 7px; }
-.jdb-luta meter::-webkit-meter-bar { background: #2e3547; border: 0; border-radius: 0; }
-.jdb-luta meter::-webkit-meter-optimum-value { background: var(--jdb-assinatura, #e28572); }
-.jdb-luta meter::-moz-meter-bar { background: var(--jdb-assinatura, #e28572); }
+.jdb-luta meter {
+  display: block;
+  width: 100%;
+  height: 8px;
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  background: #171e2e;
+}
+.jdb-luta meter::-webkit-meter-bar { background: #171e2e; border: 0; border-radius: 0; }
+.jdb-luta meter::-webkit-meter-optimum-value { background: linear-gradient(90deg, var(--jdb-assinatura, #e28572), #f2d37a); }
+.jdb-luta meter::-moz-meter-bar { background: linear-gradient(90deg, var(--jdb-assinatura, #e28572), #f2d37a); }
 
 .jdb-luta-palco { --jdb-altura-sprite: clamp(58px, 9.5dvh, 82px); }
 
@@ -668,4 +726,28 @@ button.jdb-luta-recuar { min-height: 44px; font-size: .8em; }
   0% { opacity: 0; transform: translateY(6px) scale(0.7); }
   25% { opacity: 1; transform: translateY(-10px) scale(1.28); }
   100% { opacity: 0; transform: translateY(-28px) scale(0.95); }
+}
+
+
+/* VFX 8-bit Noir em spritesheet horizontal de 4 quadros (mix-blend-mode: screen) */
+.jdb-fx-vfx {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 96px;
+  height: 96px;
+  transform: translate(-50%, -50%);
+  background-repeat: no-repeat;
+  background-size: 400% 100%;
+  background-position: 0% 50%;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 6;
+  image-rendering: pixelated;
+  animation: jdbVfxStrip 0.42s steps(4, jump-none) forwards;
+}
+@keyframes jdbVfxStrip {
+  0% { background-position: 0% 50%; opacity: 1; }
+  90% { background-position: 100% 50%; opacity: 1; }
+  100% { background-position: 100% 50%; opacity: 0; }
 }
