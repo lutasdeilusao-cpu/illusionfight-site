@@ -147,6 +147,55 @@
 
 .jdb-encontro span { color: var(--if-cyan); }
 
+.jdb-fala-jack {
+  position: absolute;
+  z-index: 6;
+  top: 2.35rem;
+  left: .55rem;
+  max-width: min(74%, 24rem);
+  padding: .38rem .65rem;
+  color: #141118;
+  background: #f6eedb;
+  border: 2px solid #141118;
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 #070b16;
+  font-family: "Special Elite", "Courier New", monospace;
+  font-size: .78em;
+  line-height: 1.25;
+  text-align: left;
+  pointer-events: none;
+  animation: jdb-fala-jack 4.2s ease-out both;
+}
+
+.jdb-fala-jack::before,
+.jdb-fala-jack::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+
+.jdb-fala-jack::before {
+  bottom: -11px;
+  border-width: 11px 8px 0;
+  border-color: #141118 transparent transparent;
+}
+
+.jdb-fala-jack::after {
+  bottom: -8px;
+  left: 18px;
+  border-width: 9px 6px 0;
+  border-color: #f6eedb transparent transparent;
+}
+
+@keyframes jdb-fala-jack {
+  0% { opacity: 0; transform: translateY(-6px) scale(.92); }
+  10%, 82% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-4px) scale(.96); visibility: hidden; }
+}
+
 .jdb-luta-rodape { margin-top: .45rem; }
 .jdb-luta-controles { display: contents; }
 .jdb-luta-moldura { position: relative; }

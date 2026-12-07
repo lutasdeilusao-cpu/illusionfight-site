@@ -187,6 +187,8 @@ export function Batalha({ batalha, membros, velocidade, estoque, curaAuto, nivel
   const nomeAlvo = alvo ? t(`membro-${alvo.id}`) : ''
   const podeUsar = (tipo, item) => podeComandarCombate(batalha, { tipo, id: alvo?.id, item }, estoque)
   const chegou = lutando && batalha.aproximando === true
+  const chaveReacao = principal ? `falaJack-${principal.rival}` : ''
+  const textoReacao = principal ? (t(chaveReacao) !== chaveReacao ? t(chaveReacao) : t('falaJack-padrao')) : ''
   return (
     <section className="jdb-luta jdb-travessia" aria-labelledby="jdb-luta-titulo" data-automatica={automatica}>
       <div className="jdb-luta-cena">
@@ -211,6 +213,11 @@ export function Batalha({ batalha, membros, velocidade, estoque, curaAuto, nivel
                   <strong>{t(principal.rival)}</strong>
                   <span>{t('inimigosRestantes').replace('{vivos}', restantes.length).replace('{total}', inimigos.length)}</span>
                 </div>}
+                {principal && !inimigosAoMontar.has(principal.id) && (
+                  <div key={principal.id} className="jdb-fala-jack" role="status">
+                    <span>“{textoReacao}”</span>
+                  </div>
+                )}
                 {aliadosNoPalco.map(lugar => (
                   <Combatente key={lugar.id} membro={lugar.membro} golpe={lugar.ataque} lugar={lugar}
                     lutando={emCombate && !chegou} passo={passo} t={t} ferida={lugar.ferida} sangue={lugar.sangue}
