@@ -5,6 +5,7 @@ import bgNoite from '../arte/cenario-noite.webp'
 import { getCriaturaById } from '../data/tama2Catalog'
 import { calcularPeriodoDia, resolverReacaoNatural, useTama2Store } from '../store/useTama2Store'
 import TamaSprite6x from '../components/TamaSprite6x'
+import AtividadeInterativa from '../components/AtividadeInterativa'
 import { useTamaInput } from '../components/useTamaInput'
 
 const CENARIOS = {
@@ -60,6 +61,7 @@ export default function Santuario2() {
 
   const [hearts, setHearts] = useState([])
   const [now, setNow] = useState(Date.now())
+  const [atividade, setAtividade] = useState(null) // 'alimentar' | 'banhar' | 'brincar' | null
 
   // Loop de simulação (roda a cada 1s para atualizar barras e Modo Acelerado)
   useEffect(() => {
@@ -91,12 +93,21 @@ export default function Santuario2() {
   }
 
   const handleAction = (acaoId) => {
+    if (acaoId === 'alimentar' || acaoId === 'banhar' || acaoId === 'brincar') {
+      setAtividade(acaoId)
+      return
+    }
     executarAcao(acaoId)
     if (acaoId === 'carinho') spawnHeart('❤️')
-    else if (acaoId === 'brincar') spawnHeart('⭐')
-    else if (acaoId === 'alimentar') spawnHeart('🍖')
-    else if (acaoId === 'banhar') spawnHeart('🫧')
     else if (acaoId === 'conversar') spawnHeart('💬')
+  }
+
+  const handleConcluirAtividade = (modo) => {
+    setAtividade(null)
+    executarAcao(modo)
+    if (modo === 'alimentar') spawnHeart('🍖')
+    else if (modo === 'banhar') spawnHeart('✨')
+    else if (modo === 'brincar') spawnHeart('⭐')
   }
 
   const { focusIndex, inputMode, gamepadName } = useTamaInput({
@@ -116,7 +127,7 @@ export default function Santuario2() {
     onPetAction: () => handleAction('carinho'),
     onTalkAction: () => handleAction('conversar'),
     onToggleQa: toggleQa,
-    enabled: !qaOpen,
+    enabled: !qaOpen && !atividade,
   })
 
   if (!activePet || !activeCriatura) return null
@@ -232,6 +243,15 @@ export default function Santuario2() {
           <div className="t2-stage-tip">
             Toque no <strong>{activeCriatura.nome}</strong> para fazer carinho • Duplo toque para cócegas!
           </div>
+
+          {atividade && (
+            <AtividadeInterativa
+              modo={atividade}
+              pet={activePet}
+              onConcluir={handleConcluirAtividade}
+              onCancelar={() => setAtividade(null)}
+            />
+          )}
         </section>
 
         {/* PAINEL DE STATUS + VÍNCULO + MISSÕES */}
