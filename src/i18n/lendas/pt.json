@@ -621,7 +621,7 @@
             }
           },
           "lupa": "Mova a lupa (setas, WASD ou analógico) · Enter ou A examina",
-          "recomecar": "Recomeçar o caso",
+          "recomecar": "Tentar o quadro de novo",
           "fechar_assim": "Fechar assim mesmo",
           "ir_para": "Ir para: {lugar}",
           "abrigo": {
@@ -881,7 +881,8 @@
           "dica_quadro": "Dica: liga os dois cartões que estão piscando.",
           "dica_volta": "Dica: ainda falta pista. Volta pro cômodo e procura.",
           "dica_quadro_ja": "Você já achou tudo. Monta o quadro.",
-          "dica_desligar": "Não quero mais dica aqui"
+          "dica_desligar": "Não quero mais dica aqui",
+          "chances": "chances {c}"
         },
         "tipos": {
           "investigacao": "Investigação",

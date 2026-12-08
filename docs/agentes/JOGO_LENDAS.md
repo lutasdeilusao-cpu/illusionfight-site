@@ -8,7 +8,7 @@ Decisões integrais com histórico: [`.claude/rules/lendas.md`](../../.claude/ru
 ## Onde fica
 - Rotas: `/games/ldi` (título: capa de revista -> sumário; Rádio Nina nas opções), `/games/ldi/luta` e `/games/ldi/luta/pistas` (lab de duelo, link direto fora do sitemap), `/games/ldi/luta/admin` (só admin, todas as lutas liberadas), `/games/ldi/jogos` (lab dos jogos das Veias, só admin; no dev abre pra todos).
 - Código: `src/pages/games/LDI/` (`Lobby.jsx`, `Game.jsx`, `data/scenes/pt|en|es/`, `data/habilidades.js`, `jogos/` + `jogos/index.js`, `batalha/` com `PistasLab.jsx`, `pistas.js` (`DUELOS`), `campanha.js`, `ImpactoPistas.jsx`, `components/ComoJogar.jsx`, `controle/lendasControle.js`).
-- Versão: `LDI_VERSION` em [`src/config/version.js`](../../src/config/version.js) (3.57.6). No catálogo da T1.
+- Versão: `LDI_VERSION` em [`src/config/version.js`](../../src/config/version.js) (3.57.7). No catálogo da T1.
 - Nome oficial: LDI LENDAS (pt), LDI LEYENDAS (es), IF LEGENDS (en); logo em arte por idioma (`assets/ui/logo-{pt,es,en}.webp`, `logo.js`); onde o nome aparece como título, usa a logo.
 - Dono do escopo: um chat dedicado cuida do Lendas; pedido fora dele = avisar e mandar pra outro chat.
 
@@ -39,6 +39,7 @@ Decisões integrais com histórico: [`.claude/rules/lendas.md`](../../.claude/ru
 
 ## UI / identidade
 - Identidade própria: gibi (capa de revista, quadros, balões, legendas, virar página); NUNCA copiar layout do Gangues. Regras gerais (mobile first, dark, centralizar, arte em vez de CSS, tutorial): [UI_JOGOS.md](UI_JOGOS.md). Fonte Barlow Condensed.
+- Investigação (`jogos/investigacao/`): chances no quadro = **o dobro das deduções** do caso (`caso.erros` não vale mais); errou tudo = "Tentar o quadro de novo" refaz só as ligações, os objetos achados ficam (Isaias, 08/12/2026).
 - Tutorial: `components/ComoJogar.jsx` (1-3 passos, "Pular"/"pular todas", ANTES de o jogo/luta montar; `localStorage['ldi-como-jogar']`; `?tutorial` força no dev). Jogo/mecânica nova nasce com `PASSOS` + `games.ldi.como_jogar.<id>` em pt/en/es.
 - Controles: teclado/controle/celular (LDI Controller) em `controle/lendasControle.js`, menu de pausa e Opções em arte.
 

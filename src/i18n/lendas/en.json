@@ -621,7 +621,7 @@
             }
           },
           "lupa": "Move the magnifier (arrows, WASD or stick) · Enter or A examines",
-          "recomecar": "Restart the case",
+          "recomecar": "Retry the board",
           "fechar_assim": "Close it anyway",
           "ir_para": "Go to: {lugar}",
           "abrigo": {
@@ -881,7 +881,8 @@
           "dica_quadro": "Hint: connect the two blinking cards.",
           "dica_volta": "Hint: you're still missing a clue. Go back to the room and search.",
           "dica_quadro_ja": "You found everything. Build the board.",
-          "dica_desligar": "No more hints in this room"
+          "dica_desligar": "No more hints in this room",
+          "chances": "chances {c}"
         },
         "tipos": {
           "investigacao": "Investigation",
