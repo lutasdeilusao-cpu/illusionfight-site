@@ -238,7 +238,7 @@ export function somVoz(quem, tipo, quando = 0) {
   const agora = ctx.currentTime
   if (agora - ultimaVoz[quem] < 0.35 || Math.random() > CHANCE_VOZ[tipo]) return
   ultimaVoz[quem] = agora
-  amostra(`voz${quem}${tipo}`, { vol: quem === 'jogador' ? 0.9 : 0.8, quando, tom: quem === 'rival' ? 0.92 : 1.02 })
+  if (!vozPropria(quem, tipo, { quando })) amostra(`voz${quem}${tipo}`, { vol: quem === 'jogador' ? 0.9 : 0.8, quando, tom: quem === 'rival' ? 0.92 : 1.02 })
 }
 
 // ── Abertura estilo KOF e queda do K.O. (Isaias, 08/12/2026) ─────────────────
@@ -254,11 +254,11 @@ export function somAbertura({ rivalMetal = false } = {}, inicio = performance.no
   const amostraAb = (nome, o) => { const quando = o.quando - atraso; if (quando >= 0) amostra(nome, { ...o, quando }) }
   agendados = true
   for (const q of [0.05, 0.38, 0.71]) amostraAb('passo', { vol: 0.45, quando: q, tom: 0.9 })
-  amostraAb('vozjogadorgolpe', { vol: 1, quando: 0.95 })          // o gesto (chama / aponta / punho)
+  if (0.95 - atraso >= 0 && !vozPropria('jogador', 'provoca', { quando: 0.95 - atraso })) amostraAb('vozjogadorgolpe', { vol: 1, quando: 0.95 })  // o gesto
   amostraAb('macio', { vol: 0.5, quando: 1.0, tom: 1.2 })
   amostraAb('soco', { vol: 0.55, quando: 1.9, tom: 1.15 })          // fecha a guarda
   amostraAb(rivalMetal ? 'metal' : 'pesado', { vol: 0.7, quando: 2.5, tom: 0.85 })
-  amostraAb('vozrivalgolpe', { vol: 1, quando: 3.3 })               // a resposta do rival
+  if (3.3 - atraso >= 0 && !vozPropria('rival', 'provoca', { quando: 3.3 - atraso })) amostraAb('vozrivalgolpe', { vol: 1, quando: 3.3 })  // a resposta do rival
   amostraAb('pesado', { vol: 0.6, quando: 4.3, tom: 1.1 })
   amostraAb('explosao', { vol: 0.9, quando: 4.8, tom: 1.25 })       // VS bate na tela
   if (4.95 - atraso >= 0) locutor('versus', 4.95 - atraso)
@@ -274,7 +274,7 @@ const abertas = []
 // O rival caindo em câmera lenta: grito, baque no chão (quadro 4 ≈ 1,45 s) e o quique.
 export function somQueda({ rivalMetal = false } = {}) {
   if (!ctx) return
-  amostra('vozrivaldor', { vol: 1.1, quando: 0.02, tom: 0.85 })
+  if (!vozPropria('rival', 'ko', { quando: 0.02 })) amostra('vozrivaldor', { vol: 1.1, quando: 0.02, tom: 0.85 })
   amostra('pesado', { vol: 1.2, quando: 1.45, tom: 0.7 })
   if (rivalMetal) amostra('metal', { vol: 0.8, quando: 1.47 })
   tom(ctx.currentTime + 1.45, { f0: 80, f1: 30, dur: 0.6, vol: 0.9 })
@@ -305,4 +305,36 @@ export function locutor(chave, quando = 0) {
   s.connect(g).connect(master)
   s.start(ctx.currentTime + quando)
   if (agendados) abertas.push(s)
+}
+
+// ── Voz própria de cada lutador (grunhidos ElevenLabs, 08/12/2026) ──────────
+// grunhidos/<slug>/<golpe|dor|provoca|ko>-N.mp3; baixa só os dois lutadores da luta.
+const ARQUIVOS_GRUNHIDO = import.meta.glob('./grunhidos/*/*.mp3', { query: '?url', import: 'default' })
+const grunhidos = {}            // slug -> { tipo: [AudioBuffer] }
+const vozDe = { jogador: 'protagonista', rival: null }
+export function prepararVozes(slugRival, slugJogador = 'protagonista') {
+  vozDe.jogador = slugJogador; vozDe.rival = slugRival
+  if (!ctx) return
+  for (const slug of [slugJogador, slugRival]) {
+    if (!slug || grunhidos[slug]) continue
+    grunhidos[slug] = {}
+    for (const [caminho, carregar] of Object.entries(ARQUIVOS_GRUNHIDO)) {
+      const m = caminho.match(/\/grunhidos\/([^/]+)\/([a-z]+)-\d+\.mp3$/)
+      if (!m || m[1] !== slug) continue
+      carregar().then(url => fetch(url)).then(r => r.arrayBuffer()).then(b => ctx.decodeAudioData(b))
+        .then(buf => { (grunhidos[slug][m[2]] ||= []).push(buf) }).catch(() => {})
+    }
+  }
+}
+function vozPropria(quem, tipo, { quando = 0 } = {}) {
+  const lista = grunhidos[vozDe[quem]]?.[tipo]
+  if (!ctx || !lista?.length) return false
+  const s = ctx.createBufferSource(), g = ctx.createGain()
+  s.buffer = lista[Math.floor(Math.random() * lista.length)]
+  s.playbackRate.value = 0.97 + Math.random() * 0.06
+  g.gain.value = tipo === 'ko' ? 1.1 : 0.95
+  s.connect(g).connect(master)
+  s.start(ctx.currentTime + quando)
+  if (agendados) abertas.push(s)
+  return true
 }

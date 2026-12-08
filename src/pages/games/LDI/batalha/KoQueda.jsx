@@ -3,7 +3,7 @@ import tagKo from './sprites/tag-ko.webp'
 // 2,2 s de queda (animação no CSS) + ~1,2 s caído antes do resultado, segurando o K.O.
 export const QUEDA_MS = 3400
 const KO6_ARQUIVOS = import.meta.glob('./sprites/ko6-*.webp', { eager: true, import: 'default' })
-const KO_SLUGS = {
+export const KO_SLUGS = {
   1: 'saco', 9: 'bot', 11: 'vera', '8-2': 'nullentity-2', '8-3': 'nullentity-3',
   2: 'stormbyte', 3: 'lutadora', 4: 'stormbyte', 5: 'ghostpulse', 6: 'ironveil',
   7: 'sombradigital', 8: 'nullentity', 10: 'zelador', 12: 'gerente', 13: 'vigia',
