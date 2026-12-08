@@ -7,10 +7,10 @@ Fonte: `src/config/version.js` (HEAD) e git log dos últimos 4 dias.
 
 | Jogo | Versão |
 |---|---|
-| Site (SiteLDI) | 10.487.109 (no ar) |
+| Site (SiteLDI) | 10.487.110 (no ar) |
 | LDI Tama | 4.4.1 |
 | Jack Dream Beer | 0.14.11 (JACK_PREVIEW_VERSION; JACK_VERSION 5.4.1) |
-| LDI Lendas | 3.57.7 |
+| LDI Lendas | 3.58.0 |
 | Gangues | 3.130.0 |
 | Duelo | 2.8.1 |
 | Mini Games | 4.3.7 |

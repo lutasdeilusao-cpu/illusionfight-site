@@ -224,6 +224,7 @@
         }
       },
       "pistas": {
+        "nocaute": "K.O.",
         "titulo": "Duelo de Ritmo",
         "mutar": "Som ligado",
         "ligar_som": "Som desligado",
@@ -235,7 +236,7 @@
         "chutou": "Acertou o chute",
         "poder_carga": "Energia do poder",
         "poder_pronto": "Poder pronto",
-        "poder_ativo": "Poder ativo · dano dobrado",
+        "poder_ativo": "Impulso ativo · notas bônus",
         "poder_acionar": "Ativar poder",
         "nivel": "Nível {n}",
         "nivel_subiu": "Nível {n} alcançado",
@@ -251,6 +252,7 @@
         "hyper_combo": "Hyper Combo!",
         "hyper_bonus": "+2 batidas de poder",
         "impulso_golpe": "Impulso · golpe ×2",
+        "impulso_bonus": "Impulso · golpe bônus",
         "barreira_reduziu": "Barreira reduziu o dano",
         "escolher_poder": "Escolher poder",
         "carga_rival": "Poder rival",
@@ -276,7 +278,7 @@
         "escolher": "Voltar ao duelo",
         "poder": "Poder",
         "tecla_espaco": "Espaço",
-        "impulso_desc": "Seus golpes batem em dobro",
+        "impulso_desc": "Golpes em dobro e notas bônus de chama. Perder uma nota bônus não tem penalidade.",
         "barreira_desc": "Os golpes do rival tiram menos",
         "afobado": "Afobado! Golpe no ar",
         "round": "Round",
@@ -1721,7 +1723,7 @@
         "duelo_poder": {
           "titulo": "Poder",
           "p1": "Cada acerto enche a barra de poder lá embaixo. Cheia, toque em ATIVAR PODER (ou Espaço).",
-          "p2": "IMPULSO (U): por um tempo, cada golpe que você acerta bate em dobro. Acerte notas seguidas no poder pra estender."
+          "p2": "IMPULSO (U): seus golpes batem em dobro. Acerte as notas em chamas para causar dano extra. Se deixar passar uma nota em chamas, o combo continua. Acerte notas seguidas para estender o poder."
         },
         "duelo_barreira": {
           "titulo": "Barreira",

@@ -245,17 +245,20 @@
   from { filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 6px var(--lp-aura-cor, #27c9ff)); }
   to { filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 14px var(--lp-aura-cor, #27c9ff)) drop-shadow(0 -6px 10px var(--lp-aura-cor, #27c9ff)); }
 }
-/* nota no poder: energia COLADA na bolinha, pulsando e trocando de cor */
-.lp-nota.lp-nota--poder::after {
-  inset: -24%; border: 0; border-radius: 50%; box-shadow: none;
-  background: url('./sprites/aura-nota.webp') center / 100% 100% no-repeat;
-  animation: lp-nota-pulsa .42s ease-in-out infinite alternate, lp-nota-cores 2.4s linear infinite;
+/* A labareda sobe atrás da nota bônus. */
+.lp-nota--poder { isolation: isolate; }
+.lp-nota--poder::before {
+  content: '';
+  position: absolute;
+  inset: -70% -12% -4%;
+  z-index: -1;
+  background: url('./sprites/aura-jogador.webp') center bottom / 100% 100% no-repeat;
+  transform-origin: center bottom;
+  animation: lp-aura-chama .16s steps(2, end) infinite alternate;
 }
-.lp-nota.lp-nota--poder { box-shadow: 0 0 10px #ffd35a, 0 0 18px #ff9f2a; }
-@keyframes lp-nota-pulsa { from { scale: .94; opacity: .85; } to { scale: 1.1; opacity: 1; } }
-@keyframes lp-nota-cores { from { filter: hue-rotate(0deg) brightness(1.1); } to { filter: hue-rotate(360deg) brightness(1.1); } }
+.lp-page .lp-nota--poder img { filter: brightness(1.22) drop-shadow(0 0 4px #7ad8ff); }
 @media (prefers-reduced-motion: reduce) {
-  .lp-aura, .lp-retrato[data-aura], .lp-nota.lp-nota--poder::after { animation: none; }
+  .lp-aura, .lp-retrato[data-aura], .lp-nota--poder::before { animation: none; }
 }
 
 /* o aviso do alto do ringue fica na frente da aura alta */
@@ -311,28 +314,65 @@
   position: relative;
   z-index: 2;
 }
-.lp-ko-sprite {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  z-index: 1;
-  height: min(86%, 340px);
-  aspect-ratio: 1 / 2;
-  transform: translate(-50%, -50%);
-  background-repeat: no-repeat;
-  background-size: 300% 100%;
-  background-position: 0% 50%;
-  filter: drop-shadow(0 0 18px rgba(255, 45, 85, 0.65)) drop-shadow(0 8px 20px rgba(0, 0, 0, 0.85));
-  pointer-events: none;
-  animation: lpKoSprite 1.35s steps(3, jump-none) forwards;
-}
-@keyframes lpKoSprite {
-  from { background-position: 0% 50%; }
-  to { background-position: 100% 50%; }
-}
 @keyframes lpKoSlow {
   0% { opacity: 0; transform: scale(1.35); }
   18% { opacity: 1; transform: scale(1); }
   85% { opacity: 1; transform: scale(1.04); }
   100% { opacity: 0.92; transform: scale(1.06); }
 }
+
+/* O fundo se aproxima enquanto os lutadores conservam o enquadramento. */
+.lp-page[data-ko] .lp-ringue::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(#080b16aa, #080b16e8), var(--lp-arena) center 39% / cover;
+  animation: lp-ko-fundo .55s ease-out both;
+}
+.lp-page[data-ko] .lp-feedback { visibility: hidden; }
+.lp-page[data-ko] .lp-curso { visibility: hidden; }
+.lp-page[data-ko] :is(.lp-aura, .lp-magia, .lp-retrato, .lp-retrato > span, .lp-rajada__cheia, .lp-sprite:not([data-queda])) {
+  animation-play-state: paused;
+}
+.lp-anuncio--queda { background: none; }
+.lp-anuncio--queda::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: white;
+  animation: lp-ko-flash .18s ease-out both;
+}
+.lp-anuncio--queda .lp-anuncio__peca { animation-delay: .9s; }
+.lp-sprite--rival[data-queda='seis'] {
+  background-size: 300% 200%;
+  animation: lp-ko-seis 2.2s step-end both;
+}
+.lp-sprite--rival[data-queda='pose'] { transform-origin: center; animation: lp-ko-pose 2.2s both; }
+@keyframes lp-ko-seis {
+  0% { background-position: 0% 0%; }
+  30% { background-position: 50% 0%; }
+  44% { background-position: 100% 0%; }
+  56% { background-position: 0% 100%; }
+  68% { background-position: 50% 100%; }
+  82%, 100% { background-position: 100% 100%; }
+}
+@keyframes lp-ko-pose {
+  0%, 29% { rotate: 0deg; translate: 0 0; }
+  82%, 100% { rotate: 88deg; translate: 7% 36%; }
+}
+@keyframes lp-ko-fundo {
+  from { scale: 1; opacity: 0; }
+  to { scale: 1.045; opacity: 1; }
+}
+@keyframes lp-ko-flash {
+  from { opacity: .85; }
+  to { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-page[data-ko] .lp-ringue::before { animation: none; }
+  .lp-anuncio--queda::before { content: none; }
+  .lp-anuncio--queda .lp-anuncio__peca { animation: lp-ko-placa .15s .9s both; }
+  .lp-sprite--rival[data-queda='pose'] { animation-timing-function: steps(1, end); }
+}
+@keyframes lp-ko-placa { from { opacity: 0; } }

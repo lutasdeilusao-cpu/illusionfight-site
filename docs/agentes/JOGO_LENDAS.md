@@ -8,7 +8,7 @@ Decisões integrais com histórico: [`.claude/rules/lendas.md`](../../.claude/ru
 ## Onde fica
 - Rotas: `/games/ldi` (título: capa de revista -> sumário; Rádio Nina nas opções), `/games/ldi/luta` e `/games/ldi/luta/pistas` (lab de duelo, link direto fora do sitemap), `/games/ldi/luta/admin` (só admin, todas as lutas liberadas), `/games/ldi/jogos` (lab dos jogos das Veias, só admin; no dev abre pra todos).
 - Código: `src/pages/games/LDI/` (`Lobby.jsx`, `Game.jsx`, `data/scenes/pt|en|es/`, `data/habilidades.js`, `jogos/` + `jogos/index.js`, `batalha/` com `PistasLab.jsx`, `pistas.js` (`DUELOS`), `campanha.js`, `ImpactoPistas.jsx`, `components/ComoJogar.jsx`, `controle/lendasControle.js`).
-- Versão: `LDI_VERSION` em [`src/config/version.js`](../../src/config/version.js) (3.57.7). No catálogo da T1.
+- Versão: `LDI_VERSION` em [`src/config/version.js`](../../src/config/version.js) (3.58.0). No catálogo da T1.
 - Nome oficial: LDI LENDAS (pt), LDI LEYENDAS (es), IF LEGENDS (en); logo em arte por idioma (`assets/ui/logo-{pt,es,en}.webp`, `logo.js`); onde o nome aparece como título, usa a logo.
 - Dono do escopo: um chat dedicado cuida do Lendas; pedido fora dele = avisar e mandar pra outro chat.
 
@@ -36,6 +36,8 @@ Decisões integrais com histórico: [`.claude/rules/lendas.md`](../../.claude/ru
 - SEM vitória automática no publicado (só `import.meta.env.DEV` pra navegação e robôs). Perdeu a mesma luta 2x: oferece batalha facilitada (notas 35% mais lentas, rival 60% da vida, metade do dano, sem rajadas; grava `BATALHA_FACILITADA`, aparece no diário e no fim).
 - Perdeu desafio/luta = NÃO avança: "Tentar de novo" ou "Voltar à escolha" (`.ld-deslize`); `next_falha`, `aviso_falha` e deslizes ficam inertes; final ruim só por escolha explícita.
 - Aura de poder CHEIA (nunca anel vazado): `.lp-aura` atrás do sprite (ciano jogador, vermelha rajada do rival), brilho pulsando colado no contorno, anel `aura-nota.webp` nas notas no poder. Arte ChatGPT transparente.
+- K.O. estilo KOF (Isaias, 08/12/2026): na vitória o PRÓPRIO rival cai no palco em câmera lenta e fica caído (`batalha/KoQueda.jsx`, 2,2 s de queda + ~1,2 s caído, placa K.O. no meio). Arte `sprites/ko6-<slug>.webp`: atlas 3×2 com 6 quadros, 840×560, transparente, gerado com a FICHA oficial + a spritesheet de combate (`~/webshard_refs/lendas_duelo/ko6/gera_ko6.sh`). Sem ko6, a pose cai por CSS (o `ko-*.webp` antigo de 3 quadros tem fundo opaco e não é usado).
+- Poder = chuva de notas bônus (Isaias, 08/12/2026): no Impulso caem notas EXTRA (`batalha/chuvaPoder.js`, `n.extraPoder`), com chama estilo Dragon Ball saindo de trás (sem o anel `aura-nota`). Acertar dá dano; errar ou deixar passar não conta erro, não quebra combo, não dá dano. Quantidade e dano sobem com o degrau da luta (não existe nível de poder salvo).
 
 ## UI / identidade
 - Identidade própria: gibi (capa de revista, quadros, balões, legendas, virar página); NUNCA copiar layout do Gangues. Regras gerais (mobile first, dark, centralizar, arte em vez de CSS, tutorial): [UI_JOGOS.md](UI_JOGOS.md). Fonte Barlow Condensed.

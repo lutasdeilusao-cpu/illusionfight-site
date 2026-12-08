@@ -1,0 +1,45 @@
+import { limiteAdiantado, limiteAtrasado } from './pistas'
+
+// A ficha carrega o degrau da luta, inclusive nos duelos da história.
+function nivelDoImpulso({ ficha }) {
+  return ficha.etapa >= 6 ? 3 : ficha.etapa >= 3 ? 2 : 1
+}
+
+export function multiplicadorExtra(jogo) {
+  return 1.5 + 0.5 * nivelDoImpulso(jogo)
+}
+
+export function adicionarChuva(jogo, inicio, agora, curso) {
+  if (jogo.poderAtivo !== 'impulso') return
+  const { ficha, notas, poderAte, round } = jogo
+  const { batida, pistas, primeira, voo } = ficha
+  const fim = Math.min(poderAte - 1e-6, Math.max(...notas.filter(n => !n.extraPoder).map(n => n.hora)))
+  const nivel = nivelDoImpulso(jogo)
+  const passo = nivel === 3 ? 2 : 4
+  // Mantém uma aproximação completa, inclusive nas notas criadas pelo Hyper.
+  const primeiraBatida = Math.ceil((Math.max(inicio, agora + voo + 0.12) - primeira) / batida - 1e-6)
+  // Na batida de qualquer uma das notas, a outra fica fora da janela de acerto.
+  const intervaloPista = Math.max(limiteAdiantado(voo, curso), limiteAtrasado(curso)) + 0.02
+  for (let pulso = primeiraBatida; primeira + pulso * batida <= fim + 1e-7; pulso++) {
+    const hora = primeira + pulso * batida
+    const perto = notas.filter(n => Math.abs(n.hora - hora) < intervaloPista)
+    // Coincidências exatas são acordes. Deixa espaço para eventos quase juntos.
+    if (perto.some(n => Math.abs(n.hora - hora) > 1e-6 && Math.abs(n.hora - hora) < 0.18)) continue
+    const livres = Array.from({ length: pistas }, (_, i) => (pulso + round + i) % pistas)
+      .filter(pista => !perto.some(n => n.pista === pista))
+    const quantidade = nivel > 1 && pulso % passo === 0 ? 2 : 1
+    const extras = livres.slice(0, quantidade)
+    const acorde = extras.length > 1 || perto.some(n => Math.abs(n.hora - hora) <= 1e-6) ? `poder-${pulso}` : undefined
+    for (const pista of extras) {
+      notas.push({
+        id: `poder-${pulso}-${pista}`, extraPoder: true, tipo: (pulso + pista) % 3 === 0 ? 'chute' : 'soco',
+        batida: pulso, pista, hora, voo, round, acorde,
+      })
+    }
+  }
+  notas.sort((a, b) => a.hora - b.hora || a.pista - b.pista)
+}
+
+export function pertoDeExtra(jogo, pista, tempo) {
+  return jogo.notas.some(n => n.extraPoder && n.pista === pista && (!n.resolvida || n.passou) && Math.abs(n.hora - tempo) <= 0.45)
+}

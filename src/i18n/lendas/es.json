@@ -224,6 +224,7 @@
         }
       },
       "pistas": {
+        "nocaute": "K.O.",
         "titulo": "Duelo de Ritmo",
         "mutar": "Sonido activado",
         "ligar_som": "Sonido desactivado",
@@ -235,7 +236,7 @@
         "chutou": "Patada acertada",
         "poder_carga": "Energía del poder",
         "poder_pronto": "Poder listo",
-        "poder_ativo": "Poder activo · daño doble",
+        "poder_ativo": "Impulso activo · notas extra",
         "poder_acionar": "Activar poder",
         "nivel": "Nivel {n}",
         "nivel_subiu": "Nivel {n} alcanzado",
@@ -251,6 +252,7 @@
         "hyper_combo": "¡Hyper Combo!",
         "hyper_bonus": "+2 pulsos de poder",
         "impulso_golpe": "Impulso · golpe ×2",
+        "impulso_bonus": "Impulso · golpe extra",
         "barreira_reduziu": "La barrera redujo el daño",
         "escolher_poder": "Elegir poder",
         "carga_rival": "Poder rival",
@@ -276,7 +278,7 @@
         "escolher": "Volver al duelo",
         "poder": "Poder",
         "tecla_espaco": "Espacio",
-        "impulso_desc": "Tus golpes pegan el doble",
+        "impulso_desc": "Daño doble y notas extra con llamas. Fallar una nota extra no tiene penalización.",
         "barreira_desc": "Los golpes del rival quitan menos",
         "afobado": "¡Atolondrado! Golpe al aire",
         "round": "Round",
@@ -1721,7 +1723,7 @@
         "duelo_poder": {
           "titulo": "Poder",
           "p1": "Cada acierto llena la barra de poder de abajo. Llena, toca ACTIVAR PODER (o Espacio).",
-          "p2": "IMPULSO (U): por un tiempo, cada golpe que aciertas pega el doble. Acierta notas seguidas durante el poder para alargarlo."
+          "p2": "IMPULSO (U): tus golpes hacen el doble de daño. Acierta las notas en llamas para causar daño extra. Si dejas pasar una nota en llamas, el combo sigue. Acierta notas seguidas para prolongar el poder."
         },
         "duelo_barreira": {
           "titulo": "Barrera",
