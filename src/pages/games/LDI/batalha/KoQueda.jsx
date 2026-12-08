@@ -50,6 +50,25 @@ export function PlacaKo({ vitoria, legenda }) {
 // e termina na guarda. Sem `intro6-<slug>.webp`, fica a pose normal.
 const INTRO6_ARQUIVOS = import.meta.glob('./sprites/intro6-*.webp', { eager: true, import: 'default' })
 export const ENTRADA_APOS_VS = 2400 // = ANUNCIO.vs do PistasLab
+// Ordem KOF: primeiro o protagonista faz o gesto pro rival, depois o rival responde.
+export const ENTRADA_MS = 2400
+export const ENTRADA_TOTAL = 2 * ENTRADA_MS
+const GESTOS = ['chama', 'aponta', 'punho']
+// gesto do protagonista por rival (fixo por rival, pra cada encontro ter a sua cara)
+const GESTO_DO_RIVAL = { 9: 'chama', 1: 'punho', 8: 'aponta', 11: 'chama', 2: 'aponta', 7: 'aponta' }
+
+export function introJogador(id) {
+  const g = GESTO_DO_RIVAL[id] || GESTOS[(Number(id) || 0) % GESTOS.length]
+  return INTRO6_ARQUIVOS[`./sprites/intro6-protagonista-${g}.webp`] || null
+}
+
+// qual lado está se apresentando agora (ms depois de abrir o anúncio do round 1)
+export function quemEntra(anuncio) {
+  if (!anuncio?.vs) return null
+  const t = performance.now() - anuncio.inicio - ENTRADA_APOS_VS
+  if (t < 0 || t >= ENTRADA_TOTAL) return null
+  return t < ENTRADA_MS ? 'jogador' : 'rival'
+}
 
 export function introDe(id, fase) {
   if (fase > 1) return null
@@ -57,8 +76,7 @@ export function introDe(id, fase) {
 }
 
 export function precarregarEntrada(id) {
-  const src = introDe(id, 1)
-  if (src) new Image().src = src
+  for (const src of [introDe(id, 1), introJogador(id)]) if (src) new Image().src = src
 }
 
 export function RivalEntrando({ src }) {

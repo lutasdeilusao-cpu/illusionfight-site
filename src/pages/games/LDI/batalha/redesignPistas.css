@@ -378,7 +378,8 @@
 @keyframes lp-ko-placa { from { opacity: 0; } }
 
 /* Entrada estilo KOF (KoQueda.jsx): 6 quadros em 2,4 s, segura a guarda no fim */
-.lp-sprite--rival[data-entrada='seis'] {
+.lp-sprite--rival[data-entrada='seis'],
+.lp-sprite[data-entrada='jogador'] {
   background-size: 300% 200%;
   animation: lp-entrada-seis 2.4s step-end both;
 }
@@ -391,8 +392,11 @@
   90%, 100% { background-position: 100% 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lp-sprite--rival[data-entrada='seis'] { animation: none; background-position: 100% 100%; }
+  .lp-sprite--rival[data-entrada='seis'], .lp-sprite[data-entrada='jogador'] { animation: none; background-position: 100% 100%; }
 }
+/* fase só de entrada: sem cartão, palco limpo, só o botão Pular */
+.lp-anuncio--entrada { background: none; pointer-events: none; }
+.lp-anuncio--entrada .lp-anuncio__pular { pointer-events: auto; }
 /* durante a entrada o palco fica à vista: escurece só a pista (embaixo), onde fica o cartão */
 .lp-page:has(.lp-sprite[data-entrada]) .lp-anuncio:not(.lp-anuncio--vs) {
   background: linear-gradient(transparent 0 30%, #070b15b8 48%, #070b15e0 100%);

@@ -50,7 +50,7 @@ import r34 from './sprites/elenco-cortasinal.webp'
 import chefe2 from './sprites/elenco-null-2.webp'
 import chefe3 from './sprites/elenco-null-3.webp'
 import './impactoPistas.css'
-import { RivalCaindo, RivalEntrando, introDe, ENTRADA_APOS_VS } from './KoQueda'
+import { RivalCaindo, RivalEntrando, introDe, introJogador, quemEntra } from './KoQueda'
 
 const RIVAIS = { 1: saco, 2: storm, 3: lutadora, 4: revanche, 5: ghost, 6: iron, 7: sombra, 8: chefe, 9: guardaRobo, 10: zelador, 11: vera, 12: gerente, 13: vigia, 14: sentinela, 15: navalha, 16: r16, 17: r17, 18: r18, 19: r19, 20: r20, 21: r21, 22: r22, 23: r23, 24: r24, 25: r25, 26: r26, 27: r27, 28: r28, 29: r29, 30: r30, 31: r31, 32: r32, 33: r33, 34: r34, '8-2': chefe2, '8-3': chefe3 }
 // NULL_ENTITY tem 3 fases, uma por round: cada uma com a sua arte, maior e mais monstruosa
@@ -205,12 +205,16 @@ export function Lutadores({ partida }) {
     else rival = quadro(atlas, etapaBot === 0 ? 1 : etapaBot === 1 ? 2 : 0, 0, 2)
   }
   // entrada estilo KOF: só no anúncio do 1º round (o que tem VS), depois do VS
-  const introSrc = partida.anuncio?.vs && performance.now() - partida.anuncio.inicio >= ENTRADA_APOS_VS ? introDe(id, fase) : null
+  const entra = partida.resultado ? null : quemEntra(partida.anuncio)
+  const introSrc = entra === 'rival' ? introDe(id, fase) : null
+  const introJog = entra === 'jogador' ? introJogador(id) : null
   const auraJogador = Boolean(cenaPoder || tempo < partida.poderAte)
   const auraRival = defesas.some(n => n.rajada && tempo >= n.hora - 0.8 && tempo < n.hora + 0.3)
   return (
     <div className="lp-lutadores" data-inimigo={id} aria-hidden="true">
-      <div className="lp-sprite" data-aura={auraJogador || undefined} data-conjura={Boolean(cenaPoder)} data-quadro={ofensiva >= 0 ? ofensiva + 1 : 0} data-golpe={ofensiva === 1 ? tipo : undefined} style={jogador} />
+      {introJog
+        ? <div className="lp-sprite" data-entrada="jogador" style={{ backgroundImage: `url("${introJog}")` }} />
+        : <div className="lp-sprite" data-aura={auraJogador || undefined} data-conjura={Boolean(cenaPoder)} data-quadro={ofensiva >= 0 ? ofensiva + 1 : 0} data-golpe={ofensiva === 1 ? tipo : undefined} style={jogador} />}
       {partida.resultado === 'vitoria'
         ? <RivalCaindo id={id} fase={fase} pose={rival} quadro={etapaBot >= 0 ? etapaBot + 1 : 0} />
         : introSrc ? <RivalEntrando src={introSrc} />

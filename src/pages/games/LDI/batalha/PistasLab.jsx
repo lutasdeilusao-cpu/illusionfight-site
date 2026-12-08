@@ -40,7 +40,7 @@ import icoDefesa from './sprites/nota2-defesa.webp'
 import './pistas.css'
 import './visualPistas.css'
 import './redesignPistas.css'
-import { PlacaKo, QUEDA_MS, precarregarQueda, precarregarEntrada } from './KoQueda'
+import { PlacaKo, QUEDA_MS, precarregarQueda, precarregarEntrada, ENTRADA_TOTAL } from './KoQueda'
 import { adicionarChuva, multiplicadorExtra, pertoDeExtra } from './chuvaPoder'
 import { BOTOES_PISTAS, ROTULOS_PISTAS, useGamepadPistas } from './controlePistas'
 
@@ -52,7 +52,7 @@ const VITORIAS_ROUND = 2
 const FASES_CHEFE = 3
 const ROUNDS = 3
 const FRACAO_GOLPES_ROUND = 0.85
-const ANUNCIO = { vs: 2400, ko: 1500, titulo: 1300, conta: 600, luta: 700 } // ms de cada parte do cartão
+const ANUNCIO = { vs: 2400, entrada: ENTRADA_TOTAL, ko: 1500, titulo: 1300, conta: 600, luta: 700 } // ms de cada parte do cartão
 const FOLGA_MUSICA = 0.8 // s entre o FIGHT! e a primeira nota aparecer no topo
 const JANELA_JUNTAS = 0.07 // duas teclas em menos que isso = apertou junto
 // Registro de QA (só no servidor local): manda tecla/nota pro receptor em 127.0.0.1:5199
@@ -123,6 +123,11 @@ function Anuncio({ anuncio, rounds, texto, apresentacao, onPular }) {
     )
   }
   if (anuncio.vs) t -= ANUNCIO.vs
+  // entrada estilo KOF: o palco fica livre (jogador faz o gesto, depois o rival responde)
+  if (anuncio.vs && t < ANUNCIO.entrada) {
+    return <div className="lp-anuncio lp-anuncio--entrada">{onPular && <button type="button" className="lp-anuncio__pular" onClick={onPular}>Pular</button>}</div>
+  }
+  if (anuncio.vs) t -= ANUNCIO.entrada
   if (anuncio.vencedor && t < ANUNCIO.ko) peca = { chave: 'ko', el: <><img src={tagKo} alt="" /><strong>{texto(anuncio.vencedor === 'jogador' ? 'round_seu' : 'round_rival')}</strong></> }
   else {
     if (anuncio.vencedor) t -= ANUNCIO.ko
@@ -283,8 +288,8 @@ export default function PistasLab({
   function abrirAnuncio(jogo, round, vencedor) {
     jogo.audio.pause()
     const { ficha } = jogo
-    const vs = round === 1 && !tutorial
-    const dur = (vs ? ANUNCIO.vs : 0) + (vencedor ? ANUNCIO.ko : 0) + ANUNCIO.titulo + 3 * ANUNCIO.conta + ANUNCIO.luta
+    const vs = round === 1 // o tutorial também tem VS + entrada (Isaias, 08/12/2026)
+    const dur = (vs ? ANUNCIO.vs + ANUNCIO.entrada : 0) + (vencedor ? ANUNCIO.ko : 0) + ANUNCIO.titulo + 3 * ANUNCIO.conta + ANUNCIO.luta
     if (round > 1 || !jogo.notas.length) {
       jogo.notas = criarNotas(ficha, round, { folga: folgaNotas() })
       jogo.defesas = jogo.notas.filter(n => n.defesa)
@@ -967,8 +972,11 @@ export default function PistasLab({
             )}
             {partida.anuncio && !resultado && <Anuncio anuncio={partida.anuncio} rounds={partida.rounds} texto={texto} onPular={() => {
               if (!partida.anuncio) return
-              partida.anuncio.inicio -= ANUNCIO.vs
-              partida.anuncio.musicaEm -= ANUNCIO.vs
+              // pula o que falta do VS + entrada de uma vez
+              const resta = ANUNCIO.vs + ANUNCIO.entrada - (performance.now() - partida.anuncio.inicio)
+              if (resta <= 0) return
+              partida.anuncio.inicio -= resta
+              partida.anuncio.musicaEm -= resta
               setQuadro(q => q + 1)
             }} apresentacao={(
               <div className="lp-vs">
