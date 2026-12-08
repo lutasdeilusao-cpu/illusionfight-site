@@ -276,7 +276,7 @@ export const FALAS_CRIATURA = {
       '"necesito explorar nuevas frecuencias allá fuera"',
     ],
     critico: [
-      '"TRANSMISIÓN CRÍTICA � FALLA INMINENTE"',
+      '"TRANSMISIÓN CRÍTICA — FALLA INMINENTE"',
       '"perdí la señal⬦ estoy desconectado"',
       '"no puedo comunicarme⬦ socorro"',
       '"sistema en colapso⬦ apagando"',
@@ -460,7 +460,7 @@ export const FALAS_CRIATURA = {
     fome: [
       '"> INGESTIÓON NECESARIA <"',
       '"CONSUMO. AHORA."',
-      '"popystar necesita MAT�0RIA ORG�0NICA"',
+      '"popystar necesita MATERIA ORGÁNICA"',
       '"ERROR: HUNGER_LEVEL_CRITICAL"',
     ],
     sede: [
@@ -470,7 +470,7 @@ export const FALAS_CRIATURA = {
       '"tengo estática hasta en el alma"',
     ],
     passeio: [
-      '"> EXPANSIÓON DE TERRITORIO <"',
+      '"> EXPANSIÓN DE TERRITORIO <"',
       '"este bioma ya fue explorado. QUIERO NUEVOS."',
       '"salir. ahora. orden."',
       '"necesito ANALIZAR nuevos ambientes"',

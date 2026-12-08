@@ -276,7 +276,7 @@ export const FALAS_CRIATURA = {
       '"preciso explorar novas frequências lá fora"',
     ],
     critico: [
-      '"TRANSMISSÒO CRÍTICA � FALHA IMINENTE"',
+      '"TRANSMISSÃO CRÍTICA — FALHA IMINENTE"',
       '"perdi o sinal⬦ tô desconectado"',
       '"não consigo me comunicar⬦ socorro"',
       '"sistema em colapso⬦ desligando"',
@@ -411,10 +411,10 @@ export const FALAS_CRIATURA = {
       '"me alimenta antes que eu queime tudo"',
       '"tô queimando baixo⬦ e não é bom"',
       '"fogo sem lenha apaga. me dá comida."',
-      '"AS CHAMAS ESTÒO MORRENDO. RESOLVE."',
+      '"AS CHAMAS ESTÃO MORRENDO. RESOLVE."',
     ],
     sede: [
-      '"CINZA NÒO �0 LIMPEZA. ME LIMPA."',
+      '"CINZA NÃO É LIMPEZA. ME LIMPA."',
       '"fuligem grudada⬦ QUE NOJO"',
       '"tô parecendo fornalha abandonada"',
       '"apaga essa sujeira de mim"',
@@ -426,7 +426,7 @@ export const FALAS_CRIATURA = {
       '"quero ver o sol⬦ pra ver se sou maior"',
     ],
     critico: [
-      '"as chamas tão apagando⬦ NÒO DEIXA"',
+      '"as chamas tão apagando⬦ NÃO DEIXA"',
       '"tô virando brasa⬦ fria"',
       '"O FOGO TÁ MORRENDO. FAZ ALGO."',
       '"nunca pensei que apagaria assim"',
@@ -458,26 +458,26 @@ export const FALAS_CRIATURA = {
       "sistema em modo de boas-vindas",
     ],
     fome: [
-      '"> INGESTÒO NECESSÁRIA <"',
+      '"> INGESTÃO NECESSÁRIA <"',
       '"CONSUMO. AGORA."',
-      '"popystar precisa de MAT�0RIA ORG�NICA"',
+      '"popystar precisa de MATÉRIA ORGÂNICA"',
       '"ERROR: HUNGER_LEVEL_CRITICAL"',
     ],
     sede: [
-      '"> CORRUP�!ÒO DETECTADA. LIMPEZA REQUERIDA <"',
+      '"> CORRUPÇÃO DETECTADA. LIMPEZA REQUERIDA <"',
       '"dados corrompidos⬦ sujeira no sistema"',
       '"REMOVA IMPUREZAS. IMEDIATAMENTE."',
       '"tô com estática até na alma"',
     ],
     passeio: [
-      '"> EXPANSÒO DE TERRIT�RIO <"',
+      '"> EXPANSÃO DE TERRITÓRIO <"',
       '"esse bioma já foi explorado. QUERO NOVOS."',
       '"sair. agora. ordem."',
       '"preciso ANALISAR novos ambientes"',
     ],
     critico: [
       '"> SISTEMA EM COLAPSO <"',
-      '"CORRUP�!ÒO TOTAL IMINENTE"',
+      '"CORRUPÇÃO TOTAL IMINENTE"',
       '"POPYSTAR DESLIGANDO⬦"',
       '"> FALHA CRÍTICA. ABORTAR. <"',
     ],
@@ -487,7 +487,7 @@ export const FALAS_CRIATURA = {
       '"POPYSTAR: DESTRUIDO"',
     ],
     alimentar: [
-      '"> INGESTÒO BEM-SUCEDIDA <"',
+      '"> INGESTÃO BEM-SUCEDIDA <"',
       '"dados processados. energia recebida."',
       '"CONSUMO CONCLUÍDO."',
       '"matéria orgânica aprovada."',
@@ -560,7 +560,7 @@ export const FALAS_CRIATURA = {
     fome: [
       '"vou EXPLODIR de fome"',
       '"treme terra que eu preciso comer AGORA"',
-      '"FOME. RAIVA. DESTRUI�!ÒO."',
+      '"FOME. RAIVA. DESTRUIÇÃO."',
       '"se não me alimentar vou quebrar TUDO"',
     ],
     sede: [
@@ -820,7 +820,7 @@ export const FALAS_CRIATURA = {
         '"sujeira resseca a pele, socorro"',
       ],
       passeio: [
-        '"pULAR �0 MINHA VIDA! bora!"',
+        '"pULAR É MINHA VIDA! bora!"',
         '"sapo parado vira estátua. quero pular."',
         '"cada pulo é uma aventura"',
         '"me tira dessa lagoa parada"',
@@ -1287,7 +1287,7 @@ export const FALAS_CRIATURA = {
       '"chovi minha última gota"',
     ],
     alimentar: [
-      '"REL�MPAGOS DE ALEGRIA!"',
+      '"RELÂMPAGOS DE ALEGRIA!"',
       '"trovejando de satisfação!"',
       '"a tempestade foi aplacada!"',
       '"energia elétrica restaurada!"',
@@ -1488,7 +1488,7 @@ export const FALAS_CRIATURA = {
       ],
       alimentar: [
         '"BZZZ BZZZ BZZZ OBRIGADO!"',
-        '"N�0CTAR! DIGO, COMIDA! MARAVILHA!"',
+        '"NÉCTAR! DIGO, COMIDA! MARAVILHA!"',
         '"energia pras asas! BZZZ!"',
         '"buziko feliz BZZZ buziko alimentado"',
       ],
