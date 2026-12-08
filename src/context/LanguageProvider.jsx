@@ -70,6 +70,7 @@ export function LanguageProvider({ children }) {
   // Núcleo do idioma ativo. Enquanto não chega, o app não renderiza —
   // é o que evita a página piscar com as chaves cruas no lugar do texto.
   const [core, setCore] = useState(null)
+  const [coreLocale, setCoreLocale] = useState(null)
 
   // Áreas pesadas e traduções de jogo (Gangues) carregadas sob demanda,
   // indexadas por idioma pra não vazar texto de um idioma no outro.
@@ -77,7 +78,7 @@ export function LanguageProvider({ children }) {
 
   useEffect(() => {
     let ativo = true
-    carregarCore(locale).then(dados => { if (ativo) setCore(dados) })
+    carregarCore(locale).then(dados => { if (ativo) { setCore(dados); setCoreLocale(locale) } })
     return () => { ativo = false }
   }, [locale])
 
@@ -122,7 +123,12 @@ export function LanguageProvider({ children }) {
     if (extras[marca]) return
     let ativo = true
     carregarArea(area, locale).then(dados => {
-      if (ativo && dados) setExtras(prev => ({ ...prev, [marca]: dados }))
+      // null = área sem JSON próprio: marca vazia pra não segurar a tela
+      if (ativo) setExtras(prev => ({ ...prev, [marca]: dados || {} }))
+    }).catch(err => {
+      console.error('[Idioma] falha ao carregar a área', marca, err)
+      // não deixa a tela de carregamento presa: libera com o que tiver
+      if (ativo) setExtras(prev => ({ ...prev, [marca]: {} }))
     })
     return () => { ativo = false }
   }, [pathname, locale, extras])
@@ -184,9 +190,20 @@ export function LanguageProvider({ children }) {
   // quando o App monta, e o App só monta com o dicionário na mão.
   if (!dicionario) return null
 
+  // Tradução da área da rota (ex.: Lendas, 80 KB) ou do idioma novo ainda a
+  // caminho: cobre a tela pra ninguém ver as chaves cruas (bug do Lendas,
+  // 08/12/2026). A página monta por baixo, sem perder estado.
+  const areaAtual = areaDaRota(pathname)
+  const traduzindo = coreLocale !== locale || Boolean(areaAtual && !extras[`${areaAtual}:${locale}`])
+
   return (
     <LanguageContext.Provider value={valor}>
       {children}
+      {traduzindo && (
+        <div className="ldi-traduzindo" role="status" aria-busy="true">
+          <img src="/favicon-ldi.png" alt="" width="96" height="96" />
+        </div>
+      )}
     </LanguageContext.Provider>
   )
 }
