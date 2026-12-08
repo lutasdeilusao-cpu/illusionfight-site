@@ -1053,10 +1053,10 @@
   },
   "tamaPrivacidade": {
     "metaTitulo": "Política de Privacidade do LDI Tama | Illusion Fight",
-    "metaDescricao": "Política de Privacidade do app LDI Tama (Android): o app não tem anúncios, não exige conta e guarda o progresso só no seu aparelho.",
+    "metaDescricao": "Política de Privacidade do app LDI Tama (Android): sem anúncios, sem conta, progresso no seu aparelho e estatísticas de uso anônimas que você pode desligar.",
     "titulo": "Política de Privacidade — LDI Tama",
     "vigencia": "Em vigor desde 08/12/2026",
-    "intro": "Este documento explica quais dados o app LDI Tama (Android, pacote com.illusionfight.tama), publicado por Lutas de Ilusão (Illusion Fight), coleta e como eles são usados. Em resumo: o app não tem anúncios, não pede conta e não envia seus dados pra nós.",
+    "intro": "Este documento explica quais dados o app LDI Tama (Android, pacote com.illusionfight.tama), publicado por Lutas de Ilusão (Illusion Fight), coleta e como eles são usados. Em resumo: o app não tem anúncios, não pede conta e não coleta dado pessoal; envia apenas estatísticas de uso anônimas, que você pode desligar.",
     "indice": "Nesta página",
     "voltar": "Voltar ao início",
     "secoes": [
@@ -1064,19 +1064,20 @@
         "id": "summary",
         "titulo": "Resumo",
         "li": [
-          "Sem anúncios, de nenhum tipo, e sem compra de dados ou publicidade personalizada.",
+          "Sem anúncios, de nenhum tipo, e sem venda de dados ou publicidade personalizada.",
           "Sem cadastro nem login dentro do app.",
           "O progresso do seu bichinho fica salvo só no seu aparelho.",
-          "Sem ferramentas de análise (analytics) e sem SDKs de terceiros no app.",
+          "Estatísticas de uso anônimas, pra melhorar o jogo: sem nome, e-mail, localização nem ID de publicidade. Você pode desligar em Opções > Estatísticas de uso.",
+          "Sem ferramentas de análise nem SDKs de terceiros: as estatísticas vão pro nosso próprio servidor.",
           "Os avisos do app são notificações locais, geradas no próprio aparelho.",
-          "Pra apagar tudo basta desinstalar o app ou limpar os dados dele nas configurações do Android."
+          "Pra apagar os dados locais basta desinstalar o app ou limpar os dados dele; pedidos de exclusão das estatísticas são atendidos."
         ]
       },
       {
         "id": "data",
         "titulo": "Quais dados o app usa",
         "p": [
-          "O LDI Tama guarda, no armazenamento interno do app no seu aparelho, o que é necessário pra jogar: seus bichinhos (nomes, estado, evolução), itens, moedas, missões, recordes dos minigames e as opções que você escolhe (idioma, som). Esses dados não são enviados pra nenhum servidor nosso e nós não temos acesso a eles.",
+          "O LDI Tama guarda, no armazenamento interno do app no seu aparelho, o que é necessário pra jogar: seus bichinhos (nomes, estado, evolução), itens, moedas, missões, recordes dos minigames e as opções que você escolhe (idioma, som). Esse progresso não é enviado pra nenhum servidor nosso.",
           "O app não pede nome, e-mail, telefone, localização, contatos, fotos, microfone nem câmera, e não usa identificadores de publicidade.",
           "Se o backup automático do Android estiver ligado no seu aparelho, o próprio sistema pode copiar os dados do app pra sua conta Google. Isso é controlado por você nas configurações do Android e pelas regras do Google, não por nós."
         ]
@@ -1090,17 +1091,21 @@
         ]
       },
       {
-        "id": "ads",
-        "titulo": "Anúncios e análise de uso",
+        "id": "analytics",
+        "titulo": "Estatísticas de uso (analytics) e anúncios",
         "p": [
-          "O LDI Tama não exibe anúncios e não contém nenhuma biblioteca de publicidade. Também não contém Google Analytics, Firebase nem outra ferramenta de medição de uso ou de relatório de falhas. Não vendemos nem compartilhamos dados, porque o app não coleta dados pessoais."
+          "O LDI Tama envia estatísticas de uso anônimas pro nosso próprio servidor (uma tabela no Supabase, que é a nossa base de dados), com a finalidade única de melhorar o jogo. Cada envio contém: o nome do app, a versão do app, a plataforma (Android), um identificador de instalação (um número aleatório criado na primeira abertura, que não é ligado a você, ao seu aparelho nem ao ID de publicidade), um identificador da sessão de uso, o nome do evento (de uma lista fechada, como abrir o app, ver uma tela, adotar um bichinho, cuidar do bichinho, jogar um minigame, subir de nível, check-in diário, gastar moeda virtual, trocar de idioma), detalhes curtos do evento (por exemplo qual bichinho, qual ação, qual minigame, nível, dia da sequência, valor de item ou moeda virtual) e o idioma do app.",
+          "Não coletamos nome, e-mail, localização, contatos nem ID de publicidade. O envio usa HTTPS, e só administradores da Lutas de Ilusão conseguem ler esses dados.",
+          "As estatísticas vêm ligadas por padrão. Você pode desligar quando quiser em Opções > Estatísticas de uso; ao desligar, o app deixa de enviar eventos.",
+          "Guardamos esses eventos por até 24 meses e depois eles são apagados. Não vendemos nem compartilhamos esses dados com ninguém.",
+          "O LDI Tama não exibe anúncios e não contém nenhuma biblioteca de publicidade, nem Google Analytics, Firebase ou outra ferramenta de analytics ou relatório de falhas de terceiros."
         ]
       },
       {
         "id": "third-parties",
         "titulo": "Terceiros",
         "p": [
-          "O app não envia dados a terceiros. Ele usa apenas componentes do Capacitor que rodam localmente (notificações locais, vibração, orientação de tela, barra de status e tela de abertura). A permissão de internet existe porque o app roda sobre um WebView do Android, mas ele não transmite seus dados pessoais."
+          "O app não envia dados a terceiros. As estatísticas de uso vão pro nosso próprio banco de dados (Supabase, que atua como nosso provedor de infraestrutura). Fora isso, o app usa apenas componentes do Capacitor que rodam localmente (notificações locais, vibração, orientação de tela, barra de status e tela de abertura)."
         ]
       },
       {
@@ -1121,16 +1126,17 @@
         "id": "data-deletion",
         "titulo": "Como apagar seus dados",
         "p": [
-          "O app não cria conta e não guarda nada em servidor nosso. Por isso, os dados do LDI Tama só existem no seu aparelho, e você mesmo os apaga: desinstale o app, ou vá em Configurações do Android > Apps > LDI Tama > Armazenamento > Limpar dados.",
+          "Os dados de progresso do LDI Tama existem só no seu aparelho, e você mesmo os apaga: desinstale o app, ou vá em Configurações do Android > Apps > LDI Tama > Armazenamento > Limpar dados.",
+          "As estatísticas de uso são anônimas e ligadas apenas ao identificador de instalação. Desinstalar o app ou limpar os dados dele faz o aplicativo gerar outro identificador na próxima instalação. Pra pedir a exclusão das estatísticas da sua instalação, escreva pra lutasdeilusao@gmail.com (se tiver o identificador de instalação, informe-o). Os pedidos de exclusão são atendidos. Você também pode desligar o envio em Opções > Estatísticas de uso.",
           "Se você usou o backup automático do Android, os dados também podem estar na sua conta Google; apague-os nas configurações de backup do Google.",
-          "Se tiver criado uma conta no site illusionfight.com e quiser apagá-la junto com os dados dela, ou tiver qualquer pedido sobre dados, escreva pra lutasdeilusao@gmail.com informando o e-mail da conta. Respondemos e excluímos em até 30 dias."
+          "Se tiver criado uma conta no site illusionfight.com e quiser apagá-la junto com os dados dela, ou tiver qualquer outro pedido sobre dados, escreva pra lutasdeilusao@gmail.com informando o e-mail da conta. Respondemos e excluímos em até 30 dias."
         ]
       },
       {
         "id": "children",
         "titulo": "Crianças",
         "p": [
-          "O LDI Tama pode ser jogado por todas as idades, e por isso é feito pra não coletar dados pessoais de ninguém, incluindo crianças. Não há contas, chat, anúncios, compras dentro do app nem links que levem a conteúdo impróprio. Responsáveis podem entrar em contato pelo e-mail abaixo."
+          "O LDI Tama pode ser jogado por todas as idades, e por isso é feito pra não coletar dados pessoais de ninguém, incluindo crianças: as estatísticas são anônimas e não há contas, chat, anúncios, compras dentro do app nem links que levem a conteúdo impróprio. Responsáveis podem entrar em contato pelo e-mail abaixo."
         ]
       },
       {
