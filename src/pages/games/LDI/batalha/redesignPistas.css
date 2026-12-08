@@ -394,10 +394,21 @@
 @media (prefers-reduced-motion: reduce) {
   .lp-sprite--rival[data-entrada='seis'], .lp-sprite[data-entrada='jogador'] { animation: none; background-position: 100% 100%; }
 }
+/* apresentação abre a luta: só o palco com os dois lutadores; placar, barras, pista e botões entram depois (no VS) */
+.lp-page[data-apresentacao] :is(.lp-placar, .lp-rajada, .lp-trilhos, .lp-feedback, .lp-poder, .lp-meta-combo, .lp-combo, .lp-rodape) {
+  visibility: hidden;
+}
+/* na apresentação o palco ocupa o ringue inteiro e os lutadores ficam no centro */
+.lp-page[data-apresentacao] .lp-ringue { display: flex; flex-direction: column; justify-content: center; }
+.lp-page[data-apresentacao] .lp-lutadores {
+  height: 50dvh; --lp-w: min(50%, clamp(110px, 30dvh, 230px)); border: 0;
+  background: linear-gradient(transparent 70%, #0a1224aa), var(--lp-arena) center 70% / cover;
+  box-shadow: 0 0 0 1px #3fd6ff55, 0 18px 40px #000a;
+}
 /* fase só de entrada: sem cartão, palco limpo, só o botão Pular */
 .lp-anuncio--entrada { background: none; pointer-events: none; }
 .lp-anuncio--entrada .lp-anuncio__pular { pointer-events: auto; }
 /* durante a entrada o palco fica à vista: escurece só a pista (embaixo), onde fica o cartão */
-.lp-page:has(.lp-sprite[data-entrada]) .lp-anuncio:not(.lp-anuncio--vs) {
+.lp-page:has(.lp-sprite[data-entrada]) .lp-anuncio:not(.lp-anuncio--vs, .lp-anuncio--entrada) {
   background: linear-gradient(transparent 0 30%, #070b15b8 48%, #070b15e0 100%);
 }

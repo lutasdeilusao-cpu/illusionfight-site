@@ -40,7 +40,7 @@ import icoDefesa from './sprites/nota2-defesa.webp'
 import './pistas.css'
 import './visualPistas.css'
 import './redesignPistas.css'
-import { PlacaKo, QUEDA_MS, precarregarQueda, precarregarEntrada, ENTRADA_TOTAL } from './KoQueda'
+import { PlacaKo, QUEDA_MS, precarregarQueda, precarregarEntrada, ENTRADA_TOTAL, quemEntra } from './KoQueda'
 import { adicionarChuva, multiplicadorExtra, pertoDeExtra } from './chuvaPoder'
 import { BOTOES_PISTAS, ROTULOS_PISTAS, useGamepadPistas } from './controlePistas'
 
@@ -114,6 +114,11 @@ function Medalhas({ ganhos, precisa }) {
 function Anuncio({ anuncio, rounds, texto, apresentacao, onPular }) {
   let t = performance.now() - anuncio.inicio
   let peca
+  // ordem KOF (Isaias, 08/12/2026): 1º a apresentação no palco (sem pista), 2º o VS, 3º round + luta
+  if (anuncio.vs && t < ANUNCIO.entrada) {
+    return <div className="lp-anuncio lp-anuncio--entrada">{onPular && <button type="button" className="lp-anuncio__pular" onClick={onPular}>Pular</button>}</div>
+  }
+  if (anuncio.vs) t -= ANUNCIO.entrada
   if (anuncio.vs && t < ANUNCIO.vs) {
     return (
       <div className="lp-anuncio lp-anuncio--vs" aria-live="assertive">
@@ -123,11 +128,6 @@ function Anuncio({ anuncio, rounds, texto, apresentacao, onPular }) {
     )
   }
   if (anuncio.vs) t -= ANUNCIO.vs
-  // entrada estilo KOF: o palco fica livre (jogador faz o gesto, depois o rival responde)
-  if (anuncio.vs && t < ANUNCIO.entrada) {
-    return <div className="lp-anuncio lp-anuncio--entrada">{onPular && <button type="button" className="lp-anuncio__pular" onClick={onPular}>Pular</button>}</div>
-  }
-  if (anuncio.vs) t -= ANUNCIO.entrada
   if (anuncio.vencedor && t < ANUNCIO.ko) peca = { chave: 'ko', el: <><img src={tagKo} alt="" /><strong>{texto(anuncio.vencedor === 'jogador' ? 'round_seu' : 'round_rival')}</strong></> }
   else {
     if (anuncio.vencedor) t -= ANUNCIO.ko
@@ -811,7 +811,7 @@ export default function PistasLab({
   )
 
   return (
-    <main className="lp-page" data-ko={resultado === 'vitoria' || undefined} ref={raiz} data-gamepad={gamepad || undefined} style={{ '--lp-arena': `url("${arenaDe(duelo.inimigo)}")` }}>
+    <main className="lp-page" data-apresentacao={(!resultado && quemEntra(partida?.anuncio)) || undefined} data-ko={resultado === 'vitoria' || undefined} ref={raiz} data-gamepad={gamepad || undefined} style={{ '--lp-arena': `url("${arenaDe(duelo.inimigo)}")` }}>
       {!partida ? (
         <section className="lp-menu">
           <img className="lp-menu__logo" src={logoDoJogo(locale)} alt={t('games.ldi.titulo')} />

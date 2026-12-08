@@ -45,12 +45,10 @@ export function PlacaKo({ vitoria, legenda }) {
 }
 
 // ── Apresentação de entrada estilo KOF (Isaias, 08/12/2026) ──────────────────
-// Depois da tela de VS do 1º round, durante "Round 1" + contagem, o rival faz a
-// entrada no palco (atlas 3x2 de 6 quadros, transparente, olhando pra esquerda)
-// e termina na guarda. Sem `intro6-<slug>.webp`, fica a pose normal.
+// Atlas 3x2 de 6 quadros, transparente; o rival olha pra esquerda e termina na guarda.
+// Sem `intro6-<slug>.webp`, fica a pose normal.
 const INTRO6_ARQUIVOS = import.meta.glob('./sprites/intro6-*.webp', { eager: true, import: 'default' })
-export const ENTRADA_APOS_VS = 2400 // = ANUNCIO.vs do PistasLab
-// Ordem KOF: primeiro o protagonista faz o gesto pro rival, depois o rival responde.
+// Ordem KOF: abre a luta com a apresentação no palco (protagonista faz o gesto, rival responde); depois VS e round.
 export const ENTRADA_MS = 2400
 export const ENTRADA_TOTAL = 2 * ENTRADA_MS
 const GESTOS = ['chama', 'aponta', 'punho']
@@ -65,7 +63,7 @@ export function introJogador(id) {
 // qual lado está se apresentando agora (ms depois de abrir o anúncio do round 1)
 export function quemEntra(anuncio) {
   if (!anuncio?.vs) return null
-  const t = performance.now() - anuncio.inicio - ENTRADA_APOS_VS
+  const t = performance.now() - anuncio.inicio // a apresentação abre o anúncio, antes do VS
   if (t < 0 || t >= ENTRADA_TOTAL) return null
   return t < ENTRADA_MS ? 'jogador' : 'rival'
 }
