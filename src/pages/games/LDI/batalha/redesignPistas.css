@@ -376,3 +376,24 @@
   .lp-sprite--rival[data-queda='pose'] { animation-timing-function: steps(1, end); }
 }
 @keyframes lp-ko-placa { from { opacity: 0; } }
+
+/* Entrada estilo KOF (KoQueda.jsx): 6 quadros em 2,4 s, segura a guarda no fim */
+.lp-sprite--rival[data-entrada='seis'] {
+  background-size: 300% 200%;
+  animation: lp-entrada-seis 2.4s step-end both;
+}
+@keyframes lp-entrada-seis {
+  0% { background-position: 0% 0%; }
+  22% { background-position: 50% 0%; }
+  40% { background-position: 100% 0%; }
+  58% { background-position: 0% 100%; }
+  76% { background-position: 50% 100%; }
+  90%, 100% { background-position: 100% 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-sprite--rival[data-entrada='seis'] { animation: none; background-position: 100% 100%; }
+}
+/* durante a entrada o palco fica à vista: escurece só a pista (embaixo), onde fica o cartão */
+.lp-page:has(.lp-sprite[data-entrada]) .lp-anuncio:not(.lp-anuncio--vs) {
+  background: linear-gradient(transparent 0 30%, #070b15b8 48%, #070b15e0 100%);
+}

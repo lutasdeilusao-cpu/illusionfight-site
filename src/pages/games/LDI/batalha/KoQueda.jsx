@@ -43,3 +43,24 @@ export function PlacaKo({ vitoria, legenda }) {
     </div>
   )
 }
+
+// ── Apresentação de entrada estilo KOF (Isaias, 08/12/2026) ──────────────────
+// Depois da tela de VS do 1º round, durante "Round 1" + contagem, o rival faz a
+// entrada no palco (atlas 3x2 de 6 quadros, transparente, olhando pra esquerda)
+// e termina na guarda. Sem `intro6-<slug>.webp`, fica a pose normal.
+const INTRO6_ARQUIVOS = import.meta.glob('./sprites/intro6-*.webp', { eager: true, import: 'default' })
+export const ENTRADA_APOS_VS = 2400 // = ANUNCIO.vs do PistasLab
+
+export function introDe(id, fase) {
+  if (fase > 1) return null
+  return INTRO6_ARQUIVOS[`./sprites/intro6-${KO_SLUGS[id]}.webp`] || null
+}
+
+export function precarregarEntrada(id) {
+  const src = introDe(id, 1)
+  if (src) new Image().src = src
+}
+
+export function RivalEntrando({ src }) {
+  return <div className="lp-sprite lp-sprite--rival" data-entrada="seis" style={{ backgroundImage: `url("${src}")` }} />
+}
