@@ -97,8 +97,10 @@ function amostra(nome, { vol = 1, quando = 0, tom: velocidade = 1 } = {}) {
   g.gain.value = vol
   s.connect(g).connect(master)
   s.start(ctx.currentTime + quando)
+  if (agendados) abertas.push(s)
   return true
 }
+let agendados = null // sons da abertura, pra o "Pular" calar tudo de uma vez
 
 let ruidoCache = null
 function ruido() {
@@ -237,4 +239,43 @@ export function somVoz(quem, tipo, quando = 0) {
   if (agora - ultimaVoz[quem] < 0.35 || Math.random() > CHANCE_VOZ[tipo]) return
   ultimaVoz[quem] = agora
   amostra(`voz${quem}${tipo}`, { vol: quem === 'jogador' ? 0.9 : 0.8, quando, tom: quem === 'rival' ? 0.92 : 1.02 })
+}
+
+// ── Abertura estilo KOF e queda do K.O. (Isaias, 08/12/2026) ─────────────────
+// Tempos casados com KoQueda.jsx: apresentação do jogador 0–2,4 s, do rival 2,4–4,8 s, VS em 4,8 s.
+let esperaAbertura = 0
+export function somAbertura({ rivalMetal = false } = {}, inicio = performance.now()) {
+  if (!ctx) return
+  clearTimeout(esperaAbertura)
+  // 1ª luta: os efeitos ainda podem estar baixando; espera até 3 s e desconta o atraso
+  if (!sonsProntos() && performance.now() - inicio < 3000) { esperaAbertura = setTimeout(() => somAbertura({ rivalMetal }, inicio), 100); return }
+  pararAbertura()
+  const atraso = (performance.now() - inicio) / 1000
+  const amostraAb = (nome, o) => { const quando = o.quando - atraso; if (quando >= 0) amostra(nome, { ...o, quando }) }
+  agendados = true
+  for (const q of [0.05, 0.38, 0.71]) amostraAb('passo', { vol: 0.45, quando: q, tom: 0.9 })
+  amostraAb('vozjogadorgolpe', { vol: 1, quando: 0.95 })          // o gesto (chama / aponta / punho)
+  amostraAb('macio', { vol: 0.5, quando: 1.0, tom: 1.2 })
+  amostraAb('soco', { vol: 0.55, quando: 1.9, tom: 1.15 })          // fecha a guarda
+  amostraAb(rivalMetal ? 'metal' : 'pesado', { vol: 0.7, quando: 2.5, tom: 0.85 })
+  amostraAb('vozrivalgolpe', { vol: 1, quando: 3.3 })               // a resposta do rival
+  amostraAb('pesado', { vol: 0.6, quando: 4.3, tom: 1.1 })
+  amostraAb('explosao', { vol: 0.9, quando: 4.8, tom: 1.25 })       // VS bate na tela
+  amostraAb('estalo', { vol: 0.9, quando: 4.82 })
+  agendados = null
+}
+export function pararAbertura() {
+  clearTimeout(esperaAbertura)
+  for (const s of abertas) { try { s.stop() } catch { /* já parou */ } }
+  abertas.length = 0
+}
+const abertas = []
+// O rival caindo em câmera lenta: grito, baque no chão (quadro 4 ≈ 1,45 s) e o quique.
+export function somQueda({ rivalMetal = false } = {}) {
+  if (!ctx) return
+  amostra('vozrivaldor', { vol: 1.1, quando: 0.02, tom: 0.85 })
+  amostra('pesado', { vol: 1.2, quando: 1.45, tom: 0.7 })
+  if (rivalMetal) amostra('metal', { vol: 0.8, quando: 1.47 })
+  tom(ctx.currentTime + 1.45, { f0: 80, f1: 30, dur: 0.6, vol: 0.9 })
+  amostra('macio', { vol: 0.7, quando: 1.85, tom: 0.9 })
 }
