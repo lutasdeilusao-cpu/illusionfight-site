@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLanguage } from '../../../../context/LanguageContext'
 import { useReader } from '../../../../context/ReaderContext'
-import { alternarMudo, estaMudo, ligarSom, precarregarMusica, pararMusica, somApanhou, somBatida, somBloqueio, somGolpe, somNocaute, somAbertura, pararAbertura, somQueda, somPoder, somSuperSolta, somVoz, tocarMusica } from './som'
+import { alternarMudo, estaMudo, ligarSom, precarregarMusica, pararMusica, somApanhou, somBatida, somBloqueio, somGolpe, somNocaute, somAbertura, pararAbertura, somQueda, locutor, prepararLocutor, somPoder, somSuperSolta, somVoz, tocarMusica } from './som'
 import { ALERTA, CENTRO_ALVO, cargaInimiga, criarNotas, DIAMETRO_NOTA, DUELOS, faseDaNota, limiteAdiantado, limiteAtrasado, MEIA_FAIXA, notaNoTempo, posicaoDaNota, reabrirPista, TOLERANCIA, VIDA } from './pistas'
 import { ELENCO_VEIA } from './campanha'
 import { LISTA_ADMIN } from './ficha'
@@ -108,6 +108,16 @@ function Medalhas({ ganhos, precisa }) {
       {Array.from({ length: precisa }, (_, i) => <img key={i} src={i < ganhos ? medalhaAcesa : medalhaApagada} alt="" />)}
     </span>
   )
+}
+
+// Locutor do cartão: "K.O.!" do round, "Round N" e "Fight!" casados com as peças do Anuncio.
+// `pulado` = ms do começo do cartão que já passaram (o Pular da apresentação).
+function falasDoAnuncio({ round, vencedor, vs, rounds }, pulado) {
+  let ms = vs ? ANUNCIO.vs + ANUNCIO.entrada : 0
+  if (vencedor) { if (ms >= pulado) locutor('ko', (ms - pulado) / 1000 + 0.05); ms += ANUNCIO.ko }
+  const chave = round >= rounds && rounds > 1 ? 'roundfinal' : round === 2 ? 'round2' : 'round1'
+  locutor(chave, (ms - pulado) / 1000 + 0.1)
+  locutor('luta', (ms - pulado + ANUNCIO.titulo + 3 * ANUNCIO.conta) / 1000 + 0.05)
 }
 
 // Cartão entre rounds, montado pelo tempo que passou desde que abriu
@@ -262,6 +272,12 @@ export default function PistasLab({
     }
     registrar({ tipo: "fim", resultado, round: jogo.round, acertos: jogo.acertos, erros: jogo.erros })
     pararMusica()
+    // locutor: "K.O.!" na hora e o veredito quando a queda/placa termina
+    if (resultado === 'vitoria' || resultado === 'derrota') {
+      locutor('ko', 0.05)
+      const perfeito = resultado === 'vitoria' && jogo.vida >= (jogo.vidaRound ?? jogo.vida) && jogo.erros === 0
+      locutor(perfeito ? 'perfeito' : resultado === 'vitoria' ? 'venceu' : 'perdeu', resultado === 'vitoria' ? QUEDA_MS / 1000 - 0.6 : ANUNCIO.ko / 1000)
+    }
     if (resultado === 'vitoria') {
       somNocaute()
       somQueda({ rivalMetal: jogo.ficha.inimigo === 9 })
@@ -304,6 +320,7 @@ export default function PistasLab({
     const inicio = Math.max(0, primeiraNoTopo - FOLGA_MUSICA - musicaNoCartao)
     const espera = Math.max(0, musicaNoCartao - (primeiraNoTopo - FOLGA_MUSICA - inicio))
     if (vs) somAbertura({ rivalMetal: ficha.inimigo === 9 })
+    falasDoAnuncio({ round, vencedor, vs, rounds: jogo.rounds }, 0)
     jogo.anuncio = { inicio: performance.now(), round, vencedor, vs, dur, musicaEm: performance.now() + ((vencedor ? ANUNCIO.ko : 0) / 1000 + espera) * 1000, tocando: false }
     jogo.tempo = inicio
     jogo.tempoAudio = inicio
@@ -357,6 +374,7 @@ export default function PistasLab({
     const ficha = campanha ? duelo : LISTA[indice]
     if (!ficha || (!campanha && indice >= nivelJogador && !(import.meta.env.DEV && window.__lpLivre))) return
     ligarSom()
+    prepararLocutor(locale)
     const audio = tocarMusica(ficha.musica.url, ficha.musica.velocidade)
     audio.volume *= 0.76
     const inicio = performance.now()
@@ -978,6 +996,7 @@ export default function PistasLab({
               const resta = ANUNCIO.vs + ANUNCIO.entrada - (performance.now() - partida.anuncio.inicio)
               if (resta <= 0) return
               pararAbertura()
+              falasDoAnuncio({ ...partida.anuncio, rounds: partida.rounds }, ANUNCIO.vs + ANUNCIO.entrada)
               partida.anuncio.inicio -= resta
               partida.anuncio.musicaEm -= resta
               setQuadro(q => q + 1)
