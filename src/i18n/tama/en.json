@@ -1,5 +1,41 @@
 {
   "tama": {
+    "tutorial": {
+      "continue": "Got it",
+      "skip": "Skip",
+      "skipAll": "Skip all",
+      "cooldown": "Back in {time}",
+      "reduced": "Reduced reward · {time}",
+      "streakSaved": "Your streak was saved! Your weekly freeze covered the day you missed.",
+      "santuario": {
+        "title": "Sanctuary",
+        "body": "Pick a pet from the tabs. Watch its meters and use the actions below to care for it."
+      },
+      "alimentar": {
+        "title": "Feeding",
+        "body": "Drag the food to your pet’s mouth and feed it three bites."
+      },
+      "banhar": {
+        "title": "Bath time",
+        "body": "Scrub your pet with the sponge until the bath meter fills."
+      },
+      "brincar": {
+        "title": "Playtime",
+        "body": "Hit the ball back five times to finish playing."
+      },
+      "mercado": {
+        "title": "Market and backpack",
+        "body": "Spend coins on items at the Market. Open your backpack to use what you bought."
+      },
+      "minigames": {
+        "title": "Minigames",
+        "body": "Pick a minigame. Playing costs your pet energy and earns rewards."
+      },
+      "checkin": {
+        "title": "Daily check-in",
+        "body": "Claim one reward each day. One free freeze per week covers a missed day and saves your streak."
+      }
+    },
     "brand": {
       "eyebrow": "ILLUSION FIGHT",
       "title": "LDI TAMA",
@@ -240,6 +276,10 @@
       "notifLigadas": "🔔 Alerts On (hunger, bath, missing you)",
       "notifDesligadas": "🔕 Alerts Off",
       "notifPermissaoNegada": "Turn on notifications in your Android settings to receive alerts.",
+      "estatisticasLabel": "Usage statistics",
+      "estatisticasLigadas": "Statistics on",
+      "estatisticasDesligadas": "Statistics off",
+      "estatisticasExplica": "Helps improve the game. Collects no personal data and does not use the advertising ID.",
       "horarioLabel": "Sanctuary Time",
       "periodoAuto": "🕒 Auto",
       "periodoDia": "☀️ Day",

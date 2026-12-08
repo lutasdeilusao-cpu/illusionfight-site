@@ -1,5 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import { definirTamaAnalyticsAtivo, trackTama } from '../engine/tamaAnalytics'
+import { resolverReacaoNatural, socialReward, streakStatus, tamaProgressActions, tamaProgressDefaults } from './tamaProgress'
 import {
   TAMA2_CRIATURAS,
   criarFalaBanter,
@@ -17,7 +19,6 @@ import {
   TAMA_MINIGAMES,
   calcularMultiplicadores,
   dataLocalHoje,
-  dataLocalOntem,
   getItemMercado,
 } from '../data/tama2Economy'
 
@@ -86,34 +87,20 @@ function atualizarMissoes(missoes, moedas, tipo, moedasMult = 1) {
   return { missoes: atualizadas, moedas: novasMoedas }
 }
 
-export function resolverReacaoNatural(pet, now = Date.now()) {
-  if (pet.reacaoAte && now < pet.reacaoAte) return pet.reacao
-  if (pet.dormindo || pet.energia < 22) return 'sono'
-  if (pet.fome < 30 || pet.diversao < 25 || pet.higiene < 25) return 'fome'
-  return 'feliz'
-}
-
-export function calcularPeriodoDia(forcedTimeOfDay) {
-  if (forcedTimeOfDay && forcedTimeOfDay !== 'auto') return forcedTimeOfDay
-  const h = new Date().getHours()
-  if (h >= 6 && h < 16) return 'dia'
-  if (h >= 16 && h < 19) return 'tarde'
-  return 'noite'
-}
-
-export function podeResgatarCheckin(ultimoCheckin) {
-  return ultimoCheckin !== dataLocalHoje()
-}
+export { calcularPeriodoDia, podeResgatarCheckin, resolverReacaoNatural } from './tamaProgress'
 
 export const useTama2Store = create(
   persist(
     (set, get) => ({
+      ...tamaProgressDefaults,
+      ...tamaProgressActions(set),
       pets: [],
       activeIndex: 0,
       screen: 'titulo', // 'titulo' | 'selecao' | 'santuario'
       soundEnabled: true,
       notificationsEnabled: true,
       notificationsPrompted: false,
+      estatisticasAtivas: true,
       timeScale: 1,
       forcedTimeOfDay: 'auto',
       qaOpen: false,
@@ -133,6 +120,10 @@ export const useTama2Store = create(
       toggleSound: () => set((s) => ({ soundEnabled: !s.soundEnabled })),
       setNotificationsEnabled: (v) => set({ notificationsEnabled: Boolean(v) }),
       setNotificationsPrompted: (v) => set({ notificationsPrompted: Boolean(v) }),
+      setEstatisticasAtivas: (v) => {
+        definirTamaAnalyticsAtivo(Boolean(v))
+        set({ estatisticasAtivas: Boolean(v) })
+      },
       setQaOpen: (qaOpen) => set({ qaOpen }),
       toggleQa: () => set((s) => ({ qaOpen: !s.qaOpen })),
       setTimeScale: (timeScale) => set({ timeScale }),
@@ -142,8 +133,10 @@ export const useTama2Store = create(
       verificarNovoDia: () =>
         set((s) => {
           const hoje = dataLocalHoje()
-          if (s.missoesData === hoje && s.missoes?.length === 4) return s
+          const { usedFreeze } = streakStatus(s)
+          if (s.missoesData === hoje && s.missoes?.length === 4) return usedFreeze || s
           return {
+            ...usedFreeze,
             missoes: criarMissoesDiarias(),
             missoesData: hoje,
             bauDiarioResgatado: false,
@@ -175,6 +168,7 @@ export const useTama2Store = create(
           const idxExist = s.pets.findIndex((p) => p.criaturaId === criaturaId)
           if (idxExist !== -1) return { activeIndex: idxExist }
           const pets = [...s.pets, criarPet(criaturaId)]
+          trackTama('pet_adopt', { pet: criaturaId, total_pets: pets.length })
           return { pets, activeIndex: pets.length - 1 }
         }),
 
@@ -211,9 +205,9 @@ export const useTama2Store = create(
         const s = get()
         const hoje = dataLocalHoje()
         if (s.ultimoCheckin === hoje) return null
-        const ontem = dataLocalOntem()
-        const proxStreak = s.ultimoCheckin === ontem ? ((s.streakDias % 7) + 1) : 1
+        const { usedFreeze, nextDay: proxStreak } = streakStatus(s)
         const premio = STREAK_RECOMPENSAS[proxStreak - 1] || STREAK_RECOMPENSAS[0]
+        trackTama('daily_checkin', { dia_streak: proxStreak, freeze_usado: Boolean(usedFreeze) })
         const { moedasMult } = calcularMultiplicadores(s.upgrades)
         const moedasGanhas = Math.round(premio.moedas * moedasMult)
         const novoInv = { ...(s.inventario || {}) }
@@ -221,6 +215,7 @@ export const useTama2Store = create(
           novoInv[premio.itemBonus] = (novoInv[premio.itemBonus] || 0) + 1
         }
         set({
+          ...usedFreeze,
           streakDias: proxStreak,
           ultimoCheckin: hoje,
           moedas: s.moedas + moedasGanhas,
@@ -278,6 +273,7 @@ export const useTama2Store = create(
             inventario: inv,
           })
         }
+        trackTama('spend_virtual_currency', { item: itemId, valor: item.preco, moeda: 'moedas' })
         return { ok: true }
       },
 
@@ -368,6 +364,7 @@ export const useTama2Store = create(
         const { moedasMult, xpMult } = calcularMultiplicadores(s.upgrades)
         const cfg = MINIGAME_DIFICULDADES[difficulty] || MINIGAME_DIFICULDADES.easy
         const hoje = dataLocalHoje()
+        trackTama('minigame_end', { jogo: gameId, dificuldade: difficulty, venceu: Boolean(venceu), tempo_s: Math.round(tempoMs / 1000) })
 
         let moedasBase = venceu ? cfg.moedas : MINIGAME_DERROTA_CONSOLO.moedas
         const diversaoGanho = venceu ? cfg.diversao : MINIGAME_DERROTA_CONSOLO.diversao
@@ -445,6 +442,12 @@ export const useTama2Store = create(
         const pet = s.pets[s.activeIndex]
         if (!pet) return { subiuNivel: false }
         const now = Date.now()
+        const reward = socialReward(s.socialHistory, acao, now)
+        if (reward.remainingMs) {
+          trackTama('care_action', { acao, pet: pet.criaturaId, bloqueada_cooldown: true })
+          return { subiuNivel: false, bloqueada: true }
+        }
+        trackTama('care_action', { acao, pet: pet.criaturaId, bloqueada_cooldown: false })
         const { moedasMult, xpMult } = calcularMultiplicadores(s.upgrades)
 
         // Se usou comida premium da mochila durante o Alimentar
@@ -509,11 +512,11 @@ export const useTama2Store = create(
         }
 
         updated.falaAte = now + 5500
-        const vinc = evoluirVinculo(updated, xpGanho, xpMult)
+        const vinc = evoluirVinculo(updated, xpGanho, xpMult * reward.multiplier)
         updated = { ...updated, vinculoXp: vinc.vinculoXp, vinculoNivel: vinc.vinculoNivel }
 
         const pets = s.pets.map((p, i) => (i === s.activeIndex ? updated : p))
-        const ganhoMoedas = Math.round(5 * moedasMult) + vinc.bonusNivelMoedas
+        const ganhoMoedas = Math.round(5 * moedasMult * reward.multiplier) + vinc.bonusNivelMoedas
         const { missoes, moedas } = atualizarMissoes(s.missoes, s.moedas + ganhoMoedas, tipoMissao, moedasMult)
 
         const toast = vinc.subiu
@@ -528,7 +531,7 @@ export const useTama2Store = create(
             }
           : s.ultimoToast
 
-        set({ pets, missoes, moedas, ultimoToast: toast })
+        set({ pets, missoes, moedas, ultimoToast: toast, socialHistory: reward.history ?? s.socialHistory })
         return { subiuNivel: vinc.subiu }
       },
 
@@ -558,7 +561,7 @@ export const useTama2Store = create(
           return { pets }
         }),
 
-      tick: () =>
+      tick: (paused = false) =>
         set((s) => {
           if (s.pets.length === 0) return s
           const now = Date.now()
@@ -567,6 +570,7 @@ export const useTama2Store = create(
           const piso = DECAY_RATES.offlinePiso
 
           const pets = s.pets.map((pet) => {
+            if (paused) return { ...pet, ultimoTick: now }
             const dtSec = Math.min(DECAY_RATES.offlineCapSegundos, Math.max(0, (now - (pet.ultimoTick || now)) / 1000))
             if (dtSec < 0.5) return pet
             const scaledMin = (dtSec * s.timeScale * fatorResp) / 60

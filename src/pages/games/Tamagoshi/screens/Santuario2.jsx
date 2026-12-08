@@ -5,7 +5,7 @@ import bgNoite from '../arte/cenario-noite.webp'
 import { useLanguage } from '../../../../context/LanguageContext'
 import { platform } from '../../../../platform'
 import { getCriaturaById, resolverFalaPet } from '../data/tama2Catalog'
-import { BAU_DIARIO_RECOMPENSA, STREAK_RECOMPENSAS } from '../data/tama2Economy'
+import { BAU_DIARIO_RECOMPENSA, STREAK_RECOMPENSAS, dataLocalHoje } from '../data/tama2Economy'
 import {
   calcularPeriodoDia,
   podeResgatarCheckin,
@@ -18,6 +18,9 @@ import TamaSprite6x from '../components/TamaSprite6x'
 import AtividadeInterativa from '../components/AtividadeInterativa'
 import MercadoModal from '../components/MercadoModal'
 import MinigamesModal from '../components/MinigamesModal'
+import TamaTutorial from '../components/TamaTutorial'
+import { trackTama } from '../engine/tamaAnalytics'
+import { socialReward, streakStatus } from '../store/tamaProgress'
 import { useTamaInput } from '../components/useTamaInput'
 
 const CENARIOS = {
@@ -71,8 +74,13 @@ export default function Santuario2() {
     forcedTimeOfDay,
     moedas,
     missoes,
+    missoesData,
     bauDiarioResgatado,
-    streakDias,
+    socialHistory,
+    tutorialsSeen,
+    tutorialsSkipped,
+    dismissTutorial,
+    verificarNovoDia,
     ultimoCheckin,
     ultimoToast,
     notificationsPrompted,
@@ -92,22 +100,39 @@ export default function Santuario2() {
   const [minigamesOpen, setMinigamesOpen] = useState(false)
   const [editandoNome, setEditandoNome] = useState(false)
   const [novoNome, setNovoNome] = useState('')
+  const [pendingLesson, setPendingLesson] = useState(null)
+  const lesson = tutorialsSkipped ? null : !tutorialsSeen.santuario ? 'santuario' : pendingLesson
+
+  useEffect(() => { tick() }, [tick])
+
+  const closeLesson = (skipAll = false) => {
+    tick(true)
+    dismissTutorial(lesson, skipAll)
+    setPendingLesson(null)
+  }
+
+  const teach = (id) => {
+    if (tutorialsSkipped || tutorialsSeen[id]) return false
+    setPendingLesson(id)
+    return true
+  }
 
   useEffect(() => {
     const id = setInterval(() => {
-      tick()
+      tick(Boolean(lesson))
+      if (missoesData !== dataLocalHoje()) verificarNovoDia()
       setNow(Date.now())
     }, 1000)
     return () => clearInterval(id)
-  }, [tick])
+  }, [tick, verificarNovoDia, missoesData, lesson])
 
   useEffect(() => {
-    if (pets.length < 2) return
+    if (lesson || pets.length < 2) return
     const id = setInterval(() => {
       if (Math.random() < 0.45) dispararBanter()
     }, 16000)
     return () => clearInterval(id)
-  }, [pets.length, dispararBanter])
+  }, [pets.length, dispararBanter, lesson])
 
   useEffect(() => {
     if (!ultimoToast) return
@@ -119,13 +144,14 @@ export default function Santuario2() {
   useEffect(() => {
     if (!platform.features.supportsHardwareBack) return
     return platform.navigation.onBackButton(() => {
+      if (lesson) { closeLesson(); return true }
       if (atividade) { setAtividade(null); return true }
       if (mercadoOpen) { setMercadoOpen(false); return true }
       if (minigamesOpen) { setMinigamesOpen(false); return true }
       if (editandoNome) { setEditandoNome(false); return true }
       return false
     })
-  }, [atividade, mercadoOpen, minigamesOpen, editandoNome])
+  }, [atividade, mercadoOpen, minigamesOpen, editandoNome, lesson])
 
   const activePet = pets[activeIndex] || pets[0]
   const activeCriatura = activePet ? getCriaturaById(activePet.criaturaId) : null
@@ -143,22 +169,26 @@ export default function Santuario2() {
     if (acaoId === 'mercado') {
       sfx.clique()
       platform.haptics.impact('light')
+      teach('mercado')
       setMercadoOpen(true)
       return
     }
     if (acaoId === 'minigames') {
       sfx.clique()
       platform.haptics.impact('light')
+      teach('minigames')
       setMinigamesOpen(true)
       return
     }
     if (acaoId === 'alimentar' || acaoId === 'banhar' || acaoId === 'brincar') {
       sfx.clique()
       platform.haptics.impact('light')
+      teach(acaoId)
       setAtividade(acaoId)
       return
     }
     const res = executarAcao(acaoId)
+    if (res?.bloqueada) return
     if (res?.subiuNivel) {
       sfx.levelUp()
       platform.haptics.notification('success')
@@ -191,6 +221,7 @@ export default function Santuario2() {
     sfx.clique()
     setNotificationsPrompted(true)
     const perm = await platform.notifications.requestPermission()
+    trackTama('notifications_permission', { concedida: perm === 'granted', origem: 'convite' })
     setNotificationsEnabled(perm === 'granted')
     if (perm === 'granted') {
       platform.haptics.notification('success')
@@ -215,7 +246,7 @@ export default function Santuario2() {
     onPetAction: () => handleAction('carinho'),
     onTalkAction: () => handleAction('conversar'),
     onToggleQa: toggleQa,
-    enabled: !qaOpen && !atividade && !mercadoOpen && !minigamesOpen && !editandoNome,
+    enabled: !lesson && !qaOpen && !atividade && !mercadoOpen && !minigamesOpen && !editandoNome,
   })
 
   if (!activePet || !activeCriatura) return null
@@ -227,7 +258,7 @@ export default function Santuario2() {
   const falaAtual = now < activePet.falaAte ? resolverFalaPet(activePet, locale, t) : ''
 
   const temCheckin = podeResgatarCheckin(ultimoCheckin)
-  const proxDia = (streakDias % 7) + 1
+  const { nextDay: proxDia } = streakStatus(useTama2Store.getState(), new Date(now))
   const premioHoje = STREAK_RECOMPENSAS[proxDia - 1] || STREAK_RECOMPENSAS[0]
   const todasMissoesFeitas = (missoes || []).length > 0 && missoes.every((m) => m.concluida)
   const mostrarPromptNotif = platform.features.supportsLocalNotifications && !notificationsPrompted
@@ -269,7 +300,7 @@ export default function Santuario2() {
           <button
             type="button"
             className="t2-pill is-coin is-clickable"
-            onClick={() => setMercadoOpen(true)}
+            onClick={() => handleAction('mercado')}
             title={t('tama.mercado.titulo')}
           >
             🪙 {moedas}
@@ -338,6 +369,7 @@ export default function Santuario2() {
             type="button"
             className="t2-btn-primary t2-btn-sm"
             onClick={() => {
+              if (teach('checkin')) return
               const res = resgatarCheckinDiario()
               if (res) {
                 sfx.levelUp()
@@ -417,7 +449,7 @@ export default function Santuario2() {
 
           <div className="t2-stage-tip">{t('tama.santuario.dicaToque', { nome: activeNome })}</div>
 
-          {atividade && (
+          {atividade && !lesson && (
             <AtividadeInterativa
               modo={atividade}
               pet={activePet}
@@ -553,15 +585,25 @@ export default function Santuario2() {
                   : a.id === 'dormir' && activePet.dormindo
                     ? t('tama.acoes.acordar')
                     : t(`tama.acoes.${a.id}`)
+            const reward = socialReward(socialHistory, a.id, now)
+            const waitMs = reward.remainingMs || reward.fullRewardMs || 0
+            const seconds = Math.ceil(waitMs / 1000)
+            const countdown = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
             return (
               <button
                 key={a.id}
                 type="button"
                 className={`t2-action-btn ${a.id === 'mercado' || a.id === 'minigames' ? 'is-feature' : ''} ${focused ? 'is-focused' : ''}`}
+                aria-disabled={reward.remainingMs > 0 || undefined}
                 onClick={() => handleAction(a.id)}
               >
                 <span className="t2-action-emoji">{a.emoji}</span>
                 <span className="t2-action-label">{label}</span>
+                {waitMs > 0 && (
+                  <small className="t2-social-countdown">
+                    {t(reward.remainingMs ? 'tama.tutorial.cooldown' : 'tama.tutorial.reduced', { time: countdown })}
+                  </small>
+                )}
               </button>
             )
           })}
@@ -574,8 +616,9 @@ export default function Santuario2() {
         )}
       </footer>
 
-      <MercadoModal open={mercadoOpen} onClose={() => setMercadoOpen(false)} />
-      <MinigamesModal open={minigamesOpen} onClose={() => setMinigamesOpen(false)} />
+      <MercadoModal open={mercadoOpen && !lesson} onClose={() => setMercadoOpen(false)} />
+      {lesson && <TamaTutorial lesson={lesson} onDismiss={closeLesson} />}
+      <MinigamesModal open={minigamesOpen && !lesson} onClose={() => setMinigamesOpen(false)} />
     </div>
   )
 }

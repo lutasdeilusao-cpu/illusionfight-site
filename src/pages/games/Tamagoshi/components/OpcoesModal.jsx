@@ -5,6 +5,7 @@ import { platform } from '../../../../platform'
 import { REACOES_GRID } from '../data/tama2Catalog'
 import { useTama2Store } from '../store/useTama2Store'
 import { sfx } from '../sfx'
+import { trackTama } from '../engine/tamaAnalytics'
 
 const SPEEDS = [
   { val: 1,   key: 'vel1' },
@@ -39,6 +40,8 @@ export default function OpcoesModal() {
     toggleSound,
     notificationsEnabled,
     setNotificationsEnabled,
+    estatisticasAtivas,
+    setEstatisticasAtivas,
     timeScale,
     setTimeScale,
     forcedTimeOfDay,
@@ -100,6 +103,7 @@ export default function OpcoesModal() {
       return
     }
     const perm = await platform.notifications.requestPermission()
+    trackTama('notifications_permission', { concedida: perm === 'granted', origem: 'opcoes' })
     if (perm === 'granted') {
       setNotificationsEnabled(true)
       setPermNegada(false)
@@ -168,6 +172,7 @@ export default function OpcoesModal() {
                     className={`t2-qa-btn ${locale === lang.code ? 'is-on' : ''}`}
                     onClick={() => {
                       sfx.clique()
+                      trackTama('language_change', { idioma: lang.code })
                       changeLocale(lang.code)
                     }}
                   >
@@ -189,6 +194,20 @@ export default function OpcoesModal() {
                 {permNegada && <p className="t2-opt-warn">{t('tama.opcoes.notifPermissaoNegada')}</p>}
               </div>
             )}
+
+            <div className="t2-qa-section">
+              <label>{t('tama.opcoes.estatisticasLabel')}</label>
+              <button
+                className={`t2-qa-btn t2-btn-full ${estatisticasAtivas ? 'is-ok' : ''}`}
+                onClick={() => {
+                  sfx.clique()
+                  setEstatisticasAtivas(!estatisticasAtivas)
+                }}
+              >
+                {estatisticasAtivas ? t('tama.opcoes.estatisticasLigadas') : t('tama.opcoes.estatisticasDesligadas')}
+              </button>
+              <p className="t2-opt-hint">{t('tama.opcoes.estatisticasExplica')}</p>
+            </div>
 
             <div className="t2-qa-section">
               <label>{t('tama.opcoes.horarioLabel')}</label>

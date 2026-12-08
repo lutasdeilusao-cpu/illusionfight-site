@@ -1,5 +1,41 @@
 {
   "tama": {
+    "tutorial": {
+      "continue": "Entendi",
+      "skip": "Pular",
+      "skipAll": "Pular tudo",
+      "cooldown": "Volta em {time}",
+      "reduced": "Ganho reduzido · {time}",
+      "streakSaved": "Sua sequência foi salva! O congelamento semanal cobriu o dia que você perdeu.",
+      "santuario": {
+        "title": "Santuário",
+        "body": "Escolha um pet nas abas. Acompanhe as barras e use as ações abaixo para cuidar dele."
+      },
+      "alimentar": {
+        "title": "Alimentar",
+        "body": "Arraste a comida até a boca do pet e dê três mordidas."
+      },
+      "banhar": {
+        "title": "Banho",
+        "body": "Esfregue a esponja sobre o pet até completar a barra do banho."
+      },
+      "brincar": {
+        "title": "Brincar",
+        "body": "Rebata a bola cinco vezes para completar a brincadeira."
+      },
+      "mercado": {
+        "title": "Mercado e mochila",
+        "body": "Use moedas para comprar itens no Mercado. Abra a mochila para usar o que comprou."
+      },
+      "minigames": {
+        "title": "Minigames",
+        "body": "Escolha um minigame. Jogar custa energia do pet e rende recompensas."
+      },
+      "checkin": {
+        "title": "Check-in diário",
+        "body": "Resgate um prêmio por dia. Um congelamento grátis por semana cobre um dia perdido e salva sua sequência."
+      }
+    },
     "brand": {
       "eyebrow": "LUTAS DE ILUSÃO",
       "title": "LDI TAMA",
@@ -240,6 +276,10 @@
       "notifLigadas": "🔔 Avisos Ligados (fome, banho, saudade)",
       "notifDesligadas": "🔕 Avisos Desligados",
       "notifPermissaoNegada": "Ative as notificações nas configurações do Android para receber avisos.",
+      "estatisticasLabel": "Estatísticas de uso",
+      "estatisticasLigadas": "Estatísticas ligadas",
+      "estatisticasDesligadas": "Estatísticas desligadas",
+      "estatisticasExplica": "Ajuda a melhorar o jogo. Não coleta dados pessoais nem usa o ID de publicidade.",
       "horarioLabel": "Horário do Santuário",
       "periodoAuto": "🕒 Auto",
       "periodoDia": "☀️ Dia",

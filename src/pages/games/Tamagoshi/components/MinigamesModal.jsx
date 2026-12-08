@@ -16,6 +16,7 @@ import { getCriaturaById } from '../data/tama2Catalog'
 import { useTama2Store } from '../store/useTama2Store'
 import { sfx } from '../sfx'
 import TamaSprite6x from './TamaSprite6x'
+import { trackTama } from '../engine/tamaAnalytics'
 import puzzlePicnic from '../arte/puzzle-picnic.webp'
 import '../Tama2Minigames.css'
 
@@ -108,6 +109,7 @@ export default function MinigamesModal({ open, onClose }) {
     }
     sfx.sucesso()
     platform.haptics.impact('light')
+    trackTama('minigame_start', { jogo: jogo.id, dificuldade })
     setErroEnergia(false)
     setDif(dificuldade)
     setInicioMs(Date.now())

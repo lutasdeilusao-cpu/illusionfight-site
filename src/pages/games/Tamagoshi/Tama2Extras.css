@@ -504,3 +504,79 @@
   flex-wrap: wrap;
   justify-content: center;
 }
+
+.t2-tutorial {
+  box-sizing: border-box;
+  width: min(26rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  margin: auto;
+  padding: 1.25rem;
+  overflow: auto;
+  border: 1px solid #475569;
+  border-radius: 1rem;
+  background: #182236;
+  color: #f8fafc;
+  text-align: center;
+}
+
+.t2-tutorial::backdrop {
+  background: rgb(7 12 23 / 82%);
+}
+
+.t2-tutorial-demo {
+  font-size: 2rem;
+}
+
+.t2-tutorial h2 {
+  margin: 0.5rem 0;
+  font-size: 1.35rem;
+}
+
+.t2-tutorial p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.t2-tutorial-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.t2-tutorial-actions .t2-btn-primary {
+  grid-column: 1 / -1;
+}
+
+.t2-tutorial-actions button,
+.t2-streak-notice button {
+  min-height: 44px;
+}
+
+.t2-streak-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+  padding: calc(0.5rem + env(safe-area-inset-top)) 1rem 0.5rem;
+  background: #243452;
+  color: #f8fafc;
+  text-align: center;
+}
+
+.t2-social-countdown {
+  color: #fcd68b;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.t2-action-btn[aria-disabled="true"] {
+  cursor: default;
+}
+
+.t2-opt-hint {
+  margin: 6px 0 0;
+  font-size: 0.78rem;
+  color: #94A3B8;
+}
