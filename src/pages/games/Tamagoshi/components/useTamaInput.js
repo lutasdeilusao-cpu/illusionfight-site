@@ -15,6 +15,7 @@ export function useTamaInput({
   onTalkAction,
   onToggleQa,
   enabled = true,
+  keyboardEnabled = true,
 }) {
   const [focusIndex, setFocusIndex] = useState(0)
   const [inputMode, setInputMode] = useState('pointer') // 'pointer' | 'keyboard' | 'gamepad'
@@ -59,7 +60,7 @@ export function useTamaInput({
 
   // Teclado
   useEffect(() => {
-    if (!enabled) return
+    if (!enabled || !keyboardEnabled) return
     const onKeyDown = (e) => {
       if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return
       const key = e.key.toLowerCase()
@@ -102,7 +103,7 @@ export function useTamaInput({
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [enabled, itemCount])
+  }, [enabled, itemCount, keyboardEnabled])
 
   // Gamepad (polling leve com debounce por botão/eixo)
   useEffect(() => {

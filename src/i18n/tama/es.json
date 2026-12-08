@@ -1,5 +1,41 @@
 {
   "tama": {
+    "tutorial": {
+      "continue": "Entendido",
+      "skip": "Saltar",
+      "skipAll": "Saltar todo",
+      "cooldown": "Vuelve en {time}",
+      "reduced": "Premio reducido · {time}",
+      "streakSaved": "¡Tu racha se salvó! La protección semanal cubrió el día que perdiste.",
+      "santuario": {
+        "title": "Santuario",
+        "body": "Elige una mascota en las pestañas. Vigila sus barras y usa las acciones de abajo para cuidarla."
+      },
+      "alimentar": {
+        "title": "Alimentar",
+        "body": "Arrastra la comida hasta la boca de tu mascota y dale tres bocados."
+      },
+      "banhar": {
+        "title": "Baño",
+        "body": "Frota a tu mascota con la esponja hasta llenar la barra del baño."
+      },
+      "brincar": {
+        "title": "Jugar",
+        "body": "Devuelve la pelota cinco veces para terminar de jugar."
+      },
+      "mercado": {
+        "title": "Mercado y mochila",
+        "body": "Compra artículos con monedas en el Mercado. Abre la mochila para usar lo que compraste."
+      },
+      "minigames": {
+        "title": "Minijuegos",
+        "body": "Elige un minijuego. Jugar consume energía de tu mascota y te da premios."
+      },
+      "checkin": {
+        "title": "Registro diario",
+        "body": "Reclama un premio al día. Una protección gratis por semana cubre un día perdido y salva tu racha."
+      }
+    },
     "brand": {
       "eyebrow": "LUCHAS DE ILUSIÓN",
       "title": "LDI TAMA",
@@ -240,6 +276,10 @@
       "notifLigadas": "🔔 Avisos Activados (hambre, baño, nostalgia)",
       "notifDesligadas": "🔕 Avisos Desactivados",
       "notifPermissaoNegada": "Activa las notificaciones en la configuración de Android para recibir avisos.",
+      "estatisticasLabel": "Estadísticas de uso",
+      "estatisticasLigadas": "Estadísticas activadas",
+      "estatisticasDesligadas": "Estadísticas desactivadas",
+      "estatisticasExplica": "Ayuda a mejorar el juego. No recopila datos personales ni usa el ID de publicidad.",
       "horarioLabel": "Horario del Santuario",
       "periodoAuto": "🕒 Auto",
       "periodoDia": "☀️ Día",

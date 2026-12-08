@@ -6,6 +6,7 @@ import { platform } from '../../../platform'
 import { useTama2Store } from './store/useTama2Store'
 import { setTamaSfxEnabled } from './sfx'
 import { sincronizarNotificacoesTama } from './engine/tamaNotifications'
+import { iniciarTamaAnalytics, trackTama } from './engine/tamaAnalytics'
 import Titulo2 from './screens/Titulo2'
 import Selecao2 from './screens/Selecao2'
 import Santuario2 from './screens/Santuario2'
@@ -24,6 +25,8 @@ export default function Tamagoshi() {
     soundEnabled,
     notificationsEnabled,
     qaOpen,
+    streakFreezeNotice,
+    dismissStreakFreezeNotice,
     setScreen,
     setQaOpen,
     verificarNovoDia,
@@ -35,6 +38,25 @@ export default function Tamagoshi() {
     verificarNovoDia()
     return () => setReaderMode(false)
   }, [setReaderMode, verificarNovoDia])
+
+  // Estatísticas de uso (só no app nativo): sessão, telas e subida de nível.
+  useEffect(() => {
+    const parar = iniciarTamaAnalytics({ ativoInicial: useTama2Store.getState().estatisticasAtivas })
+    const desinscrever = useTama2Store.subscribe((novo, antigo) => {
+      if (novo.screen !== antigo.screen) trackTama('screen_view', { tela: novo.screen })
+      if (novo.pets !== antigo.pets) {
+        for (const p of novo.pets) {
+          const antes = antigo.pets.find((x) => x.uid === p.uid)
+          if (antes && p.vinculoNivel > antes.vinculoNivel) trackTama('level_up', { pet: p.criaturaId, nivel: p.vinculoNivel })
+        }
+      }
+    })
+    trackTama('screen_view', { tela: useTama2Store.getState().screen })
+    return () => {
+      desinscrever()
+      parar()
+    }
+  }, [])
 
   useEffect(() => {
     setTamaSfxEnabled(soundEnabled)
@@ -53,7 +75,7 @@ export default function Tamagoshi() {
         sincronizarNotificacoesTama(useTama2Store.getState(), t)
       } else {
         verificarNovoDia()
-        useTama2Store.getState().tick()
+        if (useTama2Store.getState().screen !== 'santuario') useTama2Store.getState().tick()
       }
     })
     const offTap = platform.notifications.onTap((payload) => {
@@ -85,6 +107,7 @@ export default function Tamagoshi() {
         return true
       }
       if (screen === 'santuario') {
+        if (document.querySelector('.t2-tutorial[open]')) return false
         setScreen('titulo')
         return true
       }
@@ -98,6 +121,14 @@ export default function Tamagoshi() {
 
   return (
     <div className={`t2-root ${platform.isNative ? 'is-native' : ''}`}>
+      {streakFreezeNotice && (
+        <aside className="t2-streak-notice">
+          <span role="status">{t('tama.tutorial.streakSaved')}</span>
+          <button type="button" className="t2-btn-ghost" onClick={dismissStreakFreezeNotice}>
+            {t('tama.tutorial.continue')}
+          </button>
+        </aside>
+      )}
       {screen === 'titulo' && <Titulo2 />}
       {screen === 'selecao' && <Selecao2 />}
       {screen === 'santuario' && pets.length > 0 && <Santuario2 />}
