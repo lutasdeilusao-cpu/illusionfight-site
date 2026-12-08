@@ -1097,7 +1097,7 @@
           "LDI Tama sends anonymous usage statistics to our own server (a table in Supabase, our database), for the sole purpose of improving the game. Each submission contains: the app name, the app version, the platform (Android), an installation identifier (a random number created on first launch, not linked to you, your device or the advertising ID), a usage-session identifier, the event name (from a closed list, such as opening the app, viewing a screen, adopting a pet, caring for a pet, playing a minigame, leveling up, daily check-in, spending virtual currency, changing language), short event details (for example which pet, which action, which minigame, level, streak day, virtual item or coin value) and the app language.",
           "We do not collect name, email, location, contacts or advertising ID. Transmission uses HTTPS, and only Lutas de Ilusão administrators can read this data.",
           "Statistics are on by default. You can turn them off at any time in Options > Usage statistics; once off, the app stops sending events.",
-          "We keep these events for up to 24 months, after which they are deleted. We do not sell or share this data with anyone.",
+          "We keep these events for up to 12 months, after which they are deleted. We do not sell or share this data with anyone.",
           "LDI Tama shows no ads and contains no advertising library, nor Google Analytics, Firebase or any other third-party analytics or crash reporting tool."
         ]
       },

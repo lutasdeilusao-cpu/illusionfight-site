@@ -1097,7 +1097,7 @@
           "O LDI Tama envia estatísticas de uso anônimas pro nosso próprio servidor (uma tabela no Supabase, que é a nossa base de dados), com a finalidade única de melhorar o jogo. Cada envio contém: o nome do app, a versão do app, a plataforma (Android), um identificador de instalação (um número aleatório criado na primeira abertura, que não é ligado a você, ao seu aparelho nem ao ID de publicidade), um identificador da sessão de uso, o nome do evento (de uma lista fechada, como abrir o app, ver uma tela, adotar um bichinho, cuidar do bichinho, jogar um minigame, subir de nível, check-in diário, gastar moeda virtual, trocar de idioma), detalhes curtos do evento (por exemplo qual bichinho, qual ação, qual minigame, nível, dia da sequência, valor de item ou moeda virtual) e o idioma do app.",
           "Não coletamos nome, e-mail, localização, contatos nem ID de publicidade. O envio usa HTTPS, e só administradores da Lutas de Ilusão conseguem ler esses dados.",
           "As estatísticas vêm ligadas por padrão. Você pode desligar quando quiser em Opções > Estatísticas de uso; ao desligar, o app deixa de enviar eventos.",
-          "Guardamos esses eventos por até 24 meses e depois eles são apagados. Não vendemos nem compartilhamos esses dados com ninguém.",
+          "Guardamos esses eventos por até 12 meses e depois eles são apagados. Não vendemos nem compartilhamos esses dados com ninguém.",
           "O LDI Tama não exibe anúncios e não contém nenhuma biblioteca de publicidade, nem Google Analytics, Firebase ou outra ferramenta de analytics ou relatório de falhas de terceiros."
         ]
       },
