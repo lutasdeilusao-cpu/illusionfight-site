@@ -261,6 +261,7 @@ export function somAbertura({ rivalMetal = false } = {}, inicio = performance.no
   amostraAb('vozrivalgolpe', { vol: 1, quando: 3.3 })               // a resposta do rival
   amostraAb('pesado', { vol: 0.6, quando: 4.3, tom: 1.1 })
   amostraAb('explosao', { vol: 0.9, quando: 4.8, tom: 1.25 })       // VS bate na tela
+  if (4.95 - atraso >= 0) locutor('versus', 4.95 - atraso)
   amostraAb('estalo', { vol: 0.9, quando: 4.82 })
   agendados = null
 }
@@ -278,4 +279,30 @@ export function somQueda({ rivalMetal = false } = {}) {
   if (rivalMetal) amostra('metal', { vol: 0.8, quando: 1.47 })
   tom(ctx.currentTime + 1.45, { f0: 80, f1: 30, dur: 0.6, vol: 0.9 })
   amostra('macio', { vol: 0.7, quando: 1.85, tom: 0.9 })
+}
+
+// ── Locutor da arena (voz oficial "Locutor caveira": Ryan – Event VOG, ElevenLabs) ──
+// Uma fala por chave em cada idioma: locutor/<en|pt|es>/<chave>.mp3. Baixa sob demanda, só o idioma em uso.
+const ARQUIVOS_LOCUTOR = import.meta.glob('./locutor/*/*.mp3', { query: '?url', import: 'default' })
+const falas = {}
+let idiomaLocutor = 'en'
+export function prepararLocutor(locale) {
+  idiomaLocutor = ['pt', 'es'].includes(String(locale).slice(0, 2)) ? String(locale).slice(0, 2) : 'en'
+  if (!ctx) return
+  for (const [caminho, carregar] of Object.entries(ARQUIVOS_LOCUTOR)) {
+    if (!caminho.includes(`/locutor/${idiomaLocutor}/`) || falas[caminho]) continue
+    falas[caminho] = 'baixando'
+    carregar().then(url => fetch(url)).then(r => r.arrayBuffer()).then(b => ctx.decodeAudioData(b))
+      .then(buf => { falas[caminho] = buf }).catch(() => { delete falas[caminho] })
+  }
+}
+export function locutor(chave, quando = 0) {
+  if (!ctx) return
+  const buf = falas[`./locutor/${idiomaLocutor}/${chave}.mp3`]
+  if (!(buf instanceof AudioBuffer)) return
+  const s = ctx.createBufferSource(), g = ctx.createGain()
+  s.buffer = buf; g.gain.value = 1.15
+  s.connect(g).connect(master)
+  s.start(ctx.currentTime + quando)
+  if (agendados) abertas.push(s)
 }
