@@ -31,6 +31,7 @@
 - Plataforma: `src/platform/index.js` (2 eixos). Build debug: `mobile/output/tama-vX.Y.Z-debug.apk` (`versionCode` = 4004001 pra 4.4.1).
 - Keystore de release: ainda não existe; vai em `~/.ldi-mobile-secrets/` (`release.keystore` + `keystore.properties`), fora de qualquer git.
 - Gradle sempre em baixa prioridade (`nice -n 19`).
+- Estatísticas de uso (só app nativo): `engine/tamaAnalytics.js` agrupa eventos e envia a cada ~30 s e ao pausar para `public.app_events` (migration 068: INSERT anônimo com checks de lista fechada, SELECT só admin; resumo em `app_events_resumo`). `install_id` é UUID aleatório do 1º uso, sem dado pessoal e sem ID de publicidade. Opção "Estatísticas de uso" em Opções (ligada por padrão). Evento novo exige entrar no check `app_events_event_ck`.
 
 ## Docs relacionados
 - [UI_JOGOS](UI_JOGOS.md) · [BALANCEAMENTO](../Games/BALANCEAMENTO_DE_JOGOS.md) · [SITE_MAP](../../SITE_MAP.md)
