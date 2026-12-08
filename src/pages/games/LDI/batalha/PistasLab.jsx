@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLanguage } from '../../../../context/LanguageContext'
 import { useReader } from '../../../../context/ReaderContext'
-import { alternarMudo, estaMudo, ligarSom, precarregarMusica, pararMusica, somApanhou, somBatida, somBloqueio, somGolpe, somNocaute, somAbertura, pararAbertura, somQueda, locutor, prepararLocutor, somPoder, somSuperSolta, somVoz, tocarMusica } from './som'
+import { alternarMudo, estaMudo, ligarSom, precarregarMusica, pararMusica, somApanhou, somBatida, somBloqueio, somGolpe, somNocaute, somAbertura, pararAbertura, somQueda, locutor, prepararLocutor, prepararVozes, somPoder, somSuperSolta, somVoz, tocarMusica } from './som'
 import { ALERTA, CENTRO_ALVO, cargaInimiga, criarNotas, DIAMETRO_NOTA, DUELOS, faseDaNota, limiteAdiantado, limiteAtrasado, MEIA_FAIXA, notaNoTempo, posicaoDaNota, reabrirPista, TOLERANCIA, VIDA } from './pistas'
 import { ELENCO_VEIA } from './campanha'
 import { LISTA_ADMIN } from './ficha'
@@ -40,7 +40,7 @@ import icoDefesa from './sprites/nota2-defesa.webp'
 import './pistas.css'
 import './visualPistas.css'
 import './redesignPistas.css'
-import { PlacaKo, QUEDA_MS, precarregarQueda, precarregarEntrada, ENTRADA_TOTAL, quemEntra } from './KoQueda'
+import { PlacaKo, QUEDA_MS, precarregarQueda, precarregarEntrada, ENTRADA_TOTAL, quemEntra, KO_SLUGS } from './KoQueda'
 import { adicionarChuva, multiplicadorExtra, pertoDeExtra } from './chuvaPoder'
 import { BOTOES_PISTAS, ROTULOS_PISTAS, useGamepadPistas } from './controlePistas'
 
@@ -375,6 +375,7 @@ export default function PistasLab({
     if (!ficha || (!campanha && indice >= nivelJogador && !(import.meta.env.DEV && window.__lpLivre))) return
     ligarSom()
     prepararLocutor(locale)
+    prepararVozes(String(KO_SLUGS[ficha.inimigo] || '').replace(/-\d$/, ''))
     const audio = tocarMusica(ficha.musica.url, ficha.musica.velocidade)
     audio.volume *= 0.76
     const inicio = performance.now()
