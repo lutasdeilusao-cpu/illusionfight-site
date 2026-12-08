@@ -45,6 +45,7 @@ const Games = lazyWithReload(() => import('./pages/games/Games'))
 const MiniGames = lazyWithReload(() => import('./pages/games/MiniGames/MiniGames'))
 const TopTrumpsSP = lazyWithReload(() => import('./pages/games/TopTrumps/TopTrumpsSP'))
 const TopTrumpsMP = lazyWithReload(() => import('./pages/games/TopTrumps/TopTrumpsMP'))
+const Confronto = lazyWithReload(() => import('./pages/games/TopTrumps/confronto/Confronto'))
 const MultiplayerLobby = lazyWithReload(() => import('./pages/games/MultiplayerLobby/MultiplayerLobby'))
 const Leaderboard = lazyWithReload(() => import('./pages/platform/Leaderboard'))
 const Login = lazyWithReload(() => import('./pages/platform/Login'))
@@ -95,6 +96,7 @@ import './pages/games/Duelo/version' // side-effect: console.log version
 // (em andamento); o resto volta pro catálogo de jogos.
 function SoAdmin({ children }) {
   const { user, perfil, carregando } = useAuth()
+  if (import.meta.env.DEV && user && localStorage.getItem('ldi-qa-admin') === '1') return children
   if (ADMIN_EMAILS.includes(user?.email || '')) return children
   if (carregando || (user && !perfil)) return null
   return perfil?.is_admin === true || creatorAtivo(perfil) ? children : <Navigate to="/games" replace />
@@ -103,6 +105,7 @@ function SoAdmin({ children }) {
 // Só administrador (sem creator): ferramentas de teste
 function SoAdminMesmo({ children }) {
   const { user, perfil, carregando } = useAuth()
+  if (import.meta.env.DEV && user && localStorage.getItem('ldi-qa-admin') === '1') return children
   if (ADMIN_EMAILS.includes(user?.email || '')) return children
   if (carregando || (user && !perfil)) return null
   return perfil?.is_admin === true ? children : <Navigate to="/games" replace />
@@ -229,6 +232,7 @@ export default function App() {
         <Route path="/webtoon/:slug/:cap" element={<WebshardRota />} />
         {/* privada, sem link em lugar nenhum — ver comentário no import acima */}
         <Route path="/preview-privado/webtoon-00-comparar" element={<WebtoonCompare />} />
+        <Route path="/games/toptrumps/confronto" element={<SoAdminMesmo><Confronto /></SoAdminMesmo>} />
         <Route path="/games/toptrumps/v2" element={<TopTrumpsSP />} />
         <Route path="/games/toptrumps" element={<TopTrumpsSP />} />
         <Route path="/games/toptrumps/lobby" element={<Navigate to="/games/multiplayer/lobby?game=toptrumps&mode=free" replace />} />
