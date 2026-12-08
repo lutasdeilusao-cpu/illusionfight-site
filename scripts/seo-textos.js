@@ -170,6 +170,12 @@ export const FIXAS = {
     pt: ['Custos da plataforma — Lutas de Ilusão', 'Veja os custos e a estrutura que mantêm a plataforma de Lutas de Ilusão no ar.', 'Custos da plataforma', 'Transparência sobre a estrutura e os custos por trás do projeto Lutas de Ilusão.'],
     es: ['Costos de la plataforma — Luchas de Ilusión', 'Mira los costos y la estructura que mantienen la plataforma de Luchas de Ilusión en línea.', 'Costos de la plataforma', 'Transparencia sobre la estructura y los costos detrás del proyecto Luchas de Ilusión.'],
   },
+  '/tama/privacidade': {
+    meta: ['0.3', 'yearly'],
+    en: ['LDI Tama Privacy Policy — Illusion Fight', 'Privacy Policy of the LDI Tama app (Android): no ads, no account required, progress stays on your device.', 'Privacy Policy — LDI Tama', 'LDI Tama has no ads, asks for no account, uses no analytics or third-party SDKs and keeps your progress only on your device. Reminders are local notifications. To delete your data, uninstall the app or clear its data in Android settings; for any request write to lutasdeilusao@gmail.com. Effective December 8, 2026.'],
+    pt: ['Política de Privacidade do LDI Tama — Lutas de Ilusão', 'Política de Privacidade do app LDI Tama (Android): sem anúncios, sem conta obrigatória, progresso só no seu aparelho.', 'Política de Privacidade — LDI Tama', 'O LDI Tama não tem anúncios, não pede conta, não usa analytics nem SDKs de terceiros e guarda seu progresso só no seu aparelho. Os avisos são notificações locais. Pra apagar seus dados, desinstale o app ou limpe os dados dele nas configurações do Android; pra qualquer pedido escreva pra lutasdeilusao@gmail.com. Em vigor desde 08/12/2026.'],
+    es: ['Política de Privacidad de LDI Tama — Luchas de Ilusión', 'Política de Privacidad de la app LDI Tama (Android): sin anuncios, sin cuenta obligatoria, progreso solo en tu dispositivo.', 'Política de Privacidad — LDI Tama', 'LDI Tama no tiene anuncios, no pide cuenta, no usa analítica ni SDKs de terceros y guarda tu progreso solo en tu dispositivo. Los avisos son notificaciones locales. Para borrar tus datos, desinstala la app o borra sus datos en los ajustes de Android; para cualquier solicitud escribe a lutasdeilusao@gmail.com. En vigor desde el 08/12/2026.'],
+  },
   '/web-shard': {
     meta: ['0.6', 'monthly'],
     og: '/og/webshard.jpg',
