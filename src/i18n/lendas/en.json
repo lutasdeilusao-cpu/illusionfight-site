@@ -224,6 +224,7 @@
         }
       },
       "pistas": {
+        "nocaute": "K.O.",
         "titulo": "Rhythm Duel",
         "mutar": "Sound on",
         "ligar_som": "Sound off",
@@ -235,7 +236,7 @@
         "chutou": "Landed a kick",
         "poder_carga": "Power energy",
         "poder_pronto": "Power ready",
-        "poder_ativo": "Power active · double damage",
+        "poder_ativo": "Surge active · bonus notes",
         "poder_acionar": "Activate power",
         "nivel": "Level {n}",
         "nivel_subiu": "Level {n} reached",
@@ -251,6 +252,7 @@
         "hyper_combo": "Hyper Combo!",
         "hyper_bonus": "+2 beats of power",
         "impulso_golpe": "Surge · double hit damage",
+        "impulso_bonus": "Surge · bonus hit",
         "barreira_reduziu": "Barrier reduced damage",
         "escolher_poder": "Choose power",
         "carga_rival": "Rival power",
@@ -276,7 +278,7 @@
         "escolher": "Back to fight menu",
         "poder": "Power",
         "tecla_espaco": "Space",
-        "impulso_desc": "Your hits deal double damage",
+        "impulso_desc": "Double damage and flaming bonus notes. Missing a bonus note carries no penalty.",
         "barreira_desc": "Rival hits deal less damage",
         "afobado": "Button mashing! Swung at air",
         "round": "Round",
@@ -1721,7 +1723,7 @@
         "duelo_poder": {
           "titulo": "Power",
           "p1": "Every hit fills the power bar at the bottom. When it's full, tap ACTIVATE POWER (or Space).",
-          "p2": "SURGE (U): for a while, every strike you land hits double. Hit notes in a row during the power to extend it."
+          "p2": "SURGE (U): your strikes deal double damage. Hit the flaming notes to deal bonus damage. Missing a flaming note preserves your combo. Hit notes in a row to extend the power."
         },
         "duelo_barreira": {
           "titulo": "Barrier",

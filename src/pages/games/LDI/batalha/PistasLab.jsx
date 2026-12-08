@@ -40,6 +40,8 @@ import icoDefesa from './sprites/nota2-defesa.webp'
 import './pistas.css'
 import './visualPistas.css'
 import './redesignPistas.css'
+import { PlacaKo, QUEDA_MS, precarregarQueda } from './KoQueda'
+import { adicionarChuva, multiplicadorExtra, pertoDeExtra } from './chuvaPoder'
 import { BOTOES_PISTAS, ROTULOS_PISTAS, useGamepadPistas } from './controlePistas'
 
 // Rounds: melhor de 3. Cada round a música recomeça do início com uma sequência
@@ -63,7 +65,7 @@ function registrar(ev) {
     fetch('http://127.0.0.1:5199', { method: 'POST', mode: 'no-cors', body: JSON.stringify(lote) }).catch(() => {})
   }
 }
-const notaCurta = n => n && { id: n.id, pista: n.pista, hora: +n.hora.toFixed(3), rajada: !!n.rajada, defesa: !!n.defesa, acorde: n.acorde }
+const notaCurta = n => n && { id: n.id, pista: n.pista, hora: +n.hora.toFixed(3), rajada: !!n.rajada, defesa: !!n.defesa, acorde: n.acorde, extraPoder: !!n.extraPoder }
 const NOTAS_JUNTAS = 0.12 // notas com chegada mais perto que isso contam como acorde
 const DANO_ATAQUE_PERDIDO = 0.6 // ataque perdido: o rival contra-ataca com 60% do golpe dele
 // quanto do round dá pra errar antes de cair (fração das notas), por luta: o dano
@@ -79,18 +81,6 @@ const ICONES = { soco: icoSoco, chute: icoChute, defesa: icoDefesa }
 
 const ARENAS = { 1: academia, 2: beco, 3: academia, 4: ringue, 5: ringue, 6: ringue, 7: arenaNull, 8: arenaNull, 9: registro }
 const arenaDe = id => ARENAS[id] ?? ARENAS[ELENCO_VEIA[id]?.arena]
-
-const KO_ARQUIVOS = import.meta.glob('./sprites/ko-*.webp', { eager: true, import: 'default' })
-const KO_SLUGS = {
-  2: 'stormbyte', 3: 'lutadora', 4: 'stormbyte', 5: 'ghostpulse', 6: 'ironveil',
-  7: 'sombradigital', 8: 'nullentity', 10: 'zelador', 12: 'gerente', 13: 'vigia',
-  14: 'sentinela', 15: 'navalha', 16: 'patch', 17: 'prensa', 18: 'recuperador',
-  19: 'droneronda', 20: 'pupilo', 21: 'brutamontes', 22: 'parceira', 23: 'rainha',
-  24: 'icecabine', 25: 'palito', 26: 'agulha', 27: 'mascate', 28: 'fiscal',
-  29: 'cobrador', 30: 'arremate', 31: 'valvula', 32: 'radiotres', 33: 'portadora',
-  34: 'cortasinal',
-}
-const koSpriteDe = id => KO_ARQUIVOS[`./sprites/ko-${KO_SLUGS[id]}.webp`]
 
 const CARGA_MAX = 100
 const MARCOS_PODER = [4, 5, 6]
@@ -213,8 +203,7 @@ export default function PistasLab({
 
   useEffect(() => {
     precarregarImpacto(duelo.inimigo)
-    const koSrc = koSpriteDe(duelo.inimigo)
-    if (koSrc) { new Image().src = koSrc }
+    precarregarQueda(duelo.inimigo)
   }, [duelo.inimigo])
   useEffect(() => { precarregarMusica(duelo.musica?.url) }, [duelo.musica?.url])
 
@@ -234,7 +223,7 @@ export default function PistasLab({
     jogo.relatorio = [...(jogo.relatorio || []), {
       round: jogo.round, vencedor,
       acertos: jogo.acertos - base.acertos, erros: jogo.erros - base.erros,
-      notas: jogo.notas.filter(n => !n.pulada).length,
+      notas: jogo.notas.filter(n => !n.pulada && (!n.extraPoder || n.acertada)).length,
       vida: Math.round(100 * jogo.vida / jogo.vidaRound),
     }]
   }
@@ -261,8 +250,9 @@ export default function PistasLab({
     avaliar(jogo, resultado)
     jogo.resultado = resultado
     if (resultado === 'vitoria' || resultado === 'derrota') {
-      jogo.koFinalAte = performance.now() + ANUNCIO.ko
-      setTimeout(() => { if (estado.current === jogo) setQuadro(q => q + 1) }, ANUNCIO.ko + 40)
+      const duracao = resultado === 'vitoria' ? QUEDA_MS : ANUNCIO.ko
+      jogo.koFinalAte = performance.now() + duracao
+      setTimeout(() => { if (estado.current === jogo) setQuadro(q => q + 1) }, duracao + 40)
     }
     registrar({ tipo: "fim", resultado, round: jogo.round, acertos: jogo.acertos, erros: jogo.erros })
     pararMusica()
@@ -398,7 +388,7 @@ export default function PistasLab({
     const base = DUELOS[jogo.ficha.etapa ?? jogo.indice]
     const tolerancia = TOLERANCIA_ERROS[jogo.ficha.etapa ?? jogo.indice] ?? 0.25
     const facil = base?.dano ? jogo.ficha.dano / base.dano : 1 // batalha facilitada: metade
-    return VIDA / Math.max(4, jogo.notas.length * tolerancia) * facil
+    return VIDA / Math.max(4, jogo.notas.filter(n => !n.extraPoder).length * tolerancia) * facil
   }
 
   function afobar(jogo, pista, tempo, chave = 'afobado', fator = DANO_AFOBADO) {
@@ -414,6 +404,7 @@ export default function PistasLab({
   }
 
   function errar(jogo, nota, tempo, cedo = false) {
+    if (nota.extraPoder) { nota.resolvida = true; nota.passou = true; return }
     registrar({ tipo: cedo ? 'cedo' : 'perdida', t: +tempo.toFixed(3), round: jogo.round, nota: notaCurta(nota), vida: jogo.vida })
     nota.resolvida = true
     nota.passou = !cedo
@@ -589,6 +580,7 @@ export default function PistasLab({
     const jogo = estado.current
     if (!jogo || jogo.resultado || jogo.cenaPoder || jogo.espera || jogo.carga < CARGA_MAX) return
     const tempo = tempoAtual(jogo)
+    for (const nota of jogo.notas) if (nota.extraPoder && !nota.resolvida) errar(jogo, nota, tempo)
     const reentrada = reabrirPista(jogo.notas, tempo, jogo.ficha.batida)
     if (!reentrada) return
     jogo.carga = 0
@@ -600,6 +592,7 @@ export default function PistasLab({
     jogo.fim += reentrada.atraso
     jogo.poderAtivo = jogo.poderEscolhido
     jogo.poderAte = reentrada.primeira + BATIDAS_PODER * jogo.ficha.batida
+    adicionarChuva(jogo, reentrada.primeira, tempo, dimensao.current)
     jogo.cenaPoder = { fim: performance.now() + CORTE_PODER_MS }
     jogo.audio.pause()
     somSuperSolta(1)
@@ -636,21 +629,23 @@ export default function PistasLab({
     const tempo = jogo.espera ? jogo.tempo : tempoAtual(jogo)
     if (jogo.espera && pista !== jogo.espera.pista) return
     if (tempo < jogo.reentradaAte) return
-    // a nota mais antiga dentro da janela (ordem de chegada, não de lista: rajada e nota comum dividem a pista)
-    const nota = jogo.notas.filter(n => !n.resolvida && n.pista === pista && notaNoTempo(n.hora - tempo, limiteAdiantado(n.voo, dimensao.current), limiteAtrasado(dimensao.current))).sort((x, y) => x.hora - y.hora)[0]
+    // Prioriza a nota obrigatória e depois a mais antiga dentro da janela.
+    const nota = jogo.notas.filter(n => !n.resolvida && n.pista === pista && notaNoTempo(n.hora - tempo, limiteAdiantado(n.voo, dimensao.current), limiteAtrasado(dimensao.current))).sort((x, y) => Number(!!x.extraPoder) - Number(!!y.extraPoder) || x.hora - y.hora)[0]
     // duas teclas juntas só valem em acorde (notas que chegam juntas); fora disso é punição
     const ultimo = jogo.ultimoToque
-    jogo.ultimoToque = { pista, tempo, hora: nota?.hora }
+    const toqueExtra = !nota && pertoDeExtra(jogo, pista, tempo)
+    jogo.ultimoToque = { pista, tempo, hora: nota?.hora, extraPoder: nota?.extraPoder || toqueExtra }
     // vale se as duas teclas acharam nota e elas chegam juntas (acorde marcado ou coincidência)
     const juntasValem = nota && ultimo?.hora != null && Math.abs(nota.hora - ultimo.hora) < NOTAS_JUNTAS
     // tecla a mais fora de acorde: dano pequeno a cada uma, mas a tecla segue valendo (nunca trava)
     if (ultimo && ultimo.pista !== pista && Math.abs(tempo - ultimo.tempo) < JANELA_JUNTAS
-      && !juntasValem && !jogo.guia.some(n => !n.resolvida)) {
+      && !jogo.ultimoToque.extraPoder && !ultimo.extraPoder && !juntasValem && !jogo.guia.some(n => !n.resolvida)) {
       afobar(jogo, pista, tempo, 'juntas', DANO_JUNTAS)
       if (checarNocaute(jogo)) return
     }
     if (!nota) {
       if (jogo.guia.some(n => !n.resolvida)) return
+      if (toqueExtra) return
       // martelar: toque solto não pune, mas 3+ toques vazios em 0,6 s é afobado
       // toque adiantado de uma nota que já vem chegando na pista não é martelar
       const chegando = jogo.notas.some(n => !n.resolvida && n.pista === pista && n.hora > tempo && n.hora - tempo < ADIANTADO_SEM_MARTELO)
@@ -672,6 +667,7 @@ export default function PistasLab({
       return
     }
     nota.resolvida = true
+    if (nota.extraPoder) nota.acertada = true
     if (jogo.espera) {
       jogo.espera = null
       retomarRelogio(jogo, performance.now())
@@ -680,12 +676,14 @@ export default function PistasLab({
     jogo.combo++
     jogo.melhor = Math.max(jogo.melhor, jogo.combo)
     const fase = faseDaNota(nota.hora - tempo, limiteAdiantado(nota.voo, dimensao.current), limiteAtrasado(dimensao.current))
-    const poderAtivo = tempo < jogo.poderAte && nota.hora < jogo.poderAte
+    const poderAtivo = nota.extraPoder || (tempo < jogo.poderAte && nota.hora < jogo.poderAte)
     if (poderAtivo) {
       jogo.comboPoder++
       if (jogo.comboPoder === HYPER && jogo.hyperNota === null) {
         jogo.hyperNota = nota.id
+        const inicioBonus = jogo.poderAte
         jogo.poderAte += BATIDAS_HYPER * jogo.ficha.batida
+        adicionarChuva(jogo, inicioBonus, tempo, dimensao.current)
         somSuperSolta(0.75)
       }
     } else jogo.carga = Math.min(CARGA_MAX, jogo.carga + (fase === 'verde' ? 15 : 10))
@@ -699,8 +697,8 @@ export default function PistasLab({
     else {
       const tipo = nota.tipo === 'soco' && jogo.combo % 2 === 0 ? 'cruzado' : nota.tipo
       const energizado = poderAtivo && jogo.poderAtivo === 'impulso'
-      const dano = DANO_BASE * (energizado ? 2 : 1)
-      if (energizado) jogo.aviso.chave = 'impulso_golpe'
+      const dano = DANO_BASE * (nota.extraPoder ? multiplicadorExtra(jogo) : energizado ? 2 : 1)
+      if (energizado) jogo.aviso.chave = nota.extraPoder ? 'impulso_bonus' : 'impulso_golpe'
       jogo.ataque = { tipo, hora: tempo, energizado }
       jogo.danoRobo = tempo + (energizado ? 0.15 : 0.035)
       jogo.inimigo = Math.max(0, jogo.inimigo - dano)
@@ -788,8 +786,8 @@ export default function PistasLab({
   const gamepad = useGamepadPistas(navegarGamepad)
   const rotulos = gamepad ? BOTOES_PISTAS[duelo.pistas].map(i => ROTULOS_PISTAS[gamepad][i]) : duelo.teclas
 
-  const aviso = partida?.aviso && partida.tempo - partida.aviso.hora < 0.44 ? partida.aviso : null
   const resultado = partida?.resultado
+  const aviso = resultado !== 'vitoria' && partida?.aviso && partida.tempo - partida.aviso.hora < 0.44 ? partida.aviso : null
   const poderAtivo = Boolean(partida && !resultado && partida.tempo < partida.poderAte)
   const comboPoder = partida?.comboPoder ?? 0
   const metaPoder = MARCOS_PODER.find(meta => comboPoder < meta)
@@ -807,7 +805,7 @@ export default function PistasLab({
   )
 
   return (
-    <main className="lp-page" ref={raiz} data-gamepad={gamepad || undefined} style={{ '--lp-arena': `url("${arenaDe(duelo.inimigo)}")` }}>
+    <main className="lp-page" data-ko={resultado === 'vitoria' || undefined} ref={raiz} data-gamepad={gamepad || undefined} style={{ '--lp-arena': `url("${arenaDe(duelo.inimigo)}")` }}>
       {!partida ? (
         <section className="lp-menu">
           <img className="lp-menu__logo" src={logoDoJogo(locale)} alt={t('games.ldi.titulo')} />
@@ -933,8 +931,8 @@ export default function PistasLab({
                         <Faiscas key={aviso.id} tipo={aviso.efeito} y={aviso.y} icone={ICONES[aviso.tipo]} arte={aviso.fase === 'vermelho' ? null : aviso.tipo === 'defesa' ? vfxDefesa : aviso.fase === 'verde' ? vfxPerfeito : vfxAcerto} />
                       )}
                       {notas.map(n => (
-                        <span key={n.id} className={`lp-nota lp-nota--${n.tipo}${n.acorde ? ' lp-nota--acorde' : ''}${n.rajada ? ' lp-nota--rajada' : ''}${poderAtivo && n.hora < partida.poderAte ? ' lp-nota--poder' : ''}${notaNoTempo(n.hora - partida.tempo, limiteAdiantado(n.voo, dimensao.current), limiteAtrasado(dimensao.current)) ? ' lp-nota--valida' : ''}`}
-                          style={{ '--lp-y': `${posicaoDaNota(n.hora - partida.tempo, n.voo)}%` }}>
+                        <span key={n.id} className={`lp-nota lp-nota--${n.tipo}${n.acorde ? ' lp-nota--acorde' : ''}${n.rajada ? ' lp-nota--rajada' : ''}${n.extraPoder ? ' lp-nota--poder' : ''}${notaNoTempo(n.hora - partida.tempo, limiteAdiantado(n.voo, dimensao.current), limiteAtrasado(dimensao.current)) ? ' lp-nota--valida' : ''}`}
+                          data-extra-poder={n.extraPoder || undefined} style={{ '--lp-y': `${posicaoDaNota(n.hora - partida.tempo, n.voo)}%` }}>
                           <img src={ICONES[n.tipo]} alt="" />
                         </span>
                       ))}
@@ -985,18 +983,7 @@ export default function PistasLab({
               </div>
             )} />}
             {resultado && partida.koFinalAte && performance.now() < partida.koFinalAte && (
-              <div className="lp-anuncio lp-anuncio--ko-final" aria-live="assertive">
-                {resultado === 'vitoria' && koSpriteDe(duelo.inimigo) && (
-                  <div
-                    className="lp-ko-sprite"
-                    aria-hidden="true"
-                    style={{ backgroundImage: `url("${koSpriteDe(duelo.inimigo)}")` }}
-                  />
-                )}
-                <div className="lp-anuncio__peca">
-                  <img src={tagKo} alt="K.O." />
-                </div>
-              </div>
+              <PlacaKo vitoria={resultado === 'vitoria'} legenda={texto('nocaute')} />
             )}
             {resultado && (!partida.koFinalAte || performance.now() >= partida.koFinalAte) && (
               <section className="lp-resultado" aria-live="polite">
