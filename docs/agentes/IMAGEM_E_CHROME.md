@@ -1,7 +1,7 @@
 # Geração de arte pela automação (ChatGPT/Chrome CDP), Dreamina, Meta AI e 3D
 
 > Quando ler: antes de gerar qualquer imagem/arte, mexer no Chrome da automação (porta 9222) ou no pipeline 3D/Blender.
-> Atualizado: 2026-12-07
+> Atualizado: 2026-12-08
 
 ## Regra geral
 - **Arte só pela automação do ChatGPT no Chrome.** O Codex nunca gera imagem (gasta muito token): escreve código e, se faltar arte, deixa placeholder em CSS e avisa. Em toda tarefa pro Codex: "não gere imagens; se faltar arte, placeholder e me avise".
@@ -11,6 +11,7 @@
 
 ## Chrome da automação
 - Ubuntu 24.04 desde 22/11/2026. Chrome `/usr/bin/google-chrome` com `--remote-debugging-port=9222 --user-data-dir=$HOME/webshard_refs/perfil_cdp`, logado no ChatGPT. Abrir antes de rodar scripts.
+- **Onde ficam as refs (desde 08/12/2026):** as pastas de imagem (`lendas_*`, `jack_noir`, `feira_rua`, `kaggle_wan22`) moraram em `~/webshard_refs` e foram movidas para `/mnt/windows/Users/isaia/Downloads/BRANDS/Lutas de Ilusão/webshard_refs/` (falta de espaço no Linux). Em `~/webshard_refs` ficou um link simbólico com o mesmo nome, então os caminhos `~/webshard_refs/<pasta>` continuam valendo. Pasta nova de refs: criar no destino do Windows e linkar. Scripts, `venv`, `abas` e `perfil_cdp` continuam no Linux (Chrome em NTFS fica lento e pode corromper o login).
 - Gerador: `~/webshard_refs/gera_chatgpt_cdp.py <saida.png> <prompt.txt> <anexos...>` (Python + websockets em `~/webshard_refs/venv`, sem Node).
 - Não tentar de novo Firefox/WebDriver BiDi (login do Google recusado, snap não fecha por comando).
 - **Nunca trazer o Chrome pra frente:** proibido `/json/activate` e janela visível nova; `Aba.nova()` (`lib/cdp.py`) minimiza ao conectar. Por quê: 28/11 a janela pulava na frente do Isaias trabalhando. Mostrar algo = mandar o link/arquivo. Trocar de site na mesma aba trazia o Chrome pra frente (medido com xprop) -> hoje há uma aba fixa POR SITE (`~/.cache/ldi_aba_<site>`) e só navega dentro do site. Antes de culpar o GNOME, medir com xprop.
@@ -29,6 +30,7 @@
 - Depois de relançar automação, confirmar que voltou a andar (processo + log) antes de esperar.
 
 ## PNG transparente
+- Conferir por script antes de usar: fração de pixels com alpha 0 (o ChatGPT às vezes devolve fundo opaco ou xadrez desenhado). Sprite/atlas com menos de ~50% transparente = olhar e, se for fundo, gerar de novo (08/12/2026: KO do Sentinela foi pro ar opaco).
 - Pedir direto: "transparent background PNG (alpha 0), no background color, no shadow on the background". **Nunca fundo magenta + chroma key.** Por quê: 03/12 recortei com script e o Isaias: "ele gera muito bem se você pedir".
 - Conferir que o arquivo salvo tem canal alfa. Sprites de VFX: ver `SHORTS_E_VOZ.md`.
 
