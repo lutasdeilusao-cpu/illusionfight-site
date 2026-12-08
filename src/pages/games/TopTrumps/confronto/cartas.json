@@ -1,0 +1,1399 @@
+{
+ "atributos": [
+  "potencia",
+  "agilidade",
+  "resistencia",
+  "protecao",
+  "poder_elemental",
+  "poder_mental",
+  "nivel_xama",
+  "fator_caos",
+  "energia"
+ ],
+ "cartas": [
+  {
+   "id": 1,
+   "nome": "Kim Escola",
+   "tier": "free",
+   "elementos": [
+    "fogo",
+    "trevas"
+   ],
+   "atributos": {
+    "potencia": {
+     "min": 48,
+     "max": 82
+    },
+    "agilidade": {
+     "min": 41,
+     "max": 75
+    },
+    "resistencia": {
+     "min": 35,
+     "max": 69
+    },
+    "protecao": {
+     "min": 21,
+     "max": 55
+    },
+    "poder_elemental": {
+     "min": 49,
+     "max": 83
+    },
+    "poder_mental": {
+     "min": 39,
+     "max": 73
+    },
+    "nivel_xama": {
+     "min": 6,
+     "max": 40
+    },
+    "fator_caos": {
+     "min": 63,
+     "max": 97
+    },
+    "energia": {
+     "min": 25,
+     "max": 59
+    }
+   }
+  },
+  {
+   "id": 2,
+   "nome": "Kim Casual",
+   "tier": "free",
+   "elementos": [
+    "fogo",
+    "trevas"
+   ],
+   "atributos": {
+    "potencia": {
+     "min": 49,
+     "max": 75
+    },
+    "agilidade": {
+     "min": 58,
+     "max": 84
+    },
+    "resistencia": {
+     "min": 44,
+     "max": 70
+    },
+    "protecao": {
+     "min": 23,
+     "max": 49
+    },
+    "poder_elemental": {
+     "min": 37,
+     "max": 63
+    },
+    "poder_mental": {
+     "min": 56,
+     "max": 82
+    },
+    "nivel_xama": {
+     "min": 5,
+     "max": 31
+    },
+    "fator_caos": {
+     "min": 42,
+     "max": 68
+    },
+    "energia": {
+     "min": 49,
+     "max": 75
+    }
+   }
+  },
+  {
+   "id": 3,
+   "nome": "Kim Ensaio",
+   "tier": "elite",
+   "elementos": [
+    "fogo",
+    "trevas"
+   ],
+   "atributos": {
+    "potencia": {
+     "min": 55,
+     "max": 75
+    },
+    "agilidade": {
+     "min": 30,
+     "max": 50
+    },
+    "resistencia": {
+     "min": 55,
+     "max": 75
+    },
+    "protecao": {
+     "min": 38,
+     "max": 58
+    },
+    "poder_elemental": {
+     "min": 47,
+     "max": 67
+    },
+    "poder_mental": {
+     "min": 70,
+     "max": 90
+    },
+    "nivel_xama": {
+     "min": 23,
+     "max": 43
+    },
+    "fator_caos": {
+     "min": 25,
+     "max": 45
+    },
+    "energia": {
+     "min": 62,
+     "max": 82
+    }
+   }
+  },
+  {
+   "id": 4,
+   "nome": "Kim Show",
+   "tier": "elite",
+   "elementos": [
+    "fogo",
+    "trevas"
+   ],
+   "atributos": {
+    "potencia": {
+     "min": 52,
+     "max": 84
+    },
+    "agilidade": {
+     "min": 56,
+     "max": 88
+    },
+    "resistencia": {
+     "min": 31,
+     "max": 63
+    },
+    "protecao": {
+     "min": 21,
+     "max": 53
+    },
+    "poder_elemental": {
+     "min": 57,
+     "max": 89
+    },
+    "poder_mental": {
+     "min": 36,
+     "max": 68
+    },
+    "nivel_xama": {
+     "min": 15,
+     "max": 47
+    },
+    "fator_caos": {
+     "min": 58,
+     "max": 90
+    },
+    "energia": {
+     "min": 25,
+     "max": 57
+    }
+   }
+  },
+  {
+   "id": 5,
+   "nome": "Kim Superconcerto",
+   "tier": "elite",
+   "elementos": [
+    "fogo",
+    "trevas"
+   ],
+   "atributos": {
+    "potencia": {
+     "min": 50,
+     "max": 76
+    },
+    "agilidade": {
+     "min": 29,
+     "max": 55
+    },
+    "resistencia": {
+     "min": 42,
+     "max": 68
+    },
+    "protecao": {
+     "min": 31,
+     "max": 57
+    },
+    "poder_elemental": {
+     "min": 47,
+     "max": 73
+    },
+    "poder_mental": {
+     "min": 50,
+     "max": 76
+    },
+    "nivel_xama": {
+     "min": 13,
+     "max": 39
+    },
+    "fator_caos": {
+     "min": 42,
+     "max": 68
+    },
+    "energia": {
+     "min": 74,
+     "max": 99
+    }
+   }
+  },
+  {
+   "id": 6,
+   "nome": "Jack Escola",
+   "tier": "free",
+   "elementos": [
+    "terra"
+   ],
+   "atributos": {
+    "potencia": {
+     "min": 39,
+     "max": 71
+    },
+    "agilidade": {
+     "min": 62,
+     "max": 94
+    },
+    "resistencia": {
+     "min": 30,
+     "max": 62
+    },
+    "protecao": {
+     "min": 25,
+     "max": 57
+    },
+    "poder_elemental": {
+     "min": 46,
+     "max": 78
+    },
+    "poder_mental": {
+     "min": 37,
+     "max": 69
+    },
+    "nivel_xama": {
+     "min": 5,
+     "max": 37
+    },
+    "fator_caos": {
+     "min": 57,
+     "max": 89
+    },
+    "energia": {
+     "min": 35,
+     "max": 67
+    }
+   }
+  },
+  {
+   "id": 7,
+   "nome": "Jack Casual",
+   "tier": "free",
+   "elementos": [
+    "terra"
+   ],
+   "atributos": {
+    "potencia": {
+     "min": 39,
+     "max": 69
+    },
+    "agilidade": {
+     "min": 59,
+     "max": 89
+    },
+    "resistencia": {
+     "min": 31,
+     "max": 61
+    },
+    "protecao": {
+     "min": 26,
+     "max": 56
+    },
+    "poder_elemental": {
+     "min": 52,
+     "max": 82
+    },
+    "poder_mental": {
+     "min": 43,
+     "max": 73
+    },
+    "nivel_xama": {
+     "min": 3,
+     "max": 33
+    },
+    "fator_caos": {
+     "min": 53,
+     "max": 83
+    },
+    "energia": {
+     "min": 39,
+     "max": 69
+    }
+   }
+  },
+  {
+   "id": 8,
+   "nome": "Jack Ensaio",
+   "tier": "elite",
+   "elementos": [
+    "terra"
+   ],
+   "atributos": {
+    "potencia": {
+     "min": 49,
+     "max": 75
+    },
+    "agilidade": {
+     "min": 55,
+     "max": 81
+    },
+    "resistencia": {
+     "min": 38,
+     "max": 64
+    },
+    "protecao": {
+     "min": 27,
+     "max": 53
+    },
+    "poder_elemental": {
+     "min": 66,
+     "max": 92
+    },
+    "poder_mental": {
+     "min": 49,
+     "max": 75
+    },
+    "nivel_xama": {
+     "min": 7,
+     "max": 33
+    },
+    "fator_caos": {
+     "min": 43,
+     "max": 69
+    },
+    "energia": {
+     "min": 44,
+     "max": 70
+    }
+   }
+  },
+  {
+   "id": 9,
+   "nome": "Jack Show",
+   "tier": "elite",
+   "elementos": [
+    "terra"
+   ],
+   "atributos": {
+    "potencia": {
+     "min": 41,
+     "max": 73
+    },
+    "agilidade": {
+     "min": 64,
+     "max": 96
+    },
+    "resistencia": {
+     "min": 29,
+     "max": 61
+    },
+    "protecao": {
+     "min": 23,
+     "max": 55
+    },
+    "poder_elemental": {
+     "min": 51,
+     "max": 83
+    },
+    "poder_mental": {
+     "min": 39,
+     "max": 71
+    },
+    "nivel_xama": {
+     "min": 12,
+     "max": 44
+    },
+    "fator_caos": {
+     "min": 59,
+     "max": 91
+    },
+    "energia": {
+     "min": 33,
+     "max": 65
+    }
+   }
+  },
+  {
+   "id": 10,
+   "nome": "Jack Superconcerto",
+   "tier": "elite",
+   "elementos": [
+    "terra"
+   ],
+   "atributos": {
+    "potencia": {
+     "min": 44,
+     "max": 74
+    },
+    "agilidade": {
+     "min": 57,
+     "max": 87
+    },
+    "resistencia": {
+     "min": 28,
+     "max": 58
+    },
+    "protecao": {
+     "min": 26,
+     "max": 56
+    },
+    "poder_elemental": {
+     "min": 61,
+     "max": 91
+    },
+    "poder_mental": {
+     "min": 44,
+     "max": 74
+    },
+    "nivel_xama": {
+     "min": 7,
+     "max": 37
+    },
+    "fator_caos": {
+     "min": 50,
+     "max": 80
+    },
+    "energia": {
+     "min": 43,
+     "max": 73
+    }
+   }
+  },
+  {
+   "id": 11,
+   "nome": "Nina Escola",
+   "tier": "free",
+   "elementos": [
+    "luz"
+   ],
+   "atributos": {
+    "potencia": {
+     "min": 48,
+     "max": 70
+    },
+    "agilidade": {
+     "min": 62,
+     "max": 84
+    },
+    "resistencia": {
+     "min": 56,
+     "max": 78
+    },
+    "protecao": {
+     "min": 45,
+     "max": 67
+    },
+    "poder_elemental": {
+     "min": 36,
+     "max": 58
+    },
+    "poder_mental": {
+     "min": 53,
+     "max": 75
+    },
+    "nivel_xama": {
+     "min": 7,
+     "max": 29
+    },
+    "fator_caos": {
+     "min": 26,
+     "max": 48
+    },
+    "energia": {
+     "min": 48,
+     "max": 70
+    }
+   }
+  },
+  {
+   "id": 12,
+   "nome": "Nina Casual",
+   "tier": "free",
+   "elementos": [
+    "luz"
+   ],
+   "atributos": {
+    "potencia": {
+     "min": 43,
+     "max": 69
+    },
+    "agilidade": {
+     "min": 59,
+     "max": 85
+    },
+    "resistencia": {
+     "min": 49,
+     "max": 75
+    },
+    "protecao": {
+     "min": 38,
+     "max": 64
+    },
+    "poder_elemental": {
+     "min": 43,
+     "max": 69
+    },
+    "poder_mental": {
+     "min": 49,
+     "max": 75
+    },
+    "nivel_xama": {
+     "min": 1,
+     "max": 24
+    },
+    "fator_caos": {
+     "min": 42,
+     "max": 68
+    },
+    "energia": {
+     "min": 42,
+     "max": 68
+    }
+   }
+  },
+  {
+   "id": 13,
+   "nome": "Nina Ensaio",
+   "tier": "elite",
+   "elementos": [
+    "luz"
+   ],
+   "atributos": {
+    "potencia": {
+     "min": 52,
+     "max": 70
+    },
+    "agilidade": {
+     "min": 55,
+     "max": 73
+    },
+    "resistencia": {
+     "min": 61,
+     "max": 79
+    },
+    "protecao": {
+     "min": 52,
+     "max": 70
+    },
+    "poder_elemental": {
+     "min": 40,
+     "max": 58
+    },
+    "poder_mental": {
+     "min": 61,
+     "max": 79
+    },
+    "nivel_xama": {
+     "min": 16,
+     "max": 34
+    },
+    "fator_caos": {
+     "min": 20,
+     "max": 38
+    },
+    "energia": {
+     "min": 57,
+     "max": 75
+    }
+   }
+  },
+  {
+   "id": 14,
+   "nome": "Nina Show",
+   "tier": "elite",
+   "elementos": [
+    "luz"
+   ],
+   "atributos": {
+    "potencia": {
+     "min": 51,
+     "max": 77
+    },
+    "agilidade": {
+     "min": 64,
+     "max": 90
+    },
+    "resistencia": {
+     "min": 44,
+     "max": 70
+    },
+    "protecao": {
+     "min": 33,
+     "max": 59
+    },
+    "poder_elemental": {
+     "min": 57,
+     "max": 83
+    },
+    "poder_mental": {
+     "min": 49,
+     "max": 75
+    },
+    "nivel_xama": {
+     "min": 5,
+     "max": 31
+    },
+    "fator_caos": {
+     "min": 40,
+     "max": 66
+    },
+    "energia": {
+     "min": 35,
+     "max": 61
+    }
+   }
+  },
+  {
+   "id": 15,
+   "nome": "Nina Superconcerto",
+   "tier": "elite",
+   "elementos": [
+    "luz"
+   ],
+   "atributos": {
+    "potencia": {
+     "min": 51,
+     "max": 71
+    },
+    "agilidade": {
+     "min": 45,
+     "max": 65
+    },
+    "resistencia": {
+     "min": 58,
+     "max": 78
+    },
+    "protecao": {
+     "min": 54,
+     "max": 74
+    },
+    "poder_elemental": {
+     "min": 46,
+     "max": 66
+    },
+    "poder_mental": {
+     "min": 58,
+     "max": 78
+    },
+    "nivel_xama": {
+     "min": 9,
+     "max": 29
+    },
+    "fator_caos": {
+     "min": 26,
+     "max": 46
+    },
+    "energia": {
+     "min": 58,
+     "max": 78
+    }
+   }
+  },
+  {
+   "id": 16,
+   "nome": "Thunderbolt",
+   "tier": "free",
+   "elementos": [
+    "luz"
+   ],
+   "atributos": {
+    "potencia": {
+     "min": 47,
+     "max": 69
+    },
+    "agilidade": {
+     "min": 75,
+     "max": 97
+    },
+    "resistencia": {
+     "min": 50,
+     "max": 72
+    },
+    "protecao": {
+     "min": 41,
+     "max": 63
+    },
+    "poder_elemental": {
+     "min": 39,
+     "max": 61
+    },
+    "poder_mental": {
+     "min": 45,
+     "max": 67
+    },
+    "nivel_xama": {
+     "min": 10,
+     "max": 32
+    },
+    "fator_caos": {
+     "min": 32,
+     "max": 54
+    },
+    "energia": {
+     "min": 42,
+     "max": 64
+    }
+   }
+  },
+  {
+   "id": 17,
+   "nome": "Shuntaro",
+   "tier": "free",
+   "elementos": [
+    "agua"
+   ],
+   "atributos": {
+    "potencia": {
+     "min": 31,
+     "max": 51
+    },
+    "agilidade": {
+     "min": 75,
+     "max": 95
+    },
+    "resistencia": {
+     "min": 42,
+     "max": 62
+    },
+    "protecao": {
+     "min": 35,
+     "max": 55
+    },
+    "poder_elemental": {
+     "min": 35,
+     "max": 55
+    },
+    "poder_mental": {
+     "min": 64,
+     "max": 84
+    },
+    "nivel_xama": {
+     "min": 31,
+     "max": 51
+    },
+    "fator_caos": {
+     "min": 24,
+     "max": 44
+    },
+    "energia": {
+     "min": 53,
+     "max": 73
+    }
+   }
+  },
+  {
+   "id": 18,
+   "nome": "Lenna",
+   "tier": "evento",
+   "elementos": [
+    "ar"
+   ],
+   "atributos": {
+    "potencia": {
+     "min": 36,
+     "max": 56
+    },
+    "agilidade": {
+     "min": 63,
+     "max": 83
+    },
+    "resistencia": {
+     "min": 52,
+     "max": 72
+    },
+    "protecao": {
+     "min": 42,
+     "max": 62
+    },
+    "poder_elemental": {
+     "min": 43,
+     "max": 63
+    },
+    "poder_mental": {
+     "min": 73,
+     "max": 93
+    },
+    "nivel_xama": {
+     "min": 25,
+     "max": 45
+    },
+    "fator_caos": {
+     "min": 25,
+     "max": 45
+    },
+    "energia": {
+     "min": 61,
+     "max": 81
+    }
+   }
+  },
+  {
+   "id": 19,
+   "nome": "Nexus Phantasm",
+   "tier": "free",
+   "elementos": [
+    "ar"
+   ],
+   "atributos": {
+    "potencia": {
+     "min": 19,
+     "max": 51
+    },
+    "agilidade": {
+     "min": 30,
+     "max": 62
+    },
+    "resistencia": {
+     "min": 48,
+     "max": 80
+    },
+    "protecao": {
+     "min": 46,
+     "max": 78
+    },
+    "poder_elemental": {
+     "min": 41,
+     "max": 73
+    },
+    "poder_mental": {
+     "min": 50,
+     "max": 82
+    },
+    "nivel_xama": {
+     "min": 3,
+     "max": 35
+    },
+    "fator_caos": {
+     "min": 56,
+     "max": 88
+    },
+    "energia": {
+     "min": 43,
+     "max": 75
+    }
+   }
+  },
+  {
+   "id": 20,
+   "nome": "Pajé Yawanari",
+   "tier": "evento",
+   "elementos": [
+    "fogo",
+    "agua",
+    "terra",
+    "ar",
+    "luz",
+    "trevas"
+   ],
+   "atributos": {
+    "potencia": {
+     "min": 17,
+     "max": 43
+    },
+    "agilidade": {
+     "min": 15,
+     "max": 41
+    },
+    "resistencia": {
+     "min": 54,
+     "max": 80
+    },
+    "protecao": {
+     "min": 51,
+     "max": 77
+    },
+    "poder_elemental": {
+     "min": 44,
+     "max": 70
+    },
+    "poder_mental": {
+     "min": 56,
+     "max": 82
+    },
+    "nivel_xama": {
+     "min": 59,
+     "max": 85
+    },
+    "fator_caos": {
+     "min": 39,
+     "max": 65
+    },
+    "energia": {
+     "min": 58,
+     "max": 84
+    }
+   }
+  },
+  {
+   "id": 21,
+   "nome": "VoidHunter_X",
+   "tier": "elite",
+   "elementos": [
+    "trevas"
+   ],
+   "atributos": {
+    "potencia": {
+     "min": 45,
+     "max": 75
+    },
+    "agilidade": {
+     "min": 8,
+     "max": 38
+    },
+    "resistencia": {
+     "min": 61,
+     "max": 91
+    },
+    "protecao": {
+     "min": 51,
+     "max": 81
+    },
+    "poder_elemental": {
+     "min": 45,
+     "max": 75
+    },
+    "poder_mental": {
+     "min": 45,
+     "max": 75
+    },
+    "nivel_xama": {
+     "min": 19,
+     "max": 49
+    },
+    "fator_caos": {
+     "min": 51,
+     "max": 81
+    },
+    "energia": {
+     "min": 35,
+     "max": 65
+    }
+   }
+  },
+  {
+   "id": 22,
+   "nome": "David Kronos",
+   "tier": "evento",
+   "elementos": [
+    "trevas"
+   ],
+   "atributos": {
+    "potencia": {
+     "min": 40,
+     "max": 68
+    },
+    "agilidade": {
+     "min": 1,
+     "max": 27
+    },
+    "resistencia": {
+     "min": 51,
+     "max": 79
+    },
+    "protecao": {
+     "min": 47,
+     "max": 75
+    },
+    "poder_elemental": {
+     "min": 49,
+     "max": 77
+    },
+    "poder_mental": {
+     "min": 52,
+     "max": 80
+    },
+    "nivel_xama": {
+     "min": 56,
+     "max": 84
+    },
+    "fator_caos": {
+     "min": 43,
+     "max": 71
+    },
+    "energia": {
+     "min": 47,
+     "max": 75
+    }
+   }
+  },
+  {
+   "id": 23,
+   "nome": "Helena",
+   "tier": "free",
+   "elementos": [],
+   "atributos": {
+    "potencia": {
+     "min": 32,
+     "max": 66
+    },
+    "agilidade": {
+     "min": 34,
+     "max": 68
+    },
+    "resistencia": {
+     "min": 62,
+     "max": 96
+    },
+    "protecao": {
+     "min": 35,
+     "max": 69
+    },
+    "poder_elemental": {
+     "min": 23,
+     "max": 57
+    },
+    "poder_mental": {
+     "min": 41,
+     "max": 75
+    },
+    "nivel_xama": {
+     "min": 12,
+     "max": 46
+    },
+    "fator_caos": {
+     "min": 62,
+     "max": 96
+    },
+    "energia": {
+     "min": 26,
+     "max": 60
+    }
+   }
+  },
+  {
+   "id": 24,
+   "nome": "Osvaldo",
+   "tier": "free",
+   "elementos": [
+    "terra"
+   ],
+   "atributos": {
+    "potencia": {
+     "min": 44,
+     "max": 64
+    },
+    "agilidade": {
+     "min": 34,
+     "max": 54
+    },
+    "resistencia": {
+     "min": 59,
+     "max": 79
+    },
+    "protecao": {
+     "min": 49,
+     "max": 69
+    },
+    "poder_elemental": {
+     "min": 28,
+     "max": 48
+    },
+    "poder_mental": {
+     "min": 71,
+     "max": 91
+    },
+    "nivel_xama": {
+     "min": 28,
+     "max": 48
+    },
+    "fator_caos": {
+     "min": 20,
+     "max": 40
+    },
+    "energia": {
+     "min": 57,
+     "max": 77
+    }
+   }
+  },
+  {
+   "id": 25,
+   "nome": "Brock",
+   "tier": "free",
+   "elementos": [],
+   "atributos": {
+    "potencia": {
+     "min": 62,
+     "max": 86
+    },
+    "agilidade": {
+     "min": 44,
+     "max": 68
+    },
+    "resistencia": {
+     "min": 61,
+     "max": 85
+    },
+    "protecao": {
+     "min": 55,
+     "max": 79
+    },
+    "poder_elemental": {
+     "min": 36,
+     "max": 60
+    },
+    "poder_mental": {
+     "min": 34,
+     "max": 58
+    },
+    "nivel_xama": {
+     "min": 8,
+     "max": 32
+    },
+    "fator_caos": {
+     "min": 32,
+     "max": 56
+    },
+    "energia": {
+     "min": 40,
+     "max": 64
+    }
+   }
+  },
+  {
+   "id": 26,
+   "nome": "Walter",
+   "tier": "free",
+   "elementos": [],
+   "atributos": {
+    "potencia": {
+     "min": 38,
+     "max": 60
+    },
+    "agilidade": {
+     "min": 40,
+     "max": 62
+    },
+    "resistencia": {
+     "min": 65,
+     "max": 87
+    },
+    "protecao": {
+     "min": 48,
+     "max": 70
+    },
+    "poder_elemental": {
+     "min": 27,
+     "max": 49
+    },
+    "poder_mental": {
+     "min": 70,
+     "max": 92
+    },
+    "nivel_xama": {
+     "min": 19,
+     "max": 41
+    },
+    "fator_caos": {
+     "min": 29,
+     "max": 51
+    },
+    "energia": {
+     "min": 45,
+     "max": 67
+    }
+   }
+  },
+  {
+   "id": 27,
+   "nome": "A Máquina",
+   "tier": "free",
+   "elementos": [],
+   "atributos": {
+    "potencia": {
+     "min": 32,
+     "max": 52
+    },
+    "agilidade": {
+     "min": 39,
+     "max": 59
+    },
+    "resistencia": {
+     "min": 63,
+     "max": 83
+    },
+    "protecao": {
+     "min": 49,
+     "max": 69
+    },
+    "poder_elemental": {
+     "min": 31,
+     "max": 51
+    },
+    "poder_mental": {
+     "min": 64,
+     "max": 84
+    },
+    "nivel_xama": {
+     "min": 24,
+     "max": 44
+    },
+    "fator_caos": {
+     "min": 24,
+     "max": 44
+    },
+    "energia": {
+     "min": 64,
+     "max": 84
+    }
+   }
+  },
+  {
+   "id": 28,
+   "nome": "IA NeoGuide",
+   "tier": "free",
+   "elementos": [
+    "luz"
+   ],
+   "atributos": {
+    "potencia": {
+     "min": 19,
+     "max": 43
+    },
+    "agilidade": {
+     "min": 42,
+     "max": 66
+    },
+    "resistencia": {
+     "min": 45,
+     "max": 69
+    },
+    "protecao": {
+     "min": 56,
+     "max": 80
+    },
+    "poder_elemental": {
+     "min": 37,
+     "max": 61
+    },
+    "poder_mental": {
+     "min": 62,
+     "max": 86
+    },
+    "nivel_xama": {
+     "min": 15,
+     "max": 39
+    },
+    "fator_caos": {
+     "min": 36,
+     "max": 60
+    },
+    "energia": {
+     "min": 60,
+     "max": 84
+    }
+   }
+  },
+  {
+   "id": 29,
+   "nome": "Kim Ancestral",
+   "tier": "evento",
+   "elementos": [
+    "fogo",
+    "trevas"
+   ],
+   "atributos": {
+    "potencia": {
+     "min": 57,
+     "max": 81
+    },
+    "agilidade": {
+     "min": 25,
+     "max": 49
+    },
+    "resistencia": {
+     "min": 46,
+     "max": 70
+    },
+    "protecao": {
+     "min": 37,
+     "max": 61
+    },
+    "poder_elemental": {
+     "min": 66,
+     "max": 90
+    },
+    "poder_mental": {
+     "min": 57,
+     "max": 81
+    },
+    "nivel_xama": {
+     "min": 60,
+     "max": 84
+    },
+    "fator_caos": {
+     "min": 37,
+     "max": 61
+    },
+    "energia": {
+     "min": 17,
+     "max": 41
+    }
+   }
+  },
+  {
+   "id": 30,
+   "nome": "Kim Primordial",
+   "tier": "evento",
+   "elementos": [
+    "fogo",
+    "trevas"
+   ],
+   "atributos": {
+    "potencia": {
+     "min": 58,
+     "max": 80
+    },
+    "agilidade": {
+     "min": 40,
+     "max": 62
+    },
+    "resistencia": {
+     "min": 47,
+     "max": 69
+    },
+    "protecao": {
+     "min": 32,
+     "max": 54
+    },
+    "poder_elemental": {
+     "min": 65,
+     "max": 87
+    },
+    "poder_mental": {
+     "min": 51,
+     "max": 73
+    },
+    "nivel_xama": {
+     "min": 69,
+     "max": 91
+    },
+    "fator_caos": {
+     "min": 32,
+     "max": 54
+    },
+    "energia": {
+     "min": 17,
+     "max": 39
+    }
+   }
+  }
+ ]
+}
