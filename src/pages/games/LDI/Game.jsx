@@ -247,7 +247,7 @@ export default function Game() {
         setAvisoPremio(t('games.ldi.jogo.auto_venceu'))
         fimLuta('vitoria', bolsoDe(save).pv)
       } else setLuta(atual => ({ ...atual, vs: false, oferta: !atual.encontro && !atual.facil && !atual.recusou && (derrotas.current[atual.escolha.luta] || 0) >= DERROTAS_PRA_OFERECER }))
-    }, autoVitoria ? 1100 : 1900)
+    }, autoVitoria ? 1100 : 0) // sem splash: a luta abre com apresentação + VS próprios (Isaias, 08/12/2026)
     return () => clearTimeout(timer)
   }, [luta, autoVitoria, dificuldade]) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -417,7 +417,7 @@ export default function Game() {
           </motion.div>
         )}
         {/* Antes da luta: splash page de quadrinho, você contra ele. A luta carrega por baixo. */}
-        {luta?.vs && dificuldade && (
+        {luta?.vs && dificuldade && autoVitoria && (
           <motion.div key="vs" className="ld-vs" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, scale: 1.15 }}>
             <motion.span className="ld-vs__voce" initial={{ x: -200 }} animate={{ x: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 20 }}>{save.nome}</motion.span>
             <motion.b className="ld-vs__x" initial={{ scale: 3, rotate: -30, opacity: 0 }} animate={{ scale: 1, rotate: -8, opacity: 1 }} transition={{ delay: 0.25, type: 'spring', stiffness: 300, damping: 12 }}>VS</motion.b>

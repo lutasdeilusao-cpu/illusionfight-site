@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLanguage } from '../../../../context/LanguageContext'
 import { useReader } from '../../../../context/ReaderContext'
-import { alternarMudo, estaMudo, ligarSom, precarregarMusica, pararMusica, somApanhou, somBatida, somBloqueio, somGolpe, somNocaute, somPoder, somSuperSolta, somVoz, tocarMusica } from './som'
+import { alternarMudo, estaMudo, ligarSom, precarregarMusica, pararMusica, somApanhou, somBatida, somBloqueio, somGolpe, somNocaute, somAbertura, pararAbertura, somQueda, somPoder, somSuperSolta, somVoz, tocarMusica } from './som'
 import { ALERTA, CENTRO_ALVO, cargaInimiga, criarNotas, DIAMETRO_NOTA, DUELOS, faseDaNota, limiteAdiantado, limiteAtrasado, MEIA_FAIXA, notaNoTempo, posicaoDaNota, reabrirPista, TOLERANCIA, VIDA } from './pistas'
 import { ELENCO_VEIA } from './campanha'
 import { LISTA_ADMIN } from './ficha'
@@ -264,6 +264,7 @@ export default function PistasLab({
     pararMusica()
     if (resultado === 'vitoria') {
       somNocaute()
+      somQueda({ rivalMetal: jogo.ficha.inimigo === 9 })
       if (!campanha && jogo.indice + 1 === jogo.nivelJogador && jogo.nivelJogador < DUELOS.length) {
         const novoNivel = jogo.nivelJogador + 1
         jogo.subiu = novoNivel
@@ -302,6 +303,7 @@ export default function PistasLab({
     const musicaNoCartao = (dur - (vencedor ? ANUNCIO.ko : 0)) / 1000
     const inicio = Math.max(0, primeiraNoTopo - FOLGA_MUSICA - musicaNoCartao)
     const espera = Math.max(0, musicaNoCartao - (primeiraNoTopo - FOLGA_MUSICA - inicio))
+    if (vs) somAbertura({ rivalMetal: ficha.inimigo === 9 })
     jogo.anuncio = { inicio: performance.now(), round, vencedor, vs, dur, musicaEm: performance.now() + ((vencedor ? ANUNCIO.ko : 0) / 1000 + espera) * 1000, tocando: false }
     jogo.tempo = inicio
     jogo.tempoAudio = inicio
@@ -975,6 +977,7 @@ export default function PistasLab({
               // pula o que falta do VS + entrada de uma vez
               const resta = ANUNCIO.vs + ANUNCIO.entrada - (performance.now() - partida.anuncio.inicio)
               if (resta <= 0) return
+              pararAbertura()
               partida.anuncio.inicio -= resta
               partida.anuncio.musicaEm -= resta
               setQuadro(q => q + 1)
