@@ -1,6 +1,7 @@
 // Protótipo jogável do Confronto de cartas contra a IA. Só existe no
 // servidor de desenvolvimento (rota em App.jsx guardada por import.meta.env.DEV).
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import dados from './cartas.json'
 import * as R from './regras'
 import './Confronto.css'
@@ -43,6 +44,8 @@ function placarConfronto(o, a, b) {
 function quem(r) { return r === 1 ? 'Você' : r === -1 ? 'IA' : 'Empate' }
 
 export default function Confronto() {
+  const navegar = useNavigate()
+  const sair = <button className="cf-sair" aria-label="Sair" onClick={() => navegar('/games')}>✕</button>
   const [p, setP] = useState(null)
   const [objs, setObjs] = useState([])
   const [fase, setFase] = useState('inicio')
@@ -146,6 +149,7 @@ export default function Confronto() {
   if (fase === 'inicio') {
     return (
       <div className="cf">
+        {sair}
         <h1 className="cf-titulo">Confronto (protótipo com faixas)</h1>
         <p className="cf-texto">{R.TURNOS_PADRAO} turnos contra a IA. Cada turno tem 3 rounds; a mesma carta joga os 3 e cada atributo só pode ser usado uma vez no turno. Cada atributo é uma faixa: você escolhe vendo a faixa e a roleta sorteia o valor.</p>
         <div className="cf-acoes"><button className="cf-btn" onClick={comecar}>Começar</button></div>
@@ -156,6 +160,7 @@ export default function Confronto() {
   const objAtual = objs[rodada]
   return (
     <div className="cf">
+      {sair}
       <header className="cf-topo">
         <span>{p.prorrogacao ? 'Prorrogação' : `Turno ${p.turno}/${p.turnos}`}</span>
         <span>Você {p.placar[0]} × {p.placar[1]} IA</span>
