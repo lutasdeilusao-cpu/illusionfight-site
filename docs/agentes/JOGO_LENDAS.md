@@ -8,7 +8,7 @@ Decisões integrais com histórico: [`.claude/rules/lendas.md`](../../.claude/ru
 ## Onde fica
 - Rotas: `/games/ldi` (título: capa de revista -> sumário; Rádio Nina nas opções), `/games/ldi/luta` e `/games/ldi/luta/pistas` (lab de duelo, link direto fora do sitemap), `/games/ldi/luta/admin` (só admin, todas as lutas liberadas), `/games/ldi/jogos` (lab dos jogos das Veias, só admin; no dev abre pra todos).
 - Código: `src/pages/games/LDI/` (`Lobby.jsx`, `Game.jsx`, `data/scenes/pt|en|es/`, `data/habilidades.js`, `jogos/` + `jogos/index.js`, `batalha/` com `PistasLab.jsx`, `pistas.js` (`DUELOS`), `campanha.js`, `ImpactoPistas.jsx`, `components/ComoJogar.jsx`, `controle/lendasControle.js`).
-- Versão: `LDI_VERSION` em [`src/config/version.js`](../../src/config/version.js) (3.59.1). No catálogo da T1.
+- Versão: `LDI_VERSION` em [`src/config/version.js`](../../src/config/version.js) (3.59.2). No catálogo da T1.
 - Nome oficial: LDI LENDAS (pt), LDI LEYENDAS (es), IF LEGENDS (en); logo em arte por idioma (`assets/ui/logo-{pt,es,en}.webp`, `logo.js`); onde o nome aparece como título, usa a logo.
 - Dono do escopo: um chat dedicado cuida do Lendas; pedido fora dele = avisar e mandar pra outro chat.
 
