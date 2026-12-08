@@ -7,7 +7,7 @@ Fonte: `src/config/version.js` (HEAD) e git log dos últimos 4 dias.
 
 | Jogo | Versão |
 |---|---|
-| Site (SiteLDI) | 10.487.108 na main; no ar ainda 10.487.105 (deploy pendente) |
+| Site (SiteLDI) | 10.487.108 (no ar) |
 | LDI Tama | 4.4.1 |
 | Jack Dream Beer | 0.14.11 (JACK_PREVIEW_VERSION; JACK_VERSION 5.4.1) |
 | LDI Lendas | 3.57.6 |
@@ -26,8 +26,6 @@ Fonte: `src/config/version.js` (HEAD) e git log dos últimos 4 dias.
 | Outros (PP, TS, TM, KP) | 2.3.2, 6.0.6, 6.0.4, 1.4.2 |
 
 ## Em andamento (com comando para retomar, se houver)
-- **Chaves cruas no Lendas (08/12, Opus):** a tradução da área (`src/i18n/lendas/<lang>.json`) chegava depois da tela. `LanguageProvider` agora cobre a tela (`.ldi-traduzindo`) até a área/idioma carregar; testado com JSON atrasado 3 s: 0 chave visível. v10.487.108 na main.
-- **Boot do portal (08/12, Opus):** PWA ficava preso no texto cru de SEO quando o bundle falhava/demorava (vinheta sumia aos 4 s). Corrigido em `index.html` (vigia: recarrega sem cache até 2x, depois "Tentar de novo" PT/EN/ES), testado no Playwright (normal, 404, lento). Commit na main em v10.487.106; **falta o deploy no gh-pages** (passo 5 do DEPLOY.md), barrado pela permissão automática do Claude Code: o Isaias libera ou roda.
 - **Jack Dream Beer: resíduos da visão do Isaias (07/12).** Não confirmado no git: combos e poder especial de Jack, Kim e Nina; HP no topo da tela (o HUD 1951 entrou em 0.14.9/0.14.11, conferir se cobre). Depois de cada bloco, rodar o Bot de Caos do Jack (ver doc `qa-caos-jack` na memória; conferir o comando antes de rodar).
 - Nenhuma outra tarefa de código em execução segundo o git.
 
