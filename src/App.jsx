@@ -77,6 +77,7 @@ const BulletHellRafael = lazyWithReload(() => import('./pages/games/KernelGames/
 const StabilizerRafael = lazyWithReload(() => import('./pages/games/KernelGames/StabilizerRafael/StabilizerRafael'))
 const Loja = lazyWithReload(() => import('./pages/site/Loja/Loja'))
 const Custos = lazyWithReload(() => import('./pages/site/Custos'))
+const TamaPrivacidade = lazyWithReload(() => import('./pages/site/TamaPrivacidade/TamaPrivacidade'))
 const WebShard = lazyWithReload(() => import('./pages/site/WebShard'))
 const Calendario = lazyWithReload(() => import('./pages/site/Calendario/Calendario'))
 const NotFound = lazyWithReload(() => import('./pages/site/NotFound/NotFound'))
@@ -274,6 +275,7 @@ export default function App() {
         <Route path="/games/ldi-arena" element={<SoAdmin><ArenaTestbed /></SoAdmin>} />
         <Route path="/prototype/arenatestbed" element={<Navigate to="/games/ldi-arena" replace />} />
         <Route path="/custos" element={<Custos />} />
+        <Route path="/tama/privacidade" element={<TamaPrivacidade />} />
         <Route path="/web-shard" element={<WebShard />} />
         <Route path="/calendario" element={<Calendario />} />
         <Route path="*" element={<NotFound />} />

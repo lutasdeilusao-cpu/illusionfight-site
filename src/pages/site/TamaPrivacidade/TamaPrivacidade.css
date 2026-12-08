@@ -1,0 +1,109 @@
+.tama-priv {
+  min-height: 100vh;
+  padding: 4.5rem 0 4rem;
+  background: var(--bg-primary, #0b1120);
+  color: var(--text-primary, #f8fafc);
+}
+
+.tama-priv__container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding-left: 1.1rem;
+  padding-right: 1.1rem;
+}
+
+.tama-priv__title {
+  font-family: var(--font-display, 'Rajdhani', sans-serif);
+  font-weight: 700;
+  font-size: clamp(1.7rem, 7vw, 2.5rem);
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  margin: 0 0 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.tama-priv__vigencia {
+  margin: 0 0 1.25rem;
+  font-size: 0.9rem;
+  color: #f59e0b;
+}
+
+.tama-priv__text,
+.tama-priv__lista {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--text-secondary, #cbd5e1);
+  margin: 0 0 1rem;
+  overflow-wrap: anywhere;
+}
+
+.tama-priv__lista {
+  padding-left: 1.25rem;
+}
+
+.tama-priv__lista li {
+  margin-bottom: 0.4rem;
+}
+
+.tama-priv__indice {
+  margin: 1.5rem 0 2rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.tama-priv__indice-titulo {
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-primary, #f8fafc);
+}
+
+.tama-priv__indice-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.15rem;
+}
+
+.tama-priv__link {
+  display: block;
+  padding: 0.45rem 0;
+  color: #fbbf24;
+  text-decoration: none;
+}
+
+.tama-priv__link:hover,
+.tama-priv__voltar:hover {
+  text-decoration: underline;
+}
+
+.tama-priv__secao {
+  scroll-margin-top: 5rem;
+  padding-top: 1.25rem;
+  margin-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tama-priv__h2 {
+  font-family: var(--font-display, 'Rajdhani', sans-serif);
+  font-size: 1.35rem;
+  margin: 0 0 0.75rem;
+  color: var(--text-primary, #f8fafc);
+}
+
+.tama-priv__voltar {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 0.6rem 0;
+  color: #fbbf24;
+}
+
+@media (min-width: 900px) {
+  .tama-priv { padding-top: 6rem; }
+}

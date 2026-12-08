@@ -1,7 +1,7 @@
 # ILLUSIONFIGHT.COM — MAPA DO SITE E DO PROJETO
 
 > Referência do estado atual do projeto para navegação humana e contexto de IA.
-> `SITE_VERSION` **10.487.100**.
+> `SITE_VERSION` **10.487.102**.
 > Última atualização: 23/10/2026.
 > Este documento descreve só o que existe hoje. Histórico de mudanças não pertence aqui.
 > Regras de trabalho, arquivos proibidos e decisões arquiteturais: `AGENTS.md`.
@@ -101,6 +101,7 @@ Componentes montados globalmente por `App.jsx`: `AnalyticsPageView`, `AfinidadeT
 | `/loja` | Loja | `src/pages/site/Loja/Loja.jsx` |
 | `/quiz` | Quiz | `src/pages/site/Quiz.jsx` |
 | `/custos` | Custos da plataforma | `src/pages/site/Custos.jsx` |
+| `/tama/privacidade` | Política de Privacidade do LDI Tama (pública, PT/EN/ES, âncora `#data-deletion` pra exclusão de dados) | `src/pages/site/TamaPrivacidade/TamaPrivacidade.jsx` |
 | `/web-shard` | Explicação do termo próprio "WEB SHARD" (SEO) — linkado a partir de `/webtoon` | `src/pages/site/WebShard.jsx` |
 | `/calendario` | Hub público de lançamentos; capítulos e WEB SHARD gerados das datas `liberacao` dos índices (`data/season-one-schedule.js`), games por fase | `src/pages/site/Calendario/Calendario.jsx` |
 
@@ -426,7 +427,7 @@ Fonte única: `src/config/version.js`. Versão atual de cada módulo.
 
 | Constante | Módulo | Versão |
 |---|---|---:|
-| `SITE_VERSION` | Site global | **10.487.100** |
+| `SITE_VERSION` | Site global | **10.487.102** |
 | `PP_VERSION` | Pesadelo Particular | 2.3.2 |
 | `LDI_VERSION` | Lendas do LDI | **3.57.6** |
 | `JACK_PREVIEW_VERSION` | Jack Dream Beer (campanha Marelia 1951) | 0.14.10 |

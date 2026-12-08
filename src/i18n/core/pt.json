@@ -1051,6 +1051,104 @@
     "text": "Este site usa cookies técnicos e de terceiros (YouTube, TikTok, X) para funcionar corretamente. Ao continuar navegando, você concorda com isso.",
     "accept": "ENTENDIDO"
   },
+  "tamaPrivacidade": {
+    "metaTitulo": "Política de Privacidade do LDI Tama | Illusion Fight",
+    "metaDescricao": "Política de Privacidade do app LDI Tama (Android): o app não tem anúncios, não exige conta e guarda o progresso só no seu aparelho.",
+    "titulo": "Política de Privacidade — LDI Tama",
+    "vigencia": "Em vigor desde 08/12/2026",
+    "intro": "Este documento explica quais dados o app LDI Tama (Android, pacote com.illusionfight.tama), publicado por Lutas de Ilusão (Illusion Fight), coleta e como eles são usados. Em resumo: o app não tem anúncios, não pede conta e não envia seus dados pra nós.",
+    "indice": "Nesta página",
+    "voltar": "Voltar ao início",
+    "secoes": [
+      {
+        "id": "summary",
+        "titulo": "Resumo",
+        "li": [
+          "Sem anúncios, de nenhum tipo, e sem compra de dados ou publicidade personalizada.",
+          "Sem cadastro nem login dentro do app.",
+          "O progresso do seu bichinho fica salvo só no seu aparelho.",
+          "Sem ferramentas de análise (analytics) e sem SDKs de terceiros no app.",
+          "Os avisos do app são notificações locais, geradas no próprio aparelho.",
+          "Pra apagar tudo basta desinstalar o app ou limpar os dados dele nas configurações do Android."
+        ]
+      },
+      {
+        "id": "data",
+        "titulo": "Quais dados o app usa",
+        "p": [
+          "O LDI Tama guarda, no armazenamento interno do app no seu aparelho, o que é necessário pra jogar: seus bichinhos (nomes, estado, evolução), itens, moedas, missões, recordes dos minigames e as opções que você escolhe (idioma, som). Esses dados não são enviados pra nenhum servidor nosso e nós não temos acesso a eles.",
+          "O app não pede nome, e-mail, telefone, localização, contatos, fotos, microfone nem câmera, e não usa identificadores de publicidade.",
+          "Se o backup automático do Android estiver ligado no seu aparelho, o próprio sistema pode copiar os dados do app pra sua conta Google. Isso é controlado por você nas configurações do Android e pelas regras do Google, não por nós."
+        ]
+      },
+      {
+        "id": "notifications",
+        "titulo": "Notificações locais",
+        "p": [
+          "O app pode avisar quando um bichinho está com fome, sujo ou com saudade. Esses avisos são agendados e disparados no próprio aparelho (notificações locais): nenhum servidor nosso está envolvido e nenhuma informação sai do aparelho por causa deles. Há horário silencioso à noite e intervalo mínimo entre avisos.",
+          "No Android 13 ou superior o app pede sua permissão antes de notificar. Você pode negar ou desligar a qualquer momento nas configurações do sistema. Pra reagendar os avisos o app usa as permissões de iniciar com o aparelho e de manter o aparelho ativo por instantes; o app também usa a vibração pra dar retorno ao toque."
+        ]
+      },
+      {
+        "id": "ads",
+        "titulo": "Anúncios e análise de uso",
+        "p": [
+          "O LDI Tama não exibe anúncios e não contém nenhuma biblioteca de publicidade. Também não contém Google Analytics, Firebase nem outra ferramenta de medição de uso ou de relatório de falhas. Não vendemos nem compartilhamos dados, porque o app não coleta dados pessoais."
+        ]
+      },
+      {
+        "id": "third-parties",
+        "titulo": "Terceiros",
+        "p": [
+          "O app não envia dados a terceiros. Ele usa apenas componentes do Capacitor que rodam localmente (notificações locais, vibração, orientação de tela, barra de status e tela de abertura). A permissão de internet existe porque o app roda sobre um WebView do Android, mas ele não transmite seus dados pessoais."
+        ]
+      },
+      {
+        "id": "portal",
+        "titulo": "Site illusionfight.com",
+        "p": [
+          "O site illusionfight.com é outro produto, com regras próprias. Nele você pode criar uma conta (e-mail e senha) pra salvar o progresso dos jogos do portal. Essa conta fica num banco de dados da Supabase, o site é hospedado no GitHub Pages e arquivos pesados são servidos pela Cloudflare. O site usa Google Analytics só depois de você aceitar os cookies, não exibe anúncios e não vende dados. Nada disso se aplica ao app LDI Tama, que funciona sem conta."
+        ]
+      },
+      {
+        "id": "controller",
+        "titulo": "LDI Controller e Lutas de Ilusão",
+        "p": [
+          "O LDI Tama é um jogo do universo Lutas de Ilusão. O LDI Controller (usar o celular como controle de outros jogos do site, por QR Code) é um recurso separado e não faz parte deste app; ele usa uma sala temporária só pra repetir os botões apertados, sem passar sua conta pro celular. O LDI Tama também pode ser jogado com o controle do aparelho conectado (gamepad), e isso é só entrada local."
+        ]
+      },
+      {
+        "id": "data-deletion",
+        "titulo": "Como apagar seus dados",
+        "p": [
+          "O app não cria conta e não guarda nada em servidor nosso. Por isso, os dados do LDI Tama só existem no seu aparelho, e você mesmo os apaga: desinstale o app, ou vá em Configurações do Android > Apps > LDI Tama > Armazenamento > Limpar dados.",
+          "Se você usou o backup automático do Android, os dados também podem estar na sua conta Google; apague-os nas configurações de backup do Google.",
+          "Se tiver criado uma conta no site illusionfight.com e quiser apagá-la junto com os dados dela, ou tiver qualquer pedido sobre dados, escreva pra lutasdeilusao@gmail.com informando o e-mail da conta. Respondemos e excluímos em até 30 dias."
+        ]
+      },
+      {
+        "id": "children",
+        "titulo": "Crianças",
+        "p": [
+          "O LDI Tama pode ser jogado por todas as idades, e por isso é feito pra não coletar dados pessoais de ninguém, incluindo crianças. Não há contas, chat, anúncios, compras dentro do app nem links que levem a conteúdo impróprio. Responsáveis podem entrar em contato pelo e-mail abaixo."
+        ]
+      },
+      {
+        "id": "changes",
+        "titulo": "Mudanças nesta política",
+        "p": [
+          "Se o app passar a tratar dados de outra forma (por exemplo, ganhar conta ou nuvem), atualizaremos esta página antes da novidade e mudaremos a data de vigência no topo. A versão em vigor é sempre a que está publicada neste endereço."
+        ]
+      },
+      {
+        "id": "contact",
+        "titulo": "Contato",
+        "p": [
+          "Dúvidas, pedidos de exclusão ou qualquer assunto de privacidade: lutasdeilusao@gmail.com."
+        ]
+      }
+    ]
+  },
   "custos": {
     "title": "Como esse projeto existe",
     "intro": "Illusion Fight é um projeto independente. Uma pessoa, 23 anos de desenvolvimento, lançando em 2027. Não tem investidor. Não tem equipe. Tem um desenvolvedor que trabalha das 9h às 18h numa empresa, e depois disso vira noites e fins de semana inteiros construindo isso aqui. Feriado, madrugada, final de semana — mano, é o que é.",
