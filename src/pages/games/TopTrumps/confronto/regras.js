@@ -39,7 +39,7 @@ function nota(d, v) {
     case 'maior': return v
     case 'menor': return -v
     case 'alvo': return -Math.abs(v - d.alvo)
-    case 'digitos': return somaDigitos(v)
+    case 'digitos': return somaDigitos(v) * 100 + v // dígitos iguais: maior número desempata
     case 'longe': return Math.abs(v - 50)
     default: return 0
   }

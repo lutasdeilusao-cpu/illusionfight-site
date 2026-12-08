@@ -34,3 +34,17 @@ Base é o Super Trunfo original (1 atributo contra 1 atributo), NÃO a soma de v
 5. Substituir o modo SP atual; MP depois (funções do multiplayer só existem no Supabase, exportar antes).
 
 Divisão: Opus decide e revisa; Codex/Gemini Neon fazem regras + tela; Sonnet faz conversão de dados e simulador.
+
+## Balanceamento (08/12/2026)
+
+Simulador: todas as cartas contra todas, 13.050 turnos, os dois lados com a IA. Números aplicados: proposta do Gemini Neon, revisada pelo Opus (personalidades mantidas).
+
+| | Antes | Depois |
+|---|---|---|
+| Vitória por carta | 36% a 65% | 46% a 54% (desvio 2,1%) |
+| Atributo mais usado | Nível Xamã 30% | Agilidade 16% (todos entre 8% e 16%) |
+| Empate em desafio | 3,9% (dígitos 10,7%) | 3,7% (dígitos 2,4%) |
+| Turno no pedra-papel-tesoura | 5,8% | 5,2% |
+| Por tier | free 51 · elite 49 · evento 47 | free 51 · elite 49 · evento 50 |
+
+Largura das faixas: 8 (estáveis) a 38 (caóticas), média 22,7. Dígitos: empate na soma desempata pelo maior número.

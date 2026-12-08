@@ -17,7 +17,7 @@ function nomeDesafio(d) {
     case 'maior': return 'Maior número vence'
     case 'menor': return 'Menor número vence'
     case 'alvo': return `Mais perto de ${d.alvo} vence`
-    case 'digitos': return 'Maior soma dos dígitos vence'
+    case 'digitos': return 'Maior soma dos dígitos vence (empate: maior número)'
     case 'longe': return 'Mais longe de 50 vence'
     default: return ''
   }
