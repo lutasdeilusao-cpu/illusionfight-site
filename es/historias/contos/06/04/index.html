@@ -2,6 +2,18 @@
 <html lang="es" translate="no">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // Vigia do boot: marca se algum arquivo do bundle (/assets/) falhou ao
+      // carregar (HTML velho do cache apontando pra script que saiu do ar).
+      // Fica no topo do <head> pra pegar o erro antes de qualquer script.
+      window.addEventListener('error', function (e) {
+        var t = e && e.target;
+        if (!t || t === window || (t.tagName !== 'SCRIPT' && t.tagName !== 'LINK')) return;
+        if (!/\/assets\//.test(t.src || t.href || '')) return;
+        window.__ldiBootFalhou = true;
+        if (window.__ldiResgatar) window.__ldiResgatar('asset');
+      }, true);
+    </script>
     <meta name="google" content="notranslate" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#d94b1b" />
@@ -52,6 +64,10 @@
       @keyframes ldi-word { from { opacity: 0; letter-spacing: .6em; transform: translateY(6px); } to { opacity: 1; letter-spacing: .34em; transform: none; } }
       @keyframes ldi-sweep { from { left: -40%; opacity: 1; } to { left: 110%; opacity: 1; } }
       @keyframes ldi-bar { to { transform: scaleX(1); } }
+      #ldi-intro .ldi-intro__falha { display: none; flex-direction: column; align-items: center; gap: 14px; padding: 0 24px; text-align: center; font: 600 1rem/1.4 'Rajdhani', 'Segoe UI', sans-serif; color: #c9d4de; }
+      #ldi-intro.ldi-intro--falha .ldi-intro__falha { display: flex; }
+      #ldi-intro .ldi-intro__falha button { min-width: 200px; min-height: 48px; padding: 0 22px; border: 1px solid #00e5ff; border-radius: 10px; background: rgba(0,229,255,.12); color: #f6f8fa; font: 800 1rem/1 'Rajdhani', 'Segoe UI', sans-serif; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+      #ldi-intro.ldi-intro--falha { pointer-events: auto; touch-action: auto; }
       @keyframes ldi-out { to { opacity: 0; transform: scale(1.04); } }
       @media (min-width: 900px) { #ldi-intro { left: 0; right: 0; } #ldi-intro .ldi-intro__logo { width: 190px; height: 190px; } #ldi-intro .ldi-intro__word { font-size: 2.8rem; } }
       @media (prefers-reduced-motion: reduce) { #ldi-intro.ldi-intro--play .ldi-intro__logo, #ldi-intro.ldi-intro--play .ldi-intro__word, #ldi-intro.ldi-intro--play .ldi-intro__word::after, #ldi-intro.ldi-intro--play .ldi-intro__bar::before { animation: none; opacity: 1; } }
@@ -198,19 +214,19 @@
       "keywords": "illusion fight, lutas de ilusão, web shard, webtoon, jogos táticos, arena virtual, ficção científica"
     }
     </script>
-    <script type="module" crossorigin src="/assets/index-BvZNe_yc.js"></script>
+    <script type="module" crossorigin src="/assets/index-C1IOyFlO.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-GZhdek4G.js">
     <link rel="modulepreload" crossorigin href="/assets/preload-helper-zJ_50EbN.js">
+    <link rel="modulepreload" crossorigin href="/assets/supabase-Daped5zY.js">
+    <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-BnvnyDTF.js">
     <link rel="modulepreload" crossorigin href="/assets/launch-CYBqv2pG.js">
     <link rel="modulepreload" crossorigin href="/assets/trial-C1GrW-yq.js">
-    <link rel="modulepreload" crossorigin href="/assets/supabase-Daped5zY.js">
     <link rel="modulepreload" crossorigin href="/assets/creatorConvite-D7oq8jxK.js">
     <link rel="modulepreload" crossorigin href="/assets/runtimePlatform-6QEYpjf8.js">
-    <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-BnvnyDTF.js">
     <link rel="modulepreload" crossorigin href="/assets/AuthContext-BftEs3M5.js">
     <link rel="modulepreload" crossorigin href="/assets/creator-BdqIZyP7.js">
     <link rel="stylesheet" crossorigin href="/assets/index-B3BtZ1Ot.css">
-      <meta name="ldi-build" content="/assets/index-BvZNe_yc.js">
+      <meta name="ldi-build" content="/assets/index-C1IOyFlO.js">
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Chapter","name":"Inocentes Hasta Que se Demuestre lo Contrario — Capítulo 4 — Jasmine","description":"Kim monta guardia en el buffet. Jack encuentra una morocha con maldad en la mirada.","url":"https://illusionfight.com/es/historias/contos/06/04/","inLanguage":"es","datePublished":"2199-01-01","isAccessibleForFree":true,"isPartOf":{"@type":"Book","name":"Inocentes Hasta Que se Demuestre lo Contrario","author":{"@type":"Person","name":"Isaias Leal","url":"https://illusionfight.com/es/autor/"},"url":"https://illusionfight.com/es/historias/contos/06/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Illusion Fight","item":"https://illusionfight.com/es/"},{"@type":"ListItem","position":2,"name":"Inocentes Hasta Que se Demuestre lo Contrario","item":"https://illusionfight.com/es/historias/contos/06/"},{"@type":"ListItem","position":3,"name":"Inocentes Hasta Que se Demuestre lo Contrario — Capítulo 4 — Jasmine","item":"https://illusionfight.com/es/historias/contos/06/04/"}]}]}</script>
   </head>
   <body>
@@ -239,6 +255,7 @@
     <div id="ldi-intro" aria-hidden="true">
       <img class="ldi-intro__logo" src="/favicon-ldi.png" alt="" width="124" height="124" decoding="sync" fetchpriority="high">
       <p class="ldi-intro__word">ILLUSION FIGHT</p>
+      <div class="ldi-intro__falha" role="alert"><p data-falha-msg></p><button type="button" data-falha-btn></button></div>
       <div class="ldi-intro__bar"></div>
     </div>
     <script>
@@ -313,7 +330,47 @@
           if (currentBuild) { try { localStorage.setItem(KEY, currentBuild); } catch (e) {} }
           tryFinish();
         }, { once: true });
-        setTimeout(function () { ready = true; tryFinish(); }, MAX);
+        // Nunca descobre o texto cru de SEO sem o app ter montado (bug do print
+        // do Isaias em 08/12/2026: PWA preso no texto estático). Se o bundle
+        // falhar ou não montar em ESPERA ms, recarrega furando o cache (até 2x
+        // por sessão); depois disso, mostra "Tentar de novo" em vez de sumir.
+        var ESPERA = 15000, RKEY = 'ldi-boot-resgate';
+        var TXT = {
+          pt: ['Não deu pra carregar o site. Confira sua internet.', 'Tentar de novo'],
+          en: ['The site could not load. Check your connection.', 'Try again'],
+          es: ['No se pudo cargar el sitio. Revisa tu conexión.', 'Intentar de nuevo']
+        }[lang] || null;
+        if (!TXT) TXT = ['The site could not load. Check your connection.', 'Try again'];
+        function recarregarSemCache() {
+          var u = window.location.pathname + '?v=' + Date.now() + window.location.hash;
+          var vai = function () { window.location.replace(u); };
+          try { fetch(window.location.href, { cache: 'reload' }).then(vai, vai); } catch (e) { vai(); }
+        }
+        function mostrarFalha() {
+          if (done) return;
+          var msg = el.querySelector('[data-falha-msg]'), btn = el.querySelector('[data-falha-btn]');
+          if (msg) msg.textContent = TXT[0];
+          if (btn) { btn.textContent = TXT[1]; btn.onclick = function () { try { sessionStorage.removeItem(RKEY); } catch (e) {} recarregarSemCache(); }; }
+          el.classList.remove('ldi-intro--play');
+          el.classList.add('ldi-intro--static', 'ldi-intro--falha');
+          el.removeAttribute('aria-hidden');
+        }
+        var resgatando = false;
+        window.__ldiResgatar = function () {
+          if (done || ready || resgatando) return;
+          resgatando = true;
+          var n = 0;
+          try { n = Number(sessionStorage.getItem(RKEY)) || 0; } catch (e) {}
+          if (n < 2 && navigator.onLine !== false) {
+            try { sessionStorage.setItem(RKEY, String(n + 1)); } catch (e) {}
+            recarregarSemCache();
+          } else {
+            mostrarFalha();
+          }
+        };
+        window.addEventListener('ldi:ready', function () { try { sessionStorage.removeItem(RKEY); } catch (e) {} }, { once: true });
+        if (window.__ldiBootFalhou) window.__ldiResgatar();
+        setTimeout(function () { if (!ready) window.__ldiResgatar(); }, ESPERA);
       })();
     </script>
     <div id="root"><main data-seo-static><nav aria-label="Navegación"><a href="/es/">Illusion Fight</a> · <a href="/es/historias/contos/06/">Inocentes Hasta Que se Demuestre lo Contrario</a> · <a href="/es/historias/">Historias</a> · <a href="/es/webtoon/">WEB SHARD</a> · <a href="/es/games/">Juegos</a> · <a href="/es/personagens/">Personajes</a> · <a href="/es/universos/">Universos</a> · <a href="/es/watch/">Watch</a></nav><article><h1>Inocentes Hasta Que se Demuestre lo Contrario — Capítulo 4 — Jasmine</h1><p>Kim monta guardia en el buffet. Jack encuentra una morocha con maldad en la mirada.</p><p>Freddy tiene un ojo morado y mucha bronca con dos tipos. Jack jura que nunca lo tocaron.</p></article><nav aria-label="Ver también"><h2>Ver también</h2><ul><li><a href="/es/historias/contos/06/03/">Capítulo 3 — Carga y Descarga</a></li><li><a href="/es/historias/contos/06/05/">Capítulo 5 — El Doctor Freddy</a></li><li><a href="/es/historias/contos/06/">Inocentes Hasta Que se Demuestre lo Contrario</a></li></ul></nav><p><a href="/historias/contos/06/04/" hreflang="en">English</a> · <a href="/pt/historias/contos/06/04/" hreflang="pt-BR">Português</a></p></main></div><noscript><main data-seo-static><nav aria-label="Navegación"><a href="/es/">Illusion Fight</a> · <a href="/es/historias/contos/06/">Inocentes Hasta Que se Demuestre lo Contrario</a> · <a href="/es/historias/">Historias</a> · <a href="/es/webtoon/">WEB SHARD</a> · <a href="/es/games/">Juegos</a> · <a href="/es/personagens/">Personajes</a> · <a href="/es/universos/">Universos</a> · <a href="/es/watch/">Watch</a></nav><article><h1>Inocentes Hasta Que se Demuestre lo Contrario — Capítulo 4 — Jasmine</h1><p>Kim monta guardia en el buffet. Jack encuentra una morocha con maldad en la mirada.</p><p>Freddy tiene un ojo morado y mucha bronca con dos tipos. Jack jura que nunca lo tocaron.</p></article><nav aria-label="Ver también"><h2>Ver también</h2><ul><li><a href="/es/historias/contos/06/03/">Capítulo 3 — Carga y Descarga</a></li><li><a href="/es/historias/contos/06/05/">Capítulo 5 — El Doctor Freddy</a></li><li><a href="/es/historias/contos/06/">Inocentes Hasta Que se Demuestre lo Contrario</a></li></ul></nav><p><a href="/historias/contos/06/04/" hreflang="en">English</a> · <a href="/pt/historias/contos/06/04/" hreflang="pt-BR">Português</a></p></main></noscript>
