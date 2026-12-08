@@ -10,15 +10,20 @@ O Super Trunfo será refeito em cima do **Confronto** (protótipo em `confronto/
 1. **Atributo é faixa, não número.** Ex.: Kim, Potência 80–99. Na jogada sai um valor aleatório dentro da faixa.
 2. **Teto 99, piso 1.** Nenhuma faixa passa de 99 (a roleta tem 2 dígitos).
 3. **Apresentação estilo caça-níquel:** cada valor sorteado gira em rolos de 2 dígitos e para no número. É o momento da emoção.
-4. **Regras do Confronto continuam:** 3 rounds por turno com objetivos sorteados (maior soma, menor soma, precisão, equilíbrio, contraste, confronto posição a posição), desempate elemental.
+4. ~~Regras do Confronto (somas, 6 objetivos)~~: substituído pela regra abaixo.
 5. **Risco é o eixo do design:** faixa estreita = carta confiável; faixa larga = aposta (ex. 1–99, extremo de propósito, usar com cuidado). Isso cruza bem com objetivos de "menor" e "precisão", onde a faixa larga pode ser boa ou ruim.
 
-## Como a faixa entra nas regras (proposta, a confirmar)
+## Regra do jogo (corrigida pelo Isaias depois do 1º teste, 08/12/2026)
 
-- Cada atributo da carta vira `{ min, max }` no `cartas.json`.
-- O jogador escolhe a carta e os atributos **vendo as faixas**; só depois a roleta gira e revela os valores. A decisão é sobre risco, não sobre conta.
-- A IA decide pela média da faixa, com perfil de risco (cautelosa prefere faixa estreita, apostadora prefere larga).
-- Precisão: alvo recalculado sobre as médias das faixas.
+Base é o Super Trunfo original (1 atributo contra 1 atributo), NÃO a soma de vários atributos do Confronto antigo. Erro da 1ª versão: partimos do protótipo do Confronto e da ideia do caça-níquel sem olhar o jogo original.
+
+- Turno: cada um escolhe 1 carta da mão; ela enfrenta **3 desafios**.
+- Desafio = 1 atributo contra 1 atributo. Atributo usado fica gasto no turno.
+- O número sai sorteado na faixa (roleta). Desafios são contas simples: maior vence, menor vence, mais perto de X vence (e variações: maior soma dos dígitos, mais longe de 50). Todo turno tem um Maior e um Menor; o 3º é sorteado.
+- Quem vence mais desafios leva o turno. Empate → pedra-papel-tesoura até alguém ganhar.
+- Critério muda a cada desafio (maior/menor), por isso empate repetido é raro.
+- Mão de 4 ou mais cartas: Isaias gosta de ter mais cartas, a pensar com calma.
+- IA: planeja os 3 desafios pela chance exata de cada faixa.
 
 ## Plano de entrega
 
