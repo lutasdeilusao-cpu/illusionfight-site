@@ -621,7 +621,7 @@
             }
           },
           "lupa": "Mueve la lupa (flechas, WASD o analógico) · Enter o A examina",
-          "recomecar": "Reiniciar el caso",
+          "recomecar": "Reintentar el tablero",
           "fechar_assim": "Cerrar así",
           "ir_para": "Ir a: {lugar}",
           "abrigo": {
@@ -881,7 +881,8 @@
           "dica_quadro": "Pista: une las dos tarjetas que parpadean.",
           "dica_volta": "Pista: todavía falta algo. Vuelve al cuarto y busca.",
           "dica_quadro_ja": "Ya encontraste todo. Arma el tablero.",
-          "dica_desligar": "No quiero más pistas aquí"
+          "dica_desligar": "No quiero más pistas aquí",
+          "chances": "oportunidades {c}"
         },
         "tipos": {
           "investigacao": "Investigación",

@@ -152,8 +152,12 @@ export default function Investigacao({ t, caso: casoId, onFim }) {
     if (!todos.some(o => o.dentro === e.id)) setAviso(t(`games.ldi.jogos.investigacao.${casoId}.esc.${e.id}`, { defaultValue: G('vazio') }))
   }
   const visivel = o => !o.dentro || abertos.includes(o.dentro)
-  const recomecar = () => { setOnde(caso.inicio || 'unico'); setChega(null); setFase('vasculhar'); setAchados([]); setAberto(null); setSel(null); setFeitas([]); setTentadas([]); setErros(0) }
-  const esfriou = erros >= caso.erros
+  // Refaz só o quadro: os objetos achados ficam (Isaias, 08/12/2026: não faz
+  // sentido vasculhar tudo de novo pra tentar as ligações outra vez).
+  const refazerQuadro = () => { setSel(null); setFeitas([]); setTentadas([]); setErros(0); setDica(null); setAviso(null) }
+  // Chances = o dobro das deduções do caso (Isaias, 08/12/2026); `caso.erros` não vale mais.
+  const limite = caso.deducoes.length * 2
+  const esfriou = erros >= limite
   const tudo = feitas.length === caso.deducoes.length
 
   return (
@@ -163,7 +167,7 @@ export default function Investigacao({ t, caso: casoId, onFim }) {
           <small>{G('rotulo')}</small>
           <h2>{T('titulo')}</h2>
         </div>
-        <span className="ldj__placar">{fase === 'vasculhar' ? G('achados', { n: achados.length, total: todos.length }) : G('deducoes', { n: feitas.length, total: caso.deducoes.length })}</span>
+        <span className="ldj__placar">{fase === 'vasculhar' ? G('achados', { n: achados.length, total: todos.length }) : `${G('deducoes', { n: feitas.length, total: caso.deducoes.length })} · ${G('chances', { c: Math.max(0, limite - erros) })}`}</span>
       </header>
 
       {fase === 'vasculhar' && (
@@ -222,7 +226,7 @@ export default function Investigacao({ t, caso: casoId, onFim }) {
           )}
           <div className="ldj__acoes">
             {!esfriou && !tudo && <button type="button" className="lk-botao" onClick={() => setFase('vasculhar')}>{G('voltar_comodo')}</button>}
-            {(esfriou || feitas.length < caso.minimo) && <button type="button" className="lk-botao lk-botao--papel" onClick={recomecar}>{G('recomecar')}</button>}
+            {(esfriou || feitas.length < caso.minimo) && <button type="button" className="lk-botao lk-botao--papel" onClick={refazerQuadro}>{G('recomecar')}</button>}
             <button type="button" className="lk-botao lk-botao--principal" onClick={fechar}>{G(feitas.length < caso.minimo ? 'fechar_assim' : 'fechar_caso')}</button>
           </div>
         </>
