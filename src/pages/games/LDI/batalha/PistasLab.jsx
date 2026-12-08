@@ -40,7 +40,7 @@ import icoDefesa from './sprites/nota2-defesa.webp'
 import './pistas.css'
 import './visualPistas.css'
 import './redesignPistas.css'
-import { PlacaKo, QUEDA_MS, precarregarQueda } from './KoQueda'
+import { PlacaKo, QUEDA_MS, precarregarQueda, precarregarEntrada } from './KoQueda'
 import { adicionarChuva, multiplicadorExtra, pertoDeExtra } from './chuvaPoder'
 import { BOTOES_PISTAS, ROTULOS_PISTAS, useGamepadPistas } from './controlePistas'
 
@@ -204,6 +204,7 @@ export default function PistasLab({
   useEffect(() => {
     precarregarImpacto(duelo.inimigo)
     precarregarQueda(duelo.inimigo)
+    precarregarEntrada(duelo.inimigo)
   }, [duelo.inimigo])
   useEffect(() => { precarregarMusica(duelo.musica?.url) }, [duelo.musica?.url])
 
