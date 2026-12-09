@@ -106,12 +106,6 @@ function Maquina({
 
   return (
     <section className={classes} aria-label={`${titulo}: ${nomeAtrib}, faixa ${formatarFaixa(faixa)}`}>
-      <div className="slot-placa">
-        <span className="slot-placa-dono">{titulo}</span>
-        <span className="slot-placa-atrib">{nomeAtrib}</span>
-        <span className="slot-placa-faixa">{formatarFaixa(faixa)}</span>
-      </div>
-
       <div className="slot-gabinete">
         <div className="slot-lampadas" aria-hidden="true">
           {LAMPADAS.map(i => (
@@ -139,6 +133,12 @@ function Maquina({
             cicloFim={5}
           />
         </div>
+      </div>
+
+      <div className="slot-placa">
+        <span className="slot-placa-dono">{titulo}</span>
+        <span className="slot-placa-atrib">{nomeAtrib}</span>
+        <span className="slot-placa-faixa">{formatarFaixa(faixa)}</span>
       </div>
     </section>
   )

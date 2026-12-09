@@ -35,3 +35,4 @@
   .cf-mao { grid-template-columns: repeat(5, minmax(0, 1fr)); max-height: none; overflow-y: visible; }
 }
 .cf.is-giro .cf-obj:not(.is-atual) { display: none; }
+.cf.is-giro .cf-baixo { flex: 1; margin-top: 0; display: flex; flex-direction: column; }
