@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom'
 import dados from './cartas.json'
 import * as R from './regras'
 import Carta, { ATRIBUTOS_ORDEM } from './Carta'
+import CartaZoom from './CartaZoom'
 import Slot from './Slot'
 import useControle from './useControle'
 import versoUrl from '../arte/verso.webp'
@@ -34,7 +35,6 @@ function nomeDesafio(d) {
 }
 const PPT_ICONE = { pedra: '✊ Pedra', papel: '✋ Papel', tesoura: '✌️ Tesoura' }
 function quem(r) { return r === 1 ? 'Você' : r === -1 ? 'IA' : 'Empate' }
-function faixa(f) { return f.min === f.max ? `${f.min}` : `${f.min}–${f.max}` }
 
 function primeiroAtribLivre(gastos) {
   return ATRIBUTOS_ORDEM.find(k => !gastos.includes(k)) || null
@@ -70,6 +70,7 @@ export default function Confronto() {
   const [desafios, setDesafios] = useState([])
   const [fase, setFase] = useState('inicio')
   const [escolhida, setEscolhida] = useState(null)
+  const [zoomIdx, setZoomIdx] = useState(null)
   const [cartaJ, setCartaJ] = useState(null)
   const [cartaIA, setCartaIA] = useState(null)
   const [rodada, setRodada] = useState(0)
@@ -129,17 +130,13 @@ export default function Confronto() {
     setFase('round')
   }
 
-  function confirmarCarta() {
-    if (!escolhida || estadoMao === 'voando') return
-    if (prefereMovimentoReduzido()) {
-      finalizarConfirmacao(escolhida)
-      return
-    }
+  function confirmarCarta(cartaAlvo = escolhida) {
+    if (!cartaAlvo || estadoMao === 'voando') return
+    setEscolhida(cartaAlvo)
+    if (prefereMovimentoReduzido()) { finalizarConfirmacao(cartaAlvo); return }
     limparTimersMao()
     setEstadoMao('voando')
-    const carta = escolhida
-    const t = setTimeout(() => finalizarConfirmacao(carta), 380)
-    timersMao.current.push(t)
+    timersMao.current.push(setTimeout(() => finalizarConfirmacao(cartaAlvo), 380))
   }
 
   useEffect(() => {
@@ -157,7 +154,16 @@ export default function Confronto() {
 
   function onAcaoControle(acao) {
     if (confirmarSair) {
-      if (acao === 'voltar') { setConfirmarSair(false); return }
+      if (fase === 'escolha' && zoomIdx !== null) {
+      if (acao === 'voltar') setZoomIdx(null)
+      else if ((acao === 'esquerda' || acao === 'direita') && maoJogador.length) {
+        const prox = (zoomIdx + (acao === 'direita' ? 1 : -1) + maoJogador.length) % maoJogador.length
+        setZoomIdx(prox); setEscolhida(maoJogador[prox])
+      } else if (acao === 'confirmar' && maoJogador[zoomIdx]) { setZoomIdx(null); confirmarCarta(maoJogador[zoomIdx]) }
+      return
+    }
+
+    if (acao === 'voltar') { setConfirmarSair(false); return }
       if (acao === 'esquerda' || acao === 'direita' || acao === 'cima' || acao === 'baixo') {
         setFocoSair(v => (v === 0 ? 1 : 0))
         return
@@ -166,6 +172,15 @@ export default function Confronto() {
         if (focoSair === 1) navegar('/games')
         else setConfirmarSair(false)
       }
+      return
+    }
+
+    if (fase === 'escolha' && zoomIdx !== null) {
+      if (acao === 'voltar') setZoomIdx(null)
+      else if ((acao === 'esquerda' || acao === 'direita') && maoJogador.length) {
+        const prox = (zoomIdx + (acao === 'direita' ? 1 : -1) + maoJogador.length) % maoJogador.length
+        setZoomIdx(prox); setEscolhida(maoJogador[prox])
+      } else if (acao === 'confirmar' && maoJogador[zoomIdx]) { setZoomIdx(null); confirmarCarta(maoJogador[zoomIdx]) }
       return
     }
 
@@ -245,7 +260,7 @@ export default function Confronto() {
   }
   function novoTurno() {
     setDesafios(R.sortearDesafios())
-    setEscolhida(null); setCartaJ(null); setCartaIA(null)
+    setEscolhida(null); setZoomIdx(null); setCartaJ(null); setCartaIA(null)
     setRodada(0); setGJ([]); setGIA([]); setSel(null); setHist([]); setPpt([]); setFimTurno(null)
     setFase('escolha')
   }
@@ -396,7 +411,7 @@ export default function Confronto() {
                       className={`cf-leque-carta${selAtual ? ' is-sel' : ''}${focadoAtual ? ' is-foco' : ''}`}
                       style={{ '--i': i, '--off': off, '--ang': `${ang}deg`, '--arc': `${arc}px` }}
                       disabled={estadoMao === 'voando'}
-                      onClick={() => setEscolhida(c)}
+                      onClick={() => { setEscolhida(c); setZoomIdx(i) }}
                     >
                       <span className="cf-leque-flip">
                         <span className="cf-leque-face is-frente">
@@ -415,7 +430,7 @@ export default function Confronto() {
               <button
                 className={`cf-btn${focoAtivo && !confirmarSair && escolhida ? ' is-foco' : ''}`}
                 disabled={!escolhida || estadoMao === 'voando'}
-                onClick={confirmarCarta}
+                onClick={() => confirmarCarta()}
               >
                 Confirmar carta
               </button>
@@ -488,6 +503,7 @@ export default function Confronto() {
           </div>
         )}
       </div>
+      {fase === 'escolha' && zoomIdx !== null && <CartaZoom cartas={maoJogador} indice={zoomIdx} focoAtivo={focoAtivo && !confirmarSair} onTrocar={i => { setZoomIdx(i); setEscolhida(maoJogador[i]) }} onEscolher={c => { setZoomIdx(null); confirmarCarta(c) }} onFechar={() => setZoomIdx(null)} />}
       {modalSair}
     </div>
   )

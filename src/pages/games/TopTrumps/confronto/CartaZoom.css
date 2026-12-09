@@ -1,0 +1,170 @@
+.cz-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1250;
+  background: rgba(0, 0, 0, 0.85);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  justify-items: center;
+  gap: 8px;
+  padding: max(10px, env(safe-area-inset-top)) 10px max(12px, env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  overscroll-behavior: contain;
+}
+
+.cz-topo {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cz-contador {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: rgba(244, 247, 251, 0.72);
+  font-variant-numeric: tabular-nums;
+  padding-left: 4px;
+}
+
+.cz-fechar {
+  min-width: 40px;
+  min-height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(7, 8, 12, 0.65);
+  color: var(--if-ink, #f4f7fb);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cz-fechar:hover,
+.cz-fechar:focus-visible {
+  border-color: var(--if-cyan, #4ce8ff);
+  outline: 2px solid var(--if-cyan, #4ce8ff);
+  outline-offset: 2px;
+}
+
+.cz-palco {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: pan-y;
+}
+
+.cz-carta-wrap {
+  --cz-h: calc(100dvh - 144px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  width: min(calc(var(--cz-h) * 683 / 1024), calc(100vw - 84px));
+  max-height: var(--cz-h);
+  aspect-ratio: 683 / 1024;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cz-carta-wrap .st-carta.is-grande {
+  max-width: none;
+  width: 100%;
+  height: 100%;
+}
+
+.cz-carta-wrap.is-slide-dir {
+  animation: cz-slide-dir 180ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.cz-carta-wrap.is-slide-esq {
+  animation: cz-slide-esq 180ms cubic-bezier(.22, 1, .36, 1);
+}
+
+@keyframes cz-slide-dir {
+  from {
+    opacity: 0.35;
+    transform: translate3d(26px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes cz-slide-esq {
+  from {
+    opacity: 0.35;
+    transform: translate3d(-26px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.cz-seta {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 56px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(7, 8, 12, 0.6);
+  color: var(--if-ink, #f4f7fb);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cz-seta.is-esq {
+  left: 0;
+}
+
+.cz-seta.is-dir {
+  right: 0;
+}
+
+.cz-seta:hover,
+.cz-seta:focus-visible {
+  border-color: var(--if-amber, #f5b942);
+  color: var(--if-amber, #f5b942);
+  outline: 2px solid var(--if-cyan, #4ce8ff);
+  outline-offset: 2px;
+}
+
+.cz-rodape {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+}
+
+.cz-escolher {
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cz-carta-wrap.is-slide-dir,
+  .cz-carta-wrap.is-slide-esq {
+    animation: none;
+  }
+}
+
+/* celular: carta ocupa a largura toda, setas por cima das bordas */
+@media (max-width: 599px) {
+  .cz-carta-wrap { --cz-h: calc(100dvh - 120px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); width: min(calc(var(--cz-h) * 683 / 1024), calc(100vw - 16px)); }
+  .cz-seta { z-index: 2; background: rgba(0, 0, 0, .55); }
+}
+/* esconde o botão e o ✕ da tela de baixo enquanto o zoom está aberto */
+.cf:has(.cz-overlay) .cf-baixo .cf-acoes, .cf:has(.cz-overlay) > .cf-sair { visibility: hidden; }
