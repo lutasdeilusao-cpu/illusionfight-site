@@ -1,3 +1,4 @@
+import { useLanguage } from '../../../../context/LanguageContext'
 import './Carta.css'
 
 const ARTE_MODS = import.meta.glob('../arte/*.webp', {
@@ -84,6 +85,7 @@ export default function Carta({
   selecionada = false,
   className = '',
 }) {
+  const { tt } = useLanguage()
   const classes = [
     'st-carta',
     `is-${tamanho}`,
@@ -95,7 +97,7 @@ export default function Carta({
   if (virada) {
     const versoUrl = urlArte('verso')
     return (
-      <div className={classes} aria-label="Carta virada">
+      <div className={classes} aria-label={tt('cf.carta_virada')}>
         {versoUrl && <img className="st-carta-verso" src={versoUrl} alt="" draggable={false} />}
       </div>
     )
@@ -164,7 +166,7 @@ export default function Carta({
 
           const conteudo = (
             <>
-              <span className="st-carta-cel-nome">{ATRIB_CURTO[k]}</span>
+              <span className="st-carta-cel-nome">{tt(`cf.atrib_curto_${k}`) || ATRIB_CURTO[k]}</span>
               <strong className="st-carta-cel-faixa">{formatarFaixa(carta.atributos?.[k])}</strong>
             </>
           )
