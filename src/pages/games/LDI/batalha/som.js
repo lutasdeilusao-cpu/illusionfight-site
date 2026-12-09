@@ -286,8 +286,9 @@ export function somQueda({ rivalMetal = false } = {}) {
 const ARQUIVOS_LOCUTOR = import.meta.glob('./locutor/*/*.mp3', { query: '?url', import: 'default' })
 const falas = {}
 let idiomaLocutor = 'en'
-export function prepararLocutor(locale) {
-  idiomaLocutor = ['pt', 'es'].includes(String(locale).slice(0, 2)) ? String(locale).slice(0, 2) : 'en'
+// Locutor só em inglês, igual aos jogos de luta clássicos (Isaias, 08/12/2026)
+export function prepararLocutor() {
+  idiomaLocutor = 'en'
   if (!ctx) return
   for (const [caminho, carregar] of Object.entries(ARQUIVOS_LOCUTOR)) {
     if (!caminho.includes(`/locutor/${idiomaLocutor}/`) || falas[caminho]) continue
@@ -300,11 +301,20 @@ export function locutor(chave, quando = 0) {
   if (!ctx) return
   const buf = falas[`./locutor/${idiomaLocutor}/${chave}.mp3`]
   if (!(buf instanceof AudioBuffer)) return
-  const s = ctx.createBufferSource(), g = ctx.createGain()
-  s.buffer = buf; g.gain.value = 1.15
-  s.connect(g).connect(master)
-  s.start(ctx.currentTime + quando)
-  if (agendados) abertas.push(s)
+  tocarComEco(buf, quando, chave === 'ko' ? 3 : 0, 1.15)
+}
+
+// O eco do K.O.: a mesma fala repete mais baixa e mais abafada ("K.O.… K.O.… K.O.")
+function tocarComEco(buf, quando, ecos, vol, velocidade = 1) {
+  for (let i = 0; i <= ecos; i++) {
+    const s = ctx.createBufferSource(), g = ctx.createGain(), f = ctx.createBiquadFilter()
+    s.buffer = buf; s.playbackRate.value = velocidade
+    f.type = 'lowpass'; f.frequency.value = i ? 3200 / i : 20000
+    g.gain.value = vol * Math.pow(0.5, i)
+    s.connect(f).connect(g).connect(master)
+    s.start(ctx.currentTime + quando + i * Math.max(0.28, buf.duration * 0.55))
+    if (agendados) abertas.push(s)
+  }
 }
 
 // ── Voz própria de cada lutador (grunhidos ElevenLabs, 08/12/2026) ──────────
@@ -329,12 +339,7 @@ export function prepararVozes(slugRival, slugJogador = 'protagonista') {
 function vozPropria(quem, tipo, { quando = 0 } = {}) {
   const lista = grunhidos[vozDe[quem]]?.[tipo]
   if (!ctx || !lista?.length) return false
-  const s = ctx.createBufferSource(), g = ctx.createGain()
-  s.buffer = lista[Math.floor(Math.random() * lista.length)]
-  s.playbackRate.value = 0.97 + Math.random() * 0.06
-  g.gain.value = tipo === 'ko' ? 1.1 : 0.95
-  s.connect(g).connect(master)
-  s.start(ctx.currentTime + quando)
-  if (agendados) abertas.push(s)
+  // o grito do K.O. ecoa (marca de jogo de luta); o resto toca uma vez
+  tocarComEco(lista[Math.floor(Math.random() * lista.length)], quando, tipo === 'ko' ? 2 : 0, tipo === 'ko' ? 1.1 : 0.95, 0.97 + Math.random() * 0.06)
   return true
 }
