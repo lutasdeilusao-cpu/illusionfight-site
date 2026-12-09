@@ -19,7 +19,7 @@ Base é o Super Trunfo original (1 atributo contra 1 atributo), NÃO a soma de v
 
 - Turno: cada um escolhe 1 carta da mão; ela enfrenta **3 desafios**.
 - Desafio = 1 atributo contra 1 atributo. Atributo usado fica gasto no turno.
-- O número sai sorteado na faixa (roleta). Desafios são contas simples: maior vence, menor vence, mais perto de X vence (e variações: maior soma dos dígitos, mais longe de 50). Todo turno tem um Maior e um Menor; o 3º é sorteado.
+- O número sai sorteado na faixa (roleta). Desafios são contas simples: maior vence, menor vence, mais perto de X vence (e variações: maior soma dos dígitos, mais longe de 50). (Substituído: os 3 desafios são sorteados de 12, ver seção "12 desafios".)
 - Quem vence mais desafios leva o turno. Empate → pedra-papel-tesoura até alguém ganhar.
 - Critério muda a cada desafio (maior/menor), por isso empate repetido é raro.
 - Mão de 4 ou mais cartas: Isaias gosta de ter mais cartas, a pensar com calma.
