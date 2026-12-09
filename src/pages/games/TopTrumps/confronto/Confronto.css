@@ -15,9 +15,10 @@
 .cf-acoes { display: flex; gap: 8px; flex-wrap: wrap; }
 .cf-btn { flex: 1; min-height: 48px; font-weight: 700; background: var(--if-amber); color: var(--if-panel-flat); border: 0; font-size: 15px; }
 .cf-btn:disabled { opacity: .35; }
-.cf-mao { display: grid; gap: 6px; max-height: 38svh; overflow-y: auto; overscroll-behavior: contain; }
-.cf-carta { text-align: left; display: grid; gap: 3px; padding: 8px; background: var(--if-glass); color: inherit; border: 1px solid var(--if-hair-strong); }
-.cf-carta.is-sel { border-color: var(--if-amber); background: var(--if-amber-soft); }
+.cf-mao { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-height: 46svh; overflow-y: auto; overscroll-behavior: contain; padding: 2px; }
+.cf-carta-btn { padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; justify-content: center; border-radius: 10px; }
+.cf-carta-btn:focus-visible { outline: 2px solid var(--if-amber); outline-offset: 2px; }
+.cf-carta-palco { display: flex; justify-content: center; width: 100%; }
 .cf-elems { font-size: 12px; }
 .cf-mini { display: flex; flex-wrap: wrap; gap: 2px 8px; font-size: 11px; opacity: .8; }
 .cf-mini i { font-style: normal; }
@@ -29,5 +30,8 @@
 .cf-atrib em { position: absolute; top: 2px; right: 4px; font-style: normal; color: var(--if-amber); font-weight: 700; }
 .cf-total { margin: 0; font-weight: 700; color: var(--if-amber); }
 .cf-btn-sec { background: transparent; color: var(--if-amber); border: 1px solid var(--if-amber); }
-@media (min-width: 900px) { .cf { padding-left: max(12px, calc((100vw - 760px) / 2)); padding-right: max(12px, calc((100vw - 760px) / 2)); } }
+@media (min-width: 900px) {
+  .cf { padding-left: max(12px, calc((100vw - 760px) / 2)); padding-right: max(12px, calc((100vw - 760px) / 2)); }
+  .cf-mao { grid-template-columns: repeat(5, minmax(0, 1fr)); max-height: none; overflow-y: visible; }
+}
 .cf.is-giro .cf-obj:not(.is-atual) { display: none; }

@@ -173,8 +173,21 @@
   line-height: 1;
 }
 
+.slot-digito-img {
+  width: 92%;
+  height: 92%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  filter: brightness(0.95);
+}
+
 .slot-rolo.is-travado .slot-digito {
   color: var(--slot-ouro);
+}
+
+.slot-rolo.is-travado .slot-digito-img {
+  filter: brightness(1.08) drop-shadow(0 0 6px rgba(245, 185, 66, 0.45));
 }
 
 /* Moldura do dígito central aceso */

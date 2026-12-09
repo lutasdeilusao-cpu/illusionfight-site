@@ -11,6 +11,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import './Slot.css'
 
+const DIGITO_MODS = import.meta.glob('../arte/digito-*.webp', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+})
+
+const DIGITO_URLS = Array.from({ length: 10 }, (_, d) => DIGITO_MODS[`../arte/digito-${d}.webp`] || null)
+
 const CICLOS = 7
 const TIRA_DIGITOS = Array.from({ length: CICLOS * 10 }, (_, i) => i % 10)
 
@@ -57,7 +65,13 @@ function Rolo({ digito, duracaoMs, extraLento, girando, imediato, travado, ciclo
           style={{ '--slot-pos': pos, '--slot-dur': `${duracaoMs}ms` }}
         >
           {TIRA_DIGITOS.map((d, i) => (
-            <span key={i} className="slot-digito">{d}</span>
+            <span key={i} className="slot-digito">
+              {DIGITO_URLS[d] ? (
+                <img className="slot-digito-img" src={DIGITO_URLS[d]} alt="" draggable={false} />
+              ) : (
+                d
+              )}
+            </span>
           ))}
         </div>
         <div className="slot-faixa-centro" />

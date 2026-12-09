@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import dados from './cartas.json'
 import * as R from './regras'
+import Carta from './Carta'
 import Slot from './Slot'
 import './Confronto.css'
 
@@ -168,9 +169,13 @@ export default function Confronto() {
             <p className="cf-instr">Escolha a carta para esses 3 desafios:</p>
             <div className="cf-mao">
               {p.jogadores[0].mao.map(c => (
-                <button key={c.id} className={`cf-carta${escolhida === c ? ' is-sel' : ''}`} onClick={() => setEscolhida(c)}>
-                  <b>{c.nome}</b>
-                  <span className="cf-mini">{dados.atributos.map(k => <i key={k}>{NOME_ATRIB[k].slice(0, 4)} {faixa(c.atributos[k])}</i>)}</span>
+                <button
+                  key={c.id}
+                  type="button"
+                  className={`cf-carta-btn${escolhida === c ? ' is-sel' : ''}`}
+                  onClick={() => setEscolhida(c)}
+                >
+                  <Carta carta={c} tamanho="mini" selecionada={escolhida === c} />
                 </button>
               ))}
             </div>
@@ -181,7 +186,9 @@ export default function Confronto() {
         {fase === 'round' && (
           <>
             <p className="cf-instr">Desafio {rodada + 1}: <b>{nomeDesafio(dAtual)}</b>. Escolha 1 atributo de <b>{cartaJ.nome}</b>:</p>
-            <Ficha carta={cartaJ} gastos={gJ} sel={sel} onToque={setSel} />
+            <div className="cf-carta-palco">
+              <Carta carta={cartaJ} tamanho="grande" gastos={gJ} sel={sel} onAtrib={setSel} />
+            </div>
             <div className="cf-acoes"><button className="cf-btn" disabled={!sel} onClick={jogar}>Jogar</button></div>
           </>
         )}
@@ -205,20 +212,6 @@ export default function Confronto() {
         {fase === 'fim_turno' && <div className="cf-acoes"><button className="cf-btn" onClick={proximoTurno}>Continuar</button></div>}
         {fase === 'fim' && <div className="cf-acoes"><button className="cf-btn" onClick={comecar}>Jogar de novo</button></div>}
       </div>
-    </div>
-  )
-}
-
-function Ficha({ carta, gastos, sel, onToque }) {
-  return (
-    <div className="cf-ficha">
-      {dados.atributos.map(k => (
-        <button key={k} disabled={gastos.includes(k)}
-          className={`cf-atrib${gastos.includes(k) ? ' is-gasto' : ''}${sel === k ? ' is-sel' : ''}`}
-          onClick={() => onToque(k)}>
-          <span>{NOME_ATRIB[k]}</span><b>{faixa(carta.atributos[k])}</b>
-        </button>
-      ))}
     </div>
   )
 }
