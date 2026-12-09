@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { useLanguage } from '../../../../context/LanguageContext'
 import Carta from './Carta'
 import './CartaZoom.css'
 
@@ -10,6 +11,7 @@ export default function CartaZoom({
   onEscolher,
   onFechar,
 }) {
+  const { tt } = useLanguage()
   const prevIdxRef = useRef(indice)
   const dirRef = useRef('')
   const toqueRef = useRef(null)
@@ -70,7 +72,7 @@ export default function CartaZoom({
         <button
           type="button"
           className="cz-fechar"
-          aria-label="Fechar"
+          aria-label={tt('cf.fechar')}
           onClick={onFechar}
         >
           ✕
@@ -87,7 +89,7 @@ export default function CartaZoom({
           <button
             type="button"
             className="cz-seta is-esq"
-            aria-label="Carta anterior"
+            aria-label={tt('cf.carta_anterior')}
             onClick={() => ir(-1)}
           >
             ‹
@@ -102,7 +104,7 @@ export default function CartaZoom({
           <button
             type="button"
             className="cz-seta is-dir"
-            aria-label="Próxima carta"
+            aria-label={tt('cf.proxima_carta')}
             onClick={() => ir(1)}
           >
             ›
@@ -116,7 +118,7 @@ export default function CartaZoom({
           className={`cf-btn cz-escolher${focoAtivo ? ' is-foco' : ''}`}
           onClick={() => onEscolher(carta)}
         >
-          Escolher esta carta
+          {tt('cf.escolher_esta_carta')}
         </button>
       </div>
     </div>

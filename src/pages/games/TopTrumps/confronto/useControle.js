@@ -6,10 +6,15 @@ import { useEffect, useRef, useState } from 'react'
 const ZONA_MORTA = 0.45
 
 // Mapeamento standard da Gamepad API:
-// 0 = A/✕ (confirmar), 1 = B/○ (voltar), 12–15 = D-pad.
+// 0 = A/✕ (confirmar), 1 = B/○ (voltar), 2 = X, 3 = Y (inspecionar),
+// 4 = LB (anterior), 5 = RB (proximo), 12–15 = D-pad.
 const BOTAO_ACAO = {
   0: 'confirmar',
   1: 'voltar',
+  2: 'inspecionar',
+  3: 'inspecionar',
+  4: 'anterior',
+  5: 'proximo',
   12: 'cima',
   13: 'baixo',
   14: 'esquerda',
@@ -24,6 +29,12 @@ const TECLA_ACAO = {
   Enter: 'confirmar',
   ' ': 'confirmar',
   Escape: 'voltar',
+  i: 'inspecionar',
+  I: 'inspecionar',
+  q: 'anterior',
+  Q: 'anterior',
+  e: 'proximo',
+  E: 'proximo',
 }
 
 function modoInicial() {

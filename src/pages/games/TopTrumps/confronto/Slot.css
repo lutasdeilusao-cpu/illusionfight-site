@@ -289,3 +289,24 @@
   100% { transform: translate(-50%, -50%) scale(1.15) rotate(25deg); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .slot-maquina.is-vencedor::before { animation: none; } }
+
+.slot-explicacao {
+  margin: 0;
+  padding: 8px 12px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--if-ink);
+  background: rgba(7, 8, 12, 0.86);
+  border: 1px solid var(--slot-ouro);
+  border-radius: 6px;
+  animation: slot-exp-in 0.24s ease-out;
+}
+@keyframes slot-exp-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slot-explicacao { animation: none; }
+}

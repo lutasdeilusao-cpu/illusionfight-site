@@ -9,6 +9,7 @@
  * - Plaquinha de faixa (.slot-placa): etiqueta metálica acima do gabinete — 384×96 px (PNG/WebP transparente)
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useLanguage } from '../../../../context/LanguageContext'
 import './Slot.css'
 
 const DIGITO_MODS = import.meta.glob('../arte/digito-*.webp', {
@@ -95,6 +96,9 @@ function Maquina({
   durUni,
   extraUni,
   estadoResultado,
+  labelResultado,
+  labelGirando,
+  labelFaixa,
 }) {
   const dez = Math.floor(valor / 10)
   const uni = valor % 10
@@ -105,7 +109,7 @@ function Maquina({
   ].filter(Boolean).join(' ')
 
   return (
-    <section className={classes} aria-label={`${titulo}: ${nomeAtrib}, faixa ${formatarFaixa(faixa)}`}>
+    <section className={classes} aria-label={`${titulo}: ${nomeAtrib}, ${labelFaixa} ${formatarFaixa(faixa)}`}>
       <div className="slot-gabinete">
         <div className="slot-lampadas" aria-hidden="true">
           {LAMPADAS.map(i => (
@@ -113,7 +117,7 @@ function Maquina({
           ))}
         </div>
 
-        <div className="slot-rolos" aria-label={travadoDez && travadoUni ? `Resultado ${valor}` : 'Girando'}>
+        <div className="slot-rolos" aria-label={travadoDez && travadoUni ? `${labelResultado} ${valor}` : labelGirando}>
           <Rolo
             digito={dez}
             duracaoMs={durDez}
@@ -144,7 +148,8 @@ function Maquina({
   )
 }
 
-export default function Slot({ item, nomes, onFim }) {
+export default function Slot({ item, nomes, explicacao = '', onFim }) {
+  const { tt } = useLanguage()
   const reduzido = useMemo(() => prefereMovimentoReduzido(), [])
   const [girando, setGirando] = useState(reduzido)
   const [imediato, setImediato] = useState(reduzido)
@@ -248,7 +253,7 @@ export default function Slot({ item, nomes, onFim }) {
       >
         <Maquina
           lado="jogador"
-          titulo="Você"
+          titulo={tt('cf.voce')}
           nomeAtrib={nomes[item.kJ[0]]}
           faixa={item.fJ}
           valor={vJ}
@@ -260,13 +265,16 @@ export default function Slot({ item, nomes, onFim }) {
           durUni={TEMPOS_MS.jUni}
           extraUni
           estadoResultado={estadoJ}
+          labelResultado={tt('cf.resultado')}
+          labelGirando={tt('cf.girando')}
+          labelFaixa={tt('cf.faixa')}
         />
 
         <span className="slot-vs" aria-hidden="true">×</span>
 
         <Maquina
           lado="ia"
-          titulo="IA"
+          titulo={tt('cf.ia')}
           nomeAtrib={nomes[item.kIA[0]]}
           faixa={item.fIA}
           valor={vIA}
@@ -278,17 +286,26 @@ export default function Slot({ item, nomes, onFim }) {
           durUni={TEMPOS_MS.iaUni}
           extraUni={false}
           estadoResultado={estadoIA}
+          labelResultado={tt('cf.resultado')}
+          labelGirando={tt('cf.girando')}
+          labelFaixa={tt('cf.faixa')}
         />
       </div>
+
+      {acabou && explicacao && (
+        <p className="slot-explicacao" role="status" aria-live="polite">
+          {explicacao}
+        </p>
+      )}
 
       <div className="cf-acoes">
         {acabou ? (
           <button ref={btnFimRef} className="cf-btn" onClick={onFim}>
-            Ver resultado
+            {tt('cf.ver_resultado')}
           </button>
         ) : (
           <button className="cf-btn cf-btn-sec" onClick={pular}>
-            Pular
+            {tt('cf.pular')}
           </button>
         )}
       </div>
