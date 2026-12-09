@@ -2119,5 +2119,20 @@
   "carrossel": {
     "anterior": "Previous",
     "proximo": "Next"
+  },
+  "ldiController": {
+    "botao": "📱 Use phone as controller",
+    "conectado_botao": "📱 Phone connected",
+    "titulo": "Use your phone as a controller",
+    "qr_alt": "Controller QR code",
+    "aponte": "Point your phone camera at the QR code.",
+    "ou_abra": "Or open",
+    "conectado": "✅ Connected ({via})",
+    "direto": "direct",
+    "pela_sala": "via room",
+    "sem_conexao": "⚠️ No connection to the room…",
+    "esperando": "⏳ Waiting for the phone…",
+    "fechar": "Close",
+    "desligar": "Turn off controller"
   }
 }

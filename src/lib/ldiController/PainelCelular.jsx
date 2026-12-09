@@ -4,6 +4,7 @@
 import { useEffect, useState } from 'react'
 import QRCode from 'qrcode'
 import { abrirSalaController, fecharSalaController, useController } from './host'
+import { useLanguage } from '../../context/LanguageContext'
 import './PainelCelular.css'
 
 // TV (LG webOS, Samsung Tizen, Android/Google TV) conta como tela grande:
@@ -14,6 +15,7 @@ export const noComputador = () => typeof window !== 'undefined' && (naTV() || Bo
 
 export default function PainelCelular({ onFechar }) {
   const c = useController()
+  const { t } = useLanguage()
   const [qr, setQr] = useState(null)
   useEffect(() => { abrirSalaController() }, [])
   const link = c.codigo ? `${location.origin}/c/${c.codigo}` : null
@@ -25,18 +27,18 @@ export default function PainelCelular({ onFechar }) {
     window.addEventListener('keydown', esc, true)
     return () => window.removeEventListener('keydown', esc, true)
   }, [onFechar])
-  const via = c.estado === 'p2p' ? 'direto' : 'pela sala'
+  const via = t(c.estado === 'p2p' ? 'ldiController.direto' : 'ldiController.pela_sala') + (c.latencia != null ? ` · ${c.latencia} ms` : '')
   return (
     <div className="ldicp-fundo" onClick={onFechar}>
       <div className="ldicp" role="dialog" aria-modal="true" onClick={e => e.stopPropagation()}>
-        <h2>Use o celular como controle</h2>
-        {qr ? <img src={qr} alt="QR Code do controle" width="280" height="280" /> : <div className="ldicp-qr-vazio" />}
-        <p>Aponte a câmera do celular pro QR Code.</p>
-        <p className="ldicp-link">Ou abra <b>{link?.replace(/^https?:\/\//, '')}</b></p>
-        <p className="ldicp-estado">{c.ligado ? `✅ Conectado (${via}${c.latencia != null ? ` · ${c.latencia} ms` : ''})` : c.estado === 'caiu' ? '⚠️ Sem conexão com a sala…' : '⏳ Esperando o celular…'}</p>
+        <h2>{t('ldiController.titulo')}</h2>
+        {qr ? <img src={qr} alt={t('ldiController.qr_alt')} width="280" height="280" /> : <div className="ldicp-qr-vazio" />}
+        <p>{t('ldiController.aponte')}</p>
+        <p className="ldicp-link">{t('ldiController.ou_abra')} <b>{link?.replace(/^https?:\/\//, '')}</b></p>
+        <p className="ldicp-estado">{c.ligado ? t('ldiController.conectado', { via }) : t(c.estado === 'caiu' ? 'ldiController.sem_conexao' : 'ldiController.esperando')}</p>
         <div className="ldicp-acoes">
-          <button type="button" autoFocus onClick={onFechar}>Fechar</button>
-          {c.codigo && <button type="button" onClick={() => { fecharSalaController(); onFechar() }}>Desligar controle</button>}
+          <button type="button" autoFocus onClick={onFechar}>{t('ldiController.fechar')}</button>
+          {c.codigo && <button type="button" onClick={() => { fecharSalaController(); onFechar() }}>{t('ldiController.desligar')}</button>}
         </div>
       </div>
     </div>
