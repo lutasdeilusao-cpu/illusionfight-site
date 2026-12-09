@@ -444,8 +444,7 @@
           }
         },
         "testador": {
-          "titulo": "Probador de batallas",
-          "dica": "{n} rivales. Elige, escucha las voces y pelea: presentación, VS, rondas y K.O. completos.",
+          "titulo": "Escuchar las voces",
           "voz_rival": "Voz del rival",
           "voz_protagonista": "Voz del protagonista",
           "locutor": "Locutor",

@@ -41,6 +41,7 @@ import './pistas.css'
 import './visualPistas.css'
 import './redesignPistas.css'
 import { PlacaKo, QUEDA_MS, precarregarQueda, precarregarEntrada, ENTRADA_TOTAL, quemEntra, KO_SLUGS } from './KoQueda'
+import PainelVozes from './PainelVozes'
 import { adicionarChuva, multiplicadorExtra, pertoDeExtra } from './chuvaPoder'
 import { BOTOES_PISTAS, ROTULOS_PISTAS, useGamepadPistas } from './controlePistas'
 
@@ -840,7 +841,7 @@ export default function PistasLab({
           <div className="lp-selecao lp-etapa" data-velocidade={duelo.velocidade}>
             <Oponente id={duelo.inimigo} />
             <div>
-              <p className="lp-etapa__numero">{campanha ? texto('titulo') : t('games.ldi.pistas.duelo_etapa', { n: nivel + 1, total: DUELOS.length })}</p>
+              <p className="lp-etapa__numero">{campanha ? texto('titulo') : t('games.ldi.pistas.duelo_etapa', { n: nivel + 1, total: LISTA.length })}</p>
               <h2>{adversario}</h2>
               <p className="lp-nivel-atual">{duelo.pistas} {texto('pistas')} · {texto(duelo.velocidade)}</p>
             </div>
@@ -867,6 +868,7 @@ export default function PistasLab({
               </ol>
             </nav>
           )}
+          {(admin || LISTA === LISTA_ADMIN) && <PainelVozes inimigo={duelo.inimigo} />}
           <div className="lp-rodape">
             {campanha && <button type="button" className="lp-secundario" onClick={sair}>{t('games.ldi.batalha.sair')}</button>}
             {botaoSom}
