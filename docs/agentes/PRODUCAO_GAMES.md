@@ -14,16 +14,20 @@
 3. **Som**: abrir, confirmar, cancelar, receber mensagem, ganhar moeda, erro. Cada evento tem um sfx curto (pacote grátis com licença conferida ou ElevenLabs SFX).
 Se faltar uma das três, a peça está inacabada.
 
-## Referências de "sensação" que ele aprova
-- **Fala de personagem = mensagem de WhatsApp**: balão de arte com rabinho apontando pro falante, avatar/nome, entra com pop + "plim" de mensagem, empilha/some sozinho, opcional "digitando..." antes. Nunca uma faixa branca retangular no meio da tela (caso real: Tama, frase do Kroniki em retângulo branco, 09/12/2026).
-- Faixa/aviso/aba = arte tipo botão em 9-slice que estica conforme o texto, sem moldura gigante atrás.
-- Painel = moldura de arte do próprio jogo; texto nunca encostado na borda nem por cima de ornamento (margem interna real).
-- Modo "tela limpa": esconder HUD e deixar o personagem vivo (expressões trocando) + só o botão de voltar.
+## O que ele gosta (gosto geral, vale pra todo jogo)
+- **Tudo com arte**: nada de caixa/retângulo cru; até aviso, balão, faixa e moldura são peças desenhadas.
+- **Texto bem alinhado e leitura fácil**: sempre pensar no fundo atrás do texto (contraste, placa/arte de apoio, margem interna); texto nunca em cima de ornamento ou de cenário poluído.
+- **Nada serrilhado**: arte limpa, bordas suaves (sem recorte por cor, sem escala ruim, filtro/mipmap certo, resolução suficiente pro tamanho na tela).
+- **Arte sempre com fundo transparente** (alpha 0, conferida por script); só cenário/tela de referência tem fundo.
+- **Movimento**: personagem e UI vivos (idle, expressões, pop-up, transições).
+- **Som e ambiente**: SFX de cada ação + som ambiente do lugar.
+- **VFX**: efeitos visuais na tela (brilho, partículas, faíscas, corações, poeira) reforçando cada ação.
+- **Personalização**: variações de cor/estilo/tamanho, acessórios; gera tempo de jogo.
+- São detalhes pequenos, mas mudam a experiência inteira: tratar como requisito, não enfeite.
 
 ## Personagem e mundo vivos
 - Personagem nunca parado: idle, piscar, expressões de tempos em tempos, reação a cada ação.
 - Coisas bobas e engraçadas valem muito (pet que se esconde atrás do móvel, bunda aparecendo).
-- Personalização (móveis com variações de cor/estilo, acessórios no pet) = tempo de jogo; sempre pensar em variações.
 - Economia: toda atividade tem itens em vários níveis (barato/lento → caro/rápido) e o jogador precisa ter de onde tirar a moeda.
 
 ## Processo
@@ -37,7 +41,8 @@ Se faltar uma das três, a peça está inacabada.
 ## Checklist antes de "pronto"
 - [ ] Tem arte (nenhum retângulo/caixa crua)?
 - [ ] Entra/sai animado?
-- [ ] Tem som?
+- [ ] Tem som (SFX + ambiente) e VFX?
+- [ ] Arte transparente e sem serrilhado?
 - [ ] Texto com margem, legível sobre o fundo, em todos os idiomas (asiáticos revisados 2x)?
 - [ ] Controle/toque coerente com a plataforma (Switch: só botões, A confirma, B cancela)?
 - [ ] Print conferido e enviado?
