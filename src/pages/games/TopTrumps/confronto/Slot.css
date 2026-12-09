@@ -11,6 +11,7 @@
   gap: 10px;
   width: 100%;
   box-sizing: border-box;
+  margin-block: auto;
 }
 
 .slot-palco {
@@ -54,7 +55,7 @@
   box-sizing: border-box;
 }
 
-/* Plaquinha acima da máquina */
+/* Plaquinha abaixo da máquina */
 .slot-placa {
   display: flex;
   align-items: center;
@@ -93,53 +94,62 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Gabinete (placeholder pronto para receber arte) */
+/* Gabinete com arte real (768x512, 3:2) por cima dos rolos */
 .slot-gabinete {
-  display: grid;
-  gap: 8px;
-  padding: 8px 12px 12px;
-  background: linear-gradient(180deg, #1a1f2e 0%, #0f131d 100%);
-  border: 2px solid var(--if-hair-strong);
-  border-radius: 10px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 18px rgba(0, 0, 0, 0.45);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  isolation: isolate;
+  transition: filter 0.25s ease, opacity 0.25s ease;
 }
 
-/* Letreiro de lâmpadas */
+.slot-gabinete::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image: url('../arte/gabinete.webp');
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Lâmpadas CSS escondidas (a arte já contém as lâmpadas) */
 .slot-lampadas {
-  display: flex;
-  justify-content: space-between;
-  padding: 0 6px;
+  display: none;
 }
 
-.slot-lampada {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #2b3245;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-/* Rolos lado a lado */
+/* Rolos posicionados atrás da janela transparente do gabinete */
 .slot-rolos {
+  position: absolute;
+  left: 19%;
+  top: 30%;
+  width: 59%;
+  height: 36%;
+  z-index: 1;
   display: flex;
+  align-items: stretch;
   justify-content: center;
-  gap: 10px;
+  gap: 4%;
+  overflow: hidden;
+  background: var(--slot-fundo);
 }
 
 .slot-rolo {
   position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
 }
 
 .slot-janela {
   position: relative;
-  width: var(--slot-w);
-  height: calc(var(--slot-h) * 3);
+  width: 100%;
+  height: 100%;
   overflow: hidden;
-  border-radius: 6px;
+  container-type: size;
   background: var(--slot-fundo);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.85);
 }
 
 /* Tira vertical contínua — animada SÓ com transform: translateY */
@@ -147,7 +157,7 @@
   display: flex;
   flex-direction: column;
   will-change: transform;
-  transform: translateY(calc(var(--slot-pos, 0) * var(--slot-h) * -1));
+  transform: translateY(calc((var(--slot-pos, 0) + 1) * -100cqh));
 }
 
 .slot-rolo.is-girando .slot-tira {
@@ -163,10 +173,11 @@
 }
 
 .slot-digito {
-  height: var(--slot-h);
+  height: 100cqh;
+  flex: 0 0 100cqh;
   display: grid;
   place-items: center;
-  font-size: 28px;
+  font-size: 82cqh;
   font-weight: 900;
   font-variant-numeric: tabular-nums;
   color: var(--if-ink);
@@ -193,14 +204,11 @@
 /* Moldura do dígito central aceso */
 .slot-faixa-centro {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: var(--slot-h);
-  height: var(--slot-h);
+  inset: 0;
   pointer-events: none;
-  border-top: 1px solid rgba(245, 185, 66, 0.4);
-  border-bottom: 1px solid rgba(245, 185, 66, 0.4);
-  background: rgba(245, 185, 66, 0.06);
+  border-top: 1px solid rgba(245, 185, 66, 0.35);
+  border-bottom: 1px solid rgba(245, 185, 66, 0.35);
+  background: rgba(245, 185, 66, 0.05);
 }
 
 .slot-rolo.is-travado .slot-faixa-centro {
@@ -208,57 +216,38 @@
   background: rgba(245, 185, 66, 0.12);
 }
 
-/* Vidro / vinheta: vizinhos escurecidos, centro aceso */
+/* Vidro / vinheta */
 .slot-vidro {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    rgba(6, 8, 14, 0.88) 0%,
-    rgba(6, 8, 14, 0.72) 28%,
-    rgba(6, 8, 14, 0) 36%,
-    rgba(6, 8, 14, 0) 64%,
-    rgba(6, 8, 14, 0.72) 72%,
-    rgba(6, 8, 14, 0.88) 100%
+    rgba(6, 8, 14, 0.55) 0%,
+    rgba(6, 8, 14, 0) 22%,
+    rgba(6, 8, 14, 0) 78%,
+    rgba(6, 8, 14, 0.55) 100%
   );
 }
 
-/* Estados após tudo travar */
+/* Estados após tudo travar (via filter/drop-shadow em vez de border) */
 .slot-maquina.is-vencedor .slot-gabinete {
-  border-color: var(--slot-ouro);
-  box-shadow: 0 0 0 1px var(--slot-ouro), 0 0 22px rgba(245, 185, 66, 0.35);
-}
-
-.slot-maquina.is-vencedor .slot-lampada {
-  background: var(--slot-ouro);
-  box-shadow: 0 0 8px var(--slot-ouro);
-  animation: slot-pisca 0.55s ease-in-out infinite alternate;
-}
-
-.slot-maquina.is-vencedor .slot-lampada:nth-child(even) {
-  animation-delay: 0.27s;
+  filter: drop-shadow(0 0 14px rgba(245, 185, 66, 0.75)) drop-shadow(0 0 4px var(--slot-ouro));
 }
 
 .slot-maquina.is-empate .slot-gabinete {
-  border-color: var(--slot-ciano);
-  box-shadow: 0 0 14px rgba(56, 232, 255, 0.25);
+  filter: drop-shadow(0 0 12px rgba(56, 232, 255, 0.65));
 }
 
 .slot-maquina.is-perdedor .slot-gabinete {
-  opacity: 0.6;
-}
-
-@keyframes slot-pisca {
-  from { opacity: 0.45; }
-  to { opacity: 1; }
+  opacity: 0.55;
+  filter: grayscale(0.35);
 }
 
 /* Desktop >= 900px: jogador à esquerda, IA à direita */
 @media (min-width: 900px) {
-  .slot-wrap {
-    --slot-h: 52px;
-    --slot-w: 64px;
+  .slot-maquina {
+    max-width: 380px;
   }
 
   .slot-palco {
@@ -280,18 +269,10 @@
     order: 3;
     justify-self: start;
   }
-
-  .slot-digito {
-    font-size: 34px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .slot-tira {
     transition: none !important;
-  }
-
-  .slot-maquina.is-vencedor .slot-lampada {
-    animation: none;
   }
 }
