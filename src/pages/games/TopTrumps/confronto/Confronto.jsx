@@ -1,11 +1,12 @@
 // Protótipo do Super Trunfo com faixas + roleta, contra a IA. Rota só admin.
 // Regras em regras.js. Textos ainda só em PT (i18n entra com a arte).
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import dados from './cartas.json'
 import * as R from './regras'
 import Carta from './Carta'
 import Slot from './Slot'
+import versoUrl from '../arte/verso.webp'
 import './Confronto.css'
 
 const NOME_ATRIB = {
@@ -50,6 +51,84 @@ export default function Confronto() {
   const [girando, setGirando] = useState(null)
   const [ppt, setPpt] = useState([])
   const [fimTurno, setFimTurno] = useState(null)
+  const [estadoMao, setEstadoMao] = useState('monte')
+  const timersMao = useRef([])
+
+  function limparTimersMao() {
+    timersMao.current.forEach(clearTimeout)
+    timersMao.current = []
+  }
+
+  function prefereMovimentoReduzido() {
+    return typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  }
+
+  useEffect(() => () => limparTimersMao(), [])
+
+  const maoJogador = p?.jogadores?.[0]?.mao || []
+
+  useEffect(() => {
+    limparTimersMao()
+    if (fase !== 'escolha' || !maoJogador.length) return
+    if (prefereMovimentoReduzido()) {
+      setEstadoMao('pronto')
+      return
+    }
+    setEstadoMao('monte')
+    let raf2 = 0
+    const raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => {
+        setEstadoMao('distribuindo')
+        const t = setTimeout(() => setEstadoMao('pronto'), maoJogador.length * 80 + 440)
+        timersMao.current.push(t)
+      })
+    })
+    return () => {
+      cancelAnimationFrame(raf1)
+      cancelAnimationFrame(raf2)
+      limparTimersMao()
+    }
+  }, [fase, p?.turno])
+
+  function finalizarConfirmacao(carta) {
+    setCartaJ(carta)
+    setCartaIA(R.iaEscolherCarta(p.jogadores[1].mao, desafios))
+    setFase('round')
+  }
+
+  function confirmarCarta() {
+    if (!escolhida || estadoMao === 'voando') return
+    if (prefereMovimentoReduzido()) {
+      finalizarConfirmacao(escolhida)
+      return
+    }
+    limparTimersMao()
+    setEstadoMao('voando')
+    const carta = escolhida
+    const t = setTimeout(() => finalizarConfirmacao(carta), 380)
+    timersMao.current.push(t)
+  }
+
+  useEffect(() => {
+    if (fase !== 'escolha' || estadoMao === 'voando' || !maoJogador.length) return
+    function onKeyDown(e) {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault()
+        const idxAtual = maoJogador.indexOf(escolhida)
+        const delta = e.key === 'ArrowRight' ? 1 : -1
+        const prox = idxAtual === -1
+          ? (delta === 1 ? 0 : maoJogador.length - 1)
+          : (idxAtual + delta + maoJogador.length) % maoJogador.length
+        setEscolhida(maoJogador[prox])
+      } else if (e.key === 'Enter' && escolhida) {
+        if (e.target instanceof HTMLElement && e.target.closest('.cf-sair')) return
+        e.preventDefault()
+        confirmarCarta()
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [fase, estadoMao, maoJogador, escolhida])
 
   function comecar() {
     setP(R.novaPartida(dados.cartas))
@@ -60,11 +139,6 @@ export default function Confronto() {
     setEscolhida(null); setCartaJ(null); setCartaIA(null)
     setRodada(0); setGJ([]); setGIA([]); setSel(null); setHist([]); setPpt([]); setFimTurno(null)
     setFase('escolha')
-  }
-  function confirmarCarta() {
-    setCartaJ(escolhida)
-    setCartaIA(R.iaEscolherCarta(p.jogadores[1].mao, desafios))
-    setFase('round')
   }
   function jogar() {
     const d = desafios[rodada]
@@ -167,19 +241,47 @@ export default function Confronto() {
         {fase === 'escolha' && (
           <>
             <p className="cf-instr">Escolha a carta para esses 3 desafios:</p>
-            <div className="cf-mao">
-              {p.jogadores[0].mao.map(c => (
-                <button
-                  key={c.id}
-                  type="button"
-                  className={`cf-carta-btn${escolhida === c ? ' is-sel' : ''}`}
-                  onClick={() => setEscolhida(c)}
-                >
-                  <Carta carta={c} tamanho="mini" selecionada={escolhida === c} />
-                </button>
-              ))}
+            <div className={`cf-leque is-${estadoMao}`} role="listbox" aria-label="Sua mão de cartas">
+              <div className="cf-monte" aria-hidden="true">
+                <img src={versoUrl} alt="" draggable={false} />
+              </div>
+              {maoJogador.map((c, i) => {
+                const off = i - (maoJogador.length - 1) / 2
+                const ang = off * 7
+                const arc = off * off * 7
+                const selAtual = escolhida === c
+                return (
+                  <button
+                    key={c.id}
+                    type="button"
+                    role="option"
+                    aria-selected={selAtual}
+                    className={`cf-leque-carta${selAtual ? ' is-sel' : ''}`}
+                    style={{ '--i': i, '--off': off, '--ang': `${ang}deg`, '--arc': `${arc}px` }}
+                    disabled={estadoMao === 'voando'}
+                    onClick={() => setEscolhida(c)}
+                  >
+                    <span className="cf-leque-flip">
+                      <span className="cf-leque-face is-frente">
+                        <Carta carta={c} tamanho="mini" selecionada={selAtual} />
+                      </span>
+                      <span className="cf-leque-face is-verso" aria-hidden="true">
+                        <img src={versoUrl} alt="" draggable={false} />
+                      </span>
+                    </span>
+                  </button>
+                )
+              })}
             </div>
-            <div className="cf-acoes"><button className="cf-btn" disabled={!escolhida} onClick={confirmarCarta}>Confirmar carta</button></div>
+            <div className="cf-acoes">
+              <button
+                className="cf-btn"
+                disabled={!escolhida || estadoMao === 'voando'}
+                onClick={confirmarCarta}
+              >
+                Confirmar carta
+              </button>
+            </div>
           </>
         )}
 
