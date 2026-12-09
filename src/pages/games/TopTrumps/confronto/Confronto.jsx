@@ -203,8 +203,8 @@ export default function Confronto() {
           <>
             <p className="cf-instr"><b>Turno empatado!</b> Pedra, papel e tesoura até alguém ganhar.</p>
             {ppt.map((x, i) => <p key={i} className="cf-instr">Você {PPT_ICONE[x.m]} × {PPT_ICONE[x.mIA]} IA → {quem(x.r)}</p>)}
-            <div className="cf-acoes">
-              {R.PPT.map(m => <button key={m} className="cf-btn" onClick={() => jogarPPT(m)}>{PPT_ICONE[m]}</button>)}
+            <div className="cf-acoes cf-ppts">
+              {R.PPT.map(m => <button key={m} className={`cf-ppt is-${m}`} aria-label={PPT_ICONE[m]} onClick={() => jogarPPT(m)}><span>{PPT_ICONE[m]}</span></button>)}
             </div>
           </>
         )}
