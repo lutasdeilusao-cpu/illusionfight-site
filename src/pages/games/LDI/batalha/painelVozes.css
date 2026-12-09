@@ -1,0 +1,8 @@
+/* Painel de vozes do admin, dentro do menu do duelo (lp-menu) */
+.pv-painel { width: 100%; padding: 8px 10px; border: 1px solid #3fd6ff44; border-radius: 8px; background: #070d1ae6; color: #eafcff; }
+.pv-painel summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; font: 800 .8rem/1 var(--lp-letra, inherit); letter-spacing: .06em; text-transform: uppercase; color: #ffd06e; }
+.pv-painel[open] { display: grid; gap: 10px; }
+.pv-grupo h3 { margin: 0 0 6px; font: 800 .72rem/1 var(--lp-letra, inherit); letter-spacing: .06em; text-transform: uppercase; color: #9fe9ff; }
+.pv-grupo div { display: flex; flex-wrap: wrap; gap: 6px; }
+.pv-grupo button { min-height: 40px; padding: 6px 12px; border: 1px solid #ff5fa244; border-radius: 6px; background: #1a0f22; color: #ffd9ec; font: 700 .78rem/1 var(--lp-letra, inherit); cursor: pointer; }
+.pv-vazio { margin: 0; font-size: .78rem; color: #9fa9c0; }

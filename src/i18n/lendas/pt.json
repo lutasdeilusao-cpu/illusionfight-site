@@ -444,8 +444,7 @@
           }
         },
         "testador": {
-          "titulo": "Testador de batalhas",
-          "dica": "{n} rivais. Escolha, ouça as vozes e lute: a luta tem apresentação, VS, rounds e K.O. completos.",
+          "titulo": "Ouvir as vozes",
           "voz_rival": "Voz do rival",
           "voz_protagonista": "Voz do protagonista",
           "locutor": "Locutor",

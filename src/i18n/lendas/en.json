@@ -444,8 +444,7 @@
           }
         },
         "testador": {
-          "titulo": "Battle tester",
-          "dica": "{n} rivals. Pick one, listen to the voices and fight: intro, VS, rounds and K.O. included.",
+          "titulo": "Listen to the voices",
           "voz_rival": "Rival voice",
           "voz_protagonista": "Protagonist voice",
           "locutor": "Announcer",
