@@ -240,7 +240,6 @@
 }
 
 .slot-maquina.is-perdedor .slot-gabinete {
-  opacity: 0.55;
   filter: grayscale(0.35);
 }
 
