@@ -41,3 +41,15 @@
 .cf-obj { background: rgba(7, 8, 12, .72); }
 .cf-obj.is-atual { border: 0; background: url('../arte/placa.webp') center / 100% 100% no-repeat; padding: 7% 11%; min-height: 64px; display: flex; flex-direction: column; justify-content: center; text-align: center; }
 .cf-topo { background: rgba(7, 8, 12, .8); padding: 6px 8px; text-shadow: 0 1px 2px #000; }
+.cf-btn { background: url('../arte/botao-normal.webp') center / 100% 100% no-repeat; color: var(--if-amber); border: 0; min-height: 56px; text-shadow: 0 1px 2px #000; letter-spacing: .03em; text-transform: uppercase; }
+.cf-btn:hover:not(:disabled), .cf-btn:focus-visible { background-image: url('../arte/botao-foco.webp'); outline: none; color: #fff; }
+.cf-btn:active:not(:disabled) { background-image: url('../arte/botao-press.webp'); transform: translateY(1px); }
+.cf-btn:disabled { filter: grayscale(.7) brightness(.6); }
+.cf-ppts { justify-content: center; gap: 14px; }
+.cf-ppt { width: min(28vw, 120px); aspect-ratio: 1; border: 0; padding: 0; border-radius: 50%; background: center / contain no-repeat; cursor: pointer; transition: transform .15s, filter .15s; }
+.cf-ppt span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.cf-ppt.is-pedra { background-image: url('../arte/ppt-pedra.webp'); }
+.cf-ppt.is-papel { background-image: url('../arte/ppt-papel.webp'); }
+.cf-ppt.is-tesoura { background-image: url('../arte/ppt-tesoura.webp'); }
+.cf-ppt:hover, .cf-ppt:focus-visible { transform: scale(1.08); filter: drop-shadow(0 0 10px var(--if-cyan)); outline: none; }
+.cf-ppt:active { transform: scale(.95); }

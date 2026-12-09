@@ -240,7 +240,7 @@
 }
 
 .slot-maquina.is-perdedor .slot-gabinete {
-  filter: grayscale(0.35);
+  filter: grayscale(0.35) brightness(0.55);
 }
 
 /* Desktop >= 900px: jogador à esquerda, IA à direita */
