@@ -6,13 +6,13 @@
 ## Onde fica
 - Rota: `/games/tamagoshi` (`Tamagoshi.jsx`). Só admin (fora do catálogo da T1); entra no 2º quadrimestre (15/03/2027), junto com Jack e LDI Arena.
 - Código: `src/pages/games/Tamagoshi/` (`screens/` incl. `Titulo2`, `Selecao2`, `Partida`, `Santuario2`, `Alimentar`, `Banhar`, `Brincadeira`, `Passear`, `Gacha`, `Loja`, `Luto`; `components/` incl. `AtividadeInterativa`, `MercadoModal`, `MinigamesModal`, `OpcoesModal`, `QaHudModal`, `TamaSprite6x`, `useTamaInput`; `data/` criaturas, evoluções, `tama2Catalog`, `tama2Economy`, falas pt/en/es; `store/useTama2Store.js`; `arte/` cenários e minis; `engine/tamaNotifications.js`).
-- Versão: `TAMA_VERSION` em [`src/config/version.js`](../../src/config/version.js) (4.6.0 em 09/12/2026).
+- Versão: `TAMA_VERSION` em [`src/config/version.js`](../../src/config/version.js) (4.6.1 em 09/12/2026).
 - Arte-fonte dos 10 pets (Alion, Draken, Indye, Kaiser, Kronik, Kroum, Lenna, Ninka, PopyStar, Yawaru): `../../../JOGOS/Tamagochi/`.
 
 ## Estado atual (v4.6 = "Tama 2.0 + Casa + Áudio")
 - 10 pets; casa com 5 cômodos (sala, cozinha, banheiro, quarto, quintal) + passeios (10–30 min, espontâneo ou pelo botão Passear, às vezes com presente); 3 períodos (Dia/Tarde/Noite); até 3 pets simultâneos; tela inicial (Continuar/Novo Jogo/Opções/Créditos/Sair); molduras de HUD (`hud-barra-topo`, `hud-painel-lateral`, `hud-barra-status`); Mercado, 5 minigames, bonificações e notificações; PT/EN/ES dedicado.
 - Áudio completo no R2 (`site/audio/tama/`, enviado por `scripts/site-r2.py`): música calma de menu separada da gameplay, SFX de UI/Jogo com variação de pitch, vozes dos pets (`Pets/<slug>/<emocao>_N.ogg`, fallback `_generico`), som ambiente por período (interno vs quintal). Opção única Ambiente (padrão) vs Rádio Nina (começa desligada) + liga/desliga SFX. Licenças na tela de Créditos (`CreditosModal`).
-- Sprites sheets animados 4x4 RGBA: `-anim` (Idle, Comendo, Brincando, Banho) + `-anim2` (Sono, Fome/Triste, Andando, Carinho — Alion e Kroniki ativos; demais com fallback automático). Cenários específicos de cômodo (`comodo-<comodo>-<periodo>.webp`) carregam por glob com fallback no cenário base.
+- Sprites sheets animados 4x4 RGBA: `-anim` (Idle, Comendo, Brincando, Banho) + `-anim2` (Sono, Fome/Triste, Andando, Carinho — todos os 10 pets ativos). Cenários específicos de cômodo (`comodo-{banheiro,cozinha,quarto,quintal}-{dia,tarde,noite}.webp`, 12 cenários) carregam por glob com fallback no cenário base da sala.
 - Save web versionado (`version: 4`, `migrarSaveTama`) com proteção de timers contra relógio voltando.
 - Opções em gameplay por seções (Áudio / Jogo / Ações) com "Voltar ao menu principal" com confirmação; botão voltar não leva direto ao título; dicas de troca de pet só com 2+ pets.
 - Atividades interativas reais: arrastar comida até a boca, esfregar esponja no banho, rebater bolinha 5x (mouse/touch/teclado/gamepad).
