@@ -24,13 +24,14 @@ _wr2 = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_wr2)
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(RAIZ, 'dist')
-TIPOS = {'.png': 'image/png', '.zip': 'application/zip', '.mp3': 'audio/mpeg', '.webp': 'image/webp'}
+TIPOS = {'.png': 'image/png', '.zip': 'application/zip', '.mp3': 'audio/mpeg', '.webp': 'image/webp', '.ogg': 'audio/ogg'}
 
 # (pasta local, prefixo no R2, apagar do dist depois?)
 ORIGENS = [
     (os.path.join(DIST, 'presskit'), 'site/presskit', True),
     (os.path.join(DIST, 'preview-privado', 'paginas'), 'site/preview-privado/paginas', True),
     (os.path.join(RAIZ, 'src', 'pages', 'games', 'LDI', 'batalha', 'musica'), 'site/musica/ldi', False),
+    (os.path.join(RAIZ, 'src', 'pages', 'games', 'Tamagoshi', 'audio'), 'site/audio/tama', False),
 ]
 
 

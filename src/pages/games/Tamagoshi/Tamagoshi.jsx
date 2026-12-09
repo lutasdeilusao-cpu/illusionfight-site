@@ -2,15 +2,17 @@ import { useEffect } from 'react'
 import { TAMA_VERSION } from '../../../config/version'
 import { useReader } from '../../../context/ReaderContext'
 import { useLanguage } from '../../../context/LanguageContext'
+import { useRadio } from '../../../components/RadioNina/RadioNinaContext'
 import { platform } from '../../../platform'
 import { useTama2Store } from './store/useTama2Store'
-import { setTamaSfxEnabled } from './sfx'
+import { pararTudoTamaAudio, setTamaAudioConfig, setTamaAudioContexto } from './engine/tamaAudio'
 import { sincronizarNotificacoesTama } from './engine/tamaNotifications'
 import { iniciarTamaAnalytics, trackTama } from './engine/tamaAnalytics'
 import Titulo2 from './screens/Titulo2'
 import Selecao2 from './screens/Selecao2'
 import Santuario2 from './screens/Santuario2'
 import OpcoesModal from './components/OpcoesModal'
+import CreditosModal from './components/CreditosModal'
 import './Tama2.css'
 import './Tama2Extras.css'
 
@@ -19,16 +21,22 @@ console.log(`[TAMA 2.0] versão carregada: ${TAMA_VERSION}`)
 export default function Tamagoshi() {
   const { setReaderMode } = useReader()
   const { t, locale } = useLanguage()
+  const radio = useRadio()
   const {
     screen,
     pets,
     soundEnabled,
+    volumeMusica,
+    volumeEfeitos,
+    somFundo,
     notificationsEnabled,
     qaOpen,
+    creditosOpen,
     streakFreezeNotice,
     dismissStreakFreezeNotice,
     setScreen,
     setQaOpen,
+    setCreditosOpen,
     verificarNovoDia,
     focarPetPorUid,
   } = useTama2Store()
@@ -36,7 +44,10 @@ export default function Tamagoshi() {
   useEffect(() => {
     setReaderMode(true)
     verificarNovoDia()
-    return () => setReaderMode(false)
+    return () => {
+      setReaderMode(false)
+      pararTudoTamaAudio()
+    }
   }, [setReaderMode, verificarNovoDia])
 
   // Estatísticas de uso (só no app nativo): sessão, telas e subida de nível.
@@ -58,9 +69,22 @@ export default function Tamagoshi() {
     }
   }, [])
 
+  // Sincroniza configurações de áudio (SFX, volumes, som de fundo Ambiente vs Rádio Nina)
   useEffect(() => {
-    setTamaSfxEnabled(soundEnabled)
-  }, [soundEnabled])
+    setTamaAudioConfig({
+      soundEnabled,
+      volumeMusica,
+      volumeEfeitos,
+      somFundo,
+      radioTocando: radio.tocando,
+    })
+  }, [soundEnabled, volumeMusica, volumeEfeitos, somFundo, radio.tocando])
+
+  // Sincroniza contexto de música calma de menu (título/seleção) vs gameplay (santuário)
+  useEffect(() => {
+    const emGameplay = screen === 'santuario' && pets.length > 0
+    setTamaAudioContexto(emGameplay ? 'gameplay' : 'menu')
+  }, [screen, pets.length])
 
   useEffect(() => {
     if (screen === 'santuario' && pets.length === 0) {
@@ -94,10 +118,14 @@ export default function Tamagoshi() {
     sincronizarNotificacoesTama(useTama2Store.getState(), t)
   }, [notificationsEnabled, pets.length, locale, t])
 
-  // Botao Voltar fisico/gesto do Android
+  // Botao Voltar fisico/gesto do Android — no Santuario nao leva direto ao titulo
   useEffect(() => {
     if (!platform.features.supportsHardwareBack) return
     return platform.navigation.onBackButton(() => {
+      if (creditosOpen) {
+        setCreditosOpen(false)
+        return true
+      }
       if (qaOpen) {
         setQaOpen(false)
         return true
@@ -108,7 +136,7 @@ export default function Tamagoshi() {
       }
       if (screen === 'santuario') {
         if (document.querySelector('.t2-tutorial[open]')) return false
-        setScreen('titulo')
+        setQaOpen(true)
         return true
       }
       if (platform.features.supportsAppExit) {
@@ -117,7 +145,7 @@ export default function Tamagoshi() {
       }
       return false
     })
-  }, [qaOpen, screen, pets.length, setQaOpen, setScreen])
+  }, [creditosOpen, qaOpen, screen, pets.length, setCreditosOpen, setQaOpen, setScreen])
 
   return (
     <div className={`t2-root ${platform.isNative ? 'is-native' : ''}`}>
@@ -133,6 +161,7 @@ export default function Tamagoshi() {
       {screen === 'selecao' && <Selecao2 />}
       {screen === 'santuario' && pets.length > 0 && <Santuario2 />}
       <OpcoesModal />
+      <CreditosModal open={creditosOpen} onClose={() => setCreditosOpen(false)} />
     </div>
   )
 }

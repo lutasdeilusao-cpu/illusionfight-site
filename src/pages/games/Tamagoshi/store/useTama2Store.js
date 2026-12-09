@@ -1,7 +1,23 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { definirTamaAnalyticsAtivo, trackTama } from '../engine/tamaAnalytics'
-import { resolverReacaoNatural, socialReward, streakStatus, tamaProgressActions, tamaProgressDefaults } from './tamaProgress'
+import {
+  MOEDAS_PASSEIO,
+  TAMA_COMODOS,
+  TAMA_SAVE_VERSION,
+  migrarSaveTama,
+  petEstaFora,
+  podePassear,
+  protegerTimersPet,
+  resolverReacaoNatural,
+  socialReward,
+  sortearDuracaoPasseioMs,
+  sortearPresentePasseio,
+  sortearProximoPasseio,
+  streakStatus,
+  tamaProgressActions,
+  tamaProgressDefaults,
+} from './tamaProgress'
 import {
   TAMA2_CRIATURAS,
   criarFalaBanter,
@@ -26,8 +42,9 @@ const clamp = (v, min = 0, max = 100) => Math.max(min, Math.min(max, v))
 
 function criarPet(criaturaId) {
   const c = getCriaturaById(criaturaId)
+  const now = Date.now()
   return {
-    uid: `pet_${criaturaId}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+    uid: `pet_${criaturaId}_${now}_${Math.random().toString(36).slice(2, 6)}`,
     criaturaId: c.id,
     apelido: c.nome,
     fome: 84,
@@ -39,9 +56,15 @@ function criarPet(criaturaId) {
     reacao: 'feliz',
     reacaoAte: 0,
     falaDesc: criarFalaDesc('conversa'),
-    falaAte: Date.now() + 6500,
+    falaAte: now + 6500,
     dormindo: false,
-    ultimoTick: Date.now(),
+    comodo: 'sala',
+    saiuEm: 0,
+    voltaEm: 0,
+    proximoPasseioEm: sortearProximoPasseio(now),
+    presentePasseio: '',
+    retornoPasseioPendente: false,
+    ultimoTick: now,
   }
 }
 
@@ -77,17 +100,30 @@ function evoluirVinculo(pet, ganhoXp, xpMult = 1) {
 
 function atualizarMissoes(missoes, moedas, tipo, moedasMult = 1) {
   let novasMoedas = moedas
+  let missaoConcluida = false
   const atualizadas = (missoes || criarMissoesDiarias()).map((m) => {
     if (m.id !== tipo || m.concluida) return m
     const prox = Math.min(m.meta, m.atual + 1)
     const concluiu = prox >= m.meta
-    if (concluiu) novasMoedas += Math.round(m.recompensa * moedasMult)
+    if (concluiu) {
+      novasMoedas += Math.round(m.recompensa * moedasMult)
+      missaoConcluida = true
+    }
     return { ...m, atual: prox, concluida: concluiu }
   })
-  return { missoes: atualizadas, moedas: novasMoedas }
+  return { missoes: atualizadas, moedas: novasMoedas, missaoConcluida }
 }
 
-export { calcularPeriodoDia, podeResgatarCheckin, resolverReacaoNatural } from './tamaProgress'
+export {
+  MOEDAS_PASSEIO,
+  TAMA_COMODOS,
+  calcularPeriodoDia,
+  petEstaFora,
+  podePassear,
+  podeResgatarCheckin,
+  querPassear,
+  resolverReacaoNatural,
+} from './tamaProgress'
 
 export const useTama2Store = create(
   persist(
@@ -98,12 +134,16 @@ export const useTama2Store = create(
       activeIndex: 0,
       screen: 'titulo', // 'titulo' | 'selecao' | 'santuario'
       soundEnabled: true,
+      volumeMusica: 10,
+      volumeEfeitos: 10,
+      somFundo: 'ambiente', // 'ambiente' | 'radio'
       notificationsEnabled: true,
       notificationsPrompted: false,
       estatisticasAtivas: true,
       timeScale: 1,
       forcedTimeOfDay: 'auto',
       qaOpen: false,
+      creditosOpen: false,
       moedas: 100,
       inventario: { fruta_doce: 1 },
       upgrades: [],
@@ -118,6 +158,10 @@ export const useTama2Store = create(
 
       setScreen: (screen) => set({ screen }),
       toggleSound: () => set((s) => ({ soundEnabled: !s.soundEnabled })),
+      setSoundEnabled: (v) => set({ soundEnabled: Boolean(v) }),
+      setVolumeMusica: (v) => set({ volumeMusica: clamp(Math.round(Number(v) || 0), 0, 10) }),
+      setVolumeEfeitos: (v) => set({ volumeEfeitos: clamp(Math.round(Number(v) || 0), 0, 10) }),
+      setSomFundo: (somFundo) => set({ somFundo: somFundo === 'radio' ? 'radio' : 'ambiente' }),
       setNotificationsEnabled: (v) => set({ notificationsEnabled: Boolean(v) }),
       setNotificationsPrompted: (v) => set({ notificationsPrompted: Boolean(v) }),
       setEstatisticasAtivas: (v) => {
@@ -126,9 +170,59 @@ export const useTama2Store = create(
       },
       setQaOpen: (qaOpen) => set({ qaOpen }),
       toggleQa: () => set((s) => ({ qaOpen: !s.qaOpen })),
+      setCreditosOpen: (creditosOpen) => set({ creditosOpen: Boolean(creditosOpen) }),
       setTimeScale: (timeScale) => set({ timeScale }),
       setForcedTimeOfDay: (forcedTimeOfDay) => set({ forcedTimeOfDay }),
+      mostrarToast: (key, params = {}) => set({ ultimoToast: { key, params, ts: Date.now() } }),
       limparToast: () => set({ ultimoToast: null }),
+
+      mudarComodo: (uid, comodo) => {
+        const s = get()
+        if (!TAMA_COMODOS.includes(comodo)) return false
+        const pet = s.pets.find((p) => p.uid === uid)
+        if (!pet || petEstaFora(pet)) return false
+        if (pet.dormindo && comodo !== 'quarto') return false
+        if (pet.comodo === comodo) return true
+        set({
+          pets: s.pets.map((p) => (p.uid === uid ? { ...p, comodo } : p)),
+        })
+        return true
+      },
+
+      iniciarPasseio: (uid) => {
+        const s = get()
+        const pet = s.pets.find((p) => p.uid === uid)
+        if (!podePassear(pet)) return false
+        const now = Date.now()
+        const voltaEm = now + sortearDuracaoPasseioMs()
+        const presentePasseio = sortearPresentePasseio()
+        const proximoPasseioEm = sortearProximoPasseio(voltaEm)
+        set({
+          pets: s.pets.map((p) =>
+            p.uid === uid
+              ? {
+                  ...p,
+                  saiuEm: now,
+                  voltaEm,
+                  proximoPasseioEm,
+                  presentePasseio,
+                  comodo: 'sala',
+                  falaAte: 0,
+                }
+              : p
+          ),
+        })
+        return true
+      },
+
+      confirmarRetornoPasseio: (uid) =>
+        set((s) => ({
+          pets: s.pets.map((p) =>
+            p.uid === uid
+              ? { ...p, retornoPasseioPendente: false, presentePasseio: '' }
+              : p
+          ),
+        })),
 
       verificarNovoDia: () =>
         set((s) => {
@@ -281,7 +375,7 @@ export const useTama2Store = create(
         const s = get()
         const pet = s.pets[s.activeIndex]
         const item = getItemMercado(itemId)
-        if (!pet || !item || item.permanente) return false
+        if (!pet || petEstaFora(pet) || !item || item.permanente) return false
         const qty = s.inventario?.[itemId] || 0
         if (qty <= 0) return false
 
@@ -345,7 +439,7 @@ export const useTama2Store = create(
         const s = get()
         const pet = s.pets[s.activeIndex]
         const mg = TAMA_MINIGAMES.find((g) => g.id === gameId)
-        if (!pet || !mg) return false
+        if (!pet || petEstaFora(pet) || !mg) return false
         if (pet.energia < mg.custoEnergia) return false
         const pets = s.pets.map((p, i) =>
           i === s.activeIndex
@@ -359,7 +453,7 @@ export const useTama2Store = create(
       registrarResultadoMinigame: ({ gameId, difficulty = 'easy', venceu, tempoMs = 0 }) => {
         const s = get()
         const pet = s.pets[s.activeIndex]
-        if (!pet) return null
+        if (!pet || petEstaFora(pet)) return null
         const now = Date.now()
         const { moedasMult, xpMult } = calcularMultiplicadores(s.upgrades)
         const cfg = MINIGAME_DIFICULDADES[difficulty] || MINIGAME_DIFICULDADES.easy
@@ -440,12 +534,12 @@ export const useTama2Store = create(
       executarAcao: (acao, opts = {}) => {
         const s = get()
         const pet = s.pets[s.activeIndex]
-        if (!pet) return { subiuNivel: false }
+        if (!pet || petEstaFora(pet)) return { ok: false, subiuNivel: false, fora: Boolean(pet && petEstaFora(pet)) }
         const now = Date.now()
         const reward = socialReward(s.socialHistory, acao, now)
         if (reward.remainingMs) {
           trackTama('care_action', { acao, pet: pet.criaturaId, bloqueada_cooldown: true })
-          return { subiuNivel: false, bloqueada: true }
+          return { ok: false, subiuNivel: false, bloqueada: true, esperaMs: reward.remainingMs }
         }
         trackTama('care_action', { acao, pet: pet.criaturaId, bloqueada_cooldown: false })
         const { moedasMult, xpMult } = calcularMultiplicadores(s.upgrades)
@@ -453,7 +547,7 @@ export const useTama2Store = create(
         // Se usou comida premium da mochila durante o Alimentar
         if (acao === 'alimentar' && opts.itemId && (s.inventario?.[opts.itemId] || 0) > 0) {
           get().usarItemMercado(opts.itemId)
-          return { subiuNivel: false, usouItem: true }
+          return { ok: true, subiuNivel: false, usouItem: true }
         }
 
         let updated = { ...pet, dormindo: false }
@@ -483,6 +577,7 @@ export const useTama2Store = create(
         } else if (acao === 'dormir') {
           const vaiDormir = !pet.dormindo
           updated.dormindo = vaiDormir
+          updated.comodo = vaiDormir ? 'quarto' : 'sala'
           updated.energia = vaiDormir ? clamp(pet.energia + 25) : pet.energia
           updated.reacao = vaiDormir ? 'sono' : 'feliz'
           updated.reacaoAte = vaiDormir ? now + 5000 : now + 2000
@@ -490,14 +585,14 @@ export const useTama2Store = create(
           xpGanho = 12
         } else if (acao === 'carinho') {
           updated.diversao = clamp(pet.diversao + 12)
-          updated.reacao = 'feliz'
+          updated.reacao = 'carinho'
           updated.reacaoAte = now + 2600
           updated.falaDesc = criarFalaDesc('carinho')
           tipoMissao = 'carinho'
           xpGanho = 25
         } else if (acao === 'cutucar') {
           updated.diversao = clamp(pet.diversao + 8)
-          updated.reacao = 'brincando'
+          updated.reacao = 'cutucar'
           updated.reacaoAte = now + 2400
           updated.falaDesc = criarFalaDesc('cutucar')
           tipoMissao = 'carinho'
@@ -517,7 +612,7 @@ export const useTama2Store = create(
 
         const pets = s.pets.map((p, i) => (i === s.activeIndex ? updated : p))
         const ganhoMoedas = Math.round(5 * moedasMult * reward.multiplier) + vinc.bonusNivelMoedas
-        const { missoes, moedas } = atualizarMissoes(s.missoes, s.moedas + ganhoMoedas, tipoMissao, moedasMult)
+        const { missoes, moedas, missaoConcluida } = atualizarMissoes(s.missoes, s.moedas + ganhoMoedas, tipoMissao, moedasMult)
 
         const toast = vinc.subiu
           ? {
@@ -532,7 +627,12 @@ export const useTama2Store = create(
           : s.ultimoToast
 
         set({ pets, missoes, moedas, ultimoToast: toast, socialHistory: reward.history ?? s.socialHistory })
-        return { subiuNivel: vinc.subiu }
+        return {
+          ok: true,
+          subiuNivel: vinc.subiu,
+          missaoConcluida,
+          dormindo: updated.dormindo,
+        }
       },
 
       dispararBanter: () =>
@@ -540,7 +640,7 @@ export const useTama2Store = create(
           const now = Date.now()
           if (s.pets.length < 2) {
             const pet = s.pets[s.activeIndex]
-            if (!pet) return s
+            if (!pet || petEstaFora(pet)) return s
             const pets = s.pets.map((p, i) =>
               i === s.activeIndex
                 ? { ...p, falaDesc: criarFalaSistema('adotarMaisUm'), falaAte: now + 5500 }
@@ -551,7 +651,9 @@ export const useTama2Store = create(
           const idxA = Math.floor(Math.random() * s.pets.length)
           let idxB = Math.floor(Math.random() * s.pets.length)
           if (idxB === idxA) idxB = (idxA + 1) % s.pets.length
+          const petA = s.pets[idxA]
           const petB = s.pets[idxB]
+          if (petEstaFora(petA) || petEstaFora(petB) || petA.comodo !== petB.comodo) return s
           const nomeB = petB.apelido || getCriaturaById(petB.criaturaId).nome
           const pets = s.pets.map((p, i) =>
             i === idxA
@@ -569,7 +671,34 @@ export const useTama2Store = create(
           const fatorResp = (1 + (s.pets.length - 1) * DECAY_RATES.fatorPetExtra) * decayMult
           const piso = DECAY_RATES.offlinePiso
 
-          const pets = s.pets.map((pet) => {
+          let moedasExtras = 0
+          let inventarioNovo = null
+
+          const pets = s.pets.map((rawPet) => {
+            // Protege timers contra relógio voltando antes de calcular deltas
+            let pet = protegerTimersPet(rawPet, now)
+
+            // Processa passeios (inclusive retorno offline)
+            if (petEstaFora(pet)) {
+              if (now >= pet.voltaEm) {
+                if (pet.presentePasseio === 'moedas') {
+                  moedasExtras += MOEDAS_PASSEIO
+                } else if (pet.presentePasseio) {
+                  if (!inventarioNovo) inventarioNovo = { ...(s.inventario || {}) }
+                  inventarioNovo[pet.presentePasseio] = (inventarioNovo[pet.presentePasseio] || 0) + 1
+                }
+                pet = {
+                  ...pet,
+                  saiuEm: 0,
+                  voltaEm: 0,
+                  comodo: 'sala',
+                  retornoPasseioPendente: true,
+                }
+              }
+            } else if (!pet.proximoPasseioEm) {
+              pet = { ...pet, proximoPasseioEm: sortearProximoPasseio(now) }
+            }
+
             if (paused) return { ...pet, ultimoTick: now }
             const dtSec = Math.min(DECAY_RATES.offlineCapSegundos, Math.max(0, (now - (pet.ultimoTick || now)) / 1000))
             if (dtSec < 0.5) return pet
@@ -582,13 +711,22 @@ export const useTama2Store = create(
               ? clamp(pet.energia + scaledMin * DECAY_RATES.energiaDormindoGanho, piso, 100)
               : clamp(pet.energia - scaledMin * DECAY_RATES.energia, piso, 100)
 
+            const acordouSozinho = pet.dormindo && energia >= 98
             const dormindo = pet.dormindo && energia < 98
-            const reacao = resolverReacaoNatural({ ...pet, fome, higiene, diversao, energia, dormindo }, now)
+            const comodo = acordouSozinho ? 'sala' : dormindo ? 'quarto' : pet.comodo
+            const reacaoBase = acordouSozinho ? 'feliz' : pet.reacao
+            const reacaoAteBase = acordouSozinho ? now + 2000 : pet.reacaoAte
+            const reacao = resolverReacaoNatural(
+              { ...pet, fome, higiene, diversao, energia, dormindo, reacao: reacaoBase, reacaoAte: reacaoAteBase },
+              now
+            )
 
             let falaDesc = pet.falaDesc
             let falaAte = pet.falaAte
             if (now > falaAte) {
-              if (fome < 25) {
+              if (petEstaFora(pet)) {
+                falaAte = 0
+              } else if (fome < 25) {
                 falaDesc = criarFalaDesc('fome')
                 falaAte = now + 6000
               } else if (Math.random() < 0.06) {
@@ -604,13 +742,19 @@ export const useTama2Store = create(
               diversao,
               energia,
               dormindo,
+              comodo,
               reacao,
+              reacaoAte: reacaoAteBase,
               falaDesc,
               falaAte,
               ultimoTick: now,
             }
           })
-          return { pets }
+
+          const nextState = { pets }
+          if (moedasExtras > 0) nextState.moedas = s.moedas + moedasExtras
+          if (inventarioNovo) nextState.inventario = inventarioNovo
+          return nextState
         }),
 
       // ── Ferramentas QA (visiveis apenas em DEV / VITE_ENABLE_QA) ──
@@ -671,8 +815,38 @@ export const useTama2Store = create(
     }),
     {
       name: 'ldi_tama_v2',
+      version: TAMA_SAVE_VERSION,
+      migrate: (persisted, fromVersion) => migrarSaveTama(persisted, fromVersion),
+      partialize: (state) => ({
+        pets: state.pets,
+        activeIndex: state.activeIndex,
+        screen: state.screen,
+        soundEnabled: state.soundEnabled,
+        volumeMusica: state.volumeMusica,
+        volumeEfeitos: state.volumeEfeitos,
+        somFundo: state.somFundo,
+        notificationsEnabled: state.notificationsEnabled,
+        notificationsPrompted: state.notificationsPrompted,
+        estatisticasAtivas: state.estatisticasAtivas,
+        forcedTimeOfDay: state.forcedTimeOfDay,
+        moedas: state.moedas,
+        inventario: state.inventario,
+        upgrades: state.upgrades,
+        missoes: state.missoes,
+        missoesData: state.missoesData,
+        bauDiarioResgatado: state.bauDiarioResgatado,
+        streakDias: state.streakDias,
+        ultimoCheckin: state.ultimoCheckin,
+        minigameRecordes: state.minigameRecordes,
+        minigamePrimeiraVitoriaData: state.minigamePrimeiraVitoriaData,
+        socialHistory: state.socialHistory,
+        tutorialsSeen: state.tutorialsSeen,
+        tutorialsSkipped: state.tutorialsSkipped,
+        streakFreeze: state.streakFreeze,
+      }),
       merge: (persisted, current) => {
-        const merged = { ...current, ...(persisted || {}) }
+        const sanitized = migrarSaveTama(persisted, TAMA_SAVE_VERSION)
+        const merged = { ...current, ...(sanitized || {}) }
         if (!Array.isArray(merged.missoes) || merged.missoes.length < 4) {
           merged.missoes = criarMissoesDiarias()
         }
@@ -683,6 +857,11 @@ export const useTama2Store = create(
         if (!merged.minigameRecordes || typeof merged.minigameRecordes !== 'object') {
           merged.minigameRecordes = {}
         }
+        if (merged.somFundo !== 'ambiente' && merged.somFundo !== 'radio') {
+          merged.somFundo = 'ambiente'
+        }
+        if (typeof merged.volumeMusica !== 'number') merged.volumeMusica = 10
+        if (typeof merged.volumeEfeitos !== 'number') merged.volumeEfeitos = 10
         return merged
       },
     }

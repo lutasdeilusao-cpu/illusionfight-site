@@ -1,6 +1,6 @@
 import { useLanguage } from '../../../../context/LanguageContext'
 import { platform } from '../../../../platform'
-import { TAMA2_CRIATURAS } from '../data/tama2Catalog'
+import { TAMA2_CRIATURAS, getCriaturaById } from '../data/tama2Catalog'
 import { useTama2Store } from '../store/useTama2Store'
 import { sfx } from '../sfx'
 import TamaSprite6x from '../components/TamaSprite6x'
@@ -15,7 +15,7 @@ const RESP_KEYS = [
 
 export default function Selecao2() {
   const { t } = useLanguage()
-  const { pets, adotarPet, removerPet, setScreen, sortearTresPets, toggleQa } = useTama2Store()
+  const { pets, adotarPet, removerPet, setScreen, sortearTresPets, toggleQa, qaOpen, creditosOpen } = useTama2Store()
 
   const handleToggleCriatura = (criaturaId) => {
     const jaTem = pets.find((p) => p.criaturaId === criaturaId)
@@ -24,7 +24,9 @@ export default function Selecao2() {
       platform.haptics.impact('light')
       removerPet(jaTem.uid)
     } else if (pets.length < 3) {
+      const c = getCriaturaById(criaturaId)
       sfx.sucesso()
+      sfx.vozPet(c.slug, 'feliz')
       platform.haptics.impact('medium')
       adotarPet(criaturaId)
     }
@@ -37,10 +39,11 @@ export default function Selecao2() {
       if (c) handleToggleCriatura(c.id)
     },
     onCancel: () => {
-      if (pets.length > 0) setScreen('santuario')
+      sfx.voltar()
+      setScreen(pets.length > 0 ? 'santuario' : 'titulo')
     },
     onToggleQa: toggleQa,
-    enabled: true,
+    enabled: !qaOpen && !creditosOpen,
   })
 
   const resp = RESP_KEYS[pets.length] || RESP_KEYS[3]
@@ -59,7 +62,7 @@ export default function Selecao2() {
           <button
             className="t2-btn-ghost"
             onClick={() => {
-              sfx.clique()
+              sfx.voltar()
               setScreen('titulo')
             }}
           >
@@ -68,9 +71,11 @@ export default function Selecao2() {
           <button
             className="t2-btn-ghost"
             onClick={() => {
-              sfx.sucesso()
+              sfx.itemNovo()
               platform.haptics.impact('medium')
               sortearTresPets()
+              const sorteados = useTama2Store.getState().pets
+              if (sorteados[0]) sfx.vozPet(getCriaturaById(sorteados[0].criaturaId).slug, 'chamando')
             }}
           >
             {t('tama.selecao.sortear3')}

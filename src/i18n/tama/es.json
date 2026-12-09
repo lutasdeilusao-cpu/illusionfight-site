@@ -34,6 +34,14 @@
       "checkin": {
         "title": "Registro diario",
         "body": "Reclama un premio al día. Una protección gratis por semana cubre un día perdido y salva tu racha."
+      },
+      "casa": {
+        "title": "La casa",
+        "body": "Toca las habitaciones arriba (o usa Z/X y LT/RT) para recorrer la casa con tu mascota. ¡Cada cuidado lleva a la habitación correcta!"
+      },
+      "passear": {
+        "title": "Hora de pasear",
+        "body": "Tu mascota puede salir por su cuenta o cuando eliges Pasear. Vuelve en 10 a 30 minutos, incluso con el juego cerrado, y a veces trae un regalo."
       }
     },
     "brand": {
@@ -52,7 +60,8 @@
       "sairPortal": "Salir a LDI Games",
       "menuAria": "Menú principal",
       "gamepadConectado": "Gamepad conectado",
-      "dicaControles": "🖱️ Ratón/Táctil • ⌨️ Flechas + Enter • 🎮 D-Pad + A"
+      "dicaControles": "🖱️ Ratón/Táctil • ⌨️ Flechas + Enter • 🎮 D-Pad + A",
+      "creditos": "Créditos"
     },
     "selecao": {
       "titulo": "Elige tus Mascotas",
@@ -87,7 +96,11 @@
       "trocarPara": "Cambiar a {nome}",
       "gamepadBadge": "🎮 Gamepad",
       "dicaTeclado": "⌨️ Flechas/WASD + Enter • 1-3 Cambiar Mascota • C Cariño • T Hablar",
-      "dicaGamepad": "🎮 D-Pad + A • LB/RB Cambiar Mascota • X Cariño • Y Hablar • Start Opciones"
+      "dicaGamepad": "🎮 D-Pad + A • LB/RB Cambiar Mascota • X Cariño • Y Hablar • Start Opciones",
+      "dicaTecladoBase": "⌨️ Flechas/WASD + Enter • Z/X Habitaciones • C Acariciar • T Hablar • H Opciones",
+      "dicaTecladoTrocar": "1-3 / Q-E Cambiar Mascota",
+      "dicaGamepadBase": "🎮 D-Pad + A • LT/RT Habitaciones • X Acariciar • Y Hablar • Start Opciones",
+      "dicaGamepadTrocar": "LB/RB Cambiar Mascota"
     },
     "cenarios": {
       "dia": "☀️ Mañana Soleada",
@@ -107,7 +120,8 @@
       "dormir": "Dormir",
       "acordar": "Despertar",
       "carinho": "Cariño",
-      "conversar": "Conversar"
+      "conversar": "Conversar",
+      "passear": "Pasear"
     },
     "dock": {
       "mercado": "Mercado",
@@ -301,7 +315,23 @@
       "drenarBarras": "⚠️ Drenar Barras",
       "encherTudo": "✨ Llenar Todo (100%)",
       "sortearPets": "🎲 Sortear 3 Mascotas",
-      "resetarMissoes": "🎯 Reiniciar Misiones"
+      "resetarMissoes": "🎯 Reiniciar Misiones",
+      "secaoAudio": "Audio",
+      "secaoJogo": "Juego",
+      "secaoAcoes": "Acciones",
+      "somFundoLabel": "Sonido de fondo",
+      "somFundoAmbiente": "🌿 Ambiente",
+      "somFundoRadio": "📻 Radio Nina",
+      "somFundoHint": "Elige entre el sonido ambiente del Santuario o Radio Nina (activar uno apaga el otro).",
+      "volumeMusicaLabel": "Volumen música / ambiente",
+      "efeitosLabel": "Efectos y voces (SFX)",
+      "efeitosLigados": "🔊 SFX Activados",
+      "efeitosDesligados": "🔇 SFX Desactivados",
+      "volumeEfeitosLabel": "Volumen de efectos",
+      "voltarMenu": "🏠 Volver al menú principal",
+      "confirmarVoltarMenu": "¿Volver al menú principal? Se guardará tu progreso.",
+      "confirmar": "Confirmar",
+      "creditos": "📜 Créditos y Licencias"
     },
     "notificacoesPrompt": {
       "titulo": "¿Quieres recibir avisos de tus mascotas?",
@@ -327,7 +357,10 @@
       "brincando": "Jugando",
       "banho": "Baño",
       "sono": "Sueño",
-      "fome": "Cariñoso"
+      "fome": "Cariñoso",
+      "andando": "Caminando",
+      "carinho": "Cariño",
+      "cutucar": "Cosquillas"
     },
     "raridades": {
       "comum": "Común",
@@ -488,6 +521,41 @@
           "Jeje, ¿quieres un autógrafo? ¡Primero dame más cariño!"
         ]
       }
+    },
+    "casa": {
+      "aria": "Habitaciones de la casa",
+      "sala": "Sala",
+      "cozinha": "Cocina",
+      "banheiro": "Baño",
+      "quarto": "Dormitorio",
+      "quintal": "Patio",
+      "passear": "Pasear",
+      "fora": "¡{nome} salió a pasear y vuelve pronto!",
+      "dormindo": "Despierta a {nome} para cambiar de habitación.",
+      "voltou": "¡{nome} volvió del paseo!",
+      "presenteMoedas": "¡{nome} volvió con +{moedas} 🪙!",
+      "presenteItem": "¡{nome} trajo {item} del paseo!",
+      "pularCaminhada": "Toca o pulsa Enter para saltar la caminata"
+    },
+    "creditos": {
+      "titulo": "📜 Créditos",
+      "subtitulo": "LDI Tama · Equipo, música y licencias de audio",
+      "audioTitulo": "Audio y Licencias",
+      "cc0": "CC0 1.0",
+      "licencaPropria": "Licencia del paquete",
+      "comercial": "Licencia comercial",
+      "linhas": [
+        "LDI Tama",
+        "",
+        "Creación y dirección",
+        "Isaias Leal",
+        "",
+        "Música",
+        "Isaias Leal Music · Radio Nina",
+        "",
+        "Un juego del universo Lutas de Ilusão",
+        "Illusion Fight"
+      ]
     }
   },
   "games": {

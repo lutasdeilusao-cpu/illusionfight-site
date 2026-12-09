@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { sfx } from '../sfx'
 
 /**
  * Hook universal de navegação para LDI Tama 2.0:
@@ -10,6 +11,8 @@ export function useTamaInput({
   onCancel,
   onPrevPet,
   onNextPet,
+  onPrevRoom,
+  onNextRoom,
   onSelectPetIndex,
   onPetAction,
   onTalkAction,
@@ -26,6 +29,8 @@ export function useTamaInput({
     onCancel,
     onPrevPet,
     onNextPet,
+    onPrevRoom,
+    onNextRoom,
     onSelectPetIndex,
     onPetAction,
     onTalkAction,
@@ -36,6 +41,8 @@ export function useTamaInput({
     onCancel,
     onPrevPet,
     onNextPet,
+    onPrevRoom,
+    onNextRoom,
     onSelectPetIndex,
     onPetAction,
     onTalkAction,
@@ -68,22 +75,27 @@ export function useTamaInput({
       if (key === 'arrowright' || key === 'd') {
         e.preventDefault()
         setInputMode('keyboard')
+        sfx.navegar()
         setFocusIndex((i) => (i + 1) % Math.max(1, itemCount))
       } else if (key === 'arrowleft' || key === 'a') {
         e.preventDefault()
         setInputMode('keyboard')
+        sfx.navegar()
         setFocusIndex((i) => (i - 1 + Math.max(1, itemCount)) % Math.max(1, itemCount))
       } else if (key === 'arrowdown' || key === 's') {
         e.preventDefault()
         setInputMode('keyboard')
+        sfx.navegar()
         setFocusIndex((i) => (i + 2) % Math.max(1, itemCount))
       } else if (key === 'arrowup' || key === 'w') {
         e.preventDefault()
         setInputMode('keyboard')
+        sfx.navegar()
         setFocusIndex((i) => (i - 2 + Math.max(1, itemCount)) % Math.max(1, itemCount))
       } else if (key === 'enter' || key === ' ') {
         e.preventDefault()
         setInputMode('keyboard')
+        sfx.confirmar()
         callbacksRef.current.onSelect?.(focusRef.current)
       } else if (key === 'escape' || key === 'backspace') {
         callbacksRef.current.onCancel?.()
@@ -93,6 +105,10 @@ export function useTamaInput({
         callbacksRef.current.onPrevPet?.()
       } else if (key === 'e') {
         callbacksRef.current.onNextPet?.()
+      } else if (key === 'z' || key === '[') {
+        callbacksRef.current.onPrevRoom?.()
+      } else if (key === 'x' || key === ']') {
+        callbacksRef.current.onNextRoom?.()
       } else if (key === 'c') {
         callbacksRef.current.onPetAction?.()
       } else if (key === 't') {
@@ -136,27 +152,33 @@ export function useTamaInput({
         if (pressed(15) || (axX > 0.65 && now - lastAxisMove > 220)) {
           lastAxisMove = now
           setInputMode('gamepad')
+          sfx.navegar()
           setFocusIndex((i) => (i + 1) % Math.max(1, itemCount))
         } else if (pressed(14) || (axX < -0.65 && now - lastAxisMove > 220)) {
           lastAxisMove = now
           setInputMode('gamepad')
+          sfx.navegar()
           setFocusIndex((i) => (i - 1 + Math.max(1, itemCount)) % Math.max(1, itemCount))
         } else if (pressed(13) || (axY > 0.65 && now - lastAxisMove > 220)) {
           lastAxisMove = now
           setInputMode('gamepad')
+          sfx.navegar()
           setFocusIndex((i) => (i + 2) % Math.max(1, itemCount))
         } else if (pressed(12) || (axY < -0.65 && now - lastAxisMove > 220)) {
           lastAxisMove = now
           setInputMode('gamepad')
+          sfx.navegar()
           setFocusIndex((i) => (i - 2 + Math.max(1, itemCount)) % Math.max(1, itemCount))
         }
 
         if (pressed(0)) {
           setInputMode('gamepad')
+          sfx.confirmar()
           callbacksRef.current.onSelect?.(focusRef.current)
         }
         if (pressed(1)) {
           setInputMode('gamepad')
+          sfx.voltar()
           callbacksRef.current.onCancel?.()
         }
         if (pressed(2)) {
@@ -174,6 +196,14 @@ export function useTamaInput({
         if (pressed(5)) {
           setInputMode('gamepad')
           callbacksRef.current.onNextPet?.()
+        }
+        if (pressed(6)) {
+          setInputMode('gamepad')
+          callbacksRef.current.onPrevRoom?.()
+        }
+        if (pressed(7)) {
+          setInputMode('gamepad')
+          callbacksRef.current.onNextRoom?.()
         }
         if (pressed(9)) {
           setInputMode('gamepad')

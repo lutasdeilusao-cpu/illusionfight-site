@@ -2,9 +2,12 @@ import { useEffect, useRef } from 'react'
 import { useLanguage } from '../../../../context/LanguageContext'
 import { useTamaInput } from './useTamaInput'
 import { trackTama } from '../engine/tamaAnalytics'
+import { sfx } from '../sfx'
 
 const DEMOS = {
   santuario: '🐾 → ❤️',
+  casa: '🏠 → 🛋️',
+  passear: '🌳 → 🎁',
   alimentar: '🍖 → 🐾',
   banhar: '🧽 ↔ 🐾',
   brincar: '🐾 ↔ ⚽',
@@ -26,6 +29,7 @@ export default function TamaTutorial({ lesson, onDismiss }) {
   useEffect(() => {
     const node = dialog.current
     node.showModal()
+    sfx.abrirPainel()
     trackTama('tutorial_begin', { licao: lesson })
     return () => node.close()
   }, [lesson])
