@@ -374,7 +374,7 @@ export default function PistasLab({
     const ficha = campanha ? duelo : LISTA[indice]
     if (!ficha || (!campanha && indice >= nivelJogador && !(import.meta.env.DEV && window.__lpLivre))) return
     ligarSom()
-    prepararLocutor(locale)
+    prepararLocutor()
     prepararVozes(String(KO_SLUGS[ficha.inimigo] || '').replace(/-\d$/, ''))
     const audio = tocarMusica(ficha.musica.url, ficha.musica.velocidade)
     audio.volume *= 0.76

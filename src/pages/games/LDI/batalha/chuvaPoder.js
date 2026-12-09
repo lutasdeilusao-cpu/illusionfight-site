@@ -5,8 +5,10 @@ function nivelDoImpulso({ ficha }) {
   return ficha.etapa >= 6 ? 3 : ficha.etapa >= 3 ? 2 : 1
 }
 
+// Nota da chuva vale MENOS que um golpe normal: são muitas (estilo Guitar Hero) e somam;
+// com 2–3x cada, 2 ou 3 notas já acabavam com o rival (Isaias, 08/12/2026).
 export function multiplicadorExtra(jogo) {
-  return 1.5 + 0.5 * nivelDoImpulso(jogo)
+  return 0.35 + 0.15 * nivelDoImpulso(jogo) // 0,5 / 0,65 / 0,8 do DANO_BASE
 }
 
 export function adicionarChuva(jogo, inicio, agora, curso) {
