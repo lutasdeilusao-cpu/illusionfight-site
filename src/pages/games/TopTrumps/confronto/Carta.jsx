@@ -29,7 +29,7 @@ export function raridadePorTier(tier) {
   return 'comum'
 }
 
-const ATRIBUTOS_ORDEM = [
+export const ATRIBUTOS_ORDEM = [
   'potencia',
   'agilidade',
   'resistencia',
@@ -79,6 +79,7 @@ export default function Carta({
   virada = false,
   gastos = [],
   sel = null,
+  focoAtrib = null,
   onAtrib = null,
   selecionada = false,
   className = '',
@@ -152,11 +153,13 @@ export default function Carta({
         {ATRIBUTOS_ORDEM.map(k => {
           const gasto = gastos.includes(k)
           const ativo = sel === k
+          const focado = focoAtrib === k && !gasto
           const celClass = [
             'st-carta-cel',
             onAtrib ? 'is-clicavel' : '',
             gasto ? 'is-gasto' : '',
             ativo ? 'is-sel' : '',
+            focado ? 'is-foco' : '',
           ].filter(Boolean).join(' ')
 
           const conteudo = (

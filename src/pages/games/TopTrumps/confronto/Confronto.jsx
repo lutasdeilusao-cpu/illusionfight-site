@@ -4,8 +4,9 @@ import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import dados from './cartas.json'
 import * as R from './regras'
-import Carta from './Carta'
+import Carta, { ATRIBUTOS_ORDEM } from './Carta'
 import Slot from './Slot'
+import useControle from './useControle'
 import versoUrl from '../arte/verso.webp'
 import './Confronto.css'
 
@@ -35,6 +36,34 @@ const PPT_ICONE = { pedra: '✊ Pedra', papel: '✋ Papel', tesoura: '✌️ Tes
 function quem(r) { return r === 1 ? 'Você' : r === -1 ? 'IA' : 'Empate' }
 function faixa(f) { return f.min === f.max ? `${f.min}` : `${f.min}–${f.max}` }
 
+function primeiroAtribLivre(gastos) {
+  return ATRIBUTOS_ORDEM.find(k => !gastos.includes(k)) || null
+}
+
+function moverAtrib(atual, direcao, gastos) {
+  const livres = ATRIBUTOS_ORDEM.filter(k => !gastos.includes(k))
+  if (!livres.length) return null
+  let idx = atual ? ATRIBUTOS_ORDEM.indexOf(atual) : -1
+  if (idx === -1) return livres[0]
+  const dr = direcao === 'baixo' ? 1 : direcao === 'cima' ? -1 : 0
+  const dc = direcao === 'direita' ? 1 : direcao === 'esquerda' ? -1 : 0
+  let r = Math.floor(idx / 3)
+  let c = idx % 3
+  for (let passo = 0; passo < 9; passo++) {
+    r = (r + dr + 3) % 3
+    c = (c + dc + 3) % 3
+    // Se percorreu a linha/coluna inteira sem achar livre, avança na lista linear
+    if (passo === 2 && (dr !== 0 || dc !== 0)) {
+      const posLivre = livres.indexOf(atual)
+      const delta = (dr > 0 || dc > 0) ? 1 : -1
+      return livres[(posLivre + delta + livres.length) % livres.length]
+    }
+    const cand = ATRIBUTOS_ORDEM[r * 3 + c]
+    if (!gastos.includes(cand)) return cand
+  }
+  return livres[0]
+}
+
 export default function Confronto() {
   const navegar = useNavigate()
   const [p, setP] = useState(null)
@@ -52,6 +81,10 @@ export default function Confronto() {
   const [ppt, setPpt] = useState([])
   const [fimTurno, setFimTurno] = useState(null)
   const [estadoMao, setEstadoMao] = useState('monte')
+  const [focoAtrib, setFocoAtrib] = useState(null)
+  const [focoPpt, setFocoPpt] = useState(0)
+  const [confirmarSair, setConfirmarSair] = useState(false)
+  const [focoSair, setFocoSair] = useState(0)
   const timersMao = useRef([])
 
   function limparTimersMao() {
@@ -110,25 +143,101 @@ export default function Confronto() {
   }
 
   useEffect(() => {
-    if (fase !== 'escolha' || estadoMao === 'voando' || !maoJogador.length) return
-    function onKeyDown(e) {
-      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-        e.preventDefault()
+    if (fase === 'round') {
+      setFocoAtrib(prev => (prev && !gJ.includes(prev) ? prev : primeiroAtribLivre(gJ)))
+    } else if (fase === 'ppt') {
+      setFocoPpt(0)
+    }
+  }, [fase, rodada, gJ])
+
+  function abrirConfirmacaoSair() {
+    setFocoSair(0)
+    setConfirmarSair(true)
+  }
+
+  function onAcaoControle(acao) {
+    if (confirmarSair) {
+      if (acao === 'voltar') { setConfirmarSair(false); return }
+      if (acao === 'esquerda' || acao === 'direita' || acao === 'cima' || acao === 'baixo') {
+        setFocoSair(v => (v === 0 ? 1 : 0))
+        return
+      }
+      if (acao === 'confirmar') {
+        if (focoSair === 1) navegar('/games')
+        else setConfirmarSair(false)
+      }
+      return
+    }
+
+    if (acao === 'voltar') {
+      abrirConfirmacaoSair()
+      return
+    }
+
+    if (fase === 'inicio') {
+      if (acao === 'confirmar') comecar()
+      return
+    }
+
+    if (fase === 'escolha') {
+      if (estadoMao === 'voando' || !maoJogador.length) return
+      if (acao === 'esquerda' || acao === 'direita') {
         const idxAtual = maoJogador.indexOf(escolhida)
-        const delta = e.key === 'ArrowRight' ? 1 : -1
+        const delta = acao === 'direita' ? 1 : -1
         const prox = idxAtual === -1
           ? (delta === 1 ? 0 : maoJogador.length - 1)
           : (idxAtual + delta + maoJogador.length) % maoJogador.length
         setEscolhida(maoJogador[prox])
-      } else if (e.key === 'Enter' && escolhida) {
-        if (e.target instanceof HTMLElement && e.target.closest('.cf-sair')) return
-        e.preventDefault()
-        confirmarCarta()
+      } else if (acao === 'confirmar') {
+        if (escolhida) confirmarCarta()
+        else setEscolhida(maoJogador[0])
       }
+      return
     }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [fase, estadoMao, maoJogador, escolhida])
+
+    if (fase === 'round') {
+      if (acao === 'esquerda' || acao === 'direita' || acao === 'cima' || acao === 'baixo') {
+        const prox = moverAtrib(focoAtrib || sel, acao, gJ)
+        if (prox) setFocoAtrib(prox)
+      } else if (acao === 'confirmar') {
+        const alvo = focoAtrib || primeiroAtribLivre(gJ)
+        if (!alvo) return
+        if (sel === alvo) jogar()
+        else { setFocoAtrib(alvo); setSel(alvo) }
+      }
+      return
+    }
+
+    if (fase === 'resultado') {
+      if (acao === 'confirmar') seguir()
+      return
+    }
+
+    if (fase === 'ppt') {
+      if (acao === 'esquerda' || acao === 'cima') {
+        setFocoPpt(i => (i - 1 + R.PPT.length) % R.PPT.length)
+      } else if (acao === 'direita' || acao === 'baixo') {
+        setFocoPpt(i => (i + 1) % R.PPT.length)
+      } else if (acao === 'confirmar') {
+        jogarPPT(R.PPT[focoPpt])
+      }
+      return
+    }
+
+    if (fase === 'fim_turno') {
+      if (acao === 'confirmar') proximoTurno()
+      return
+    }
+
+    if (fase === 'fim') {
+      if (acao === 'confirmar') comecar()
+    }
+  }
+
+  const { focoAtivo } = useControle({
+    onAcao: onAcaoControle,
+    ignorarConfirmar: fase === 'roleta' && !confirmarSair,
+  })
 
   function comecar() {
     setP(R.novaPartida(dados.cartas))
@@ -191,7 +300,32 @@ export default function Confronto() {
     novoTurno()
   }
 
-  const sair = <button className="cf-sair" aria-label="Sair" onClick={() => navegar('/games')}>✕</button>
+  const sair = <button className="cf-sair" aria-label="Sair" onClick={abrirConfirmacaoSair}>✕</button>
+
+  const modalSair = confirmarSair && (
+    <div className="cf-modal-fundo" role="dialog" aria-modal="true" aria-label="Sair da partida">
+      <div className="cf-modal">
+        <p className="cf-modal-titulo">Sair do confronto?</p>
+        <p className="cf-modal-texto">O progresso desta partida será perdido.</p>
+        <div className="cf-acoes">
+          <button
+            type="button"
+            className={`cf-btn cf-btn-sec${focoAtivo && focoSair === 0 ? ' is-foco' : ''}`}
+            onClick={() => setConfirmarSair(false)}
+          >
+            Continuar
+          </button>
+          <button
+            type="button"
+            className={`cf-btn${focoAtivo && focoSair === 1 ? ' is-foco' : ''}`}
+            onClick={() => navegar('/games')}
+          >
+            Sair
+          </button>
+        </div>
+      </div>
+    </div>
+  )
 
   if (fase === 'inicio') {
     return (
@@ -200,7 +334,8 @@ export default function Confronto() {
         <h1 className="cf-titulo">Super Trunfo com faixas (protótipo)</h1>
         <p className="cf-texto">{R.TURNOS_PADRAO} turnos contra a IA. Em cada turno você escolhe uma carta e ela enfrenta 3 desafios. Em cada desafio você escolhe 1 atributo (cada um só uma vez por turno). O atributo é uma faixa: o número sai na roleta.</p>
         <p className="cf-texto">Quem vencer mais desafios leva o turno. Empate: pedra, papel e tesoura.</p>
-        <div className="cf-baixo"><div className="cf-acoes"><button className="cf-btn" onClick={comecar}>Começar</button></div></div>
+        <div className="cf-baixo"><div className="cf-acoes"><button className={`cf-btn${focoAtivo && !confirmarSair ? ' is-foco' : ''}`} onClick={comecar}>Começar</button></div></div>
+        {modalSair}
       </div>
     )
   }
@@ -241,41 +376,44 @@ export default function Confronto() {
         {fase === 'escolha' && (
           <>
             <p className="cf-instr">Escolha a carta para esses 3 desafios:</p>
-            <div className={`cf-leque is-${estadoMao}`} role="listbox" aria-label="Sua mão de cartas">
-              <div className="cf-monte" aria-hidden="true">
-                <img src={versoUrl} alt="" draggable={false} />
+            <div className="cf-leque-palco">
+              <div className={`cf-leque is-${estadoMao}`} role="listbox" aria-label="Sua mão de cartas">
+                <div className="cf-monte" aria-hidden="true">
+                  <img src={versoUrl} alt="" draggable={false} />
+                </div>
+                {maoJogador.map((c, i) => {
+                  const off = i - (maoJogador.length - 1) / 2
+                  const ang = off * 7
+                  const arc = off * off * 7
+                  const selAtual = escolhida === c
+                  const focadoAtual = focoAtivo && !confirmarSair && selAtual
+                  return (
+                    <button
+                      key={c.id}
+                      type="button"
+                      role="option"
+                      aria-selected={selAtual}
+                      className={`cf-leque-carta${selAtual ? ' is-sel' : ''}${focadoAtual ? ' is-foco' : ''}`}
+                      style={{ '--i': i, '--off': off, '--ang': `${ang}deg`, '--arc': `${arc}px` }}
+                      disabled={estadoMao === 'voando'}
+                      onClick={() => setEscolhida(c)}
+                    >
+                      <span className="cf-leque-flip">
+                        <span className="cf-leque-face is-frente">
+                          <Carta carta={c} tamanho="mini" selecionada={selAtual} />
+                        </span>
+                        <span className="cf-leque-face is-verso" aria-hidden="true">
+                          <img src={versoUrl} alt="" draggable={false} />
+                        </span>
+                      </span>
+                    </button>
+                  )
+                })}
               </div>
-              {maoJogador.map((c, i) => {
-                const off = i - (maoJogador.length - 1) / 2
-                const ang = off * 7
-                const arc = off * off * 7
-                const selAtual = escolhida === c
-                return (
-                  <button
-                    key={c.id}
-                    type="button"
-                    role="option"
-                    aria-selected={selAtual}
-                    className={`cf-leque-carta${selAtual ? ' is-sel' : ''}`}
-                    style={{ '--i': i, '--off': off, '--ang': `${ang}deg`, '--arc': `${arc}px` }}
-                    disabled={estadoMao === 'voando'}
-                    onClick={() => setEscolhida(c)}
-                  >
-                    <span className="cf-leque-flip">
-                      <span className="cf-leque-face is-frente">
-                        <Carta carta={c} tamanho="mini" selecionada={selAtual} />
-                      </span>
-                      <span className="cf-leque-face is-verso" aria-hidden="true">
-                        <img src={versoUrl} alt="" draggable={false} />
-                      </span>
-                    </span>
-                  </button>
-                )
-              })}
             </div>
             <div className="cf-acoes">
               <button
-                className="cf-btn"
+                className={`cf-btn${focoAtivo && !confirmarSair && escolhida ? ' is-foco' : ''}`}
                 disabled={!escolhida || estadoMao === 'voando'}
                 onClick={confirmarCarta}
               >
@@ -289,16 +427,35 @@ export default function Confronto() {
           <>
             <p className="cf-instr">Desafio {rodada + 1}: <b>{nomeDesafio(dAtual)}</b>. Escolha 1 atributo de <b>{cartaJ.nome}</b>:</p>
             <div className="cf-carta-palco">
-              <Carta carta={cartaJ} tamanho="grande" gastos={gJ} sel={sel} onAtrib={setSel} />
+              <Carta
+                carta={cartaJ}
+                tamanho="grande"
+                gastos={gJ}
+                sel={sel}
+                focoAtrib={focoAtivo && !confirmarSair ? focoAtrib : null}
+                onAtrib={k => { setFocoAtrib(k); setSel(k) }}
+              />
             </div>
-            <div className="cf-acoes"><button className="cf-btn" disabled={!sel} onClick={jogar}>Jogar</button></div>
+            <div className="cf-acoes">
+              <button
+                className={`cf-btn${focoAtivo && !confirmarSair && sel && sel === focoAtrib ? ' is-foco' : ''}`}
+                disabled={!sel}
+                onClick={jogar}
+              >
+                Jogar
+              </button>
+            </div>
           </>
         )}
 
         {fase === 'roleta' && <Slot item={girando} nomes={NOME_ATRIB} onFim={fimDaRoleta} />}
 
         {fase === 'resultado' && (
-          <div className="cf-acoes"><button className="cf-btn" onClick={seguir}>{rodada < 2 && !R.turnoDecidido(hist.map(h => h.r)) ? 'Próximo desafio' : 'Resultado do turno'}</button></div>
+          <div className="cf-acoes">
+            <button className={`cf-btn${focoAtivo && !confirmarSair ? ' is-foco' : ''}`} onClick={seguir}>
+              {rodada < 2 && !R.turnoDecidido(hist.map(h => h.r)) ? 'Próximo desafio' : 'Resultado do turno'}
+            </button>
+          </div>
         )}
 
         {fase === 'ppt' && (
@@ -306,14 +463,32 @@ export default function Confronto() {
             <p className="cf-instr"><b>Turno empatado!</b> Pedra, papel e tesoura até alguém ganhar.</p>
             {ppt.map((x, i) => <p key={i} className="cf-instr">Você {PPT_ICONE[x.m]} × {PPT_ICONE[x.mIA]} IA → {quem(x.r)}</p>)}
             <div className="cf-acoes cf-ppts">
-              {R.PPT.map(m => <button key={m} className={`cf-ppt is-${m}`} aria-label={PPT_ICONE[m]} onClick={() => jogarPPT(m)}><span>{PPT_ICONE[m]}</span></button>)}
+              {R.PPT.map((m, i) => (
+                <button
+                  key={m}
+                  className={`cf-ppt is-${m}${focoAtivo && !confirmarSair && focoPpt === i ? ' is-foco' : ''}`}
+                  aria-label={PPT_ICONE[m]}
+                  onClick={() => jogarPPT(m)}
+                >
+                  <span>{PPT_ICONE[m]}</span>
+                </button>
+              ))}
             </div>
           </>
         )}
 
-        {fase === 'fim_turno' && <div className="cf-acoes"><button className="cf-btn" onClick={proximoTurno}>Continuar</button></div>}
-        {fase === 'fim' && <div className="cf-acoes"><button className="cf-btn" onClick={comecar}>Jogar de novo</button></div>}
+        {fase === 'fim_turno' && (
+          <div className="cf-acoes">
+            <button className={`cf-btn${focoAtivo && !confirmarSair ? ' is-foco' : ''}`} onClick={proximoTurno}>Continuar</button>
+          </div>
+        )}
+        {fase === 'fim' && (
+          <div className="cf-acoes">
+            <button className={`cf-btn${focoAtivo && !confirmarSair ? ' is-foco' : ''}`} onClick={comecar}>Jogar de novo</button>
+          </div>
+        )}
       </div>
+      {modalSair}
     </div>
   )
 }
