@@ -243,6 +243,14 @@
   box-shadow: 0 0 0 1px var(--if-amber, #f5b942), inset 0 0 8px rgba(245, 185, 66, 0.25);
 }
 
+.st-carta-cel.is-foco {
+  outline: 2px solid var(--if-cyan, #4ce8ff);
+  outline-offset: 1px;
+  box-shadow: 0 0 0 2px rgba(76, 232, 255, 0.35), 0 0 12px rgba(76, 232, 255, 0.5);
+  transform: scale(1.04);
+  z-index: 2;
+}
+
 .st-carta-cel.is-gasto {
   opacity: 0.28;
   cursor: not-allowed;

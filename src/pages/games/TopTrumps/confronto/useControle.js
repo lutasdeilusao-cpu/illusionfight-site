@@ -1,0 +1,140 @@
+// Controle unificado do Confronto (Super Trunfo LDI):
+// suporta 4 modos — toque, mouse, teclado e gamepad (Gamepad API via rAF).
+// Teclado e gamepad ativam o foco visível (classe `is-foco` nos itens).
+import { useEffect, useRef, useState } from 'react'
+
+const ZONA_MORTA = 0.45
+
+// Mapeamento standard da Gamepad API:
+// 0 = A/✕ (confirmar), 1 = B/○ (voltar), 12–15 = D-pad.
+const BOTAO_ACAO = {
+  0: 'confirmar',
+  1: 'voltar',
+  12: 'cima',
+  13: 'baixo',
+  14: 'esquerda',
+  15: 'direita',
+}
+
+const TECLA_ACAO = {
+  ArrowUp: 'cima',
+  ArrowDown: 'baixo',
+  ArrowLeft: 'esquerda',
+  ArrowRight: 'direita',
+  Enter: 'confirmar',
+  ' ': 'confirmar',
+  Escape: 'voltar',
+}
+
+function modoInicial() {
+  if (typeof window === 'undefined') return 'toque'
+  return window.matchMedia?.('(hover: hover) and (pointer: fine)').matches ? 'teclado' : 'toque'
+}
+
+export default function useControle({ onAcao, ignorarConfirmar = false } = {}) {
+  const [modo, setModo] = useState(modoInicial)
+  const onAcaoRef = useRef(onAcao)
+  const ignorarConfirmarRef = useRef(ignorarConfirmar)
+
+  onAcaoRef.current = onAcao
+  ignorarConfirmarRef.current = ignorarConfirmar
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+
+    function disparar(acao, origem) {
+      if (acao === 'confirmar' && ignorarConfirmarRef.current) return
+      setModo(origem)
+      onAcaoRef.current?.(acao, origem)
+    }
+
+    function onKeyDown(e) {
+      if (!e.isTrusted || e.ctrlKey || e.metaKey || e.altKey) return
+      const acao = TECLA_ACAO[e.key]
+      if (!acao) return
+      if (acao === 'confirmar' && ignorarConfirmarRef.current) return
+      // Se o foco nativo está no botão sair e apertou Enter/Espaço, deixa o clique nativo agir
+      if (acao === 'confirmar' && e.target instanceof HTMLElement && e.target.closest('.cf-sair')) return
+      e.preventDefault()
+      disparar(acao, 'teclado')
+    }
+
+    function onPointerDown(e) {
+      if (!e.isTrusted) return
+      setModo(e.pointerType === 'mouse' ? 'mouse' : 'toque')
+    }
+
+    window.addEventListener('keydown', onKeyDown)
+    window.addEventListener('pointerdown', onPointerDown, true)
+
+    // Polling do Gamepad via requestAnimationFrame
+    let rafId = 0
+    const segurando = new Set()
+
+    function lerGamepads() {
+      let pads = []
+      try {
+        pads = navigator.getGamepads?.() || []
+      } catch {
+        rafId = 0
+        return
+      }
+
+      const agora = new Set()
+      let algumConectado = false
+
+      for (const gp of pads) {
+        if (!gp) continue
+        algumConectado = true
+        for (const [idxStr, acao] of Object.entries(BOTAO_ACAO)) {
+          if (gp.buttons[Number(idxStr)]?.pressed) agora.add(acao)
+        }
+        const [x = 0, y = 0] = gp.axes || []
+        if (x < -ZONA_MORTA) agora.add('esquerda')
+        if (x > ZONA_MORTA) agora.add('direita')
+        if (y < -ZONA_MORTA) agora.add('cima')
+        if (y > ZONA_MORTA) agora.add('baixo')
+      }
+
+      for (const acao of agora) {
+        if (!segurando.has(acao)) {
+          segurando.add(acao)
+          disparar(acao, 'controle')
+        }
+      }
+      for (const acao of [...segurando]) {
+        if (!agora.has(acao)) segurando.delete(acao)
+      }
+
+      rafId = algumConectado ? requestAnimationFrame(lerGamepads) : 0
+    }
+
+    function iniciarPolling() {
+      if (rafId || typeof navigator === 'undefined' || !navigator.getGamepads) return
+      rafId = requestAnimationFrame(lerGamepads)
+    }
+
+    function onGamepadConnected() {
+      iniciarPolling()
+    }
+
+    window.addEventListener('gamepadconnected', onGamepadConnected)
+    try {
+      if ([...(navigator.getGamepads?.() || [])].some(Boolean)) iniciarPolling()
+    } catch {
+      // ignora em ambientes sem suporte
+    }
+
+    return () => {
+      window.removeEventListener('keydown', onKeyDown)
+      window.removeEventListener('pointerdown', onPointerDown, true)
+      window.removeEventListener('gamepadconnected', onGamepadConnected)
+      if (rafId) cancelAnimationFrame(rafId)
+    }
+  }, [])
+
+  return {
+    modo,
+    focoAtivo: modo === 'teclado' || modo === 'controle',
+  }
+}
