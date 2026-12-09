@@ -4,6 +4,7 @@
 > Atualizado: 2026-12-08
 
 ## Regra geral
+- **[CRÍTICO] Toda peça de arte de jogo é gerada SEM FUNDO** (alpha 0: molde, botão, painel, selo, personagem, VFX, ícone, dígito). Só tela de referência/estilo e cenário têm fundo, e isso é avisado. Conferir por script (RGBA + fração de alpha 0) antes de mostrar; mostrar sobre fundo escuro/xadrez. Pedido do Isaias 09/12/2026.
 - **Arte só pela automação do ChatGPT no Chrome.** O Codex nunca gera imagem (gasta muito token): escreve código e, se faltar arte, deixa placeholder em CSS e avisa. Em toda tarefa pro Codex: "não gere imagens; se faltar arte, placeholder e me avise".
 - Imagem nova pode não ter cota grátis na API (Nano Banana/Gemini só na conta PANORAMA; ver `WEBSHARD.md`).
 - Refazer = sobrescrever no mesmo arquivo; apagar o não aprovado e as pastas de teste (sem v2/v3/.bak).

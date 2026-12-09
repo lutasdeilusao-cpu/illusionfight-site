@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import dados from './cartas.json'
 import * as R from './regras'
-import Roleta from './Roleta'
+import Slot from './Slot'
 import './Confronto.css'
 
 const NOME_ATRIB = {
@@ -69,7 +69,16 @@ export default function Confronto() {
     const d = desafios[rodada]
     const kIA = R.iaEscolherAtributo(cartaIA, desafios, rodada, gIA)
     const vJ = R.rolar(cartaJ.atributos[sel]), vIA = R.rolar(cartaIA.atributos[kIA])
-    setGirando({ d, kJ: [sel], kIA: [kIA], vJ: [vJ], vIA: [vIA], r: R.resolverDesafio(d, vJ, vIA) })
+    setGirando({
+      d,
+      kJ: [sel],
+      kIA: [kIA],
+      fJ: cartaJ.atributos[sel],
+      fIA: cartaIA.atributos[kIA],
+      vJ: [vJ],
+      vIA: [vIA],
+      r: R.resolverDesafio(d, vJ, vIA),
+    })
     setFase('roleta')
   }
   function fimDaRoleta() {
@@ -123,7 +132,7 @@ export default function Confronto() {
 
   const dAtual = desafios[rodada]
   return (
-    <div className="cf">
+    <div className={`cf${fase === 'roleta' ? ' is-giro' : ''}`}>
       {sair}
       <header className="cf-topo">
         <span>Turno {p.turno}/{p.turnos}</span>
@@ -177,7 +186,7 @@ export default function Confronto() {
           </>
         )}
 
-        {fase === 'roleta' && <Roleta item={girando} nomes={NOME_ATRIB} onFim={fimDaRoleta} />}
+        {fase === 'roleta' && <Slot item={girando} nomes={NOME_ATRIB} onFim={fimDaRoleta} />}
 
         {fase === 'resultado' && (
           <div className="cf-acoes"><button className="cf-btn" onClick={seguir}>{rodada < 2 && !R.turnoDecidido(hist.map(h => h.r)) ? 'Próximo desafio' : 'Resultado do turno'}</button></div>
