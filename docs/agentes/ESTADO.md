@@ -1,14 +1,14 @@
 # Estado atual
 > Quando ler: no início de toda sessão. Atualizar ao fim de cada tarefa (substituir, não acumular).
-> Atualizado: 2026-12-08
+> Atualizado: 2026-12-09
 
 ## Versões no ar (tabela jogo | versão)
 Fonte: `src/config/version.js` (HEAD) e git log dos últimos 4 dias.
 
 | Jogo | Versão |
 |---|---|
-| Site (SiteLDI) | 10.487.131 (no ar) |
-| LDI Tama | 4.4.1 |
+| Site (SiteLDI) | 10.487.132 (no ar) |
+| LDI Tama | 4.6.0 |
 | Jack Dream Beer | 0.14.11 (JACK_PREVIEW_VERSION; JACK_VERSION 5.4.1) |
 | LDI Lendas | 3.64.3 |
 | Gangues | 3.130.0 |
@@ -29,7 +29,7 @@ Fonte: `src/config/version.js` (HEAD) e git log dos últimos 4 dias.
 - **Jack Dream Beer: resíduos da visão do Isaias (07/12).** Não confirmado no git: combos e poder especial de Jack, Kim e Nina; HP no topo da tela (o HUD 1951 entrou em 0.14.9/0.14.11, conferir se cobre). Depois de cada bloco, rodar o Bot de Caos do Jack (ver doc `qa-caos-jack` na memória; conferir o comando antes de rodar).
 - Nenhuma outra tarefa de código em execução segundo o git.
 
-- **LDI Tama → APK Play Console:** 4.4.1 no ar (v10.487.100). Mobile tem repo privado `lutasdeilusao-cpu/illusion-fight-mobile`. Bot de QA no APK em `mobile/qa/apk` (`node qa/apk/rodar.mjs --sessao sN`, fora da sandbox, emulador `flyid_teste`): sessão s1 rodou 27 etapas via CDP, 0 crítico/alto; 2 médios fracos (bot não arrasta comida; tela 360×640 px irreal). Lacunas do bot: Opções, troca de idioma do sistema, fonte 130%, monkey inconclusivos. Pré-lançamento 4.5.0 (site 10.487.101) na cópia local: cooldown de Carinho/Conversar, tutoriais por mecânica e congelamento semanal de sequência; regressão do save validada em Node. QA visual pendente. Expedições offline, desbloqueio de pets e expansão de vínculo seguem entre as propostas de `mobile/docs/ANALISE_GAMEPLAY_TAMA.md`. Falta: sprites dos puzzles (ChatGPT deslogado) → 4.4.2; tirar bolinha Pokébola de `puzzle-picnic.webp`/`cenario-dia.webp`; teste longo no celular do Isaias; keystore (guardar fora do PC) + AAB release; política de privacidade, ficha PT/EN/ES, banner 1024×500, IARC, Data Safety, teste fechado (12 testadores × 14 dias).
+- **LDI Tama → Portal & APK Play Console:** **4.6.0** no portal (site **10.487.132**): portadas do Unity as melhorias de áudio completo (música calma de menu, SFX de UI/Jogo com variação de pitch, vozes dos pets com fallback `_generico`, ambiente por período no R2 `site/audio/tama/`), opção única Ambiente (padrão) vs Rádio Nina (desligada por padrão) + liga/desliga SFX, Opções em seções (Áudio/Jogo/Ações) com confirmação em "Voltar ao menu principal", tela de Créditos e licenças de áudio, dica de troca só com 2+ pets, casa com 5 cômodos + passeios (10–30 min, com presente), timers protegidos contra relógio voltando, save web v4 versionado com migração, folhas `-anim2` (Alion e Kroniki já ativos; demais com fallback) e molduras de HUD (`barra-topo`, `painel-lateral`, `barra-status`). Mobile tem repo privado `lutasdeilusao-cpu/illusion-fight-mobile`. Falta para loja/polish: 8 folhas `-anim2` restantes + 12 cenários de cômodos (quando gerados, entram automaticamente sem código novo), sprites dos puzzles, tirar bolinha Pokébola de `puzzle-picnic.webp`/`cenario-dia.webp`, teste longo no celular do Isaias, keystore fora do PC + AAB release + ficha Google Play.
 
 ## Fila (numerada, por prioridade)
 1. **Jack:** fechar os resíduos acima e passar o Bot de Caos a cada bloco.

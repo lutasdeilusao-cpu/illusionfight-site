@@ -580,3 +580,332 @@
   font-size: 0.78rem;
   color: #94A3B8;
 }
+
+/* ── Artes do HUD (barra-topo, painel-lateral, barra-status) ── */
+.t2-topbar.is-framed {
+  background-color: #260c2d;
+  border-style: solid;
+  border-width: 10px 20px;
+  border-image-source: url('./arte/hud-barra-topo.webp');
+  border-image-slice: 24% 6% fill;
+  border-image-repeat: stretch;
+  border-radius: 18px;
+  padding: 4px 8px;
+}
+
+.t2-card-panel.is-framed {
+  background-color: #260c2d;
+  border-style: solid;
+  border-width: 22px 16px 18px 16px;
+  border-image-source: url('./arte/hud-painel-lateral.webp');
+  border-image-slice: 15% 12% fill;
+  border-image-repeat: stretch;
+  border-radius: 18px;
+  padding: 4px 8px;
+}
+
+.t2-stat-track.is-framed {
+  height: 18px;
+  padding: 2px 5px;
+  background-color: #24082b;
+  border-style: solid;
+  border-width: 3px 9px;
+  border-image-source: url('./arte/hud-barra-status.webp');
+  border-image-slice: 22% 10% fill;
+  border-image-repeat: stretch;
+  border-radius: 999px;
+}
+
+/* ── Casa: faixa de cômodos + travessia + passeio ────────── */
+.t2-rooms-bar {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  background: rgba(38, 12, 45, 0.84);
+  border: 1px solid rgba(251, 191, 36, 0.32);
+  border-radius: 14px;
+  padding: 5px;
+}
+
+.t2-room-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 38px;
+  padding: 6px 4px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: rgba(15, 23, 42, 0.55);
+  color: #cbd5e1;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.t2-room-btn:hover {
+  background: rgba(51, 65, 85, 0.8);
+  color: #f8fafc;
+}
+
+.t2-room-btn.is-current {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.34), rgba(236, 72, 153, 0.28));
+  border-color: rgba(251, 191, 36, 0.75);
+  color: #fef3c7;
+}
+
+@media (max-width: 420px) {
+  .t2-room-btn {
+    flex-direction: column;
+    gap: 2px;
+    font-size: 0.66rem;
+    padding: 5px 2px;
+  }
+}
+
+.t2-stage-fade {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  background: #090612;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.t2-stage-fade.is-on {
+  opacity: 0.92;
+}
+
+.t2-stage-slot {
+  transition: transform 0.2s ease, opacity 0.18s ease;
+}
+
+.t2-stage-slot.is-walk-out-right {
+  transform: translateX(180px);
+  opacity: 0.35;
+}
+
+.t2-stage-slot.is-walk-out-left {
+  transform: translateX(-180px);
+  opacity: 0.35;
+}
+
+.t2-stage-slot.is-walk-in-left {
+  animation: t2WalkInLeft 0.22s ease-out;
+}
+
+.t2-stage-slot.is-walk-in-right {
+  animation: t2WalkInRight 0.22s ease-out;
+}
+
+@keyframes t2WalkInLeft {
+  from { transform: translateX(-150px); opacity: 0.35; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes t2WalkInRight {
+  from { transform: translateX(150px); opacity: 0.35; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+
+.t2-away-banner {
+  position: relative;
+  z-index: 4;
+  max-width: min(92%, 440px);
+  padding: 10px 16px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  color: #fef3c7;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+}
+
+.t2-pet-tab.is-away {
+  opacity: 0.78;
+  border-style: dashed;
+}
+
+/* ── Dock com 9 botoes (3x3 no mobile, 9x1 no desktop) ───── */
+.t2-action-dock.t2-action-dock-9 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+@media (min-width: 900px) {
+  .t2-action-dock.t2-action-dock-9 {
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+  }
+}
+
+.t2-action-btn.is-dim {
+  opacity: 0.52;
+}
+
+/* ── Opções em seções + volumes + confirmação ────────────── */
+.t2-opt-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.t2-opt-group-title {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fde68a;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(251, 191, 36, 0.24);
+}
+
+.t2-vol-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.t2-vol-head label {
+  margin-bottom: 0;
+}
+
+.t2-vol-head span {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #fde68a;
+  font-variant-numeric: tabular-nums;
+}
+
+.t2-vol-slider {
+  width: 100%;
+  accent-color: #f59e0b;
+  cursor: pointer;
+}
+
+.t2-confirm-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  text-align: center;
+}
+
+.t2-confirm-box p {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #fef2f2;
+}
+
+/* ── Modal de Créditos e Licenças ────────────────────────── */
+.t2-creditos-panel {
+  max-width: 600px;
+}
+
+.t2-creditos-corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.t2-creditos-bloco {
+  text-align: center;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(30, 41, 59, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.t2-creditos-marca {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #fde047;
+}
+
+.t2-creditos-linha {
+  margin: 2px 0;
+  font-size: 0.86rem;
+  color: #e2e8f0;
+}
+
+.t2-creditos-espaco {
+  height: 8px;
+}
+
+.t2-creditos-audio h3 {
+  margin: 0 0 8px;
+  font-size: 0.84rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fde68a;
+}
+
+.t2-creditos-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.t2-creditos-item {
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.t2-creditos-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.t2-creditos-link {
+  color: #7dd3fc;
+  font-weight: 800;
+  font-size: 0.84rem;
+  text-decoration: none;
+}
+
+.t2-creditos-link:hover {
+  text-decoration: underline;
+}
+
+.t2-creditos-licenca {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.18);
+  color: #fde68a;
+}
+
+.t2-creditos-pacote {
+  margin: 4px 0 0;
+  font-size: 0.76rem;
+  color: #cbd5e1;
+}

@@ -65,7 +65,8 @@ export default function AtividadeInterativa({ modo, pet, onConcluir, onCancelar 
   }, [modo, progresso])
 
   const darMordida = () => {
-    sfx.drop()
+    if (comidaSel.id === 'nectar_ancestral' || comidaSel.id === 'soneca_dourada') sfx.beber()
+    else sfx.comer()
     platform.haptics.impact('medium')
     setMastigando(true)
     spawnFx(comidaSel.emoji, 50, 42)
@@ -75,7 +76,7 @@ export default function AtividadeInterativa({ modo, pet, onConcluir, onCancelar 
   }
 
   const acertarBolinha = () => {
-    sfx.sucesso()
+    sfx.brincar()
     platform.haptics.impact('light')
     const prox = acertos + 1
     setAcertos(prox)
@@ -91,7 +92,7 @@ export default function AtividadeInterativa({ modo, pet, onConcluir, onCancelar 
       if (modo === 'alimentar') {
         darMordida()
       } else if (modo === 'banhar') {
-        sfx.swipe()
+        sfx.banho()
         platform.haptics.impact('light')
         setProgresso((p) => Math.min(100, p + 14))
         spawnFx('🫧', 35 + Math.random() * 30, 35 + Math.random() * 30)
@@ -173,7 +174,7 @@ export default function AtividadeInterativa({ modo, pet, onConcluir, onCancelar 
         const dy = Math.abs(e.clientY - lastScrubRef.current.y)
         if (dx + dy > 16 && now - lastScrubRef.current.ts > 90) {
           lastScrubRef.current = { x: e.clientX, y: e.clientY, ts: now }
-          sfx.swipe()
+          sfx.banho()
           platform.haptics.impact('light')
           setProgresso((p) => Math.min(100, p + 9))
           spawnFx('🫧', xPct, yPct)
@@ -245,7 +246,7 @@ export default function AtividadeInterativa({ modo, pet, onConcluir, onCancelar 
         className={`t2-ativ-pet-zone ${mastigando ? 'is-chomp' : ''}`}
         onPointerDown={() => {
           if (modo === 'banhar') {
-            sfx.swipe()
+            sfx.banho()
             platform.haptics.impact('light')
             setProgresso((p) => Math.min(100, p + 8))
             spawnFx('🫧', 50, 45)

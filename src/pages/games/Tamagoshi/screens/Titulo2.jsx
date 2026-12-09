@@ -10,7 +10,7 @@ import { useTamaInput } from '../components/useTamaInput'
 export default function Titulo2() {
   const navigate = useNavigate()
   const { t } = useLanguage()
-  const { pets, setScreen, setQaOpen, qaOpen } = useTama2Store()
+  const { pets, setScreen, setQaOpen, qaOpen, creditosOpen, setCreditosOpen } = useTama2Store()
   const temSave = pets.length > 0
   const petWord = pets.length === 1 ? t('tama.titulo.petSingular') : t('tama.titulo.petPlural')
 
@@ -25,17 +25,19 @@ export default function Titulo2() {
       primary: !temSave,
     },
     { id: 'opcoes', emoji: '⚙️', label: t('tama.titulo.opcoes') },
+    { id: 'creditos', emoji: '📜', label: t('tama.titulo.creditos') },
     ...(platform.features.showExitToPortal
       ? [{ id: 'sair', emoji: '🚪', label: t('tama.titulo.sairPortal') }]
       : []),
   ]
 
   const executarMenu = (id) => {
-    sfx.clique()
+    sfx.confirmar()
     platform.haptics.impact('light')
     if (id === 'continuar') setScreen('santuario')
     else if (id === 'novo') setScreen('selecao')
     else if (id === 'opcoes') setQaOpen(true)
+    else if (id === 'creditos') setCreditosOpen(true)
     else if (id === 'sair' && platform.features.showExitToPortal) navigate('/games')
   }
 
@@ -46,7 +48,7 @@ export default function Titulo2() {
       if (item) executarMenu(item.id)
     },
     onToggleQa: () => setQaOpen(!qaOpen),
-    enabled: !qaOpen,
+    enabled: !qaOpen && !creditosOpen,
   })
 
   const previewIds = temSave ? pets.map((p) => p.criaturaId) : [8, 4, 10]

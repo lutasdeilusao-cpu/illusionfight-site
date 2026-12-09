@@ -34,6 +34,14 @@
       "checkin": {
         "title": "Daily check-in",
         "body": "Claim one reward each day. One free freeze per week covers a missed day and saves your streak."
+      },
+      "casa": {
+        "title": "Your home",
+        "body": "Tap the rooms above (or use Z/X and LT/RT) to walk around the house with your pet. Each care action takes you to the right room!"
+      },
+      "passear": {
+        "title": "Time for a walk",
+        "body": "Your pet may go out on its own or when you choose Walk. It returns in 10 to 30 minutes, even with the game closed, and sometimes brings a gift."
       }
     },
     "brand": {
@@ -52,7 +60,8 @@
       "sairPortal": "Exit to LDI Games",
       "menuAria": "Main menu",
       "gamepadConectado": "Gamepad connected",
-      "dicaControles": "🖱️ Mouse/Touch • ⌨️ Arrows + Enter • 🎮 D-Pad + A"
+      "dicaControles": "🖱️ Mouse/Touch • ⌨️ Arrows + Enter • 🎮 D-Pad + A",
+      "creditos": "Credits"
     },
     "selecao": {
       "titulo": "Pick Your Pets",
@@ -87,7 +96,11 @@
       "trocarPara": "Switch to {nome}",
       "gamepadBadge": "🎮 Gamepad",
       "dicaTeclado": "⌨️ Arrows/WASD + Enter • 1-3 Switch Pet • C Pet • T Talk",
-      "dicaGamepad": "🎮 D-Pad + A • LB/RB Switch Pet • X Pet • Y Talk • Start Options"
+      "dicaGamepad": "🎮 D-Pad + A • LB/RB Switch Pet • X Pet • Y Talk • Start Options",
+      "dicaTecladoBase": "⌨️ Arrows/WASD + Enter • Z/X Rooms • C Pet • T Talk • H Options",
+      "dicaTecladoTrocar": "1-3 / Q-E Switch Pet",
+      "dicaGamepadBase": "🎮 D-Pad + A • LT/RT Rooms • X Pet • Y Talk • Start Options",
+      "dicaGamepadTrocar": "LB/RB Switch Pet"
     },
     "cenarios": {
       "dia": "☀️ Sunny Morning",
@@ -107,7 +120,8 @@
       "dormir": "Sleep",
       "acordar": "Wake Up",
       "carinho": "Pet",
-      "conversar": "Talk"
+      "conversar": "Talk",
+      "passear": "Walk"
     },
     "dock": {
       "mercado": "Shop",
@@ -301,7 +315,23 @@
       "drenarBarras": "⚠️ Drain Bars",
       "encherTudo": "✨ Fill Everything (100%)",
       "sortearPets": "🎲 Random 3 Pets",
-      "resetarMissoes": "🎯 Reset Missions"
+      "resetarMissoes": "🎯 Reset Missions",
+      "secaoAudio": "Audio",
+      "secaoJogo": "Game",
+      "secaoAcoes": "Actions",
+      "somFundoLabel": "Background sound",
+      "somFundoAmbiente": "🌿 Ambience",
+      "somFundoRadio": "📻 Radio Nina",
+      "somFundoHint": "Choose between Sanctuary ambience or Radio Nina (turning one on turns the other off).",
+      "volumeMusicaLabel": "Music / ambience volume",
+      "efeitosLabel": "Sound effects & pet voices (SFX)",
+      "efeitosLigados": "🔊 SFX On",
+      "efeitosDesligados": "🔇 SFX Off",
+      "volumeEfeitosLabel": "SFX volume",
+      "voltarMenu": "🏠 Return to Main Menu",
+      "confirmarVoltarMenu": "Return to the main menu? Your progress will be saved.",
+      "confirmar": "Confirm",
+      "creditos": "📜 Credits & Licenses"
     },
     "notificacoesPrompt": {
       "titulo": "Want to get alerts from your pets?",
@@ -327,7 +357,10 @@
       "brincando": "Playing",
       "banho": "Bath Time",
       "sono": "Sleepy",
-      "fome": "Needy"
+      "fome": "Needy",
+      "andando": "Walking",
+      "carinho": "Affection",
+      "cutucar": "Tickles"
     },
     "raridades": {
       "comum": "Common",
@@ -488,6 +521,41 @@
           "Hehe, want an autograph? Gotta earn it with more snuggles first!"
         ]
       }
+    },
+    "casa": {
+      "aria": "Rooms of the house",
+      "sala": "Living Room",
+      "cozinha": "Kitchen",
+      "banheiro": "Bathroom",
+      "quarto": "Bedroom",
+      "quintal": "Backyard",
+      "passear": "Walk",
+      "fora": "{nome} went out for a walk. Back soon!",
+      "dormindo": "Wake {nome} before changing rooms.",
+      "voltou": "{nome} is back from the walk!",
+      "presenteMoedas": "{nome} brought back +{moedas} 🪙!",
+      "presenteItem": "{nome} brought back {item} from the walk!",
+      "pularCaminhada": "Tap or press Enter to skip walking"
+    },
+    "creditos": {
+      "titulo": "📜 Credits",
+      "subtitulo": "LDI Tama · Team, music and audio licenses",
+      "audioTitulo": "Audio & Licenses",
+      "cc0": "CC0 1.0",
+      "licencaPropria": "Pack license",
+      "comercial": "Commercial license",
+      "linhas": [
+        "LDI Tama",
+        "",
+        "Created and directed by",
+        "Isaias Leal",
+        "",
+        "Music",
+        "Isaias Leal Music · Radio Nina",
+        "",
+        "A game from the Lutas de Ilusão universe",
+        "Illusion Fight"
+      ]
     }
   },
   "games": {

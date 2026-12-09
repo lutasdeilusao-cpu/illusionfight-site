@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useLanguage } from '../../../../context/LanguageContext'
+import { useRadio } from '../../../../components/RadioNina/RadioNinaContext'
 import { platform } from '../../../../platform'
 import { REACOES_GRID } from '../data/tama2Catalog'
 import { useTama2Store } from '../store/useTama2Store'
@@ -30,14 +31,24 @@ const IDIOMAS = [
 export default function OpcoesModal() {
   const navigate = useNavigate()
   const { t, locale, changeLocale } = useLanguage()
+  const radio = useRadio()
   const [aba, setAba] = useState('jogo') // 'jogo' | 'acelerado'
   const [permNegada, setPermNegada] = useState(false)
+  const [confirmandoMenu, setConfirmandoMenu] = useState(false)
 
   const {
+    screen,
     qaOpen,
     setQaOpen,
+    setCreditosOpen,
     soundEnabled,
     toggleSound,
+    volumeMusica,
+    setVolumeMusica,
+    volumeEfeitos,
+    setVolumeEfeitos,
+    somFundo,
+    setSomFundo,
     notificationsEnabled,
     setNotificationsEnabled,
     estatisticasAtivas,
@@ -57,11 +68,24 @@ export default function OpcoesModal() {
   } = useTama2Store()
 
   useEffect(() => {
-    if (!qaOpen) return
+    if (!qaOpen) {
+      setConfirmandoMenu(false)
+      return
+    }
+    sfx.abrirPainel()
+    const fechar = () => {
+      sfx.fecharPainel()
+      setQaOpen(false)
+    }
     const onKey = (e) => {
       if (e.key === 'Escape' || e.key.toLowerCase() === 'h') {
         e.preventDefault()
-        setQaOpen(false)
+        if (confirmandoMenu) {
+          sfx.voltar()
+          setConfirmandoMenu(false)
+        } else {
+          fechar()
+        }
       }
     }
     window.addEventListener('keydown', onKey)
@@ -76,7 +100,7 @@ export default function OpcoesModal() {
         const bDown = Boolean(pad.buttons?.[1]?.pressed)
         const sDown = Boolean(pad.buttons?.[9]?.pressed)
         if ((bDown && !prevB) || (sDown && !prevStart)) {
-          setQaOpen(false)
+          fechar()
           return
         }
         prevB = bDown
@@ -90,12 +114,34 @@ export default function OpcoesModal() {
       window.removeEventListener('keydown', onKey)
       cancelAnimationFrame(rafId)
     }
-  }, [qaOpen, setQaOpen])
+  }, [qaOpen, confirmandoMenu, setQaOpen])
 
   if (!qaOpen) return null
 
+  const emGameplay = screen === 'santuario'
+  const fundoEfetivo = radio.tocando ? 'radio' : somFundo
+
+  const fecharModal = () => {
+    sfx.fecharPainel()
+    setQaOpen(false)
+  }
+
+  const escolherSomFundo = (modo) => {
+    sfx.alternar()
+    platform.haptics.impact('light')
+    setSomFundo(modo)
+    if (modo === 'radio') {
+      if (!radio.tocando) {
+        if (radio.faixaAtual) radio.alternar()
+        else radio.ligar('escolha')
+      }
+    } else if (radio.tocando) {
+      radio.alternar()
+    }
+  }
+
   const handleToggleNotif = async () => {
-    sfx.clique()
+    sfx.alternar()
     if (notificationsEnabled) {
       setNotificationsEnabled(false)
       setPermNegada(false)
@@ -115,16 +161,23 @@ export default function OpcoesModal() {
   }
 
   return (
-    <div className="t2-qa-backdrop" onClick={() => setQaOpen(false)}>
-      <div className="t2-qa-panel" onClick={(e) => e.stopPropagation()}>
+    <div className="t2-qa-backdrop" onClick={fecharModal}>
+      <div
+        className="t2-qa-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-label={t('tama.opcoes.titulo')}
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="t2-qa-header">
           <div>
             <strong>{t('tama.opcoes.titulo')}</strong>
             <span className="t2-qa-sub">{t('tama.opcoes.subtitulo')}</span>
           </div>
           <button
+            type="button"
             className="t2-qa-close"
-            onClick={() => setQaOpen(false)}
+            onClick={fecharModal}
             aria-label={t('tama.opcoes.fecharAria')}
           >
             ✕
@@ -134,14 +187,22 @@ export default function OpcoesModal() {
         {platform.features.showQaTools && (
           <div className="t2-opt-tabs">
             <button
+              type="button"
               className={`t2-opt-tab ${aba === 'jogo' ? 'is-on' : ''}`}
-              onClick={() => setAba('jogo')}
+              onClick={() => {
+                sfx.swipe()
+                setAba('jogo')
+              }}
             >
               {t('tama.opcoes.abaJogo')}
             </button>
             <button
+              type="button"
               className={`t2-opt-tab ${aba === 'acelerado' ? 'is-on' : ''}`}
-              onClick={() => setAba('acelerado')}
+              onClick={() => {
+                sfx.swipe()
+                setAba('acelerado')
+              }}
             >
               {t('tama.opcoes.abaAcelerado')}
             </button>
@@ -150,119 +211,261 @@ export default function OpcoesModal() {
 
         {aba === 'jogo' || !platform.features.showQaTools ? (
           <>
-            <div className="t2-qa-section">
-              <label>{t('tama.opcoes.audioLabel')}</label>
-              <button
-                className={`t2-qa-btn t2-btn-full ${soundEnabled ? 'is-ok' : ''}`}
-                onClick={() => {
-                  toggleSound()
-                  platform.haptics.impact('light')
-                }}
-              >
-                {soundEnabled ? t('tama.opcoes.somLigado') : t('tama.opcoes.somMutado')}
-              </button>
-            </div>
+            {/* ── SEÇÃO ÁUDIO ── */}
+            <div className="t2-opt-group">
+              <h3 className="t2-opt-group-title">{t('tama.opcoes.secaoAudio')}</h3>
 
-            <div className="t2-qa-section">
-              <label>{t('tama.opcoes.idiomaLabel')}</label>
-              <div className="t2-qa-grid-3">
-                {IDIOMAS.map((lang) => (
-                  <button
-                    key={lang.code}
-                    className={`t2-qa-btn ${locale === lang.code ? 'is-on' : ''}`}
-                    onClick={() => {
-                      sfx.clique()
-                      trackTama('language_change', { idioma: lang.code })
-                      changeLocale(lang.code)
-                    }}
-                  >
-                    {lang.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {platform.features.supportsLocalNotifications && (
               <div className="t2-qa-section">
-                <label>{t('tama.opcoes.notificacoesLabel')}</label>
-                <button
-                  className={`t2-qa-btn t2-btn-full ${notificationsEnabled ? 'is-ok' : ''}`}
-                  onClick={handleToggleNotif}
-                >
-                  {notificationsEnabled ? t('tama.opcoes.notifLigadas') : t('tama.opcoes.notifDesligadas')}
-                </button>
-                {permNegada && <p className="t2-opt-warn">{t('tama.opcoes.notifPermissaoNegada')}</p>}
-              </div>
-            )}
-
-            <div className="t2-qa-section">
-              <label>{t('tama.opcoes.estatisticasLabel')}</label>
-              <button
-                className={`t2-qa-btn t2-btn-full ${estatisticasAtivas ? 'is-ok' : ''}`}
-                onClick={() => {
-                  sfx.clique()
-                  setEstatisticasAtivas(!estatisticasAtivas)
-                }}
-              >
-                {estatisticasAtivas ? t('tama.opcoes.estatisticasLigadas') : t('tama.opcoes.estatisticasDesligadas')}
-              </button>
-              <p className="t2-opt-hint">{t('tama.opcoes.estatisticasExplica')}</p>
-            </div>
-
-            <div className="t2-qa-section">
-              <label>{t('tama.opcoes.horarioLabel')}</label>
-              <div className="t2-qa-grid-4">
-                {PERIODOS.map((p) => (
+                <label>{t('tama.opcoes.somFundoLabel')}</label>
+                <div className="t2-qa-grid-2" role="radiogroup" aria-label={t('tama.opcoes.somFundoLabel')}>
                   <button
-                    key={p.val}
-                    className={`t2-qa-btn ${forcedTimeOfDay === p.val ? 'is-on' : ''}`}
-                    onClick={() => {
-                      sfx.clique()
-                      setForcedTimeOfDay(p.val)
-                    }}
+                    type="button"
+                    role="radio"
+                    aria-checked={fundoEfetivo === 'ambiente'}
+                    className={`t2-qa-btn ${fundoEfetivo === 'ambiente' ? 'is-ok' : ''}`}
+                    onClick={() => escolherSomFundo('ambiente')}
                   >
-                    {t(`tama.opcoes.${p.key}`)}
+                    {t('tama.opcoes.somFundoAmbiente')}
                   </button>
-                ))}
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={fundoEfetivo === 'radio'}
+                    className={`t2-qa-btn ${fundoEfetivo === 'radio' ? 'is-on' : ''}`}
+                    onClick={() => escolherSomFundo('radio')}
+                  >
+                    {t('tama.opcoes.somFundoRadio')}
+                  </button>
+                </div>
+                <p className="t2-opt-hint">{t('tama.opcoes.somFundoHint')}</p>
+              </div>
+
+              <div className="t2-qa-section">
+                <div className="t2-vol-head">
+                  <label htmlFor="t2-vol-musica">{t('tama.opcoes.volumeMusicaLabel')}</label>
+                  <span>{volumeMusica}/10</span>
+                </div>
+                <input
+                  id="t2-vol-musica"
+                  type="range"
+                  className="t2-vol-slider"
+                  min="0"
+                  max="10"
+                  step="1"
+                  value={volumeMusica}
+                  onChange={(e) => {
+                    const v = Number(e.target.value)
+                    setVolumeMusica(v)
+                    if (fundoEfetivo === 'radio') radio.setVolume(v / 10)
+                  }}
+                />
+              </div>
+
+              <div className="t2-qa-section">
+                <label>{t('tama.opcoes.efeitosLabel')}</label>
+                <button
+                  type="button"
+                  className={`t2-qa-btn t2-btn-full ${soundEnabled ? 'is-ok' : ''}`}
+                  onClick={() => {
+                    const proximo = !soundEnabled
+                    toggleSound()
+                    if (proximo) setTimeout(() => sfx.alternar(), 20)
+                    platform.haptics.impact('light')
+                  }}
+                >
+                  {soundEnabled ? t('tama.opcoes.efeitosLigados') : t('tama.opcoes.efeitosDesligados')}
+                </button>
+              </div>
+
+              <div className="t2-qa-section">
+                <div className="t2-vol-head">
+                  <label htmlFor="t2-vol-efeitos">{t('tama.opcoes.volumeEfeitosLabel')}</label>
+                  <span>{volumeEfeitos}/10</span>
+                </div>
+                <input
+                  id="t2-vol-efeitos"
+                  type="range"
+                  className="t2-vol-slider"
+                  min="0"
+                  max="10"
+                  step="1"
+                  disabled={!soundEnabled}
+                  value={volumeEfeitos}
+                  onChange={(e) => {
+                    setVolumeEfeitos(Number(e.target.value))
+                    sfx.alternar()
+                  }}
+                />
               </div>
             </div>
 
-            <div className="t2-qa-section">
-              <label>{t('tama.opcoes.navegacaoLabel')}</label>
-              <div className="t2-qa-grid-2">
-                <button
-                  className="t2-qa-btn"
-                  onClick={() => {
-                    sfx.clique()
-                    setScreen('titulo')
-                    setQaOpen(false)
-                  }}
-                >
-                  {t('tama.opcoes.telaInicial')}
-                </button>
-                <button
-                  className="t2-qa-btn"
-                  onClick={() => {
-                    sfx.clique()
-                    setScreen('selecao')
-                    setQaOpen(false)
-                  }}
-                >
-                  {t('tama.opcoes.trocarGrupo')}
-                </button>
-                {platform.features.showExitToPortal && (
+            {/* ── SEÇÃO JOGO ── */}
+            <div className="t2-opt-group">
+              <h3 className="t2-opt-group-title">{t('tama.opcoes.secaoJogo')}</h3>
+
+              <div className="t2-qa-section">
+                <label>{t('tama.opcoes.idiomaLabel')}</label>
+                <div className="t2-qa-grid-3">
+                  {IDIOMAS.map((lang) => (
+                    <button
+                      key={lang.code}
+                      type="button"
+                      className={`t2-qa-btn ${locale === lang.code ? 'is-on' : ''}`}
+                      onClick={() => {
+                        sfx.alternar()
+                        trackTama('language_change', { idioma: lang.code })
+                        changeLocale(lang.code)
+                      }}
+                    >
+                      {lang.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="t2-qa-section">
+                <label>{t('tama.opcoes.horarioLabel')}</label>
+                <div className="t2-qa-grid-4">
+                  {PERIODOS.map((p) => (
+                    <button
+                      key={p.val}
+                      type="button"
+                      className={`t2-qa-btn ${forcedTimeOfDay === p.val ? 'is-on' : ''}`}
+                      onClick={() => {
+                        sfx.alternar()
+                        setForcedTimeOfDay(p.val)
+                      }}
+                    >
+                      {t(`tama.opcoes.${p.key}`)}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {platform.features.supportsLocalNotifications && (
+                <div className="t2-qa-section">
+                  <label>{t('tama.opcoes.notificacoesLabel')}</label>
                   <button
-                    className="t2-qa-btn is-warn t2-btn-span-all"
+                    type="button"
+                    className={`t2-qa-btn t2-btn-full ${notificationsEnabled ? 'is-ok' : ''}`}
+                    onClick={handleToggleNotif}
+                  >
+                    {notificationsEnabled ? t('tama.opcoes.notifLigadas') : t('tama.opcoes.notifDesligadas')}
+                  </button>
+                  {permNegada && <p className="t2-opt-warn">{t('tama.opcoes.notifPermissaoNegada')}</p>}
+                </div>
+              )}
+
+              <div className="t2-qa-section">
+                <label>{t('tama.opcoes.estatisticasLabel')}</label>
+                <button
+                  type="button"
+                  className={`t2-qa-btn t2-btn-full ${estatisticasAtivas ? 'is-ok' : ''}`}
+                  onClick={() => {
+                    sfx.alternar()
+                    setEstatisticasAtivas(!estatisticasAtivas)
+                  }}
+                >
+                  {estatisticasAtivas ? t('tama.opcoes.estatisticasLigadas') : t('tama.opcoes.estatisticasDesligadas')}
+                </button>
+                <p className="t2-opt-hint">{t('tama.opcoes.estatisticasExplica')}</p>
+              </div>
+            </div>
+
+            {/* ── SEÇÃO AÇÕES ── */}
+            <div className="t2-opt-group">
+              <h3 className="t2-opt-group-title">{t('tama.opcoes.secaoAcoes')}</h3>
+
+              {confirmandoMenu ? (
+                <div className="t2-confirm-box" role="alertdialog" aria-label={t('tama.opcoes.voltarMenu')}>
+                  <p>{t('tama.opcoes.confirmarVoltarMenu')}</p>
+                  <div className="t2-qa-grid-2">
+                    <button
+                      type="button"
+                      className="t2-qa-btn"
+                      onClick={() => {
+                        sfx.voltar()
+                        setConfirmandoMenu(false)
+                      }}
+                    >
+                      {t('tama.bonus.cancelar')}
+                    </button>
+                    <button
+                      type="button"
+                      className="t2-qa-btn is-warn"
+                      onClick={() => {
+                        sfx.confirmar()
+                        setConfirmandoMenu(false)
+                        setQaOpen(false)
+                        setScreen('titulo')
+                      }}
+                    >
+                      {t('tama.opcoes.confirmar')}
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div className="t2-qa-grid-2">
+                  {emGameplay && (
+                    <>
+                      <button
+                        type="button"
+                        className="t2-qa-btn"
+                        onClick={() => {
+                          sfx.confirmar()
+                          setQaOpen(false)
+                          setScreen('selecao')
+                        }}
+                      >
+                        {t('tama.opcoes.trocarGrupo')}
+                      </button>
+                      <button
+                        type="button"
+                        className="t2-qa-btn"
+                        onClick={() => {
+                          sfx.abrirPainel()
+                          setConfirmandoMenu(true)
+                        }}
+                      >
+                        {t('tama.opcoes.voltarMenu')}
+                      </button>
+                    </>
+                  )}
+                  <button
+                    type="button"
+                    className={`t2-qa-btn ${!emGameplay ? 't2-btn-span-all' : ''}`}
                     onClick={() => {
-                      sfx.clique()
+                      sfx.confirmar()
                       setQaOpen(false)
-                      navigate('/games')
+                      setCreditosOpen(true)
                     }}
                   >
-                    {t('tama.opcoes.sairPortal')}
+                    {t('tama.opcoes.creditos')}
                   </button>
-                )}
-              </div>
+                  {emGameplay && (
+                    <button
+                      type="button"
+                      className="t2-qa-btn"
+                      onClick={fecharModal}
+                    >
+                      {t('tama.opcoes.fecharAria')}
+                    </button>
+                  )}
+                  {platform.features.showExitToPortal && (
+                    <button
+                      type="button"
+                      className="t2-qa-btn is-warn t2-btn-span-all"
+                      onClick={() => {
+                        sfx.voltar()
+                        setQaOpen(false)
+                        navigate('/games')
+                      }}
+                    >
+                      {t('tama.opcoes.sairPortal')}
+                    </button>
+                  )}
+                </div>
+              )}
             </div>
           </>
         ) : (
@@ -273,8 +476,12 @@ export default function OpcoesModal() {
                 {SPEEDS.map((s) => (
                   <button
                     key={s.val}
+                    type="button"
                     className={`t2-qa-btn ${timeScale === s.val ? 'is-on' : ''}`}
-                    onClick={() => setTimeScale(s.val)}
+                    onClick={() => {
+                      sfx.alternar()
+                      setTimeScale(s.val)
+                    }}
                   >
                     {t(`tama.opcoes.${s.key}`)}
                   </button>
@@ -286,7 +493,7 @@ export default function OpcoesModal() {
               <label>{t('tama.opcoes.reacoesLabel')}</label>
               <div className="t2-qa-grid-3">
                 {Object.entries(REACOES_GRID).map(([key, info]) => (
-                  <button key={key} className="t2-qa-btn" onClick={() => forcarReacao(key)}>
+                  <button key={key} type="button" className="t2-qa-btn" onClick={() => forcarReacao(key)}>
                     {info.emoji} {t(`tama.reacoes.${key}`)}
                   </button>
                 ))}
@@ -296,28 +503,30 @@ export default function OpcoesModal() {
             <div className="t2-qa-section">
               <label>{t('tama.opcoes.acoesRapidasLabel')}</label>
               <div className="t2-qa-grid-2">
-                <button className="t2-qa-btn" onClick={dispararBanter}>
+                <button type="button" className="t2-qa-btn" onClick={dispararBanter}>
                   {t('tama.opcoes.conversaPets')}
                 </button>
-                <button className="t2-qa-btn" onClick={subirAmizade}>
+                <button type="button" className="t2-qa-btn" onClick={subirAmizade}>
                   {t('tama.opcoes.maisAmizade')}
                 </button>
-                <button className="t2-qa-btn is-warn" onClick={drenarBarras}>
+                <button type="button" className="t2-qa-btn is-warn" onClick={drenarBarras}>
                   {t('tama.opcoes.drenarBarras')}
                 </button>
-                <button className="t2-qa-btn is-ok" onClick={encherTudo}>
+                <button type="button" className="t2-qa-btn is-ok" onClick={encherTudo}>
                   {t('tama.opcoes.encherTudo')}
                 </button>
                 <button
+                  type="button"
                   className="t2-qa-btn"
                   onClick={() => {
+                    sfx.itemNovo()
                     sortearTresPets()
                     setQaOpen(false)
                   }}
                 >
                   {t('tama.opcoes.sortearPets')}
                 </button>
-                <button className="t2-qa-btn" onClick={resetarMissoes}>
+                <button type="button" className="t2-qa-btn" onClick={resetarMissoes}>
                   {t('tama.opcoes.resetarMissoes')}
                 </button>
               </div>

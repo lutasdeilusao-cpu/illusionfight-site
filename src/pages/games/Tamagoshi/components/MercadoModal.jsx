@@ -29,9 +29,11 @@ export default function MercadoModal({ open, onClose }) {
 
   useEffect(() => {
     if (!open) return
+    sfx.abrirPainel()
     const onKey = (e) => {
       if (e.key === 'Escape') {
         e.preventDefault()
+        sfx.fecharPainel()
         onClose()
       }
     }
@@ -51,9 +53,11 @@ export default function MercadoModal({ open, onClose }) {
   const petNome = activePet?.apelido || (activePet ? getCriaturaById(activePet.criaturaId).nome : '')
 
   const handleComprar = (item) => {
+    const tinha = item.permanente ? (upgrades || []).includes(item.id) : (inventario?.[item.id] || 0) > 0
     const res = comprarItemMercado(item.id)
     if (res.ok) {
       sfx.compra()
+      if (item.permanente || !tinha) sfx.itemNovo()
       platform.haptics.notification('success')
       setAviso({ tipo: 'ok', texto: t('tama.mercado.comprouToast', { item: t(`tama.mercado.itens.${item.id}.nome`) }) })
     } else if (res.motivo === 'sem_moedas') {
@@ -64,9 +68,16 @@ export default function MercadoModal({ open, onClose }) {
   }
 
   const handleUsar = (itemId) => {
+    const item = getItemMercado(itemId)
     const ok = usarItemMercado(itemId)
     if (ok) {
-      sfx.conclusao()
+      if (itemId === 'nectar_ancestral' || itemId === 'soneca_dourada') sfx.beber()
+      else if (item?.categoria === 'comida') sfx.comer()
+      else sfx.banho()
+      if (activePet) {
+        const c = getCriaturaById(activePet.criaturaId)
+        sfx.vozPet(c.slug, item?.categoria === 'comida' ? 'comendo' : 'feliz')
+      }
       platform.haptics.impact('medium')
       setAviso({
         tipo: 'ok',
@@ -75,6 +86,8 @@ export default function MercadoModal({ open, onClose }) {
           item: t(`tama.mercado.itens.${itemId}.nome`),
         }),
       })
+    } else {
+      sfx.erro()
     }
   }
 
@@ -111,16 +124,16 @@ export default function MercadoModal({ open, onClose }) {
         )}
 
         <div className="t2-market-tabs">
-          <button className={`t2-opt-tab ${aba === 'comida' ? 'is-on' : ''}`} onClick={() => setAba('comida')}>
+          <button className={`t2-opt-tab ${aba === 'comida' ? 'is-on' : ''}`} onClick={() => { sfx.swipe(); setAba('comida') }}>
             {t('tama.mercado.abaComida')}
           </button>
-          <button className={`t2-opt-tab ${aba === 'cuidado' ? 'is-on' : ''}`} onClick={() => setAba('cuidado')}>
+          <button className={`t2-opt-tab ${aba === 'cuidado' ? 'is-on' : ''}`} onClick={() => { sfx.swipe(); setAba('cuidado') }}>
             {t('tama.mercado.abaCuidado')}
           </button>
-          <button className={`t2-opt-tab ${aba === 'santuario' ? 'is-on' : ''}`} onClick={() => setAba('santuario')}>
+          <button className={`t2-opt-tab ${aba === 'santuario' ? 'is-on' : ''}`} onClick={() => { sfx.swipe(); setAba('santuario') }}>
             {t('tama.mercado.abaSantuario')}
           </button>
-          <button className={`t2-opt-tab ${aba === 'mochila' ? 'is-on' : ''}`} onClick={() => setAba('mochila')}>
+          <button className={`t2-opt-tab ${aba === 'mochila' ? 'is-on' : ''}`} onClick={() => { sfx.swipe(); setAba('mochila') }}>
             {t('tama.mercado.abaMochila')} ({totalMochila})
           </button>
         </div>

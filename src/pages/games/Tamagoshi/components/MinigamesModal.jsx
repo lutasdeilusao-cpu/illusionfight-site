@@ -72,11 +72,17 @@ export default function MinigamesModal({ open, onClose }) {
 
   useEffect(() => {
     if (!open) return
+    sfx.abrirPainel()
     const onKey = (e) => {
       if (e.key === 'Escape') {
         e.preventDefault()
-        if (fase === 'hub') onClose()
-        else setFase('hub')
+        if (fase === 'hub') {
+          sfx.fecharPainel()
+          onClose()
+        } else {
+          sfx.voltar()
+          setFase('hub')
+        }
       }
     }
     window.addEventListener('keydown', onKey)
@@ -107,7 +113,7 @@ export default function MinigamesModal({ open, onClose }) {
       setErroEnergia(true)
       return
     }
-    sfx.sucesso()
+    sfx.minigameInicio()
     platform.haptics.impact('light')
     trackTama('minigame_start', { jogo: jogo.id, dificuldade })
     setErroEnergia(false)
@@ -126,10 +132,13 @@ export default function MinigamesModal({ open, onClose }) {
       tempoMs,
     })
     if (venceu) {
-      sfx.conclusao()
+      sfx.minigameVitoria()
+      if (resumo?.novoRecorde) sfx.notificacao()
+      if (resumo?.subiuNivel) sfx.levelUp()
+      if (activeCriatura) sfx.vozPet(activeCriatura.slug, 'brincando')
       platform.haptics.notification('success')
     } else {
-      sfx.erro()
+      sfx.minigameDerrota()
       platform.haptics.impact('medium')
     }
     setResultado({ venceu, tempoMs, ...resumo })

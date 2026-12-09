@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import bgDia from '../arte/cenario-dia.webp'
 import bgTarde from '../arte/cenario-tarde.webp'
 import bgNoite from '../arte/cenario-noite.webp'
@@ -7,11 +7,17 @@ import { platform } from '../../../../platform'
 import { getCriaturaById, resolverFalaPet } from '../data/tama2Catalog'
 import { BAU_DIARIO_RECOMPENSA, STREAK_RECOMPENSAS, dataLocalHoje } from '../data/tama2Economy'
 import {
+  MOEDAS_PASSEIO,
+  TAMA_COMODOS,
   calcularPeriodoDia,
+  petEstaFora,
+  podePassear,
   podeResgatarCheckin,
+  querPassear,
   resolverReacaoNatural,
   useTama2Store,
 } from '../store/useTama2Store'
+import { setTamaAmbiente } from '../engine/tamaAudio'
 import { sincronizarNotificacoesTama } from '../engine/tamaNotifications'
 import { sfx } from '../sfx'
 import TamaSprite6x from '../components/TamaSprite6x'
@@ -23,10 +29,32 @@ import { trackTama } from '../engine/tamaAnalytics'
 import { socialReward, streakStatus } from '../store/tamaProgress'
 import { useTamaInput } from '../components/useTamaInput'
 
-const CENARIOS = {
+const CENARIOS_BASE = {
   dia:   { img: bgDia,   key: 'tama.cenarios.dia' },
   tarde: { img: bgTarde, key: 'tama.cenarios.tarde' },
   noite: { img: bgNoite, key: 'tama.cenarios.noite' },
+}
+
+// Cenários específicos por cômodo/período (carregados automaticamente quando existirem)
+const COMODO_CENARIOS_GLOB = import.meta.glob('../arte/comodo-*.webp', {
+  eager: true,
+  import: 'default',
+})
+
+function resolverImagemCenario(periodo, comodo) {
+  if (comodo && comodo !== 'sala') {
+    const especifico = COMODO_CENARIOS_GLOB[`../arte/comodo-${comodo}-${periodo}.webp`]
+    if (especifico) return especifico
+  }
+  return (CENARIOS_BASE[periodo] || CENARIOS_BASE.dia).img
+}
+
+const COMODO_ICONES = {
+  sala: '🛋️',
+  cozinha: '🍳',
+  banheiro: '🛁',
+  quarto: '🛏️',
+  quintal: '🌳',
 }
 
 const ACOES = [
@@ -38,6 +66,7 @@ const ACOES = [
   { id: 'conversar', emoji: '💬' },
   { id: 'mercado',   emoji: '🏪' },
   { id: 'minigames', emoji: '🕹️' },
+  { id: 'passear',   emoji: '🌳' },
 ]
 
 function StatBar({ icon, label, value, color }) {
@@ -51,8 +80,11 @@ function StatBar({ icon, label, value, color }) {
         </span>
         <strong>{pct}%</strong>
       </div>
-      <div className="t2-stat-track">
-        <div className="t2-stat-fill" style={{ width: `${pct}%`, background: low ? '#EF4444' : color }} />
+      <div className="t2-stat-track is-framed">
+        <div
+          className="t2-stat-fill"
+          style={{ '--stat-pct': `${pct}%`, '--stat-color': low ? '#EF4444' : color }}
+        />
       </div>
     </div>
   )
@@ -70,6 +102,7 @@ export default function Santuario2() {
     setScreen,
     toggleQa,
     qaOpen,
+    creditosOpen,
     timeScale,
     forcedTimeOfDay,
     moedas,
@@ -89,6 +122,10 @@ export default function Santuario2() {
     resgatarCheckinDiario,
     resgatarBauDiario,
     renomearPet,
+    mudarComodo,
+    iniciarPasseio,
+    confirmarRetornoPasseio,
+    mostrarToast,
     limparToast,
     tick,
   } = useTama2Store()
@@ -101,30 +138,216 @@ export default function Santuario2() {
   const [editandoNome, setEditandoNome] = useState(false)
   const [novoNome, setNovoNome] = useState('')
   const [pendingLesson, setPendingLesson] = useState(null)
+  const [travessia, setTravessia] = useState(null) // { petUid, dir, fase: 'saindo' | 'fade' | 'entrando' }
+
+  const pendingAfterLessonRef = useRef(null)
+  const travessiaTimersRef = useRef([])
+  const travessiaFinalizeRef = useRef(null)
+  const proximaVozRef = useRef(Date.now() + (20 + Math.random() * 20) * 1000)
+  const petObsRef = useRef({ uid: null, atencao: false, dormindo: false })
+
   const lesson = tutorialsSkipped ? null : !tutorialsSeen.santuario ? 'santuario' : pendingLesson
+
+  const activePet = pets[activeIndex] || pets[0]
+  const activeCriatura = activePet ? getCriaturaById(activePet.criaturaId) : null
+  const activeNome = activePet?.apelido || activeCriatura?.nome || ''
+  const comodoAtual = activePet?.comodo || 'sala'
+  const periodo = calcularPeriodoDia(forcedTimeOfDay)
 
   useEffect(() => { tick() }, [tick])
 
+  // Sincroniza som ambiente do período (volume reduzido dentro de casa vs quintal)
+  useEffect(() => {
+    setTamaAmbiente(periodo, comodoAtual !== 'quintal')
+  }, [periodo, comodoAtual])
+
+  // Limpa timers de travessia ao desmontar
+  useEffect(() => {
+    return () => {
+      travessiaTimersRef.current.forEach(clearTimeout)
+      travessiaTimersRef.current = []
+    }
+  }, [])
+
+  const tocarVoz = useCallback((pet, emocao) => {
+    if (!pet) return
+    const c = getCriaturaById(pet.criaturaId)
+    sfx.vozPet(c.slug, emocao)
+    proximaVozRef.current = Date.now() + (20 + Math.random() * 20) * 1000
+  }, [])
+
   const closeLesson = (skipAll = false) => {
+    sfx.fecharPainel()
     tick(true)
     dismissTutorial(lesson, skipAll)
     setPendingLesson(null)
+    const after = pendingAfterLessonRef.current
+    pendingAfterLessonRef.current = null
+    if (after) after()
   }
 
-  const teach = (id) => {
+  const teach = (id, afterFn = null) => {
     if (tutorialsSkipped || tutorialsSeen[id]) return false
+    pendingAfterLessonRef.current = afterFn
     setPendingLesson(id)
     return true
   }
 
+  const pularTravessia = useCallback(() => {
+    if (!travessia) return
+    travessiaTimersRef.current.forEach(clearTimeout)
+    travessiaTimersRef.current = []
+    const fn = travessiaFinalizeRef.current
+    travessiaFinalizeRef.current = null
+    setTravessia(null)
+    if (fn) fn()
+  }, [travessia])
+
+  const executarTravessiaComodo = useCallback((pet, destino, depois = null, dirForcada = 0) => {
+    if (!pet) return
+    if (pet.comodo === destino) {
+      depois?.()
+      return
+    }
+    const idxAtual = TAMA_COMODOS.indexOf(pet.comodo || 'sala')
+    const idxDest = TAMA_COMODOS.indexOf(destino)
+    const dir = dirForcada || (idxDest >= idxAtual ? 1 : -1)
+
+    travessiaTimersRef.current.forEach(clearTimeout)
+    travessiaTimersRef.current = []
+
+    const concluirAgora = () => {
+      mudarComodo(pet.uid, destino)
+      depois?.()
+    }
+    travessiaFinalizeRef.current = concluirAgora
+
+    setTravessia({ petUid: pet.uid, dir, fase: 'saindo' })
+    sfx.passos()
+
+    const t1 = setTimeout(() => {
+      setTravessia({ petUid: pet.uid, dir, fase: 'fade' })
+      sfx.porta()
+      mudarComodo(pet.uid, destino)
+    }, 180)
+
+    const t2 = setTimeout(() => {
+      setTravessia({ petUid: pet.uid, dir, fase: 'entrando' })
+      sfx.passos()
+    }, 360)
+
+    const t3 = setTimeout(() => {
+      travessiaFinalizeRef.current = null
+      setTravessia(null)
+      depois?.()
+    }, 560)
+
+    travessiaTimersRef.current = [t1, t2, t3]
+  }, [mudarComodo])
+
+  const iniciarSaidaPasseio = useCallback((pet) => {
+    if (!pet || !podePassear(pet)) return
+    const finalizarSaida = () => {
+      sfx.porta()
+      iniciarPasseio(pet.uid)
+    }
+    if (pet.uid === activePet?.uid) {
+      executarTravessiaComodo(pet, 'quintal', () => {
+        travessiaTimersRef.current.forEach(clearTimeout)
+        travessiaTimersRef.current = []
+        travessiaFinalizeRef.current = finalizarSaida
+        setTravessia({ petUid: pet.uid, dir: 1, fase: 'saindo' })
+        sfx.passos()
+        const t1 = setTimeout(() => {
+          travessiaFinalizeRef.current = null
+          setTravessia(null)
+          finalizarSaida()
+        }, 240)
+        travessiaTimersRef.current = [t1]
+      })
+    } else {
+      finalizarSaida()
+    }
+  }, [activePet?.uid, executarTravessiaComodo, iniciarPasseio])
+
+  // Loop principal 1s: tick, dia novo, retorno/saída de passeio e vozes espontâneas
   useEffect(() => {
     const id = setInterval(() => {
+      const agora = Date.now()
       tick(Boolean(lesson))
       if (missoesData !== dataLocalHoje()) verificarNovoDia()
-      setNow(Date.now())
+      setNow(agora)
+
+      const st = useTama2Store.getState()
+      const petAtivo = st.pets[st.activeIndex] || st.pets[0]
+      if (!petAtivo) return
+
+      const semOverlay = !lesson && !st.qaOpen && !st.creditosOpen && !atividade && !mercadoOpen && !minigamesOpen && !editandoNome
+
+      // Vozes automáticas (acordou sozinho, precisa atenção ou espontânea a cada 20-40s)
+      if (semOverlay && !travessia && !petEstaFora(petAtivo) && !document.hidden) {
+        const atencao = petAtivo.fome < 30 || petAtivo.higiene < 25 || petAtivo.diversao < 25
+        const obs = petObsRef.current
+        const mesmoPet = obs.uid === petAtivo.uid
+        if (mesmoPet && obs.dormindo && !petAtivo.dormindo) {
+          sfx.acordar()
+          tocarVoz(petAtivo, 'feliz')
+        } else if (atencao && (!mesmoPet || !obs.atencao) && !petAtivo.dormindo) {
+          tocarVoz(petAtivo, 'triste')
+        } else if (agora >= proximaVozRef.current) {
+          const emo = petAtivo.dormindo ? 'dormindo' : atencao ? 'triste' : Math.random() < 0.5 ? 'feliz' : 'chamando'
+          tocarVoz(petAtivo, emo)
+        }
+        petObsRef.current = { uid: petAtivo.uid, atencao, dormindo: Boolean(petAtivo.dormindo) }
+      }
+
+      // Retorno e saída espontânea de passeios
+      if (semOverlay && !travessia) {
+        const voltando = st.pets.find((p) => p.retornoPasseioPendente && p.comodo === (petAtivo.comodo || 'sala'))
+        if (voltando) {
+          const nome = voltando.apelido || getCriaturaById(voltando.criaturaId).nome
+          sfx.porta()
+          tocarVoz(voltando, 'feliz')
+          if (voltando.presentePasseio === 'moedas') {
+            sfx.moeda()
+            mostrarToast('tama.casa.presenteMoedas', { nome, moedas: MOEDAS_PASSEIO })
+          } else if (voltando.presentePasseio) {
+            sfx.itemNovo()
+            mostrarToast('tama.casa.presenteItem', {
+              nome,
+              item: t(`tama.mercado.itens.${voltando.presentePasseio}.nome`),
+            })
+          } else {
+            sfx.sucesso()
+            mostrarToast('tama.casa.voltou', { nome })
+          }
+          confirmarRetornoPasseio(voltando.uid)
+          return
+        }
+
+        const querSair = st.pets.find((p) => querPassear(p, agora))
+        if (querSair) {
+          iniciarSaidaPasseio(querSair)
+        }
+      }
     }, 1000)
     return () => clearInterval(id)
-  }, [tick, verificarNovoDia, missoesData, lesson])
+  }, [
+    tick,
+    verificarNovoDia,
+    missoesData,
+    lesson,
+    atividade,
+    mercadoOpen,
+    minigamesOpen,
+    editandoNome,
+    travessia,
+    tocarVoz,
+    mostrarToast,
+    confirmarRetornoPasseio,
+    iniciarSaidaPasseio,
+    t,
+  ])
 
   useEffect(() => {
     if (lesson || pets.length < 2) return
@@ -140,7 +363,7 @@ export default function Santuario2() {
     return () => clearTimeout(id)
   }, [ultimoToast, limparToast])
 
-  // Botao Voltar fecha modais do Santuario antes de sair da tela
+  // Botao Voltar fecha modais do Santuario antes de qualquer coisa
   useEffect(() => {
     if (!platform.features.supportsHardwareBack) return
     return platform.navigation.onBackButton(() => {
@@ -153,10 +376,6 @@ export default function Santuario2() {
     })
   }, [atividade, mercadoOpen, minigamesOpen, editandoNome, lesson])
 
-  const activePet = pets[activeIndex] || pets[0]
-  const activeCriatura = activePet ? getCriaturaById(activePet.criaturaId) : null
-  const activeNome = activePet?.apelido || activeCriatura?.nome || ''
-
   const spawnHeart = (emoji = '❤️') => {
     const id = Date.now() + Math.random()
     setHearts((h) => [...h.slice(-5), { id, emoji, x: 40 + Math.random() * 20 }])
@@ -165,56 +384,168 @@ export default function Santuario2() {
     }, 1100)
   }
 
+  const garantirPresente = () => {
+    if (!activePet || !petEstaFora(activePet)) return true
+    sfx.erro()
+    mostrarToast('tama.casa.fora', { nome: activeNome })
+    return false
+  }
+
+  const garantirAcordado = () => {
+    if (!activePet || !activePet.dormindo) return true
+    sfx.erro()
+    mostrarToast('tama.casa.dormindo', { nome: activeNome })
+    return false
+  }
+
+  const handleTrocarComodo = (destino, dir = 0) => {
+    if (travessia) { pularTravessia(); return }
+    if (!garantirPresente() || !garantirAcordado()) return
+    if (destino === comodoAtual) return
+    const ir = () => executarTravessiaComodo(activePet, destino, null, dir)
+    if (!teach('casa', ir)) ir()
+  }
+
+  const ciclarComodo = (delta) => {
+    const idx = TAMA_COMODOS.indexOf(comodoAtual)
+    const prox = TAMA_COMODOS[(idx + delta + TAMA_COMODOS.length) % TAMA_COMODOS.length]
+    handleTrocarComodo(prox, delta)
+  }
+
   const handleAction = (acaoId) => {
+    if (travessia) { pularTravessia(); return }
     if (acaoId === 'mercado') {
       sfx.clique()
       platform.haptics.impact('light')
-      teach('mercado')
-      setMercadoOpen(true)
+      const abrir = () => setMercadoOpen(true)
+      if (!teach('mercado', abrir)) abrir()
       return
     }
+    if (!garantirPresente()) return
+
     if (acaoId === 'minigames') {
       sfx.clique()
       platform.haptics.impact('light')
-      teach('minigames')
-      setMinigamesOpen(true)
+      const abrir = () => setMinigamesOpen(true)
+      if (!teach('minigames', abrir)) abrir()
+      return
+    }
+    if (acaoId === 'passear') {
+      if (!garantirAcordado()) return
+      if (!podePassear(activePet)) { sfx.erro(); return }
+      sfx.clique()
+      platform.haptics.impact('light')
+      const sair = () => iniciarSaidaPasseio(activePet)
+      if (!teach('passear', sair)) sair()
       return
     }
     if (acaoId === 'alimentar' || acaoId === 'banhar' || acaoId === 'brincar') {
+      if (!garantirAcordado()) return
       sfx.clique()
       platform.haptics.impact('light')
-      teach(acaoId)
-      setAtividade(acaoId)
+      const destino = acaoId === 'alimentar' ? 'cozinha' : acaoId === 'banhar' ? 'banheiro' : 'quintal'
+      const abrir = () => executarTravessiaComodo(activePet, destino, () => setAtividade(acaoId))
+      if (!teach(acaoId, abrir)) abrir()
       return
     }
+    if (acaoId === 'dormir') {
+      if (activePet.dormindo) {
+        const res = executarAcao('dormir')
+        if (res?.ok) {
+          sfx.acordar()
+          tocarVoz(activePet, 'feliz')
+          if (res.subiuNivel) sfx.levelUp()
+          else if (res.missaoConcluida) sfx.notificacao()
+          executarTravessiaComodo({ ...activePet, dormindo: false }, 'sala')
+          sincronizarNotificacoesTama(useTama2Store.getState(), t)
+        }
+      } else {
+        executarTravessiaComodo(activePet, 'quarto', () => {
+          const res = executarAcao('dormir')
+          if (res?.ok) {
+            sfx.dormir()
+            tocarVoz(activePet, 'dormindo')
+            if (res.subiuNivel) sfx.levelUp()
+            else if (res.missaoConcluida) sfx.notificacao()
+            sincronizarNotificacoesTama(useTama2Store.getState(), t)
+          }
+        })
+      }
+      return
+    }
+
     const res = executarAcao(acaoId)
-    if (res?.bloqueada) return
-    if (res?.subiuNivel) {
-      sfx.levelUp()
-      platform.haptics.notification('success')
+    if (res?.bloqueada) {
+      sfx.erro()
+      const segs = Math.ceil((res.esperaMs || 0) / 1000)
+      const time = `${Math.floor(segs / 60)}:${String(segs % 60).padStart(2, '0')}`
+      mostrarToast('tama.tutorial.cooldown', { time })
+      return
+    }
+    if (!res?.ok) {
+      sfx.erro()
+      return
+    }
+    if (acaoId === 'carinho') {
+      sfx.carinho()
+      tocarVoz(activePet, 'feliz')
+      spawnHeart('❤️')
+    } else if (acaoId === 'cutucar') {
+      sfx.drop()
+      tocarVoz(activePet, 'brincando')
+      spawnHeart('😆')
+    } else if (acaoId === 'conversar') {
+      tocarVoz(activePet, 'chamando')
+      spawnHeart('💬')
     } else {
       sfx.sucesso()
+    }
+    if (res.subiuNivel) {
+      sfx.levelUp()
+      platform.haptics.notification('success')
+    } else if (res.missaoConcluida) {
+      sfx.notificacao()
+      platform.haptics.impact('light')
+    } else {
       platform.haptics.impact('light')
     }
-    if (acaoId === 'carinho') spawnHeart('❤️')
-    else if (acaoId === 'conversar') spawnHeart('💬')
     sincronizarNotificacoesTama(useTama2Store.getState(), t)
   }
 
   const handleConcluirAtividade = (modo, opts = {}) => {
     setAtividade(null)
     const res = executarAcao(modo, opts)
+    if (modo === 'alimentar') {
+      tocarVoz(activePet, 'comendo')
+      spawnHeart('🍖')
+    } else if (modo === 'banhar') {
+      tocarVoz(activePet, 'feliz')
+      spawnHeart('✨')
+    } else if (modo === 'brincar') {
+      tocarVoz(activePet, 'brincando')
+      spawnHeart('⭐')
+    }
     if (res?.subiuNivel) {
       sfx.levelUp()
       platform.haptics.notification('success')
     } else {
       sfx.conclusao()
+      if (res?.missaoConcluida) sfx.notificacao()
       platform.haptics.notification('success')
     }
-    if (modo === 'alimentar') spawnHeart('🍖')
-    else if (modo === 'banhar') spawnHeart('✨')
-    else if (modo === 'brincar') spawnHeart('⭐')
+    const atual = useTama2Store.getState().pets[activeIndex]
+    if (atual && !atual.dormindo) {
+      executarTravessiaComodo(atual, 'sala')
+    }
     sincronizarNotificacoesTama(useTama2Store.getState(), t)
+  }
+
+  const handleCancelarAtividade = () => {
+    sfx.voltar()
+    setAtividade(null)
+    if (activePet && !activePet.dormindo && activePet.comodo !== 'sala') {
+      executarTravessiaComodo(activePet, 'sala')
+    }
   }
 
   const handleAtivarNotifPrompt = async () => {
@@ -232,30 +563,55 @@ export default function Santuario2() {
   const { focusIndex, inputMode, gamepadName } = useTamaInput({
     itemCount: ACOES.length,
     onSelect: (idx) => {
+      if (travessia) { pularTravessia(); return }
       const a = ACOES[idx]
       if (a) handleAction(a.id)
     },
+    // Botão voltar no Santuário NÃO leva direto ao título (só fecha overlays/cancela travessia)
     onCancel: () => {
+      if (travessia) { pularTravessia(); return }
       if (qaOpen) toggleQa()
     },
-    onPrevPet: () => ciclarPet(-1),
-    onNextPet: () => ciclarPet(1),
+    onPrevPet: () => {
+      if (pets.length > 1) {
+        sfx.swipe()
+        ciclarPet(-1)
+      }
+    },
+    onNextPet: () => {
+      if (pets.length > 1) {
+        sfx.swipe()
+        ciclarPet(1)
+      }
+    },
+    onPrevRoom: () => ciclarComodo(-1),
+    onNextRoom: () => ciclarComodo(1),
     onSelectPetIndex: (idx) => {
-      if (idx < pets.length) setActiveIndex(idx)
+      if (pets.length > 1 && idx < pets.length && idx !== activeIndex) {
+        sfx.swipe()
+        setActiveIndex(idx)
+      }
     },
     onPetAction: () => handleAction('carinho'),
     onTalkAction: () => handleAction('conversar'),
     onToggleQa: toggleQa,
-    enabled: !lesson && !qaOpen && !atividade && !mercadoOpen && !minigamesOpen && !editandoNome,
+    enabled: !lesson && !qaOpen && !creditosOpen && !atividade && !mercadoOpen && !minigamesOpen && !editandoNome,
   })
 
   if (!activePet || !activeCriatura) return null
 
-  const periodo = calcularPeriodoDia(forcedTimeOfDay)
-  const cenario = CENARIOS[periodo] || CENARIOS.dia
+  const ativoFora = petEstaFora(activePet)
+  const petPasseandoAviso = ativoFora
+    ? activePet
+    : comodoAtual === 'sala'
+      ? pets.find((p) => petEstaFora(p))
+      : null
+
+  const cenarioBase = CENARIOS_BASE[periodo] || CENARIOS_BASE.dia
+  const cenarioImg = resolverImagemCenario(periodo, comodoAtual)
   const xpMeta = activePet.vinculoNivel * 100
   const xpPct = Math.min(100, Math.round((activePet.vinculoXp / xpMeta) * 100))
-  const falaAtual = now < activePet.falaAte ? resolverFalaPet(activePet, locale, t) : ''
+  const falaAtual = !ativoFora && !travessia && now < activePet.falaAte ? resolverFalaPet(activePet, locale, t) : ''
 
   const temCheckin = podeResgatarCheckin(ultimoCheckin)
   const { nextDay: proxDia } = streakStatus(useTama2Store.getState(), new Date(now))
@@ -263,40 +619,58 @@ export default function Santuario2() {
   const todasMissoesFeitas = (missoes || []).length > 0 && missoes.every((m) => m.concluida)
   const mostrarPromptNotif = platform.features.supportsLocalNotifications && !notificationsPrompted
 
+  const petsVisiveis = pets
+    .map((p, idx) => ({ pet: p, idx }))
+    .filter(({ pet }) => {
+      if (petEstaFora(pet)) return false
+      if (travessia?.petUid === pet.uid) return true
+      return (pet.comodo || 'sala') === comodoAtual && !pet.retornoPasseioPendente
+    })
+
   return (
-    <div className="t2-santuario" data-periodo={periodo}>
-      <header className="t2-topbar">
+    <div className="t2-santuario" data-periodo={periodo} data-comodo={comodoAtual}>
+      <header className="t2-topbar is-framed">
         <div className="t2-pet-tabs" role="tablist" aria-label={t('tama.santuario.tabsAria')}>
           {pets.map((p, i) => {
             const c = getCriaturaById(p.criaturaId)
-            const alerta = p.fome < 30 || p.higiene < 25 || p.diversao < 25
+            const alerta = !petEstaFora(p) && (p.fome < 30 || p.higiene < 25 || p.diversao < 25)
+            const fora = petEstaFora(p)
             return (
               <button
                 key={p.uid}
                 role="tab"
                 aria-selected={i === activeIndex}
-                className={`t2-pet-tab ${i === activeIndex ? 'is-active' : ''} ${alerta ? 'is-alert' : ''}`}
+                className={`t2-pet-tab ${i === activeIndex ? 'is-active' : ''} ${alerta ? 'is-alert' : ''} ${fora ? 'is-away' : ''}`}
                 style={{ '--pet-color': c.cor }}
                 onClick={() => {
-                  sfx.clique()
-                  setActiveIndex(i)
+                  if (i !== activeIndex) {
+                    sfx.swipe()
+                    setActiveIndex(i)
+                  }
                 }}
               >
-                <span>{c.emoji}</span>
+                <span>{fora ? '🌳' : c.emoji}</span>
                 <span>{p.apelido || c.nome}</span>
                 <small>{t('tama.santuario.nivelCurto', { nivel: p.vinculoNivel })}</small>
               </button>
             )
           })}
           {pets.length < 3 && (
-            <button className="t2-pet-tab is-add" onClick={() => setScreen('selecao')}>
+            <button
+              type="button"
+              className="t2-pet-tab is-add"
+              onClick={() => {
+                sfx.clique()
+                setScreen('selecao')
+              }}
+            >
               {t('tama.santuario.adotarMais', { count: pets.length })}
             </button>
           )}
         </div>
 
         <div className="t2-top-meta">
-          <span className="t2-pill">{t(cenario.key)}</span>
+          <span className="t2-pill">{t(`tama.casa.${comodoAtual}`)} · {t(cenarioBase.key)}</span>
           <button
             type="button"
             className="t2-pill is-coin is-clickable"
@@ -310,27 +684,38 @@ export default function Santuario2() {
           )}
           {gamepadName && <span className="t2-pad-badge">{t('tama.santuario.gamepadBadge')}</span>}
           <button
-            className="t2-btn-icon"
-            onClick={() => {
-              sfx.clique()
-              setScreen('titulo')
-            }}
-            title={t('tama.santuario.telaInicialTitle')}
-          >
-            🏠
-          </button>
-          <button
+            type="button"
             className="t2-btn-icon"
             onClick={() => {
               sfx.clique()
               toggleQa()
             }}
             title={t('tama.santuario.opcoesTitle')}
+            aria-label={t('tama.santuario.opcoesTitle')}
           >
             ⚙️
           </button>
         </div>
       </header>
+
+      {/* Faixa de cômodos da casa */}
+      <nav className="t2-rooms-bar" aria-label={t('tama.casa.aria')}>
+        {TAMA_COMODOS.map((roomId) => {
+          const atual = roomId === comodoAtual
+          return (
+            <button
+              key={roomId}
+              type="button"
+              className={`t2-room-btn ${atual ? 'is-current' : ''}`}
+              aria-current={atual ? 'location' : undefined}
+              onClick={() => handleTrocarComodo(roomId)}
+            >
+              <span aria-hidden="true">{COMODO_ICONES[roomId]}</span>
+              <span>{t(`tama.casa.${roomId}`)}</span>
+            </button>
+          )
+        })}
+      </nav>
 
       {ultimoToast && (
         <div className="t2-global-toast" role="status">
@@ -372,7 +757,8 @@ export default function Santuario2() {
               if (teach('checkin')) return
               const res = resgatarCheckinDiario()
               if (res) {
-                sfx.levelUp()
+                sfx.moeda()
+                if (res.itemBonus) sfx.itemNovo()
                 platform.haptics.notification('success')
                 spawnHeart('🎁')
               }
@@ -385,15 +771,17 @@ export default function Santuario2() {
 
       <main className="t2-main-grid">
         <section
-          className="t2-stage"
-          style={{ backgroundImage: `url(${cenario.img})` }}
+          className={`t2-stage ${travessia?.fase === 'fade' ? 'is-fading' : ''}`}
+          style={{ '--stage-bg': `url(${cenarioImg})` }}
           aria-label={t('tama.santuario.palcoAria')}
+          onClick={travessia ? pularTravessia : undefined}
         >
           <div className="t2-stage-vignette" />
+          <div className={`t2-stage-fade ${travessia?.fase === 'fade' ? 'is-on' : ''}`} aria-hidden="true" />
 
           <div className="t2-particles" aria-hidden="true">
             {hearts.map((h) => (
-              <span key={h.id} className="t2-particle" style={{ left: `${h.x}%` }}>
+              <span key={h.id} className="t2-particle" style={{ '--px': `${h.x}%` }}>
                 {h.emoji}
               </span>
             ))}
@@ -405,38 +793,50 @@ export default function Santuario2() {
             </div>
           )}
 
-          <div className={`t2-stage-pets count-${pets.length}`}>
-            {pets.map((p, i) => {
+          {petPasseandoAviso && (
+            <div className="t2-away-banner" role="status">
+              🌳 {t('tama.casa.fora', { nome: petPasseandoAviso.apelido || getCriaturaById(petPasseandoAviso.criaturaId).nome })}
+            </div>
+          )}
+
+          <div className={`t2-stage-pets count-${petsVisiveis.length}`}>
+            {petsVisiveis.map(({ pet: p, idx: i }) => {
               const isFocus = i === activeIndex
-              const reacao = resolverReacaoNatural(p, now)
+              const emTravessia = travessia?.petUid === p.uid
+              const reacao = emTravessia ? 'andando' : resolverReacaoNatural(p, now)
+              const flipX = emTravessia && travessia.dir < 0
+              const walkCls = emTravessia
+                ? travessia.fase === 'saindo'
+                  ? travessia.dir < 0 ? 'is-walk-out-left' : 'is-walk-out-right'
+                  : travessia.fase === 'entrando'
+                    ? travessia.dir < 0 ? 'is-walk-in-right' : 'is-walk-in-left'
+                    : ''
+                : ''
               const c = getCriaturaById(p.criaturaId)
               const pNome = p.apelido || c.nome
               return (
-                <div key={p.uid} className={`t2-stage-slot ${isFocus ? 'is-center' : 'is-side'}`}>
+                <div key={p.uid} className={`t2-stage-slot ${isFocus ? 'is-center' : 'is-side'} ${walkCls}`}>
                   <TamaSprite6x
                     criaturaId={p.criaturaId}
                     reacao={reacao}
                     size={isFocus ? 200 : 128}
                     active={isFocus}
+                    flipX={flipX}
                     title={
                       isFocus
                         ? t('tama.santuario.dicaCarinhoTitle')
                         : t('tama.santuario.trocarPara', { nome: pNome })
                     }
                     onClick={() => {
+                      if (travessia) { pularTravessia(); return }
                       if (isFocus) handleAction('carinho')
                       else {
-                        sfx.clique()
+                        sfx.swipe()
                         setActiveIndex(i)
                       }
                     }}
                     onDoubleClick={() => {
-                      if (isFocus) {
-                        sfx.sucesso()
-                        platform.haptics.impact('medium')
-                        executarAcao('cutucar')
-                        spawnHeart('😆')
-                      }
+                      if (!travessia && isFocus) handleAction('cutucar')
                     }}
                   />
                   <span className="t2-slot-name">
@@ -447,20 +847,26 @@ export default function Santuario2() {
             })}
           </div>
 
-          <div className="t2-stage-tip">{t('tama.santuario.dicaToque', { nome: activeNome })}</div>
+          {!ativoFora && (
+            <div className="t2-stage-tip">
+              {travessia
+                ? t('tama.casa.pularCaminhada')
+                : t('tama.santuario.dicaToque', { nome: activeNome })}
+            </div>
+          )}
 
           {atividade && !lesson && (
             <AtividadeInterativa
               modo={atividade}
               pet={activePet}
               onConcluir={handleConcluirAtividade}
-              onCancelar={() => setAtividade(null)}
+              onCancelar={handleCancelarAtividade}
             />
           )}
         </section>
 
         <aside className="t2-sidebar">
-          <div className="t2-card-panel">
+          <div className="t2-card-panel is-framed">
             <div className="t2-pet-header">
               <div>
                 {editandoNome ? (
@@ -499,6 +905,7 @@ export default function Santuario2() {
                       className="t2-btn-rename"
                       title={t('tama.bonus.renomearTitle')}
                       onClick={() => {
+                        sfx.clique()
                         setNovoNome(activeNome)
                         setEditandoNome(true)
                       }}
@@ -507,11 +914,18 @@ export default function Santuario2() {
                     </button>
                   </div>
                 )}
-                <span className="t2-pers-tag" style={{ background: activeCriatura.cor }}>
+                <span className="t2-pers-tag" style={{ '--pet-color': activeCriatura.cor }}>
                   {t(`tama.tipos.${activeCriatura.tipo}`)}
                 </span>
               </div>
-              <button className="t2-btn-mini" onClick={() => setScreen('selecao')}>
+              <button
+                type="button"
+                className="t2-btn-mini"
+                onClick={() => {
+                  sfx.clique()
+                  setScreen('selecao')
+                }}
+              >
                 {t('tama.santuario.trocarGrupo')}
               </button>
             </div>
@@ -521,8 +935,8 @@ export default function Santuario2() {
                 <span>{t('tama.santuario.amizadeNivel', { nivel: activePet.vinculoNivel })}</span>
                 <strong>{t('tama.santuario.xpFormato', { xp: activePet.vinculoXp, meta: xpMeta })}</strong>
               </div>
-              <div className="t2-stat-track">
-                <div className="t2-stat-fill is-bond" style={{ width: `${xpPct}%` }} />
+              <div className="t2-stat-track is-framed">
+                <div className="t2-stat-fill is-bond" style={{ '--stat-pct': `${xpPct}%` }} />
               </div>
             </div>
 
@@ -534,7 +948,7 @@ export default function Santuario2() {
             </div>
           </div>
 
-          <div className="t2-card-panel">
+          <div className="t2-card-panel is-framed">
             <h3 className="t2-panel-title">{t('tama.santuario.missoesTitulo')}</h3>
             <ul className="t2-missions">
               {(missoes || []).map((m) => (
@@ -557,6 +971,7 @@ export default function Santuario2() {
                   className="t2-btn-primary t2-btn-full"
                   onClick={() => {
                     if (resgatarBauDiario()) {
+                      sfx.moeda()
                       sfx.levelUp()
                       platform.haptics.notification('success')
                       spawnHeart('🎁')
@@ -574,7 +989,7 @@ export default function Santuario2() {
       </main>
 
       <footer className="t2-dock-wrap">
-        <div className="t2-action-dock t2-action-dock-8">
+        <div className="t2-action-dock t2-action-dock-9">
           {ACOES.map((a, idx) => {
             const focused = inputMode !== 'pointer' && focusIndex === idx
             const label =
@@ -589,17 +1004,20 @@ export default function Santuario2() {
             const waitMs = reward.remainingMs || reward.fullRewardMs || 0
             const seconds = Math.ceil(waitMs / 1000)
             const countdown = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
+            const bloqueadoFora = ativoFora && a.id !== 'mercado'
+            const bloqueadoDormindo = activePet.dormindo && (a.id === 'alimentar' || a.id === 'brincar' || a.id === 'banhar' || a.id === 'passear')
+            const desabilitado = bloqueadoFora || bloqueadoDormindo || reward.remainingMs > 0
             return (
               <button
                 key={a.id}
                 type="button"
-                className={`t2-action-btn ${a.id === 'mercado' || a.id === 'minigames' ? 'is-feature' : ''} ${focused ? 'is-focused' : ''}`}
-                aria-disabled={reward.remainingMs > 0 || undefined}
+                className={`t2-action-btn ${a.id === 'mercado' || a.id === 'minigames' ? 'is-feature' : ''} ${focused ? 'is-focused' : ''} ${desabilitado ? 'is-dim' : ''}`}
+                aria-disabled={desabilitado || undefined}
                 onClick={() => handleAction(a.id)}
               >
                 <span className="t2-action-emoji">{a.emoji}</span>
                 <span className="t2-action-label">{label}</span>
-                {waitMs > 0 && (
+                {!ativoFora && waitMs > 0 && (
                   <small className="t2-social-countdown">
                     {t(reward.remainingMs ? 'tama.tutorial.cooldown' : 'tama.tutorial.reduced', { time: countdown })}
                   </small>
@@ -610,8 +1028,14 @@ export default function Santuario2() {
         </div>
         {(gamepadName || platform.features.showPointerHints) && (
           <div className="t2-input-hint">
-            <span>{t('tama.santuario.dicaTeclado')}</span>
-            <span>{t('tama.santuario.dicaGamepad')}</span>
+            <span>
+              {t('tama.santuario.dicaTecladoBase')}
+              {pets.length > 1 ? ` • ${t('tama.santuario.dicaTecladoTrocar')}` : ''}
+            </span>
+            <span>
+              {t('tama.santuario.dicaGamepadBase')}
+              {pets.length > 1 ? ` • ${t('tama.santuario.dicaGamepadTrocar')}` : ''}
+            </span>
           </div>
         )}
       </footer>
