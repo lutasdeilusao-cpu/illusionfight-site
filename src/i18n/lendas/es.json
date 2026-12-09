@@ -442,6 +442,14 @@
           "tutorial": {
             "agora": "¡AHORA!"
           }
+        },
+        "testador": {
+          "titulo": "Probador de batallas",
+          "dica": "{n} rivales. Elige, escucha las voces y pelea: presentación, VS, rondas y K.O. completos.",
+          "voz_rival": "Voz del rival",
+          "voz_protagonista": "Voz del protagonista",
+          "locutor": "Locutor",
+          "sem_voz": "{quem}: sin voz propia (usa el gruñido genérico)"
         }
       },
       "bolso": {

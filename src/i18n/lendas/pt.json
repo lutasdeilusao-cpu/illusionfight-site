@@ -442,6 +442,14 @@
           "tutorial": {
             "agora": "AGORA!"
           }
+        },
+        "testador": {
+          "titulo": "Testador de batalhas",
+          "dica": "{n} rivais. Escolha, ouça as vozes e lute: a luta tem apresentação, VS, rounds e K.O. completos.",
+          "voz_rival": "Voz do rival",
+          "voz_protagonista": "Voz do protagonista",
+          "locutor": "Locutor",
+          "sem_voz": "{quem}: sem voz própria (usa o grunhido genérico)"
         }
       },
       "bolso": {
