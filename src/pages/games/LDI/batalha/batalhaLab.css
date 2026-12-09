@@ -1,0 +1,14 @@
+/* Testador de batalhas (admin): lista de rivais em cima, painel do escolhido embaixo (ação perto do polegar) */
+.bl-page { display: flex; flex-direction: column; gap: 10px; padding: 12px; max-width: 720px; margin: 0 auto; min-height: 100dvh; color: #eafcff; }
+.bl-page h1 { margin: 4px 0 0; font: 900 1.3rem/1.1 var(--lp-letra, inherit); text-transform: uppercase; text-align: center; color: #ffd06e; }
+.bl-dica { margin: 0; text-align: center; font-size: .82rem; color: #9fe9ff; }
+.bl-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; max-height: 38dvh; overflow-y: auto; }
+.bl-lista button { width: 100%; min-height: 44px; padding: 6px 10px; border: 1px solid #3fd6ff33; border-radius: 6px; background: #0b1626cc; color: inherit; font: 800 .8rem/1.15 var(--lp-letra, inherit); text-align: left; text-transform: uppercase; cursor: pointer; }
+.bl-lista button[aria-current] { border-color: #ffd06e; box-shadow: 0 0 10px #ffd06e55; }
+.bl-lista b { color: #ffd06e; margin-right: 4px; }
+.bl-painel { display: flex; flex-direction: column; gap: 10px; padding: 12px; border: 1px solid #3fd6ff44; border-radius: 10px; background: #070d1ae6; }
+.bl-painel h2 { margin: 0; text-align: center; font: 900 1.1rem/1 var(--lp-letra, inherit); text-transform: uppercase; }
+.bl-sons h3 { margin: 0 0 6px; font: 800 .75rem/1 var(--lp-letra, inherit); letter-spacing: .06em; text-transform: uppercase; color: #9fe9ff; }
+.bl-sons div { display: flex; flex-wrap: wrap; gap: 6px; }
+.bl-sons button { min-height: 40px; padding: 6px 12px; border: 1px solid #ff5fa244; border-radius: 6px; background: #1a0f22; color: #ffd9ec; font: 700 .78rem/1 var(--lp-letra, inherit); cursor: pointer; }
+.bl-vazio { margin: 0; font-size: .78rem; color: #9fa9c0; }

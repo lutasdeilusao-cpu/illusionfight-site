@@ -442,6 +442,14 @@
           "tutorial": {
             "agora": "NOW!"
           }
+        },
+        "testador": {
+          "titulo": "Battle tester",
+          "dica": "{n} rivals. Pick one, listen to the voices and fight: intro, VS, rounds and K.O. included.",
+          "voz_rival": "Rival voice",
+          "voz_protagonista": "Protagonist voice",
+          "locutor": "Announcer",
+          "sem_voz": "{quem}: no own voice (uses the generic grunt)"
         }
       },
       "bolso": {
