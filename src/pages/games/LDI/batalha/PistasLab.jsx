@@ -328,6 +328,9 @@ export default function PistasLab({
     jogo.batidaAnterior = -1
     try { jogo.audio.currentTime = inicio * ficha.musica.velocidade } catch { /* sem seek: segue no relógio */ }
     jogo.seekAlvo = inicio
+    // relógio local (quando o áudio não acompanha) volta junto: senão a tecla na virada do round
+    // era julgada no tempo do round anterior e cobrava erro de nota que nem tinha chegado
+    if (jogo.relogioLocal !== null) jogo.relogioLocal = performance.now() - inicio * 1000
     jogo.vida = jogo.vidaRound ?? jogo.vida
     jogo.inimigoMax = vidaRivalDoRound(jogo)
     jogo.inimigo = jogo.inimigoMax
@@ -541,14 +544,14 @@ export default function PistasLab({
         somPoder()
       }
       for (const nota of partida.notas) {
-        if (nota.resolvida || partida.tempo <= nota.hora + limiteAtrasado(dimensao.current)) continue
+        if (nota.resolvida || partida.tempo <= nota.hora + limiteAtrasado(dimensao.current, nota.voo)) continue
         errar(partida, nota, partida.tempo)
         if (partida.vida === 0) break
       }
       if (partida.rounds > 1) {
         if (checarNocaute(partida)) { raf = requestAnimationFrame(atualizar); return }
         // acabou o trecho do round sem nocaute: decide na vida que sobrou
-        const fimRound = partida.fim + limiteAtrasado(dimensao.current) + 0.1
+        const fimRound = partida.fim + limiteAtrasado(dimensao.current, partida.ficha.voo) + 0.1
         const restam = partida.notas.some(n => !n.resolvida)
         if (!restam || partida.tempo >= fimRound) {
           fecharRound(partida, partida.vida / partida.vidaRound >= partida.inimigo / partida.inimigoMax ? 'jogador' : 'rival')
@@ -658,7 +661,7 @@ export default function PistasLab({
     if (jogo.espera && pista !== jogo.espera.pista) return
     if (tempo < jogo.reentradaAte) return
     // Prioriza a nota obrigatória e depois a mais antiga dentro da janela.
-    const nota = jogo.notas.filter(n => !n.resolvida && n.pista === pista && notaNoTempo(n.hora - tempo, limiteAdiantado(n.voo, dimensao.current), limiteAtrasado(dimensao.current))).sort((x, y) => Number(!!x.extraPoder) - Number(!!y.extraPoder) || x.hora - y.hora)[0]
+    const nota = jogo.notas.filter(n => !n.resolvida && n.pista === pista && notaNoTempo(n.hora - tempo, limiteAdiantado(n.voo, dimensao.current), limiteAtrasado(dimensao.current, n.voo))).sort((x, y) => Number(!!x.extraPoder) - Number(!!y.extraPoder) || x.hora - y.hora)[0]
     // duas teclas juntas só valem em acorde (notas que chegam juntas); fora disso é punição
     const ultimo = jogo.ultimoToque
     const toqueExtra = !nota && pertoDeExtra(jogo, pista, tempo)
@@ -667,7 +670,9 @@ export default function PistasLab({
     const juntasValem = nota && ultimo?.hora != null && Math.abs(nota.hora - ultimo.hora) < NOTAS_JUNTAS
     // tecla a mais fora de acorde: dano pequeno a cada uma, mas a tecla segue valendo (nunca trava)
     if (ultimo && ultimo.pista !== pista && Math.abs(tempo - ultimo.tempo) < JANELA_JUNTAS
-      && !jogo.ultimoToque.extraPoder && !ultimo.extraPoder && !juntasValem && !jogo.guia.some(n => !n.resolvida)) {
+      && !jogo.ultimoToque.extraPoder && !ultimo.extraPoder && !juntasValem && !jogo.guia.some(n => !n.resolvida)
+      // acorde chegando nas duas pistas: apertar as duas juntas (mesmo cedo) nunca é afobado
+      && !jogo.notas.some(n => !n.resolvida && n.acorde && (n.pista === pista || n.pista === ultimo.pista) && Math.abs(n.hora - tempo) < 0.5)) {
       afobar(jogo, pista, tempo, 'juntas', DANO_JUNTAS)
       if (checarNocaute(jogo)) return
     }
@@ -703,7 +708,7 @@ export default function PistasLab({
     jogo.acertos++
     jogo.combo++
     jogo.melhor = Math.max(jogo.melhor, jogo.combo)
-    const fase = faseDaNota(nota.hora - tempo, limiteAdiantado(nota.voo, dimensao.current), limiteAtrasado(dimensao.current))
+    const fase = faseDaNota(nota.hora - tempo, limiteAdiantado(nota.voo, dimensao.current), limiteAtrasado(dimensao.current, nota.voo))
     const poderAtivo = nota.extraPoder || (tempo < jogo.poderAte && nota.hora < jogo.poderAte)
     if (poderAtivo) {
       jogo.comboPoder++
@@ -904,7 +909,7 @@ export default function PistasLab({
           </div>
           <div data-poder={poderAtivo} data-corte={Boolean(cenaPoder)} className={`lp-ringue lp-ringue--treino${aviso?.chave === 'apanhou' ? ' lp-ringue--dano' : ''}`}>
             <div className="lp-feedback" data-efeito={aviso?.chave}>
-              {partida.espera ? t('games.ldi.batalha.ritmo.tutorial.agora') : aviso ? texto(aviso.chave) : rajadaAtiva ? texto('rajada_alerta') : partida.tempo < duelo.primeira && !notaNoTempo(duelo.primeira - partida.tempo, limiteAdiantado(duelo.voo, dimensao.current), limiteAtrasado(dimensao.current)) ? texto('prepare') : ''}
+              {partida.espera ? t('games.ldi.batalha.ritmo.tutorial.agora') : aviso ? texto(aviso.chave) : rajadaAtiva ? texto('rajada_alerta') : partida.tempo < duelo.primeira && !notaNoTempo(duelo.primeira - partida.tempo, limiteAdiantado(duelo.voo, dimensao.current), limiteAtrasado(dimensao.current, duelo.voo)) ? texto('prepare') : ''}
             </div>
             <Lutadores partida={partida} />
             {!resultado && aviso?.efeito && <Impacto key={aviso.id} aviso={aviso} />}
@@ -948,7 +953,7 @@ export default function PistasLab({
             }}>
               {duelo.teclas.map((tecla, pista) => {
                 const notas = resultado || cenaPoder ? [] : partida.notas.filter(n => n.pista === pista && !n.resolvida && n.hora - partida.tempo <= n.voo)
-                const fase = (notas[0] && faseDaNota(notas[0].hora - partida.tempo, limiteAdiantado(notas[0].voo, dimensao.current), limiteAtrasado(dimensao.current))) || (aviso?.pista === pista ? aviso.fase : undefined)
+                const fase = (notas[0] && faseDaNota(notas[0].hora - partida.tempo, limiteAdiantado(notas[0].voo, dimensao.current), limiteAtrasado(dimensao.current, notas[0].voo))) || (aviso?.pista === pista ? aviso.fase : undefined)
                 return (
                   <button type="button" key={tecla} className="lp-pista" aria-label={`${texto('pista')} ${pista + 1} (${rotulos[pista]})`} disabled={Boolean(resultado || cenaPoder)}
                     data-fase={fase}
@@ -960,7 +965,7 @@ export default function PistasLab({
                         <Faiscas key={aviso.id} tipo={aviso.efeito} y={aviso.y} icone={ICONES[aviso.tipo]} arte={aviso.fase === 'vermelho' ? null : aviso.tipo === 'defesa' ? vfxDefesa : aviso.fase === 'verde' ? vfxPerfeito : vfxAcerto} />
                       )}
                       {notas.map(n => (
-                        <span key={n.id} className={`lp-nota lp-nota--${n.tipo}${n.acorde ? ' lp-nota--acorde' : ''}${n.rajada ? ' lp-nota--rajada' : ''}${n.extraPoder ? ' lp-nota--poder' : ''}${notaNoTempo(n.hora - partida.tempo, limiteAdiantado(n.voo, dimensao.current), limiteAtrasado(dimensao.current)) ? ' lp-nota--valida' : ''}`}
+                        <span key={n.id} className={`lp-nota lp-nota--${n.tipo}${n.acorde ? ' lp-nota--acorde' : ''}${n.rajada ? ' lp-nota--rajada' : ''}${n.extraPoder ? ' lp-nota--poder' : ''}${notaNoTempo(n.hora - partida.tempo, limiteAdiantado(n.voo, dimensao.current), limiteAtrasado(dimensao.current, n.voo)) ? ' lp-nota--valida' : ''}`}
                           data-extra-poder={n.extraPoder || undefined} style={{ '--lp-y': `${posicaoDaNota(n.hora - partida.tempo, n.voo)}%` }}>
                           <img src={ICONES[n.tipo]} alt="" />
                         </span>

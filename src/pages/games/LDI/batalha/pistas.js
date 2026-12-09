@@ -11,24 +11,27 @@ export const PERFEITO = 0.038
 export const ALERTA = 0.22
 export const CENTRO_ALVO = 100 / (1 + TOLERANCIA / VOO)
 export const MEIA_FAIXA = CENTRO_ALVO * TOLERANCIA / VOO
-export function limiteAdiantado(voo, curso) {
-  if (!curso?.height) return TOLERANCIA + FOLGA_ADIANTADA
-  const raio = Math.min(DIAMETRO_NOTA, curso.width * 0.76) / 2
-  const folga = (raio + MARGEM_CONTATO) / curso.height * 100
-  return TOLERANCIA + Math.max(FOLGA_ADIANTADA, (voo - TOLERANCIA) * folga / (CENTRO_ALVO - MEIA_FAIXA))
+// Janela de toque pela TELA (Isaias, 09/12/2026: "acertei e deu errado"; gameplay gravado mostrou
+// toques 0,16–0,39 s antes da hora em luta lenta). A nota desce em linha reta até o centro do alvo
+// (ALVO_Y, onde fica o perfeito) e vale enquanto a bolinha encosta no alvo desenhado (meia altura
+// MEIA_FAIXA + raio da nota), em qualquer velocidade e tamanho de tela.
+export const ALVO_Y = CENTRO_ALVO - MEIA_FAIXA
+const JANELA_MINIMA = TOLERANCIA + FOLGA_ADIANTADA
+const ADIANTADO_MINIMO = 0.3
+function raioNaPista(curso, extra = 0) {
+  if (!curso?.height) return 4.5
+  return (Math.min(DIAMETRO_NOTA, curso.width * 0.76) / 2 + MARGEM_CONTATO + extra) / curso.height * 100
+}
+export function limiteAdiantado(voo = VOO, curso) {
+  // + folga a favor do jogador: o gameplay gravado mostrou o toque natural ~0,24 s antes,
+  // inclusive na rajada (rápida) e nos acordes. Nunca menos que 0,3 s.
+  return Math.max(ADIANTADO_MINIMO, (MEIA_FAIXA + raioNaPista(curso)) * voo / ALVO_Y + 0.06)
+}
+// Atrasado: 2 quadros a mais, o que o olho vê ainda encostando na faixa vale
+export function limiteAtrasado(curso, voo = VOO) {
+  return Math.max(JANELA_MINIMA, (MEIA_FAIXA + raioNaPista(curso, 8)) * voo / ALVO_Y)
 }
 
-// Atrasado: vale enquanto qualquer pedaço da nota ainda toca a faixa
-// (o centro já passou do fim da faixa, mas a borda de cima ainda está dentro).
-export function limiteAtrasado(curso) {
-  if (!curso?.height) return TOLERANCIA + FOLGA_ADIANTADA
-  const raio = Math.min(DIAMETRO_NOTA, curso.width * 0.76) / 2
-  // folga de 2 quadros a mais: o que o olho vê encostando na faixa ainda vale
-  const folga = (raio + MARGEM_CONTATO + 8) / curso.height * 100
-  return TOLERANCIA + Math.max(FOLGA_ADIANTADA, folga * VOO / CENTRO_ALVO)
-}
-
-// Intervalo positivo significa que a nota ainda está chegando.
 export function notaNoTempo(intervalo, adiantado = TOLERANCIA + FOLGA_ADIANTADA, atrasado = limiteAtrasado()) {
   return intervalo >= -atrasado && intervalo <= adiantado
 }
@@ -37,8 +40,10 @@ export function faseDaNota(intervalo, adiantado, atrasado) {
   const distancia = Math.abs(intervalo)
   if (distancia <= PERFEITO) return 'verde'
   if (notaNoTempo(intervalo, adiantado, atrasado)) return 'amarelo'
-  const alerta = intervalo > 0 ? Math.max(ALERTA, adiantado + 0.06) : ALERTA
-  if (distancia <= alerta) return 'vermelho'
+  // Acender = já pode apertar (Isaias, 08/12/2026: "se acendeu tá indicando que eu já posso
+  // apertar"). Antes a pista acendia vermelho ~0,06 s antes da janela e o toque era recusado.
+  if (intervalo > 0) return undefined
+  if (distancia <= ALERTA) return 'vermelho'
   return undefined
 }
 
@@ -47,8 +52,7 @@ export const VOO_RAJADA = 0.88
 // A velocidade muda a aproximação. Dentro da faixa, a posição continua
 // correspondendo à mesma janela de toque em todos os níveis.
 export function posicaoDaNota(intervalo, voo) {
-  if (intervalo <= TOLERANCIA) return CENTRO_ALVO * (1 - intervalo / VOO)
-  return (CENTRO_ALVO - MEIA_FAIXA) * (voo - intervalo) / (voo - TOLERANCIA)
+  return ALVO_Y * (1 - intervalo / voo)
 }
 
 export const VIDA = 100

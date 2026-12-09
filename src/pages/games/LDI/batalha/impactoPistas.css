@@ -49,7 +49,7 @@
   pointer-events: none;
   z-index: 2;
 }
-.lp-curso > .lp-faiscas { inset: var(--lp-alvo-inicio) 0 auto; height: var(--lp-alvo-altura); }
+.lp-curso > .lp-faiscas { inset: calc(var(--lp-alvo-inicio) - var(--lp-alvo-altura) / 2) 0 auto; height: var(--lp-alvo-altura); }
 .lp-faiscas i {
   grid-area: 1 / 1;
   width: 13px;
