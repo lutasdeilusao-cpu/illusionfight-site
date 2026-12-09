@@ -1,0 +1,288 @@
+@font-face {
+  font-family: 'Barlow Condensed LDI';
+  src: url('/fonts/BarlowCondensed-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-display: swap;
+}
+
+.st-carta {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 683 / 1024;
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: 2.2cqw;
+  user-select: none;
+  font-family: 'Barlow Condensed LDI', 'Barlow Condensed', system-ui, sans-serif;
+  color: #f4f7fb;
+  box-sizing: border-box;
+  isolation: isolate;
+}
+
+.st-carta.is-grande {
+  max-width: 340px;
+  margin-inline: auto;
+}
+
+.st-carta.is-mini {
+  max-width: 170px;
+}
+
+.st-carta.is-selecionada {
+  box-shadow: 0 0 0 2px var(--if-amber, #f5b942), 0 0 18px rgba(245, 185, 66, 0.45);
+}
+
+/* Verso */
+.st-carta-verso {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Camada 1: Fundo por elemento (degradê escuro provisório) */
+.st-carta-fundo {
+  position: absolute;
+  inset: 2%;
+  z-index: 1;
+  border-radius: 3.5cqw;
+  background: radial-gradient(circle at 50% 28%, #2d3548 0%, #141822 65%, #090b10 100%);
+}
+
+.st-carta.is-elem-fogo .st-carta-fundo {
+  background: radial-gradient(circle at 50% 28%, #6b2116 0%, #2b0d0c 60%, #100607 100%);
+}
+
+.st-carta.is-elem-terra .st-carta-fundo {
+  background: radial-gradient(circle at 50% 28%, #543d22 0%, #24190d 60%, #0e0a06 100%);
+}
+
+.st-carta.is-elem-luz .st-carta-fundo {
+  background: radial-gradient(circle at 50% 28%, #665521 0%, #29220e 60%, #100e07 100%);
+}
+
+.st-carta.is-elem-agua .st-carta-fundo {
+  background: radial-gradient(circle at 50% 28%, #154566 0%, #0a1f33 60%, #050c14 100%);
+}
+
+.st-carta.is-elem-ar .st-carta-fundo {
+  background: radial-gradient(circle at 50% 28%, #1c5458 0%, #0d272c 60%, #061013 100%);
+}
+
+.st-carta.is-elem-trevas .st-carta-fundo {
+  background: radial-gradient(circle at 50% 28%, #3c1b54 0%, #190b26 60%, #09040f 100%);
+}
+
+.st-carta.is-elem-digital .st-carta-fundo {
+  background: radial-gradient(circle at 50% 28%, #104e5e 0%, #09212c 60%, #040d12 100%);
+}
+
+.st-carta.is-elem-neutro .st-carta-fundo {
+  background: radial-gradient(circle at 50% 28%, #3b4252 0%, #1a1e28 60%, #0b0d12 100%);
+}
+
+/* Camada 2: Retrato (ATRÁS do molde) */
+.st-carta-retrato-wrap {
+  position: absolute;
+  left: 8%;
+  top: 6%;
+  width: 84%;
+  height: 47%;
+  z-index: 2;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.st-carta-retrato {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+/* Camada 3: Molde */
+.st-carta-molde {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  object-fit: fill;
+  pointer-events: none;
+  display: block;
+}
+
+/* Camada 4: Gema de raridade */
+.st-carta-gema {
+  position: absolute;
+  left: 42%;
+  top: 86.5%;
+  width: 16%;
+  height: auto;
+  z-index: 4;
+  pointer-events: none;
+  display: block;
+}
+
+/* Camada 5: Textos */
+.st-carta-num {
+  position: absolute;
+  left: 6%;
+  top: 4.5%;
+  width: 23%;
+  height: 5.5%;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4.6cqw;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #f7f4e8;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.st-carta-elem {
+  position: absolute;
+  left: 79.5%;
+  top: 3.6%;
+  width: 15%;
+  aspect-ratio: 1 / 1;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5.2cqw;
+  line-height: 1;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+}
+
+.st-carta-nome {
+  position: absolute;
+  left: 8%;
+  top: 53.2%;
+  width: 84%;
+  height: 6.6%;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 2cqw;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.st-carta-nome span {
+  font-size: clamp(10px, 6.8cqw, 28px);
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #fffaf0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.95);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* Grade 3x3 de atributos */
+.st-carta-atribs {
+  position: absolute;
+  left: 6%;
+  top: 61.5%;
+  width: 88%;
+  height: 25%;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 1.4cqw;
+  padding: 1.2cqw;
+  box-sizing: border-box;
+}
+
+.st-carta-cel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4cqw;
+  padding: 0.6cqw;
+  border-radius: 1.8cqw;
+  background: rgba(8, 11, 18, 0.25);
+  border: 1px solid transparent;
+  color: #f4f7fb;
+  font-family: inherit;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+  transition: transform 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.st-carta-cel.is-clicavel {
+  cursor: pointer;
+}
+
+.st-carta-cel.is-clicavel:hover:not(:disabled) {
+  border-color: rgba(245, 185, 66, 0.75);
+  background: rgba(245, 185, 66, 0.18);
+}
+
+.st-carta-cel.is-sel {
+  border-color: var(--if-amber, #f5b942);
+  background: rgba(245, 185, 66, 0.32);
+  box-shadow: 0 0 0 1px var(--if-amber, #f5b942), inset 0 0 8px rgba(245, 185, 66, 0.25);
+}
+
+.st-carta-cel.is-gasto {
+  opacity: 0.28;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.st-carta-cel-nome {
+  font-size: 3.3cqw;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #cfd8e8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.st-carta-cel-faixa {
+  font-size: 4.9cqw;
+  font-weight: 800;
+  line-height: 1.02;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+
+.st-carta-cel.is-sel .st-carta-cel-faixa {
+  color: #ffe28a;
+}
+
+.st-carta.is-mini .st-carta-nome span {
+  font-size: clamp(9px, 7.6cqw, 16px);
+}
+
+.st-carta.is-mini .st-carta-cel-nome {
+  font-size: 3.4cqw;
+}
+
+.st-carta.is-mini .st-carta-cel-faixa {
+  font-size: 4.6cqw;
+}
