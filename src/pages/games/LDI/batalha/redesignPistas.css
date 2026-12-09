@@ -118,6 +118,9 @@
 .lp-page .lp-nota--valida img { filter: brightness(1.25) drop-shadow(0 0 7px #fff8) drop-shadow(0 2px 3px #000a); }
 .lp-page .lp-alvo {
   border: 0;
+  /* o acerto perfeito é o centro da nota em --lp-alvo-inicio: o alvo desenhado fica centrado nele
+     (antes o perfeito caía na borda de cima do alvo, print dos colisores, 08/12/2026) */
+  top: calc(var(--lp-alvo-inicio) - var(--lp-alvo-altura) / 2);
   left: -3px; right: -3px;
   background: url('./sprites/pista-alvo.webp') center / 100% 100% no-repeat;
   box-shadow: none;
