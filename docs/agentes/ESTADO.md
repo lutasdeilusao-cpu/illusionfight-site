@@ -7,7 +7,7 @@ Fonte: `src/config/version.js` (HEAD) e git log dos últimos 4 dias.
 
 | Jogo | Versão |
 |---|---|
-| Site (SiteLDI) | 10.487.146 (no ar) |
+| Site (SiteLDI) | 10.487.148 (no ar) |
 | LDI Tama | 4.6.1 |
 | Jack Dream Beer | 0.14.11 (JACK_PREVIEW_VERSION; JACK_VERSION 5.4.1) |
 | LDI Lendas | 3.65.1 |
@@ -23,9 +23,11 @@ Fonte: `src/config/version.js` (HEAD) e git log dos últimos 4 dias.
 | Stabilizer | 1.1.2 |
 | Código | 1.3.3 |
 | SRGRM | 3.5.0 |
-| Outros (PP, TS, TM, KP) | 2.3.2, 6.0.6, 6.0.4, 1.4.2 |
+| Super Trunfo novo (`/games/toptrumps/confronto`, só admin) | TS 6.6.0 |
+| Outros (PP, TM, KP) | 2.3.2, 6.0.4, 1.4.2 |
 
 ## Em andamento (com comando para retomar, se houver)
+- **Super Trunfo novo** (doc `docs/Games/TopTrumps/SUPER_TRUNFO_PRODUCAO.md`): 30/30 retratos e etapa 4 (partida inteira jogável, 360→1366) no ar em 10.487.148. Próximo: aprovação do Isaias jogando; depois etapa 6 (título/menu/coleção, tutorial, som, VFX). Arte faltante: ficha de placar, moldura de foco em arte, fundo de mesa PC, VFX (embaralhar, derrota, jackpot, faísca). Robô de QA: `/tmp/rev/_tmp_qa_st.mjs` (copiar pra `scripts/qa/` e rodar com W/H/PASSOS e o vite em 4795).
 - **Jack Dream Beer: resíduos da visão do Isaias (07/12).** Não confirmado no git: combos e poder especial de Jack, Kim e Nina; HP no topo da tela (o HUD 1951 entrou em 0.14.9/0.14.11, conferir se cobre). Depois de cada bloco, rodar o Bot de Caos do Jack (ver doc `qa-caos-jack` na memória; conferir o comando antes de rodar).
 - Nenhuma outra tarefa de código em execução segundo o git.
 
