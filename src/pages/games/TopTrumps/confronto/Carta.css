@@ -52,35 +52,35 @@
 }
 
 .st-carta.is-elem-fogo .st-carta-fundo {
-  background: radial-gradient(circle at 50% 28%, #6b2116 0%, #2b0d0c 60%, #100607 100%);
+  background: #0b0d12 url('../arte/fundo-fogo.webp') center top / 100% auto no-repeat;
 }
 
 .st-carta.is-elem-terra .st-carta-fundo {
-  background: radial-gradient(circle at 50% 28%, #543d22 0%, #24190d 60%, #0e0a06 100%);
+  background: #0b0d12 url('../arte/fundo-terra.webp') center top / 100% auto no-repeat;
 }
 
 .st-carta.is-elem-luz .st-carta-fundo {
-  background: radial-gradient(circle at 50% 28%, #665521 0%, #29220e 60%, #100e07 100%);
+  background: #0b0d12 url('../arte/fundo-luz.webp') center top / 100% auto no-repeat;
 }
 
 .st-carta.is-elem-agua .st-carta-fundo {
-  background: radial-gradient(circle at 50% 28%, #154566 0%, #0a1f33 60%, #050c14 100%);
+  background: #0b0d12 url('../arte/fundo-agua.webp') center top / 100% auto no-repeat;
 }
 
 .st-carta.is-elem-ar .st-carta-fundo {
-  background: radial-gradient(circle at 50% 28%, #1c5458 0%, #0d272c 60%, #061013 100%);
+  background: #0b0d12 url('../arte/fundo-ar.webp') center top / 100% auto no-repeat;
 }
 
 .st-carta.is-elem-trevas .st-carta-fundo {
-  background: radial-gradient(circle at 50% 28%, #3c1b54 0%, #190b26 60%, #09040f 100%);
+  background: #0b0d12 url('../arte/fundo-trevas.webp') center top / 100% auto no-repeat;
 }
 
 .st-carta.is-elem-digital .st-carta-fundo {
-  background: radial-gradient(circle at 50% 28%, #104e5e 0%, #09212c 60%, #040d12 100%);
+  background: #0b0d12 url('../arte/fundo-digital.webp') center top / 100% auto no-repeat;
 }
 
 .st-carta.is-elem-neutro .st-carta-fundo {
-  background: radial-gradient(circle at 50% 28%, #3b4252 0%, #1a1e28 60%, #0b0d12 100%);
+  background: #0b0d12 url('../arte/fundo-neutro.webp') center top / 100% auto no-repeat;
 }
 
 /* Camada 2: Retrato (ATRÁS do molde) */
@@ -285,4 +285,16 @@
 
 .st-carta.is-mini .st-carta-cel-faixa {
   font-size: 4.6cqw;
+}
+
+/* vinheta: escurece as bordas do fundo do elemento (mantém o jogo dark) */
+.st-carta-fundo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at 50% 40%, transparent 35%, rgba(5, 6, 10, 0.75) 100%);
+}
+.st-carta.is-elem-luz .st-carta-fundo::after {
+  background: radial-gradient(ellipse at 50% 40%, rgba(5, 6, 10, 0.25) 20%, rgba(5, 6, 10, 0.85) 100%);
 }
