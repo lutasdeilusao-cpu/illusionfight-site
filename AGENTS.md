@@ -1,6 +1,6 @@
 # AGENTS.md: Lutas de Ilusão (illusionfight.com)
 
-Este arquivo é a **porta de entrada** pra qualquer IA (Claude, Gemini, Codex, Qwen). Ele é curto de propósito: leia aqui as regras que valem sempre e abra **só** o arquivo dedicado do assunto da tarefa. Não leia todos.
+Este arquivo é a **porta de entrada** pra qualquer IA (Claude, Gemini, Codex, Qwen, OpenCode). Ele é curto de propósito: leia aqui as regras que valem sempre e abra **só** o arquivo dedicado do assunto da tarefa. Não leia todos.
 
 ## Comece por aqui
 
@@ -36,8 +36,9 @@ Este arquivo é a **porta de entrada** pra qualquer IA (Claude, Gemini, Codex, Q
 - **Sempre na `main`, nunca branch.** Duas linhas publicando no mesmo site já derrubaram a Feira do ar (29/09/2026).
 - **Toda mudança sobe versão**: `SITE_VERSION` (patch) em `src/config/version.js` + a do jogo tocado + `SITE_MAP.md`. Fluxo completo em DEPLOY.
 - **Commit seletivo**: `git add` só dos arquivos da tarefa, nunca `git add -A` (no Linux a pasta do Windows mostra centenas de falsos "modificados").
-- **Commit leva a autoria da IA** no fim: `Feito-por: codex | gemini-neon | qwen-local | claude-sonnet | claude-opus`.
-- **Hierarquia das IAs**: Opus orquestra e revisa; Gemini 4 Neon e Codex são de confiança; Sonnet, Haiku e Qwen local fazem o braçal. Ver IAS.
+- **Commit leva a autoria da IA** no fim: `Feito-por: gemini-neon | codex | opencode | qwen-local | claude-sonnet | claude-opus`.
+- **[CRÍTICO] Gemini 4 Neon é SEMPRE a 1ª escolha pra delegar** (`agy -p`). Codex só se o Neon estiver fora/sem cota ou pra 2ª opinião.
+- **Hierarquia das IAs**: Opus orquestra e revisa; Gemini 4 Neon (prioridade) e Codex são de confiança; Sonnet, Haiku, Qwen local e OpenCode (modelos grátis) fazem o braçal. Ver IAS.
 - **Nada de texto fixo na tela**: toda string passa pelo i18n em **PT, EN e ES**.
 - **Sem `style={{}}`** pra propriedade visual: CSS em arquivo.
 - **Nunca** sobrescrever array inteiro (adicione itens), nem apagar `console.log` de diagnóstico sem pedido.

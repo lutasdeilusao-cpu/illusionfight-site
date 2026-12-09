@@ -1,15 +1,19 @@
 # IAs do LDI: hierarquia e como chamar cada uma
 
 > Quando ler: antes de delegar qualquer tarefa ou se você for uma IA que recebeu uma tarefa delegada.
-> Atualizado: 2026-12-07 (motores testados nesta data)
+> Atualizado: 2026-12-08 (Neon prioridade; OpenCode grátis adicionado)
+
+## [CRÍTICO] Prioridade: Gemini 4 Neon primeiro (Isaias, 08/12/2026)
+
+Toda delegação de confiança vai **primeiro pro Gemini 4 Neon**. Codex é reserva (Neon fora do ar, sem cota) ou 2ª opinião em paralelo.
 
 ## Hierarquia (decisão do Isaias, 07/12/2026)
 
 | Nível | Quem | Papel |
 |---|---|---|
 | 1 | **Claude Opus** | Orquestrador e revisor geral. Decide, divide, revisa, publica. |
-| 2 (confiança) | **Gemini 4 Neon** (`agy`) e **Codex GPT-6** (`codex`) | Tarefas de maior responsabilidade: feature num jogo, refatoração, investigação longa, tradução de página. |
-| 3 (braçal) | **Claude Sonnet / Haiku** (subagente) e **Qwen4 local** | Varredura, resumo, lote, conversão, extração, rascunho. |
+| 2 (confiança) | **Gemini 4 Neon** (`agy`) — **[CRÍTICO] sempre a 1ª escolha** — e **Codex GPT-6** (`codex`) como reserva | Tarefas de maior responsabilidade: feature num jogo, refatoração, investigação longa, tradução de página. |
+| 3 (braçal) | **Claude Sonnet / Haiku** (subagente), **Qwen4 local** e **OpenCode** (modelos grátis) | Varredura, resumo, lote, conversão, extração, rascunho. |
 
 - O Opus **não** faz trabalho braçal: delega e revisa.
 - O Opus revisa **o diff e o resultado**, nunca a conversa inteira do operário (é aí que se gasta token).
@@ -23,7 +27,8 @@
 | Ler/resumir muitos arquivos, achar onde está algo | Haiku (subagente Explore) |
 | Escrever doc, script isolado, ajuste pequeno conhecido | Sonnet |
 | Lote de texto: legendas, i18n, CSV, mensagens de commit, resumo de log | Qwen local (com validador) |
-| Feature/correção num jogo, multi-arquivo | Codex ou Gemini Neon |
+| Feature/correção num jogo, multi-arquivo | **Gemini Neon** (Codex só se o Neon falhar/sem cota) |
+| Braçal de texto/script quando o Qwen está ocupado ou é pouco | OpenCode grátis |
 | Duas opiniões independentes num bug difícil | Codex **e** Gemini em paralelo, Opus compara |
 | Deploy, versão, texto canônico de marca, decisão de design | Opus (nunca delega) |
 
@@ -41,7 +46,14 @@ codex exec resume --last "continua"
 # Qwen4 local (PolyStrata, porta 8080; conferir antes: curl -s localhost:8080/v1/models)
 ANTHROPIC_BASE_URL=http://127.0.0.1:8080 ANTHROPIC_API_KEY=local claude -p "tarefa"
 # ou API direta: /v1/chat/completions (OpenAI) ou /v1/messages (Anthropic)
+
+# OpenCode (cota grátis do OpenCode Zen; instalado via npm i -g opencode-ai em 08/12/2026)
+opencode run -m opencode/big-pickle "tarefa"                 # padrão: Big Pickle (custo zero, 200k de contexto; testado 08/12)
+opencode run -m opencode/deepseek-v4.1-flash-free "tarefa"   # reserva
+opencode models opencode | grep free                          # lista os grátis do dia (muda sem aviso)
 ```
+
+**OpenCode**: só braçal (lote, resumo, script isolado, rascunho). Modelos `*-free` podem usar o que você manda pra treino: **nunca** mandar segredo, `.env`, chave, nem material Nintendo/NDA. Estourou a cota de um modelo grátis, troca pra outro `*-free`.
 
 Guia do Qwen com benchmarks e o que **não** delegar: `../../../DOCS/IA/QWEN4_LOCAL_GUIA_AGENTES.md`.
 Resumo: 32k de contexto, bom pra texto e script isolado, **não confiável pra editar código multi-arquivo sozinho**; disputa RAM/CPU com render e Chrome, então roda um por vez.
@@ -69,7 +81,7 @@ O operário não leu esta conversa. Mande sempre, curto:
 
 Todo commit leva no fim o trailer de quem fez o trabalho, pra revisão saber a origem:
 ```
-Feito-por: codex | gemini-neon | qwen-local | claude-sonnet | claude-opus
+Feito-por: gemini-neon | codex | opencode | qwen-local | claude-sonnet | claude-opus
 ```
 (Além do `Co-Authored-By` que a ferramenta já põe.)
 

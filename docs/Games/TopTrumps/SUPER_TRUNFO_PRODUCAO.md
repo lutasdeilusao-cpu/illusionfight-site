@@ -161,3 +161,16 @@ Neon: 10,5–12 dias-dev. Codex: 18–27 dias-pessoa. Planejar pelo do Codex (ma
 ## 12. Perguntas em aberto pro Isaias
 1. Superconcerto (Kim/Jack/Nina 5, 10, 15): mesma roupa do Show num palco gigante ou figurino novo?
 2. Lenna: a ficha 4 vistas (boné vermelho "K", jaqueta azul) é a oficial?
+
+## Fichas por carta da banda (confirmado pelo Isaias em 09/12/2026)
+
+| Fase | Kim | Jack | Nina |
+|---|---|---|---|
+| Ensaio (garagem) | `Kim/Show/KimGuitarraSheet.png` (camisa social, boné) | `Jack/JackCasualNovaSheet.png` + WEBSHARD cap. 08 pág. 08 (regata, bateria) | `Nina/Show/NinaBaixoSheet.png` |
+| Show (show pequeno) | `Kim/Show/KimGuitarraSheet_ShowPequeno.png` (camiseta rasgada, boné preto) | `Jack/Show/JackShowPequenoSheet.png` (roupa CASUAL + bandana/munhequeira: show de boteco, mudança mínima) | `Nina/Show/NinaBaixoSheet_ShowPequeno.png` |
+| Superconcerto (show grande) | `Kim/Show/KimShowSheet.png` = `KimGuitarraSheet_ShowGrande.png` | `Jack/Show/JackShowSheet.png` (jaqueta vermelha) | `Nina/Show/NinaShowSheet.png` (show street) |
+
+- Variação entre fases é mínima, de propósito.
+- Lenna (carta 18) é idol: versões `Lenna/lady gaga.png` e `Lenna/beoynce.png` (palco) + 3/4 vistas (rua, disfarce). Carta usa a de palco.
+- Referência visual de ensaio e superconcerto: WEBSHARD/LUTAS DE ILUSAO/MAIN/08/PT.
+- Nina Escola (carta 11): `Nina/NinaEscolarBaseSheet.png` (oficial).
