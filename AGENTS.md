@@ -18,6 +18,7 @@ Este arquivo é a **porta de entrada** pra qualquer IA (Claude, Gemini, Codex, Q
 | Código em geral: stack, arquitetura, hurdles técnicos, limites | [docs/agentes/CODIGO.md](docs/agentes/CODIGO.md) |
 | Páginas do site, leitor, rádio, admin, notificações | [docs/agentes/SITE_PRODUTO.md](docs/agentes/SITE_PRODUTO.md) |
 | Interface de qualquer jogo (mobile, dark, arte, tutorial, telas) | [docs/agentes/UI_JOGOS.md](docs/agentes/UI_JOGOS.md) |
+| Acabamento de jogo: o que o Isaías exige pra dar como pronto (arte+animação+som, balão estilo WhatsApp, checklist) | [docs/agentes/PRODUCAO_GAMES.md](docs/agentes/PRODUCAO_GAMES.md) |
 | LDI Gangues | [docs/agentes/JOGO_GANGUES.md](docs/agentes/JOGO_GANGUES.md) |
 | LDI Lendas | [docs/agentes/JOGO_LENDAS.md](docs/agentes/JOGO_LENDAS.md) |
 | Jack Dream Beer | [docs/agentes/JOGO_JACK.md](docs/agentes/JOGO_JACK.md) |
