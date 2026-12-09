@@ -121,7 +121,7 @@ export default function Lobby() {
                 {quadro('nova-jornada', arteDe('1.veia-1'), t('games.ldi.lobby.novo'), () => setTela('nome'), ultima ? '' : ' ld-sq--grande')}
                 {user && quadro('jornadas', arteDe('1.1b-1'), t('games.ldi.lobby.suas'), () => setTela('jornadas'))}
                 {quadro('opcoes', null, t('games.ldi.opcoes.titulo'), () => setOpcoes(true), ' ld-sq--legenda')}
-                {noComputador() && quadro('celular', null, celular.ligado ? '📱 Celular conectado' : '📱 Celular como controle', () => setPainelCelular(true), ' ld-sq--legenda')}
+                {noComputador() && quadro('celular', null, t(celular.ligado ? 'ldiController.conectado_botao' : 'ldiController.botao'), () => setPainelCelular(true), ' ld-sq--legenda')}
                 {quadro('sair', null, t('games.ldi.titulo_tela.sair'), () => navigate('/games'), ' ld-sq--legenda')}
               </div>
             )}

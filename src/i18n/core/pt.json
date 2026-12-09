@@ -2119,5 +2119,20 @@
   "carrossel": {
     "anterior": "Anterior",
     "proximo": "Próximo"
+  },
+  "ldiController": {
+    "botao": "📱 Celular como controle",
+    "conectado_botao": "📱 Celular conectado",
+    "titulo": "Use o celular como controle",
+    "qr_alt": "QR Code do controle",
+    "aponte": "Aponte a câmera do celular pro QR Code.",
+    "ou_abra": "Ou abra",
+    "conectado": "✅ Conectado ({via})",
+    "direto": "direto",
+    "pela_sala": "pela sala",
+    "sem_conexao": "⚠️ Sem conexão com a sala…",
+    "esperando": "⏳ Esperando o celular…",
+    "fechar": "Fechar",
+    "desligar": "Desligar controle"
   }
 }

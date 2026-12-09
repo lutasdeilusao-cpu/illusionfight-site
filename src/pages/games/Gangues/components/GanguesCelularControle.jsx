@@ -6,11 +6,13 @@ import { useEffect, useState } from 'react'
 import QRCode from 'qrcode'
 import { abrirSalaController, fecharSalaController, useController } from '../../../../lib/ldiController/host'
 import { noComputador } from '../../../../lib/ldiController/PainelCelular'
+import { useLanguage } from '../../../../context/LanguageContext'
 import './GanguesCelularControle.css'
 
 // noMenu: vira um botão igual aos do menu do título (gk-botao), em vez do flutuante.
 export default function GanguesCelularControle({ noMenu = false }) {
   const c = useController()
+  const { t } = useLanguage()
   const [aberto, setAberto] = useState(false)
   const [qr, setQr] = useState(null)
   const link = c.codigo ? `${location.origin}/c/${c.codigo}` : null
@@ -23,18 +25,18 @@ export default function GanguesCelularControle({ noMenu = false }) {
 
   const abrir = () => { abrirSalaController(); setAberto(true) }
   if (noMenu) return <>
-    <button type="button" className="gk-botao" onClick={abrir}>{c.ligado ? `📱 Celular conectado` : '📱 Celular como controle'}</button>
+    <button type="button" className="gk-botao" onClick={abrir}>{t(c.ligado ? 'ldiController.conectado_botao' : 'ldiController.botao')}</button>
     {aberto && painel()}
   </>
 
   if (c.ligado && !aberto) return (
-    <button className="gcc-pilula" onClick={() => setAberto(true)} title="Celular conectado">
-      📱 {c.estado === 'p2p' ? 'direto' : 'pela sala'}{c.latencia != null && ` · ${c.latencia} ms`}
+    <button className="gcc-pilula" onClick={() => setAberto(true)} title={t('ldiController.conectado_botao')}>
+      📱 {t(c.estado === 'p2p' ? 'ldiController.direto' : 'ldiController.pela_sala')}{c.latencia != null && ` · ${c.latencia} ms`}
     </button>
   )
 
   return <>
-    {!aberto && <button className="gcc-abrir" onClick={abrir}>📱 Celular como controle</button>}
+    {!aberto && <button className="gcc-abrir" onClick={abrir}>{t('ldiController.botao')}</button>}
     {aberto && painel()}
   </>
 
@@ -42,14 +44,14 @@ export default function GanguesCelularControle({ noMenu = false }) {
     return (
       <div className="gcc-fundo" onClick={() => setAberto(false)}>
         <div className="gcc-painel" onClick={e => e.stopPropagation()}>
-          <h2>Use o celular como controle</h2>
-          {qr ? <img src={qr} alt="QR Code do controle" width="280" height="280" /> : <div className="gcc-qr-vazio" />}
-          <p>Aponte a câmera do celular pro QR Code.</p>
-          <p className="gcc-codigo">Ou abra <b>{link?.replace(/^https?:\/\//, '')}</b></p>
-          <p className="gcc-estado">{c.ligado ? `✅ Conectado (${c.estado === 'p2p' ? 'direto' : 'pela sala'})` : c.estado === 'caiu' ? '⚠️ Sem conexão com a sala…' : '⏳ Esperando o celular…'}</p>
+          <h2>{t('ldiController.titulo')}</h2>
+          {qr ? <img src={qr} alt={t('ldiController.qr_alt')} width="280" height="280" /> : <div className="gcc-qr-vazio" />}
+          <p>{t('ldiController.aponte')}</p>
+          <p className="gcc-codigo">{t('ldiController.ou_abra')} <b>{link?.replace(/^https?:\/\//, '')}</b></p>
+          <p className="gcc-estado">{c.ligado ? t('ldiController.conectado', { via: t(c.estado === 'p2p' ? 'ldiController.direto' : 'ldiController.pela_sala') }) : t(c.estado === 'caiu' ? 'ldiController.sem_conexao' : 'ldiController.esperando')}</p>
           <div className="gcc-acoes">
-            <button onClick={() => setAberto(false)}>Fechar</button>
-            {c.codigo && <button onClick={() => { fecharSalaController(); setAberto(false) }}>Desligar controle</button>}
+            <button onClick={() => setAberto(false)}>{t('ldiController.fechar')}</button>
+            {c.codigo && <button onClick={() => { fecharSalaController(); setAberto(false) }}>{t('ldiController.desligar')}</button>}
           </div>
         </div>
       </div>
