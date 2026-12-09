@@ -8,7 +8,7 @@ Decisões integrais com histórico: [`.claude/rules/lendas.md`](../../.claude/ru
 ## Onde fica
 - Rotas: `/games/ldi` (título: capa de revista -> sumário; Rádio Nina nas opções), `/games/ldi/luta` e `/games/ldi/luta/pistas` (lab de duelo, link direto fora do sitemap), `/games/ldi/luta/admin` (só admin, todas as lutas liberadas), `/games/ldi/jogos` (lab dos jogos das Veias, só admin; no dev abre pra todos).
 - Código: `src/pages/games/LDI/` (`Lobby.jsx`, `Game.jsx`, `data/scenes/pt|en|es/`, `data/habilidades.js`, `jogos/` + `jogos/index.js`, `batalha/` com `PistasLab.jsx`, `pistas.js` (`DUELOS`), `campanha.js`, `ImpactoPistas.jsx`, `components/ComoJogar.jsx`, `controle/lendasControle.js`).
-- Versão: `LDI_VERSION` em [`src/config/version.js`](../../src/config/version.js) (3.64.3). No catálogo da T1.
+- Versão: `LDI_VERSION` em [`src/config/version.js`](../../src/config/version.js) (3.65.0). No catálogo da T1.
 - Nome oficial: LDI LENDAS (pt), LDI LEYENDAS (es), IF LEGENDS (en); logo em arte por idioma (`assets/ui/logo-{pt,es,en}.webp`, `logo.js`); onde o nome aparece como título, usa a logo.
 - Dono do escopo: um chat dedicado cuida do Lendas; pedido fora dele = avisar e mandar pra outro chat.
 
@@ -53,3 +53,4 @@ Decisões integrais com histórico: [`.claude/rules/lendas.md`](../../.claude/ru
 
 ## Docs relacionados
 - [GDD](../Games/LDILendas/LDI_LENDAS_GDD.md) · [PLANO_REDESIGN](../Games/LDILendas/PLANO_REDESIGN.md) · [PROGRESSAO_DUELO](../Games/LDILendas/PROGRESSAO_DUELO.md) · [VEIAS_PERSONALIDADE](../Games/LDILendas/VEIAS_PERSONALIDADE.md) · [BOT_QA_CAOS](../Games/LDILendas/BOT_QA_CAOS.md) · [BALANCEAMENTO](../Games/BALANCEAMENTO_DE_JOGOS.md) · [UI_JOGOS](UI_JOGOS.md) · [CONTROLLER](CONTROLLER.md)
+- Revisão de fechamento dos jogos das Veias (3.65.0, Gemini Neon + Claude, 09/12/2026): pistas sem brilho/zoom no hover (não entregam), 19 setas de porta nos vãos desenhados, objetos que flutuavam pousados, pistas `dentro` encaixadas no esconderijo aberto, telas que estouravam (Descosturar 6 quadros, Sintonizar, Telhados `chaoBaixo`, Aguentar `is-avanco`), sprites limpos de rebarba, pegada nova do abrigo e soco novo do vigia. Pendente de arte: cama aberta do Cubo 47 e do abrigo (o ChatGPT redesenha em vez de editar, não encaixa no fundo) e porta desenhada no poço do abrigo e nos chuveiros do vestiário (seta provisória). Relatório completo do Neon: `scratchpad/neon_revisao/RELATORIO.md` da sessão.

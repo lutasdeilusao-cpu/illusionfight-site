@@ -30,7 +30,7 @@ export function adicionarChuva(jogo, inicio, agora, curso) {
   // Mantém uma aproximação completa, inclusive nas notas criadas pelo Hyper.
   const primeiraBatida = Math.ceil((Math.max(inicio, agora + voo + 0.12) - primeira) / batida - 1e-6)
   // Na batida de qualquer uma das notas, a outra fica fora da janela de acerto.
-  const intervaloPista = Math.max(limiteAdiantado(voo, curso), limiteAtrasado(curso)) + 0.02
+  const intervaloPista = Math.max(limiteAdiantado(voo, curso), limiteAtrasado(curso, voo)) + 0.02
   for (let pulso = primeiraBatida; primeira + pulso * batida <= fim + 1e-7; pulso++) {
     const hora = primeira + pulso * batida
     const perto = notas.filter(n => Math.abs(n.hora - hora) < intervaloPista)

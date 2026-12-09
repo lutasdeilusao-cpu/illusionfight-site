@@ -73,7 +73,7 @@ export default function Aguentar({ t, caso: casoId, onFim }) {
       </header>
       <p className="ldj__dica">{estado === 'fim' ? (venceu ? T('venceu') : T('perdeu')) : estado === 'pronto' ? T('intro') : G('instrucao')}</p>
       <div className={`ldj-agu__sala${flash ? ` is-${flash}` : ''}`} style={{ backgroundImage: `url(${tr.fundo || FUNDO})` }}>
-        <img className="ldj-agu__saco" src={tr.sprite || SPRITES.saco} alt="" draggable="false" style={{ '--f': fase }} />
+        <img className={`ldj-agu__saco${tr.sprite ? ' is-avanco' : ''}`} src={tr.sprite || SPRITES.saco} alt="" draggable="false" style={{ '--f': fase }} />
         <div className="ldj-agu__folego" aria-hidden="true"><i style={{ '--v': folego }} /></div>
       </div>
       <div className="ldj__acoes">

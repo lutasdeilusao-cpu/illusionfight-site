@@ -23,17 +23,16 @@
 /* Fase 1: o cômodo (o arraste e a moldura moram no Panorama) */
 .ldj-invest__arraste { margin: 0; text-align: center; font: 800 .95rem var(--lk-letra); color: var(--lk-ciano); letter-spacing: .06em; text-transform: uppercase; }
 .ldj-invest__fundo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.ldj-invest__obj { position: absolute; padding: 0; border: 0; background: none; cursor: zoom-in; transition: transform .15s, filter .15s; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .6)); }
+.ldj-invest__obj { position: absolute; padding: 0; border: 0; background: none; cursor: inherit; transition: filter .2s; filter: brightness(.88) contrast(.95) saturate(.88) drop-shadow(0 1px 1px rgba(0, 0, 0, .4)); }
 .ldj-invest__obj::before { content: ''; position: absolute; inset: -12px; } /* alvo de toque maior que o desenho */
 .ldj-invest__obj img { display: block; width: 100%; height: auto; pointer-events: none; }
-@media (hover: hover) { .ldj-invest__obj:hover { transform: scale(1.12); filter: drop-shadow(0 0 6px var(--lk-ambar)) drop-shadow(0 0 14px rgba(255, 181, 71, .6)); } }
-.ldj-invest__obj:focus-visible, html.ld-teclado .ldj-invest__obj:focus { outline: none; transform: scale(1.12); filter: drop-shadow(0 0 6px var(--lk-ambar)) drop-shadow(0 0 14px rgba(255, 181, 71, .6)); }
+@media (hover: hover) { .ldj-invest__obj:hover { filter: brightness(.93) contrast(.97) saturate(.92) drop-shadow(0 1px 1px rgba(0, 0, 0, .45)); } }
+.ldj-invest__obj:focus-visible, html.ld-teclado .ldj-invest__obj:focus { outline: none; filter: brightness(.96) contrast(.98); }
 .ldj-invest__obj.is-visto::after { content: ''; position: absolute; right: -10px; top: -10px; width: 22px; height: 22px; background: url('../../assets/ui/selo.webp') center / contain no-repeat; }
 
-/* esconderijo: área do desenho (armário, grade…) que abre ao tocar */
-.ldj-invest__esconde { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 4px; transition: box-shadow .15s, background .15s; }
-@media (hover: hover) { .ldj-invest__esconde:hover { background: rgba(255, 181, 71, .1); box-shadow: inset 0 0 0 2px rgba(255, 181, 71, .55), 0 0 14px rgba(255, 181, 71, .35); } }
-.ldj-invest__esconde:focus-visible, html.ld-teclado .ldj-invest__esconde:focus { outline: none; background: rgba(255, 181, 71, .1); box-shadow: inset 0 0 0 2px rgba(255, 181, 71, .55); }
+/* esconderijo: área do desenho (armário, grade…) que abre ao tocar — sem brilho no hover que entregue */
+.ldj-invest__esconde { position: absolute; padding: 0; border: 0; background: none; cursor: inherit; border-radius: 4px; }
+.ldj-invest__esconde:focus-visible, html.ld-teclado .ldj-invest__esconde:focus { outline: none; }
 .ldj-invest__aberto { position: absolute; display: block; height: auto; pointer-events: none; animation: ldj-abre .35s ease-out both; }
 @keyframes ldj-abre { from { opacity: 0; filter: brightness(1.8); } }
 
