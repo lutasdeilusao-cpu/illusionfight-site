@@ -15,6 +15,15 @@ export function adicionarChuva(jogo, inicio, agora, curso) {
   if (jogo.poderAtivo !== 'impulso') return
   const { ficha, notas, poderAte, round } = jogo
   const { batida, pistas, primeira, voo } = ficha
+  // Poder dedicado (Isaias, 08/12/2026: "não pode ter mais notas a não ser notas do poder"):
+  // as notas comuns que cairiam na janela do poder andam, em batidas inteiras, pra depois dela.
+  const comuns = notas.filter(n => !n.resolvida && !n.extraPoder && n.hora >= inicio - 1e-6)
+  const dentro = comuns.filter(n => n.hora < poderAte + 0.3)
+  if (dentro.length) {
+    const atraso = Math.ceil((poderAte + 0.3 - Math.min(...dentro.map(n => n.hora))) / batida - 1e-6) * batida
+    for (const n of comuns) n.hora += atraso
+    jogo.fim += atraso
+  }
   const fim = Math.min(poderAte - 1e-6, Math.max(...notas.filter(n => !n.extraPoder).map(n => n.hora)))
   const nivel = nivelDoImpulso(jogo)
   const passo = nivel === 3 ? 2 : 4

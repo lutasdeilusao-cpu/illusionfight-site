@@ -209,7 +209,30 @@ export function criarNotas(duelo, round = 1, { folga = 1 } = {}) {
       ultima = hora
     }
   }
-  return ficou.map(n => ({ ...n, round, hora: duelo.primeira + n.batida * duelo.batida }))
+  // nota escondida atrás de nota: a rajada voa mais rápido e pode passar por cima de
+  // outra nota da mesma pista. Se duas notas da mesma pista chegam a ficar a menos de
+  // 12% da pista uma da outra na tela, a nota comum sai (a rajada fica).
+  const visivel = ficou.filter(n => n.rajada)
+  for (const n of ficou.filter(x => !x.rajada)) if (!visualmenteLivre(n, visivel, duelo.batida)) n.fora = true
+  return ficou.filter(n => !n.fora).map(n => ({ ...n, round, hora: duelo.primeira + n.batida * duelo.batida }))
+}
+
+export const SEPARACAO_TELA = 0.12
+
+// true se a nota n nunca fica a menos de SEPARACAO_TELA de outra da mesma pista na tela
+export function visualmenteLivre(n, outras, batida = 1) {
+  const hn = n.hora ?? n.batida * batida
+  for (const o of outras) {
+    if (o === n || o.pista !== n.pista) continue
+    const ho = o.hora ?? o.batida * batida
+    const t0 = Math.max(hn - n.voo, ho - o.voo), t1 = Math.min(hn, ho)
+    if (t0 > t1) continue
+    // diferença de posição é linear em t: basta olhar as pontas
+    const d = t => (hn - t) / n.voo - (ho - t) / o.voo
+    const a = d(t0), b = d(t1)
+    if (Math.sign(a) !== Math.sign(b) || Math.min(Math.abs(a), Math.abs(b)) < SEPARACAO_TELA) return false
+  }
+  return true
 }
 
 // Abre espaço para as notas voltarem do topo, em batidas inteiras para manter
