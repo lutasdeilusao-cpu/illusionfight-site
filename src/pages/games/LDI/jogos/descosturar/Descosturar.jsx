@@ -87,7 +87,7 @@ export default function Descosturar({ t, caso: casoId, onFim }) {
       <div className="ldj-dsc__medidor" aria-hidden="true"><i style={{ '--v': Math.min(1, rastro / (caso.rastroMax + 1)) }} /></div>
       <p className="ldj__dica">{fim ? (fim.ok ? T('venceu') : G('ice')) : pego ? G('colar', { el: T(`el.${pego}`) }) : T('intro')}</p>
 
-      <div className="ldj-dsc__pagina">
+      <div className={`ldj-dsc__pagina${caso.quadros.length > 4 ? ' is-seis' : ''}`}>
         {caso.quadros.map((q, i) => (
           <div key={q.id} className={`ldj-dsc__quadro${pego ? ' is-alvo' : ''}${rodando === i ? ' is-agora' : ''}`}
             role={pego ? 'button' : undefined} tabIndex={pego ? 0 : -1} onClick={() => colar(q.id)} onKeyDown={e => { if (pego && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); colar(q.id) } }}

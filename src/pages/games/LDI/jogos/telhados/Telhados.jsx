@@ -88,7 +88,7 @@ export default function Telhados({ t, caso: casoId, onFim }) {
       <p className="ldj__dica">{estado === 'fim' ? (resultado ? T('venceu') : T('perdeu')) : estado === 'pronto' ? G('pronto') : G('instrucao')}</p>
       <div className="ldj-tel__alcance" aria-hidden="true"><i style={{ '--v': Math.min(1, acertos / fase.obstaculos.length) }} /></div>
 
-      <div className="ldj-tel__cena" style={{ backgroundImage: `url(${fase.fundo || FUNDO})`, backgroundPositionX: `${fundoX}px` }}>
+      <div className={`ldj-tel__cena${fase.chaoBaixo ? ' is-chao-baixo' : ''}`} style={{ backgroundImage: `url(${fase.fundo || FUNDO})`, backgroundPositionX: `${fundoX}px` }}>
         <button type="button" className="ldj-tel__zona is-cima" aria-label={G('pular')} onPointerDown={() => agir('pular')} />
         <button type="button" className="ldj-tel__zona is-baixo" aria-label={G('rolar')} onPointerDown={() => agir('rolar')} />
         {fase.obstaculos.map((o, i) => {

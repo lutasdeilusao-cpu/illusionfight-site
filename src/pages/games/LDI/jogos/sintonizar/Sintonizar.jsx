@@ -118,7 +118,7 @@ export default function Sintonizar({ t, caso: casoId, onFim }) {
   const linha = a => ({ x1: a.x, y1: a.y, x2: a.x + (caso.alvo.x - a.x) * 2.2, y2: a.y + (caso.alvo.y - a.y) * 2.2 })
 
   return (
-    <div className="ldj ldj-sint" role="dialog" aria-label={T('titulo')}>
+    <div className={`ldj ldj-sint${!noMapa ? ' is-sintonizando' : ''}`} role="dialog" aria-label={T('titulo')}>
       <header className="ldj__topo">
         <div><small>{G('rotulo')}</small><h2>{T('titulo')}</h2></div>
         <span className="ldj__placar">{noMapa ? G('tentativas', { n: tentativas }) : G('antena', { n: antena + 1, total: caso.antenas.length })}</span>

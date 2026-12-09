@@ -2,6 +2,8 @@
    o mapa embaixo com as antenas e as linhas de onde a voz vem. */
 .ldj-sint__radio { display: flex; flex-direction: column; gap: 6px; width: 100%; }
 .ldj-sint__onda { width: 100%; height: 90px; border: 12px solid transparent; border-image: url('../../assets/ui/quadro.webp') 70 fill / 12px stretch; background: #050a12; }
+.ldj-sint.is-sintonizando .ldj-sint__onda { height: 64px; }
+.ldj-sint.is-sintonizando .ldj-pano__cena { height: min(30dvh, 240px); }
 .ldj-sint__dial { position: relative; width: 100%; aspect-ratio: 3 / 1; background: center / contain no-repeat; cursor: ew-resize; touch-action: none; }
 .ldj-sint__dial:focus-visible, html.ld-teclado .ldj-sint__dial:focus { outline: none; filter: drop-shadow(0 0 8px var(--lk-ambar)); }
 .ldj-sint__agulha { position: absolute; top: 23%; bottom: 36%; width: 4px; margin-left: -2px; background: #ff3d5a; box-shadow: 0 0 8px #ff3d5a; pointer-events: none; }
