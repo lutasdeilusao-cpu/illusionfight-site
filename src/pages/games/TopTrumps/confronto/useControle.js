@@ -2,6 +2,7 @@
 // suporta 4 modos — toque, mouse, teclado e gamepad (Gamepad API via rAF).
 // Teclado e gamepad ativam o foco visível (classe `is-foco` nos itens).
 import { useEffect, useRef, useState } from 'react'
+import { isSwitch } from './config'
 
 const ZONA_MORTA = 0.45
 
@@ -38,17 +39,20 @@ const TECLA_ACAO = {
 }
 
 function modoInicial() {
+  if (isSwitch()) return 'controle'
   if (typeof window === 'undefined') return 'toque'
   return window.matchMedia?.('(hover: hover) and (pointer: fine)').matches ? 'teclado' : 'toque'
 }
 
-export default function useControle({ onAcao, ignorarConfirmar = false } = {}) {
+export default function useControle({ onAcao, ignorarConfirmar = false, qualquerEntrada = false } = {}) {
   const [modo, setModo] = useState(modoInicial)
   const onAcaoRef = useRef(onAcao)
   const ignorarConfirmarRef = useRef(ignorarConfirmar)
+  const qualquerEntradaRef = useRef(qualquerEntrada)
 
   onAcaoRef.current = onAcao
   ignorarConfirmarRef.current = ignorarConfirmar
+  qualquerEntradaRef.current = qualquerEntrada
 
   useEffect(() => {
     if (typeof window === 'undefined') return
@@ -61,17 +65,24 @@ export default function useControle({ onAcao, ignorarConfirmar = false } = {}) {
 
     function onKeyDown(e) {
       if (!e.isTrusted || e.ctrlKey || e.metaKey || e.altKey) return
+      if (qualquerEntradaRef.current) {
+        if (['Shift', 'Control', 'Alt', 'Meta', 'Tab'].includes(e.key)) return
+        e.preventDefault()
+        disparar('qualquer', isSwitch() ? 'controle' : 'teclado')
+        return
+      }
       const acao = TECLA_ACAO[e.key]
       if (!acao) return
       if (acao === 'confirmar' && ignorarConfirmarRef.current) return
       // Se o foco nativo está no botão sair e apertou Enter/Espaço, deixa o clique nativo agir
       if (acao === 'confirmar' && e.target instanceof HTMLElement && e.target.closest('.cf-sair')) return
       e.preventDefault()
-      disparar(acao, 'teclado')
+      disparar(acao, isSwitch() ? 'controle' : 'teclado')
     }
 
     function onPointerDown(e) {
       if (!e.isTrusted) return
+      if (isSwitch()) return
       setModo(e.pointerType === 'mouse' ? 'mouse' : 'toque')
     }
 
@@ -97,14 +108,18 @@ export default function useControle({ onAcao, ignorarConfirmar = false } = {}) {
       for (const gp of pads) {
         if (!gp) continue
         algumConectado = true
-        for (const [idxStr, acao] of Object.entries(BOTAO_ACAO)) {
-          if (gp.buttons[Number(idxStr)]?.pressed) agora.add(acao)
+        if (qualquerEntradaRef.current) {
+          if (gp.buttons.some(b => b?.pressed)) agora.add('qualquer')
+        } else {
+          for (const [idxStr, acao] of Object.entries(BOTAO_ACAO)) {
+            if (gp.buttons[Number(idxStr)]?.pressed) agora.add(acao)
+          }
+          const [x = 0, y = 0] = gp.axes || []
+          if (x < -ZONA_MORTA) agora.add('esquerda')
+          if (x > ZONA_MORTA) agora.add('direita')
+          if (y < -ZONA_MORTA) agora.add('cima')
+          if (y > ZONA_MORTA) agora.add('baixo')
         }
-        const [x = 0, y = 0] = gp.axes || []
-        if (x < -ZONA_MORTA) agora.add('esquerda')
-        if (x > ZONA_MORTA) agora.add('direita')
-        if (y < -ZONA_MORTA) agora.add('cima')
-        if (y > ZONA_MORTA) agora.add('baixo')
       }
 
       for (const acao of agora) {
@@ -144,8 +159,10 @@ export default function useControle({ onAcao, ignorarConfirmar = false } = {}) {
     }
   }, [])
 
+  const modoEfetivo = isSwitch() ? 'switch' : modo
+
   return {
-    modo,
-    focoAtivo: modo === 'teclado' || modo === 'controle',
+    modo: modoEfetivo,
+    focoAtivo: modoEfetivo === 'switch' || modoEfetivo === 'teclado' || modoEfetivo === 'controle',
   }
 }

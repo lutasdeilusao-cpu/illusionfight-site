@@ -1,6 +1,6 @@
 .cf { position: fixed; inset: 0; z-index: 1100; overflow-y: auto; overflow-x: clip; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 10px; padding: max(12px, env(safe-area-inset-top)) max(12px, calc((100vw - 520px) / 2)) 0; background: var(--if-panel-flat); color: var(--if-ink); font-size: 14px; }
 .cf-sair { align-self: flex-end; min-width: 40px; min-height: 40px; background: transparent; color: var(--if-ink); border: 1px solid var(--if-hair-strong); font-size: 18px; }
-.cf-baixo .cf-acoes:last-child { position: sticky; bottom: 0; padding: 8px 0 max(12px, env(safe-area-inset-bottom)); background: var(--if-panel-flat); }
+.cf-baixo .cf-acoes:last-child { position: sticky; bottom: 0; padding: 8px 0 max(12px, env(safe-area-inset-bottom)); background: transparent; }
 .cf-titulo { font-size: 20px; margin: 8px 0; color: var(--if-amber); }
 .cf-texto { line-height: 1.5; }
 .cf-topo { display: flex; justify-content: space-between; font-weight: 700; font-size: 13px; color: var(--if-cyan); }
@@ -149,7 +149,7 @@
 .cf.is-giro .cf-obj:not(.is-atual) { display: none; }
 .cf.is-giro .cf-baixo { flex: 1; margin-top: 0; display: flex; flex-direction: column; }
 .cf { background: #07080c url('../arte/mesa.webp') center / cover no-repeat; }
-.cf-baixo .cf-acoes:last-child { background: linear-gradient(transparent, rgba(7, 8, 12, .92) 30%); }
+.cf-baixo .cf-acoes:last-child { background: transparent; }
 .cf-obj { background: rgba(7, 8, 12, .72); }
 .cf-obj.is-atual { border: 0; background: url('../arte/placa.webp') center / 100% 100% no-repeat; padding: 7% 11%; min-height: 64px; display: flex; flex-direction: column; justify-content: center; text-align: center; }
 .cf-topo { background: rgba(7, 8, 12, .8); padding: 6px 8px; text-shadow: 0 1px 2px #000; }
@@ -347,3 +347,5 @@
 .cf.is-inicio .cf-titulo, .cf.is-inicio .cf-texto { text-align: center; text-shadow: 0 1px 3px #000; }
 .cf.is-inicio .cf-titulo { font-size: 26px; }
 .cf.is-inicio .cf-baixo { margin-top: 12px; }
+/* foco nativo do navegador não compete com o foco do jogo (só .is-foco acende) */
+.cf .cf-btn:focus-visible:not(.is-foco) { outline: none; background-image: url('../arte/botao-normal.webp'); color: var(--if-amber); }

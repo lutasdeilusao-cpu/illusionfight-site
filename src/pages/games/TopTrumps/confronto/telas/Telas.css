@@ -1,0 +1,495 @@
+/* Telas de jogo do Super Trunfo LDI (Título, Menu, Slots, Subtelas).
+ * Vertical (360x640, 390x844) e Horizontal (844x390, 1280x720, 1366x768)
+ * como cidadãos de primeira classe. Tudo centralizado (safe center).
+ * Sem caixas/bordas/gradientes CSS como acabamento: tudo é arte.
+ */
+
+.st-tela {
+  justify-content: safe center;
+  align-items: center;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  animation: st-tela-entrar .28s ease-out both;
+}
+
+@keyframes st-tela-entrar {
+  from { opacity: 0; transform: scale(.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Tela de Título */
+.st-titulo {
+  cursor: pointer;
+  user-select: none;
+  overflow: hidden;
+}
+
+.st-titulo-cena {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.st-cena-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.st-cena-img.is-horizontal { display: none; }
+
+.st-titulo-conteudo {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: 28px;
+  width: min(100%, 520px);
+  text-align: center;
+  padding: 16px;
+}
+
+.st-logo-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(86vw, 420px);
+  min-height: 110px;
+}
+
+.st-logo-wrap.is-compacto {
+  width: min(72vw, 320px);
+  min-height: 76px;
+}
+
+.st-logo-img {
+  width: 100%;
+  height: auto;
+  max-height: 180px;
+  object-fit: contain;
+  display: block;
+}
+
+.st-logo-img.is-arte-placeholder {
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.st-logo-img:not(.is-arte-placeholder) + .st-logo-texto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.st-logo-texto {
+  margin: 0;
+  font-size: clamp(26px, 6vw, 40px);
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--if-amber);
+  text-shadow: 0 3px 10px rgba(0, 0, 0, .92);
+}
+
+.st-aperte-prompt {
+  margin: 0;
+  font-size: clamp(15px, 4vw, 20px);
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, .95);
+  animation: st-pulso 1.8s ease-in-out infinite;
+}
+
+@keyframes st-pulso {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .55; transform: scale(.98); }
+}
+
+/* Menu Principal */
+.st-menu-layout {
+  width: min(100%, 420px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: 16px;
+  margin: auto 0;
+}
+
+.st-menu-vitrine {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.st-menu-cena-wrap {
+  display: none;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.st-menu-cena {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.st-menu-lista {
+  width: 100%;
+  display: grid;
+  gap: 10px;
+}
+
+.st-menu-btn {
+  position: relative;
+  width: 100%;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+}
+
+.st-foco-moldura {
+  position: absolute;
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.st-foco-moldura.is-arte-placeholder {
+  display: none;
+}
+
+.st-btn-texto {
+  position: relative;
+  z-index: 1;
+}
+
+/* Subtelas e Slots */
+.st-subtela-miolo {
+  width: min(100%, 560px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: 14px;
+  margin: auto 0;
+}
+
+.st-subtela-topo {
+  position: relative;
+  width: min(100%, 380px);
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 24px;
+}
+
+.st-topo-placa {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.st-subtela-titulo {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: clamp(16px, 4.2vw, 22px);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--if-amber);
+  text-shadow: 0 2px 4px #000;
+  text-align: center;
+}
+
+.st-painel-arte {
+  position: relative;
+  width: 100%;
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 28px;
+}
+
+.st-painel-fundo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.st-painel-conteudo {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: grid;
+  gap: 12px;
+  text-align: center;
+  text-shadow: 0 1px 3px #000;
+}
+
+.st-destaque,
+.st-tut-titulo {
+  margin: 0;
+  font-size: clamp(16px, 4vw, 20px);
+  font-weight: 800;
+  color: var(--if-amber);
+}
+
+.st-subtela-rodape {
+  width: min(100%, 420px);
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.st-btn-voltar {
+  max-width: 240px;
+}
+
+/* Slots de Save */
+.st-slots-grade {
+  width: 100%;
+  display: grid;
+  gap: 12px;
+}
+
+.st-slot-card {
+  position: relative;
+  width: 100%;
+  min-height: 112px;
+  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+}
+
+.st-slot-fundo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.st-slot-conteudo {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: grid;
+  gap: 8px;
+  text-shadow: 0 1px 3px #000;
+}
+
+.st-slot-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.st-slot-num {
+  font-weight: 800;
+  font-size: 15px;
+  text-transform: uppercase;
+  color: var(--if-amber);
+}
+
+.st-slot-data {
+  font-size: 12px;
+  opacity: .85;
+}
+
+.st-slot-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.st-slot-vazio {
+  margin: 0;
+  font-size: 13px;
+  opacity: .8;
+}
+
+.st-slot-acoes {
+  display: flex;
+  gap: 8px;
+}
+
+.st-slot-btn {
+  min-height: 44px;
+}
+
+.st-slot-btn-apagar {
+  flex: 0 0 auto;
+  min-width: 100px;
+  min-height: 44px;
+}
+
+/* Modal com arte */
+.st-modal-arte {
+  position: relative;
+  width: min(100%, 380px);
+  padding: 26px 24px;
+}
+
+.st-modal-fundo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.st-modal-conteudo {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 12px;
+  text-align: center;
+  text-shadow: 0 1px 3px #000;
+}
+
+/* Opções */
+.st-opcoes-lista {
+  display: grid;
+  gap: 10px;
+}
+
+.st-opcao-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  min-height: 48px;
+}
+
+.st-nota-rodape {
+  margin: 0;
+  font-size: 12px;
+  opacity: .8;
+}
+
+/* Rodapé de Dicas */
+.st-dicas {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 18px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, .9);
+  text-shadow: 0 1px 3px #000;
+}
+
+.st-dica {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.st-dica-tecla {
+  font-family: inherit;
+  font-weight: 800;
+  color: var(--if-amber);
+}
+
+/* Horizontal como cidadão de primeira classe (844x390 deitado, 1280x720, 1366x768) */
+@media (orientation: landscape) and (min-width: 640px), (min-width: 900px) {
+  .st-cena-img.is-vertical { display: none; }
+  .st-cena-img.is-horizontal { display: block; }
+
+  .st-menu-layout {
+    width: min(100%, 960px);
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+  }
+
+  .st-menu-vitrine {
+    flex: 1 1 52%;
+    max-width: 480px;
+  }
+
+  .st-menu-cena-wrap {
+    display: block;
+  }
+
+  .st-menu-lista {
+    flex: 0 1 340px;
+    gap: 8px;
+  }
+
+  .st-menu-btn {
+    min-height: 44px;
+  }
+
+  .st-subtela-miolo {
+    width: min(100%, 880px);
+  }
+
+  .st-slots-grade {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .st-slot-card {
+    min-height: 180px;
+    align-items: stretch;
+  }
+
+  .st-slot-conteudo {
+    grid-template-rows: auto 1fr auto;
+  }
+}
+
+/* Celular deitado bem baixo (ex.: 844x390) */
+@media (orientation: landscape) and (max-height: 460px) {
+  .st-menu-layout { gap: 16px; }
+  .st-menu-lista { gap: 6px; }
+  .st-menu-btn { min-height: 38px; font-size: 13px; }
+  .st-logo-wrap.is-compacto { min-height: 48px; }
+  .st-slot-card { min-height: 136px; padding: 12px 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-tela,
+  .st-aperte-prompt {
+    animation: none !important;
+  }
+}

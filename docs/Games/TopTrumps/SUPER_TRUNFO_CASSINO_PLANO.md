@@ -1,11 +1,18 @@
 # Super Trunfo LDI: plano "Mesa das Ilusões" (cassino, fichas, packs, visual)
 
 > Quando ler: antes de mexer em economia, aposta, packs, slot ou visual do Super Trunfo novo.
-> Atualizado: 2026-12-09 · Status: **PROPOSTA, aguardando aprovação do Isaias**.
+> Atualizado: 2026-12-09 · Status: **APROVADO pelo Isaias (09/12), em produção**. Alvos: portal (web), celular e **Nintendo Switch**.
 > Base: estudos do Gemini Neon e do Codex (`webshard_refs/supertrunfo/retomada/`), estudo visual do Opus (Lendas/Tama/Jack) e feedback do Isaias jogando a v10.487.148.
 
 ## 0. Pedido do Isaias (09/12)
 "Melhorou muito, mas ainda não é a versão final": clima de cassino e empolgação, VFX, SFX, slot maior e mais bonita, textos melhores, fichas e aposta, depósito diário (moeda que NÃO é dinheiro), packs de cartas aleatórias comprados com fichas no lugar de "ganha carta após X jogadas". Visual no nível de Lendas, Tama e Jack, sem copiar layout.
+
+## 0b. É um JOGO, produto de arte final (Isaias, 09/12)
+- **Estrutura de jogo:** tela inicial (logo + cena, "aperte qualquer botão") → **menu principal** (Iniciar jogo, Coleção, Loja de packs, Como jogar, Opções, Créditos; "Sair" só na web, nunca no Switch) → **3 slots de save** (cada slot com saldo de fichas, coleção, progresso e data; Continuar / Novo / Apagar com confirmação) → mesa.
+- **Quatro entradas em todas as telas:** toque, mouse, teclado e gamepad (A confirma, B volta; no Switch só ícones de botão do Switch, nunca dica de teclado).
+- **Tudo é arte gerada** (fundos, molduras, botões, placas, ícones, fichas, VFX). CSS só posiciona e anima. Nada de caixa/borda CSS como acabamento.
+- **Switch:** só horizontal → o layout **horizontal** é cidadão de primeira classe (não só "PC ≥900px"); sem links, sem opção de vídeo, créditos obrigatórios. Save em slots já pensando no port (save versionado com migração).
+- **Cartas:** além das 30 da T1, entram as cartas planejadas pro ano (`docs/Games/TOP_TRUMPS_CARTAS.md`, 76, e `TopTrumps/SEASON1_30_CARDS.md`), sem personagem duplicado, **balanceadas no sistema atual** (9 atributos em faixa, mesmo orçamento por raridade das 30 iniciais). Todas entram nos packs desde já; cada carta nova precisa de retrato (ficha oficial em `Personagens/` primeiro).
 
 ## 1. Decisão que só o Isaias pode tomar: packs aleatórios × ECA Digital
 - Lei 15.211/2025 (ECA Digital), em vigor desde 17/03/2026, art. 20: proíbe **caixa de recompensa** em jogo dirigido a menores de 18 ou de acesso provável por eles. Definição (art. 2º): item aleatório adquirido **"mediante pagamento"**.
