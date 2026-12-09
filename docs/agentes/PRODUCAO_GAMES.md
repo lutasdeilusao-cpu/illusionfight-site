@@ -25,6 +25,13 @@ Se faltar uma das três, a peça está inacabada.
 - **Personalização**: variações de cor/estilo/tamanho, acessórios; gera tempo de jogo.
 - São detalhes pequenos, mas mudam a experiência inteira: tratar como requisito, não enfeite.
 
+## Endorfina: recompensa em TUDO (extremamente importante)
+- Toda ação do jogador, por menor que seja (alimentar, carinho, comprar, completar missão, subir barra), tem que dar sensação de recompensa: o player precisa se sentir premiado por cada coisinha.
+- Barra de progresso/carregamento de ação nunca é só um retângulo enchendo: arte própria, brilho correndo, pulso ao encher, número/ícone saltando (+18), e ao completar: explosão de partículas (estrelas, corações, moedas), som de recompensa, leve tremida/escala.
+- Ganhos voam até o destino (moeda até o contador, coração até a barra de amizade) com som em escada (pitch subindo em sequência).
+- Combo/sequência ganha feedback crescente; nível novo = momento de festa (tela, som, VFX).
+- Revisar o jogo inteiro com esse olhar: em cada ação, perguntar "o que o jogador sente agora?".
+
 ## Personagem e mundo vivos
 - Personagem nunca parado: idle, piscar, expressões de tempos em tempos, reação a cada ação.
 - Coisas bobas e engraçadas valem muito (pet que se esconde atrás do móvel, bunda aparecendo).
@@ -42,6 +49,7 @@ Se faltar uma das três, a peça está inacabada.
 - [ ] Tem arte (nenhum retângulo/caixa crua)?
 - [ ] Entra/sai animado?
 - [ ] Tem som (SFX + ambiente) e VFX?
+- [ ] Cada ação dá recompensa visível e sonora (endorfina)?
 - [ ] Arte transparente e sem serrilhado?
 - [ ] Texto com margem, legível sobre o fundo, em todos os idiomas (asiáticos revisados 2x)?
 - [ ] Controle/toque coerente com a plataforma (Switch: só botões, A confirma, B cancela)?
