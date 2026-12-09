@@ -8,7 +8,17 @@
 // o turno; turno empatado vai pro pedra-papel-tesoura até alguém ganhar.
 
 // ── Desafios: sempre 1 número contra 1 número ──────────────────────────────
-export const DESAFIOS = ['maior', 'menor', 'alvo', 'digitos', 'longe']
+// Todo desafio é 1 número contra 1 número. `alvo` só nos que usam.
+//  maior / menor          · número maior (menor) vence
+//  alvo                   · mais perto do alvo vence
+//  estouro                · maior sem passar do alvo; os dois passaram: o menor vence
+//  faixa                  · dentro de [alvo, alvo+20] vence; os dois (ou nenhum): mais perto do meio
+//  longe                  · mais longe de 50 vence
+//  digitos / digitos_menor· maior (menor) soma dos dígitos; empate: maior (menor) número
+//  unidade                · maior último dígito; empate: maior número
+//  par / impar            · número par (ímpar) vence; os dois iguais: maior número
+//  espelho                · número de trás pra frente maior vence (47 vira 74)
+export const DESAFIOS = ['maior', 'menor', 'alvo', 'estouro', 'faixa', 'longe', 'digitos', 'digitos_menor', 'unidade', 'par', 'impar', 'espelho']
 
 function sortear(lista) { return lista[Math.floor(Math.random() * lista.length)] }
 
@@ -21,26 +31,47 @@ export function embaralhar(lista) {
   return a
 }
 
-/** 3 desafios por turno: sempre um Maior e um Menor, o 3º sorteado entre os
- *  outros, em ordem aleatória. Alvo é número entre 10 e 90. */
+function alvoDo(tipo) {
+  const entre = (a, b) => a + Math.floor(Math.random() * (b - a + 1))
+  if (tipo === 'alvo') return entre(10, 90)
+  if (tipo === 'estouro') return entre(45, 90)
+  if (tipo === 'faixa') return entre(10, 70)
+  return null
+}
+
+/** 3 desafios diferentes por turno, sorteados de todos. Par e ímpar nunca
+ *  juntos; no máximo um dos "de alvo" (alvo, estouro, faixa) por turno. */
 export function sortearDesafios() {
-  const terceiro = sortear(['alvo', 'digitos', 'longe'])
-  return embaralhar(['maior', 'menor', terceiro]).map(tipo => ({
-    tipo,
-    alvo: tipo === 'alvo' ? 10 + Math.floor(Math.random() * 81) : null,
-  }))
+  const escolhidos = []
+  for (const tipo of embaralhar(DESAFIOS)) {
+    if (escolhidos.length === 3) break
+    if ((tipo === 'par' && escolhidos.includes('impar')) || (tipo === 'impar' && escolhidos.includes('par'))) continue
+    const deAlvo = t => ['alvo', 'estouro', 'faixa'].includes(t)
+    if (deAlvo(tipo) && escolhidos.some(deAlvo)) continue
+    escolhidos.push(tipo)
+  }
+  return escolhidos.map(tipo => ({ tipo, alvo: alvoDo(tipo) }))
 }
 
 const somaDigitos = v => Math.floor(v / 10) + (v % 10)
+const espelho = v => (v % 10) * 10 + Math.floor(v / 10)
 
-// Pontuação do valor no desafio: maior pontuação vence.
+// Pontuação do valor no desafio: maior pontuação vence. Desempates
+// embutidos (×100 + número) pra reduzir empate de verdade.
 function nota(d, v) {
   switch (d.tipo) {
     case 'maior': return v
     case 'menor': return -v
     case 'alvo': return -Math.abs(v - d.alvo)
-    case 'digitos': return somaDigitos(v) * 100 + v // dígitos iguais: maior número desempata
+    case 'estouro': return v <= d.alvo ? 1000 + v : -v
+    case 'faixa': return (v >= d.alvo && v <= d.alvo + 20 ? 1000 : 0) - Math.abs(v - (d.alvo + 10))
     case 'longe': return Math.abs(v - 50)
+    case 'digitos': return somaDigitos(v) * 100 + v
+    case 'digitos_menor': return -(somaDigitos(v) * 100 + v)
+    case 'unidade': return (v % 10) * 100 + v
+    case 'par': return (v % 2 === 0 ? 1000 : 0) + v
+    case 'impar': return (v % 2 === 1 ? 1000 : 0) + v
+    case 'espelho': return espelho(v) * 100 + v
     default: return 0
   }
 }
