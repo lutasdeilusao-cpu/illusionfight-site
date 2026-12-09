@@ -48,3 +48,7 @@ Simulador: todas as cartas contra todas, 13.050 turnos, os dois lados com a IA. 
 | Por tier | free 51 · elite 49 · evento 47 | free 51 · elite 49 · evento 50 |
 
 Largura das faixas: 8 (estáveis) a 38 (caóticas), média 22,7. Dígitos: empate na soma desempata pelo maior número.
+
+## 12 desafios (08/12/2026, pedido do Isaias: "sempre maior/menor")
+
+Os 3 desafios do turno são sorteados de 12, nenhum fixo (par e ímpar nunca juntos; no máximo 1 de alvo por turno): maior, menor, mais perto de X, chegue perto de X sem passar (estouro), caia entre X e X+20, mais longe de 50, maior/menor soma dos dígitos, maior último dígito, par, ímpar, maior número de trás pra frente. Desempates embutidos no próprio desafio. Rebalanceado pelo Neon: cartas 45–57%, desvio 2,7%, empate de desafio 3,8%, turno no PPT 5,4%.

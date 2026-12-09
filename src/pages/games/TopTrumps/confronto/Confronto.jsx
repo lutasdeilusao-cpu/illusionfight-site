@@ -17,8 +17,15 @@ function nomeDesafio(d) {
     case 'maior': return 'Maior número vence'
     case 'menor': return 'Menor número vence'
     case 'alvo': return `Mais perto de ${d.alvo} vence`
-    case 'digitos': return 'Maior soma dos dígitos vence (empate: maior número)'
+    case 'estouro': return `Chegue perto de ${d.alvo} sem passar (os dois passaram: menor vence)`
+    case 'faixa': return `Caia entre ${d.alvo} e ${d.alvo + 20} (os dois ou nenhum: mais perto de ${d.alvo + 10})`
     case 'longe': return 'Mais longe de 50 vence'
+    case 'digitos': return 'Maior soma dos dígitos vence (empate: maior número)'
+    case 'digitos_menor': return 'Menor soma dos dígitos vence (empate: menor número)'
+    case 'unidade': return 'Maior último dígito vence (empate: maior número)'
+    case 'par': return 'Número par vence (os dois iguais: maior número)'
+    case 'impar': return 'Número ímpar vence (os dois iguais: maior número)'
+    case 'espelho': return 'Maior número de trás pra frente vence (47 vira 74)'
     default: return ''
   }
 }
