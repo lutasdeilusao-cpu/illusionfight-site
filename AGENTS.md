@@ -56,6 +56,7 @@ Este arquivo é a **porta de entrada** pra qualquer IA (Claude, Gemini, Codex, Q
 Por quê: em 10/12/2026 o limite de 5 h do Claude acabou em 41 min e a semana foi de 53% a 66% numa janela só. Causas medidas: vários subagentes Sonnet em paralelo nas 4 sessões, orquestrador com 337 mil tokens de contexto relendo tudo a cada chamada, e vigias de hora em hora acordando o Opus.
 
 - **Contexto até 150 mil tokens.** Passou disso: atualize o `ESTADO.md` com o que está em andamento e avise o Isaias pra rodar `/compact` (ou abrir sessão nova). Uma sessão por frente de trabalho.
+- **Decupar contexto grande pelo Neon e pelo Codex.** O Claude tem liberdade de dizer ao Isaias "esse contexto está grande demais" e mandar o Neon (ou o Codex) ler o material pesado (conversa da sessão, logs, docs longos, código) e devolver um contexto curto só com o essencial. O Opus trabalha a partir desse resumo, não do material bruto. Como fazer: IAS.md, seção "Decupar contexto".
 - **O Opus não faz braçal**: nada de build, deploy longo, Playwright, Unity ou varredura de log no próprio contexto. Ele manda pra IA local, Neon ou Codex e lê só o resultado.
 - **Delegue por Bash em segundo plano**, com a saída num arquivo, e leia só o fim (`tail -n 40`) ou o resumo pedido. Nunca leia a conversa inteira do operário.
 - **Subagente do Claude (Sonnet/Haiku) é último recurso**: no máximo 1 por sessão por vez, e diga no relatório por que os outros não serviram.

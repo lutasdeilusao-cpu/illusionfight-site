@@ -40,6 +40,26 @@
 - Os subagentes `gemini-neon`, `codex` e `qwen-local` de `.claude/agents/` são repassadores em Haiku: use só se o Bash direto não der, porque também gastam o limite do Claude.
 - Dois operários nunca mexem no mesmo arquivo ao mesmo tempo; o briefing diz quais arquivos são de quem.
 
+## Decupar contexto (Isaias, 10/12/2026)
+
+O Claude tem liberdade de parar e dizer ao Isaias "esse contexto está muito grande, vou decupar". Quem lê e sintetiza é o **Neon** (1ª escolha) ou o **Codex**; o Opus recebe só o resultado curto e continua dali.
+
+Quando usar:
+- A sessão passou de 150 mil tokens, ou vai passar se ler o que a tarefa pede.
+- A tarefa exige ler muito antes de decidir (log grande, vários arquivos, doc longo, histórico de commits, a conversa de outra sessão).
+- O retorno de um operário veio longo demais.
+
+Como:
+1. O Opus escreve num arquivo o que precisa saber (a pergunta), não o material.
+2. O Neon/Codex lê o material direto do disco: arquivos, logs, `git log`, ou a conversa da própria sessão (o Claude Code guarda cada sessão como `.jsonl` em `~/.claude/projects/<pasta do projeto>/`; a mais recente aparece com `ls -t`).
+3. A resposta volta num arquivo, com **no máximo uma página**, nesta ordem: objetivo e estado atual; decisões tomadas (com data e quem pediu); arquivos e linhas que importam; o que está aberto ou quebrado; próximo passo. Sem copiar trechos longos: aponta arquivo e linha.
+4. O Opus confere 1 ou 2 pontos no arquivo citado antes de agir (resumo pode errar), atualiza o `ESTADO.md` com o essencial e pede ao Isaias o `/compact` ou a sessão nova, que começa lendo esse resumo.
+
+Exemplo:
+```bash
+nice -n 19 agy -p "Leia ~/.claude/projects/<pasta>/<sessão>.jsonl e docs/agentes/ESTADO.md. Responda em PT, no máximo uma página: objetivo, decisões, arquivos que importam, o que está aberto, próximo passo." --output-format text > /tmp/claude-1000/decupado.md 2>&1
+```
+
 ## Como chamar (todos rodam sem interface, saída no terminal)
 
 ```bash
