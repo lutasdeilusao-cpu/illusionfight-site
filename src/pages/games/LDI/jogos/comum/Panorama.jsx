@@ -27,8 +27,10 @@ const TECLAS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], Arrow
 export default function Panorama({ children, proporcao, inicio = 0.5, inicioY = 1, alto = 1, rotulo }) {
   const vertical = alto > 1
   const rolo = useRef(null)
+  const raiz = useRef(null)
   const cena = useRef(null)
   const arraste = useRef(null)
+  const soltou = useRef(0) // instante em que um ARRASTE terminou: o clique que o navegador solta logo depois não é um toque
   const [pontas, setPontas] = useState({ esq: false, dir: true, cima: false, baixo: false })
   const modo = useModoControle()
   const virtual = modo === 'teclado' || modo === 'controle'
@@ -70,7 +72,8 @@ export default function Panorama({ children, proporcao, inicio = 0.5, inicioY = 
       if (py > el.scrollTop + el.clientHeight - 40) el.scrollTop = py - el.clientHeight + 40
     }
     const passo = t => {
-      const dt = Math.min(0.05, (t - antes) / 1000); antes = t
+      // dt REAL (teto 0,25 s só pra não saltar após aba em segundo plano): a lupa anda o mesmo com PC carregado
+      const dt = Math.min(0.25, Math.max(0, (t - antes) / 1000)); antes = t
       let dx = 0, dy = 0
       for (const k of seguradas) { const v = TECLAS[k]; if (v) { dx += v[0]; dy += v[1] } }
       if (dx || dy) {
@@ -125,6 +128,7 @@ export default function Panorama({ children, proporcao, inicio = 0.5, inicioY = 
 
   const baixoPtr = e => {
     if (e.button !== undefined && e.button !== 0) return
+    soltou.current = 0
     arraste.current = { x: e.clientX, y: e.clientY, sl: rolo.current.scrollLeft, st: rolo.current.scrollTop, moveu: false, id: e.pointerId }
   }
   const move = e => {
@@ -136,14 +140,31 @@ export default function Panorama({ children, proporcao, inicio = 0.5, inicioY = 
   const solta = () => {
     const a = arraste.current; arraste.current = null
     rolo.current?.classList.remove('is-arrastando')
-    if (a?.moveu) { const engole = ev => { ev.stopPropagation(); ev.preventDefault() }; window.addEventListener('click', engole, { capture: true, once: true }); setTimeout(() => window.removeEventListener('click', engole, true), 50) }
+    if (a?.moveu) soltou.current = performance.now()
+  }
+  // Clique (fase de captura, antes de qualquer objeto): 1) engole o clique que sobra de um arraste (a marca só some no
+  // próximo pointerdown, então um clique novo, que sempre começa por um pointerdown, nunca é engolido por engano);
+  // 2) as setas são só desenho (pointer-events: none) e NUNCA roubam o clique de objeto/porta: um clique de mouse cai
+  // na seta só se o que está embaixo não for um botão do cenário.
+  const cliqueCaptura = e => {
+    if (!e.isTrusted) return // clique da lupa (teclado/controle): vai direto pro que está sob ela
+    if (soltou.current && performance.now() - soltou.current < 600) { soltou.current = 0; e.stopPropagation(); e.preventDefault(); return }
+    const btn = e.target.closest?.('button, a, [role="button"]')
+    if (btn && rolo.current?.contains(btn) && !btn.hasAttribute('data-pano-largo')) return
+    for (const s of raiz.current?.querySelectorAll('.ldj-pano__seta:not([data-oculta="true"])') || []) {
+      const r = s.getBoundingClientRect()
+      if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) {
+        e.stopPropagation(); e.preventDefault()
+        s.click(); return
+      }
+    }
   }
   const passoSeta = dir => { const el = rolo.current; el.scrollBy({ left: dir * el.clientWidth * 0.6, behavior: 'smooth' }) }
   const passoVert = dir => { const el = rolo.current; el.scrollBy({ top: dir * el.clientHeight * 0.6, behavior: 'smooth' }) }
 
   return (
-    <div className={`ldj-pano${virtual && ativo ? ' tem-lupa' : ''}${vertical ? ' is-alto' : ''}`} style={vertical ? { '--alto': alto } : undefined}>
-      <div className="ldj-pano__rolo" ref={rolo} onScroll={medir} onPointerDown={baixoPtr} onPointerMove={move} onPointerUp={solta} onPointerCancel={solta} aria-label={rotulo}>
+    <div ref={raiz} className={`ldj-pano${virtual && ativo ? ' tem-lupa' : ''}${vertical ? ' is-alto' : ''}`} style={vertical ? { '--alto': alto } : undefined}>
+      <div className="ldj-pano__rolo" ref={rolo} onScroll={medir} onClickCapture={cliqueCaptura} onPointerDown={baixoPtr} onPointerMove={move} onPointerUp={solta} onPointerCancel={solta} aria-label={rotulo}>
         <div className="ldj-pano__cena" ref={cena} style={{ aspectRatio: proporcao }}>
           {children}
           {virtual && ativo && <img className="ldj-pano__lupa" src={clicou ? lupaAtiva : lupa} alt="" style={{ left: `${pos.x}%`, top: `${pos.y}%` }} />}

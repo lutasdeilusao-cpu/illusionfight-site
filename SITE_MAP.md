@@ -1,7 +1,7 @@
 # ILLUSIONFIGHT.COM — MAPA DO SITE E DO PROJETO
 
 > Referência do estado atual do projeto para navegação humana e contexto de IA.
-> `SITE_VERSION` **10.487.166**.
+> `SITE_VERSION` **10.487.167**.
 > Última atualização: 23/10/2026.
 > Este documento descreve só o que existe hoje. Histórico de mudanças não pertence aqui.
 > Regras de trabalho, arquivos proibidos e decisões arquiteturais: `AGENTS.md`.
@@ -132,7 +132,7 @@ Componentes montados globalmente por `App.jsx`: `AnalyticsPageView`, `AfinidadeT
 | `/games/toptrumps/lobby` | Redirect legado para o lobby compartilhado | `Navigate` em `src/App.jsx` | Redirect |
 | `/games/multiplayer/lobby` | Lobby multiplayer compartilhado | `src/pages/games/MultiplayerLobby/MultiplayerLobby.jsx` | |
 | `/games/toptrumps/multiplayer` | Partida Top Trumps multiplayer | `src/pages/games/TopTrumps/TopTrumpsMP.jsx` | |
-| `/games/toptrumps/confronto` | Confronto com abertura clássica, cassino, torres, copas com ranking local, blefe, cofre e acervo | `src/pages/games/TopTrumps/confronto/Confronto.jsx` | Só admin (`SoAdminMesmo`) |
+| `/games/toptrumps/confronto` | Confronto 6.7.9 com abertura clássica, cassino, torres, copas com ranking local, blefe, cofre e acervo | `src/pages/games/TopTrumps/confronto/Confronto.jsx` | Só admin (`SoAdminMesmo`) |
 | `/games/ldi` | Título do Lendas do LDI (capa da revista → sumário, com Rádio Nina nas opções) | `src/pages/games/LDI/Lobby.jsx` | gratuito |
 | `/games/ldi/game` | História LDI (cenas, escolhas, diário, jogos das Veias, vitória automática e fim) | `src/pages/games/LDI/Game.jsx` | gratuito |
 | `/games/ldi/luta/pistas` | Teste de duelos rítmicos de 2, 3 e 4 pistas | `src/pages/games/LDI/batalha/PistasLab.jsx` | Link direto, fora do sitemap |
@@ -428,16 +428,16 @@ Fonte única: `src/config/version.js`. Versão atual de cada módulo.
 
 | Constante | Módulo | Versão |
 |---|---|---:|
-| `SITE_VERSION` | Site global | **10.487.166** |
+| `SITE_VERSION` | Site global | **10.487.167** |
 | `PP_VERSION` | Pesadelo Particular | 2.3.2 |
-| `LDI_VERSION` | Lendas do LDI | **3.67.0** |
+| `LDI_VERSION` | Lendas do LDI | **3.67.1** |
 | `JACK_PREVIEW_VERSION` | Jack Dream Beer (campanha Marelia 1951) | 0.14.10 |
 | `JACK_VERSION` | Jack Dream Beer | 5.4.1 |
 | `GANGUES_VERSION` | LDI Gangues | **3.131.0** |
 | `TAMA_VERSION` | Tamagoshi LDI | **4.6.1** |
 | `DUELO_VERSION` | Duelo LDI | 2.8.1 |
 | `MINIGAMES_VERSION` | MiniGames | 4.3.7 |
-| `TS_VERSION` | Top Trumps single-player | 6.7.7 |
+| `TS_VERSION` | Top Trumps single-player | 6.7.9 |
 | `TM_VERSION` | Top Trumps multiplayer | 6.0.4 |
 | `TATICS_VERSION` | Arena LDI Tatics | 7.5.1 |
 | `SRGRM_VERSION` | SRGRM 3v3 | 3.5.0 |

@@ -34,6 +34,16 @@ export const useLendasStore = create((set, get) => ({
   async iniciar(locale) {
     const cenas = await carregarCenas(locale)
     set({ cenas })
+    // atalho de teste (só no dev): ?cena=<id>&veia=<faro|fio|lona|cao|est> abre direto naquela cena
+    if (import.meta.env.DEV && typeof location !== 'undefined') {
+      const q = new URLSearchParams(location.search), alvo = q.get('cena')
+      if (alvo && cenas.get(alvo)) {
+        set({ save: { ...get().save, veia: q.get('veia') || get().save.veia, nome: get().save.nome || 'QA' } })
+        window.__ldIrPara = id => get().irPara(id)
+        return get().irPara(alvo)
+      }
+      window.__ldIrPara = id => get().irPara(id)
+    }
     get().irPara(get().save.cena)
   },
 
