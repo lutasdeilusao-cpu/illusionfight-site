@@ -100,6 +100,8 @@ export default function Panorama({ children, proporcao, inicio = 0.5, inicioY = 
     const baixo = e => {
       if (!livre()) return
       const dentroAcoes = acoes()?.contains(document.activeElement)
+      // o botão que tinha o foco sumiu (ex.: "Tentar de novo" some ao reiniciar): a lupa volta sozinha
+      if (!ativoRef.current && !dentroAcoes && TECLAS[e.key]) { ativoRef.current = true; setAtivo(true) }
       if (!ativoRef.current) {
         // dos botões, subir devolve a lupa
         if (dentroAcoes && (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W')) { e.preventDefault(); e.stopPropagation(); document.activeElement.blur(); setPos(p => ({ ...p, y: 92 })); setAtivo(true) }

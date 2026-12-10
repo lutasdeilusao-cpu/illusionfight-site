@@ -12,7 +12,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import Panorama from '../comum/Panorama'
 import { RASTROS } from './rastros'
-import { focarPrimeiro } from '../../controle/lendasControle'
+import { focarPrimeiro, modoControle } from '../../controle/lendasControle'
 import { somEscolha } from '../../batalha/som'
 import '../investigacao/investigacao.css'
 import './rastro.css'
@@ -60,7 +60,7 @@ export default function Rastro({ t, caso: casoId, onFim }) {
     if (lendo) return // lendo uma pista: a água espera (o tempo já foi somado quando abriu)
     relogio.current.base = performance.now()
     const id = setInterval(() => {
-      const s = Math.min(1, (relogio.current.gasto + performance.now() - relogio.current.base) / (caso.seca * 1000))
+      const s = Math.min(1, (relogio.current.gasto + performance.now() - relogio.current.base) / (caso.seca * 1000 * (modoControle() === 'teclado' || modoControle() === 'controle' ? 1.8 : 1)))
       setSeco(s)
       if (s >= 1) { setFrio(f => { const n = f - 1; if (n <= 0) { setFase('fim'); setOk(false) } return n }); setAviso(G('secou')); setFalhas(n => n + 1) }
     }, 120)

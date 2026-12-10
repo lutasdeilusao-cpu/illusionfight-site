@@ -83,7 +83,7 @@ export default function Aguentar({ t, caso: casoId, onFim }) {
       <div className="ldj__acoes">
         {estado !== 'fim' && (
           <button type="button" className={`lk-botao lk-botao--principal ldj-agu__guarda${guarda ? ' is-on' : ''}${dica?.alvo === 'guarda' ? ' is-dica' : ''}`}
-            onPointerDown={() => segurar(true)} onPointerUp={() => segurar(false)} onPointerLeave={() => segurar(false)} onContextMenu={e => e.preventDefault()}>
+            data-segurar onPointerDown={() => segurar(true)} onPointerUp={() => segurar(false)} onPointerLeave={() => segurar(false)} onContextMenu={e => e.preventDefault()}>
             {G(estado === 'pronto' ? 'comecar' : 'guarda')}
           </button>
         )}

@@ -6,7 +6,11 @@
 // que esperam toque, duelo, batalha facilitada).
 //
 // Uso (com `npm run dev` rodando; os atalhos de resposta só existem no dev):
-//   node scripts/qa/lendas-walkthrough.mjs --veia faro|fio|lona|cao|est [--final <final>] [--tempo 5] [--sem-gravar] [--url http://localhost:5173]
+//   node scripts/qa/lendas-walkthrough.mjs --veia faro|fio|lona|cao|est [--final <final>] [--tempo 5] [--sem-gravar] [--entrada toque|mouse|teclado|controle] [--tela celular|tablet|desktop] [--url http://localhost:5173]
+// --entrada: toque (padrão, como sempre) · mouse (cliques reais, sem touch) · teclado (SÓ teclas: setas/Enter/Espaço/H J K L U I) ·
+//   controle (gamepad virtual da API do navegador, sem mouse nem teclado). Em teclado/controle, tela ou jogo que não
+//   dá pra jogar só com a entrada vira `SEM_ENTRADA <entrada>: <onde>` no log (bug do jogo) e o robô só clica como último recurso.
+// --tela: celular 390x844 com touch · tablet 820x1180 com touch · desktop 1366x768 sem touch (padrão: 432x768 com touch, como sempre)
 // Finais: faro bom|ruim · fio reescrever|lutar · lona campeao|depe · cao bom|vender|golpe · est bom|ruim
 // Saída: ../PRODUCAO_CONTEUDO/walkthrough-lendas/videos/<data>-<veia>-<final>/walkthrough.mp4,
 //   capitulos.txt (minuto de cada cena, jogo e luta, pra cortar os vídeos curtos) e log.txt.
@@ -27,6 +31,12 @@ const FINAIS = { faro: 'bom', fio: 'reescrever', lona: 'campeao', cao: 'bom', es
 if (!FINAIS[VEIA]) { console.error('--veia faro|fio|lona|cao|est'); process.exit(1) }
 const FINAL = arg('final', FINAIS[VEIA]), TEMPO = arg('tempo', '5'), URL = arg('url', 'http://localhost:5173')
 const GRAVAR = !process.argv.includes('--sem-gravar'), MAX_MIN = +arg('max-min', 150)
+const ENTRADA = arg('entrada', 'toque'), FORMATO = arg('tela', null)
+if (!['toque', 'mouse', 'teclado', 'controle'].includes(ENTRADA)) { console.error('--entrada toque|mouse|teclado|controle'); process.exit(1) }
+const FORMATOS = { celular: { width: 390, height: 844, touch: true }, tablet: { width: 820, height: 1180, touch: true }, desktop: { width: 1366, height: 768, touch: false } }
+if (FORMATO && !FORMATOS[FORMATO]) { console.error('--tela celular|tablet|desktop'); process.exit(1) }
+const VP = FORMATO ? FORMATOS[FORMATO] : { width: 432, height: 768, touch: true } // sem --tela: o 432x768 de sempre
+const SEM_MOUSE = ENTRADA === 'teclado' || ENTRADA === 'controle' // nada de toque/clique: só foco e botões
 // vídeos vão direto pra produção de conteúdo (fora do repo público)
 const SAIDA = path.join(AQUI, '..', '..', '..', 'PRODUCAO_CONTEUDO', 'walkthrough-lendas', 'videos', `${new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-')}-${VEIA}-${FINAL}`)
 fs.mkdirSync(SAIDA, { recursive: true })
@@ -65,17 +75,25 @@ if (GRAVAR) {
 // tela virtual (Xvfb): o Chrome roda com janela de verdade (tem som e não engasga),
 // mas num monitor invisível; nunca aparece nem rouba o foco da tela do Isaias
 const TELA = process.env.WK_TELA || ':' + (90 + Math.floor(Math.random() * 9)) // WK_TELA=:97 → dá pra ver pelo VNC
-const xvfb = spawn('nice', ['-n', '19', 'Xvfb', TELA, '-screen', '0', '1280x1024x24', '-nolisten', 'tcp'], { stdio: 'ignore' })
+const xvfb = spawn('nice', ['-n', '19', 'Xvfb', TELA, '-screen', '0', '1440x1300x24', '-nolisten', 'tcp'], { stdio: 'ignore' })
 process.on('exit', () => { try { xvfb.kill() } catch {} })
 await new Promise(ok => setTimeout(ok, 1500))
 const PERFIL = path.join('gameplay-lendas', '.perfil', VEIA)
 fs.rmSync(PERFIL, { recursive: true, force: true })
 const ctx = await chromium.launchPersistentContext(PERFIL, {
-  channel: 'chrome', headless: false, viewport: { width: 432, height: 768 }, hasTouch: true,
+  channel: 'chrome', headless: false, viewport: { width: VP.width, height: VP.height }, hasTouch: VP.touch && ENTRADA === 'toque',
   args: ['--window-position=0,0', '--autoplay-policy=no-user-gesture-required',
     '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--disable-background-timer-throttling', '--use-angle=swiftshader'],
   env: { ...process.env, DISPLAY: TELA, PULSE_SINK: SINK },
 })
+// controle virtual: um gamepad de mentira na API do navegador (mesma técnica do lendas-caos.mjs); o robô aperta os botões dele
+if (ENTRADA === 'controle') await ctx.addInitScript(() => {
+  const pad = { id: 'Xbox Wireless Controller (QA)', index: 0, connected: true, mapping: 'standard', timestamp: 0, axes: [0, 0, 0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false, touched: false, value: 0 })) }
+  navigator.getGamepads = () => [pad, null, null, null]
+  window.__padApertar = (i, sim) => { pad.buttons[i] = { pressed: sim, touched: sim, value: sim ? 1 : 0 }; pad.timestamp = performance.now() }
+  window.addEventListener('load', () => window.dispatchEvent(new Event('gamepadconnected')))
+})
+await ctx.addInitScript(([e]) => { window.__wkEntrada = e }, [ENTRADA])
 await ctx.addInitScript({ path: path.join(AQUI, 'walkthrough', 'pagina.js') })
 await ctx.addInitScript(([tempo]) => { localStorage.setItem('ldi-lendas-auto-vitoria', '0'); localStorage.setItem('ldi-lendas-tempo-quadro', tempo) }, [TEMPO])
 const p = ctx.pages()[0] || await ctx.newPage()
@@ -100,7 +118,7 @@ if (GRAVAR) await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92
 const relogioTxt = () => { const t = Math.round((Date.now() - T0) / 1000); return `${Math.floor(t / 3600)}:${String(Math.floor(t / 60) % 60).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}` }
 const log = fs.createWriteStream(path.join(SAIDA, 'log.txt')), capitulos = fs.createWriteStream(path.join(SAIDA, 'capitulos.txt'))
 const nota = m => { const l = `[${relogioTxt()}] ${m}`; console.log(l); log.write(l + '\n') }
-const capitulo = m => { capitulos.write(`${relogioTxt()}  ${m}\n`); nota('▶ ' + m) }
+const capitulo = m => { ONDE = m; capitulos.write(`${relogioTxt()}  ${m}\n`); nota('▶ ' + m) }
 
 async function comecarGravacao() {
   if (!GRAVAR) return
@@ -126,19 +144,112 @@ async function pararGravacao() {
 }
 
 // ---------- mãos do robô: devagar, com o toque marcado na tela ----------
+// toque/mouse: toca no elemento. teclado/controle: NUNCA toca; anda pelo foco (setas/direcional) e
+// confirma com Enter/A; nos cenários de lupa (Panorama) leva a lupa até o objeto e confirma.
 const espera = ms => p.waitForTimeout(ms)
 const tem = async sel => (await p.locator(sel).filter({ visible: true }).count()) > 0
+let ONDE = 'início' // jogo/cena em andamento, pro log de SEM_ENTRADA
+const avisados = new Set()
+const semEntrada = onde => { const m = `${ONDE}: ${onde}`; if (avisados.has(m)) return; avisados.add(m); nota(`  SEM_ENTRADA ${ENTRADA}: ${m}`) }
+const ultimoRecurso = onde => nota(`  ULTIMO_RECURSO clique/tecla fora da entrada (${ENTRADA}): ${ONDE}: ${onde}`)
+const VPW = VP.width, VPH = VP.height
+const PADN = { ArrowUp: 12, ArrowDown: 13, ArrowLeft: 14, ArrowRight: 15, Enter: 0, Escape: 1 }
+const padBtn = async (i, ms = 110, folga = 70) => { await p.evaluate(k => window.__padApertar?.(k, true), i); await espera(ms); await p.evaluate(k => window.__padApertar?.(k, false), i); await espera(folga) }
+// uma tecla da partida: no controle vira o botão equivalente (sem botão → último recurso no teclado, marcado no log)
+async function tecla(k, pausa = 120) {
+  if (ENTRADA === 'controle') {
+    const kk = k === 'Space' ? ' ' : k
+    if (PADN[kk] !== undefined) await padBtn(PADN[kk], pausa < 100 ? 70 : 110, pausa < 100 ? 30 : 70)
+    else { semEntrada(`tecla "${kk === ' ' ? 'Espaço' : kk}" sem botão no controle`); ultimoRecurso(`teclado "${kk}"`); await p.keyboard.press(k) }
+  } else await p.keyboard.press(k)
+  await espera(pausa)
+}
+const confirmar = (pausa = 400) => tecla('Enter', pausa) // Enter / botão A
+const dirTecla = d => tecla(d, 150)
+const descr = l => l.evaluate(el => `${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]} "${(el.textContent || el.getAttribute('aria-label') || '').trim().slice(0, 30)}"`).catch(() => '?')
+
+// leva o foco até o elemento só com as setas/direcional (cada seta tentada uma vez por posição, sem rodar em círculo)
+async function focar(l, max = 60) {
+  const lupaBaixo = !(await l.evaluate(el => !!el.closest('.ldj-pano__cena')).catch(() => false))
+  if (lupaBaixo) await l.evaluate((el, via) => window.__wkLupaBaixo(via), ENTRADA).catch(() => {})
+  const tentadas = new Map()
+  for (let k = 0; k < max; k++) {
+    const r = await l.evaluate(el => window.__wkFoco(el)).catch(() => null)
+    if (!r) return false
+    if (r.ok) return true
+    const t = tentadas.get(r.sig) || new Set(); tentadas.set(r.sig, t)
+    const d = r.dirs.find(x => !t.has(x)); if (!d) return false
+    t.add(d); await dirTecla(d)
+  }
+  return false
+}
+// lupa do Panorama: leva até o elemento e confirma (Enter / A)
+let ultimaLupa = ''
+async function lupaClique(l, rx = 0.5, ry = 0.5) {
+  for (let k = 0; k < 3; k++) {
+    const r = await l.evaluate((el, [via, rx, ry]) => { const c = window.__wkEmCena(el, rx, ry); return c ? window.__wkLupaPara(c.x, c.y, via) : { ok: false, motivo: 'fora-da-cena' } }, [ENTRADA, rx, ry]).catch(() => ({ ok: false, motivo: 'erro' }))
+    if (r.ok) { await espera(150); await confirmar(150); return true }
+    ultimaLupa = JSON.stringify(r)
+    if (r.motivo === 'sem-lupa') { await dirTecla('ArrowUp'); await espera(250); continue } // dos botões, ↑ devolve a lupa
+    return false
+  }
+  return false
+}
+async function semMouse(l, pausa) {
+  const nome = await descr(l)
+  const naCena = await l.evaluate(el => !!el.closest('.ldj-pano__cena')).catch(() => false)
+  let ok = naCena ? await lupaClique(l) : (await focar(l)) && (await confirmar(150), true)
+  // sem foco possível: um Enter/A às cegas (às vezes o jogo já trata) e vê se o botão sumiu
+  if (!ok && !naCena) { await confirmar(500); ok = !(await l.isVisible().catch(() => false)); if (ok) semEntrada(`${nome} só respondeu a Enter/A às cegas (sem foco nele)`) }
+  if (!ok) {
+    semEntrada(`não deu pra chegar em ${nome} só com ${ENTRADA === 'teclado' ? 'o teclado' : 'o controle'}${ultimaLupa ? ' (lupa: ' + ultimaLupa + ')' : ''}`)
+    await p.screenshot({ path: path.join(SAIDA, `sem-entrada-${Date.now()}.png`) }).catch(() => {})
+    ultimoRecurso(`clique em ${nome}`); await l.evaluate(el => window.__wkTocar(el, true), null, { timeout: 3000 }).catch(() => {})
+  }
+  await espera(pausa); return true
+}
+// ponto (x%,y%) de um elemento: toque = clique sintético; mouse = clique real; teclado/controle = lupa
+async function clicarPonto(sel, x, y, onde) {
+  if (SEM_MOUSE) { if (!(await lupaClique(p.locator(sel).first(), x / 100, y / 100))) semEntrada(`lupa não chegou em ${onde}`); return }
+  if (ENTRADA === 'mouse') {
+    const c = await p.evaluate(([sel, x, y]) => {
+      const el = document.querySelector(sel), rolo = document.querySelector('.ldj-pano__rolo')
+      let r = el.getBoundingClientRect(); if (rolo) rolo.scrollLeft += r.left + r.width * x / 100 - innerWidth / 2; r = el.getBoundingClientRect()
+      return { cx: Math.min(Math.max(r.left + r.width * x / 100, 8), innerWidth - 8), cy: Math.min(Math.max(r.top + r.height * y / 100, 8), innerHeight - 8) }
+    }, [sel, x, y])
+    await p.mouse.move(c.cx, c.cy, { steps: 4 }); await p.mouse.click(c.cx, c.cy); return
+  }
+  await p.evaluate(([sel, x, y]) => {
+    const el = document.querySelector(sel); const r = el.getBoundingClientRect()
+    const cx = r.left + r.width * x / 100, cy = r.top + r.height * y / 100
+    window.__wkMarcar(Math.min(Math.max(cx, 10), innerWidth - 10), Math.min(Math.max(cy, 10), innerHeight - 10))
+    el.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: cx, clientY: cy }))
+  }, [sel, x, y])
+}
+// objeto dentro de um cenário panorâmico (esconderijo, pista, porta, pegada)
+async function tocarObj(l, pausa) {
+  if (SEM_MOUSE) return semMouse(l, pausa)
+  if (ENTRADA === 'mouse') return tocar(l, pausa)
+  await l.evaluate(el => window.__wkTocar(el, true)).catch(() => {}); await espera(pausa); return true
+}
 async function tocar(alvo, pausa = 700) {
   const l = typeof alvo === 'string' ? p.locator(alvo).filter({ visible: true }).first() : alvo
   if (!(await l.count())) return false
+  if (SEM_MOUSE) return semMouse(l, pausa)
   await l.scrollIntoViewIfNeeded({ timeout: 2000 }).catch(() => {})
   const b = await l.boundingBox().catch(() => null)
-  if (b && b.y >= 0 && b.y + b.height / 2 <= 768 && b.x >= 0 && b.x + b.width / 2 <= 432) await p.mouse.click(b.x + b.width / 2, b.y + b.height / 2)
+  if (b && b.y >= 0 && b.y + b.height / 2 <= VPH && b.x >= 0 && b.x + b.width / 2 <= VPW) {
+    const cx = b.x + b.width / 2, cy = b.y + b.height / 2
+    // mouse: se outro elemento (moldura, camada) cobre o ponto, o clique de verdade não chegaria: anota e faz o clique sintético
+    if (ENTRADA === 'mouse' && !(await l.evaluate((el, [x, y]) => { const t = document.elementFromPoint(x, y); return t === el || el.contains(t) || (t && t.contains(el)) || (t && el.className === t.closest('button')?.className) }, [cx, cy]).catch(() => true))) {
+      nota(`  MOUSE_COBERTO: ${await descr(l)} está sob outra camada no ponto do clique (${ONDE})`)
+      await l.evaluate(el => window.__wkTocar(el, true)).catch(() => {})
+    } else { if (ENTRADA === 'mouse') await p.mouse.move(cx, cy, { steps: 4 }); await p.mouse.click(cx, cy) }
+  }
   else if (await l.evaluate(el => window.__wkTocar(el, true), null, { timeout: 3000 }).then(() => 0, () => 1)) return false // sumiu antes do toque (a cena andou sozinha)
   await espera(pausa)
   return true
 }
-const tecla = async (k, pausa = 120) => { await p.keyboard.press(k); await espera(pausa) }
 const titulo = () => p.locator('.ldj__topo h2').first().textContent().catch(() => '')
 const dica = async () => ((await p.locator('.ldj__dica').first().textContent().catch(() => '')) || '').slice(0, 70)
 // fim de minijogo: deixa o resultado na tela um pouco e continua
@@ -151,11 +262,11 @@ async function investigacao() {
   const anda = async vistos => {
     const aqui = await sala(); vistos.add(aqui); await espera(900)
     // abre os esconderijos (cama, gaveta...): o que tem dentro só aparece depois
-    for (let e = p.locator('.ldj-invest__esconde'), k = await e.count(); k > 0; k--) { await e.first().evaluate(el => window.__wkTocar(el, true)).catch(() => {}); await espera(1200); if (await tem('.ldj-pista .lk-botao')) await tocar('.ldj-pista .lk-botao', 600) }
+    for (let e = p.locator('.ldj-invest__esconde'), k = await e.count(); k > 0; k--) { await tocarObj(e.first(), 1200); if (await tem('.ldj-pista .lk-botao')) await tocar('.ldj-pista .lk-botao', 600) }
     const n = await p.locator('.ldj-invest__obj').count()
     for (let i = 0; i < n; i++) {
       nota(`  invest: ${aqui} obj ${i + 1}/${n}`)
-      { const o = p.locator('.ldj-invest__obj').nth(i); await o.scrollIntoViewIfNeeded({ timeout: 2000 }).catch(() => {}); await o.evaluate(el => window.__wkTocar(el, true)).catch(() => {}); await espera(1400) } // direto no objeto: na beirada a moldura come o toque
+      { const o = p.locator('.ldj-invest__obj').nth(i); await o.scrollIntoViewIfNeeded({ timeout: 2000 }).catch(() => {}); await tocarObj(o, 1400) } // direto no objeto: na beirada a moldura come o toque
       // a ficha da pista entra animada: espera ela aparecer e fecha, senão ela come o próximo toque
       for (let w = 0; w < 6 && !(await tem('.ldj-pista .lk-botao')); w++) await espera(300)
       for (let w = 0; w < 4 && (await tem('.ldj-pista .lk-botao')); w++) await tocar('.ldj-pista .lk-botao', 700)
@@ -165,7 +276,7 @@ async function investigacao() {
       nota(`  invest: ${aqui} → porta ${d}`)
       // a porta pode estar na beirada do panorama, embaixo da moldura: toca nela direto
       const porta = p.locator('.ldj-invest__porta').filter({ hasText: d }).first()
-      await porta.scrollIntoViewIfNeeded({ timeout: 2000 }).catch(() => {}); await porta.evaluate(el => window.__wkTocar(el, true)).catch(() => {}); await espera(1500)
+      await porta.scrollIntoViewIfNeeded({ timeout: 2000 }).catch(() => {}); await tocarObj(porta, 1500)
       if ((await sala()) === aqui) { nota(`  invest: a porta ${d} não levou a lugar nenhum`); vistos.add(d); continue }
       await anda(vistos)
       await tocar(p.locator('.ldj-invest__porta').filter({ hasText: aqui }).first(), 1200)
@@ -187,21 +298,22 @@ async function rastro() {
     if (await tem('.ldj-rastro__entrada')) break
     const saidas = p.locator('.ldj-rastro__trilha[aria-label]')
     const n = await saidas.count(); if (!n) { nota(`  rastro: sem saídas (fim ${await tem('.ldj__acoes .lk-botao--principal')})`); break }
-    const alvo = await p.evaluate(B => { const o = [...document.querySelectorAll('.ldj-rastro__objeto')].find(b => B.some(x => b.querySelector('img')?.src.includes('pista-' + x))); if (!o) return null; const r = o.getBoundingClientRect(); o.click(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 } }, RASTRO_BOAS)
+    const alvo = await p.evaluate(B => { const o = [...document.querySelectorAll('.ldj-rastro__objeto')].find(b => B.some(x => b.querySelector('img')?.src.includes('pista-' + x))); if (!o) return null; const r = o.getBoundingClientRect(); o.setAttribute('data-wk-obj', '1'); return { x: r.x + r.width / 2, y: r.y + r.height / 2 } }, RASTRO_BOAS)
     let idx = k % n
     if (alvo) {
-      await espera(1200); if (await tem('.ldj-pista button')) await tocar('.ldj-pista button', 900)
+      await tocarObj(p.locator('[data-wk-obj]').first(), 0); await p.evaluate(() => document.querySelectorAll('[data-wk-obj]').forEach(e => e.removeAttribute('data-wk-obj')))
+      await espera(SEM_MOUSE ? 500 : 1200); if (await tem('.ldj-pista button')) await tocar('.ldj-pista button', SEM_MOUSE ? 300 : 900) // a trilha seca em 14 s: com lupa o robô não pode perder tempo
       // toda saída começa no mesmo ponto: compara com TODAS as pegadas (o objeto fica a 40% do caminho)
       const t = await p.evaluate(a => { let m = 0, d = 1e9; document.querySelectorAll('.ldj-rastro__trilha').forEach((b, i) => { const r = b.getBoundingClientRect(), dd = Math.hypot(r.x + r.width / 2 - a.x, r.y + r.height / 2 - a.y); if (dd < d) { d = dd; m = i } }); return m }, alvo)
       nota(`  rastro: ${n} saídas, pista sim, pegada ${t}`)
-      await tocar(p.locator('.ldj-rastro__trilha').nth(t), 1500); continue
+      await tocarObj(p.locator('.ldj-rastro__trilha').nth(t), SEM_MOUSE ? 600 : 1500); continue
     }
     nota(`  rastro: ${n} saídas, pista não, segue ${idx}`)
-    await tocar(saidas.nth(idx), 1500)
+    await tocarObj(saidas.nth(idx), 1500)
   }
   for (let k = 0; k < 8 && !(await tem('.ldj__acoes .lk-botao--principal')); k++) {
     const e = p.locator('.ldj-rastro__entrada:not(.is-tentada)'); if (!(await e.count())) break
-    await tocar(e.first(), 1500)
+    await tocarObj(e.first(), 1500)
   }
   await fechaJogo('rastro')
 }
@@ -214,16 +326,23 @@ async function lerLog() {
 async function diferencas() {
   capitulo(`Diferenças: ${await titulo()}`); await espera(1500)
   // espia o "antes" segurando o botão, como um jogador
-  const esp = p.locator('.ldj-dif__espiar').first(); const b = await esp.boundingBox()
-  if (b) { await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await p.mouse.down(); await espera(1800); await p.mouse.up(); await espera(600) }
+  const esp = p.locator('.ldj-dif__espiar').first()
+  if (SEM_MOUSE) {
+    if (await focar(esp)) {
+      if (ENTRADA === 'teclado') await p.keyboard.down('Enter'); else await p.evaluate(() => window.__padApertar(0, true))
+      await espera(1800)
+      const viu = (await p.locator('.ldj-dif__antes.is-on').count()) > 0
+      if (ENTRADA === 'teclado') await p.keyboard.up('Enter'); else await p.evaluate(() => window.__padApertar(0, false))
+      if (!viu) semEntrada('"Espiar" (segurar pra ver o antes): segurar o botão não mostra o antes')
+      await espera(600)
+    } else semEntrada('botão Espiar fora de alcance')
+  } else {
+    const b = await esp.boundingBox()
+    if (b) { await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await p.mouse.down(); await espera(1800); await p.mouse.up(); await espera(600) }
+  }
   const pontos = await p.evaluate(() => window.__wkDiferencas())
   for (const pt of pontos) {
-    await p.evaluate(({ x, y }) => {
-      const el = document.querySelector('.ldj-dif__alvo'); const r = el.getBoundingClientRect()
-      const cx = r.left + r.width * x / 100, cy = r.top + r.height * y / 100
-      window.__wkMarcar(Math.min(Math.max(cx, 10), innerWidth - 10), Math.min(Math.max(cy, 10), innerHeight - 10))
-      el.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: cx, clientY: cy }))
-    }, pt)
+    await clicarPonto('.ldj-dif__alvo', pt.x, pt.y, 'um ponto de diferença')
     await espera(1500)
   }
   await fechaJogo('diferenças')
@@ -306,7 +425,7 @@ async function sintonizar() {
   await espera(800)
   const alvo = RUIM ? { x: 3, y: 3 } : caso.alvo
   for (let k = 0; k < (RUIM ? 3 : 1); k++) {
-    await p.evaluate(a => { const m = document.querySelector('.ldj-sint__mapa'); const r = m.getBoundingClientRect(); const x = r.left + r.width * a.x / 100, y = r.top + r.height * a.y / 100; window.__wkMarcar(x, y); m.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: x, clientY: y })) }, alvo)
+    await clicarPonto('.ldj-sint__mapa', alvo.x, alvo.y, 'o ponto do mapa')
     await espera(1000)
   }
   await fechaJogo(nome)
@@ -329,6 +448,15 @@ const JOGOS = [['.ldj-invest', investigacao], ['.ldj-rastro', rastro], ['.ldj-lo
   ['.ldj-fuga', fuga], ['.ldj-rede', rede], ['.ldj-golpe', golpe], ['.ldj-tel', telhados], ['.ldj-agu', aguentar], ['.ldj-rolo', rolo],
   ['.ldj-labia', labia], ['.ldj-sint', sintonizar], ['.ldj-sep', separar]]
 
+// confirmar no menu/resultado da luta (no controle, o duelo lê o botão A direto)
+async function botaoLuta(sel, pausa) {
+  if (ENTRADA === 'controle') {
+    await padBtn(0); await espera(pausa)
+    if (await tem(sel)) { semEntrada('menu/resultado da luta: botão A não confirmou'); ultimoRecurso('clique no botão da luta'); await tocar(sel, pausa) }
+    return
+  }
+  return tocar(sel, pausa)
+}
 // ---------- duelo: o lutador da página toca as notas; aqui só entra, espera e sai ----------
 let lutas = 0, derrotas = 0
 async function duelo() {
@@ -336,7 +464,7 @@ async function duelo() {
   capitulo(`Luta: ${nome}`); lutas++
   // WK_PRINT=<arquivo>: só tira o print da tela da luta e sai (conferir layout)
   if (process.env.WK_PRINT) { await espera(1500); await p.screenshot({ path: process.env.WK_PRINT }); await ctx.close(); process.exit(0) }
-  await espera(2500); await tocar('.lp-menu .lp-primario', 500)
+  await espera(2500); if (await tem('.lp-menu')) await botaoLuta('.lp-menu .lp-primario', 500)
   const t0 = Date.now()
   let foto = 0
   while (Date.now() - t0 < 15 * 60000 && !(await tem('.lp-resultado'))) { await espera(500); if (Date.now() - t0 > 4 * 60000 * (foto + 1)) { foto++; await p.screenshot({ path: path.join(SAIDA, `duelo-${lutas}-${foto}.png`) }).catch(() => {}); nota(`  duelo sem fim após ${4 * foto} min: ${((await p.locator('.lp-topo, .lp-hud').first().innerText().catch(() => '')) || '').replace(/\s+/g, ' ').slice(0, 80)}`) } }
@@ -344,7 +472,7 @@ async function duelo() {
   const venceu = (await p.locator('.lp-resultado__cartao').getAttribute('data-resultado').catch(() => '')) === 'vitoria'
   if (!venceu) derrotas++
   nota(`  ${venceu ? 'VENCEU' : 'perdeu'}: ${placar}`)
-  await espera(3500); await tocar('.lp-resultado .lp-primario, .lp-resultado button', 1500)
+  await espera(3500); await botaoLuta('.lp-resultado .lp-primario, .lp-resultado button', 1500)
 }
 
 // ---------- roteiro ----------
@@ -354,9 +482,13 @@ await comecarGravacao()
 nota(`Walkthrough · Veia ${VEIA} · final ${FINAL} · quadro ${TEMPO} s · ${GRAVAR ? 'gravando → ' + SAIDA + '/walkthrough.mp4' : 'sem gravar'} · ${GRAVAR ? 'ao vivo http://localhost:5198' : 'ver pelo VNC'}`)
 await espera(2500)
 for (let k = 0; k < 12 && !(await tem('[data-qa=nova-jornada]')); k++) await tecla('Enter', 1200)
-await tocar('[data-qa=nova-jornada]', 1200)
-await p.locator('#ld-nome').pressSequentially(NOMES[VEIA], { delay: 180 }).catch(() => {})
-await espera(900); await tocar('form button[type=submit]', 2500)
+// abre a tela do nome (teclado/controle: o 1º Enter/A às vezes chega antes do seletor assentar, então confere e repete)
+for (let k = 0; k < 5; k++) { await tocar('[data-qa=nova-jornada]', 1200); if (await tem('#ld-nome')) break; if (k) nota('  (tela do nome não abriu; tenta de novo)') }
+if (ENTRADA === 'controle') { semEntrada('tela do nome: o controle não digita (sem teclado virtual)'); ultimoRecurso('digitar o nome no teclado') }
+await p.locator('#ld-nome').pressSequentially(NOMES[VEIA], { delay: 180, timeout: 8000 }).catch(e => nota('  digitar o nome falhou: ' + e.message.split('\n')[0]))
+await espera(900)
+// teclado: Enter dentro do campo envia o formulário; controle: setas não saem do campo de texto (anota e clica como último recurso)
+if (ENTRADA === 'teclado') await confirmar(2500); else await tocar('form button[type=submit]', 2500)
 
 let comoPrint = false
 let ultimaCena = '', parado = Date.now(), fim = false, ultimoAvanco = Date.now()
@@ -372,13 +504,15 @@ while (!fim && Date.now() < LIMITE) {
     if (travou) { const f = path.join(SAIDA, `travou-${Date.now()}.png`); await p.screenshot({ path: f }).catch(() => {}); nota(`  TRAVOU 6 min no minijogo (${await titulo()}): ${f}`) }
     parado = Date.now(); continue
   }
-  if (await tem('.lp-menu')) { await duelo(); parado = Date.now(); continue }
-  if (await tem('.lp-resultado')) { await espera(2000); await tocar('.lp-resultado .lp-primario, .lp-resultado button', 1500); continue }
+  if (await tem('.lp-menu') || await tem('.lp-trilhos')) { await duelo(); parado = Date.now(); continue } // (já lutando, sem menu: espera o resultado)
+  if (await tem('.lp-resultado')) { await espera(2000); await botaoLuta('.lp-resultado .lp-primario, .lp-resultado button', 1500); continue }
   // "como jogar" (1ª vez de cada jogo/mecânica): WK_PRINT_COMO=<arquivo> tira print do 1º; lê passo a passo
   if (await tem('.ld-como')) {
     if (process.env.WK_PRINT_COMO && !comoPrint) { comoPrint = true; await espera(800); await p.screenshot({ path: process.env.WK_PRINT_COMO }) }
     nota('  como jogar: ' + ((await p.locator('.ld-como .ld-pausa__titulo').innerText().catch(() => '')) || ''))
-    await espera(1200); await tocar('.ld-como .ld-pausa__continuar', 600); continue
+    await espera(1200); await tocar('.ld-como .ld-pausa__continuar', 600)
+    for (let w = 0; w < 10 && await tem('.ld-como'); w++) await espera(300) // sai da tela antes do próximo passo (um 2º Enter/A iniciaria a luta sem o robô ver)
+    continue
   }
   // perdeu um desafio: a história não avança; o robô tenta de novo
   if (await tem('.ld-deslize')) { nota('  perdeu o desafio: tenta de novo'); await espera(1500); await tocar('.ld-deslize .lk-botao--principal', 1500); continue }
@@ -387,7 +521,7 @@ while (!fim && Date.now() < LIMITE) {
     await espera(1500)
     if (process.env.WK_PRINT_DIF) await p.screenshot({ path: process.env.WK_PRINT_DIF })
     const i = { muito_facil: 0, facil: 1, medio: 2, dificil: 3 }[process.env.WK_DIF || 'facil']
-    await p.locator('.ld-dificuldade__opcao').nth(i).click().catch(() => {}); await espera(1500); continue
+    await tocar(p.locator('.ld-dificuldade__opcao').nth(i), 1500); continue
   }
   // batalha facilitada: o walkthrough mostra o jogo de verdade, então recusa
   if (await tem('.ld-facil')) { await espera(2500); await tocar('.ld-facil .lk-botao--papel, .ld-facil button:last-child', 1500); continue }
@@ -405,11 +539,11 @@ while (!fim && Date.now() < LIMITE) {
     nota(`  escolhe: ${ls[idx].replace(/\s+/g, ' ').slice(0, 70)}`)
     await tocar(esc.nth(idx), 2800); parado = Date.now(); continue
   }
-  if (await tem('.ld-abrir-escolha')) { await espera(1500); await tocar('.ld-abrir-escolha', 1200); continue }
+  if (await tem('.ld-abrir-escolha')) { await espera(1500); if (SEM_MOUSE) await confirmar(1200); else await tocar('.ld-abrir-escolha', 1200); continue } // teclado/controle: Enter/A abre as opções
   // capa de capítulo e VS esperam um toque: deixa ver e toca
-  if (await tem('.ld-capitulo, .ld-vs')) { await espera(2600); await tocar('.ld-capitulo, .ld-vs', 1200); continue }
+  if (await tem('.ld-capitulo, .ld-vs')) { await espera(2600); if (SEM_MOUSE) await confirmar(1200); else await tocar('.ld-capitulo, .ld-vs', 1200); continue }
   // a leitura anda sozinha (contagem do quadro); se nada mudou por muito tempo, avança
-  if (Date.now() - parado > 25000 && Date.now() - ultimoAvanco > 8000) { nota('  (nada mudou em 25 s: avança)'); await tecla('Space', 400); ultimoAvanco = Date.now() }
+  if (Date.now() - parado > 25000 && Date.now() - ultimoAvanco > 8000) { nota('  (nada mudou em 25 s: avança)'); if (SEM_MOUSE) nota('    estado: ' + await p.evaluate(() => { const a = document.activeElement; return `foco=${a ? a.tagName + '.' + String(a.className).split(' ')[0] : '-'} · camadas=` + ['.ld-decisao', '.ld-pausa', '.ld-opcoes', '.ld-diario', '.ld-escolha-overlay', '.ld-deslize', '.ld-como', '.lp-page', '.lp-menu', '.lp-resultado', '.ldj', '.ld-capitulo'].filter(x => document.querySelector(x)).join(',') + ' · botões=' + [...document.querySelectorAll("button.ld-escolha")].map(b => b.disabled + '/' + (b.offsetParent ? 'vis' : 'oculto')).join(',') }).catch(() => '?')); await tecla(ENTRADA === 'controle' ? 'Enter' : 'Space', 400); ultimoAvanco = Date.now() }
   await espera(600)
 }
 if (!fim) nota('PAROU sem chegar no fim (limite de tempo)')
