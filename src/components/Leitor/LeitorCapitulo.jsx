@@ -6,6 +6,7 @@ import { useLanguage } from '../../context/LanguageContext'
 import { useReader } from '../../context/ReaderContext'
 import { useBarraAutoOculta } from '../../hooks/useBarraAutoOculta'
 import ConviteConta from '../ConviteConta/ConviteConta'
+import { jaConvidouNestaSessao, marcarConviteSessao } from '../../lib/conviteSessao'
 import LeitorBarra from './LeitorBarra'
 import LeitorAjustes from './LeitorAjustes'
 import LeitorFim from './LeitorFim'
@@ -77,6 +78,8 @@ export default function LeitorCapitulo({
   useEffect(() => {
     if (!semConta || carregando || pct < 35) return
     try { if (sessionStorage.getItem('ldi-leitor-meio-convite')) return; sessionStorage.setItem('ldi-leitor-meio-convite', '1') } catch { return }
+    if (jaConvidouNestaSessao()) return // um convite por sessão (10/12/2026)
+    marcarConviteSessao('meio_capitulo')
     setMeioAberto(true)
     trackEvent('signup_prompt_view', { placement: 'meio_capitulo' })
   }, [semConta, carregando, pct])

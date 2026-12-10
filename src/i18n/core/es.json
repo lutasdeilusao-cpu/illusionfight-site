@@ -153,6 +153,15 @@
     "criar": "Crear cuenta gratis",
     "entrar": "Ya tengo cuenta"
   },
+  "convite_sessao": {
+    "titulo_webtoon": "¿Te gusta el webtoon? Crea tu cuenta gratis y léelo antes",
+    "titulo_historias": "¿Te gusta la historia? Crea tu cuenta gratis y léela antes",
+    "titulo_games": "¿Jugando? Crea tu cuenta gratis y guarda tu progreso",
+    "titulo_universo": "¿Quieres conocer más del universo de Illusion Fight?",
+    "titulo_site": "Crea tu cuenta gratis en Illusion Fight",
+    "agora_nao": "Ahora no",
+    "fechar": "Cerrar"
+  },
   "trial": {
     "message": "Contenido exclusivo en acceso libre por tiempo limitado — ¡aprovéchalo!"
   },

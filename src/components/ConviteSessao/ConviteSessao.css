@@ -1,0 +1,112 @@
+/* Convite flutuante de conta grátis: uma vez por sessão, num canto, sem travar a página. */
+.convite-sessao {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + var(--radio-nina-h, 0px));
+  z-index: 160;
+  width: min(380px, calc(100% - 24px));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 16px 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--if-amber);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  clip-path: polygon(0 0, calc(100% - var(--if-cut)) 0, 100% var(--if-cut), 100% 100%, 0 100%);
+  animation: convite-sessao-entra 0.35s ease-out;
+}
+
+@keyframes convite-sessao-entra {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+.convite-sessao__x {
+  position: absolute;
+  top: 4px;
+  right: 8px;
+  background: none;
+  border: 0;
+  color: var(--text-secondary);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.convite-sessao__eyebrow {
+  color: var(--if-amber);
+  font: 700 0.62rem var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.convite-sessao__titulo {
+  margin: 0;
+  padding-right: 18px;
+  color: var(--if-ink);
+  font: 700 1.02rem var(--font-display, inherit);
+  line-height: 1.25;
+}
+
+.convite-sessao__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.convite-sessao__lista li {
+  position: relative;
+  padding-left: 1.3rem;
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  line-height: 1.35;
+}
+
+.convite-sessao__lista li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--if-ok);
+  font-weight: 800;
+}
+
+.convite-sessao__texto {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+
+.convite-sessao__acoes {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.convite-sessao__acoes .if-btn {
+  flex: 1;
+  justify-content: center;
+  font-size: 0.8rem;
+  padding: 9px 10px;
+}
+
+.convite-sessao__entrar {
+  align-self: center;
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .convite-sessao {
+    right: 12px;
+    left: 12px;
+    width: auto;
+    bottom: calc(12px + var(--radio-nina-h, 0px));
+    padding: 14px 14px 10px;
+  }
+  .convite-sessao__lista li { font-size: 0.8rem; }
+}

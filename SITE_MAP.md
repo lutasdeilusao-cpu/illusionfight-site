@@ -1,7 +1,7 @@
 # ILLUSIONFIGHT.COM — MAPA DO SITE E DO PROJETO
 
 > Referência do estado atual do projeto para navegação humana e contexto de IA.
-> `SITE_VERSION` **10.487.171**.
+> `SITE_VERSION` **10.487.172**.
 > Última atualização: 23/10/2026.
 > Este documento descreve só o que existe hoje. Histórico de mudanças não pertence aqui.
 > Regras de trabalho, arquivos proibidos e decisões arquiteturais: `AGENTS.md`.
@@ -254,7 +254,7 @@ Cada jogo mantém componentes, dados, hooks/engine e store próprios dentro de s
 ### 5.3 Componentes reutilizáveis
 
 - Navegação e shell: `Navbar`, `Footer`, `ScrollToTop`, `ScrollToTopOnNav`, `SearchModal`, `CookieBanner`, `TrialBanner`, `DeferredSection` (carga por proximidade).
-- Leitura: `Leitor/` (leitor único de texto), `ConviteConta` (convite de conta grátis com `placement`: fim do capítulo e topo das duas homes, só pra visitante; evento `signup_prompt_view` ao aparecer na tela), `Reacoes` (reações anônimas, RPC `webshard_reagir`), `Recomendacoes`, `ShareButton`.
+- Leitura: `Leitor/` (leitor único de texto), `ConviteConta` (convite de conta grátis com `placement`: fim do capítulo e topo das duas homes, só pra visitante; evento `signup_prompt_view` ao aparecer na tela), `ConviteSessao` (montado no `App.jsx`: convite flutuante de conta grátis pra visitante, uma vez por sessão, depois de 25 s navegando por conteúdo ou 60 s dentro de um jogo; fora da home, Watch, cadastro/login, admin, Gangues e partidas ao vivo; placement `sessao_webtoon|historias|games|universo|site` com a página; eventos `signup_prompt_view`, `signup_cta_click`, `signup_login_click`, `signup_prompt_dismiss`. `lib/conviteSessao.js` faz o convite do meio do capítulo e o do jogo das Gangues contarem como o convite da sessão), `Reacoes` (reações anônimas, RPC `webshard_reagir`), `Recomendacoes`, `ShareButton`.
 - Acesso: `LoginGate`, `GameSessionRoute` (mede a sessão de cada jogo), `SoAdmin` (rota só de admin, em `App.jsx`), `GuestNotice`. Não existe ficha no produto: todo jogo abre direto; sem conta, o progresso some ao recarregar ou fechar.
 - Loja: `/loja` mostra os produtos físicos de `produtos.json` (todos "Em breve"). `ShopSection` + `ProdutoDigitalCard` (starter pack de DIX, skin, de `loja-digital.json`) existem, mas não estão montados em nenhuma página.
 - Notificações: `AchievementToast`, `LDINotification`, `UnifiedNotification`.
@@ -428,7 +428,7 @@ Fonte única: `src/config/version.js`. Versão atual de cada módulo.
 
 | Constante | Módulo | Versão |
 |---|---|---:|
-| `SITE_VERSION` | Site global | **10.487.171** |
+| `SITE_VERSION` | Site global | **10.487.172** |
 | `PP_VERSION` | Pesadelo Particular | 2.3.2 |
 | `LDI_VERSION` | Lendas do LDI | **3.67.1** |
 | `JACK_PREVIEW_VERSION` | Jack Dream Beer (campanha Marelia 1951) | 0.14.10 |
