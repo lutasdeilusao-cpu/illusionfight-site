@@ -174,3 +174,29 @@ export async function apagarSave(id) {
   if (error) console.error('[LDI] apagar save falhou:', error)
   return !error
 }
+
+// Jornada nova pedida no Lobby (só o nome, nunca progresso). Se a página
+// recarregar entre o Lobby e o jogo — chunk velho depois de um deploy recarrega
+// a aba (lib/lazyWithReload) e o save em memória some —, o jogo retoma o
+// pedido em vez de mandar a pessoa de volta pra capa (relato de jogador,
+// 10/12/2026: "deixei o nome em branco, cliquei em Entrar e voltei pra capa").
+const CHAVE_INICIO = 'ldi-lendas-inicio'
+const INICIO_VALE_MS = 2 * 60 * 1000
+
+export function marcarInicio(nome) {
+  try { sessionStorage.setItem(CHAVE_INICIO, JSON.stringify({ nome, em: Date.now() })) } catch { /* sem storage: segue sem a rede */ }
+}
+
+export function limparInicio() {
+  try { sessionStorage.removeItem(CHAVE_INICIO) } catch { /* sem storage */ }
+}
+
+export function retomarInicio(userId) {
+  let pedido = null
+  try { pedido = JSON.parse(sessionStorage.getItem(CHAVE_INICIO) || 'null') } catch { /* valor estranho = sem pedido */ }
+  limparInicio()
+  if (!pedido || typeof pedido.nome !== 'string' || !pedido.nome.trim() || !(Date.now() - pedido.em < INICIO_VALE_MS)) return false
+  console.log('[LDI] jornada nova retomada depois de recarregar a página')
+  useLendasStore.getState().novoJogo(pedido.nome, userId)
+  return true
+}

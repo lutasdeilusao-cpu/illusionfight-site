@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useAuth } from '../../../context/AuthContext'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useLanguage } from '../../../context/LanguageContext'
 import { useReader } from '../../../context/ReaderContext'
 import { useEventos } from '../../../context/EventosContext'
-import { useLendasStore, DESLIZES_LIMITE } from './store/useLendasStore'
+import { useLendasStore, DESLIZES_LIMITE, limparInicio, retomarInicio } from './store/useLendasStore'
 import { veiaPorId, romano } from './data/veias'
 import Narrativa, { arteDe } from './components/Narrativa'
 import Escolhas from './components/Escolhas'
@@ -77,6 +78,7 @@ if (import.meta.env.DEV && typeof location !== 'undefined' && new URLSearchParam
 export default function Game() {
   const { t, locale } = useLanguage()
   const navigate = useNavigate()
+  const { user, carregando: authCarregando } = useAuth()
   const { setReaderMode } = useReader()
   const { registrarEvento } = useEventos()
   const { save, cena, escolhas, aprendeu, iniciar, escolher: aplicarEscolha, limparAprendeu, mudarBolso, ganhar, ultimaEscolha, prepararEscolha, cancelarEscolha, voltarEscolha } = useLendasStore()
@@ -109,8 +111,14 @@ export default function Game() {
 
   useEffect(() => { setReaderMode(true); return () => setReaderMode(false) }, [setReaderMode])
   useNavegacaoLendas()
-  useEffect(() => { if (!save.nome) navigate('/games/ldi') }, [save.nome, navigate])
-  useEffect(() => { if (save.nome) iniciar(locale) }, [locale]) // eslint-disable-line react-hooks/exhaustive-deps
+  // Sem jornada (página recarregou): retoma a jornada nova pedida no Lobby; sem pedido, volta pro sumário.
+  useEffect(() => {
+    if (save.nome) { limparInicio(); return }
+    if (authCarregando || retomarInicio(user?.id || null)) return
+    navigate('/games/ldi', { replace: true, state: { menu: true } })
+  }, [save.nome, authCarregando, user, navigate])
+  const temJornada = Boolean(save.nome)
+  useEffect(() => { if (temJornada) iniciar(locale) }, [locale, temJornada]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // O som nasce no primeiro toque (o navegador não deixa antes).
   useEffect(() => {

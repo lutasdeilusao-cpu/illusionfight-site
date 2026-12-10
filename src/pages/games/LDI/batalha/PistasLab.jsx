@@ -56,6 +56,7 @@ const FRACAO_GOLPES_ROUND = 0.85
 const ANUNCIO = { vs: 2400, entrada: ENTRADA_TOTAL, ko: 1500, titulo: 1300, conta: 600, luta: 700 } // ms de cada parte do cartão
 const FOLGA_MUSICA = 0.8 // s entre o FIGHT! e a primeira nota aparecer no topo
 const JANELA_JUNTAS = 0.07 // duas teclas em menos que isso = apertou junto
+const ESPERA_TOQUE_MAX_MS = 150 // acima disso o timeStamp do evento não é confiável: ignora
 // Registro de QA (só no servidor local): manda tecla/nota pro receptor em 127.0.0.1:5199
 const REGISTRO = import.meta.env.DEV ? [] : null
 function registrar(ev) {
@@ -630,7 +631,14 @@ export default function PistasLab({
     setQuadro(q => q + 1)
   }
 
-  function tocar(pista) {
+  // Quanto o toque esperou na fila do navegador antes do código rodar (celular
+  // ocupado desenhando a luta): o acerto é julgado na hora do dedo, não na do código.
+  const esperaDoToque = e => {
+    const ms = typeof e?.timeStamp === 'number' && e.timeStamp > 0 ? performance.now() - e.timeStamp : 0
+    return ms > 0 && ms < ESPERA_TOQUE_MAX_MS ? ms / 1000 : 0
+  }
+
+  function tocar(pista, espera = 0) {
     const jogo = estado.current
     // admin: anota toda tecla que não virou acerto, com as notas que estavam na pista
     // (aparece no cartão do fim: é o que o Isaias manda print quando "a nota falhou")
@@ -638,7 +646,7 @@ export default function PistasLab({
       const antes = jogo.acertos
       const t0 = jogo.anuncio ? null : tempoAtual(jogo)
       const perto = t0 == null ? [] : jogo.notas.filter(n => !n.resolvida && n.pista === pista && Math.abs(n.hora - t0) < 0.6).map(n => `${n.rajada ? 'R' : ''}${Math.round((t0 - n.hora) * 1000)}`)
-      tocarDeVerdade(pista)
+      tocarDeVerdade(pista, espera)
       if (jogo.acertos === antes) (jogo.diag ||= []).push(`R${jogo.round} ${jogo.ficha.teclas[pista]} t${t0 == null ? '-' : t0.toFixed(2)} ${jogo.anuncio ? 'anuncio' : jogo.cenaPoder ? 'poder' : jogo.escolhendo ? 'escolhendo' : t0 < jogo.reentradaAte ? 'reentrada' : jogo.aviso?.chave || 'nada'} [${perto.join(' ') || 'sem nota'}]`)
       return
     }
@@ -646,18 +654,18 @@ export default function PistasLab({
       const antes = { a: jogo.acertos, e: jogo.erros, v: jogo.vida }
       const t0 = jogo.anuncio ? null : tempoAtual(jogo)
       const perto = t0 == null ? [] : jogo.notas.filter(n => !n.resolvida && Math.abs(n.hora - t0) < 0.6).map(n => ({ ...notaCurta(n), dt: +(n.hora - t0).toFixed(3) }))
-      tocarDeVerdade(pista)
+      tocarDeVerdade(pista, espera)
       const res = jogo.acertos > antes.a ? 'acerto' : jogo.erros > antes.e ? 'erro' : 'ignorado'
       registrar({ tipo: 'tecla', pista, t: t0 == null ? null : +t0.toFixed(3), round: jogo.round, res, aviso: jogo.aviso?.chave, vida: jogo.vida, estado: jogo.anuncio ? 'anuncio' : jogo.cenaPoder ? 'cenaPoder' : jogo.escolhendo ? 'escolhendo' : jogo.espera ? 'espera' : t0 < jogo.reentradaAte ? 'reentrada' : 'luta', perto })
       return
     }
-    tocarDeVerdade(pista)
+    tocarDeVerdade(pista, espera)
   }
 
-  function tocarDeVerdade(pista) {
+  function tocarDeVerdade(pista, espera = 0) {
     const jogo = estado.current
     if (!jogo || jogo.resultado || jogo.cenaPoder || jogo.escolhendo || jogo.anuncio) return
-    const tempo = jogo.espera ? jogo.tempo : tempoAtual(jogo)
+    const tempo = jogo.espera ? jogo.tempo : tempoAtual(jogo) - espera
     if (jogo.espera && pista !== jogo.espera.pista) return
     if (tempo < jogo.reentradaAte) return
     // Prioriza a nota obrigatória e depois a mais antiga dentro da janela.
@@ -767,7 +775,7 @@ export default function PistasLab({
       const pista = partida.ficha.teclas.indexOf(tecla)
       if (pista < 0) { if (diag && estado.current && /^[a-z]$/i.test(e.key)) (estado.current.diag ||= []).push(`tecla fora: ${e.key} (${e.code})`); return }
       e.preventDefault()
-      tocar(pista)
+      tocar(pista, esperaDoToque(e))
     }
     window.addEventListener('keydown', tecla)
     return () => window.removeEventListener('keydown', tecla)
@@ -957,7 +965,7 @@ export default function PistasLab({
                 return (
                   <button type="button" key={tecla} className="lp-pista" aria-label={`${texto('pista')} ${pista + 1} (${rotulos[pista]})`} disabled={Boolean(resultado || cenaPoder)}
                     data-fase={fase}
-                    onPointerDown={e => { if (e.button === 0) { e.preventDefault(); tocar(pista) } }}
+                    onPointerDown={e => { if (e.button === 0) { e.preventDefault(); tocar(pista, esperaDoToque(e)) } }}
                     onClick={e => { if (e.detail === 0) tocar(pista) }}>
                     <span className="lp-curso" ref={pista === 0 ? curso : undefined} aria-hidden="true">
                       <span className="lp-alvo" />

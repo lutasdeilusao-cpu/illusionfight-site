@@ -3,13 +3,13 @@
 // botão" e o menu de jogo — Continuar / Nova jornada / Jornadas / Voltar.
 // Tudo navegável por toque, teclado e controle (controle/lendasControle.js).
 import { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useAuth } from '../../../context/AuthContext'
 import { useLanguage } from '../../../context/LanguageContext'
 import { useReader } from '../../../context/ReaderContext'
 import { useEventos } from '../../../context/EventosContext'
-import { useLendasStore, listarSaves, apagarSave } from './store/useLendasStore'
+import { useLendasStore, listarSaves, apagarSave, marcarInicio, limparInicio } from './store/useLendasStore'
 import { veiaPorId, romano } from './data/veias'
 import { useModoControle, useNavegacaoLendas, focarPrimeiro } from './controle/lendasControle'
 import PainelCelular, { noComputador } from '../../../lib/ldiController/PainelCelular'
@@ -26,6 +26,7 @@ export default function Lobby() {
   const { t, locale } = useLanguage()
   const { user } = useAuth()
   const navigate = useNavigate()
+  const location = useLocation()
   const { setReaderMode } = useReader()
   const { registrarEvento } = useEventos()
   const { novoJogo, carregar } = useLendasStore()
@@ -34,7 +35,8 @@ export default function Lobby() {
   const [carregando, setCarregando] = useState(false)
   const [nome, setNome] = useState('')
   // 'aperte' (a capa) → 'menu' (o sumário) → 'nome' | 'jornadas'
-  const [tela, setTela] = useState('aperte')
+  // Voltando do jogo sem jornada carregada, abre direto no sumário (não na capa).
+  const [tela, setTela] = useState(location.state?.menu ? 'menu' : 'aperte')
   const [opcoes, setOpcoes] = useState(false)
   useNavegacaoLendas()
 
@@ -72,11 +74,13 @@ export default function Lobby() {
   const ultima = saves.find(s => s.status === 'ativo')
   const comecar = e => {
     e.preventDefault()
-    novoJogo(nome.trim() || t('games.ldi.lobby.nome_padrao'), user?.id || null)
+    const nomeFinal = nome.trim() || t('games.ldi.lobby.nome_padrao')
+    marcarInicio(nomeFinal)
+    novoJogo(nomeFinal, user?.id || null)
     registrarEvento('lendas_personagem', 'Criou personagem em Lendas', 1)
     navigate('/games/ldi/game')
   }
-  const continuar = s => { carregar(s, user.id); navigate('/games/ldi/game') }
+  const continuar = s => { limparInicio(); carregar(s, user.id); navigate('/games/ldi/game') }
   const apagar = async s => {
     if (!window.confirm(t('games.ldi.lobby.apagar_confirmar'))) return
     if (await apagarSave(s.id)) setSaves(l => l.filter(x => x.id !== s.id))
