@@ -171,3 +171,13 @@
 .auth-link-text .auth-esqueci { display: inline; margin: 0; }
 .auth-esqueci--erro { display: inline; margin: 0; color: #fff; border-bottom: 1px solid currentColor; }
 .auth-esqueci:hover { color: #fff; }
+
+/* Cadastro com contexto (veio do jogo ou de um capítulo): destaque âmbar. */
+.auth-sub--contexto {
+  color: var(--text-primary);
+  border-left: 3px solid var(--accent-amber);
+  padding-left: 10px;
+}
+.auth-sub--contexto strong {
+  color: var(--accent-amber);
+}

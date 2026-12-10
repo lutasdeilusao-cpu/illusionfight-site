@@ -295,7 +295,11 @@
     "cadastro": {
       "titulo": "SIGN UP",
       "subtitulo": "Save your progress, cards, and achievements on any device.",
-      "nome": "Name",
+      "nome": "What should we call you (optional)",
+      "ctx_gangue": "Your gang {nome} comes along: same level, same cash, on any device.",
+      "ctx_gangue_sem_nome": "Your Gangues progress comes along, on any device.",
+      "ctx_leitura": "We save your place and let you know when a new chapter drops.",
+      "ctx_titulo": "Free, 20 seconds",
       "email": "Email",
       "telefone": "Phone",
       "senha": "Password",

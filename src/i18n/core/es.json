@@ -295,7 +295,11 @@
     "cadastro": {
       "titulo": "REGISTRO",
       "subtitulo": "Guarda tu progreso, tus cartas y tus logros en cualquier dispositivo.",
-      "nome": "Nombre",
+      "nome": "¿Cómo quieres que te llamemos? (opcional)",
+      "ctx_gangue": "Tu pandilla {nome} se va contigo: mismo nivel, misma plata, en cualquier dispositivo.",
+      "ctx_gangue_sem_nome": "Tu progreso en Gangues se va contigo, en cualquier dispositivo.",
+      "ctx_leitura": "Guardamos dónde te quedaste y te avisamos cuando sale un capítulo nuevo.",
+      "ctx_titulo": "Gratis, 20 segundos",
       "email": "Correo",
       "telefone": "Teléfono",
       "senha": "Contraseña",
