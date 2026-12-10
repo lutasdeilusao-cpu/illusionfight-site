@@ -1193,8 +1193,8 @@
         "2791": "Peaje",
         "2792": "Línea Dura"
       },
-      "guest_banner": "Sin cuenta: no se guarda el progreso.",
-      "guest_create_account": "Crear cuenta",
+      "guest_banner": "Sin cuenta: tu pandilla vive solo en este navegador.",
+      "guest_create_account": "Guardar pandilla",
       "party": {
         "roster": "TU PLANTILLA",
         "selected": "EN EL EQUIPO",
@@ -7512,9 +7512,9 @@
         "tutorial_abrir": "Abrir alineación"
       },
       "aviso_conta": {
-        "titulo": "Jugando sin cuenta",
-        "texto": "Tu progreso se pierde cuando cierras o recargas la página. Si quieres guardar tu progreso, crea una cuenta: es gratis.",
-        "criar": "Crear cuenta",
+        "titulo": "No pierdas tu pandilla",
+        "texto": "Por ahora tu pandilla vive solo en este navegador. Crea una cuenta gratis y se va contigo: mismo nivel, misma plata, en cualquier dispositivo.",
+        "criar": "Guardar mi pandilla",
         "depois": "Ahora no"
       },
       "controle": {

@@ -1193,8 +1193,8 @@
         "2791": "Toll",
         "2792": "Hard Line"
       },
-      "guest_banner": "No account: progress isn't saved.",
-      "guest_create_account": "Create account",
+      "guest_banner": "No account: your gang lives only in this browser.",
+      "guest_create_account": "Save gang",
       "party": {
         "roster": "YOUR ROSTER",
         "selected": "ON TEAM",
@@ -7512,9 +7512,9 @@
         "tutorial_abrir": "Open lineup"
       },
       "aviso_conta": {
-        "titulo": "Playing without an account",
-        "texto": "Your progress is lost when you close or reload the page. If you want to save your progress, create an account. It's free.",
-        "criar": "Create account",
+        "titulo": "Don't lose your gang",
+        "texto": "Right now your gang lives only in this browser. Create a free account and it comes along: same level, same cash, on any device.",
+        "criar": "Save my gang",
         "depois": "Not now"
       },
       "controle": {

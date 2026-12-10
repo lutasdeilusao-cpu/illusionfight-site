@@ -21,6 +21,7 @@ import createGanguesCenaProgressoSlice from './slices/ganguesCenaProgressoSlice.
 import createGanguesBiroscaSlice from './slices/ganguesBiroscaSlice.js'
 import createGanguesClubeSlice from '../clube/ganguesClubeSlice.js'
 import { defaultSheet } from './slices/ganguesSheetSlice.js'
+import { ligarGravacaoConvidado } from './ganguesConvidado.js'
 
 export { limiteFichasPorTier, podeCriarFicha }
 
@@ -59,6 +60,9 @@ export const useGanguesStore = create((set, get) => ({
     progressionTargetId: null, posVitoriaAcao: null,
   }),
 }))
+
+// Convidado (sem conta): o progresso fica no navegador e vira save ao criar conta.
+ligarGravacaoConvidado(useGanguesStore)
 
 // Gancho de debug — só em dev (npm run dev). Deixa um teste headless (Playwright)
 // montar gangue/time/alvo direto no store, sem clicar a UI inteira.

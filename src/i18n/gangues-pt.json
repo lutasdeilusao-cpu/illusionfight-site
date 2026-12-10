@@ -1193,8 +1193,8 @@
         "2791": "Pedágio",
         "2792": "Linha Dura"
       },
-      "guest_banner": "Sem conta: progresso não é salvo.",
-      "guest_create_account": "Criar conta",
+      "guest_banner": "Sem conta: a gangue fica só neste navegador.",
+      "guest_create_account": "Guardar gangue",
       "party": {
         "roster": "SEU ELENCO",
         "selected": "NA EQUIPE",
@@ -4409,9 +4409,9 @@
         "tutorial_abrir": "Abrir escalação"
       },
       "aviso_conta": {
-        "titulo": "Jogando sem conta",
-        "texto": "Teu progresso some quando você fecha ou recarrega a página. Se quiser salvar o progresso, crie uma conta: é grátis.",
-        "criar": "Criar conta",
+        "titulo": "Não perca tua gangue",
+        "texto": "Por enquanto tua gangue fica só neste navegador. Cria uma conta grátis e ela vai junto: mesmo nível, mesma grana, em qualquer aparelho.",
+        "criar": "Guardar minha gangue",
         "depois": "Agora não"
       },
       "controle": {

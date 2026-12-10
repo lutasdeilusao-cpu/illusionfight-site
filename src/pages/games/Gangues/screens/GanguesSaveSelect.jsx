@@ -3,6 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useLanguage } from '../../../../context/LanguageContext'
 import { useAuth } from '../../../../context/AuthContext'
 import { useGanguesStore } from '../store/useGanguesStore'
+import { lerConvidado, migrarConvidado } from '../store/ganguesConvidado.js'
+import { trackEvent } from '../../../../lib/analytics'
 import { temCena } from '../data/cenas/cenaHelpers.js'
 import { GANGUES_TERRITORIOS } from '../data/ganguesTerritorios.js'
 import { contarTerritoriosDominados, getGanguesSaveSlotLimit, GANGUES_SAVE_SLOTS_BETA_LIBERADO } from '../data/ganguesLoadout.js'
@@ -84,8 +86,27 @@ export default function GanguesSaveSelect({ onNavigate }) {
 
   useEffect(() => {
     if (!user) return
-    store.listSaves(user.id).finally(() => setLoading(false))
-  }, [user])
+    let vivo = true
+    ;(async () => {
+      const lista = await store.listSaves(user.id)
+      // Jogou sem conta e acabou de entrar: a gangue dele vira save e o jogo
+      // continua de onde parou (só se a conta tiver vaga).
+      if (lerConvidado() && lista.filter(s => s.gang_name).length < limite) {
+        const fantasma = lista.find(s => !s.gang_name)
+        const id = await migrarConvidado(user.id, fantasma?.id)
+        // Só a montagem que continua viva abre o save (as duas recebem o mesmo id).
+        if (id && vivo) {
+          trackEvent('gangues_convidado_migrado', { game_id: 'gangues' })
+          await store.listSaves(user.id)
+          setLoading(false)
+          abrir(id)
+          return
+        }
+      }
+      if (vivo) setLoading(false)
+    })()
+    return () => { vivo = false }
+  }, [user]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Som de impacto — toca no momento exato em que a logo "bate" na parede
   // (IMPACT_MS, sincronizado com o flash/tremor/estilhaços no CSS), não no
