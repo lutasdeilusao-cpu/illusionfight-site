@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext'
 import { trackEvent } from '../lib/analytics'
@@ -46,7 +46,14 @@ export default function Footer({ hidden }) {
     })
   }
 
-  if (hidden) return null
+  // Monta um quadro depois da página: telas em modo leitura (capa do Lendas,
+  // leitor) ligam o modo no efeito delas, e sem essa espera o rodapé chegava a
+  // criar o <img> da logo completa (127 KB) por um instante, baixado à toa
+  // (relato de dev no LinkedIn, 10/12/2026).
+  const [montado, setMontado] = useState(false)
+  useEffect(() => { setMontado(true) }, [])
+
+  if (hidden || !montado) return null
 
   return (
     <footer className="footer">
