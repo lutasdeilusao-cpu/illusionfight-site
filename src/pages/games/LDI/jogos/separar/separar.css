@@ -15,3 +15,7 @@
 .ldj-sep__bate i { display: block; height: 100%; width: calc(var(--v) * 100%); background: linear-gradient(90deg, var(--lk-ambar), var(--lk-ciano)); }
 .ldj-sep__teclas { margin: 0; text-align: center; font: 800 .85rem var(--lk-letra); color: var(--lk-ciano); }
 .ldj-sep { background: linear-gradient(rgba(5, 8, 16, .72), rgba(5, 8, 16, .72)), url('./estudio.webp') center / cover; }
+
+/* dica pedida: a barra que falta ajustar pisca (keyframe ldj-dica vem de investigacao.css) */
+.ldj-sep__botao.is-dica .ldj-sep__barra { animation: ldj-dica 1s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .ldj-sep__botao.is-dica .ldj-sep__barra { animation: none; box-shadow: inset 0 0 0 3px rgba(255, 181, 71, .9); } }

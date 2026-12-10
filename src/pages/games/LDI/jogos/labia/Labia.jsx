@@ -34,6 +34,7 @@ export default function Labia({ t, caso: casoId, onFim }) {
   const [rodada, setRodada] = useState(-1) // -1 = antes de começar
   const [fala, setFala] = useState(null) // reação dela
   const [prazo, setPrazo] = useState(1)
+  const [dicaRodada, setDicaRodada] = useState(-1) // rodada em que a dica foi pedida; vale só pra ela
   const timer = useRef(0)
   const venceu = cara === 'convencido'
   const perdeu = paciencia <= 0
@@ -67,7 +68,9 @@ export default function Labia({ t, caso: casoId, onFim }) {
   }, [rodada, fim, caso, responder])
   useEffect(() => { if (rodada >= 0 && !fim) { const tm = setTimeout(() => focarPrimeiro('.ldj-labia__tom'), 200); return () => clearTimeout(tm) } }, [rodada, fim])
 
-  const reiniciar = () => { setCara('desconfiado'); setPaciencia(caso.paciencia); setRodada(-1); setFala(null) }
+  const reiniciar = () => { setCara('desconfiado'); setPaciencia(caso.paciencia); setRodada(-1); setFala(null); setDicaRodada(-1) }
+  const dica = dicaRodada === rodada && rodada >= 0 && !fim && certo // a dica é do estado de agora: cara atual → tom que funciona
+  const errou = paciencia < caso.paciencia // a partir do 1º erro aparece o botão de dica
 
   return (
     <div className="ldj ldj-labia" role="dialog" aria-label={T('titulo')}>
@@ -75,7 +78,7 @@ export default function Labia({ t, caso: casoId, onFim }) {
         <div><small>{G('rotulo')}</small><h2>{T('titulo')}</h2></div>
         <span className="ldj__placar">{G('paciencia', { n: Math.max(0, paciencia) })}</span>
       </header>
-      <p className="ldj__dica">{venceu ? T('venceu') : perdeu ? T('perdeu') : rodada < 0 ? T('intro') : G('leia')}</p>
+      <p className="ldj__dica">{venceu ? T('venceu') : perdeu ? T('perdeu') : rodada < 0 ? T('intro') : dica ? G('dica_texto', { cara: G(`cara.${cara}`), tom: G(`tom.${certo}`) }) : G('leia')}</p>
 
       <div className={`ldj-labia__palco is-${cara}`}>
         <AnimatePresence mode="wait">
@@ -89,7 +92,7 @@ export default function Labia({ t, caso: casoId, onFim }) {
 
       <div className="ldj-labia__tons">
         {tres.map(tom => (
-          <button key={tom} type="button" className="lk-botao lk-botao--papel ldj-labia__tom" disabled={fim} onClick={() => responder(tom)}>
+          <button key={tom} type="button" className={`lk-botao lk-botao--papel ldj-labia__tom${dica === tom ? ' is-dica' : ''}`} disabled={fim} onClick={() => responder(tom)}>
             <small>{G(`tom.${tom}`)}</small>{T(`frase.${tom}`)}
           </button>
         ))}
@@ -97,6 +100,7 @@ export default function Labia({ t, caso: casoId, onFim }) {
 
       <div className="ldj__acoes">
         {rodada < 0 && <button type="button" className="lk-botao lk-botao--principal" onClick={() => setRodada(0)}>{G('comecar')}</button>}
+        {rodada >= 0 && !fim && errou && <button type="button" className="lk-botao lk-botao--papel" onClick={() => setDicaRodada(rodada)}>{G('dica_botao')}</button>}
         {perdeu && <button type="button" className="lk-botao lk-botao--papel" onClick={reiniciar}>{G('tentar')}</button>}
         {fim && <button type="button" className="lk-botao lk-botao--principal" onClick={() => onFim({ ok: venceu, flags: venceu ? caso.flags : [], itens: [], pistas: [] })}>{G('continuar')}</button>}
       </div>

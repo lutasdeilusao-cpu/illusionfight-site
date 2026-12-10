@@ -44,6 +44,8 @@ export default function Sintonizar({ t, caso: casoId, onFim }) {
   const [erros, setErros] = useState([]) // toques errados no mapa
   const [fim, setFim] = useState(null) // 'ok' | 'perdeu'
   const [aviso, setAviso] = useState(null)
+  const [pedida, setPedida] = useState(null) // antena (ou 'mapa') em que a dica foi pedida; acompanha o dial ao vivo
+  const [travado, setTravado] = useState(false) // 20 s na mesma antena sem sintonizar: oferece a dica
   const tela = useRef(null), radio = useRef(null), limpoDesde = useRef(0)
   const noMapa = antena >= caso.antenas.length
   const alvoAntena = caso.antenas[antena]
@@ -51,6 +53,7 @@ export default function Sintonizar({ t, caso: casoId, onFim }) {
 
   useEffect(() => { if (!aviso) return; const tm = setTimeout(() => setAviso(null), 2400); return () => clearTimeout(tm) }, [aviso])
   useEffect(() => () => radio.current?.fechar(), [])
+  useEffect(() => { setTravado(false); if (noMapa || fim) return; const tm = setTimeout(() => setTravado(true), 20000); return () => clearTimeout(tm) }, [antena, noMapa, fim])
   const ligarRadio = () => { if (!radio.current) radio.current = criarRadio() }
 
   // som + trava: sinal limpo por um instante = antena travada
@@ -113,17 +116,33 @@ export default function Sintonizar({ t, caso: casoId, onFim }) {
     const n = tentativas - 1; setTentativas(n); setAviso(G('longe'))
     if (n <= 0) setFim('perdeu')
   }
-  const reiniciar = () => { setAntena(0); setFreq(caso.inicio ?? 50); setTravadas([]); setTentativas(caso.tentativas); setErros([]); setFim(null) }
+  const reiniciar = () => { setPedida(null); setAntena(0); setFreq(caso.inicio ?? 50); setTravadas([]); setTentativas(caso.tentativas); setErros([]); setFim(null) }
   // a linha de cada antena travada passa pelo alvo e segue além dele
   const linha = a => ({ x1: a.x, y1: a.y, x2: a.x + (caso.alvo.x - a.x) * 2.2, y2: a.y + (caso.alvo.y - a.y) * 2.2 })
 
+  // dica: no dial diz pra que lado girar (ao vivo); no mapa, pro lado do cruzamento a partir do último toque errado
+  let dica = null
+  if (pedida !== null && !fim) {
+    if (!noMapa && pedida === antena) {
+      const d = alvoAntena.freq - freq
+      dica = sinal >= 0.93 ? G('dica_segurar') : G(sinal > 0 ? 'dica_dial_perto' : 'dica_dial_longe', { n: antena + 1, dir: G(d > 0 ? 'dica_direita' : 'dica_esquerda') })
+    } else if (noMapa && pedida === 'mapa') {
+      const u = erros[erros.length - 1]
+      if (!u) dica = G('dica_mapa')
+      else {
+        const dx = caso.alvo.x - u.x, dy = (caso.alvo.y - u.y) / caso.proporcao
+        dica = G('dica_mapa_dir', { dir: G(Math.abs(dx) >= Math.abs(dy) ? (dx > 0 ? 'dica_direita' : 'dica_esquerda') : (dy > 0 ? 'dica_baixo' : 'dica_cima')) })
+      }
+    }
+  }
+  const podeDica = !fim && (noMapa ? erros.length > 0 : travado)
   return (
-    <div className={`ldj ldj-sint${!noMapa ? ' is-sintonizando' : ''}`} role="dialog" aria-label={T('titulo')}>
+    <div className={`ldj ldj-sint${!noMapa ? ' is-sintonizando' : ''}${dica && !noMapa ? ' is-dica-dial' : ''}${dica && noMapa ? ' is-dica-mapa' : ''}`} role="dialog" aria-label={T('titulo')}>
       <header className="ldj__topo">
         <div><small>{G('rotulo')}</small><h2>{T('titulo')}</h2></div>
         <span className="ldj__placar">{noMapa ? G('tentativas', { n: tentativas }) : G('antena', { n: antena + 1, total: caso.antenas.length })}</span>
       </header>
-      <p className="ldj__dica">{fim === 'ok' ? T('venceu') : fim ? T('perdeu') : noMapa ? G('triangular') : T(`dica.${antena}`)}</p>
+      <p className="ldj__dica">{fim === 'ok' ? T('venceu') : fim ? T('perdeu') : dica ? dica : noMapa ? G('triangular') : T(`dica.${antena}`)}</p>
 
       {!noMapa && (
         <div className="ldj-sint__radio">
@@ -150,6 +169,7 @@ export default function Sintonizar({ t, caso: casoId, onFim }) {
       </Panorama>
 
       <div className="ldj__acoes">
+        {podeDica && <button type="button" className="lk-botao lk-botao--papel" onClick={() => setPedida(noMapa ? 'mapa' : antena)}>{G('dica_botao')}</button>}
         {fim === 'perdeu' && <button type="button" className="lk-botao lk-botao--papel" onClick={reiniciar}>{G('tentar')}</button>}
         {fim && <button type="button" className="lk-botao lk-botao--principal" onClick={() => onFim({ ok: fim === 'ok', flags: fim === 'ok' ? caso.flags : [], itens: [], pistas: fim === 'ok' ? [T('venceu')] : [] })}>{G('continuar')}</button>}
       </div>

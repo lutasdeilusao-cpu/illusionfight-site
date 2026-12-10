@@ -21,6 +21,7 @@ export default function Diferencas({ t, caso: casoId, onFim }) {
   const [erros, setErros] = useState(0)
   const [espiando, setEspiando] = useState(false)
   const [aviso, setAviso] = useState(null)
+  const [dica, setDica] = useState(null) // { texto, col, lin }: a região do quadro pisca
   const total = caso.pontos.length
   const acabou = achadas.length === total || erros >= caso.erros
   useEffect(() => { const tm = setTimeout(() => focarPrimeiro('.ldj-dif__espiar'), 300); return () => clearTimeout(tm) }, [])
@@ -35,6 +36,15 @@ export default function Diferencas({ t, caso: casoId, onFim }) {
     if (i >= 0) { somEscolha(); setAchadas(a => [...a, i]); setAviso(T(`ponto.${i}`)) }
     else { setErros(n => n + 1); setAviso(G('nada')) }
   }
+  // dica: diz em que região do quadro ainda tem mudança (sem marcar o ponto) e lembra do Espiar
+  const darDica = () => {
+    const i = caso.pontos.findIndex((_, k) => !achadas.includes(k))
+    if (i < 0) return
+    const p = caso.pontos[i]
+    const col = Math.min(2, Math.floor(p.x / (100 / 3))), lin = Math.min(2, Math.floor(p.y / (100 / 3)))
+    setDica({ col, lin, texto: G('dica_regiao', { n: total - achadas.length, zona: G(`zona.${lin}${col}`) }) })
+  }
+  useEffect(() => { setDica(null) }, [achadas])
   // teclado/controle: achar a próxima diferença pelo botão (acessibilidade), gasta uma chance
   const pista = () => { const i = caso.pontos.findIndex((_, k) => !achadas.includes(k)); if (i >= 0) { setErros(n => n + 1); setAchadas(a => [...a, i]); setAviso(T(`ponto.${i}`)) } }
 
@@ -44,12 +54,13 @@ export default function Diferencas({ t, caso: casoId, onFim }) {
         <div><small>{G('rotulo')}</small><h2>{T('titulo')}</h2></div>
         <span className="ldj__placar">{G('placar', { n: achadas.length, total, c: Math.max(0, caso.erros - erros) })}</span>
       </header>
-      <p className="ldj__dica">{acabou ? (achadas.length === total ? T('achou') : G('esfriou')) : T('intro')}</p>
+      <p className="ldj__dica">{acabou ? (achadas.length === total ? T('achou') : G('esfriou')) : dica ? dica.texto : T('intro')}</p>
 
       <Panorama proporcao={caso.proporcao} rotulo={T('titulo')}>
         <img className="ldj-invest__fundo" src={caso.depois} alt="" draggable="false" />
         <img className={`ldj-invest__fundo ldj-dif__antes${espiando ? ' is-on' : ''}`} src={caso.antes} alt="" draggable="false" />
         <div className="ldj-dif__alvo" onClick={tocar} />
+        {dica && !acabou && <div className="ldj-dif__zona is-dica" style={{ left: `${dica.col * 33.33}%`, top: `${dica.lin * 33.33}%` }} />}
         {achadas.map(i => (
           <img key={i} className="ldj-dif__marca" src={selecao} alt=""
             style={{ left: `${caso.pontos[i].x}%`, top: `${caso.pontos[i].y}%`, width: `${caso.pontos[i].r * 2.4 / caso.proporcao}%` }} />
@@ -64,6 +75,7 @@ export default function Diferencas({ t, caso: casoId, onFim }) {
               onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setEspiando(true) } }} onKeyUp={() => setEspiando(false)}>
               {G('espiar')}
             </button>
+            {erros > 0 && <button type="button" className="lk-botao lk-botao--papel" onClick={darDica}>{G('dica_botao')}</button>}
             <button type="button" className="lk-botao lk-botao--papel" onClick={pista}>{G('pista')}</button>
           </>
         )}

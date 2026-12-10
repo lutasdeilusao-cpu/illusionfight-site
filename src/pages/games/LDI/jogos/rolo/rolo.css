@@ -28,3 +28,7 @@
 .ldj-rolo__seta { font: 800 1.3rem var(--lk-letra); color: var(--lk-ambar); }
 .ldj-rolo__feira { padding: 6px; background: linear-gradient(rgba(5, 8, 16, .55), rgba(5, 8, 16, .55)), url('./arte/feira.webp') center / cover; }
 .ldj-rolo__troca.is-pode .ldj-rolo__seta { color: var(--lk-tinta); }
+
+/* dica pedida: a troca certa pisca (keyframe ldj-dica vem de investigacao.css) */
+.ldj-rolo__troca.is-dica { animation: ldj-dica 1s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .ldj-rolo__troca.is-dica { animation: none; filter: drop-shadow(0 0 10px var(--lk-ambar)); } }

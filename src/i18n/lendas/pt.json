@@ -903,7 +903,11 @@
           "fuga": "Sem Rastro",
           "telhados": "Telhados",
           "golpe": "Ler o Golpe",
-          "aguentar": "Aguentar"
+          "aguentar": "Aguentar",
+          "rolo": "Rolo",
+          "labia": "Lábia",
+          "sintonizar": "Sintonizar",
+          "separar": "Separar o Sinal"
         },
         "lab": "Laboratório de jogos",
         "lab_venceu": "venceu",
@@ -1000,7 +1004,11 @@
           },
           "secou": "A trilha secou. Agora é no olho.",
           "anotar": "Anotar",
-          "tentar": "Começar de novo"
+          "tentar": "Começar de novo",
+          "dica_botao": "💡 Dica",
+          "dica_pista": "Olhe o chão perto das saídas: o suspeito deixou {el}. Toque no objeto que está piscando e siga a saída dele.",
+          "dica_trilha": "O suspeito deixou {el}. Siga a trilha que está piscando: ela sai do mesmo lado desse objeto.",
+          "dica_entrada": "Você chegou. Ainda sobram {n} entradas sem testar. Toque na que está piscando: é por onde ele passou sem ser visto."
         },
         "diferencas": {
           "rotulo": "Faro · Diferenças",
@@ -1021,7 +1029,18 @@
               "3": "A janela está rachada: entraram ou saíram por ela.",
               "4": "Um gancho foi arrancado da parede."
             }
-          }
+          },
+          "dica_botao": "💡 Dica",
+          "dica_regiao": "Ainda faltam {n} mudanças. Segure Espiar e compare: olhe a parte da imagem que está piscando, {zona}.",
+          "zona.00": "no canto superior esquerdo",
+          "zona.01": "no meio, na parte de cima",
+          "zona.02": "no canto superior direito",
+          "zona.10": "no lado esquerdo, no meio",
+          "zona.11": "bem no centro",
+          "zona.12": "no lado direito, no meio",
+          "zona.20": "no canto inferior esquerdo",
+          "zona.21": "no meio, na parte de baixo",
+          "zona.22": "no canto inferior direito"
         },
         "log": {
           "rotulo": "Faro · Log",
@@ -1059,7 +1078,17 @@
             "cabeca": "Arena Leste · agenda de lutas · dia 12",
             "intro": "Luta marcada, luta lutada. Menos algumas. Marque as tortas.",
             "achou": "As lutas do 47 foram remarcadas duas vezes, e às 03:47 tudo foi enviado pro Depósito da Coleta."
-          }
+          },
+          "dica_botao": "💡 Dica",
+          "dica_rotina": "A linha das {hora} ({id}) é rotina: nada de estranho nela. Desmarque a que está piscando.",
+          "dica_desconectado": "Olhe a linha das {hora}: {id} estava desconectado antes disso e mesmo assim aparece agindo. Marque a que está piscando.",
+          "dica_torta_entrou": "Olhe a linha das {hora}: {id} entrou em {lugar} de madrugada, quando ninguém devia estar lá. Marque a que está piscando.",
+          "dica_torta_copiou": "Olhe a linha das {hora}: {id} copiou dados em {lugar} no meio da madrugada. Marque a que está piscando.",
+          "dica_torta_saiu": "Olhe a linha das {hora}: {id} saiu por um caminho fora do normal. Marque a que está piscando.",
+          "dica_torta_aviso": "Olhe a linha das {hora}: {id} dá um aviso quando já deveria estar parado. Marque a que está piscando.",
+          "dica_torta_remarcada": "Olhe a linha das {hora}: {id} remarcou uma luta sem ser da arena. Marque a que está piscando.",
+          "dica_torta_enviou": "Olhe a linha das {hora}: {id} mandou dados para {lugar} de madrugada. Marque a que está piscando.",
+          "dica_pronto": "Você já marcou todas as linhas estranhas e nenhuma de rotina. Pode analisar."
         },
         "descosturar": {
           "rotulo": "Fio Solto · Descosturar",
@@ -1192,14 +1221,17 @@
             "titulo": "As Câmeras do Andar",
             "intro": "Leve a energia até o painel das câmeras e elas passam a mostrar o corredor vazio.",
             "venceu": "As câmeras entram em loop. O andar é seu."
-          }
+          },
+          "dica_botao": "💡 Dica",
+          "dica_girar": "Placa {placa} (piscando): gire {n} vez(es) pra ligar o caminho até a porta.",
+          "dica_ok": "O caminho já está quase todo no lugar. Confira se alguma placa acesa ainda aponta pro lado errado."
         },
         "fuga": {
           "rotulo": "Fio Solto · Sem Rastro",
           "turno": "Turno {n}",
           "ir": "Andar pra cá",
           "pego": "O ICE te viu. Volta pro começo.",
-          "teclas": "Setas/WASD andam · Espaço espera um turno · ou toque na casa vizinha",
+          "teclas": "Setas/WASD andam · Espaço espera um turno · ou toque na casa vizinha (tocar na sua casa = esperar)",
           "tentar": "Tentar de novo",
           "continuar": "Continuar",
           "servidor": {
@@ -1216,7 +1248,17 @@
             "titulo": "Os Anéis do Cofre",
             "intro": "Quatro ICE, três anéis. O cartão está no anel do meio; o terminal, atrás da última porta.",
             "venceu": "Você chega no terminal do Engenheiro sem acender nenhum leque."
-          }
+          },
+          "dica_botao": "💡 Dica",
+          "dica_ir": "Próxima casa segura: ande {lado}, na casa que está piscando. O ICE não vai te ver ali.",
+          "dica_cartao": "Você precisa do cartão antes da saída. Próxima casa segura: ande {lado}, na casa que está piscando.",
+          "esperar": "Esperar um turno",
+          "dica_esperar": "Fique parado um turno: toque na sua própria casa (ou Espaço). O ICE está olhando para o seu caminho.",
+          "dica_sem_saida": "Daqui não existe mais caminho seguro. Reinicie e tente outro tempo de espera.",
+          "lado.cima": "para cima",
+          "lado.baixo": "para baixo",
+          "lado.esquerda": "para a esquerda",
+          "lado.direita": "para a direita"
         },
         "telhados": {
           "rotulo": "Lona · Telhados",
@@ -1244,7 +1286,14 @@
             "titulo": "O Teto da Arena",
             "venceu": "Você chega na cabine da coleta pendurado num cabo, sem ninguém lá embaixo olhar pra cima.",
             "perdeu": "Sem fôlego. Você escorrega da passarela e cai no telão."
-          }
+          },
+          "dica_botao": "💡 Dica",
+          "dica_caixa_tarde": "Você deixou a caixa d'água passar. Toque EM CIMA (pular) quando o anel dela fechar.",
+          "dica_vao_tarde": "Você deixou o vão passar. Toque EM CIMA (pular) quando o anel dele fechar.",
+          "dica_varal_tarde": "Você deixou o varal passar. Toque EMBAIXO (rolar) quando o anel dele fechar.",
+          "dica_caixa_trocou": "Caixa d'água não se rola. Toque EM CIMA (pular) quando o anel fechar.",
+          "dica_vao_trocou": "Vão não se rola. Toque EM CIMA (pular) quando o anel fechar.",
+          "dica_varal_trocou": "Varal não se pula. Toque EMBAIXO (rolar) quando o anel fechar."
         },
         "golpe": {
           "rotulo": "Lona · Ler o Golpe",
@@ -1287,7 +1336,14 @@
             "titulo": "A Piscada do NULL",
             "intro": "Ele não tem ombro nem quadril. Leia a piscada do código antes de cada golpe.",
             "venceu": "Você lê a piscada. O Mestre desliga o telão sem dizer nada: não precisa."
-          }
+          },
+          "dica_botao": "💡 Dica",
+          "dica_soco": "Ombro caindo é SOCO: bloqueie ALTO.",
+          "dica_chute": "Quadril girando é CHUTE: bloqueie BAIXO.",
+          "dica_finta": "Corpo mexendo com o pé plantado é FINTA: ESPERE, não bloqueie.",
+          "dica_soco_tempo": "Você demorou num soco. Ombro caindo: bloqueie ALTO logo, o prazo encurta a cada rodada.",
+          "dica_chute_tempo": "Você demorou num chute. Quadril girando: bloqueie BAIXO logo, o prazo encurta a cada rodada.",
+          "dica_finta_tempo": "Era finta e você deixou o tempo acabar. Pé plantado: toque em ESPERAR antes do prazo zerar."
         },
         "aguentar": {
           "rotulo": "Lona · Aguentar",
@@ -1315,7 +1371,10 @@
             "intro": "O ICE bate cada vez mais rápido. Levantar a guarda cedo demais gasta o fôlego que você vai precisar no fim.",
             "venceu": "Noventa segundos. A porta amassou, você não.",
             "perdeu": "A porta cedeu antes da cópia terminar."
-          }
+          },
+          "dica_botao": "💡 Dica",
+          "dica_sem_guarda": "Você tomou a pancada de guarda baixa. Segure o botão um instante ANTES da batida e solte logo depois.",
+          "dica_sem_folego": "A guarda caiu por falta de fôlego. Segurar gasta a barra: solte entre as batidas pra ela encher."
         },
         "rolo": {
           "rotulo": "Caô · O Rolo",
@@ -1381,7 +1440,11 @@
               "joias": "Dona Ouro",
               "cambista": "O Cambista"
             }
-          }
+          },
+          "dica_botao": "💡 Dica",
+          "dica_grana": "{n} de grana",
+          "dica_troca": "Na barraca {barraca}, troque {quer} por {da}. É o próximo passo do caminho mais curto até o que a noite pede.",
+          "dica_sem_saida": "Com o que sobrou, a noite não fecha mais. Recomece a noite e faça outras trocas."
         },
         "labia": {
           "rotulo": "Caô · Lábia",
@@ -1508,7 +1571,9 @@
               "ameaca": "\"Você não está em posição de ameaçar.\"",
               "proposta": "\"Cedo demais.\""
             }
-          }
+          },
+          "dica_botao": "💡 Dica",
+          "dica_texto": "Cara de agora: {cara}. O tom que funciona nela é {tom}."
         },
         "sintonizar": {
           "rotulo": "Estática · Sintonizar",
@@ -1547,7 +1612,17 @@
             },
             "venceu": "As três linhas batem num galpão na beira do mapa. O Depósito da Coleta.",
             "perdeu": "Os ecos somem no meio do chiado antes de você achar o lugar."
-          }
+          },
+          "dica_botao": "💡 Dica",
+          "dica_segurar": "Está limpo! Segure o dial parado até a antena travar.",
+          "dica_dial_perto": "O sinal da antena {n} está chegando. Gire devagar {dir} até a onda virar uma senoide limpa.",
+          "dica_dial_longe": "Ainda só chiado na antena {n}. A voz está {dir}: gire o dial para lá.",
+          "dica_mapa": "Siga as linhas tracejadas: a voz está onde elas se cruzam.",
+          "dica_mapa_dir": "Seu último toque errou. O cruzamento das linhas está mais {dir}.",
+          "dica_direita": "para a direita",
+          "dica_esquerda": "para a esquerda",
+          "dica_cima": "para cima",
+          "dica_baixo": "para baixo"
         },
         "separar": {
           "rotulo": "Estática · Separar as Vozes",
@@ -1596,7 +1671,13 @@
             },
             "venceu": "Centenas de vozes, limpas. A torre está pronta pra mandar pro ar.",
             "perdeu": "As vozes se embolam num chiado só."
-          }
+          },
+          "dica_botao": "💡 Dica",
+          "dica_segurar": "Encaixou! Segure parado até a barra de encaixe encher.",
+          "dica_fino": "Quase! Ajuste fino em {botao}: um pouquinho {dir}.",
+          "dica_girar": "Mexa em {botao}: leve {dir}. A barra de encaixe embaixo tem que encher.",
+          "dica_direita": "para a direita",
+          "dica_esquerda": "para a esquerda"
         }
       },
       "pausa": {

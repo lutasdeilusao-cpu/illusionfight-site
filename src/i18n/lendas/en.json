@@ -903,7 +903,11 @@
           "fuga": "No Trace",
           "telhados": "Rooftops",
           "golpe": "Read the Strike",
-          "aguentar": "Take It"
+          "aguentar": "Take It",
+          "rolo": "The Hustle",
+          "labia": "Smooth Talk",
+          "sintonizar": "Tune In",
+          "separar": "Split the Signal"
         },
         "lab": "Games lab",
         "lab_venceu": "won",
@@ -1000,7 +1004,11 @@
           },
           "secou": "The trail dried. Now it's by eye.",
           "anotar": "Note it",
-          "tentar": "Start over"
+          "tentar": "Start over",
+          "dica_botao": "💡 Hint",
+          "dica_pista": "Check the ground near the exits: the suspect left {el}. Tap the blinking object and follow its exit.",
+          "dica_trilha": "The suspect left {el}. Follow the blinking trail: it leaves from the same side as that object.",
+          "dica_entrada": "You made it. {n} entrances are still untested. Tap the blinking one: that is where they slipped in unseen."
         },
         "diferencas": {
           "rotulo": "Nose · Differences",
@@ -1021,7 +1029,18 @@
               "3": "The window is cracked: someone came in or out through it.",
               "4": "A hook was ripped off the wall."
             }
-          }
+          },
+          "dica_botao": "💡 Hint",
+          "dica_regiao": "{n} changes still missing. Hold Peek and compare: look at the blinking part of the image, {zona}.",
+          "zona.00": "in the top-left corner",
+          "zona.01": "at the top, in the middle",
+          "zona.02": "in the top-right corner",
+          "zona.10": "on the left side, in the middle",
+          "zona.11": "right in the center",
+          "zona.12": "on the right side, in the middle",
+          "zona.20": "in the bottom-left corner",
+          "zona.21": "at the bottom, in the middle",
+          "zona.22": "in the bottom-right corner"
         },
         "log": {
           "rotulo": "Nose · Log",
@@ -1059,7 +1078,17 @@
             "cabeca": "East Arena · fight schedule · day 12",
             "intro": "Fight booked, fight fought. Except some. Mark the crooked ones.",
             "achou": "47's fights were rescheduled twice, and at 03:47 everything was sent to the Collection Depot."
-          }
+          },
+          "dica_botao": "💡 Hint",
+          "dica_rotina": "The {hora} line ({id}) is routine: nothing odd there. Unmark the blinking one.",
+          "dica_desconectado": "Look at the {hora} line: {id} was disconnected before that and still shows activity. Mark the blinking one.",
+          "dica_torta_entrou": "Look at the {hora} line: {id} entered {lugar} in the dead of night, when nobody should be there. Mark the blinking one.",
+          "dica_torta_copiou": "Look at the {hora} line: {id} copied data in {lugar} in the middle of the night. Mark the blinking one.",
+          "dica_torta_saiu": "Look at the {hora} line: {id} left by an unusual route. Mark the blinking one.",
+          "dica_torta_aviso": "Look at the {hora} line: {id} raises a warning when it should be idle. Mark the blinking one.",
+          "dica_torta_remarcada": "Look at the {hora} line: {id} rescheduled a fight without being the arena. Mark the blinking one.",
+          "dica_torta_enviou": "Look at the {hora} line: {id} sent data to {lugar} in the middle of the night. Mark the blinking one.",
+          "dica_pronto": "You have marked every odd line and no routine one. You can analyze."
         },
         "descosturar": {
           "rotulo": "Loose Wire · Unstitch",
@@ -1192,14 +1221,17 @@
             "titulo": "The Floor Cameras",
             "intro": "Bring power to the camera panel and they'll start showing an empty hallway.",
             "venceu": "The cameras go into a loop. The floor is yours."
-          }
+          },
+          "dica_botao": "💡 Hint",
+          "dica_girar": "Plate {placa} (blinking): turn it {n} time(s) to connect the path to the door.",
+          "dica_ok": "The path is almost all in place. Check whether a lit plate still points the wrong way."
         },
         "fuga": {
           "rotulo": "Loose Wire · No Trace",
           "turno": "Turn {n}",
           "ir": "Move here",
           "pego": "The ICE saw you. Back to the start.",
-          "teclas": "Arrows/WASD move · Space waits a turn · or tap the next square",
+          "teclas": "Arrows/WASD move · Space waits a turn · or tap the next square (tap your own square = wait)",
           "tentar": "Try again",
           "continuar": "Continue",
           "servidor": {
@@ -1216,7 +1248,17 @@
             "titulo": "The Vault Rings",
             "intro": "Four ICE, three rings. The card is in the middle ring; the terminal, behind the last door.",
             "venceu": "You reach the Engineer's terminal without lighting a single fan."
-          }
+          },
+          "dica_botao": "💡 Hint",
+          "dica_ir": "Next safe tile: move {lado}, onto the blinking tile. The ICE will not see you there.",
+          "dica_cartao": "You need the keycard before the exit. Next safe tile: move {lado}, onto the blinking tile.",
+          "esperar": "Wait one turn",
+          "dica_esperar": "Stay still for one turn: tap your own square (or Space). The ICE is watching your path.",
+          "dica_sem_saida": "There is no safe path from here. Restart and try a different waiting time.",
+          "lado.cima": "up",
+          "lado.baixo": "down",
+          "lado.esquerda": "left",
+          "lado.direita": "right"
         },
         "telhados": {
           "rotulo": "Canvas · Rooftops",
@@ -1244,7 +1286,14 @@
             "titulo": "The Arena Roof",
             "venceu": "You reach the collection booth hanging from a cable, with nobody below looking up.",
             "perdeu": "Out of breath. You slip off the catwalk onto the big screen."
-          }
+          },
+          "dica_botao": "💡 Hint",
+          "dica_caixa_tarde": "You let the water tank go by. Tap the TOP (jump) when its ring closes.",
+          "dica_vao_tarde": "You let the gap go by. Tap the TOP (jump) when its ring closes.",
+          "dica_varal_tarde": "You let the clothesline go by. Tap the BOTTOM (roll) when its ring closes.",
+          "dica_caixa_trocou": "You can't roll under a water tank. Tap the TOP (jump) when the ring closes.",
+          "dica_vao_trocou": "You can't roll across a gap. Tap the TOP (jump) when the ring closes.",
+          "dica_varal_trocou": "You can't jump a clothesline. Tap the BOTTOM (roll) when the ring closes."
         },
         "golpe": {
           "rotulo": "Canvas · Read the Strike",
@@ -1287,7 +1336,14 @@
             "titulo": "NULL's Blink",
             "intro": "No shoulder, no hips. Read the code's blink before each blow.",
             "venceu": "You read the blink. The Master turns off the screen without a word: no need."
-          }
+          },
+          "dica_botao": "💡 Hint",
+          "dica_soco": "A dropping shoulder is a PUNCH: block HIGH.",
+          "dica_chute": "Hips turning is a KICK: block LOW.",
+          "dica_finta": "Body moving with the foot planted is a FEINT: WAIT, don't block.",
+          "dica_soco_tempo": "You were slow on a punch. Shoulder dropping: block HIGH right away, the deadline shrinks each round.",
+          "dica_chute_tempo": "You were slow on a kick. Hips turning: block LOW right away, the deadline shrinks each round.",
+          "dica_finta_tempo": "It was a feint and the time ran out. Foot planted: tap WAIT before the deadline hits zero."
         },
         "aguentar": {
           "rotulo": "Canvas · Take It",
@@ -1315,7 +1371,10 @@
             "intro": "The ICE hits faster and faster. Raising your guard too early burns the breath you'll need at the end.",
             "venceu": "Ninety seconds. The door is dented, you aren't.",
             "perdeu": "The door gave in before the copy finished."
-          }
+          },
+          "dica_botao": "💡 Hint",
+          "dica_sem_guarda": "You took that hit with your guard down. Hold the button a moment BEFORE the hit and release right after.",
+          "dica_sem_folego": "Your guard dropped from lack of breath. Holding drains the bar: release between hits to refill it."
         },
         "rolo": {
           "rotulo": "Caô · The Swap",
@@ -1381,7 +1440,11 @@
               "joias": "Dona Gold",
               "cambista": "The Scalper"
             }
-          }
+          },
+          "dica_botao": "💡 Hint",
+          "dica_grana": "{n} cash",
+          "dica_troca": "At the {barraca} stall, trade {quer} for {da}. It is the next step on the shortest path to what the night needs.",
+          "dica_sem_saida": "With what is left, the night cannot be finished. Restart the night and make different trades."
         },
         "labia": {
           "rotulo": "Caô · Smooth Talk",
@@ -1508,7 +1571,9 @@
               "ameaca": "\"You're in no position to threaten.\"",
               "proposta": "\"Too soon.\""
             }
-          }
+          },
+          "dica_botao": "💡 Hint",
+          "dica_texto": "Face right now: {cara}. The tone that works on it is {tom}."
         },
         "sintonizar": {
           "rotulo": "Estática · Tune In",
@@ -1547,7 +1612,17 @@
             },
             "venceu": "The three lines meet at a warehouse at the edge of the map. The Collection Depot.",
             "perdeu": "The echoes fade into the static before you find the place."
-          }
+          },
+          "dica_botao": "💡 Hint",
+          "dica_segurar": "It is clear! Hold the dial still until the antenna locks.",
+          "dica_dial_perto": "The signal on antenna {n} is coming in. Turn slowly {dir} until the wave becomes a clean sine.",
+          "dica_dial_longe": "Still only static on antenna {n}. The voice is {dir}: turn the dial that way.",
+          "dica_mapa": "Follow the dashed lines: the voice is where they cross.",
+          "dica_mapa_dir": "Your last tap missed. The crossing of the lines is farther {dir}.",
+          "dica_direita": "to the right",
+          "dica_esquerda": "to the left",
+          "dica_cima": "up",
+          "dica_baixo": "down"
         },
         "separar": {
           "rotulo": "Estática · Separate the Voices",
@@ -1596,7 +1671,13 @@
             },
             "venceu": "Hundreds of voices, clean. The tower is ready to put them on air.",
             "perdeu": "The voices tangle into a single hiss."
-          }
+          },
+          "dica_botao": "💡 Hint",
+          "dica_segurar": "Locked in! Hold still until the match bar fills.",
+          "dica_fino": "Almost! Fine-tune {botao}: just a little {dir}.",
+          "dica_girar": "Work on {botao}: move it {dir}. The match bar below has to fill.",
+          "dica_direita": "to the right",
+          "dica_esquerda": "to the left"
         }
       },
       "pausa": {
