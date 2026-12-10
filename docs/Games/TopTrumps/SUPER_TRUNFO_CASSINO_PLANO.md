@@ -12,7 +12,7 @@
 - **Quatro entradas em todas as telas:** toque, mouse, teclado e gamepad (A confirma, B volta; no Switch só ícones de botão do Switch, nunca dica de teclado).
 - **Tudo é arte gerada** (fundos, molduras, botões, placas, ícones, fichas, VFX). CSS só posiciona e anima. Nada de caixa/borda CSS como acabamento.
 - **Switch:** só horizontal → o layout **horizontal** é cidadão de primeira classe (não só "PC ≥900px"); sem links, sem opção de vídeo, créditos obrigatórios. Save em slots já pensando no port (save versionado com migração).
-- **Cartas:** além das 30 da T1, entram as cartas planejadas pro ano (`docs/Games/TOP_TRUMPS_CARTAS.md`, 76, e `TopTrumps/SEASON1_30_CARDS.md`), sem personagem duplicado, **balanceadas no sistema atual** (9 atributos em faixa, mesmo orçamento por raridade das 30 iniciais). Todas entram nos packs desde já; cada carta nova precisa de retrato (ficha oficial em `Personagens/` primeiro).
+- **Cartas:** além das 30 da T1, entram as cartas planejadas pro ano (`docs/Games/TOP_TRUMPS_CARTAS.md`, 76, e `TopTrumps/SEASON1_30_CARDS.md`), sem personagem duplicado, **balanceadas no sistema atual** (9 atributos em faixa, mesmo orçamento por raridade das 30 iniciais). Todas entram nos packs desde já; cada carta nova precisa de retrato (ficha oficial em `Artes/Personagens/` primeiro).
 
 ## 1. Decisão que só o Isaias pode tomar: packs aleatórios × ECA Digital
 - Lei 15.211/2025 (ECA Digital), em vigor desde 17/03/2026, art. 20: proíbe **caixa de recompensa** em jogo dirigido a menores de 18 ou de acesso provável por eles. Definição (art. 2º): item aleatório adquirido **"mediante pagamento"**.
@@ -30,6 +30,35 @@
 - Modo **Treino** sem aposta, ilimitado.
 - **Packs:** Pack Rua 400 fichas (3 cartas) e Pack Clube 1.000 (5 cartas, 1 rara garantida). Repetida vira ficha (comum 60, elite 180, evento 450). Chances à mostra (Rua 78/19/3%, Clube com 5ª carta rara) + garantia de Evento a cada 10 packs sem Evento.
 - Simulação (Neon): casual ganha ~4.150 fichas/semana (≈4 Packs Clube), intenso ~7.000. A conferir com dados reais depois do lançamento.
+
+## 2b. Mesas e campeonatos (Isaias, 09/12): a mesma partida, regras diferentes
+Ideia: como os campeonatos com limite de nível dos jogos de monstrinho e as mesas de pôquer (cada mesa tem entrada mínima e público). Reaproveita o mesmo jogo de várias formas e dá progressão.
+
+**Nível da carta (1–100):** calculado do orçamento (soma dos pontos médios das 9 faixas, normalizada entre a carta mais fraca e a mais forte do baralho inteiro). Aparece na carta e na coleção. Deck da mesa = 5 cartas escolhidas da coleção do slot.
+
+**Mesas (partida avulsa, a qualquer hora):**
+| Mesa | Regra do deck | Entrada (aposta mín.–máx. por turno) | Libera |
+|---|---|---|---|
+| Mesa de Rua | só cartas comuns; soma dos níveis ≤ 200 | 10–50 | desde o início |
+| Clube | até elite; nenhuma carta acima do nível 70 | 50–250 | 1.000 fichas ganhas no total |
+| Salão Neon | qualquer carta; soma ≤ 400 | 100–500 | ter 20 cartas |
+| Mesa Alta | sem limite | 500–2.000 | ter 1 carta evento |
+
+**Campeonatos (torneio eliminatório contra IAs com nome e deck próprio, 8 lugares, 3 rodadas):** taxa de inscrição vira o prêmio (pote do torneio) + bônus da casa; 1º leva 60%, 2º 25%, semifinalistas 7,5% cada. Regras temáticas, girando por semana:
+- **Copa Nível 50:** toda carta ≤ nível 50.
+- **Copa Livre:** nível 1–100.
+- **Copa Canônica:** só cartas da linha Canônica. **Copa Legends:** só Legends.
+- **Copa Elemental:** só um elemento (fogo, água...) sorteado na semana.
+- **Copa da Banda:** só Kim, Jack e Nina (todas as roupas).
+- **Copa Ancestral:** só a tribo de 1450 e as lendas.
+- **Desafio do Campeão:** 1 contra 1 contra um chefe (ex.: Thunderbolt, David Kronos) com deck fixo; prêmio = carta garantida de um pack especial.
+Vencer copas dá **troféus** (vitrine na Coleção) e libera mesas maiores; o chefe vencido vira carta jogável.
+
+**Regras de segurança (iguais às do §1):** fichas nunca compradas com dinheiro; entrada sempre em fichas do jogo; com saldo zerado, Resgate da Casa e a Mesa de Rua com entrada mínima garantem que dá pra voltar a jogar.
+
+**Arte nova:** placa/moldura de cada mesa (4) e emblema de cada copa (8), troféus (3: ouro/prata/bronze), chaveamento do torneio (1 moldura), retratos dos rivais de IA (reusam as cartas).
+**Código:** +3–4 dias (seleção de deck com validação, nível da carta, chaveamento, IAs com deck e personalidade, rotação semanal).
+**Etapa:** entra como etapa 4b, depois da loja de packs (precisa de coleção pra montar deck).
 
 ## 3. Servidor (anti-trapaça)
 - Saldo e sorteios **só no Supabase** (RPC `SECURITY DEFINER` com `auth.uid()`); o cliente nunca grava saldo.
