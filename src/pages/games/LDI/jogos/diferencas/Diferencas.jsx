@@ -70,7 +70,7 @@ export default function Diferencas({ t, caso: casoId, onFim }) {
       <div className="ldj__acoes">
         {!acabou && (
           <>
-            <button type="button" className="lk-botao lk-botao--papel ldj-dif__espiar"
+            <button type="button" className="lk-botao lk-botao--papel ldj-dif__espiar" data-segurar
               onPointerDown={() => setEspiando(true)} onPointerUp={() => setEspiando(false)} onPointerLeave={() => setEspiando(false)}
               onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setEspiando(true) } }} onKeyUp={() => setEspiando(false)}>
               {G('espiar')}

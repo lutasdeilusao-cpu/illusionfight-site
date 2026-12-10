@@ -261,6 +261,7 @@ export default function Game() {
   // 04/12/2026: "se não, não existe motivo para o desafio existir").
   const [refazer, setRefazer] = useState(0)
   const [perdeu, setPerdeu] = useState(null) // { ch, res }: perdeu um desafio que tem consequência
+  useEffect(() => { if (!perdeu) return; const tm = setTimeout(() => focarPrimeiro('.ld-deslize .lk-botao--principal'), 200); return () => clearTimeout(tm) }, [perdeu])
   const [fechado, setFechado] = useState(false) // chegou no fim com deslizes demais
   useEffect(() => { if (!fechado) return; const tm = setTimeout(() => setFechado(false), 5000); return () => clearTimeout(tm) }, [fechado])
   useEffect(() => { if (!refazer) return; const tm = setTimeout(() => setRefazer(0), 3200); return () => clearTimeout(tm) }, [refazer])

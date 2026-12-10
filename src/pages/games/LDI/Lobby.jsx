@@ -72,8 +72,7 @@ export default function Lobby() {
   const ultima = saves.find(s => s.status === 'ativo')
   const comecar = e => {
     e.preventDefault()
-    if (!nome.trim()) return
-    novoJogo(nome, user?.id || null)
+    novoJogo(nome.trim() || t('games.ldi.lobby.nome_padrao'), user?.id || null)
     registrarEvento('lendas_personagem', 'Criou personagem em Lendas', 1)
     navigate('/games/ldi/game')
   }
@@ -133,9 +132,9 @@ export default function Lobby() {
               <form className="lk-painel ld-titulo__painel" onSubmit={comecar}>
                 <label htmlFor="ld-nome" className="ld-balao">{t('games.ldi.lobby.nome_label')}</label>
                 <input id="ld-nome" className="ld-titulo__campo" value={nome} maxLength={24} autoFocus autoComplete="off"
-                  placeholder={t('games.ldi.lobby.nome_placeholder')} onChange={e => setNome(e.target.value)}
+                  placeholder={t('games.ldi.lobby.nome_placeholder') + ' · ' + t('games.ldi.lobby.nome_padrao')} onChange={e => setNome(e.target.value)}
                   onKeyDown={e => { if (e.key === 'Escape') { e.preventDefault(); setTela('menu') } }} />
-                <button type="submit" className="lk-botao lk-botao--principal" disabled={!nome.trim()}>{t('games.ldi.lobby.comecar')}</button>
+                <button type="submit" className="lk-botao lk-botao--principal" >{t('games.ldi.lobby.comecar')}</button>
                 <button type="button" className="lk-botao lk-botao--papel" onClick={() => setTela('menu')}>{t('games.ldi.lobby.cancelar')}</button>
               </form>
             )}

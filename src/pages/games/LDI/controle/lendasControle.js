@@ -39,7 +39,7 @@ export const useModoControle = () => useSyncExternalStore(assinar, modoControle,
 export const useMarcaControle = () => useSyncExternalStore(assinar, marcaControle, () => 'xbox')
 
 // ── Camadas: a navegação fica presa na da frente ──────────────────────────
-const CAMADAS = ['.ldicp', '.lp-page', '.ldj-pista', '.ldj', '.ld-lab', '.ld-decisao', '.ld-bolso-overlay', '.ld-pausa', '.ld-opcoes', '.ld-diario', '.ld-escolha-overlay', '.ld-sumario', '.ld-titulo', '.ld-page', '.ld-lobby']
+const CAMADAS = ['.ldicp', '.lp-page', '.ldj-pista', '.ldj', '.ld-lab', '.ld-decisao', '.ld-deslize', '.ld-bolso-overlay', '.ld-pausa', '.ld-opcoes', '.ld-diario', '.ld-escolha-overlay', '.ld-sumario', '.ld-titulo', '.ld-page', '.ld-lobby']
 export function camadaDoTopo() {
   for (const sel of CAMADAS) {
     const els = [...document.querySelectorAll(sel)]
@@ -101,7 +101,7 @@ export function focarPrimeiro(preferido) {
 // Janelas que pedem uma resposta: se o seletor ficou solto fora delas (foco na
 // página), o primeiro Enter/Espaço/A só devolve o seletor pro primeiro botão
 // da janela, nunca age no que está por trás.
-const JANELAS = '.ldicp, .ld-decisao, .ld-pausa, .ld-opcoes, .ld-diario, .ld-escolha-overlay, .ld-bolso-overlay, .ldj-pista, .ld-sumario'
+const JANELAS = '.ldicp, .ld-decisao, .ld-deslize, .ld-pausa, .ld-opcoes, .ld-diario, .ld-escolha-overlay, .ld-bolso-overlay, .ldj-pista, .ld-sumario'
 export function useNavegacaoLendas() {
   useEffect(() => {
     const devolver = e => {
@@ -130,7 +130,8 @@ export function useNavegacaoLendas() {
     const tecla = e => {
       if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return
       // campo de texto fica com as setas; no deslizante, ←/→ mudam o valor e ↑/↓ navegam
-      if (e.target?.matches?.('input:not([type="range"]), textarea')) return
+      const vertical = e.key === 'ArrowUp' || e.key === 'ArrowDown'
+      if (e.target?.matches?.('textarea') || (e.target?.matches?.('input:not([type="range"])') && !(vertical || !e.isTrusted))) return
       if (e.target?.matches?.('input[type="range"]') && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) return
       const raiz = camadaDoTopo()
       if (raiz.matches('.ld-page') && !raiz.matches('.ld-page--menu')) return
@@ -180,8 +181,14 @@ const BOTAO_TECLA = { 0: 'Enter', 1: 'Escape', 2: 'a', 3: 'Tab', 9: 'm', 12: 'Ar
 const ZONA_MORTA = 0.45
 const segurando = new Set()
 const enviar = (tipo, key) => window.dispatchEvent(new KeyboardEvent(tipo, { key, bubbles: true, cancelable: true }))
+const seguradosEm = new Map() // tecla → elemento que recebeu o keydown (o keyup volta pra ele)
+const ehCampoTexto = el => el?.matches?.('input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="button"]), textarea')
 function apertar(key) {
   const el = document.activeElement
+  // Botão de SEGURAR (data-segurar: Espiar, guarda do Aguentar): A vira keydown/keyup de verdade, não click.
+  if (key === 'Enter' && el?.closest?.('[data-segurar]')) { seguradosEm.set(key, el); el.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true })); return }
+  // "A" no campo de texto: confirma o formulário (o nome padrão vale se estiver vazio)
+  if (key === 'Enter' && ehCampoTexto(el) && el.form) { el.form.requestSubmit(); return }
   // "A" num botão em foco aperta o botão (Enter sintético não clica sozinho).
   if (key === 'Enter' && el && el !== document.body && el.matches?.('button, a[href], [role="button"], [role="switch"], [role="option"]')) { el.click(); return }
   const alvo = el && el !== document.body ? el : window
@@ -200,14 +207,18 @@ function lerControles() {
   for (const gp of pads) {
     if (!gp) continue
     if (gp.buttons.some(b => b.pressed)) definirMarca(ehPlaystation(gp.id) ? 'ps' : 'xbox')
-    gp.buttons.forEach((b, i) => { if (b.pressed && BOTAO_TECLA[i]) agora.add(BOTAO_TECLA[i]) })
+    // dentro de um minijogo (.ldj) X/□ vira Espaço (esperar, na Fuga) em vez de "a" (que lá é ←)
+    const noJogo = Boolean(document.querySelector('.ldj'))
+    gp.buttons.forEach((b, i) => { if (b.pressed && BOTAO_TECLA[i]) agora.add(i === 2 && noJogo ? ' ' : BOTAO_TECLA[i]) })
     const [x = 0, y = 0] = gp.axes
     if (naLeitura()) { rolarLeitura(y, 12); if (Math.abs(y) > ZONA_MORTA) definir('controle') }
     else if (y < -ZONA_MORTA) agora.add('ArrowUp'); else if (y > ZONA_MORTA) agora.add('ArrowDown')
     if (x < -ZONA_MORTA) agora.add('ArrowLeft'); if (x > ZONA_MORTA) agora.add('ArrowRight')
   }
   for (const k of agora) if (!segurando.has(k)) { definir('controle'); segurando.add(k); apertar(k) }
-  for (const k of [...segurando]) if (!agora.has(k)) { segurando.delete(k); enviar('keyup', k) }
+  for (const k of [...segurando]) if (!agora.has(k)) { segurando.delete(k)
+    const em = seguradosEm.get(k); seguradosEm.delete(k)
+    if (em?.isConnected) em.dispatchEvent(new KeyboardEvent('keyup', { key: k, bubbles: true, cancelable: true })); else enviar('keyup', k) }
   laco = pads.some(Boolean) ? requestAnimationFrame(lerControles) : null
 }
 
