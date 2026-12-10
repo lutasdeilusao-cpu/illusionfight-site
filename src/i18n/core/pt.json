@@ -293,7 +293,40 @@
       "senha_curta": "A senha precisa ter pelo menos 6 caracteres."
     },
     "cadastro": {
-      "titulo": "CADASTRO",
+      "titulo": "CONTA GRÁTIS",
+      "beneficios": {
+        "top": [
+          {
+            "icone": "📖",
+            "titulo": "Capítulos novos 15 dias antes",
+            "texto": "Histórias e WEB SHARD chegam pra você antes do público."
+          },
+          {
+            "icone": "🌑",
+            "titulo": "O Mundo das Sombras",
+            "texto": "Histórias que quem não tem conta nunca vê."
+          },
+          {
+            "icone": "🎮",
+            "titulo": "Teu progresso salvo em todos os jogos",
+            "texto": "LDI Gangues, LDI Lendas e Super Trunfo, em qualquer aparelho."
+          },
+          {
+            "icone": "🃏",
+            "titulo": "Tua coleção de cartas no perfil",
+            "texto": "Decks, coleção e partidas online do Super Trunfo."
+          }
+        ],
+        "mais_titulo": "E a conta ainda guarda",
+        "mais": [
+          "Músicas novas 1 mês antes do público",
+          "Tuas conquistas e estatísticas no perfil",
+          "Tuas playlists da Rádio Nina",
+          "Onde você parou em cada história",
+          "Aviso por e-mail quando sai capítulo novo"
+        ],
+        "selo": "Grátis pra sempre · sem anúncio · sem venda de dados"
+      },
       "subtitulo": "Salve seu progresso, suas cartas e suas conquistas em qualquer dispositivo.",
       "nome": "Como quer ser chamado (opcional)",
       "ctx_gangue": "Tua gangue {nome} vai junto: mesmo nível, mesma grana, em qualquer aparelho.",

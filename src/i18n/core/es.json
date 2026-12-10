@@ -293,7 +293,40 @@
       "senha_curta": "La contraseña necesita al menos 6 caracteres."
     },
     "cadastro": {
-      "titulo": "REGISTRO",
+      "titulo": "CUENTA GRATIS",
+      "beneficios": {
+        "top": [
+          {
+            "icone": "📖",
+            "titulo": "Capítulos nuevos 15 días antes",
+            "texto": "Historias y WEB SHARD te llegan antes que al público."
+          },
+          {
+            "icone": "🌑",
+            "titulo": "El Mundo de las Sombras",
+            "texto": "Historias que quien no tiene cuenta nunca ve."
+          },
+          {
+            "icone": "🎮",
+            "titulo": "Tu progreso guardado en todos los juegos",
+            "texto": "LDI Gangues, LDI Leyendas y Súper Trunfo, en cualquier dispositivo."
+          },
+          {
+            "icone": "🃏",
+            "titulo": "Tu colección de cartas en el perfil",
+            "texto": "Mazos, colección y partidas online de Súper Trunfo."
+          }
+        ],
+        "mais_titulo": "Y tu cuenta también guarda",
+        "mais": [
+          "Canciones nuevas 1 mes antes que el público",
+          "Tus logros y estadísticas en el perfil",
+          "Tus playlists de Radio Nina",
+          "Dónde te quedaste en cada historia",
+          "Un aviso por e-mail cuando sale capítulo nuevo"
+        ],
+        "selo": "Gratis para siempre · sin anuncios · sin venta de datos"
+      },
       "subtitulo": "Guarda tu progreso, tus cartas y tus logros en cualquier dispositivo.",
       "nome": "¿Cómo quieres que te llamemos? (opcional)",
       "ctx_gangue": "Tu pandilla {nome} se va contigo: mismo nivel, misma plata, en cualquier dispositivo.",

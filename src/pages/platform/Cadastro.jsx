@@ -57,6 +57,15 @@ export default function Cadastro() {
   }, [t])
 
   useEffect(() => { trackEvent('signup_view', contexto ? { contexto: contexto.tipo } : {}) }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  const beneficios = useMemo(() => {
+    const b = t('site.cadastro.beneficios')
+    return {
+      top: Array.isArray(b?.top) ? b.top : [],
+      mais: Array.isArray(b?.mais) ? b.mais : [],
+      mais_titulo: typeof b?.mais_titulo === 'string' ? b.mais_titulo : '',
+      selo: typeof b?.selo === 'string' ? b.selo : '',
+    }
+  }, [t])
   const tocouRef = useRef(false)
   const primeiroToque = () => { if (tocouRef.current) return; tocouRef.current = true; trackEvent('signup_form_focus', contexto ? { contexto: contexto.tipo } : {}) }
 
@@ -188,6 +197,19 @@ export default function Cadastro() {
         {contexto
           ? <p className="auth-sub auth-sub--contexto"><strong>{t('site.cadastro.ctx_titulo')}</strong> · {contexto.texto}</p>
           : <p className="auth-sub">{t('site.cadastro.subtitulo')}</p>}
+        {/* Por que criar conta (10/12/2026, pedido do Isaias): os 4 motivos fortes
+            antes do formulário, o resto logo depois. Só o que existe de verdade:
+            cascata de liberação (season-one-schedule.js) e saves dos jogos. */}
+        {beneficios.top.length > 0 && (
+          <ul className="auth-beneficios">
+            {beneficios.top.map(b => (
+              <li key={b.titulo} className="auth-beneficio">
+                <span className="auth-beneficio__icone" aria-hidden="true">{b.icone}</span>
+                <span><strong>{b.titulo}</strong>{b.texto}</span>
+              </li>
+            ))}
+          </ul>
+        )}
         {erro && <p className="auth-erro">{erro}</p>}
         <form onSubmit={handleSubmit} onFocusCapture={primeiroToque}>
           <label className="auth-label">{t('site.cadastro.email')}
@@ -202,8 +224,15 @@ export default function Cadastro() {
           <button className="auth-btn" type="submit" disabled={carregando}>
             {carregando ? t('site.cadastro.cadastrando') : t('site.cadastro.cadastrar')}
           </button>
+          {beneficios.selo && <p className="auth-selo">{beneficios.selo}</p>}
           <p className="auth-privacidade-aviso">{t('site.cadastro.privacidade_aviso')}</p>
         </form>
+        {beneficios.mais.length > 0 && (
+          <div className="auth-mais">
+            <p className="auth-mais__titulo">{beneficios.mais_titulo}</p>
+            <ul>{beneficios.mais.map(item => <li key={item}>{item}</li>)}</ul>
+          </div>
+        )}
         <p className="auth-link-text">
           {t('site.cadastro.ja_tem_conta')} <Link to="/login" className="auth-link">{t('site.cadastro.entrar_link')}</Link>
         </p>
