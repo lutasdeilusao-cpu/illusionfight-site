@@ -209,7 +209,7 @@ export default function WebshardLeitor({ titulo, capId }) {
           onCompartilhar={compartilhar}
           avisoCompartilhar={aviso}
         />
-        {nivel === 'publico' && <ConviteConta />}
+        {nivel === 'publico' && <ConviteConta placement="fim_webtoon" />}
       </div>
     </>
   )

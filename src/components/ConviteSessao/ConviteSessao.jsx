@@ -8,7 +8,7 @@ import './ConviteSessao.css'
 
 /* Convite de conta grátis em todo o site pra quem navega sem conta (10/12/2026).
    Aparece uma vez por sessão, num canto, sem travar nada: depois de um tempo
-   navegando por conteúdo. Nunca na home (tem cartão próprio), no Watch (lá o
+   navegando por conteúdo, inclusive lendo um episódio do webtoon. Nunca na home (tem cartão próprio), no Watch (lá o
    convite é pro canal), no cadastro/login, no admin, nem no meio de partida.
    Cada evento leva placement "sessao_<área>" e a página. */
 
@@ -30,12 +30,14 @@ function area(caminho) {
 // dentro de um jogo a pessoa está jogando: espera mais pra não atrapalhar
 const espera = (caminho) => (/^\/games\/./.test(caminho) ? 60000 : 25000)
 
-export default function ConviteSessao() {
+export default function ConviteSessao({ leitura = false }) {
   const { t } = useLanguage()
   const { user, carregando } = useAuth()
   const { pathname } = useLocation()
   const caminho = pathname.replace(/^\/(pt|en|es)(?=\/|$)/, '') || '/'
-  const elegivel = !carregando && !user && !FORA.some(r => r.test(caminho))
+  // em modo leitura só no webtoon: o leitor de texto já convida no meio do capítulo, e jogo/protótipo em tela cheia não é lugar
+  const leituraOk = !leitura || /^\/webtoon\//.test(caminho)
+  const elegivel = !carregando && !user && leituraOk && !FORA.some(r => r.test(caminho))
   const caminhoRef = useRef(caminho)
   caminhoRef.current = caminho
   const [aberto, setAberto] = useState(null) // { placement, area, pagina }

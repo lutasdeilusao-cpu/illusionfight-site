@@ -316,7 +316,12 @@ export default function App() {
           <LDINotification />
           <RadioNina />
           <UnifiedNotification />
-          <ConviteSessao />
+        </Suspense>
+      )}
+      {/* convite de conta da sessão: no leitor do webtoon também (o leitor de texto tem o dele) */}
+      {deferredUiReady && (
+        <Suspense fallback={null}>
+          <ConviteSessao leitura={readerMode} />
         </Suspense>
       )}
       {!readerMode && <CookieBanner />}
