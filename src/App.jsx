@@ -86,6 +86,7 @@ const SearchModal = lazyWithReload(() => import('./components/SearchModal/Search
 const LDINotification = lazyWithReload(() => import('./components/LDINotification/LDINotification'))
 const RadioNina = lazyWithReload(() => import('./components/RadioNina/RadioNina'))
 const UnifiedNotification = lazyWithReload(() => import('./components/UnifiedNotification/UnifiedNotification'))
+const ConviteSessao = lazyWithReload(() => import('./components/ConviteSessao/ConviteSessao'))
 import { trackPageView } from './lib/analytics'
 import { AfinidadeTracker } from './components/Recomendacoes/Recomendacoes'
 import { pontoSeguro } from './lib/versaoNova'
@@ -315,6 +316,7 @@ export default function App() {
           <LDINotification />
           <RadioNina />
           <UnifiedNotification />
+          <ConviteSessao />
         </Suspense>
       )}
       {!readerMode && <CookieBanner />}

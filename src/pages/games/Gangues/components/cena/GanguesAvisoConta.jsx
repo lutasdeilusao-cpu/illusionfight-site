@@ -6,6 +6,7 @@ import { useLanguage } from '../../../../../context/LanguageContext'
 import { useAuth } from '../../../../../context/AuthContext'
 import useGanguesTeclado from '../../hooks/useGanguesTeclado'
 import { trackEvent } from '../../../../../lib/analytics'
+import { jaConvidouNestaSessao, marcarConviteSessao } from '../../../../../lib/conviteSessao'
 import './GanguesAvisoConta.css'
 
 const CHAVE = 'ldi-gangues-aviso-conta'
@@ -30,6 +31,7 @@ export default function GanguesAvisoConta({ ativo }) {
   useEffect(() => {
     if (!ativo || carregando || user) return
     try { if (sessionStorage.getItem(CHAVE)) return } catch { /* segue */ }
+    if (jaConvidouNestaSessao()) return
     setAberto(true)
   }, [ativo, carregando, user])
 
@@ -37,12 +39,13 @@ export default function GanguesAvisoConta({ ativo }) {
     if (carregando || user) return
     const timer = setTimeout(() => {
       try { if (sessionStorage.getItem(CHAVE)) return } catch { /* segue */ }
+      if (jaConvidouNestaSessao()) return
       setAberto(true)
     }, MS_NA_RUA)
     return () => clearTimeout(timer)
   }, [carregando, user])
 
-  useEffect(() => { if (aberto) trackEvent('signup_prompt_view', { placement: 'gangues_jogo' }) }, [aberto])
+  useEffect(() => { if (!aberto) return; marcarConviteSessao('gangues_jogo'); trackEvent('signup_prompt_view', { placement: 'gangues_jogo' }) }, [aberto])
 
   const fechar = () => {
     try { sessionStorage.setItem(CHAVE, '1') } catch { /* sem storage */ }

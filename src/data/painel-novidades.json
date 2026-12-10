@@ -1,6 +1,12 @@
 [
  {
   "data": "2026-12-10",
+  "area": "Funil",
+  "texto": "convite de conta grátis nas duas homes, convite do canal após reação no Watch, eventos rastreáveis, DEBITO_TECNICO.md",
+  "versao": "10.487.171"
+ },
+ {
+  "data": "2026-12-10",
   "area": "Agentes",
   "texto": "vigia roda em script + IA local, nunca no Opus",
   "versao": "10.487.170"
@@ -892,11 +898,5 @@
   "area": null,
   "texto": "Adiciona batalhas e inventário visual ao Jack",
   "versao": "10.487.50"
- },
- {
-  "data": "2026-12-04",
-  "area": "Lendas 3.56.1",
-  "texto": "duelo — apertar antes da nota chegar não conta erro",
-  "versao": "10.487.49"
  }
 ]
