@@ -106,7 +106,7 @@ const clientes = new Set()
 http.createServer((req, res) => {
   if (req.url === '/stream') { res.writeHead(200, { 'Content-Type': 'multipart/x-mixed-replace; boundary=f' }); clientes.add(res); req.on('close', () => clientes.delete(res)); return }
   res.writeHead(200, { 'Content-Type': 'text/html' }); res.end('<body style="margin:0;background:#111;display:flex;justify-content:center"><img src="/stream" style="height:100vh">')
-}).listen(5198)
+}).listen(+(process.env.WK_PORTA || 5198))
 const cdp = await ctx.newCDPSession(p)
 cdp.on('Page.screencastFrame', f => {
   cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }).catch(() => {})
@@ -277,6 +277,11 @@ async function investigacao() {
       // a porta pode estar na beirada do panorama, embaixo da moldura: toca nela direto
       const porta = p.locator('.ldj-invest__porta').filter({ hasText: d }).first()
       await porta.scrollIntoViewIfNeeded({ timeout: 2000 }).catch(() => {}); await tocarObj(porta, 1500)
+      if ((await sala()) === aqui && ENTRADA === 'mouse') { // clique de verdade não abriu a porta: diagnostica (o que está no ponto?) e tenta o clique sintético
+        nota(`  MOUSE_PORTA_SEM_EFEITO: porta ${d} em ${aqui}: no ponto do clique está ${await porta.evaluate(el => { const r = el.getBoundingClientRect(), t = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return `${t?.tagName}.${String(t?.className).slice(0, 40)} · porta em ${Math.round(r.x)},${Math.round(r.y)} ${Math.round(r.width)}x${Math.round(r.height)} · vp ${innerWidth}x${innerHeight}` }).catch(() => '?')}`)
+        await p.screenshot({ path: path.join(SAIDA, `porta-sem-efeito-${Date.now()}.png`) }).catch(() => {})
+        await porta.evaluate(el => window.__wkTocar(el, true)).catch(() => {}); await espera(1500)
+      }
       if ((await sala()) === aqui) { nota(`  invest: a porta ${d} não levou a lugar nenhum`); vistos.add(d); continue }
       await anda(vistos)
       await tocar(p.locator('.ldj-invest__porta').filter({ hasText: aqui }).first(), 1200)
@@ -286,6 +291,12 @@ async function investigacao() {
   nota(`  achou: ${await p.locator('.ldj__placar').textContent().catch(() => '')} · ${(await p.evaluate(() => [...document.querySelectorAll('.ldj-invest__obj')].map(b => (b.classList.contains('is-visto') ? '✓' : '✗') + (b.getAttribute('aria-label') || '')).join(' '))).slice(0, 120)}`)
   await tocar('.ldj__acoes .lk-botao--principal', 1200)
   const ded = await p.evaluate(() => window.__ldjCaso.deducoes.map(d => d.pistas))
+  // --perder-cubo: perde o 1º Cubo 47 de propósito (liga cartões errados) pra testar a janela de derrota
+  if (process.argv.includes('--perder-cubo') && /Cubo 47/.test(nome) && !globalThis.__perdeuCubo) {
+    globalThis.__perdeuCubo = true; nota('  PERDENDO DE PROPÓSITO (teste da janela de derrota)')
+    for (let k = 0; k < 4; k++) { await tocar(`[data-pista="${ded[0][0]}"]`, 600); await tocar(`[data-pista="${ded[1][0]}"]`, 1100) }
+    await espera(1500); nota(`  quadro: ${await p.locator('.ldj__placar').textContent().catch(() => '')}`); await tocar('.ldj__acoes .lk-botao--principal', 1500); return
+  }
   for (const [a, c] of (RUIM && /Mural/.test(nome) ? ded.slice(0, 1) : ded)) { await tocar(`[data-pista="${a}"]`, 700); await tocar(`[data-pista="${c}"]`, 1300) }
   await espera(1500); nota(`  quadro: ${await p.locator('.ldj__placar').textContent().catch(() => '')}`)
   await tocar('.ldj__acoes .lk-botao--principal', 1500)
@@ -515,7 +526,9 @@ while (!fim && Date.now() < LIMITE) {
     continue
   }
   // perdeu um desafio: a história não avança; o robô tenta de novo
-  if (await tem('.ld-deslize')) { nota('  perdeu o desafio: tenta de novo'); await espera(1500); await tocar('.ld-deslize .lk-botao--principal', 1500); continue }
+  if (await tem('.ld-deslize')) { await espera(1200); if (globalThis.__perdasOnde === ONDE) globalThis.__perdasSeg++; else { globalThis.__perdasOnde = ONDE; globalThis.__perdasSeg = 1 }
+    if (globalThis.__perdasSeg >= 10) { nota(`  LACO_DERROTA: perdeu ${globalThis.__perdasSeg}x seguidas em ${ONDE}: abortando (bug do jogo ou do robô)`); await p.screenshot({ path: path.join(SAIDA, `laco-${Date.now()}.png`) }).catch(() => {}); break }
+    nota(`  perdeu o desafio: tenta de novo · foco ao abrir: ${await p.evaluate(() => { const a = document.activeElement; return a ? a.tagName + ' ' + (a.textContent || '').trim().slice(0, 30) + ' ' + String(a.className).slice(0, 40) : '-' })}`); await espera(1500); await tocar('.ld-deslize .lk-botao--principal', 1500); continue }
   // dificuldade da campanha (1ª luta): WK_DIF=muito_facil|facil|medio|dificil (padrão fácil); WK_PRINT_DIF=<arquivo> tira print
   if (await tem('.ld-dificuldade')) {
     await espera(1500)

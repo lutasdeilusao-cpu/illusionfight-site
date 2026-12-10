@@ -71,6 +71,8 @@ const fichaBase = (id, encontro, facil, nivel) => {
 // Vitória automática: só existe no servidor de desenvolvimento (atalho pra
 // navegar a história e pros robôs de QA). No jogo publicado ela não existe.
 const VITORIA_AUTO_DISPONIVEL = import.meta.env.DEV
+// atalho de teste (só no dev): /games/ldi/game?cena=<id>&veia=<veia> entra direto naquela cena, sem lobby
+if (import.meta.env.DEV && typeof location !== 'undefined' && new URLSearchParams(location.search).get('cena') && !useLendasStore.getState().save.nome) useLendasStore.getState().novoJogo('QA')
 
 export default function Game() {
   const { t, locale } = useLanguage()

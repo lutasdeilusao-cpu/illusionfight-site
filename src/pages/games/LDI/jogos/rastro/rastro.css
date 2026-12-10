@@ -4,7 +4,7 @@
 .ldj-rastro__pe.is-par { transform: translate(-50%, -50%) rotate(var(--ang)) translateX(30%) scaleX(-1); }
 .ldj-rastro__pe.is-andado { opacity: .55; }
 .ldj-rastro__trilha {
-  position: absolute; width: 4.6%; min-width: 40px; aspect-ratio: 1; padding: 0; border: 0; background: none; cursor: pointer;
+  position: absolute; z-index: 2; width: 4.6%; min-width: 40px; aspect-ratio: 1; padding: 0; border: 0; background: none; cursor: pointer;
   transform: translate(-50%, -50%);
 }
 .ldj-rastro__trilha img { left: 50%; top: 50%; width: 70%; min-width: 0; transform: translate(-50%, -50%) rotate(var(--ang)) translateX(-22%); transition: opacity .6s, filter .6s; }

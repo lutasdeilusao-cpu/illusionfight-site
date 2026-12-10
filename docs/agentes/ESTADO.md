@@ -7,10 +7,10 @@ Fonte: `src/config/version.js` (HEAD) e git log dos últimos 4 dias.
 
 | Jogo | Versão |
 |---|---|
-| Site (SiteLDI) | 10.487.163 (no ar — Webtoon e Agradecimentos só admin no portal) |
+| Site (SiteLDI) | 10.487.167 (no ar — Webtoon e Agradecimentos só admin no portal) |
 | LDI Tama | 4.6.1 |
 | Jack Dream Beer | 0.14.11 (JACK_PREVIEW_VERSION; JACK_VERSION 5.4.1) |
-| LDI Lendas | 3.67.0 |
+| LDI Lendas | 3.67.1 |
 | Gangues | 3.130.0 |
 | Duelo | 2.8.1 |
 | Mini Games | 4.3.7 |
@@ -27,7 +27,7 @@ Fonte: `src/config/version.js` (HEAD) e git log dos últimos 4 dias.
 | Outros (PP, TM, KP) | 2.3.2, 6.0.4, 1.4.2 |
 
 ## Em andamento (com comando para retomar, se houver)
-- **Super Trunfo Confronto.** Etapa 4 na main local (site 10.487.163, TS 6.7.7), sem publicação. Importação das artes do cassino, 84 figurinhas dos 14 rivais com ficha de gala, silhueta de Sarah/Mikael e moldura para os balões. Build local e QA nos cinco modos com 208 verificações sem falhas. Torres, copas com ranking local, blefe, Cofre, acervo e save v4. A migração SQL da carteira continua sem aplicação. Ver [SUPER_TRUNFO_ENTREGA4](../Games/TopTrumps/SUPER_TRUNFO_ENTREGA4.md).
+- **Super Trunfo Confronto.** Revisão visual QA6 na main local (site 10.487.167, TS 6.7.8). Abertura com sprites dos cinco modelos, som e revelação em sequência. Mesas com fundo próprio, retratos dos rivais e balão junto ao falante. Diálogos desktop ampliados e estante com silhuetas dos troféus bloqueados. Importados 46 retratos (031–076) em WebP 683×1024. Build local e QA nos cinco modos com 166 verificações sem falhas, além de 33 a 360 px. Grade em `/tmp/st-qa6-grade.jpg`. A migração SQL da carteira continua sem aplicação. Ver [SUPER_TRUNFO_ENTREGA4](../Games/TopTrumps/SUPER_TRUNFO_ENTREGA4.md).
 - **Jack Dream Beer: resíduos da visão do Isaias (07/12).** Não confirmado no git: combos e poder especial de Jack, Kim e Nina; HP no topo da tela (o HUD 1951 entrou em 0.14.9/0.14.11, conferir se cobre). Depois de cada bloco, rodar o Bot de Caos do Jack (ver doc `qa-caos-jack` na memória; conferir o comando antes de rodar).
 - Nenhuma outra tarefa de código em execução segundo o git.
 

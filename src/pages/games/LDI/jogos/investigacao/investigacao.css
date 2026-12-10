@@ -23,7 +23,7 @@
 /* Fase 1: o cômodo (o arraste e a moldura moram no Panorama) */
 .ldj-invest__arraste { margin: 0; text-align: center; font: 800 .95rem var(--lk-letra); color: var(--lk-ciano); letter-spacing: .06em; text-transform: uppercase; }
 .ldj-invest__fundo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.ldj-invest__obj { position: absolute; padding: 0; border: 0; background: none; cursor: inherit; transition: filter .2s; filter: brightness(.88) contrast(.95) saturate(.88) drop-shadow(0 1px 1px rgba(0, 0, 0, .4)); }
+.ldj-invest__obj { position: absolute; z-index: 2; padding: 0; border: 0; background: none; cursor: inherit; transition: filter .2s; filter: brightness(.88) contrast(.95) saturate(.88) drop-shadow(0 1px 1px rgba(0, 0, 0, .4)); }
 .ldj-invest__obj::before { content: ''; position: absolute; inset: -12px; } /* alvo de toque maior que o desenho */
 .ldj-invest__obj img { display: block; width: 100%; height: auto; pointer-events: none; }
 @media (hover: hover) { .ldj-invest__obj:hover { filter: brightness(.93) contrast(.97) saturate(.92) drop-shadow(0 1px 1px rgba(0, 0, 0, .45)); } }
@@ -73,10 +73,11 @@
 /* Vários cômodos: o nome de onde você está e as portas (seta desenhada + nome do destino) */
 .ldj-invest__comodo { margin: 0; align-self: center; padding: 0 8px; border: 12px solid transparent; border-image: url('../../assets/ui/legenda.webp') 34 fill / 12px stretch; color: var(--lk-tinta); font: 800 1rem var(--lk-letra); text-transform: uppercase; letter-spacing: .08em; }
 .ldj-invest__porta { position: absolute; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 2px; width: 64px; padding: 0; border: 0; background: none; cursor: pointer; transform: translate(-50%, -50%); animation: ld-porta-pulsa 1.4s ease-in-out infinite; }
+/* o pulso é só brilho (sem mexer na caixa): a porta fica estável pra qualquer clique de mouse */
 .ldj-invest__porta::before { content: ''; position: absolute; inset: -12px; }
 .ldj-invest__porta img { width: 48px; height: 48px; object-fit: contain; filter: drop-shadow(0 0 6px var(--lk-ambar)); pointer-events: none; }
 .ldj-invest__porta span { padding: 0 4px; border: 8px solid transparent; border-image: url('../../assets/ui/botao-escuro.webp') 30 fill / 8px stretch; color: var(--lk-ambar); font: 800 .72rem var(--lk-letra); text-transform: uppercase; white-space: nowrap; pointer-events: none; }
-@keyframes ld-porta-pulsa { 50% { transform: translate(-50%, -50%) scale(1.08); } }
+@keyframes ld-porta-pulsa { 50% { filter: brightness(1.25) drop-shadow(0 0 8px var(--lk-ambar)); } }
 @media (prefers-reduced-motion: reduce) { .ldj-invest__porta { animation: none; } }
 
 /* dica pedida: o que falta pisca (pista, esconderijo ou os dois cartões do quadro) */

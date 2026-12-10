@@ -179,7 +179,7 @@ export default function Investigacao({ t, caso: casoId, onFim }) {
             <img className="ldj-invest__fundo" src={aqui.fundo} alt="" draggable="false" />
             {(aqui.esconderijos || []).map(e => abertos.includes(e.id)
               ? <img key={e.id} className="ldj-invest__aberto" src={e.aberto} alt="" draggable="false" style={{ left: `${e.ax}%`, top: `${e.ay}%`, width: `${e.aw}%` }} />
-              : <button key={e.id} type="button" tabIndex={-1} className={`ldj-invest__esconde${dicaEsconde === e.id ? ' is-dica' : ''}`} style={{ left: `${e.x}%`, top: `${e.y}%`, width: `${e.w}%`, height: `${e.h}%` }}
+              : <button key={e.id} type="button" tabIndex={-1} data-pano-largo="" className={`ldj-invest__esconde${dicaEsconde === e.id ? ' is-dica' : ''}`} style={{ left: `${e.x}%`, top: `${e.y}%`, width: `${e.w}%`, height: `${e.h}%` }}
                   onClick={() => abrir(e)} aria-label={G(e.acao || 'abrir')} />)}
             {aqui.objetos.filter(visivel).map(o => (
               <button key={o.id} type="button" tabIndex={-1} className={`ldj-invest__obj${achados.includes(o.id) ? ' is-visto' : ''}${dicaObj?.id === o.id ? ' is-dica' : ''}`}
