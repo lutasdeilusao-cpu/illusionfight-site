@@ -31,4 +31,14 @@ export async function resgatarConvite() {
 }
 
 /** Pra onde o login leva: quem chegou por convite vai direto pra área. */
-export const destinoPosLogin = () => (conviteGuardado() ? '/creators' : '/perfil')
+// Convite de conta vindo de um conteúdo (jogo, capítulo): depois de entrar,
+// volta pra onde a pessoa estava. localStorage porque a confirmação de e-mail
+// pode abrir noutra aba. Só caminho interno.
+const CHAVE_VOLTA = 'ldi-volta-pos-login'
+export function guardarVoltaPosLogin(caminho) {
+  try { if (typeof caminho === 'string' && caminho.startsWith('/') && !caminho.startsWith('//')) localStorage.setItem(CHAVE_VOLTA, caminho) } catch { /* sem storage */ }
+}
+function tirarVolta() {
+  try { const v = localStorage.getItem(CHAVE_VOLTA); localStorage.removeItem(CHAVE_VOLTA); return v } catch { return null }
+}
+export const destinoPosLogin = () => (conviteGuardado() ? '/creators' : (tirarVolta() || '/perfil'))

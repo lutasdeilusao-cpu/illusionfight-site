@@ -89,6 +89,7 @@ const UnifiedNotification = lazyWithReload(() => import('./components/UnifiedNot
 import { trackPageView } from './lib/analytics'
 import { AfinidadeTracker } from './components/Recomendacoes/Recomendacoes'
 import { pontoSeguro } from './lib/versaoNova'
+import { guardarVoltaPosLogin } from './lib/creatorConvite'
 import { creatorAtivo } from './lib/creator'
 import './pages/games/Duelo/version' // side-effect: console.log version
 
@@ -122,6 +123,16 @@ function AnalyticsPageView() {
 
   // Troca de tela = ponto seguro pra aplicar uma versão nova que estava esperando.
   useEffect(() => { pontoSeguro() }, [location.pathname])
+
+  // Foi pro cadastro/login saindo de um conteúdo (jogo, história, quadrinho,
+  // vídeo): depois de entrar, volta pra lá — ver destinoPosLogin.
+  useEffect(() => {
+    const atual = location.pathname
+    try {
+      if (/^\/(pt\/|es\/)?(games|historias|webshard|watch|contos)\b/.test(atual)) sessionStorage.setItem('ldi-ultimo-conteudo', atual)
+      else if (/^\/(pt\/|es\/)?(cadastro|login)\/?$/.test(atual)) guardarVoltaPosLogin(sessionStorage.getItem('ldi-ultimo-conteudo'))
+    } catch { /* sem storage */ }
+  }, [location.pathname])
 
   useEffect(() => {
     // Espera a página trocar o <title> (Helmet + i18n da área carregando);

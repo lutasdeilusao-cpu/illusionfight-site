@@ -5,6 +5,7 @@ import { motion } from 'framer-motion'
 import { useLanguage } from '../../../../../context/LanguageContext'
 import { useAuth } from '../../../../../context/AuthContext'
 import useGanguesTeclado from '../../hooks/useGanguesTeclado'
+import { trackEvent } from '../../../../../lib/analytics'
 import './GanguesAvisoConta.css'
 
 const CHAVE = 'ldi-gangues-aviso-conta'
@@ -15,8 +16,11 @@ export function ehBirosca(cena, interiorId) {
   return Boolean(int?.comodos?.some(c => c.pois?.some(p => (p.poi || cena.pois?.find(x => x.id === p.ref))?.tipo === 'descanso')))
 }
 
-/* Quem joga sem conta perde o progresso: ao entrar numa birosca, avisa e
-   oferece criar conta. Uma vez por aba. */
+/* Quem joga sem conta guarda a gangue só no navegador: oferece conta (que
+   leva a gangue junto, ver store/ganguesConvidado.js) ao entrar numa birosca
+   OU depois de 3 min na rua — só pra quem já está jogando de verdade.
+   Uma vez por aba. */
+const MS_NA_RUA = 3 * 60 * 1000
 export default function GanguesAvisoConta({ ativo }) {
   const { t } = useLanguage()
   const { user, carregando } = useAuth()
@@ -29,11 +33,22 @@ export default function GanguesAvisoConta({ ativo }) {
     setAberto(true)
   }, [ativo, carregando, user])
 
+  useEffect(() => {
+    if (carregando || user) return
+    const timer = setTimeout(() => {
+      try { if (sessionStorage.getItem(CHAVE)) return } catch { /* segue */ }
+      setAberto(true)
+    }, MS_NA_RUA)
+    return () => clearTimeout(timer)
+  }, [carregando, user])
+
+  useEffect(() => { if (aberto) trackEvent('signup_prompt_view', { placement: 'gangues_jogo' }) }, [aberto])
+
   const fechar = () => {
     try { sessionStorage.setItem(CHAVE, '1') } catch { /* sem storage */ }
     setAberto(false)
   }
-  const criar = () => { fechar(); navigate('/cadastro') }
+  const criar = () => { trackEvent('signup_cta_click', { placement: 'gangues_jogo' }); fechar(); navigate('/cadastro') }
 
   // Enter aperta o botão selecionado (useGanguesTeclado deixa o seletor mandar); Esc é "agora não".
   // O seletor nasce no "Agora não": o aviso aparece no meio do jogo (entrou na

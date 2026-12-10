@@ -1,4 +1,6 @@
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { trackEvent } from '../../lib/analytics'
 import { useLanguage } from '../../context/LanguageContext'
 import './ConviteConta.css'
 
@@ -6,6 +8,7 @@ import './ConviteConta.css'
  *  dá os capítulos novos antes do público e o aviso por e-mail quando saem. */
 export default function ConviteConta() {
   const { t } = useLanguage()
+  useEffect(() => { trackEvent('signup_prompt_view', { placement: 'fim_capitulo' }) }, [])
   return (
     <aside className="convite-conta">
       <div className="convite-conta__card">
@@ -16,7 +19,7 @@ export default function ConviteConta() {
         </ul>
         <p className="convite-conta__texto">{t('convite_conta.texto')}</p>
         <div className="convite-conta__acoes">
-          <Link to="/cadastro" className="if-btn if-btn--amber">{t('convite_conta.criar')}</Link>
+          <Link to="/cadastro" className="if-btn if-btn--amber" onClick={() => trackEvent('signup_cta_click', { placement: 'fim_capitulo' })}>{t('convite_conta.criar')}</Link>
           <Link to="/login" className="if-btn if-btn--ghost">{t('convite_conta.entrar')}</Link>
         </div>
       </div>

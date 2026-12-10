@@ -39,6 +39,7 @@ import useGanguesNavTeclado from './hooks/useGanguesNavTeclado'
 import { useLanguage } from '../../../context/LanguageContext'
 import './Gangues.css'
 import { descarregarSavePendente } from './store/slices/ganguesCenaEconomiaSlice.js'
+import { restaurarConvidado } from './store/ganguesConvidado.js'
 
 import { GANGUES_VERSION } from '../../../config/version'
 console.log(`[GANGUES] versão carregada: ${GANGUES_VERSION}`)
@@ -50,7 +51,7 @@ console.log(`[GANGUES] versão carregada: ${GANGUES_VERSION}`)
 const GANGUES_FASES_TRANSITORIAS = new Set(['story-combat', 'combat', 'victory'])
 
 export default function GanguesRoute() {
-  const { user, perfil } = useAuth()
+  const { user, perfil, carregando: authCarregando } = useAuth()
   const { setReaderMode } = useReader()
   const store = useGanguesStore()
   const i18nReady = useGanguesI18n()
@@ -185,6 +186,8 @@ export default function GanguesRoute() {
   // efeito reagia de novo e chutava o jogador de volta pra tela de saves no
   // meio do jogo, mesmo sem ele ter feito nada.
   const saveSelectFeito = useRef(false)
+  // Convidado que volta (recarregou/voltou outro dia): devolve a gangue dele.
+  useEffect(() => { if (!authCarregando && !user) restaurarConvidado(useGanguesStore) }, [authCarregando, user])
   useEffect(() => {
     if (user) {
       store.setUserId(user.id)
