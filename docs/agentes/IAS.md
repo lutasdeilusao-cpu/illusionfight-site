@@ -1,36 +1,44 @@
 # IAs do LDI: hierarquia e como chamar cada uma
 
 > Quando ler: antes de delegar qualquer tarefa ou se você for uma IA que recebeu uma tarefa delegada.
-> Atualizado: 2026-12-08 (Neon prioridade; OpenCode grátis adicionado)
+> Atualizado: 2026-12-10 (Opus no comando; IA local primeiro no pesado; Sonnet/Haiku só em último recurso)
 
-## [CRÍTICO] Prioridade: Gemini 4 Neon primeiro (Isaias, 08/12/2026)
-
-Toda delegação de confiança vai **primeiro pro Gemini 4 Neon**. Codex é reserva (Neon fora do ar, sem cota) ou 2ª opinião em paralelo.
-
-## Hierarquia (decisão do Isaias, 07/12/2026)
+## [CRÍTICO] Hierarquia (decisão do Isaias, 10/12/2026)
 
 | Nível | Quem | Papel |
 |---|---|---|
-| 1 | **Claude Opus** | Orquestrador e revisor geral. Decide, divide, revisa, publica. |
-| 2 (confiança) | **Gemini 4 Neon** (`agy`) — **[CRÍTICO] sempre a 1ª escolha** — e **Codex GPT-6** (`codex`) como reserva | Tarefas de maior responsabilidade: feature num jogo, refatoração, investigação longa, tradução de página. |
-| 3 (braçal) | **Claude Sonnet / Haiku** (subagente), **Qwen4 local** e **OpenCode** (modelos grátis) | Varredura, resumo, lote, conversão, extração, rascunho. |
+| 1 | **Claude Opus** | Comanda: decide, divide, delega, revisa o diff e publica. Não faz braçal. |
+| 2 (pesado, 1ª escolha) | **IA local** (Qwen4 no PolyStrata, porta 8080) | Todo trabalho pesado que couber nela: o PC fica livre o dia inteiro e não gasta cota de ninguém. Com o contexto certo (arquivos exatos + doc dedicado) ela trabalha bem. |
+| 3 (confiança) | **Gemini 4 Neon** (`agy`, Gemini Pro) e **Codex** (`codex`, ChatGPT) | Feature ou correção multi-arquivo, investigação longa, QA com navegador ou Unity, segunda opinião. Neon primeiro; Codex quando o Neon estiver sem cota ou pra comparar. |
+| 4 (braçal de texto) | **OpenCode** (modelos grátis) e APIs NVIDIA/Google | Lote de texto, resumo, rascunho, quando a IA local estiver ocupada. |
+| 5 (último recurso) | **Claude Sonnet / Haiku** (subagente) | Só quando nenhum dos outros serve. No máximo 1 por sessão por vez, com o motivo no relatório. Gasta o mesmo limite do Opus. |
 
 - O Opus **não** faz trabalho braçal: delega e revisa.
 - O Opus revisa **o diff e o resultado**, nunca a conversa inteira do operário (é aí que se gasta token).
 - Tarefa trivial com teste/validador automático passando não precisa de revisão do Opus.
-- Quem estiver no comando sem o Opus (Gemini ou Codex abrindo a sessão) segue a mesma régua: delega braçal pra baixo, revisa o que volta.
+- Quem estiver no comando sem o Opus (Gemini ou Codex abrindo a sessão) segue a mesma régua: delega pra baixo, revisa o que volta.
+- Por quê (10/12/2026): o limite de 5 h do Claude acabou em 41 min com subagentes Sonnet fazendo o braçal em 4 sessões ao mesmo tempo. Neon, Codex e a IA local usam cota própria ou nenhuma.
 
 ## Escolha rápida
 
 | Tarefa | Vai pra |
 |---|---|
-| Ler/resumir muitos arquivos, achar onde está algo | Haiku (subagente Explore) |
-| Escrever doc, script isolado, ajuste pequeno conhecido | Sonnet |
-| Lote de texto: legendas, i18n, CSV, mensagens de commit, resumo de log | Qwen local (com validador) |
-| Feature/correção num jogo, multi-arquivo | **Gemini Neon** (Codex só se o Neon falhar/sem cota) |
-| Braçal de texto/script quando o Qwen está ocupado ou é pouco | OpenCode grátis |
+| Ler/resumir muitos arquivos, achar onde está algo, resumir log | IA local (OpenCode se ela estiver ocupada) |
+| Script isolado, doc, ajuste pequeno conhecido, lote de texto (legenda, i18n, CSV, commit) | IA local, com validador |
+| Feature/correção num jogo, multi-arquivo | IA local se couber no contexto dela; senão **Gemini Neon** (Codex se o Neon falhar/sem cota) |
+| QA com navegador (Playwright) ou Unity | Gemini Neon ou Codex, com a faixa de núcleos do AGENTS.md |
 | Duas opiniões independentes num bug difícil | Codex **e** Gemini em paralelo, Opus compara |
+| Nenhum dos de cima serve (fora do ar, sem cota, precisa de ferramenta do Claude Code) | Subagente Sonnet ou Haiku, 1 por vez, motivo no relatório |
 | Deploy, versão, texto canônico de marca, decisão de design | Opus (nunca delega) |
+
+## Paralelizar sem travar o PC
+
+- O Opus pode rodar IA local, Neon e Codex ao mesmo tempo, cada um numa tarefa e numa faixa de núcleos diferente (seção "PC compartilhado" do AGENTS.md).
+- Chame pelo Bash em segundo plano, com a saída num arquivo, e leia só o fim:
+  `nice -n 19 agy -p "$(cat briefing.md)" --mode accept-edits --output-format text > /tmp/claude-1000/neon-<tarefa>.log 2>&1 &`
+  e depois `tail -n 40 /tmp/claude-1000/neon-<tarefa>.log`.
+- Os subagentes `gemini-neon`, `codex` e `qwen-local` de `.claude/agents/` são repassadores em Haiku: use só se o Bash direto não der, porque também gastam o limite do Claude.
+- Dois operários nunca mexem no mesmo arquivo ao mesmo tempo; o briefing diz quais arquivos são de quem.
 
 ## Como chamar (todos rodam sem interface, saída no terminal)
 
@@ -56,7 +64,7 @@ opencode models opencode | grep free                          # lista os grátis
 **OpenCode**: só braçal (lote, resumo, script isolado, rascunho). Modelos `*-free` podem usar o que você manda pra treino: **nunca** mandar segredo, `.env`, chave, nem material Nintendo/NDA. Estourou a cota de um modelo grátis, troca pra outro `*-free`.
 
 Guia do Qwen com benchmarks e o que **não** delegar: `../../../DOCS/IA/QWEN4_LOCAL_GUIA_AGENTES.md`.
-Resumo: 32k de contexto, bom pra texto e script isolado, **não confiável pra editar código multi-arquivo sozinho**; disputa RAM/CPU com render e Chrome, então roda um por vez.
+Resumo: 32k de contexto. Dá conta de trabalho pesado quando recebe os arquivos exatos e o doc dedicado; tarefa maior que o contexto dela vai em partes ou pro Neon. Disputa RAM/CPU com render e Chrome: roda na faixa de núcleos dela (AGENTS.md), uma tarefa por vez.
 
 No Claude Code existem os subagentes prontos `gemini-neon`, `codex` e `qwen-local` (em `.claude/agents/`): rodam em Haiku só pra repassar a tarefa e devolver o resultado.
 
@@ -75,7 +83,8 @@ O operário não leu esta conversa. Mande sempre, curto:
 2. **Arquivos** exatos a ler (nunca "leia o projeto").
 3. **Doc dedicado** do assunto (ex.: `docs/agentes/JOGO_JACK.md`), não o AGENTS.md inteiro.
 4. **Proibido**: commit, push, deploy, bump de versão, mexer fora da pasta da tarefa (só o orquestrador faz isso).
-5. **Formato da resposta**: arquivos alterados + resumo em até 10 linhas + dúvidas.
+5. **Recursos**: `nice -n 19 ionice -c3` e a faixa de núcleos (`taskset`) do tipo de trabalho; matar só pelo PID que abriu.
+6. **Formato da resposta**: arquivos alterados + resumo em até 10 linhas + dúvidas.
 
 ## Autoria nos commits
 
