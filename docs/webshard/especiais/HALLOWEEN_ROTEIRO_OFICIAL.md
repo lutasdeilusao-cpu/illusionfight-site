@@ -1429,7 +1429,7 @@ A diminuição dos convidados é maior que as mortes acompanhadas: de 100 para 5
 
 ## 13. Referências a produzir e prompts dos ambientes
 
-A limpeza autorizada retirou o acervo antigo de `ESPECIAIS/presos`; durante o trabalho, a subpasta `Personagens` recebeu referências novas. Os arquivos listados abaixo foram abertos e inspecionados nas revisões de continuidade; isso não equivale à aprovação de uma página narrativa nova. Preservar essas referências, usar as identidades corretas e complementar somente o que falta. O texto atual substitui instruções contraditórias; não resta um segundo roteiro-base concorrente.
+A limpeza autorizada retirou o acervo antigo de `ESPECIAIS/presos`; durante o trabalho, a subpasta `Artes/Personagens` recebeu referências novas. Os arquivos listados abaixo foram abertos e inspecionados nas revisões de continuidade; isso não equivale à aprovação de uma página narrativa nova. Preservar essas referências, usar as identidades corretas e complementar somente o que falta. O texto atual substitui instruções contraditórias; não resta um segundo roteiro-base concorrente.
 
 ### 13.1 Referências existentes e complementos
 
@@ -1580,13 +1580,13 @@ Essas são dependências de **gerar arte**, não acontecimentos faltando no rote
 
 **Direção expressa de Isaías:** figurantes/personagens genéricos recorrentes são criados juntos numa única folha, com identidades distintas que serão reutilizadas. Personagem principal ou estado importante, como Kronos César decaído, recebe uma ficha individual completa: três colunas com corpo inteiro de frente, costas e perfil; quarta coluna, ou faixa inferior, com expressões da MESMA identidade. Não gerar uma imagem solta para cada pose ou substituir essas vistas por três poses frontais.
 
-**Correção da direção do avatar:** Kronos no LDI é um **César zumbi, rei dos zumbis**, visualmente marcante. Não basta envelhecer o traje ou deixá-lo cansado. A identidade facial permanece reconhecível, mas rosto, olhos, pele e mãos evidenciam sua condição de morto-vivo; a silhueta imperial o destaca acima da plateia. No mundo real, conservar a ficha humana de `Kronos.png`. A primeira tentativa pouco transformada foi rejeitada para essa função e preservada em `Personagens/_descartadas/`.
+**Correção da direção do avatar:** Kronos no LDI é um **César zumbi, rei dos zumbis**, visualmente marcante. Não basta envelhecer o traje ou deixá-lo cansado. A identidade facial permanece reconhecível, mas rosto, olhos, pele e mãos evidenciam sua condição de morto-vivo; a silhueta imperial o destaca acima da plateia. No mundo real, conservar a ficha humana de `Kronos.png`. A primeira tentativa pouco transformada foi rejeitada para essa função e preservada em `Artes/Personagens/_descartadas/`.
 
 **Brock:** `Brock.png` foi acrescentado por Isaías e inspecionado; não é mais uma referência faltante. Jason continua sendo o primeiro homem da ficha coletiva dos quatro capangas: não trocar identidades só porque ambos têm cabeça raspada.
 
 ### 16.1 Plateia zumbi — prompt completo
 
-Arquivo gerado para revisão autoral: `Personagens/PlateiaZumbi.png`. Referências: `ArenaColiseu.png` e `Capangas-JasonNegroEsquerda-MichaelRuvio-AndersonEmoFranjaCabeloPreto-AndreUltimoDiretaGordo.png`. Oito identidades adultas inéditas em uma folha coletiva; não são os protagonistas nem os capangas.
+Arquivo gerado para revisão autoral: `Artes/Personagens/PlateiaZumbi.png`. Referências: `ArenaColiseu.png` e `Capangas-JasonNegroEsquerda-MichaelRuvio-AndersonEmoFranjaCabeloPreto-AndreUltimoDiretaGordo.png`. Oito identidades adultas inéditas em uma folha coletiva; não são os protagonistas nem os capangas.
 
 ```text
 Use case: photorealistic-natural / reusable crowd character sheet.
@@ -1604,7 +1604,7 @@ TEXT: none. No names, titles, numbers, labels, captions, logos, watermarks, HUD,
 
 ### 16.2 Kronos César decaído, rei dos zumbis — prompt completo
 
-Arquivo gerado para revisão autoral: `Personagens/KronosCesarDecaido.png`. Referências: `Kronos.png` para identidade e `_descartadas/KronosCesarDecaido_v1_pouco_zumbi.png` exclusivamente para organização da ficha e como exemplo do grau de transformação insuficiente.
+Arquivo gerado para revisão autoral: `Artes/Personagens/KronosCesarDecaido.png`. Referências: `Kronos.png` para identidade e `_descartadas/KronosCesarDecaido_v1_pouco_zumbi.png` exclusivamente para organização da ficha e como exemplo do grau de transformação insuficiente.
 
 ```text
 Use case: identity-preserve / monstrous sustained character-state reference.
