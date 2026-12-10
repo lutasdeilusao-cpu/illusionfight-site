@@ -168,3 +168,17 @@ html:has(.watch-page) .footer { scroll-snap-align: start; }
 @media (max-width: 479px) {
   .watch-page__autoplay, .watch-page__som { padding-inline: .5rem; font-size: .8rem; }
 }
+
+/* Botão pra história, logo abaixo das reações de cada vídeo. */
+.watch-video__cta {
+  display: block;
+  margin: 8px 0 4px;
+  padding: 10px 14px;
+  text-align: center;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--bg-primary);
+  background: var(--accent-amber, #f5a524);
+  text-decoration: none;
+}

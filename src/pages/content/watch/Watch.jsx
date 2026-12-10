@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
+import { Link } from 'react-router-dom'
+import { trackEvent } from '../../../lib/analytics'
 import { useLanguage } from '../../../context/LanguageContext'
 import { chaveReacaoWatch, videos } from './watchVideos'
 import Reacoes from '../../../components/Reacoes/Reacoes'
@@ -142,6 +144,8 @@ export default function Watch() {
                   </button>
                 </div>
                 <Reacoes titulo={chaveReacaoWatch(video.id)} capitulo="video" idioma={locale} videoId={video.id} />
+                {/* Quem viu o vídeo vai pra história (10/12/2026: o Watch não levava a lugar nenhum). */}
+                <Link to="/historias/lutas-de-ilusao/capitulo-01" className="watch-video__cta" onClick={() => trackEvent('watch_cta_click', { video_id: video.id })}>{t('watch.cta_ler')}</Link>
               </li>
             ))}
           </ul>

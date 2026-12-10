@@ -1,5 +1,6 @@
 {
   "watch": {
+    "cta_ler": "Leer la historia gratis →",
     "unmute": "Activar sonido",
     "mute": "Silenciar",
     "reactions": "Reacciones",
@@ -869,6 +870,9 @@
       "indice": "Índice",
       "cap": "Cap.",
       "minutos": "{n} min de lectura",
+      "meio_convite": "¿Te gusta? La cuenta gratis guarda dónde te quedaste y te avisa cuando sale un capítulo nuevo.",
+      "meio_criar": "Crear cuenta gratis",
+      "meio_fechar": "Cerrar aviso",
       "radio_ouvir": "Escuchar en Radio Nina",
       "radio_convite": "¿Quieres escuchar \"{musica}\" mientras lees? Yo te la pongo.",
       "radio_sim": "Tocar",

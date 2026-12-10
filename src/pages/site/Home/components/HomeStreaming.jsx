@@ -39,8 +39,10 @@ const CHIPS = [
 ]
 const DESTAQUES = [
   { key: 'webshard', arte: banner02, rota: '/webtoon', info: '/webtoon' },
-  { key: 'livro', arte: banner01, rota: '/historias/lutas-de-ilusao/capitulo-01', info: '/universos/lutas-de-ilusao' },
+  // Gangues na frente (10/12/2026): quem chega de fora (vaga no LinkedIn) vai
+  // primeiro pros jogos — 42 de 276 abriram o Gangues, o mais visitado depois da home.
   { key: 'gangues', arte: banner03, rota: '/games/ldi-gangues', info: '/games' },
+  { key: 'livro', arte: banner01, rota: '/historias/lutas-de-ilusao/capitulo-01', info: '/universos/lutas-de-ilusao' },
   { key: 'musicas', arte: banner04, rota: '/musicas', info: '/musicas' },
 ]
 const JOGOS = [

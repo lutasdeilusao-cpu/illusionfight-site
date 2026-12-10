@@ -201,3 +201,40 @@
   color: var(--if-cyan);
   text-decoration: none;
 }
+
+/* Convite no meio da leitura (visitante sem conta) — faixa curta embaixo, na coluna do texto. */
+.leitor-meio-convite {
+  position: fixed;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  width: min(560px, calc(100% - 24px));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 36px 10px 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--accent-amber);
+  z-index: 150;
+}
+.leitor-meio-convite p {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--text-secondary);
+}
+.leitor-meio-convite .if-btn {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  padding: 8px 10px;
+}
+.leitor-meio-convite__x {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  background: none;
+  border: 0;
+  color: var(--text-secondary);
+  font-size: 1.3rem;
+  cursor: pointer;
+}
