@@ -15,7 +15,7 @@ const artes = { lixo, aceitavel, gostei, parabens }
 /** Um toque, anônimo, no fim do capítulo. Trocar de ideia é só tocar em
  *  outra. "Parabéns, vou compartilhar" já abre o compartilhar. Admin vê os
  *  totais embaixo de cada uma — o público não (sem efeito manada). */
-export default function Reacoes({ titulo, capitulo, idioma, isAdmin, onCompartilhar, videoId }) {
+export default function Reacoes({ titulo, capitulo, idioma, isAdmin, onCompartilhar, onReagir, videoId }) {
   const { t } = useLanguage()
   const idTitulo = useId()
   const enviando = useRef(false)
@@ -56,6 +56,7 @@ export default function Reacoes({ titulo, capitulo, idioma, isAdmin, onCompartil
           reacao: id,
           trocou: Boolean(anterior),
         })
+        onReagir?.(id)
       }
       if (isAdmin) setTotais(await contarReacoes(titulo, capitulo))
     } finally {

@@ -16,7 +16,13 @@
     "description": "Assista a cenas do quadrinho Lutas de Ilusão.",
     "play": "Assistir",
     "more": "Carregar mais",
-    "preview": "Assistir aos vídeos"
+    "preview": "Assistir aos vídeos",
+    "canal": {
+      "titulo": "Valeu pela reação!",
+      "texto": "Se inscreve no canal do YouTube pra ver os próximos vídeos primeiro. Estamos quase em 1000 inscritos.",
+      "inscrever": "Inscrever no canal",
+      "agora_nao": "Agora não"
+    }
   },
   "nav": {
     "compartilhar": "Compartilhar esta página",
@@ -134,6 +140,16 @@
     "item1": "Receba os capítulos novos antes da versão pública",
     "item2": "Seja avisado por e-mail quando sair capítulo novo",
     "item3": "Continue de onde parou, em qualquer aparelho",
+    "criar": "Criar conta grátis",
+    "entrar": "Já tenho conta"
+  },
+  "convite_conta_home": {
+    "eyebrow": "CONTA GRÁTIS",
+    "titulo": "Crie sua conta grátis e leia antes de todo mundo",
+    "item1": "Capítulos novos 15 dias antes do público",
+    "item2": "Seu progresso salvo em todos os jogos",
+    "item3": "O Mundo das Sombras: histórias só pra quem tem conta",
+    "texto": "Grátis pra sempre, sem anúncio. Leva menos de um minuto.",
     "criar": "Criar conta grátis",
     "entrar": "Já tenho conta"
   },

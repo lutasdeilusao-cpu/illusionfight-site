@@ -10,6 +10,16 @@ import './Watch.css'
 
 const POR_LOTE = 3
 const CHAVE_SOM = 'ldi-watch-som'
+// Depois da reação, convida pro canal (10/12/2026: o canal está perto de 1000 inscritos).
+const CANAL_INSCREVER = 'https://www.youtube.com/@illusionfightIF?sub_confirmation=1'
+const CHAVE_CANAL = 'ldi-watch-canal'
+
+// 'inscreveu' fica pra sempre; 'agora_nao' vale só nesta visita.
+function canalJaRespondido() {
+  try {
+    return localStorage.getItem(CHAVE_CANAL) === 'inscreveu' || sessionStorage.getItem(CHAVE_CANAL) === 'agora_nao'
+  } catch { return false }
+}
 
 // O foco por toque na barra fixa pode puxar o scroll snap de volta ao início.
 const manterEncaixe = event => event.preventDefault()
@@ -28,6 +38,7 @@ export default function Watch() {
   const [foco, setFoco] = useState(null)
   const [escolha, setEscolha] = useState(null)
   const [abaVisivel, setAbaVisivel] = useState(() => !document.hidden)
+  const [convidarCanal, setConvidarCanal] = useState(null)
   const feed = useRef(null)
   const fim = useRef(null)
   const proporcoes = useRef(new Map())
@@ -106,6 +117,25 @@ export default function Watch() {
     }
   }
 
+  function reagiu(videoId, reacao) {
+    if (convidarCanal || canalJaRespondido()) return
+    console.log(`[Watch] convite do canal: ${videoId} (${reacao})`)
+    trackEvent('youtube_prompt_view', { placement: 'watch_reacao', video_id: videoId, reacao })
+    setConvidarCanal(videoId)
+  }
+
+  function inscrever(videoId) {
+    trackEvent('youtube_cta_click', { placement: 'watch_reacao', video_id: videoId })
+    try { localStorage.setItem(CHAVE_CANAL, 'inscreveu') } catch { /* sem storage */ }
+    setConvidarCanal(null)
+  }
+
+  function agoraNao(videoId) {
+    trackEvent('youtube_prompt_dismiss', { placement: 'watch_reacao', video_id: videoId })
+    try { sessionStorage.setItem(CHAVE_CANAL, 'agora_nao') } catch { /* sem storage */ }
+    setConvidarCanal(null)
+  }
+
   function mudarAutoplay() {
     setEscolha(null)
     setAuto(atual => !atual)
@@ -143,7 +173,17 @@ export default function Watch() {
                     <span className="watch-video__play" aria-hidden="true">▶</span>
                   </button>
                 </div>
-                <Reacoes titulo={chaveReacaoWatch(video.id)} capitulo="video" idioma={locale} videoId={video.id} />
+                <Reacoes titulo={chaveReacaoWatch(video.id)} capitulo="video" idioma={locale} videoId={video.id} onReagir={reacao => reagiu(video.id, reacao)} />
+                {convidarCanal === video.id && (
+                  <aside className="watch-canal" role="status">
+                    <p className="watch-canal__titulo">{t('watch.canal.titulo')}</p>
+                    <p className="watch-canal__texto">{t('watch.canal.texto')}</p>
+                    <div className="watch-canal__acoes">
+                      <a href={CANAL_INSCREVER} target="_blank" rel="noopener noreferrer" className="if-btn if-btn--amber" onClick={() => inscrever(video.id)}>{t('watch.canal.inscrever')}</a>
+                      <button type="button" className="if-btn if-btn--ghost" onClick={() => agoraNao(video.id)}>{t('watch.canal.agora_nao')}</button>
+                    </div>
+                  </aside>
+                )}
                 {/* Quem viu o vídeo vai pra história (10/12/2026: o Watch não levava a lugar nenhum). */}
                 <Link to="/historias/lutas-de-ilusao/capitulo-01" className="watch-video__cta" onClick={() => trackEvent('watch_cta_click', { video_id: video.id })}>{t('watch.cta_ler')}</Link>
               </li>

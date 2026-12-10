@@ -70,3 +70,19 @@
 }
 
 .convite-conta__acoes .if-btn { flex: 1 1 140px; justify-content: center; }
+
+/* Na home (10/12/2026): no celular encosta nas fileiras; no computador fica
+   centralizado logo abaixo do destaque, com os benefícios lado a lado. */
+.convite-conta--home_celular { padding: 18px 16px 4px; }
+
+.convite-conta--home_desktop {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 22px 8px;
+}
+
+@media (min-width: 900px) {
+  .convite-conta--home_desktop .convite-conta__card { padding: 24px 28px; }
+  .convite-conta--home_desktop .convite-conta__lista { flex-direction: row; flex-wrap: wrap; gap: 0.5rem 1.6rem; }
+  .convite-conta--home_desktop .convite-conta__acoes .if-btn { flex: 0 0 auto; min-width: 200px; }
+}
