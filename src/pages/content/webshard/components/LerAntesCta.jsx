@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../../../../context/LanguageContext'
+import { trackEvent } from '../../../../lib/analytics'
 import './LerAntesCta.css'
 
 /** "Quer ler antes?" — pra quem não é assinante. Sem conta: oferece conta
@@ -18,7 +19,7 @@ export default function LerAntesCta({ nivel }) {
       </p>
       <div className="ws-ler-antes__acoes">
         <Link to="/assinar" className="if-btn if-btn--amber">{t('webShard.cascata.assinar')}</Link>
-        {semConta && <Link to="/cadastro" className="if-btn if-btn--ghost">{t('webShard.cascata.criar_conta')}</Link>}
+        {semConta && <Link to="/cadastro" className="if-btn if-btn--ghost" onClick={() => trackEvent('signup_cta_click', { placement: 'webtoon_ler_antes' })}>{t('webShard.cascata.criar_conta')}</Link>}
       </div>
     </aside>
   )
