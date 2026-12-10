@@ -1,0 +1,2 @@
+var e=`ldi-convite-sessao`;function t(){try{return!!sessionStorage.getItem(e)}catch{return!0}}function n(t){try{sessionStorage.setItem(e,t||`1`)}catch{}}export{n,t};
+//# sourceMappingURL=conviteSessao-BP9FNWkk.js.map
