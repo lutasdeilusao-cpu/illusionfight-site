@@ -1,7 +1,8 @@
-import { useState, useRef, useEffect, useCallback } from 'react'
+import { useState, useRef, useEffect, useCallback, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../../../../context/LanguageContext'
-import { LAUNCH_DATE, LAUNCH_ANO } from '../../../../config/launch'
+import { useAuth } from '../../../../context/AuthContext'
+import { LAUNCH_DATE, LAUNCH_ANO, ADMIN_EMAILS } from '../../../../config/launch'
 import { trackEvent } from '../../../../lib/analytics'
 import banner01 from '../../../../assets/images/banners/banner-01.webp'
 import banner02 from '../../../../assets/images/banners/banner-02.webp'
@@ -28,10 +29,12 @@ const SLIDES = [
   { key: 'slide4', arte: banner04, w: 1024, h: 1536, foco: 'banda', link1: '/musicas', link2: null },
   { key: 'slide5', arte: banner05, w: 1024, h: 1536, foco: 'apoio', link1: '/assinar', link2: null },
 ]
-const TOTAL = SLIDES.length
-
 export default function HeroSlideshow() {
   const { t, locale } = useLanguage()
+  const { user, perfil } = useAuth()
+  const isAdmin = perfil?.is_admin === true || ADMIN_EMAILS.includes(user?.email || '')
+  const slides = useMemo(() => isAdmin ? SLIDES : SLIDES.filter(s => s.link1 !== '/webtoon'), [isAdmin])
+  const total = slides.length
   // `saindo` = o slide que acabou de sair: continua visível enquanto some,
   // congelado no zoom em que estava (sem pular de volta pro tamanho 1).
   const [{ ativo, saindo }, setEstado] = useState({ ativo: 0, saindo: -1 })
@@ -41,9 +44,9 @@ export default function HeroSlideshow() {
   const toqueRef = useRef(null)
 
   const mudar = useCallback((calc) => setEstado((e) => {
-    const novo = ((calc(e.ativo) % TOTAL) + TOTAL) % TOTAL
+    const novo = ((calc(e.ativo) % total) + total) % total
     return novo === e.ativo ? e : { ativo: novo, saindo: e.ativo }
-  }), [])
+  }), [total])
   const irPara = useCallback((i) => mudar(() => i), [mudar])
   const proximo = useCallback(() => mudar((a) => a + 1), [mudar])
   const anterior = useCallback(() => mudar((a) => a - 1), [mudar])
@@ -61,8 +64,8 @@ export default function HeroSlideshow() {
   // Pré-carrega a próxima arte pra troca nunca mostrar buraco.
   useEffect(() => {
     const img = new Image()
-    img.src = SLIDES[(ativo + 1) % TOTAL].arte
-  }, [ativo])
+    img.src = slides[(ativo + 1) % total].arte
+  }, [ativo, slides, total])
 
   // Segurar pausa (estilo stories); soltar depois de arrastar pro lado troca.
   function aoTocar(e) {
@@ -86,7 +89,8 @@ export default function HeroSlideshow() {
     setSegurando(false)
   }
 
-  const slide = SLIDES[ativo]
+  const idx = ativo % total
+  const slide = slides[idx]
   const pausado = segurando || foraDaTela
   const faltam = LAUNCH_DATE ? Math.max(0, Math.ceil((new Date(`${LAUNCH_DATE}T00:00:00-03:00`) - Date.now()) / DIA)) : 0
   const clique = (posicao, destino) => () =>
@@ -102,10 +106,10 @@ export default function HeroSlideshow() {
         onPointerCancel={aoCancelar}
         onPointerLeave={aoCancelar}
       >
-        {SLIDES.map((s, i) => (
+        {slides.map((s, i) => (
           <img
             key={s.key}
-            className={`hero-show__arte is-${s.foco}${i === ativo ? ' is-ativa' : ''}${i === saindo ? ' is-saindo' : ''}`}
+            className={`hero-show__arte is-${s.foco}${i === idx ? ' is-ativa' : ''}${i === saindo ? ' is-saindo' : ''}`}
             src={s.arte}
             alt=""
             width={s.w}
@@ -120,17 +124,17 @@ export default function HeroSlideshow() {
 
         <div className="hero-show__topo">
           <div className="hero-show__barras">
-            {SLIDES.map((s, i) => (
+            {slides.map((s, i) => (
               <button
                 key={s.key}
                 type="button"
-                className={`hero-show__barra${i < ativo ? ' is-vista' : ''}${i === ativo ? ' is-ativa' : ''}`}
+                className={`hero-show__barra${i < idx ? ' is-vista' : ''}${i === idx ? ' is-ativa' : ''}`}
                 onClick={() => irPara(i)}
                 aria-label={`${t('hero.aria.slide')} ${i + 1}`}
-                aria-current={i === ativo ? 'true' : undefined}
+                aria-current={i === idx ? 'true' : undefined}
               >
-                {i === ativo
-                  ? <span key={`fill-${ativo}`} className="hero-show__barra-fill" onAnimationEnd={proximo} />
+                {i === idx
+                  ? <span key={`fill-${idx}`} className="hero-show__barra-fill" onAnimationEnd={proximo} />
                   : <span className="hero-show__barra-fill" />}
               </button>
             ))}
