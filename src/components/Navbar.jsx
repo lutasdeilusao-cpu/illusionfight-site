@@ -54,7 +54,8 @@ export default function Navbar({ hidden, onSearchOpen }) {
   const [temDestaques, setTemDestaques] = useState(() => {
     try { return sessionStorage.getItem('ldi-tem-destaques') === '1' } catch { return false }
   })
-  const veCreators = temDestaques || creatorAtivo(perfil) || perfil?.is_admin === true || ADMIN_EMAILS.includes(user?.email || '')
+  const isAdmin = perfil?.is_admin === true || ADMIN_EMAILS.includes(user?.email || '')
+  const veCreators = temDestaques || creatorAtivo(perfil) || isAdmin
 
   useEffect(() => {
     supabase.rpc('creator_destaques').then(({ data }) => {
@@ -76,9 +77,12 @@ export default function Navbar({ hidden, onSearchOpen }) {
   }, [menuOpen])
 
   const navLinks = [
-    ['assinar', '/assinar/'], ['calendario', '/calendario/'], ['webtoon', '/webtoon/'], ['watch', '/watch/'],
+    ['assinar', '/assinar/'], ['calendario', '/calendario/'],
+    ...(isAdmin ? [['webtoon', '/webtoon/']] : []),
+    ['watch', '/watch/'],
     ['historias', '/historias/'], ['games', '/games/'], ['musicas', '/musicas/'],
-    ['mundo', '/universos/'], ['autor', '/autor/'], ['agradecimentos', '/webtoon/agradecimentos/01'],
+    ['mundo', '/universos/'], ['autor', '/autor/'],
+    ...(isAdmin ? [['agradecimentos', '/webtoon/agradecimentos/01']] : []),
     ...(veCreators ? [['creators', '/creators/destaques/']] : []),
   ]
   const isActive = path => path !== '/' && pathname.startsWith(path.slice(0, -1))

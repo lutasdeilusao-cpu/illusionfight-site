@@ -81,14 +81,16 @@ function Cartaz({ to, img, titulo, sub, selo, travado, onClick, quadrado }) {
   return <Link to={to} className={classe}>{conteudo}</Link>
 }
 
-function Destaque({ t }) {
+function Destaque({ t, isAdmin }) {
+  const itens = useMemo(() => isAdmin ? DESTAQUES : DESTAQUES.filter(d => d.key !== 'webshard'), [isAdmin])
   const [ativo, setAtivo] = useState(0)
   const toque = useRef(null)
   useEffect(() => {
-    const id = setTimeout(() => setAtivo(a => (a + 1) % DESTAQUES.length), TEMPO)
+    const id = setTimeout(() => setAtivo(a => (a + 1) % itens.length), TEMPO)
     return () => clearTimeout(id)
-  }, [ativo])
-  const d = DESTAQUES[ativo]
+  }, [ativo, itens.length])
+  const idx = ativo % itens.length
+  const d = itens[idx]
   const k = `home.stream.hero.${d.key}`
 
   const inicio = e => { toque.current = e.touches[0].clientX }
@@ -97,13 +99,13 @@ function Destaque({ t }) {
     const dx = e.changedTouches[0].clientX - toque.current
     toque.current = null
     if (Math.abs(dx) < 45) return
-    setAtivo(a => (a + (dx < 0 ? 1 : -1) + DESTAQUES.length) % DESTAQUES.length)
+    setAtivo(a => (a + (dx < 0 ? 1 : -1) + itens.length) % itens.length)
   }
 
   return (
     <section className="hs-hero" onTouchStart={inicio} onTouchEnd={fim} aria-roledescription="carousel">
-      {DESTAQUES.map((x, i) => (
-        <img key={x.key} className={`hs-hero__arte${i === ativo ? ' is-ativa' : ''}`} src={x.arte} alt=""
+      {itens.map((x, i) => (
+        <img key={x.key} className={`hs-hero__arte${i === idx ? ' is-ativa' : ''}`} src={x.arte} alt=""
           loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : undefined} decoding="async" />
       ))}
       <div className="hs-hero__sombra" aria-hidden="true" />
@@ -122,9 +124,9 @@ function Destaque({ t }) {
         <div className="hs-hero__redes"><SocialBar size="medium" /></div>
       </div>
       <nav className="hs-hero__pontos">
-        {DESTAQUES.map((x, i) => (
-          <button key={x.key} type="button" className={i === ativo ? 'is-ativo' : ''} aria-label={t(`home.stream.hero.${x.key}.titulo`)} onClick={() => setAtivo(i)}>
-            {i === ativo && <span className="hs-hero__barra" />}
+        {itens.map((x, i) => (
+          <button key={x.key} type="button" className={i === idx ? 'is-ativo' : ''} aria-label={t(`home.stream.hero.${x.key}.titulo`)} onClick={() => setAtivo(i)}>
+            {i === idx && <span className="hs-hero__barra" />}
           </button>
         ))}
       </nav>
@@ -156,15 +158,15 @@ export default function HomeStreaming() {
   return (
     <div className="hs">
       <nav className="hs-chips" aria-label={t('home.meta_title')}>
-        {CHIPS.map(c => <Link key={c.key} to={c.rota} onClick={() => trackEvent('home_stream_chip', { chip: c.key })}>{t(c.rotulo || `home.stream.chips.${c.key}`)}</Link>)}
+        {(isAdmin ? CHIPS : CHIPS.filter(c => c.key !== 'quadrinhos')).map(c => <Link key={c.key} to={c.rota} onClick={() => trackEvent('home_stream_chip', { chip: c.key })}>{t(c.rotulo || `home.stream.chips.${c.key}`)}</Link>)}
       </nav>
 
-      <Destaque t={t} />
+      <Destaque t={t} isAdmin={isAdmin} />
       <WatchTeaser />
 
       <div className="hs-pravoce"><PraVoce /></div>
 
-      {eps.length > 0 && (
+      {isAdmin && eps.length > 0 && (
         <Fileira titulo={t('home.stream.row_webshard')} rota="/webtoon" verTudo={t('home.stream.ver_tudo')}>
           {eps.map(({ ep, livre }) => (
             <Cartaz key={ep.id} to={`/webtoon/${ep.id}`} img={miniaturaCapitulo(tituloLegado(), ep, locale)} travado={!livre}
