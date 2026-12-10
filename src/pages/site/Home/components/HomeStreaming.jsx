@@ -22,6 +22,7 @@ import arteLendas from '../../../../assets/images/games/lendas.webp'
 import arteTrunfo from '../../../../assets/images/games/supertrunfo.webp'
 import capaContos from '../../../../assets/images/contos/capa-illusion-tales.webp'
 import SocialBar from '../../../../components/SocialBar'
+import ConviteConta from '../../../../components/ConviteConta/ConviteConta'
 import WatchTeaser from '../../../content/watch/WatchTeaser'
 import './HomeStreaming.css'
 
@@ -139,7 +140,7 @@ function Destaque({ t, isAdmin }) {
 
 export default function HomeStreaming() {
   const { t, locale } = useLanguage()
-  const { user, perfil } = useAuth()
+  const { user, perfil, carregando } = useAuth()
   const { tocarKey, travaDe } = useRadio()
   const isAdmin = perfil?.is_admin === true || ADMIN_EMAILS.includes(user?.email || '')
   const auth = { user, perfil }
@@ -166,6 +167,8 @@ export default function HomeStreaming() {
 
       <Destaque t={t} isAdmin={isAdmin} />
       <WatchTeaser />
+      {/* Convite de conta grátis pra quem não tem conta (10/12/2026: só 9% das visitas viam algum convite). */}
+      {!carregando && !user && <ConviteConta placement="home_celular" chave="convite_conta_home" />}
 
       <div className="hs-pravoce"><PraVoce /></div>
 

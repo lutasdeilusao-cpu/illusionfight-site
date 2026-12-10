@@ -2,6 +2,8 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../../../context/LanguageContext'
+import { useAuth } from '../../../context/AuthContext'
+import ConviteConta from '../../../components/ConviteConta/ConviteConta'
 import { useScrollReveal } from '../../../hooks/useScrollReveal'
 import HeroSlideshow from './components/HeroSlideshow'
 import { PraVoce } from '../../../components/Recomendacoes/Recomendacoes'
@@ -34,6 +36,10 @@ export default function Home() {
   const { t, locale } = useLanguage()
   const ogLocale = locale === 'en' ? 'en_US' : locale === 'es' ? 'es_ES' : 'pt_BR'
   const desktop = useDesktop()
+  const { user, carregando } = useAuth()
+  // Visitante sem conta vê o convite de conta grátis logo abaixo do destaque (10/12/2026:
+  // metade das visitas caía na home de computador, que não falava de conta em lugar nenhum).
+  const semConta = !carregando && !user
 
   const meta = (
     <Helmet>
@@ -62,6 +68,7 @@ export default function Home() {
     <div className="home-page">
       {meta}
       <HeroSlideshow />
+      {semConta && <ConviteConta placement="home_desktop" chave="convite_conta_home" />}
       <WatchTeaser />
       {/* Quem volta: continuar de onde parou, porque você leu X, novidades. */}
       <PraVoce />

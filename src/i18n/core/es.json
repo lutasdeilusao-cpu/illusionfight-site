@@ -16,7 +16,13 @@
     "description": "Mira escenas del cómic Luchas de Ilusión.",
     "play": "Reproducir",
     "more": "Cargar más",
-    "preview": "Ver los videos"
+    "preview": "Ver los videos",
+    "canal": {
+      "titulo": "¡Gracias por reaccionar!",
+      "texto": "Suscríbete al canal de YouTube para ver los próximos videos primero. Ya casi llegamos a 1000 suscriptores.",
+      "inscrever": "Suscribirme al canal",
+      "agora_nao": "Ahora no"
+    }
   },
   "nav": {
     "compartilhar": "Compartir esta página",
@@ -134,6 +140,16 @@
     "item1": "Recibe los capítulos nuevos antes de la versión pública",
     "item2": "Recibe un correo cuando salga un capítulo nuevo",
     "item3": "Sigue donde lo dejaste, en cualquier dispositivo",
+    "criar": "Crear cuenta gratis",
+    "entrar": "Ya tengo cuenta"
+  },
+  "convite_conta_home": {
+    "eyebrow": "CUENTA GRATIS",
+    "titulo": "Crea tu cuenta gratis y lee antes que nadie",
+    "item1": "Capítulos nuevos 15 días antes que el público",
+    "item2": "Tu progreso guardado en todos los juegos",
+    "item3": "El Mundo de las Sombras: historias solo para quien tiene cuenta",
+    "texto": "Gratis para siempre, sin anuncios. Toma menos de un minuto.",
     "criar": "Crear cuenta gratis",
     "entrar": "Ya tengo cuenta"
   },

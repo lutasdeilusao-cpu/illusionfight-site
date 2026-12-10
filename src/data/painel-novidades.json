@@ -1,5 +1,431 @@
 [
  {
+  "data": "2026-12-10",
+  "area": "Agentes",
+  "texto": "vigia roda em script + IA local, nunca no Opus",
+  "versao": "10.487.170"
+ },
+ {
+  "data": "2026-12-10",
+  "area": "Agentes",
+  "texto": "Neon/Codex decupam contexto grande e devolvem resumo curto",
+  "versao": "10.487.169"
+ },
+ {
+  "data": "2026-12-10",
+  "area": "Agentes",
+  "texto": "Opus no comando, IA local no pesado, Sonnet/Haiku só em último recurso",
+  "versao": "10.487.168"
+ },
+ {
+  "data": "2026-12-10",
+  "area": "Lendas 3.67.1",
+  "texto": "seta do panorama não rouba clique de pista/porta; lupa independente de fps; atalho de cena no dev",
+  "versao": "10.487.167"
+ },
+ {
+  "data": "2026-12-10",
+  "area": "WEB SHARD reaberto pro público",
+  "texto": "cap 01 em destaque na home, datas provisórias viram 'em breve'",
+  "versao": null
+ },
+ {
+  "data": "2026-12-10",
+  "area": "Cadastro",
+  "texto": "benefícios reais da conta grátis (capítulos 15 dias antes, Mundo das Sombras, save em todos os jogos, coleção de cartas)",
+  "versao": "10.487.164"
+ },
+ {
+  "data": "2026-12-10",
+  "area": "Doc deploy",
+  "texto": "travas separadas da atualização forçada",
+  "versao": "10.487.162"
+ },
+ {
+  "data": "2026-12-10",
+  "area": "Lendas 3.67.0",
+  "texto": "jogável só com teclado e só com controle; robô walkthrough com entradas e telas",
+  "versao": "10.487.163"
+ },
+ {
+  "data": "2026-12-10",
+  "area": null,
+  "texto": "Corrige laço de recarga (HTML estático x site piscando): vinheta e versaoNova dividiam a mesma trava",
+  "versao": "10.487.162"
+ },
+ {
+  "data": "2026-12-10",
+  "area": null,
+  "texto": "Cadastro com contexto (gangue vai junto / guarda onde parou), nome opcional, mede 1º toque; convite do Gangues aos 90s",
+  "versao": "10.487.161"
+ },
+ {
+  "data": "2026-12-10",
+  "area": "Doc Gangues",
+  "texto": "save do convidado (exceção aprovada)",
+  "versao": "10.487.160"
+ },
+ {
+  "data": "2026-12-10",
+  "area": "Entrada do site",
+  "texto": "Gangues primeiro no celular, aviso de cookies compacto, 2 shorts novos no Watch + botão pra história, convite no meio do capítulo",
+  "versao": "10.487.160"
+ },
+ {
+  "data": "2026-12-10",
+  "area": "Funil de conta",
+  "texto": "gangue do convidado vira save ao criar conta, convite aos 3 min, volta pro conteúdo após cadastro, medição dos convites",
+  "versao": "10.487.159"
+ },
+ {
+  "data": "2026-12-10",
+  "area": "Lendas 3.66.0",
+  "texto": "dica em todos os minijogos das Veias; Fuga espera por toque",
+  "versao": "10.487.157"
+ },
+ {
+  "data": "2026-12-10",
+  "area": "Lendas 3.65.3",
+  "texto": "Descosturar cola ao tocar em outro elemento (Ferro-Velho travado) + botão de dica",
+  "versao": "10.487.153"
+ },
+ {
+  "data": "2026-12-10",
+  "area": "Lendas 3.65.2",
+  "texto": "título Vitória dentro da moldura; robô walkthrough passa o Faro inteiro",
+  "versao": "10.487.151"
+ },
+ {
+  "data": "2026-12-09",
+  "area": null,
+  "texto": "Restringe Webtoon e Agradecimentos no portal apenas para admin",
+  "versao": "10.487.150"
+ },
+ {
+  "data": "2026-12-09",
+  "area": "Super Trunfo",
+  "texto": "estrutura de jogo (título, menu principal, 3 slots de save versionados, Coleção/Loja/Como jogar/Opções/Créditos, flag web|switch, layout horizontal), foco só do jogo, faixa preta do COMEÇAR",
+  "versao": "10.487.149"
+ },
+ {
+  "data": "2026-12-09",
+  "area": "Super Trunfo",
+  "texto": "partida inteira jogável (embaralhar/descartar/IA virada, PC 3 colunas, explicação dos 12 desafios, placar final com fichas, LB/RB e X/Y, i18n PT/EN/ES); carta e slot cabem de 360x640 a 1366",
+  "versao": "10.487.148"
+ },
+ {
+  "data": "2026-12-09",
+  "area": "Super Trunfo",
+  "texto": "30/30 retratos (Kim Ensaio/Show, Jack Ensaio/Show, Nina Escola/Ensaio/Show, Lenna, Primordial), fichas da banda no doc; regra Neon primeiro no AGENTS/IAS",
+  "versao": "10.487.147"
+ },
+ {
+  "data": "2026-12-09",
+  "area": "LDI Controller",
+  "texto": "botão e painel do celular traduzidos (PT/EN/ES) no Lendas e no Gangues (feedback de tester: 'Celular como controle' em EN)",
+  "versao": "10.487.146"
+ },
+ {
+  "data": "2026-12-09",
+  "area": "Super Trunfo",
+  "texto": "zoom da carta na escolha (X, tocar fora, setas/swipe/gamepad), +7 retratos",
+  "versao": null
+ },
+ {
+  "data": "2026-12-09",
+  "area": "Super Trunfo",
+  "texto": "+9 retratos (Kim/Jack Escola, Kim/Jack/Nina Casual, Helena, Osvaldo, NeoGuide, Nexus)",
+  "versao": null
+ },
+ {
+  "data": "2026-12-09",
+  "area": "Super Trunfo",
+  "texto": "teclado e gamepad em todas as fases, leque acima do botão no celular e maior no PC",
+  "versao": null
+ },
+ {
+  "data": "2026-12-09",
+  "area": "Super Trunfo",
+  "texto": "mão em leque com distribuição do monte, VFX de vitória no slot",
+  "versao": null
+ },
+ {
+  "data": "2026-12-09",
+  "area": "Super Trunfo",
+  "texto": "botões art-déco (normal/foco/pressionado), fichas de pedra-papel-tesoura",
+  "versao": null
+ },
+ {
+  "data": "2026-12-09",
+  "area": "Super Trunfo",
+  "texto": "mesa art-déco de fundo, placa do desafio, perdedor escurece",
+  "versao": null
+ },
+ {
+  "data": "2026-12-09",
+  "area": "Super Trunfo",
+  "texto": "retratos Jack Show, Nina Show, Pajé Yawanari e Voidhunter_X",
+  "versao": null
+ },
+ {
+  "data": "2026-12-09",
+  "area": "Super Trunfo",
+  "texto": "gabinete art-déco no slot, rolos na janela, roleta centralizada",
+  "versao": null
+ },
+ {
+  "data": "2026-12-09",
+  "area": "Super Trunfo",
+  "texto": "fundos de elemento em arte nas cartas",
+  "versao": "10.487.137"
+ },
+ {
+  "data": "2026-12-09",
+  "area": "Tama 4.6.1",
+  "texto": "12 cenários de cômodo e 10 folhas -anim2 limpas do Unity",
+  "versao": "10.487.136"
+ },
+ {
+  "data": "2026-12-09",
+  "area": "LDI Lendas 3.65.0",
+  "texto": "revisão de fechamento dos jogos das Veias (pistas sem brilho, portas nos vãos, objetos pousados, esconderijos, telas que estouravam, sprites limpos, pegada e soco novos)",
+  "versao": null
+ },
+ {
+  "data": "2026-12-09",
+  "area": "Super Trunfo",
+  "texto": "carta em arte (5 moldes, gemas, verso, retrato Kim Show) + dígitos da slot em arte",
+  "versao": "10.487.134"
+ },
+ {
+  "data": "2026-12-09",
+  "area": "Super Trunfo",
+  "texto": "slot machine com rolos de 3 dígitos em cascata",
+  "versao": "10.487.133"
+ },
+ {
+  "data": "2026-12-09",
+  "area": "Tama 4.6.0",
+  "texto": "áudio completo, casa/cômodos, passeios, opções/créditos, -anim2 e HUD",
+  "versao": "10.487.132"
+ },
+ {
+  "data": "2026-12-09",
+  "area": "LDI Lendas 3.64.3",
+  "texto": "acerto pela tela (nota centrada no alvo, janela pelo contato da bolinha), pista só acende quando vale, acorde junto não é afobado",
+  "versao": null
+ },
+ {
+  "data": "2026-12-08",
+  "area": "LDI Lendas 3.64.2",
+  "texto": "sem nota escondida atrás da rajada; poder só com notas do poder",
+  "versao": null
+ },
+ {
+  "data": "2026-12-08",
+  "area": "Super Trunfo",
+  "texto": "doc de produção acordado (Opus + Neon + Codex)",
+  "versao": null
+ },
+ {
+  "data": "2026-12-08",
+  "area": "LDI Lendas 3.64.1",
+  "texto": "vozes no menu admin do duelo (todos os rivais), /luta leva o admin pra lá",
+  "versao": "10.487.129"
+ },
+ {
+  "data": "2026-12-08",
+  "area": "LDI Lendas 3.64.0",
+  "texto": "testador de batalhas (34 rivais, luta completa + painel de vozes e locutor)",
+  "versao": "10.487.128"
+ },
+ {
+  "data": "2026-12-08",
+  "area": "LDI Lendas 3.63.1",
+  "texto": "locutor só em inglês, eco no K.O., notas da chuva de poder com menos dano",
+  "versao": "10.487.127"
+ },
+ {
+  "data": "2026-12-08",
+  "area": "Super Trunfo com faixas",
+  "texto": "12 desafios sorteados + cartas rebalanceadas",
+  "versao": "10.487.126"
+ },
+ {
+  "data": "2026-12-08",
+  "area": "LDI Lendas 3.63.0",
+  "texto": "voz própria por lutador (297 grunhidos ElevenLabs: golpe, dor, provocação, K.O.)",
+  "versao": "10.487.125"
+ },
+ {
+  "data": "2026-12-08",
+  "area": "Super Trunfo com faixas",
+  "texto": "cartas balanceadas (46-54% por carta) + dígitos desempata pelo maior",
+  "versao": "10.487.124"
+ },
+ {
+  "data": "2026-12-08",
+  "area": "LDI Lendas 3.62.0",
+  "texto": "locutor oficial (Ryan, ElevenLabs) em EN/PT/ES no VS, rounds, Fight, K.O. e veredito",
+  "versao": "10.487.123"
+ },
+ {
+  "data": "2026-12-08",
+  "area": "LDI Lendas 3.61.0",
+  "texto": "som na abertura, no VS e na queda do K.O.; sai a splash velha de VS",
+  "versao": "10.487.122"
+ },
+ {
+  "data": "2026-12-08",
+  "area": "Super Trunfo com faixas",
+  "texto": "1 atributo contra 1, 3 desafios, empate no pedra-papel-tesoura",
+  "versao": "10.487.121"
+ },
+ {
+  "data": "2026-12-08",
+  "area": null,
+  "texto": "Confronto em tela cheia com botão de ação fixo embaixo",
+  "versao": "10.487.120"
+ },
+ {
+  "data": "2026-12-08",
+  "area": "LDI Lendas 3.60.1",
+  "texto": "apresentação antes do VS (só o palco, centralizado), bot do KO/entrada na cor certa",
+  "versao": "10.487.119"
+ },
+ {
+  "data": "2026-12-08",
+  "area": "LDI Lendas 3.60.0",
+  "texto": "entrada KOF em dupla (protagonista faz o gesto, rival responde), também no tutorial",
+  "versao": "10.487.118"
+ },
+ {
+  "data": "2026-12-08",
+  "area": "Confronto",
+  "texto": "cartas com faixa + roleta, rota só admin",
+  "versao": "10.487.117"
+ },
+ {
+  "data": "2026-12-08",
+  "area": "LDI Lendas 3.59.3",
+  "texto": "KO e entrada do Saco de Pancada + KO das fases 2/3 do NULL_ENTITY",
+  "versao": "10.487.116"
+ },
+ {
+  "data": "2026-12-08",
+  "area": "LDI Lendas 3.59.2",
+  "texto": "KO do Sentinela e entradas de StormByte e Zelador com fundo transparente",
+  "versao": "10.487.115"
+ },
+ {
+  "data": "2026-12-08",
+  "area": "LDI Lendas 3.59.1",
+  "texto": "entradas KOF de 29 lutadores + tira KO opaco do Sentinela",
+  "versao": "10.487.114"
+ },
+ {
+  "data": "2026-12-08",
+  "area": "LDI Lendas 3.59.0",
+  "texto": "apresentação de entrada estilo KOF (Bot de Treino primeiro)",
+  "versao": "10.487.113"
+ },
+ {
+  "data": "2026-12-08",
+  "area": "LDI Lendas 3.58.2",
+  "texto": "últimas 12 quedas KO (todo o elenco caindo pra direita)",
+  "versao": "10.487.112"
+ },
+ {
+  "data": "2026-12-08",
+  "area": "LDI Lendas 3.58.1",
+  "texto": "queda do Bot de Treino pra direita + 15 quedas novas (ko6)",
+  "versao": "10.487.111"
+ },
+ {
+  "data": "2026-12-08",
+  "area": "LDI Lendas 3.58.0",
+  "texto": "K.O. estilo KOF no palco (6 quadros, câmera lenta, fica caído) e poder com chuva de notas bônus sem castigo + aura Dragon Ball",
+  "versao": "10.487.110"
+ },
+ {
+  "data": "2026-12-08",
+  "area": "LDI Lendas 3.57.7",
+  "texto": "quadro da investigação com o dobro de chances e refazer sem vasculhar de novo",
+  "versao": "10.487.109"
+ },
+ {
+  "data": "2026-12-08",
+  "area": "ESTADO",
+  "texto": "v10.487.108 no ar",
+  "versao": null
+ },
+ {
+  "data": "2026-12-08",
+  "area": "i18n",
+  "texto": "cobre a tela até a tradução da área chegar (chaves cruas no Lendas)",
+  "versao": "10.487.108"
+ },
+ {
+  "data": "2026-12-08",
+  "area": "Tama",
+  "texto": "corrige falas corrompidas (TRANSMISSÃO, CORRUPÇÃO, MATÉRIA ORGÂNICA, RELÂMPAGOS, NÉCTAR) em PT/ES",
+  "versao": "10.487.107"
+ },
+ {
+  "data": "2026-12-08",
+  "area": "Boot",
+  "texto": "vigia não deixa o PWA preso no texto de SEO (recarrega sem cache e mostra Tentar de novo)",
+  "versao": "10.487.106"
+ },
+ {
+  "data": "2026-12-08",
+  "area": "app_events",
+  "texto": "retenção 12 meses (pg_cron) e limite anti-spam por install_id",
+  "versao": null
+ },
+ {
+  "data": "2026-12-08",
+  "area": "Privacidade do LDI Tama",
+  "texto": "retenção das estatísticas em 12 meses",
+  "versao": "10.487.105"
+ },
+ {
+  "data": "2026-12-08",
+  "area": null,
+  "texto": "Política de Privacidade do LDI Tama: estatísticas de uso anônimas (app_events), retenção 24 meses",
+  "versao": "10.487.104"
+ },
+ {
+  "data": "2026-12-08",
+  "area": "Tama 4.5.0+4.5.1",
+  "texto": "cooldown social, tutorial, perdão de streak e analytics próprio (Supabase app_events) no app",
+  "versao": null
+ },
+ {
+  "data": "2026-12-08",
+  "area": "app_events",
+  "texto": "estatísticas de uso do app Tama (tabela com RLS + wrapper nativo)",
+  "versao": null
+ },
+ {
+  "data": "2026-12-08",
+  "area": null,
+  "texto": "Política de Privacidade pública do LDI Tama em /tama/privacidade (PT/EN/ES)",
+  "versao": "10.487.102"
+ },
+ {
+  "data": "2026-12-07",
+  "area": "ESTADO",
+  "texto": "Tama APK com bot de QA e pendências",
+  "versao": null
+ },
+ {
+  "data": "2026-12-07",
+  "area": null,
+  "texto": "sitemap e painel de novidades regenerados pelo build do deploy",
+  "versao": "10.487.100"
+ },
+ {
   "data": "2026-12-07",
   "area": "docs/agentes",
   "texto": "alinhamento do APK do Tama com o Gemini Neon (estado, pendências da Play Console, mobile/ fora do git de propósito)",
@@ -472,431 +898,5 @@
   "area": "Lendas 3.56.1",
   "texto": "duelo — apertar antes da nota chegar não conta erro",
   "versao": "10.487.49"
- },
- {
-  "data": "2026-12-04",
-  "area": "Lendas 3.56.0",
-  "texto": "teclas do duelo lado a lado (pista de 92px, centradas); dificuldade sobe dentro de cada Veia (campo nivel: 1ª luta 2, depois 4 e 6)",
-  "versao": "10.487.48"
- },
- {
-  "data": "2026-12-04",
-  "area": "Lendas 3.55.0",
-  "texto": "deslizes — todo desafio tem consequência, aviso a cada derrota (tentar de novo / seguir assim), 3 deslizes fecham o final bom; só 3 obrigatórios",
-  "versao": "10.487.47"
- },
- {
-  "data": "2026-12-04",
-  "area": "Lendas 3.54.0",
-  "texto": "desafio sem ramo de derrota é obrigatório; perder o Rastro do Faro tem consequência (1.faro.2b, pista e prova a menos)",
-  "versao": "10.487.46"
- },
- {
-  "data": "2026-12-04",
-  "area": "Lendas 3.53.5",
-  "texto": "Rastro — cruzamentos e entradas em cima do desenho (rua, porta, grade, bueiro, porta dos fundos)",
-  "versao": "10.487.45"
- },
- {
-  "data": "2026-12-04",
-  "area": "Lendas 3.53.4",
-  "texto": "Rastro — porta de serviço clicável em cima da porta desenhada",
-  "versao": "10.487.44"
- },
- {
-  "data": "2026-12-04",
-  "area": "Lendas 3.53.3",
-  "texto": "Rastro — acertar zera as tentativas, itens fora das pegadas e somem depois de anotados",
-  "versao": "10.487.43"
- },
- {
-  "data": "2026-12-04",
-  "area": null,
-  "texto": "Restaura foco do teclado ao trocar de cena do Jack",
-  "versao": "10.487.41"
- },
- {
-  "data": "2026-12-04",
-  "area": null,
-  "texto": "Redesenha abertura, progressão inicial e ruas do Jack",
-  "versao": "10.487.40"
- },
- {
-  "data": "2026-12-04",
-  "area": null,
-  "texto": "Integra arte noir 8-bit ao Jack Dream Beer",
-  "versao": "10.487.39"
- },
- {
-  "data": "2026-12-04",
-  "area": null,
-  "texto": "Implementa a campanha nova do Jack Dream Beer",
-  "versao": "10.487.38"
- },
- {
-  "data": "2026-12-04",
-  "area": "Deploy",
-  "texto": "limpa assets de builds antigos do gh-pages (não sobe lixo; site estava com 1,19 GB)",
-  "versao": null
- },
- {
-  "data": "2026-12-04",
-  "area": "Lendas",
-  "texto": "luta volta a abrir em tela cheia e ícone da luta sem resto de sprite",
-  "versao": "10.487.37"
- },
- {
-  "data": "2026-12-04",
-  "area": null,
-  "texto": "Acomoda controles do Jack no celular",
-  "versao": "10.487.36"
- },
- {
-  "data": "2026-12-04",
-  "area": null,
-  "texto": "Acelera testes do Jack Dream Beer e destrava a campanha",
-  "versao": "10.487.35"
- },
- {
-  "data": "2026-12-04",
-  "area": "Lendas",
-  "texto": "cada parada da leitura automática fica o tempo inteiro do quadro",
-  "versao": "10.487.34"
- },
- {
-  "data": "2026-12-04",
-  "area": null,
-  "texto": "Limpa os restos das batalhas antigas do Lendas",
-  "versao": null
- },
- {
-  "data": "2026-12-04",
-  "area": "QA Gangues",
-  "texto": "Laje vencida (jogo zerado) — bot aprende a Laje + relatório",
-  "versao": null
- },
- {
-  "data": "2026-12-04",
-  "area": "Lendas 3.53.0",
-  "texto": "duelo de ritmo na campanha + correções da QA",
-  "versao": "10.487.33"
- },
- {
-  "data": "2026-12-04",
-  "area": "Lendas",
-  "texto": "correções da QA de caos, batalha facilitada e sem vitória automática no site",
-  "versao": null
- },
- {
-  "data": "2026-12-04",
-  "area": null,
-  "texto": "Encerra o duelo quando acabam as notas",
-  "versao": "10.487.32"
- },
- {
-  "data": "2026-12-04",
-  "area": null,
-  "texto": "Integra o Duelo de Ritmo à campanha do Lendas",
-  "versao": "10.487.31"
- },
- {
-  "data": "2026-12-04",
-  "area": "Gangues",
-  "texto": "Rinha do Alto aberta desde a chegada + bot QA joga o Alto (Cinco, porrinha, bilhar)",
-  "versao": "10.487.32"
- },
- {
-  "data": "2026-12-04",
-  "area": "Gangues",
-  "texto": "os Cinco do Alto voltam a abrir (colisão de todo pino-personagem)",
-  "versao": "10.487.31"
- },
- {
-  "data": "2026-12-03",
-  "area": "Gangues",
-  "texto": "Rinha do Morro aberta desde a chegada + bot QA joga o Morro (avais)",
-  "versao": "10.487.30"
- },
- {
-  "data": "2026-12-03",
-  "area": "Gangues QA",
-  "texto": "Vila vencida dentro da meta + bot aprende prêmio de reputação e cura parcial",
-  "versao": null
- },
- {
-  "data": "2026-12-03",
-  "area": "Gangues",
-  "texto": "Rinha da Laje aberta desde a chegada na Vila + bot QA pronto pro mundo 4",
-  "versao": "10.487.28"
- },
- {
-  "data": "2026-12-03",
-  "area": "Lendas 3.52.0",
-  "texto": "Caô e Estática completas, scroll com âncora e QA de caos",
-  "versao": null
- },
- {
-  "data": "2026-12-03",
-  "area": null,
-  "texto": "Finaliza as barras de vida do duelo LDI-54",
-  "versao": "10.487.26"
- },
- {
-  "data": "2026-12-03",
-  "area": null,
-  "texto": "Aplica arte final e controles ao duelo rítmico LDI-54",
-  "versao": "10.487.25"
- },
- {
-  "data": "2026-12-03",
-  "area": null,
-  "texto": "Anima conjuração e adiciona cartelas de impacto",
-  "versao": "10.487.24"
- },
- {
-  "data": "2026-12-03",
-  "area": null,
-  "texto": "Adiciona halo azul e Hyper Combo ao duelo",
-  "versao": "10.487.23"
- },
- {
-  "data": "2026-12-03",
-  "area": null,
-  "texto": "Valida a borda das notas e reforça o impacto",
-  "versao": "10.487.22"
- },
- {
-  "data": "2026-12-03",
-  "area": "Lendas 3.49.0",
-  "texto": "Lona completa do Ato I ao fim",
-  "versao": null
- },
- {
-  "data": "2026-12-03",
-  "area": null,
-  "texto": "Realça os poderes e reabre a pista na ativação",
-  "versao": "10.487.20"
- },
- {
-  "data": "2026-12-03",
-  "area": "Lendas 3.47.0",
-  "texto": "Fio Solto completo do Ato I ao fim",
-  "versao": null
- },
- {
-  "data": "2026-12-03",
-  "area": null,
-  "texto": "Dá folga para toques adiantados no duelo",
-  "versao": "10.487.18"
- },
- {
-  "data": "2026-12-03",
-  "area": null,
-  "texto": "Refina o duelo com impactos, poderes rivais e níveis",
-  "versao": "10.487.17"
- },
- {
-  "data": "2026-12-03",
-  "area": null,
-  "texto": "Adiciona barra de poder ao duelo de ritmo",
-  "versao": "10.487.16"
- },
- {
-  "data": "2026-12-03",
-  "area": null,
-  "texto": "Isola as traduções do duelo rítmico",
-  "versao": "10.487.15"
- },
- {
-  "data": "2026-12-03",
-  "area": null,
-  "texto": "Adiciona farol rítmico e botões de fliperama",
-  "versao": "10.487.14"
- },
- {
-  "data": "2026-12-03",
-  "area": null,
-  "texto": "Refina janela de ritmo e anima o duelo da NeoGuide",
-  "versao": "10.487.13"
- },
- {
-  "data": "2026-12-03",
-  "area": "Lendas 3.42.0",
-  "texto": "Seguir o rastro refeito (Faro, Ato I)",
-  "versao": null
- },
- {
-  "data": "2026-12-03",
-  "area": "Gangues",
-  "texto": "gravações do save em fila e pedidos imediatos juntos numa só (vencer o chefe gravava chefe e domínio em paralelo; se chegassem fora de ordem o domínio do bairro sumia e o próximo mundo não abria)",
-  "versao": "10.487.11"
- },
- {
-  "data": "2026-12-03",
-  "area": "Lendas 3.41.0",
-  "texto": "Faro completo do Ato I ao fim, com investigação de vários cômodos",
-  "versao": null
- },
- {
-  "data": "2026-12-03",
-  "area": null,
-  "texto": "Cria laboratório de duelos rítmicos em pistas",
-  "versao": "10.487.9"
- },
- {
-  "data": "2026-12-03",
-  "area": "Lendas",
-  "texto": "Lona com loop próprio (caminho de 7 cenas com o Mestre Pé-de-Cabra e o StormByte, Aguentar no saco, Telhados em ritmo e Ler o Golpe) e o Mestre com cor na plaquinha de fala",
-  "versao": "10.487.8"
- },
- {
-  "data": "2026-12-03",
-  "area": null,
-  "texto": "Adiciona retorno à última escolha no Lendas",
-  "versao": "10.487.7"
- },
- {
-  "data": "2026-12-03",
-  "area": "Lendas",
-  "texto": "mantém a última fala à vista durante a espera",
-  "versao": "10.487.6"
- },
- {
-  "data": "2026-12-03",
-  "area": "Lendas",
-  "texto": "Rádio Nina nas opções e espera após a última fala",
-  "versao": "10.487.5"
- },
- {
-  "data": "2026-12-03",
-  "area": "LDI-52",
-  "texto": "simplifica os cartões e amplia o player do Watch",
-  "versao": "10.487.4"
- },
- {
-  "data": "2026-12-03",
-  "area": "LDI-39",
-  "texto": "reações da Nina e do Jack e encaixe do feed",
-  "versao": "10.487.3"
- },
- {
-  "data": "2026-12-03",
-  "area": "LDI-39",
-  "texto": "som do Watch, reações e estatísticas",
-  "versao": "10.487.2"
- },
- {
-  "data": "2026-12-03",
-  "area": "LDI-39",
-  "texto": "feed vertical com autoplay e artes do Watch",
-  "versao": "10.487.1"
- },
- {
-  "data": "2026-12-03",
-  "area": "LDI-39",
-  "texto": "estreia da aba Watch com 10 Shorts com fala",
-  "versao": "10.487.0"
- },
- {
-  "data": "2026-12-03",
-  "area": "LDI-51",
-  "texto": "libera espaço para o selo na capa desktop",
-  "versao": "10.486.13"
- },
- {
-  "data": "2026-12-03",
-  "area": "LDI-51",
-  "texto": "expande o fundo desktop e estabiliza a coluna do Lendas",
-  "versao": "10.486.12"
- },
- {
-  "data": "2026-12-03",
-  "area": "LDI-50",
-  "texto": "respeita o tempo de leitura escolhido",
-  "versao": "10.486.11"
- },
- {
-  "data": "2026-12-03",
-  "area": "LDI-49",
-  "texto": "centraliza os ícones no rodapé",
-  "versao": "10.486.10"
- },
- {
-  "data": "2026-12-03",
-  "area": "LDI-49",
-  "texto": "arte da bolinha da contagem",
-  "versao": "10.486.9"
- },
- {
-  "data": "2026-12-03",
-  "area": "LDI-49",
-  "texto": "contagem da rolagem e ajuste do rodapé do Lendas",
-  "versao": "10.486.8"
- },
- {
-  "data": "2026-12-03",
-  "area": "Gangues",
-  "texto": "recruta com nível FIXO pelo mundo que abriu a vaga (Pista 21, Feira 26, Baixada 38...) e o jogo não entra em bairro com vaga aberta no elenco (abre o recrutamento antes); bot cura antes do Clube + regras no BOT_QA_PISTA.md",
-  "versao": "10.486.7"
- },
- {
-  "data": "2026-12-03",
-  "area": "Lendas",
-  "texto": "Fio Solto com loop próprio (caminho de 7 cenas com Seu Byte e Patch, Descosturar a página, Rede de energia e Andar sem rastro), rodapé de navegação fixo (Diário · Bolso · Menu), plaquinha com o nome e a cor de quem fala, emblemas das Veias, decisão/fim/avisos/capítulo/VS/linha do sistema no visual novo, recomeçar o caso na investigação e o quadro sempre cabendo na tela",
-  "versao": "10.486.6"
- },
- {
-  "data": "2026-12-03",
-  "area": "Gangues",
-  "texto": "birosca não oferece mais o descanso comum com a tropa toda caída (cobrava e não curava ninguém); bot recruta as vagas do elenco (botão novo do lobby) e fecha a janela do celular como controle",
-  "versao": "10.486.5"
- },
- {
-  "data": "2026-12-03",
-  "area": "Lendas",
-  "texto": "menu de pausa (☰) e Opções de jogo em arte (volume de efeitos/música, texto 100–150%, tempo do quadro, vitória automática, idioma, controles), mouse virtual (lupa) pra teclado/controle nos cenários, jogos novos do Faro (Seguir o rastro, Alguém mexeu aqui, Ler o log, casos do Vestiário e da Gaveta do 47) com panorama arrastável, laboratório /games/ldi/jogos e os jogos encaixados no caminho do Faro",
-  "versao": "10.486.4"
- },
- {
-  "data": "2026-12-03",
-  "area": "Gangues balanceamento",
-  "texto": "Rinha do Trilho aberta desde a chegada na Baixada (com o XP novo a tropa chega da Feira no nível ~31 e o 1º folgado pede 34; sem farm no bairro o jogador ficava preso)",
-  "versao": "10.486.3"
- },
- {
-  "data": "2026-12-03",
-  "area": "Lendas",
-  "texto": "tempo do quadro e bolso numa faixa desenhada no pé da página, com espaço reservado na leitura (nenhuma legenda fica escondida)",
-  "versao": "10.486.2"
- },
- {
-  "data": "2026-12-03",
-  "area": "Lendas",
-  "texto": "campo de nome com letra escura quando acende em âmbar (legível)",
-  "versao": "10.486.1"
- },
- {
-  "data": "2026-12-03",
-  "area": "Lendas",
-  "texto": "redesenho de gibi (capa de revista e sumário, interface toda em arte transparente, Barlow Condensed, dark, centralizado, mobile only), controles por teclado e controle, vitória automática nas lutas, caminho próprio do Faro (5 cenas, Delegada, jogo de investigação point & click com quadro de pistas, itens, grana) e saem os minigames antigos",
-  "versao": "10.486.0"
- },
- {
-  "data": "2026-12-03",
-  "area": "Gangues balanceamento",
-  "texto": "XP pela curva do nível (luta justa ~5,5 lutas por nível, Rinha ~11, mais forte rende mais sem degrau) no lugar do XP fixo por inimigo que travava a Rinha (Pista 22 lutas/nível, Baixada 82); tutorial nos 3 idiomas; bot fecha a janela do celular como controle",
-  "versao": "10.485.0"
- },
- {
-  "data": "2026-12-03",
-  "area": "LDI Lendas",
-  "texto": "devolve os puzzles locais que saíram incompletos no commit anterior (Game.jsx ainda importa o PuzzleRouter); a remoção volta junto com a troca do import",
-  "versao": null
- },
- {
-  "data": "2026-12-03",
-  "area": "Gangues",
-  "texto": "vitória sobre o chefe sempre deixa o bairro dominado (revanche com save sem domínio deixava o próximo mundo trancado pra sempre) + bot: com dívida vai ao Clube, perdeu farma 1 nível; caos não clica no controle do celular e fecha janelas",
-  "versao": "10.484.6"
  }
 ]

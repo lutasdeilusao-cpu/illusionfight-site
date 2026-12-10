@@ -16,7 +16,13 @@
     "description": "Watch scenes from the Illusion Fight comic.",
     "play": "Play",
     "more": "Load more",
-    "preview": "Watch the videos"
+    "preview": "Watch the videos",
+    "canal": {
+      "titulo": "Thanks for reacting!",
+      "texto": "Subscribe to the YouTube channel to see the next videos first. We're almost at 1,000 subscribers.",
+      "inscrever": "Subscribe to the channel",
+      "agora_nao": "Not now"
+    }
   },
   "nav": {
     "compartilhar": "Share this page",
@@ -134,6 +140,16 @@
     "item1": "Get new chapters before the public release",
     "item2": "Get an email when a new chapter comes out",
     "item3": "Pick up where you left off, on any device",
+    "criar": "Create free account",
+    "entrar": "I already have an account"
+  },
+  "convite_conta_home": {
+    "eyebrow": "FREE ACCOUNT",
+    "titulo": "Create your free account and read before everyone else",
+    "item1": "New chapters 15 days before the public",
+    "item2": "Your progress saved in every game",
+    "item3": "The Shadow World: stories only for account holders",
+    "texto": "Free forever, no ads. Takes less than a minute.",
     "criar": "Create free account",
     "entrar": "I already have an account"
   },
