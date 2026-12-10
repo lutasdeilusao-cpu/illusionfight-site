@@ -295,7 +295,11 @@
     "cadastro": {
       "titulo": "CADASTRO",
       "subtitulo": "Salve seu progresso, suas cartas e suas conquistas em qualquer dispositivo.",
-      "nome": "Nome",
+      "nome": "Como quer ser chamado (opcional)",
+      "ctx_gangue": "Tua gangue {nome} vai junto: mesmo nível, mesma grana, em qualquer aparelho.",
+      "ctx_gangue_sem_nome": "Teu progresso no Gangues vai junto, em qualquer aparelho.",
+      "ctx_leitura": "A gente guarda onde você parou e avisa quando sair capítulo novo.",
+      "ctx_titulo": "Grátis, 20 segundos",
       "email": "Email",
       "telefone": "Telefone",
       "senha": "Senha",

@@ -18,9 +18,9 @@ export function ehBirosca(cena, interiorId) {
 
 /* Quem joga sem conta guarda a gangue só no navegador: oferece conta (que
    leva a gangue junto, ver store/ganguesConvidado.js) ao entrar numa birosca
-   OU depois de 3 min na rua — só pra quem já está jogando de verdade.
+   OU depois de 90 s na rua — só pra quem já está jogando de verdade.
    Uma vez por aba. */
-const MS_NA_RUA = 3 * 60 * 1000
+const MS_NA_RUA = 90 * 1000 // era 3 min; 10/12 tarde: 37% de clique, muita gente saía antes
 export default function GanguesAvisoConta({ ativo }) {
   const { t } = useLanguage()
   const { user, carregando } = useAuth()

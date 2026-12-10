@@ -1,5 +1,5 @@
 import { runtimePlatform } from '../../lib/runtimePlatform'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { supabase } from '../../lib/supabase'
@@ -41,10 +41,26 @@ export default function Cadastro() {
 
   const set = (campo) => (e) => setForm(s => ({ ...s, [campo]: e.target.value }))
 
-  useEffect(() => { trackEvent('signup_view') }, [])
+  // De onde veio (10/12/2026: 52 abriram o cadastro e só 12 enviaram — a tela
+  // genérica não lembrava o motivo). Gangues com gangue de convidado → "tua
+  // gangue vai junto"; capítulo → "guardamos onde parou".
+  const contexto = useMemo(() => {
+    try {
+      const de = sessionStorage.getItem('ldi-ultimo-conteudo') || ''
+      if (/\/games\/ldi-gangues/.test(de)) {
+        const nome = JSON.parse(localStorage.getItem('ldi-gangues-convidado:v1') || 'null')?.corpo?.gangName
+        return { tipo: 'gangues', texto: nome ? t('site.cadastro.ctx_gangue', { nome }) : t('site.cadastro.ctx_gangue_sem_nome') }
+      }
+      if (/\/historias\//.test(de)) return { tipo: 'leitura', texto: t('site.cadastro.ctx_leitura') }
+    } catch { /* sem storage */ }
+    return null
+  }, [t])
+
+  useEffect(() => { trackEvent('signup_view', contexto ? { contexto: contexto.tipo } : {}) }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  const tocouRef = useRef(false)
+  const primeiroToque = () => { if (tocouRef.current) return; tocouRef.current = true; trackEvent('signup_form_focus', contexto ? { contexto: contexto.tipo } : {}) }
 
   const validar = () => {
-    if (!form.nome.trim()) return t('site.cadastro.nome_obrigatorio')
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) return t('site.cadastro.email_invalido')
     if (form.senha.length < 6) return t('site.cadastro.senha_curta')
     return null
@@ -64,7 +80,7 @@ export default function Cadastro() {
     // pessoa já estava usando (padrão inglês, ou o que ela trocou no
     // menu antes de decidir criar conta) — é o que passa a persistir daqui
     // pra frente, em vez do idioma resetar a cada nova visita sem login.
-    const dadosPerfil = { nome: form.nome.trim(), locale, origem: runtimePlatform.isSteamDemo ? 'steam' : 'web' }
+    const dadosPerfil = { nome: form.nome.trim() || email.split('@')[0].slice(0, 30), locale, origem: runtimePlatform.isSteamDemo ? 'steam' : 'web' }
     guardarPendente(dadosPerfil)
 
     try {
@@ -169,17 +185,19 @@ export default function Cadastro() {
       <Helmet><title>{`${t('site.cadastro.titulo')} — Illusion Fight`}</title></Helmet>
       <div className="auth-card">
         <h1 className="auth-titulo">{t('site.cadastro.titulo')}</h1>
-        <p className="auth-sub">{t('site.cadastro.subtitulo')}</p>
+        {contexto
+          ? <p className="auth-sub auth-sub--contexto"><strong>{t('site.cadastro.ctx_titulo')}</strong> · {contexto.texto}</p>
+          : <p className="auth-sub">{t('site.cadastro.subtitulo')}</p>}
         {erro && <p className="auth-erro">{erro}</p>}
-        <form onSubmit={handleSubmit}>
-          <label className="auth-label">{t('site.cadastro.nome')}
-            <input type="text" className="auth-input" value={form.nome} onChange={set('nome')} autoComplete="name" required />
-          </label>
+        <form onSubmit={handleSubmit} onFocusCapture={primeiroToque}>
           <label className="auth-label">{t('site.cadastro.email')}
             <input type="email" className="auth-input" value={form.email} onChange={set('email')} autoComplete="email" required />
           </label>
           <label className="auth-label">{t('site.cadastro.senha')}
             <input type="password" className="auth-input" value={form.senha} onChange={set('senha')} autoComplete="new-password" minLength={6} required />
+          </label>
+          <label className="auth-label">{t('site.cadastro.nome')}
+            <input type="text" className="auth-input" value={form.nome} onChange={set('nome')} autoComplete="name" />
           </label>
           <button className="auth-btn" type="submit" disabled={carregando}>
             {carregando ? t('site.cadastro.cadastrando') : t('site.cadastro.cadastrar')}
