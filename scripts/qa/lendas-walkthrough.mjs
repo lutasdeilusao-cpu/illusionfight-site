@@ -64,7 +64,7 @@ if (GRAVAR) {
 }
 // tela virtual (Xvfb): o Chrome roda com janela de verdade (tem som e não engasga),
 // mas num monitor invisível; nunca aparece nem rouba o foco da tela do Isaias
-const TELA = ':' + (90 + Math.floor(Math.random() * 9))
+const TELA = process.env.WK_TELA || ':' + (90 + Math.floor(Math.random() * 9)) // WK_TELA=:97 → dá pra ver pelo VNC
 const xvfb = spawn('nice', ['-n', '19', 'Xvfb', TELA, '-screen', '0', '1280x1024x24', '-nolisten', 'tcp'], { stdio: 'ignore' })
 process.on('exit', () => { try { xvfb.kill() } catch {} })
 await new Promise(ok => setTimeout(ok, 1500))
@@ -95,7 +95,8 @@ cdp.on('Page.screencastFrame', f => {
   ultimoFrame = Buffer.from(f.data, 'base64')
   for (const r of clientes) r.write(`--f\r\nContent-Type: image/jpeg\r\nContent-Length: ${ultimoFrame.length}\r\n\r\n`), r.write(ultimoFrame), r.write('\r\n')
 })
-await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92 })
+// sem gravar não transmite: ver pelo VNC do monitor virtual (DISPLAY=:99), que não pesa no Chrome
+if (GRAVAR) await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92 })
 const relogioTxt = () => { const t = Math.round((Date.now() - T0) / 1000); return `${Math.floor(t / 3600)}:${String(Math.floor(t / 60) % 60).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}` }
 const log = fs.createWriteStream(path.join(SAIDA, 'log.txt')), capitulos = fs.createWriteStream(path.join(SAIDA, 'capitulos.txt'))
 const nota = m => { const l = `[${relogioTxt()}] ${m}`; console.log(l); log.write(l + '\n') }
@@ -133,7 +134,7 @@ async function tocar(alvo, pausa = 700) {
   await l.scrollIntoViewIfNeeded({ timeout: 2000 }).catch(() => {})
   const b = await l.boundingBox().catch(() => null)
   if (b && b.y >= 0 && b.y + b.height / 2 <= 768 && b.x >= 0 && b.x + b.width / 2 <= 432) await p.mouse.click(b.x + b.width / 2, b.y + b.height / 2)
-  else await l.evaluate(el => window.__wkTocar(el, true))
+  else if (await l.evaluate(el => window.__wkTocar(el, true), null, { timeout: 3000 }).then(() => 0, () => 1)) return false // sumiu antes do toque (a cena andou sozinha)
   await espera(pausa)
   return true
 }
@@ -149,18 +150,29 @@ async function investigacao() {
   const sala = async () => (await p.locator('.ldj-invest__comodo').count()) ? await p.locator('.ldj-invest__comodo').textContent() : 'único'
   const anda = async vistos => {
     const aqui = await sala(); vistos.add(aqui); await espera(900)
+    // abre os esconderijos (cama, gaveta...): o que tem dentro só aparece depois
+    for (let e = p.locator('.ldj-invest__esconde'), k = await e.count(); k > 0; k--) { await e.first().evaluate(el => window.__wkTocar(el, true)).catch(() => {}); await espera(1200); if (await tem('.ldj-pista .lk-botao')) await tocar('.ldj-pista .lk-botao', 600) }
     const n = await p.locator('.ldj-invest__obj').count()
     for (let i = 0; i < n; i++) {
-      await tocar(p.locator('.ldj-invest__obj').nth(i), 1400)
-      if (await tem('.ldj-pista .lk-botao')) await tocar('.ldj-pista .lk-botao', 600)
+      nota(`  invest: ${aqui} obj ${i + 1}/${n}`)
+      { const o = p.locator('.ldj-invest__obj').nth(i); await o.scrollIntoViewIfNeeded({ timeout: 2000 }).catch(() => {}); await o.evaluate(el => window.__wkTocar(el, true)).catch(() => {}); await espera(1400) } // direto no objeto: na beirada a moldura come o toque
+      // a ficha da pista entra animada: espera ela aparecer e fecha, senão ela come o próximo toque
+      for (let w = 0; w < 6 && !(await tem('.ldj-pista .lk-botao')); w++) await espera(300)
+      for (let w = 0; w < 4 && (await tem('.ldj-pista .lk-botao')); w++) await tocar('.ldj-pista .lk-botao', 700)
     }
     for (const d of await p.locator('.ldj-invest__porta span').allTextContents()) {
       if (vistos.has(d)) continue
-      await tocar(p.locator('.ldj-invest__porta').filter({ hasText: d }).first(), 1200); await anda(vistos)
+      nota(`  invest: ${aqui} → porta ${d}`)
+      // a porta pode estar na beirada do panorama, embaixo da moldura: toca nela direto
+      const porta = p.locator('.ldj-invest__porta').filter({ hasText: d }).first()
+      await porta.scrollIntoViewIfNeeded({ timeout: 2000 }).catch(() => {}); await porta.evaluate(el => window.__wkTocar(el, true)).catch(() => {}); await espera(1500)
+      if ((await sala()) === aqui) { nota(`  invest: a porta ${d} não levou a lugar nenhum`); vistos.add(d); continue }
+      await anda(vistos)
       await tocar(p.locator('.ldj-invest__porta').filter({ hasText: aqui }).first(), 1200)
     }
   }
   await anda(new Set())
+  nota(`  achou: ${await p.locator('.ldj__placar').textContent().catch(() => '')} · ${(await p.evaluate(() => [...document.querySelectorAll('.ldj-invest__obj')].map(b => (b.classList.contains('is-visto') ? '✓' : '✗') + (b.getAttribute('aria-label') || '')).join(' '))).slice(0, 120)}`)
   await tocar('.ldj__acoes .lk-botao--principal', 1200)
   const ded = await p.evaluate(() => window.__ldjCaso.deducoes.map(d => d.pistas))
   for (const [a, c] of (RUIM && /Mural/.test(nome) ? ded.slice(0, 1) : ded)) { await tocar(`[data-pista="${a}"]`, 700); await tocar(`[data-pista="${c}"]`, 1300) }
@@ -169,13 +181,28 @@ async function investigacao() {
 }
 async function rastro() {
   capitulo(`Rastro: ${await titulo()}`); await espera(1500)
-  for (let k = 0; k < 10; k++) {
-    const a = await p.evaluate(B => [...document.querySelectorAll('.ldj-rastro__objeto img')].findIndex(i => B.some(b => i.src.includes('pista-' + b))), RASTRO_BOAS)
-    if (a < 0) break
-    await tocar(p.locator('.ldj-rastro__objeto').nth(a), 1200)
-    await tocar(p.locator('.ldj-rastro__trilha').nth(a * 6), 1500)
+  // anda cruzamento a cruzamento: lê a pista boa (o objeto fica do lado da saída certa) e segue a pegada mais perto dela
+  for (let k = 0; k < 40; k++) {
+    if (await tem('.ldj-pista button')) { await tocar('.ldj-pista button', 900); continue }
+    if (await tem('.ldj-rastro__entrada')) break
+    const saidas = p.locator('.ldj-rastro__trilha[aria-label]')
+    const n = await saidas.count(); if (!n) { nota(`  rastro: sem saídas (fim ${await tem('.ldj__acoes .lk-botao--principal')})`); break }
+    const alvo = await p.evaluate(B => { const o = [...document.querySelectorAll('.ldj-rastro__objeto')].find(b => B.some(x => b.querySelector('img')?.src.includes('pista-' + x))); if (!o) return null; const r = o.getBoundingClientRect(); o.click(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 } }, RASTRO_BOAS)
+    let idx = k % n
+    if (alvo) {
+      await espera(1200); if (await tem('.ldj-pista button')) await tocar('.ldj-pista button', 900)
+      // toda saída começa no mesmo ponto: compara com TODAS as pegadas (o objeto fica a 40% do caminho)
+      const t = await p.evaluate(a => { let m = 0, d = 1e9; document.querySelectorAll('.ldj-rastro__trilha').forEach((b, i) => { const r = b.getBoundingClientRect(), dd = Math.hypot(r.x + r.width / 2 - a.x, r.y + r.height / 2 - a.y); if (dd < d) { d = dd; m = i } }); return m }, alvo)
+      nota(`  rastro: ${n} saídas, pista sim, pegada ${t}`)
+      await tocar(p.locator('.ldj-rastro__trilha').nth(t), 1500); continue
+    }
+    nota(`  rastro: ${n} saídas, pista não, segue ${idx}`)
+    await tocar(saidas.nth(idx), 1500)
   }
-  await tocar('.ldj-rastro__entrada', 1500)
+  for (let k = 0; k < 8 && !(await tem('.ldj__acoes .lk-botao--principal')); k++) {
+    const e = p.locator('.ldj-rastro__entrada:not(.is-tentada)'); if (!(await e.count())) break
+    await tocar(e.first(), 1500)
+  }
   await fechaJogo('rastro')
 }
 async function lerLog() {
@@ -311,7 +338,8 @@ async function duelo() {
   if (process.env.WK_PRINT) { await espera(1500); await p.screenshot({ path: process.env.WK_PRINT }); await ctx.close(); process.exit(0) }
   await espera(2500); await tocar('.lp-menu .lp-primario', 500)
   const t0 = Date.now()
-  while (Date.now() - t0 < 6 * 60000 && !(await tem('.lp-resultado'))) await espera(500)
+  let foto = 0
+  while (Date.now() - t0 < 15 * 60000 && !(await tem('.lp-resultado'))) { await espera(500); if (Date.now() - t0 > 4 * 60000 * (foto + 1)) { foto++; await p.screenshot({ path: path.join(SAIDA, `duelo-${lutas}-${foto}.png`) }).catch(() => {}); nota(`  duelo sem fim após ${4 * foto} min: ${((await p.locator('.lp-topo, .lp-hud').first().innerText().catch(() => '')) || '').replace(/\s+/g, ' ').slice(0, 80)}`) } }
   const placar = ((await p.locator('.lp-resultado').innerText().catch(() => '')) || '').replace(/\s+/g, ' ').slice(0, 90)
   const venceu = (await p.locator('.lp-resultado__cartao').getAttribute('data-resultado').catch(() => '')) === 'vitoria'
   if (!venceu) derrotas++
@@ -323,7 +351,7 @@ async function duelo() {
 await p.goto(URL + '/games/ldi', { waitUntil: 'networkidle' }).catch(() => {})
 await espera(1500)
 await comecarGravacao()
-nota(`Walkthrough · Veia ${VEIA} · final ${FINAL} · quadro ${TEMPO} s · ${GRAVAR ? 'gravando → ' + SAIDA + '/walkthrough.mp4' : 'sem gravar'} · ao vivo http://localhost:5198`)
+nota(`Walkthrough · Veia ${VEIA} · final ${FINAL} · quadro ${TEMPO} s · ${GRAVAR ? 'gravando → ' + SAIDA + '/walkthrough.mp4' : 'sem gravar'} · ${GRAVAR ? 'ao vivo http://localhost:5198' : 'ver pelo VNC'}`)
 await espera(2500)
 for (let k = 0; k < 12 && !(await tem('[data-qa=nova-jornada]')); k++) await tecla('Enter', 1200)
 await tocar('[data-qa=nova-jornada]', 1200)
@@ -338,7 +366,12 @@ while (!fim && Date.now() < LIMITE) {
   if (cena && cena !== ultimaCena) { capitulo(`Cena: ${cena}`); ultimaCena = cena; parado = Date.now() }
 
   let jogo = null; for (const [sel, fn] of JOGOS) if (await tem(sel)) { jogo = fn; break }
-  if (jogo) { await jogo(); parado = Date.now(); continue }
+  if (jogo) {
+    // um minijogo nunca segura o robô mais de 6 min: tira print, anota onde parou e segue
+    let vigia; const travou = await Promise.race([jogo().then(() => false), new Promise(r => { vigia = setTimeout(() => r(true), 6 * 60000) })]); clearTimeout(vigia)
+    if (travou) { const f = path.join(SAIDA, `travou-${Date.now()}.png`); await p.screenshot({ path: f }).catch(() => {}); nota(`  TRAVOU 6 min no minijogo (${await titulo()}): ${f}`) }
+    parado = Date.now(); continue
+  }
   if (await tem('.lp-menu')) { await duelo(); parado = Date.now(); continue }
   if (await tem('.lp-resultado')) { await espera(2000); await tocar('.lp-resultado .lp-primario, .lp-resultado button', 1500); continue }
   // "como jogar" (1ª vez de cada jogo/mecânica): WK_PRINT_COMO=<arquivo> tira print do 1º; lê passo a passo

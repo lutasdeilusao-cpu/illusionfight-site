@@ -140,7 +140,7 @@
   background: url('./sprites/fim-painel.webp') center / 100% 100% no-repeat;
   padding: 22px 22px 24px;
 }
-.lp-resultado__titulo { width: 92%; height: auto; margin: -6px auto 4px; display: block; filter: drop-shadow(0 4px 10px #000c); animation: lp-anuncio-bate .4s cubic-bezier(.2, 1.6, .4, 1) both; }
+.lp-resultado__titulo { width: 80%; height: auto; margin: 14px auto 4px; display: block; filter: drop-shadow(0 4px 10px #000c); animation: lp-anuncio-bate .4s cubic-bezier(.2, 1.6, .4, 1) both; }
 .lp-resultado__rounds { margin: 0 0 6px; text-align: center; font: 800 1rem/1 var(--lp-letra); color: #ffd06e; text-transform: uppercase; }
 
 /* contagem de arte */
