@@ -54,6 +54,13 @@ Ideia: como os campeonatos com limite de nível dos jogos de monstrinho e as mes
 - **Desafio do Campeão:** 1 contra 1 contra um chefe (ex.: Thunderbolt, David Kronos) com deck fixo; prêmio = carta garantida de um pack especial.
 Vencer copas dá **troféus** (vitrine na Coleção) e libera mesas maiores; o chefe vencido vira carta jogável.
 
+**Mesas de 2, 3 e 4 jogadores (Isaias, 09/12):** toda mesa e copa pode ser 1×1, de 3 ou de 4 lugares.
+- Os lugares vazios são IAs (offline); depois, as mesmas mesas recebem jogadores de verdade (online, com o lobby que já existe no multiplayer antigo) e o celular como controle (LDI Controller) pra jogar junto no mesmo PC/TV/Switch.
+- Regra com mais de 2: em cada desafio todos giram a máquina; vence quem fizer o melhor número pelo desafio (empate entre os melhores = pedra-papel-tesoura só entre eles). Quem vencer mais desafios no turno leva o pote do turno; empate de desafios divide o pote.
+- Pote = soma das apostas de todos. Aposta mínima da mesa vale pra todo mundo.
+- Tela: celular mostra só a sua máquina grande + as dos rivais em miniatura no topo; horizontal/Switch mostra 3–4 máquinas lado a lado (o jogador destacado embaixo/centro).
+- Custo extra: +2–3 dias (resolução N jogadores, layout de 3–4 máquinas, IAs na mesa); online fica pra depois do offline aprovado.
+
 **Regras de segurança (iguais às do §1):** fichas nunca compradas com dinheiro; entrada sempre em fichas do jogo; com saldo zerado, Resgate da Casa e a Mesa de Rua com entrada mínima garantem que dá pra voltar a jogar.
 
 **Arte nova:** placa/moldura de cada mesa (4) e emblema de cada copa (8), troféus (3: ouro/prata/bronze), chaveamento do torneio (1 moldura), retratos dos rivais de IA (reusam as cartas).
