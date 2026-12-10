@@ -72,6 +72,7 @@ node scripts/indexnow-ping.cjs [limite_urls]   # pinga Bing/DDG/Yandex/Seznam co
 
 ## Atualização forçada (não remover)
 - O navegador guarda a página por até 10 min (`Cache-Control: max-age=600` do Pages). Por isso o produto força atualização, estilo loja de app: a vinheta do `index.html` pergunta ao servidor, sem cache, qual build está no ar e recarrega antes de mostrar o produto; `src/lib/versaoNova.js` confere ao voltar pra aba e a cada 5 min.
+- **Cada mecanismo tem a SUA trava na sessão**: vinheta = `ldi-vinheta-recarregou` (texto), `versaoNova.js` = `ldi-recarregou-build` (JSON `{build, tentativa}`, máx. 4, 20 s entre tentativas). Em 10/12/2026 as duas dividiam a mesma chave em formatos diferentes, uma quebrava a outra e a página piscava entre o HTML estático e o site em laço (85 recargas em 45 s) enquanto o CDN servia a página velha — relato de usuário com vídeo. Teste: `scratchpad/laco.cjs` (serve a rota com build velho e conta recargas).
 - Navegação comum: recarrega na hora. Dentro de jogo, no `/admin` ou com a pessoa digitando: espera a próxima troca de tela (`pontoSeguro`, chamado no `App`). Uma recarga por build, sem laço.
 
 ## Relatório final (obrigatório)
