@@ -14,6 +14,7 @@ import { useLeitorPreferencias } from './useLeitorPreferencias'
 import { useProgressoLeitura, minutosDeLeitura } from './useProgressoLeitura'
 import { registrarAbertura, registrarLeitura } from '../../lib/historias/historico'
 import { RecomendacaoFim } from '../Recomendacoes/Recomendacoes'
+import { trackEvent } from '../../lib/analytics'
 import './LeitorCapitulo.css'
 
 /* O LEITOR de capítulo de texto do site — um só pra linha principal, contos
@@ -69,6 +70,17 @@ export default function LeitorCapitulo({
     registrarLeitura(historia, capId, completa)
   }, [historia, capId, completa, carregando, pct])
 
+  // Convite no MEIO da leitura, só pra visitante sem conta (10/12/2026: a
+  // maioria saía antes do fim e nunca via o convite do fim do capítulo).
+  // Aparece ao passar de 35%, uma vez por aba.
+  const [meioAberto, setMeioAberto] = useState(false)
+  useEffect(() => {
+    if (!semConta || carregando || pct < 35) return
+    try { if (sessionStorage.getItem('ldi-leitor-meio-convite')) return; sessionStorage.setItem('ldi-leitor-meio-convite', '1') } catch { return }
+    setMeioAberto(true)
+    trackEvent('signup_prompt_view', { placement: 'meio_capitulo' })
+  }, [semConta, carregando, pct])
+
   if (naoEncontrado) {
     return (
       <main className="leitor leitor--vazio">
@@ -103,6 +115,14 @@ export default function LeitorCapitulo({
       {/* Acabou o que tem pra ler desta história: recomenda a próxima (Isaias, 30/09/2026). */}
       {!carregando && semConta && <ConviteConta />}
       {!carregando && !proximo && historia && <RecomendacaoFim historia={historia} completa={completa} />}
+
+      {meioAberto && (
+        <aside className="leitor-meio-convite" role="status">
+          <p>{t('pages.leitor.meio_convite')}</p>
+          <Link to="/cadastro" className="if-btn if-btn--amber" onClick={() => { trackEvent('signup_cta_click', { placement: 'meio_capitulo' }); setMeioAberto(false) }}>{t('pages.leitor.meio_criar')}</Link>
+          <button type="button" className="leitor-meio-convite__x" aria-label={t('pages.leitor.meio_fechar')} onClick={() => setMeioAberto(false)}>×</button>
+        </aside>
+      )}
 
       <LeitorAjustes aberto={ajustes} onFechar={() => setAjustes(false)} prefs={prefs} />
     </main>

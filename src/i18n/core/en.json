@@ -1,5 +1,6 @@
 {
   "watch": {
+    "cta_ler": "Read the story for free →",
     "unmute": "Turn sound on",
     "mute": "Mute",
     "reactions": "Reactions",
@@ -869,6 +870,9 @@
       "indice": "Index",
       "cap": "Ch.",
       "minutos": "{n} min read",
+      "meio_convite": "Enjoying it? A free account saves your place and tells you when a new chapter drops.",
+      "meio_criar": "Create free account",
+      "meio_fechar": "Close notice",
       "radio_ouvir": "Listen on Nina Radio",
       "radio_convite": "Want to hear \"{musica}\" while you read? I'll play it for you.",
       "radio_sim": "Play",

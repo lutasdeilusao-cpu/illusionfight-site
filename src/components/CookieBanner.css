@@ -5,11 +5,11 @@
   right: 0;
   background: var(--bg-elevated);
   border-top: 1px solid var(--border-subtle);
-  padding: 16px 24px;
+  padding: 8px 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 10px;
   z-index: 200;
   animation: slideUp 0.3s ease;
 }
@@ -21,10 +21,10 @@
 
 .cookie-banner-text {
   font-family: 'IBM Plex Sans', sans-serif;
-  font-size: 0.85rem;
+  font-size: 0.72rem;
   color: var(--text-secondary);
   margin: 0;
-  line-height: 1.5;
+  line-height: 1.35;
 }
 
 .cookie-banner-btn {
@@ -47,13 +47,9 @@
   color: var(--bg-primary);
 }
 
-.cookie-banner {
-  flex-direction: column;
-  align-items: flex-start;
-}
-
+/* Compacto (10/12/2026): a versão em coluna cobria ~20% da tela do celular
+   na 1ª visita, tampando o card do jogo e o vídeo do Watch. */
 .cookie-banner-btn {
-  align-self: stretch;
-  text-align: center;
+  padding: 6px 14px;
 }
 
