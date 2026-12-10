@@ -35,14 +35,22 @@ async function buildNoAr() {
   } catch { return null }
 }
 
-function recarregar(build) {
-  let tentativa = 1
+// Lê a trava sem nunca deixar um valor estranho virar "sem limite": antes, um
+// texto que não era JSON caía no catch e recarregava de novo, pra sempre — a
+// página piscava entre o HTML estático e o site enquanto o CDN servia a versão
+// velha (85 recargas em 45 s no teste de 10/12/2026).
+function lerTrava() {
   try {
     const salvo = JSON.parse(sessionStorage.getItem(CHAVE) || 'null')
-    if (salvo?.build === build) tentativa = salvo.tentativa + 1
-    if (tentativa > TENTATIVAS) return
-    sessionStorage.setItem(CHAVE, JSON.stringify({ build, tentativa }))
-  } catch { /* sem storage: recarrega mesmo assim */ }
+    return salvo && typeof salvo.build === 'string' && Number.isFinite(salvo.tentativa) ? salvo : null
+  } catch { return null }
+}
+
+function recarregar(build) {
+  const salvo = lerTrava()
+  const tentativa = salvo?.build === build ? salvo.tentativa + 1 : 1
+  if (tentativa > TENTATIVAS) return
+  try { sessionStorage.setItem(CHAVE, JSON.stringify({ build, tentativa })) } catch { return } // sem storage não dá pra limitar: não recarrega
   console.log(`[SITE] versão nova no ar (${build}), recarregando (tentativa ${tentativa})`)
   const url = new URL(window.location.href)
   url.searchParams.set('v', build.replace(/\W/g, '').slice(-12))
@@ -59,11 +67,13 @@ async function conferir() {
 }
 
 // Voltou de uma recarga e a página ainda é a velha (CDN atrasado): tenta de novo.
+// Devolve true quando esperou (aí a conferência imediata não roda — senão as
+// tentativas se esgotavam em sequência, uma recarga atrás da outra).
 function retentarSeVoltouVelha() {
-  try {
-    const salvo = JSON.parse(sessionStorage.getItem(CHAVE) || 'null')
-    if (salvo && salvo.build !== buildDaPagina()) setTimeout(conferir, RETENTAR_MS)
-  } catch { /* nada */ }
+  const salvo = lerTrava()
+  if (!salvo || salvo.build === buildDaPagina()) return false
+  setTimeout(conferir, RETENTAR_MS)
+  return true
 }
 
 // Chamado a cada troca de tela: se tinha versão nova esperando, é a hora.
@@ -73,8 +83,7 @@ export function pontoSeguro() {
 
 export function iniciarConferenciaDeVersao() {
   if (typeof window === 'undefined') return
-  retentarSeVoltouVelha()
-  conferir()
+  if (!retentarSeVoltouVelha()) conferir()
   setInterval(conferir, A_CADA_MS)
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') conferir() })
 }
