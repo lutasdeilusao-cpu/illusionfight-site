@@ -25,3 +25,7 @@
 .ldj-fuga__ator.is-chave { filter: drop-shadow(0 0 6px var(--lk-ambar)); animation: ld-chave-pulsa 1.2s ease-in-out infinite; }
 @keyframes ld-chave-pulsa { 50% { transform: scale(1.15); } }
 @media (prefers-reduced-motion: reduce) { .ldj-fuga__ator.is-chave { animation: none; } }
+
+/* dica pedida: a casa certa pisca (keyframe ldj-dica em investigacao.css) */
+.ldj-fuga__casa.is-dica { animation: ldj-dica 1s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .ldj-fuga__casa.is-dica { animation: none; box-shadow: inset 0 0 0 3px rgba(255, 181, 71, .9); } }

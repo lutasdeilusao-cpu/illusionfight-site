@@ -42,6 +42,8 @@ export default function Rastro({ t, caso: casoId, onFim }) {
   const [fase, setFase] = useState('rastro') // rastro | entrada | fim
   const [ok, setOk] = useState(null)
   const [tentadas, setTentadas] = useState([])
+  const [falhas, setFalhas] = useState(0) // trilha errada, pegadas secas ou entrada errada: a partir da 1ª aparece o botão de dica
+  const [dicaAtual, setDicaAtual] = useState(null) // { texto, alvo: 'objeto' | 'trilha' | 'entrada', id }
   const relogio = useRef({ base: 0, gasto: 0 })
 
   // saídas deste cruzamento: trilhas nos dois sentidos, menos de onde você veio
@@ -60,7 +62,7 @@ export default function Rastro({ t, caso: casoId, onFim }) {
     const id = setInterval(() => {
       const s = Math.min(1, (relogio.current.gasto + performance.now() - relogio.current.base) / (caso.seca * 1000))
       setSeco(s)
-      if (s >= 1) { setFrio(f => { const n = f - 1; if (n <= 0) { setFase('fim'); setOk(false) } return n }); setAviso(G('secou')) }
+      if (s >= 1) { setFrio(f => { const n = f - 1; if (n <= 0) { setFase('fim'); setOk(false) } return n }); setAviso(G('secou')); setFalhas(n => n + 1) }
     }, 120)
     return () => { clearInterval(id); relogio.current.gasto += performance.now() - relogio.current.base }
   }, [fase, lendo, seco >= 1, aqui]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -74,7 +76,7 @@ export default function Rastro({ t, caso: casoId, onFim }) {
     somEscolha()
     if (!s.certa) {
       const n = frio - 1
-      setFrio(n); setAviso(T(`beco.${s.alvo}`))
+      setFrio(n); setAviso(T(`beco.${s.alvo}`)); setFalhas(f => f + 1)
       if (n <= 0) { setFase('fim'); setOk(false) }
       return
     }
@@ -87,12 +89,28 @@ export default function Rastro({ t, caso: casoId, onFim }) {
     if (fase !== 'entrada') return
     somEscolha()
     setTentadas(v => (v.includes(e.id) ? v : [...v, e.id]))
-    if (e.certa) { setFase('fim'); setOk(true) } else setAviso(T(`entrada.${e.id}`))
+    if (e.certa) { setFase('fim'); setOk(true) } else { setAviso(T(`entrada.${e.id}`)); setFalhas(f => f + 1) }
   }
 
-  const reiniciar = () => { setAqui(caso.inicio); setFeito([caso.inicio]); setFrio(caso.frio); setVistas([]); setTentadas([]); setFase('rastro'); setOk(null); setSeco(0) }
+  // dica: a saída certa deste cruzamento (o que o suspeito deixou no chão) ou, no fim, a entrada certa
+  const darDica = () => {
+    if (fase === 'entrada') {
+      const e = caso.entradas.find(x => x.certa)
+      const sobram = caso.entradas.filter(x => !tentadas.includes(x.id)).length
+      return setDicaAtual({ texto: G('dica_entrada', { n: sobram }), alvo: 'entrada', id: e.id })
+    }
+    const s = saidas.find(x => x.certa)
+    if (!s || !s.pista) return
+    const el = T(`pista.${s.pista.id}.nome`)
+    if (!vistas.includes(`${aqui}>${s.alvo}`)) return setDicaAtual({ texto: G('dica_pista', { el }), alvo: 'objeto', id: s.alvo })
+    setDicaAtual({ texto: G('dica_trilha', { el }), alvo: 'trilha', id: s.alvo })
+  }
+  useEffect(() => { setDicaAtual(null) }, [aqui, fase])
+
+  const reiniciar = () => { setAqui(caso.inicio); setFeito([caso.inicio]); setFrio(caso.frio); setVistas([]); setTentadas([]); setFase('rastro'); setOk(null); setSeco(0); setDicaAtual(null) }
   const visiveis = Math.ceil(PES * (1 - seco)) // seca da última pra primeira
   const dica = fase === 'fim' ? (ok ? T('achou') : `${G('esfriou')} ${T('perdeu')}`) : fase === 'entrada' ? T('procure') : T('intro')
+  const textoDica = fase !== 'fim' && dicaAtual ? dicaAtual.texto : dica
 
   return (
     <div className="ldj ldj-rastro" role="dialog" aria-label={T('titulo')}>
@@ -100,7 +118,7 @@ export default function Rastro({ t, caso: casoId, onFim }) {
         <div><small>{G('rotulo')}</small><h2>{T('titulo')}</h2></div>
         <span className="ldj__placar">{G('frio', { n: Math.max(0, frio) })}</span>
       </header>
-      <p className="ldj__dica">{dica}</p>
+      <p className="ldj__dica">{textoDica}</p>
       {fase === 'rastro' && <div className="ldj-rastro__seca" aria-hidden="true"><i style={{ '--v': 1 - seco }} /></div>}
 
       <Panorama proporcao={caso.proporcao} inicio={0} rotulo={T('titulo')}>
@@ -112,7 +130,7 @@ export default function Rastro({ t, caso: casoId, onFim }) {
         {/* saídas daqui: pegadas iguais, secando da última pra primeira */}
         {fase === 'rastro' && saidas.map(s => pegadasDoTrecho(nos[aqui], nos[s.alvo], PES).map((p, k) => (
           <button key={`${s.alvo}-${k}`} type="button" tabIndex={-1} onClick={() => seguir(s)}
-            className={`ldj-rastro__trilha${k < visiveis ? '' : ' is-seca'}${p.par ? ' is-par' : ''}`} aria-label={k ? undefined : G('seguir')}
+            className={`ldj-rastro__trilha${k < visiveis ? '' : ' is-seca'}${p.par ? ' is-par' : ''}${dicaAtual?.alvo === 'trilha' && dicaAtual.id === s.alvo ? ' is-dica' : ''}`} aria-label={k ? undefined : G('seguir')}
             style={{ left: `${p.x}%`, top: `${p.y}%`, '--ang': `${p.ang}deg` }}>
             <img src={caso.pe} alt="" />
           </button>
@@ -122,7 +140,7 @@ export default function Rastro({ t, caso: casoId, onFim }) {
         {fase === 'rastro' && saidas.filter(s => s.pista && !vistas.includes(`${aqui}>${s.alvo}`)).map(s => {
           const a = nos[aqui], b = nos[s.alvo], dx = (b.x - a.x) * caso.proporcao, dy = b.y - a.y, n = Math.hypot(dx, dy) || 1
           return (
-            <button key={`p-${s.alvo}`} type="button" tabIndex={-1} className="ldj-rastro__objeto"
+            <button key={`p-${s.alvo}`} type="button" tabIndex={-1} className={`ldj-rastro__objeto${dicaAtual?.alvo === 'objeto' && dicaAtual.id === s.alvo ? ' is-dica' : ''}`}
               onClick={() => examinar(s.pista, `${aqui}>${s.alvo}`)} aria-label={T(`pista.${s.pista.id}.nome`)}
               style={{ left: `${a.x + (b.x - a.x) * 0.4 - (dy / n) * 2.2}%`, top: `${a.y + dy * 0.4 + (dx / n) * 6.6}%` }}>
               <img src={s.pista.arte} alt="" draggable="false" />
@@ -131,7 +149,7 @@ export default function Rastro({ t, caso: casoId, onFim }) {
         })}
         {/* no fim: entradas possíveis, nenhuma marcada */}
         {fase !== 'rastro' && caso.entradas.map(e => (
-          <button key={e.id} type="button" tabIndex={-1} className={`ldj-rastro__entrada${tentadas.includes(e.id) ? ' is-tentada' : ''}${ok && e.certa ? ' is-acesa' : ''}`}
+          <button key={e.id} type="button" tabIndex={-1} className={`ldj-rastro__entrada${tentadas.includes(e.id) ? ' is-tentada' : ''}${ok && e.certa ? ' is-acesa' : ''}${dicaAtual?.alvo === 'entrada' && dicaAtual.id === e.id && !ok ? ' is-dica' : ''}`}
             onClick={() => tentarEntrada(e)} aria-label={T(`entrada_nome.${e.id}`)} style={{ left: `${e.x}%`, top: `${e.y}%`, width: `${e.w}%` }}>
             {ok && e.certa && <img src={caso.marcador} alt="" />}
           </button>
@@ -140,6 +158,7 @@ export default function Rastro({ t, caso: casoId, onFim }) {
       </Panorama>
 
       <div className="ldj__acoes">
+        {fase !== 'fim' && falhas > 0 && <button type="button" className="lk-botao lk-botao--papel" onClick={darDica}>{G('dica_botao')}</button>}
         {fase === 'fim' && !ok && <button type="button" className="lk-botao lk-botao--papel" onClick={reiniciar}>{G('tentar')}</button>}
         {fase === 'fim' && <button type="button" className="lk-botao lk-botao--principal" onClick={() => onFim({ ok, flags: ok ? caso.flags : (caso.flagsFalha || []), itens: [], pistas: ok ? [T('achou')] : [] })}>{G('continuar')}</button>}
       </div>

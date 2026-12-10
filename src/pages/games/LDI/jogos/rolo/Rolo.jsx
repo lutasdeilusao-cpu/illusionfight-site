@@ -12,6 +12,36 @@ import '../investigacao/investigacao.css'
 import './rolo.css'
 
 const tem = (bolso, quer) => (bolso.grana >= (quer.grana || 0)) && (quer.itens || []).every(i => bolso.itens.includes(i))
+const gasta = (bo, tr) => {
+  const itens = [...bo.itens]
+  for (const q of tr.quer.itens || []) itens.splice(itens.indexOf(q), 1)
+  return { grana: bo.grana - (tr.quer.grana || 0) + (tr.da.grana || 0), itens: [...itens, ...(tr.da.itens || [])] }
+}
+
+// dica: busca em largura a partir do bolso de agora; devolve a PRIMEIRA troca do caminho mais curto
+// até o alvo dentro das horas que sobram ({ b, i } ou null se a noite não fecha mais)
+function proximaTroca(caso, bolso, feitas, horas) {
+  const chave = (bo, f) => `${bo.grana}|${[...bo.itens].sort().join(',')}|${[...f].sort().join(',')}`
+  let fila = [{ bo: bolso, f: feitas, primeira: null }]
+  const visto = new Set([chave(bolso, feitas)])
+  for (let h = 0; h < horas && fila.length; h++) {
+    const prox = []
+    for (const { bo, f, primeira } of fila) {
+      for (const b of caso.barracas) {
+        for (let i = 0; i < b.trocas.length; i++) {
+          const tr = b.trocas[i], c = `${b.id}:${i}`
+          if (f.includes(c) || !tem(bo, tr.quer)) continue
+          const bo2 = gasta(bo, tr), p = primeira || { b, i }
+          if (bo2.itens.includes(caso.alvo)) return p
+          const f2 = [...f, c], k = chave(bo2, f2)
+          if (!visto.has(k)) { visto.add(k); prox.push({ bo: bo2, f: f2, primeira: p }) }
+        }
+      }
+    }
+    fila = prox
+  }
+  return null
+}
 
 export default function Rolo({ t, caso: casoId, onFim }) {
   const caso = ROLOS[casoId]
@@ -23,26 +53,34 @@ export default function Rolo({ t, caso: casoId, onFim }) {
   const [horas, setHoras] = useState(caso.horas)
   const [feitas, setFeitas] = useState([]) // `${barraca}:${i}`
   const [aviso, setAviso] = useState(null)
+  const [falhas, setFalhas] = useState(0) // noites perdidas + trocas sem ter o que pedem: a partir da 1ª aparece o botão de dica
+  const [dica, setDica] = useState(null) // { texto, chave } — a troca da dica pisca
   const ganhou = bolso.itens.includes(caso.alvo)
   const fim = ganhou || horas <= 0
   useEffect(() => { const tm = setTimeout(() => focarPrimeiro('.ldj-rolo__troca:not([disabled])'), 300); return () => clearTimeout(tm) }, [])
+  useEffect(() => { if (fim && !ganhou) setFalhas(f => f + 1) }, [fim, ganhou])
+  useEffect(() => { setDica(null) }, [bolso, horas])
   useEffect(() => { if (!aviso) return; const tm = setTimeout(() => setAviso(null), 2400); return () => clearTimeout(tm) }, [aviso])
 
   const trocar = (b, i, tr) => {
     if (fim) return
     const chave = `${b.id}:${i}`
     if (feitas.includes(chave)) return
-    if (!tem(bolso, tr.quer)) { setAviso(G('falta')); return }
+    if (!tem(bolso, tr.quer)) { setAviso(G('falta')); setFalhas(f => f + 1); return }
     somEscolha()
-    setBolso(bo => {
-      const itens = [...bo.itens]
-      for (const q of tr.quer.itens || []) itens.splice(itens.indexOf(q), 1)
-      return { grana: bo.grana - (tr.quer.grana || 0) + (tr.da.grana || 0), itens: [...itens, ...(tr.da.itens || [])] }
-    })
+    setBolso(bo => gasta(bo, tr))
     setFeitas(f => [...f, chave]); setHoras(h => h - 1)
     if (tr.fala) setAviso(T(`fala.${tr.fala}`))
   }
-  const reiniciar = () => { setBolso(inicial); setHoras(caso.horas); setFeitas([]) }
+  const reiniciar = () => { setBolso(inicial); setHoras(caso.horas); setFeitas([]); setDica(null) }
+  // dica: acha o caminho mais curto daqui até o alvo e aponta a próxima troca (sem fazer por você)
+  const darDica = () => {
+    const p = proximaTroca(caso, bolso, feitas, horas)
+    if (!p) return setDica({ texto: G('dica_sem_saida'), chave: null })
+    const tr = p.b.trocas[p.i]
+    const lista = q => [...(q.grana ? [G('dica_grana', { n: q.grana })] : []), ...(q.itens || []).map(i => G(`item.${i}`))].join(' + ')
+    setDica({ texto: G('dica_troca', { barraca: T(`barraca.${p.b.id}`), quer: lista(tr.quer), da: lista(tr.da) }), chave: `${p.b.id}:${p.i}` })
+  }
 
   const lado = q => (
     <span className="ldj-rolo__lado">
@@ -57,7 +95,7 @@ export default function Rolo({ t, caso: casoId, onFim }) {
         <div><small>{G('rotulo')}</small><h2>{T('titulo')}</h2></div>
         <span className="ldj__placar">{G('horas', { n: Math.max(0, horas) })}</span>
       </header>
-      <p className="ldj__dica">{ganhou ? T('venceu') : horas <= 0 ? T('perdeu') : T('intro')}</p>
+      <p className="ldj__dica">{ganhou ? T('venceu') : horas <= 0 ? T('perdeu') : dica ? dica.texto : T('intro')}</p>
 
       {/* o bolso: o que você tem agora e o que a noite pede */}
       <section className="ldj-rolo__bolso" aria-label={G('bolso')}>
@@ -75,7 +113,7 @@ export default function Rolo({ t, caso: casoId, onFim }) {
               {b.trocas.map((tr, i) => {
                 const feita = feitas.includes(`${b.id}:${i}`)
                 return (
-                  <button key={i} type="button" className={`ldj-rolo__troca${feita ? ' is-feita' : ''}${!feita && tem(bolso, tr.quer) ? ' is-pode' : ''}`}
+                  <button key={i} type="button" className={`ldj-rolo__troca${feita ? ' is-feita' : ''}${!feita && tem(bolso, tr.quer) ? ' is-pode' : ''}${dica?.chave === `${b.id}:${i}` ? ' is-dica' : ''}`}
                     disabled={feita || fim} onClick={() => trocar(b, i, tr)}>
                     {lado(tr.quer)}<span className="ldj-rolo__seta" aria-hidden="true">→</span>{lado(tr.da)}
                   </button>
@@ -87,6 +125,7 @@ export default function Rolo({ t, caso: casoId, onFim }) {
       </div>
 
       <div className="ldj__acoes">
+        {!fim && falhas > 0 && <button type="button" className="lk-botao lk-botao--papel" onClick={darDica}>{G('dica_botao')}</button>}
         {!fim && <button type="button" className="lk-botao lk-botao--papel" onClick={reiniciar}>{G('recomecar')}</button>}
         {fim && !ganhou && <button type="button" className="lk-botao lk-botao--papel" onClick={reiniciar}>{G('tentar')}</button>}
         {fim && <button type="button" className="lk-botao lk-botao--principal" onClick={() => onFim({ ok: ganhou, flags: ganhou ? caso.flags : [], itens: ganhou && caso.levar ? [caso.alvo] : [], pistas: [] })}>{G('continuar')}</button>}

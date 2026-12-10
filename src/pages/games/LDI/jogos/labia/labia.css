@@ -19,3 +19,7 @@
 .ldj-labia__tons { display: flex; flex-direction: column; gap: 6px; width: 100%; }
 .ldj-labia__tom { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; font: 800 1rem/1.25 var(--lk-letra) !important; text-transform: none !important; }
 .ldj-labia__tom small { font: 800 .72rem var(--lk-letra); text-transform: uppercase; letter-spacing: .12em; color: currentColor; opacity: .7; }
+
+/* dica pedida: o tom certo pisca (keyframe ldj-dica vem de investigacao.css) */
+.ldj-labia__tom.is-dica { animation: ldj-dica 1s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .ldj-labia__tom.is-dica { animation: none; filter: drop-shadow(0 0 10px var(--lk-ambar)); } }

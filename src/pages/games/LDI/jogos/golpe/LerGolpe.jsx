@@ -22,6 +22,8 @@ export default function LerGolpe({ t, caso: casoId, onFim }) {
   const [erros, setErros] = useState(0)
   const [retorno, setRetorno] = useState(null) // { ok, pose }
   const [prazo, setPrazo] = useState(1)
+  const [ultimoErro, setUltimoErro] = useState(null) // { pose, resp } do último erro
+  const [dica, setDica] = useState(null) // { texto, resp }
   const fim = rodada >= luta.sequencia.length || erros >= luta.erros
   const timer = useRef(0), inicioRodada = useRef(0)
 
@@ -30,7 +32,7 @@ export default function LerGolpe({ t, caso: casoId, onFim }) {
     clearInterval(timer.current)
     const pose = luta.sequencia[rodada]
     const ok = resp === CERTA[pose]
-    if (ok) { somEscolha(); setAcertos(a => a + 1) } else setErros(e => e + 1)
+    if (ok) { somEscolha(); setAcertos(a => a + 1) } else { setErros(e => e + 1); setUltimoErro({ pose, resp }); setDica(null) }
     setRetorno({ ok, pose, resp })
     setTimeout(() => { setRetorno(null); setRodada(r => r + 1) }, 900)
   }, [rodada, fim, retorno, luta])
@@ -60,7 +62,13 @@ export default function LerGolpe({ t, caso: casoId, onFim }) {
   }, [responder, rodada])
 
   const venceu = fim && acertos >= luta.minimo
-  const reiniciar = () => { setRodada(-1); setAcertos(0); setErros(0); setRetorno(null) }
+  const reiniciar = () => { setRodada(-1); setAcertos(0); setErros(0); setRetorno(null); setDica(null) }
+  // dica: explica o sinal do corpo do golpe em que o jogador errou por último e acende a resposta certa
+  const darDica = () => {
+    const { pose: p, resp } = ultimoErro
+    const certa = CERTA[p]
+    setDica({ texto: G(resp === 'nada' ? `dica_${p}_tempo` : `dica_${p}`), resp: certa })
+  }
   const pose = rodada >= 0 && !fim ? luta.sequencia[rodada] : null
 
   return (
@@ -69,7 +77,7 @@ export default function LerGolpe({ t, caso: casoId, onFim }) {
         <div><small>{G('rotulo')}</small><h2>{T('titulo')}</h2></div>
         <span className="ldj__placar">{G('placar', { n: acertos, total: luta.sequencia.length, e: Math.max(0, luta.erros - erros) })}</span>
       </header>
-      <p className="ldj__dica">{fim ? (venceu ? T('venceu') : G('perdeu')) : rodada < 0 ? T('intro') : G('leia')}</p>
+      <p className="ldj__dica">{fim ? (venceu ? T('venceu') : G('perdeu')) : dica ? dica.texto : rodada < 0 ? T('intro') : G('leia')}</p>
 
       <div className="ldj-golpe__arena">
         <div className="ldj-golpe__prazo" aria-hidden="true"><i style={{ '--v': prazo }} /></div>
@@ -88,13 +96,14 @@ export default function LerGolpe({ t, caso: casoId, onFim }) {
 
       <div className="ldj-golpe__respostas">
         {['alto', 'baixo', 'esperar'].map((r, i) => (
-          <button key={r} type="button" className="lk-botao lk-botao--papel" disabled={rodada < 0 || fim || Boolean(retorno)} onClick={() => responder(r)}>
+          <button key={r} type="button" className={`lk-botao lk-botao--papel${dica?.resp === r ? ' is-dica' : ''}`} disabled={rodada < 0 || fim || Boolean(retorno)} onClick={() => responder(r)}>
             <span className="ldj-golpe__num">{i + 1}</span>{G(`resp_${r}`)}
           </button>
         ))}
       </div>
 
       <div className="ldj__acoes">
+        {ultimoErro && !fim && <button type="button" className="lk-botao lk-botao--papel" onClick={darDica}>{G('dica_botao')}</button>}
         {rodada < 0 && <button type="button" className="lk-botao lk-botao--principal" onClick={() => setRodada(0)}>{G('comecar')}</button>}
         {fim && !venceu && <button type="button" className="lk-botao lk-botao--papel" onClick={reiniciar}>{G('tentar')}</button>}
         {fim && <button type="button" className="lk-botao lk-botao--principal" onClick={() => onFim({ ok: venceu, flags: venceu ? luta.flags : [], itens: [], pistas: [] })}>{G('continuar')}</button>}

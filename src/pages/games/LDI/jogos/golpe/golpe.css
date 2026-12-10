@@ -13,3 +13,7 @@
 .ldj-golpe__respostas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; }
 .ldj-golpe__respostas .lk-botao { flex-direction: column; gap: 2px; font-size: .95rem; min-height: 64px; }
 .ldj-golpe__num { display: grid; place-items: center; width: 24px; height: 24px; background: url('../../assets/ui/selo.webp') center / contain no-repeat; color: var(--lk-tinta); font: 800 .8rem var(--lk-letra); }
+
+/* dica pedida: a resposta certa pra pose do último erro pisca */
+.ldj-golpe__respostas .lk-botao.is-dica { animation: ldj-dica 1s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .ldj-golpe__respostas .lk-botao.is-dica { animation: none; filter: drop-shadow(0 0 10px var(--lk-ambar)); } }

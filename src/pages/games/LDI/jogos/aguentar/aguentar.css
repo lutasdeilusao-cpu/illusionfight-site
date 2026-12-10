@@ -11,3 +11,7 @@
 .ldj-agu__folego i { position: absolute; inset: 2px 3px; background: linear-gradient(90deg, var(--lk-ciano), var(--lk-ambar)); clip-path: inset(0 calc((1 - var(--v)) * 100%) 0 0); }
 .ldj-agu__guarda { min-height: 72px; touch-action: none; user-select: none; -webkit-user-select: none; }
 .ldj-agu__guarda.is-on { transform: translateY(3px) scale(.98); filter: drop-shadow(0 0 10px var(--lk-ciano)); }
+
+/* dica pedida: a guarda (ou a barra de fôlego) pisca */
+.ldj-agu__guarda.is-dica, .ldj-agu__folego.is-dica { animation: ldj-dica 1s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .ldj-agu__guarda.is-dica, .ldj-agu__folego.is-dica { animation: none; filter: drop-shadow(0 0 10px var(--lk-ambar)); } }

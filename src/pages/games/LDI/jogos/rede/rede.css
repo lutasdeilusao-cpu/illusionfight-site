@@ -11,3 +11,7 @@
 .ldj-rede__placa.is-fixa { cursor: default; }
 .ldj-rede__placa:disabled { cursor: default; }
 html.ld-teclado .ldj-rede__placa:focus { outline: 3px solid var(--lk-ambar); outline-offset: -3px; }
+
+/* dica pedida: a placa que precisa girar pisca */
+.ldj-rede__placa.is-dica { animation: ldj-dica 1s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .ldj-rede__placa.is-dica { animation: none; filter: drop-shadow(0 0 10px var(--lk-ambar)); } }

@@ -24,6 +24,8 @@ export default function Telhados({ t, caso: casoId, onFim }) {
   const [acao, setAcao] = useState(null) // { tipo, ate }
   const [resolvidos, setResolvidos] = useState({}) // índice → 'ok' | 'bateu'
   const [resultado, setResultado] = useState(null)
+  const [ultimoErro, setUltimoErro] = useState(null) // { tipo do obstáculo, fez: 'nada' | ação errada }
+  const [dica, setDica] = useState(null) // { texto, zona }
   const inicio = useRef(0), quadro = useRef(0), vivo = useRef({ folego: fase.folego, resolvidos: {} })
 
   const terminar = useCallback(ok => { cancelAnimationFrame(quadro.current); setEstado('fim'); setResultado(ok) }, [])
@@ -38,7 +40,7 @@ export default function Telhados({ t, caso: casoId, onFim }) {
         if (vivo.current.resolvidos[i] || s < o.t + JANELA) return
         vivo.current.resolvidos = { ...vivo.current.resolvidos, [i]: 'bateu' }
         vivo.current.folego -= 1
-        setResolvidos(vivo.current.resolvidos); setFolego(vivo.current.folego)
+        setResolvidos(vivo.current.resolvidos); setFolego(vivo.current.folego); setUltimoErro({ tipo: o.tipo, fez: 'nada' }); setDica(null)
       })
       if (vivo.current.folego <= 0) { terminar(false); return }
       if (s > fase.duracao) { terminar(true); return }
@@ -57,7 +59,7 @@ export default function Telhados({ t, caso: casoId, onFim }) {
     if (i < 0) return
     const certo = PRECISA[fase.obstaculos[i].tipo] === tipo
     if (certo) somEscolha()
-    else vivo.current.folego -= 1
+    else { vivo.current.folego -= 1; setUltimoErro({ tipo: fase.obstaculos[i].tipo, fez: tipo }); setDica(null) }
     vivo.current.resolvidos = { ...vivo.current.resolvidos, [i]: certo ? 'ok' : 'bateu' }
     setResolvidos(vivo.current.resolvidos); setFolego(vivo.current.folego)
   }, [estado, fase])
@@ -72,7 +74,13 @@ export default function Telhados({ t, caso: casoId, onFim }) {
     return () => window.removeEventListener('keydown', h, true)
   }, [agir, estado])
 
-  const reiniciar = () => { vivo.current = { folego: fase.folego, resolvidos: {} }; setFolego(fase.folego); setResolvidos({}); setAcao(null); setAgora(0); setResultado(null); setEstado('pronto') }
+  // dica: explica o obstáculo do último tropeço (o que é, o que fazer e quando) e acende a zona certa
+  const darDica = () => {
+    const { tipo, fez } = ultimoErro
+    const acaoCerta = PRECISA[tipo]
+    setDica({ texto: G(fez === 'nada' ? `dica_${tipo}_tarde` : `dica_${tipo}_trocou`), zona: acaoCerta })
+  }
+  const reiniciar = () => { setDica(null); setUltimoErro(null); vivo.current = { folego: fase.folego, resolvidos: {} }; setFolego(fase.folego); setResolvidos({}); setAcao(null); setAgora(0); setResultado(null); setEstado('pronto') }
   const acertos = Object.values(resolvidos).filter(v => v === 'ok').length
   const pose = acao && agora < acao.ate ? acao.tipo : 'correr'
   // posição na tela: o protagonista fica em 22%; o obstáculo chega nele no tempo `t`
@@ -85,12 +93,12 @@ export default function Telhados({ t, caso: casoId, onFim }) {
         <div><small>{G('rotulo')}</small><h2>{T('titulo')}</h2></div>
         <span className="ldj__placar">{G('folego', { n: Math.max(0, folego) })}</span>
       </header>
-      <p className="ldj__dica">{estado === 'fim' ? (resultado ? T('venceu') : T('perdeu')) : estado === 'pronto' ? G('pronto') : G('instrucao')}</p>
+      <p className="ldj__dica">{estado === 'fim' ? (resultado ? T('venceu') : T('perdeu')) : estado === 'pronto' ? G('pronto') : dica ? dica.texto : G('instrucao')}</p>
       <div className="ldj-tel__alcance" aria-hidden="true"><i style={{ '--v': Math.min(1, acertos / fase.obstaculos.length) }} /></div>
 
       <div className={`ldj-tel__cena${fase.chaoBaixo ? ' is-chao-baixo' : ''}`} style={{ backgroundImage: `url(${fase.fundo || FUNDO})`, backgroundPositionX: `${fundoX}px` }}>
-        <button type="button" className="ldj-tel__zona is-cima" aria-label={G('pular')} onPointerDown={() => agir('pular')} />
-        <button type="button" className="ldj-tel__zona is-baixo" aria-label={G('rolar')} onPointerDown={() => agir('rolar')} />
+        <button type="button" className={`ldj-tel__zona is-cima${dica?.zona === 'pular' ? ' is-dica' : ''}`} aria-label={G('pular')} onPointerDown={() => agir('pular')} />
+        <button type="button" className={`ldj-tel__zona is-baixo${dica?.zona === 'rolar' ? ' is-dica' : ''}`} aria-label={G('rolar')} onPointerDown={() => agir('rolar')} />
         {fase.obstaculos.map((o, i) => {
           const x = xDe(o); if (x < -15 || x > 115) return null
           const perto = Math.abs(o.t - agora) <= 1
@@ -106,6 +114,7 @@ export default function Telhados({ t, caso: casoId, onFim }) {
       <p className="ldj-tel__teclas">{G('teclas')}</p>
 
       <div className="ldj__acoes">
+        {ultimoErro && estado !== 'fim' && <button type="button" className="lk-botao lk-botao--papel" onClick={darDica}>{G('dica_botao')}</button>}
         {estado === 'pronto' && <button type="button" className="lk-botao lk-botao--principal" onClick={() => agir('pular')}>{G('comecar')}</button>}
         {estado === 'fim' && !resultado && <button type="button" className="lk-botao lk-botao--papel" onClick={reiniciar}>{G('tentar')}</button>}
         {estado === 'fim' && <button type="button" className="lk-botao lk-botao--principal" onClick={() => onFim({ ok: resultado, flags: resultado ? fase.flags : [], itens: [], pistas: [] })}>{G('continuar')}</button>}

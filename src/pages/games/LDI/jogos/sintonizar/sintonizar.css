@@ -20,3 +20,7 @@
 .ldj-sint__erro { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border: 3px solid #ff3d5a; border-radius: 50%; pointer-events: none; }
 @keyframes ld-sint-pulsa { 50% { transform: translate(-50%, -50%) scale(1.15); } }
 @media (prefers-reduced-motion: reduce) { .ldj-sint__achou { animation: none; } }
+
+/* dica pedida: o dial (ou as linhas do mapa) pisca (keyframe ldj-dica vem de investigacao.css) */
+.ldj-sint.is-dica-dial .ldj-sint__dial, .ldj-sint.is-dica-mapa .ldj-sint__linhas { animation: ldj-dica 1s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .ldj-sint.is-dica-dial .ldj-sint__dial, .ldj-sint.is-dica-mapa .ldj-sint__linhas { animation: none; filter: drop-shadow(0 0 10px var(--lk-ambar)); } }

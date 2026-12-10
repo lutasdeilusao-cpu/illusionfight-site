@@ -31,3 +31,8 @@
 .ldj-rastro__seca { height: 8px; margin: 0 4px; border-radius: 4px; background: rgba(255, 255, 255, .08); overflow: hidden; }
 .ldj-rastro__seca i { display: block; height: 100%; width: calc(var(--v) * 100%); background: var(--lk-ciano); transition: width .12s linear; }
 @media (prefers-reduced-motion: reduce) { .ldj-rastro__aqui, .ldj-rastro__entrada.is-acesa { animation: none; } }
+
+/* dica pedida: a saída, o objeto ou a entrada certa pisca (keyframe ldj-dica em investigacao.css) */
+.ldj-rastro__trilha.is-dica, .ldj-rastro__objeto.is-dica, .ldj-rastro__entrada.is-dica { animation: ldj-dica 1s ease-in-out infinite; }
+.ldj-rastro__trilha.is-dica img { opacity: 1; filter: none; }
+@media (prefers-reduced-motion: reduce) { .ldj-rastro__trilha.is-dica, .ldj-rastro__objeto.is-dica, .ldj-rastro__entrada.is-dica { animation: none; filter: drop-shadow(0 0 10px var(--lk-ambar)); } }

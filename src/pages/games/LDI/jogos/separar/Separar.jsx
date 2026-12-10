@@ -24,6 +24,8 @@ export default function Separar({ t, caso: casoId, onFim }) {
   const [resta, setResta] = useState(caso.tempo)
   const [comecou, setComecou] = useState(false)
   const [fim, setFim] = useState(null)
+  const [falhas, setFalhas] = useState(0) // sinais perdidos: a partir do 1º aparece o botão de dica
+  const [pedida, setPedida] = useState(null) // etapa em que a dica foi pedida; acompanha os botões ao vivo
   const tela = useRef(null), encaixe = useRef(0)
   const ruido = caso.etapas[Math.min(etapa, caso.etapas.length - 1)]
   // quanto a onda de cancelamento bate com o ruído (0 → 1)
@@ -34,7 +36,7 @@ export default function Separar({ t, caso: casoId, onFim }) {
   // relógio do sinal
   useEffect(() => {
     if (!comecou || fim) return
-    const id = setInterval(() => setResta(r => { if (r <= 0.1) { setFim('perdeu'); return 0 } return r - 0.1 }), 100)
+    const id = setInterval(() => setResta(r => { if (r <= 0.1) { setFim('perdeu'); setFalhas(n => n + 1); return 0 } return r - 0.1 }), 100)
     return () => clearInterval(id)
   }, [comecou, fim])
 
@@ -84,7 +86,16 @@ export default function Separar({ t, caso: casoId, onFim }) {
 
   const arrasta = useRef(null)
   const barraPara = (k, e) => { const r = e.currentTarget.getBoundingClientRect(); setComecou(true); setQual(k); setBotoes(b => ({ ...b, [k]: Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100)) })) }
-  const reiniciar = () => { setEtapa(0); setBotoes({ freq: 50, fase: 50 }); setResta(caso.tempo); setComecou(false); setFim(null) }
+  const reiniciar = () => { setEtapa(0); setBotoes({ freq: 50, fase: 50 }); setResta(caso.tempo); setComecou(false); setFim(null); setPedida(null) }
+  // dica ao vivo: olha qual botão está mais longe do ruído e diz pra que lado girar (não gira por você)
+  let dica = null
+  if (pedida === etapa && !fim) {
+    const sf = ruido.freq - botoes.freq
+    const sp = ((ruido.fase - botoes.fase + 150) % 100) - 50 // fase dá a volta: 100 e 0 são o mesmo ponto
+    const k = Math.abs(sf) >= Math.abs(sp) ? 'freq' : 'fase', d = k === 'freq' ? sf : sp
+    if (bate >= 0.9 || Math.hypot(sf, sp) / caso.tolerancia < 0.1) dica = { k: null, texto: G('dica_segurar') }
+    else dica = { k, texto: G(Math.abs(d) / caso.tolerancia < 0.5 ? 'dica_fino' : 'dica_girar', { botao: G(k), dir: G(d > 0 ? 'dica_direita' : 'dica_esquerda') }) }
+  }
 
   return (
     <div className="ldj ldj-sep" role="dialog" aria-label={T('titulo')}>
@@ -92,10 +103,10 @@ export default function Separar({ t, caso: casoId, onFim }) {
         <div><small>{G('rotulo')}</small><h2>{T('titulo')}</h2></div>
         <span className="ldj__placar">{G('placar', { n: Math.min(etapa + (fim === 'ok' ? 1 : 0), caso.etapas.length), total: caso.etapas.length, s: Math.ceil(resta) })}</span>
       </header>
-      <p className="ldj__dica">{fim === 'ok' ? T('venceu') : fim ? T('perdeu') : comecou ? T(`ruido.${etapa}`) : T('intro')}</p>
+      <p className="ldj__dica">{fim === 'ok' ? T('venceu') : fim ? T('perdeu') : dica ? dica.texto : comecou ? T(`ruido.${etapa}`) : T('intro')}</p>
       <canvas ref={tela} className="ldj-sep__tela" aria-hidden="true" />
       {['freq', 'fase'].map(k => (
-        <div key={k} className={`ldj-sep__botao${qual === k ? ' is-ativo' : ''}`}>
+        <div key={k} className={`ldj-sep__botao${qual === k ? ' is-ativo' : ''}${dica?.k === k ? ' is-dica' : ''}`}>
           <small>{G(k)}</small>
           <div className="ldj-sep__barra" role="slider" tabIndex={0} aria-label={G(k)} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(botoes[k])}
             onFocus={() => setQual(k)} onPointerDown={e => { arrasta.current = k; e.currentTarget.setPointerCapture(e.pointerId); barraPara(k, e) }}
@@ -107,6 +118,7 @@ export default function Separar({ t, caso: casoId, onFim }) {
       <div className="ldj-sep__bate" aria-hidden="true"><i style={{ '--v': bate }} /></div>
       <p className="ldj-sep__teclas">{G('teclas')}</p>
       <div className="ldj__acoes">
+        {!fim && falhas > 0 && <button type="button" className="lk-botao lk-botao--papel" onClick={() => { setPedida(etapa); setComecou(true) }}>{G('dica_botao')}</button>}
         {fim === 'perdeu' && <button type="button" className="lk-botao lk-botao--papel" onClick={reiniciar}>{G('tentar')}</button>}
         {fim && <button type="button" className="lk-botao lk-botao--principal" onClick={() => onFim({ ok: fim === 'ok', flags: fim === 'ok' ? caso.flags : [], itens: [], pistas: fim === 'ok' ? [T('venceu')] : [] })}>{G('continuar')}</button>}
       </div>
