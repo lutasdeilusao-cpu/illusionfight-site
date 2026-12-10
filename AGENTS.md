@@ -60,7 +60,7 @@ Por quê: em 10/12/2026 o limite de 5 h do Claude acabou em 41 min e a semana fo
 - **O Opus não faz braçal**: nada de build, deploy longo, Playwright, Unity ou varredura de log no próprio contexto. Ele manda pra IA local, Neon ou Codex e lê só o resultado.
 - **Delegue por Bash em segundo plano**, com a saída num arquivo, e leia só o fim (`tail -n 40`) ou o resumo pedido. Nunca leia a conversa inteira do operário.
 - **Subagente do Claude (Sonnet/Haiku) é último recurso**: no máximo 1 por sessão por vez, e diga no relatório por que os outros não serviram.
-- **Sem vigia por cron ou Monitor numa sessão do Claude.** Robô de QA, fila e funil rodam como script do Linux (`nohup`/`systemd --user`/`cron`) gravando um relatório em arquivo; a sessão lê o relatório quando o Isaias pedir. Se precisar de análise automática do relatório, quem analisa é a IA local.
+- **[CRÍTICO] Vigia é das IAs menores, nunca do Opus** (Isaias, 10/12/2026: "é só vigilância"). Robô de QA, fila, funil e qualquer acompanhamento de hora em hora rodam como script do Linux (`nohup`/`systemd --user`/`cron`) gravando um relatório em arquivo; se precisar de leitura ou análise automática, quem faz é a IA local (ou OpenCode grátis). Nada de `CronCreate`, `Monitor` ou subagente do Claude pra vigiar. O Opus só lê o relatório pronto quando o Isaias pedir ou quando o vigia avisar de um problema.
 - **Log e print com economia**: `grep`/`tail` no log, nunca o arquivo inteiro; prints juntados numa montagem só por verificação.
 - **Depois de um bloqueio de limite**, volte uma sessão por vez, não todas no mesmo minuto (cada uma regrava o contexto inteiro no cache).
 

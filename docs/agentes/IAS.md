@@ -29,6 +29,7 @@
 | QA com navegador (Playwright) ou Unity | Gemini Neon ou Codex, com a faixa de núcleos do AGENTS.md |
 | Duas opiniões independentes num bug difícil | Codex **e** Gemini em paralelo, Opus compara |
 | Nenhum dos de cima serve (fora do ar, sem cota, precisa de ferramenta do Claude Code) | Subagente Sonnet ou Haiku, 1 por vez, motivo no relatório |
+| Vigia (fila de QA, funil, robô rodando, acompanhamento de hora em hora) | Script do Linux + IA local (OpenCode se ela estiver ocupada). **Nunca** Opus, nunca subagente do Claude |
 | Deploy, versão, texto canônico de marca, decisão de design | Opus (nunca delega) |
 
 ## Paralelizar sem travar o PC
