@@ -198,6 +198,13 @@ export function diasAte(data, hoje = hojeISO()) {
   return Math.round((Date.parse(`${data}T00:00:00Z`) - Date.parse(`${hoje}T00:00:00Z`)) / 86400000)
 }
 
+// Sem LAUNCH_DATE as liberações futuras ficam 80 anos à frente (config/launch.js).
+// Essa data é provisória: nunca mostrar ao visitante ("sai em 15/01/2107"),
+// quem chama cai no texto de "em breve".
+export function dataReal(dataStr) {
+  return dataStr && Number(String(dataStr).slice(0, 4)) < 2090 ? dataStr : null
+}
+
 export function formatarData(dataStr) {
   if (!dataStr) return ''
   const [a, m, d] = dataStr.split('-')

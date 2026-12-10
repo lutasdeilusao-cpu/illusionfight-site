@@ -1,8 +1,7 @@
-import { useState, useRef, useEffect, useCallback, useMemo } from 'react'
+import { useState, useRef, useEffect, useCallback } from 'react'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../../../../context/LanguageContext'
-import { useAuth } from '../../../../context/AuthContext'
-import { LAUNCH_DATE, LAUNCH_ANO, ADMIN_EMAILS } from '../../../../config/launch'
+import { LAUNCH_DATE, LAUNCH_ANO } from '../../../../config/launch'
 import { trackEvent } from '../../../../lib/analytics'
 import banner01 from '../../../../assets/images/banners/banner-01.webp'
 import banner02 from '../../../../assets/images/banners/banner-02.webp'
@@ -31,9 +30,7 @@ const SLIDES = [
 ]
 export default function HeroSlideshow() {
   const { t, locale } = useLanguage()
-  const { user, perfil } = useAuth()
-  const isAdmin = perfil?.is_admin === true || ADMIN_EMAILS.includes(user?.email || '')
-  const slides = useMemo(() => isAdmin ? SLIDES : SLIDES.filter(s => s.link1 !== '/webtoon'), [isAdmin])
+  const slides = SLIDES
   const total = slides.length
   // `saindo` = o slide que acabou de sair: continua visível enquanto some,
   // congelado no zoom em que estava (sem pular de volta pro tamanho 1).

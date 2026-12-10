@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { useLanguage } from '../../../../context/LanguageContext'
 import {
   capituloTemConteudo, diasAte, emBeta, formatarData, localizado, miniaturaCapitulo, numeroCapitulo, rotaCapitulo, rotuloCapitulo,
+  dataReal,
 } from '../../../../lib/webshard/catalogo'
 import CascataLiberacao from './CascataLiberacao'
 import './CapituloLinha.css'
@@ -9,7 +10,8 @@ import './CapituloLinha.css'
 /** Uma linha de capítulo (lista do título e feed do hub). Liberado vira
  *  link; travado mostra a data de saída. `progresso` é o do título inteiro
  *  — só pinta "lendo/lido" se for deste capítulo. */
-export default function CapituloLinha({ titulo, cap, liberado, data, nivel, progresso, mostrarTitulo = false, previa = false }) {
+export default function CapituloLinha({ titulo, cap, liberado, data: dataBruta, nivel, progresso, mostrarTitulo = false, previa = false }) {
+  const data = dataReal(dataBruta)
   const { t, locale } = useLanguage()
   const temConteudo = capituloTemConteudo(cap)
   const doCapitulo = progresso?.cap === cap.id ? progresso : null

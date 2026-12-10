@@ -78,7 +78,7 @@ export default function Navbar({ hidden, onSearchOpen }) {
 
   const navLinks = [
     ['assinar', '/assinar/'], ['calendario', '/calendario/'],
-    ...(isAdmin ? [['webtoon', '/webtoon/']] : []),
+    ['webtoon', '/webtoon/'],
     ['watch', '/watch/'],
     ['historias', '/historias/'], ['games', '/games/'], ['musicas', '/musicas/'],
     ['mundo', '/universos/'], ['autor', '/autor/'],
