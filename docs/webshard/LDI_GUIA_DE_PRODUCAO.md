@@ -112,7 +112,7 @@ Diminuir a letra até caber não é opção. Na adaptação de um conto, toda fa
   - pensamento: nuvem com bolinhas;
   - sussurro: contorno tracejado;
   - grito: bordas pontudas, que podem sair do painel sem sair da área segura.
-- **A fonte oficial vai sempre anexada.** Descrição em palavras não basta: a página 17 do cap. 08 saiu em fonte redonda. Anexar `Artes/Personagens/Objetos/Baloes_LetreiroOficial.png` (balões de páginas aprovadas) quando houver vaga, ou uma página aprovada na correção.
+- **A fonte oficial vai sempre anexada.** Descrição em palavras não basta: a página 17 do cap. 08 saiu em fonte redonda. Anexar `Personagens/Objetos/Baloes_LetreiroOficial.png` (balões de páginas aprovadas) quando houver vaga, ou uma página aprovada na correção.
 - Balão só existe com diálogo exato fornecido. "NÃO HÁ REGRAS!!!" é texto gráfico de impacto, nunca balão.
 - O balão aponta sem dúvida pra quem fala. Não depender só da cor: posição e cauda também identificam.
 - Acento, cedilha e pontuação precisam sobreviver à redução.
@@ -176,7 +176,7 @@ Personagem novo com fala ganha cor antes da página: escolher um tom que não se
 
 Ordem: capa → aviso de idade → divulgação → história → **gancho em glitch** → divulgação → créditos. Na linha principal, são 4 páginas de abertura e 3 de encerramento.
 
-- **Capa:** usar a arte oficial quando existir (`Artes/Personagens/Capas_Contos/` nos contos).
+- **Capa:** usar a arte oficial quando existir (`Personagens/Capas_Contos/` nos contos).
 - **Logos oficiais da capa:** ficam em `MARKETING/Sociais Bases/Logos/`. Toda capa ANEXA `LogoEnglish.png` (topo) e `LogoSquareEn.png` (selo IF, canto inferior direito), e o prompt manda copiar exatamente como no arquivo. Capa de outro capítulo não serve de referência de logo.
 - **Gancho em glitch (última página da história, obrigatório):**
   - Modelos: `MAIN/02/PT/63.png`, `MAIN/03/PT/62.png` e `MAIN/06/PT/57.png` (anexar duas delas).
@@ -191,7 +191,7 @@ Ordem: capa → aviso de idade → divulgação → história → **gancho em gl
   - Linha pequena: "VISITE O PORTAL PARA VER O QUE ACONTECE AGORA."
 - **Selo "BRUUUTAAALLL!!!":** gag no espírito do "Toasty!".
   - Texto igual nos três idiomas: três U, três A, três L e três !.
-  - Arte: o Pajé de olhos saltados. O arquivo `Brutal.png` está hoje em `_LIXEIRA_2026-10-27/Personagens/WEBTOON/`: devolver pra `Artes/Personagens/Objetos/` antes de usar.
+  - Arte: o Pajé de olhos saltados. O arquivo `Brutal.png` está hoje em `_LIXEIRA_2026-10-27/Personagens/WEBTOON/`: devolver pra `Personagens/Objetos/` antes de usar.
   - No máximo um por capítulo, no golpe mais espetacular do MEIO da luta, nunca no clímax nem no golpe final.
   - O Pajé olha pra dentro da página. Tamanho: uns 35% da largura, inclinado 8–10°.
 - **Rodapé de glossário:** `*[Termo] — [explicação curta]. illusionfight.com/universos`, legível e dentro da área segura.
@@ -247,7 +247,7 @@ Ordem: capa → aviso de idade → divulgação → história → **gancho em gl
 - **Machucado não atravessa cenas.** A marca de briga some na cena seguinte, a não ser que a história diga o contrário.
 - **A roupa não muda dentro da cena.** Troca só entre cenas. Objeto e figurino continuam de uma página pra outra.
 
-### 8.4 Lugares oficiais (em `Artes/Personagens/`)
+### 8.4 Lugares oficiais (em `Personagens/`)
 
 | Elemento | Arquivo | O que governa |
 |---|---|---|
@@ -329,7 +329,7 @@ A obra tem dois acabamentos, com contraste proposital:
 - **Cotidiano e humor:** comic expressivo, com volume e luz de cinema, sem virar anime chapado, chibi ou 3D.
 - **Ação ou emoção séria:** virada drástica para o **semirrealista quase realista**, com volume, textura e atuação contida. O primeiro ataque sério pode marcar a virada.
 
-Rosto, roupa, ferimento e geografia não mudam quando o acabamento muda. A ficha fixa a aparência; a página fixa o acabamento. **O bloco de estilo vai escrito por extenso em toda página** (o modelo não conhece este guia), com as âncoras `Artes/Personagens/Estilo/AncoraSemiRealista1.png` e `AncoraSemiRealista2.png` anexadas.
+Rosto, roupa, ferimento e geografia não mudam quando o acabamento muda. A ficha fixa a aparência; a página fixa o acabamento. **O bloco de estilo vai escrito por extenso em toda página** (o modelo não conhece este guia), com as âncoras `Personagens/Estilo/AncoraSemiRealista1.png` e `AncoraSemiRealista2.png` anexadas.
 
 Bloco do semirrealista:
 
