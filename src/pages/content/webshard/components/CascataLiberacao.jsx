@@ -1,5 +1,5 @@
 import { useLanguage } from '../../../../context/LanguageContext'
-import { formatarData } from '../../../../lib/webshard/catalogo'
+import { dataReal, formatarData } from '../../../../lib/webshard/catalogo'
 import './CascataLiberacao.css'
 
 const DEGRAUS = [
@@ -14,7 +14,8 @@ const DEGRAUS = [
  *  de quem está vendo leva "você". */
 export default function CascataLiberacao({ liberacao, nivel }) {
   const { t } = useLanguage()
-  if (!liberacao) return null
+  // Datas provisórias (sem lançamento marcado) não aparecem pro visitante.
+  if (!liberacao || Object.values(liberacao).some(d => !dataReal(d))) return null
   return (
     <span className="ws-cascata">
       {DEGRAUS.map(d => (

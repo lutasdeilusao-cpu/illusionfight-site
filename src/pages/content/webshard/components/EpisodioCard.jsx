@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../../../../context/LanguageContext'
-import { capituloTemConteudo, formatarData, localizado, miniaturaCapitulo, numeroCapitulo, rotaCapitulo } from '../../../../lib/webshard/catalogo'
+import { capituloTemConteudo, dataReal, formatarData, localizado, miniaturaCapitulo, numeroCapitulo, rotaCapitulo } from '../../../../lib/webshard/catalogo'
 import './EpisodioCard.css'
 
 /** Capa de um capítulo numa fileira do lobby. Liberado abre a leitura;
  *  travado fica em preto e branco com a data em que sai. */
-export default function EpisodioCard({ titulo, cap, liberado, data, progresso }) {
+export default function EpisodioCard({ titulo, cap, liberado, data: dataBruta, progresso }) {
+  const data = dataReal(dataBruta)
   const { t, locale } = useLanguage()
   const doCapitulo = progresso?.cap === cap.id ? progresso : null
   const pct = doCapitulo?.total ? Math.min(100, Math.round((doCapitulo.pagina / doCapitulo.total) * 100)) : 0

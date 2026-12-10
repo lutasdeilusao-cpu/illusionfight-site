@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../../../../context/LanguageContext'
 import {
-  capituloTemConteudo, formatarData, localizado, miniaturaCapitulo, rotaCapitulo, rotaTitulo, rotuloCapitulo,
+  capituloTemConteudo, dataReal, formatarData, localizado, miniaturaCapitulo, rotaCapitulo, rotaTitulo, rotuloCapitulo,
 } from '../../../../lib/webshard/catalogo'
 import Reacoes from '../../../../components/Reacoes/Reacoes'
 import CascataLiberacao from './CascataLiberacao'
@@ -10,7 +10,8 @@ import './LeitorFim.css'
 
 /** Fim do capítulo: reagir, seguir pro próximo (ou saber quando sai),
  *  compartilhar, voltar pra lista. */
-export default function LeitorFim({ titulo, cap, proximo, proximoLiberado, proximoData, nivel, idioma, isAdmin, onCompartilhar, avisoCompartilhar }) {
+export default function LeitorFim({ titulo, cap, proximo, proximoLiberado, proximoData: proximoDataBruta, nivel, idioma, isAdmin, onCompartilhar, avisoCompartilhar }) {
+  const proximoData = dataReal(proximoDataBruta)
   const { t, locale } = useLanguage()
   const proximoReal = proximo && capituloTemConteudo(proximo)
 

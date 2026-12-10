@@ -38,10 +38,11 @@ const CHIPS = [
   { key: 'musicas', rota: '/musicas' },
 ]
 const DESTAQUES = [
-  { key: 'webshard', arte: banner02, rota: '/webtoon', info: '/webtoon' },
   // Gangues na frente (10/12/2026): quem chega de fora (vaga no LinkedIn) vai
   // primeiro pros jogos — 42 de 276 abriram o Gangues, o mais visitado depois da home.
   { key: 'gangues', arte: banner03, rota: '/games/ldi-gangues', info: '/games' },
+  // Quadrinho logo depois (10/12/2026): reaberto pro público, cap. 01 livre.
+  { key: 'webshard', arte: banner02, rota: '/webtoon', info: '/webtoon' },
   { key: 'livro', arte: banner01, rota: '/historias/lutas-de-ilusao/capitulo-01', info: '/universos/lutas-de-ilusao' },
   { key: 'musicas', arte: banner04, rota: '/musicas', info: '/musicas' },
 ]
@@ -84,7 +85,7 @@ function Cartaz({ to, img, titulo, sub, selo, travado, onClick, quadrado }) {
 }
 
 function Destaque({ t, isAdmin }) {
-  const itens = useMemo(() => isAdmin ? DESTAQUES : DESTAQUES.filter(d => d.key !== 'webshard'), [isAdmin])
+  const itens = DESTAQUES
   const [ativo, setAtivo] = useState(0)
   const toque = useRef(null)
   useEffect(() => {
@@ -160,7 +161,7 @@ export default function HomeStreaming() {
   return (
     <div className="hs">
       <nav className="hs-chips" aria-label={t('home.meta_title')}>
-        {(isAdmin ? CHIPS : CHIPS.filter(c => c.key !== 'quadrinhos')).map(c => <Link key={c.key} to={c.rota} onClick={() => trackEvent('home_stream_chip', { chip: c.key })}>{t(c.rotulo || `home.stream.chips.${c.key}`)}</Link>)}
+        {CHIPS.map(c => <Link key={c.key} to={c.rota} onClick={() => trackEvent('home_stream_chip', { chip: c.key })}>{t(c.rotulo || `home.stream.chips.${c.key}`)}</Link>)}
       </nav>
 
       <Destaque t={t} isAdmin={isAdmin} />
@@ -168,7 +169,7 @@ export default function HomeStreaming() {
 
       <div className="hs-pravoce"><PraVoce /></div>
 
-      {isAdmin && eps.length > 0 && (
+      {eps.length > 0 && (
         <Fileira titulo={t('home.stream.row_webshard')} rota="/webtoon" verTudo={t('home.stream.ver_tudo')}>
           {eps.map(({ ep, livre }) => (
             <Cartaz key={ep.id} to={`/webtoon/${ep.id}`} img={miniaturaCapitulo(tituloLegado(), ep, locale)} travado={!livre}

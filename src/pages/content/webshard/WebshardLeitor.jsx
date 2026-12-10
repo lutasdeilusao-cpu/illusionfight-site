@@ -11,7 +11,7 @@ import { notificationManager } from '../../../lib/notificationManager'
 import { useTrackedSession } from '../../../lib/sessionAnalytics'
 import { trackEvent } from '../../../lib/analytics'
 import {
-  capituloPorId, formatarData, idiomaInicial, localizado, paginasDe, rotaCapitulo, rotaTitulo, rotuloCapitulo, vizinhos,
+  capituloPorId, dataReal, formatarData, idiomaInicial, localizado, paginasDe, rotaCapitulo, rotaTitulo, rotuloCapitulo, vizinhos,
 } from '../../../lib/webshard/catalogo'
 import { lerProgresso, salvarProgresso } from '../../../lib/webshard/progresso'
 import { useBarraAutoOculta } from '../../../hooks/useBarraAutoOculta'
@@ -142,7 +142,7 @@ export default function WebshardLeitor({ titulo, capId }) {
           <p className="ws-leitor-bloqueado__texto">
             {!cap
               ? t('webShard.leitor.nao_encontrado')
-              : dataPara(cap)
+              : dataReal(dataPara(cap))
                 ? t('webShard.leitor.bloqueado', { data: formatarData(dataPara(cap)) })
                 : t('webShard.leitor.bloqueado_sem_data')}
           </p>

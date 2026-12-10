@@ -37,7 +37,6 @@ export default function LatestEpisodes() {
   const lista = episodios.filter(ep => !featured.some(f => f.id === ep.id) && !ep.especial && ep.paginas > 0)
   const liberadoFeatured = featured.length > 0
 
-  if (!isAdmin) return null
 
   return (
     <section ref={ref} className="episodes reveal" id="episodios">

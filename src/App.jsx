@@ -104,6 +104,15 @@ function SoAdmin({ children }) {
 }
 
 // Só administrador (sem creator): ferramentas de teste
+// WEB SHARD reaberto pro público em 10/12/2026 (pedido do Isaias: "ninguém tá
+// lendo o quadrinho"); o acesso por capítulo segue o dado (so_admin, beta,
+// cascata). Só os Agradecimentos continuam fechados pra quem não é admin.
+function AgradecimentosSoAdmin({ children }) {
+  const { param, slug } = useParams()
+  const ehAgradecimentos = param === 'agradecimentos' || slug === 'agradecimentos'
+  return ehAgradecimentos ? <SoAdminMesmo to="/">{children}</SoAdminMesmo> : children
+}
+
 function SoAdminMesmo({ children, to = '/games' }) {
   const { user, perfil, carregando } = useAuth()
   if (import.meta.env.DEV && user && localStorage.getItem('ldi-qa-admin') === '1') return children
@@ -238,9 +247,9 @@ export default function App() {
         {/* Mundo → Universos (migração v10.205.0): a rota antiga não morre. */}
         <Route path="/mundo" element={<LegacyLivroRedirect to="/universos" />} />
         <Route path="/mundo/:universo" element={<LegacyLivroRedirect to="/universos/:universo" />} />
-        <Route path="/webtoon" element={<SoAdminMesmo to="/"><WebshardHub /></SoAdminMesmo>} />
-        <Route path="/webtoon/:param" element={<SoAdminMesmo to="/"><WebshardRota /></SoAdminMesmo>} />
-        <Route path="/webtoon/:slug/:cap" element={<SoAdminMesmo to="/"><WebshardRota /></SoAdminMesmo>} />
+        <Route path="/webtoon" element={<WebshardHub />} />
+        <Route path="/webtoon/:param" element={<AgradecimentosSoAdmin><WebshardRota /></AgradecimentosSoAdmin>} />
+        <Route path="/webtoon/:slug/:cap" element={<AgradecimentosSoAdmin><WebshardRota /></AgradecimentosSoAdmin>} />
         {/* privada, sem link em lugar nenhum — ver comentário no import acima */}
         <Route path="/preview-privado/webtoon-00-comparar" element={<WebtoonCompare />} />
         <Route path="/games/toptrumps/confronto" element={<SoAdminMesmo><Confronto /></SoAdminMesmo>} />
