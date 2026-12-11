@@ -7,7 +7,7 @@ Fonte: `src/config/version.js` (HEAD) e git log dos últimos 4 dias.
 
 | Jogo | Versão |
 |---|---|
-| Site (SiteLDI) | 10.487.175 (no ar — correções do relatório de QA da Fernanda; site vendido como 100% grátis, assinatura "em breve") |
+| Site (SiteLDI) | 10.487.176 (no ar — correções do relatório de QA da Fernanda; site vendido como 100% grátis, assinatura "em breve") |
 | LDI Tama | 4.6.1 |
 | Jack Dream Beer | 0.14.12 (JACK_PREVIEW_VERSION; JACK_VERSION 5.4.1) |
 | LDI Lendas | 3.67.3 |
@@ -27,7 +27,7 @@ Fonte: `src/config/version.js` (HEAD) e git log dos últimos 4 dias.
 | Outros (PP, TM, KP) | 2.3.2, 6.0.4, 1.4.2 |
 
 ## Em andamento (com comando para retomar, se houver)
-- **Relatório de QA da Fernanda (11/12, v10.487.175).** Corrigidos busca, rodapé, /assinar (100% grátis), datas "em 2027", 404 sem redirecionar, vinheta pulável e 1x por sessão, títulos atrás da navbar, pausa do Lendas. Pendentes: QA-04 (comentários), QA-13 (layout desktop dos jogos), QA-15 (acessibilidade dos canvas), Gangues sem "voltar aos games", arte das cartas do Trunfo. QA-14 (música): não pôr trilha; a Rádio Nina cobre isso.
+- **Relatório de QA da Fernanda (11/12, v10.487.175–176).** Corrigidos busca, rodapé, /assinar (100% grátis), datas "em 2027", 404 sem redirecionar, vinheta pulável e 1x por sessão, títulos atrás da navbar, pausa do Lendas. Pendentes: QA-04 (comentários), QA-13 (layout desktop dos jogos), QA-15 (acessibilidade dos canvas), Gangues sem "voltar aos games", arte das cartas do Trunfo. QA-14 (música): não pôr trilha; a Rádio Nina cobre isso.
 - **Super Trunfo Confronto.** Revisão visual QA6 na main local (site 10.487.167, TS 6.7.8). Abertura com sprites dos cinco modelos, som e revelação em sequência. Mesas com fundo próprio, retratos dos rivais e balão junto ao falante. Diálogos desktop ampliados e estante com silhuetas dos troféus bloqueados. Importados 46 retratos (031–076) em WebP 683×1024. Build local e QA nos cinco modos com 166 verificações sem falhas, além de 33 a 360 px. Grade em `/tmp/st-qa6-grade.jpg`. A migração SQL da carteira continua sem aplicação. Ver [SUPER_TRUNFO_ENTREGA4](../Games/TopTrumps/SUPER_TRUNFO_ENTREGA4.md).
 - **Jack Dream Beer: resíduos da visão do Isaias (07/12).** Não confirmado no git: combos e poder especial de Jack, Kim e Nina; HP no topo da tela (o HUD 1951 entrou em 0.14.9/0.14.11, conferir se cobre). Depois de cada bloco, rodar o Bot de Caos do Jack (ver doc `qa-caos-jack` na memória; conferir o comando antes de rodar).
 - Nenhuma outra tarefa de código em execução segundo o git.

@@ -1,5 +1,11 @@
 [
  {
+  "data": "2026-12-11",
+  "area": "Site",
+  "texto": "correções do relatório de QA da Fernanda (v10.487.175)",
+  "versao": null
+ },
+ {
   "data": "2026-12-10",
   "area": "ESTADO",
   "texto": "versões no ar 10.487.174 / Lendas 3.67.2",
@@ -892,11 +898,5 @@
   "area": null,
   "texto": "Redesenha o Jack Dream Beer em noir anos 50: cidade com luz por lugar, clima, cena viva, itens, maleta e modo de trabalho",
   "versao": "10.487.54"
- },
- {
-  "data": "2026-12-04",
-  "area": null,
-  "texto": "Transforma os comerciantes do Jack em cenas de balcão",
-  "versao": "10.487.53"
  }
 ]
