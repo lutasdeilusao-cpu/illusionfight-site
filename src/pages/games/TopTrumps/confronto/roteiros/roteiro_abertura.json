@@ -1,0 +1,86 @@
+[
+  {
+    "pose": "paje_oi",
+    "pt": "Opa, chegou na área, meu cria! Senta aqui que o vovô tava te esperando.",
+    "en": "Yo, you made it, kiddo! Pull up a seat, gramps was waiting for you.",
+    "es": "¡Epa, llegaste a la zona, criatura! Siéntate que el abuelo te estaba esperando."
+  },
+  {
+    "pose": "paje_cartas",
+    "pt": "Trouxe cinco cartas pra gente brincar de Super Trunfo clássico. Coisa raiz, sem cassino, sem drama.",
+    "en": "Brought five cards so we can play some classic Super Trunfo. Old-school, no casino, no drama.",
+    "es": "Traje cinco cartas para jugar al Super Trunfo clásico. De raíz, sin casino, sin drama."
+  },
+  {
+    "pose": "paje_pensando",
+    "pt": "É simples que nem andar de bike: escolhe o atributo e o maior número leva. Tá ligado, né?",
+    "en": "It's easy as riding a bike: pick an attribute and the highest number wins. You feel me?",
+    "es": "Es fácil como andar en bici: eliges un atributo y gana el número más alto. ¿Captas, no?"
+  },
+  {
+    "pose": "paje_rindo",
+    "pt": "E relaxa, coração, se errar eu não zoô. Prometo... talvez só um pouquinho.",
+    "en": "And relax, sweetheart, if you mess up I won't roast you. Promise... maybe just a little.",
+    "es": "Y tranquilo, corazón, si te equivocas no te burlo. Lo prometo... quizá solo un poquito."
+  },
+  {
+    "pose": "paje_cartas",
+    "pt": "Olha esse deck, tá? Cada carta tem seu jeito. A tua sorte é que o vovô aqui tá generoso hoje.",
+    "en": "Check this deck, yeah? Every card's got its own vibe. Lucky you, gramps is feeling generous today.",
+    "es": "Mira este mazo, ¿sí? Cada carta tiene su estilo. Tu suerte es que el abuelo hoy está generoso."
+  },
+  {
+    "pose": "paje_rindo",
+    "pt": "Bora, uma partidinha rápida! Quem perder paga o lanche — brincadeira, seu cringe, é só de zoeira.",
+    "en": "C'mon, quick little match! Loser buys snacks — kidding, you goofball, just messing with you.",
+    "es": "¡Vamos, una partidita rápida! Quien pierda paga la merienda — broma, bobo, es solo relajo."
+  },
+  {
+    "pose": "paje_convite",
+    "pt": "Manda a primeira carta, meu consagrado. O vovô tá pronto pra perder... quer dizer, pra jogar!",
+    "en": "Play your first card, champ. Gramps is ready to lose... I mean, to play!",
+    "es": "Juega tu primera carta, campeón. El abuelo está listo para perder... digo, ¡para jugar!"
+  },
+  {
+    "pose": "paje_entediado",
+    "pt": "Pois é, meu cria... confesso que essa partida foi meio sem sal.",
+    "en": "Well, kid… I have to say that match felt a little tame.",
+    "es": "Pues sí, colega… confieso que esa partida me supo a poco."
+  },
+  {
+    "pose": "paje_pensando",
+    "pt": "Escolher número e torcer é legal, mas cadê a adrenalina? Cadê aquele friozinho na barriga?",
+    "en": "Picking a number and hoping is fine, but where's the adrenaline? Where's that butterflies-in-the-stomach feeling?",
+    "es": "Elegir un número y cruzar los dedos está bien, pero ¿dónde está la adrenalina? ¿Dónde ese cosquilleo en el estómago?"
+  },
+  {
+    "pose": "paje_misterio",
+    "pt": "Agora imagina... luzes, fichas tilintando e um monte de lenda apostando alto. Isso sim é vibe.",
+    "en": "Now imagine... lights, chips clinking and a bunch of legends betting big. That's the vibe.",
+    "es": "Ahora imagina... luces, fichas tintineando y un montón de leyendas apostando fuerte. Eso sí es onda."
+  },
+  {
+    "pose": "paje_convite",
+    "pt": "Te apresento o Cassino do Kronos, meu consagrado. A evolução do Super Trunfo, com gostinho de mistério.",
+    "en": "Let me introduce you to Kronos's Casino, champ. The evolution of Super Trunfo, with a taste of mystery.",
+    "es": "Te presento el Casino de Kronos, campeón. La evolución del Super Trunfo, con sabor a misterio."
+  },
+  {
+    "pose": "paje_rindo",
+    "pt": "Tem mesa pra todo tipo de cria: rua, clube, salão neon... e umas apostas que fazem o vovô suar.",
+    "en": "There's a table for every kind of kid: street, club, neon lounge... and some bets that make gramps sweat.",
+    "es": "Hay mesa para todo tipo de criatura: calle, club, salón neón... y unas apuestas que hacen sudar al abuelo."
+  },
+  {
+    "pose": "paje_misterio",
+    "pt": "Só te digo uma coisa: lá dentro o jogo é outro. Ficha rola solta, e nem tudo é o que parece.",
+    "en": "I'll just say one thing: inside, the game is different. Chips flow free, and not everything is what it seems.",
+    "es": "Solo te digo una cosa: adentro el juego es otro. Las fichas corren libres, y no todo es lo que parece."
+  },
+  {
+    "pose": "paje_convite",
+    "pt": "Então bora, cria? A porta tá aberta e a NeoGuide te espera. Confia no vovô... dessa vez.",
+    "en": "So, are we going, kiddo? The door's open and NeoGuide is waiting. Trust gramps... this time.",
+    "es": "¿Entonces vamos, criatura? La puerta está abierta y NeoGuide te espera. Confía en el abuelo... esta vez."
+  }
+]

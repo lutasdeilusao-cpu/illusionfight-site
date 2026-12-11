@@ -278,6 +278,8 @@ function rotasDoIdioma(L) {
 
 const REDIRECTS = [
   { path: '/games/toptrumps/lobby', target: '/games/multiplayer/lobby?game=toptrumps&mode=free' },
+  { path: '/games/toptrumps/confronto', target: '/games/toptrumps' },
+  { path: '/games/toptrumps/v2', target: '/games/toptrumps' },
   { path: '/mundo', target: '/universos' },
   { path: '/livro', target: '/historias' },
   { path: '/creator', target: '/creators' },

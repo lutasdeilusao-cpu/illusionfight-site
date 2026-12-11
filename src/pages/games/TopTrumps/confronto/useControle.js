@@ -44,7 +44,7 @@ function modoInicial() {
   return window.matchMedia?.('(hover: hover) and (pointer: fine)').matches ? 'teclado' : 'toque'
 }
 
-export default function useControle({ onAcao, ignorarConfirmar = false, qualquerEntrada = false } = {}) {
+export default function useControle({ onAcao, ignorarConfirmar = false, qualquerEntrada = false, ativo = true } = {}) {
   const [modo, setModo] = useState(modoInicial)
   const onAcaoRef = useRef(onAcao)
   const ignorarConfirmarRef = useRef(ignorarConfirmar)
@@ -55,7 +55,7 @@ export default function useControle({ onAcao, ignorarConfirmar = false, qualquer
   qualquerEntradaRef.current = qualquerEntrada
 
   useEffect(() => {
-    if (typeof window === 'undefined') return
+    if (!ativo || typeof window === 'undefined') return
 
     function disparar(acao, origem) {
       if (acao === 'confirmar' && ignorarConfirmarRef.current) return
@@ -73,25 +73,30 @@ export default function useControle({ onAcao, ignorarConfirmar = false, qualquer
       }
       const acao = TECLA_ACAO[e.key]
       if (!acao) return
-      if (acao === 'confirmar' && ignorarConfirmarRef.current) return
+      if (acao === 'confirmar' && (e.repeat || ignorarConfirmarRef.current)) {
+        if (e.repeat) e.preventDefault()
+        return
+      }
       // Se o foco nativo está no botão sair e apertou Enter/Espaço, deixa o clique nativo agir
       if (acao === 'confirmar' && e.target instanceof HTMLElement && e.target.closest('.cf-sair')) return
       e.preventDefault()
       disparar(acao, isSwitch() ? 'controle' : 'teclado')
     }
 
-    function onPointerDown(e) {
-      if (!e.isTrusted) return
+    // A troca de modo pode ocultar as dicas e mover os botões. Espere o clique chegar ao alvo.
+    function onPointerClick(e) {
+      if (!e.isTrusted || !e.pointerType) return
       if (isSwitch()) return
       setModo(e.pointerType === 'mouse' ? 'mouse' : 'toque')
     }
 
     window.addEventListener('keydown', onKeyDown)
-    window.addEventListener('pointerdown', onPointerDown, true)
+    window.addEventListener('click', onPointerClick, true)
 
     // Polling do Gamepad via requestAnimationFrame
     let rafId = 0
     const segurando = new Set()
+    let primeiroQuadro = true
 
     function lerGamepads() {
       let pads = []
@@ -125,13 +130,14 @@ export default function useControle({ onAcao, ignorarConfirmar = false, qualquer
       for (const acao of agora) {
         if (!segurando.has(acao)) {
           segurando.add(acao)
-          disparar(acao, 'controle')
+          if (!primeiroQuadro) disparar(acao, 'controle')
         }
       }
       for (const acao of [...segurando]) {
         if (!agora.has(acao)) segurando.delete(acao)
       }
 
+      primeiroQuadro = false
       rafId = algumConectado ? requestAnimationFrame(lerGamepads) : 0
     }
 
@@ -153,11 +159,11 @@ export default function useControle({ onAcao, ignorarConfirmar = false, qualquer
 
     return () => {
       window.removeEventListener('keydown', onKeyDown)
-      window.removeEventListener('pointerdown', onPointerDown, true)
+      window.removeEventListener('click', onPointerClick, true)
       window.removeEventListener('gamepadconnected', onGamepadConnected)
       if (rafId) cancelAnimationFrame(rafId)
     }
-  }, [])
+  }, [ativo])
 
   const modoEfetivo = isSwitch() ? 'switch' : modo
 

@@ -1,0 +1,205 @@
+{
+  "personagem": "lenna",
+  "cenas": {
+    "pre_desafio": [
+      {
+        "quem": "lenna",
+        "pose": "lenna_convencido",
+        "ambiente": "palco_bastidor",
+        "pt": "Olha pro brilho, amor. Você já perdeu o foco.",
+        "en": "Look at the shine, love. You lost focus.",
+        "es": "Mira el brillo, amor. Ya perdiste el foco."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_focado",
+        "ambiente": "palco_bastidor",
+        "pt": "Foco eu tenho. Hoje o holofote é meu.",
+        "en": "I have focus. Today the spotlight is mine.",
+        "es": "Tengo foco. Hoy el reflector es mío."
+      },
+      {
+        "quem": "lenna",
+        "pose": "lenna_rindo",
+        "ambiente": "palco_bastidor",
+        "pt": "Fofo. Mas o palco só tem espaço pra uma.",
+        "en": "Cute. But the stage only fits one.",
+        "es": "Tierno. Pero el escenario solo tiene espacio para una."
+      },
+      {
+        "quem": "neoguide",
+        "pose": "neoguide_neutro",
+        "ambiente": "palco_bastidor",
+        "pt": "Copa Elemental iniciando. Lenna na mesa.",
+        "en": "Elemental Cup starting. Lenna at the table.",
+        "es": "Copa Elemental iniciando. Lenna en la mesa."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_convencido",
+        "ambiente": "palco_bastidor",
+        "pt": "Então bora ver quem brilha mais.",
+        "en": "Then let's see who shines brighter.",
+        "es": "Entonces veamos quién brilla más."
+      },
+      {
+        "quem": "lenna",
+        "pose": "lenna_focado",
+        "ambiente": "palco_bastidor",
+        "pt": "Amor, eu nem preciso tentar.",
+        "en": "Love, I don't even need to try.",
+        "es": "Amor, ni necesito intentarlo."
+      }
+    ],
+    "vitoria_jogador": [
+      {
+        "quem": "lenna",
+        "pose": "lenna_surpreso",
+        "ambiente": "palco_bastidor",
+        "pt": "Ué! Apagaram meu refletor?",
+        "en": "Huh! Did they dim my spotlight?",
+        "es": "¡Eh! ¿Apagaron mi reflector?"
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_rindo",
+        "ambiente": "palco_bastidor",
+        "pt": "Hoje o brilho virou meu, Lenna!",
+        "en": "Today the shine is mine, Lenna!",
+        "es": "¡Hoy el brillo es mío, Lenna!"
+      },
+      {
+        "quem": "lenna",
+        "pose": "lenna_rindo",
+        "ambiente": "palco_bastidor",
+        "pt": "Tá bom, você brilhou. Só hoje, viu?",
+        "en": "Fine, you shined. Just today, okay?",
+        "es": "Bien, brillaste. Solo hoy, ¿eh?"
+      }
+    ],
+    "derrota_jogador": [
+      {
+        "quem": "lenna",
+        "pose": "lenna_convencido",
+        "ambiente": "palco_bastidor",
+        "pt": "Brilhou? Só eu aqui, amor.",
+        "en": "Shined? Only me here, love.",
+        "es": "¿Brilló? Solo yo aquí, amor."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_surpreso",
+        "ambiente": "palco_bastidor",
+        "pt": "Nem vi o que aconteceu...",
+        "en": "I didn't even see what happened...",
+        "es": "Ni vi qué pasó..."
+      },
+      {
+        "quem": "lenna",
+        "pose": "lenna_rindo",
+        "ambiente": "palco_bastidor",
+        "pt": "Luz demais cega. Acontece. Beijo!",
+        "en": "Too much light blinds. Happens. Kisses!",
+        "es": "Mucha luz ciega. Pasa. ¡Besos!"
+      }
+    ],
+    "revanche": [
+      {
+        "quem": "lenna",
+        "pose": "lenna_focado",
+        "ambiente": "palco_bastidor",
+        "pt": "Revanche? Tá bom, mais um show pra mim.",
+        "en": "Rematch? Fine, one more show for me.",
+        "es": "¿Revancha? Bien, un show más para mí."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_bravo",
+        "ambiente": "palco_bastidor",
+        "pt": "Dessa vez eu não desvio o olhar.",
+        "en": "This time I won't look away.",
+        "es": "Esta vez no desvío la mirada."
+      }
+    ],
+    "blefe": {
+      "aumentar": [
+        {
+          "quem": "lenna",
+          "pose": "lenna_convencido",
+          "ambiente": "palco_bastidor",
+          "pt": "Sobe, amor. O brilho paga.",
+          "en": "Raise it, love. The shine pays.",
+          "es": "Sube, amor. El brillo paga."
+        },
+        {
+          "quem": "lenna",
+          "pose": "lenna_rindo",
+          "ambiente": "palco_bastidor",
+          "pt": "Mais fichas! Que seja um show!",
+          "en": "More chips! Make it a show!",
+          "es": "¡Más fichas! ¡Que sea un show!"
+        },
+        {
+          "quem": "lenna",
+          "pose": "lenna_focado",
+          "ambiente": "palco_bastidor",
+          "pt": "Dobrei. Aguenta meu close?",
+          "en": "Doubled. Can you handle my close-up?",
+          "es": "Doblé. ¿Aguantas mi primer plano?"
+        }
+      ],
+      "pagar": [
+        {
+          "quem": "lenna",
+          "pose": "lenna_neutro",
+          "ambiente": "palco_bastidor",
+          "pt": "Pago. Quero ver tua cara.",
+          "en": "Call. I want to see your face.",
+          "es": "Pago. Quiero ver tu cara."
+        },
+        {
+          "quem": "lenna",
+          "pose": "lenna_convencido",
+          "ambiente": "palco_bastidor",
+          "pt": "Cubri. Surpreende, amor.",
+          "en": "Matched. Surprise me, love.",
+          "es": "Igualé. Sorpréndeme, amor."
+        },
+        {
+          "quem": "lenna",
+          "pose": "lenna_focado",
+          "ambiente": "palco_bastidor",
+          "pt": "Tô dentro. Não me entedia.",
+          "en": "I'm in. Don't bore me.",
+          "es": "Dentro. No me aburras."
+        }
+      ],
+      "correr": [
+        {
+          "quem": "lenna",
+          "pose": "lenna_neutro",
+          "ambiente": "palco_bastidor",
+          "pt": "Não essa. Meu brilho vale mais.",
+          "en": "Not this one. My shine is worth more.",
+          "es": "Esta no. Mi brillo vale más."
+        },
+        {
+          "quem": "lenna",
+          "pose": "lenna_rindo",
+          "ambiente": "palco_bastidor",
+          "pt": "Fugi! Diva também recua, tá?",
+          "en": "I bailed! Divas retreat too, okay?",
+          "es": "¡Hui! Las divas también retroceden, ¿sí?"
+        },
+        {
+          "quem": "lenna",
+          "pose": "lenna_focado",
+          "ambiente": "palco_bastidor",
+          "pt": "Saí fora. Próxima cena.",
+          "en": "I'm out. Next scene.",
+          "es": "Me salgo. Próxima escena."
+        }
+      ]
+    }
+  }
+}

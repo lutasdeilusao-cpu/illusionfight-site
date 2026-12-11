@@ -18,8 +18,8 @@ export default function TelaTitulo({ onAvancar, tt }) {
       onClick={onAvancar}
     >
       <div className="st-titulo-cena" aria-hidden="true">
-        <ArteImg nome="titulo-cena" fallbackNome="mesa" className="st-cena-img is-vertical" decorativa />
-        <ArteImg nome="titulo-cena-h" fallbackNome="mesa" className="st-cena-img is-horizontal" decorativa />
+        <ArteImg nome="salao_saguao_v" fallbackNome="cenas/cassino_fachada" className="st-cena-img is-vertical" decorativa />
+        <ArteImg nome="salao_saguao_h" fallbackNome="cenas/cassino_fachada" className="st-cena-img is-horizontal" decorativa />
       </div>
 
       <div className="st-titulo-conteudo">

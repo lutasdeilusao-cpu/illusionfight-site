@@ -1,0 +1,221 @@
+{
+  "personagem": "kronos",
+  "cenas": {
+    "pre_desafio": [
+      {
+        "quem": "kronos",
+        "pose": "kronos_convencido",
+        "ambiente": "cobertura_kronos",
+        "pt": "Bem-vindo ao topo. Poucos chegam até aqui.",
+        "en": "Welcome to the top. Few make it here.",
+        "es": "Bienvenido a la cima. Pocos llegan aquí."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_focado",
+        "ambiente": "cobertura_kronos",
+        "pt": "Eu não vim visitar. Vim tomar a mesa.",
+        "en": "I didn't come to visit. I came for the table.",
+        "es": "No vine de visita. Vine por la mesa."
+      },
+      {
+        "quem": "kronos",
+        "pose": "kronos_rindo",
+        "ambiente": "cobertura_kronos",
+        "pt": "Tomar a minha mesa? Que ambição deliciosa.",
+        "en": "Take my table? What delicious ambition.",
+        "es": "¿Tomar mi mesa? Qué ambición deliciosa."
+      },
+      {
+        "quem": "neoguide",
+        "pose": "neoguide_neutro",
+        "ambiente": "cobertura_kronos",
+        "pt": "Alerta: aposta máxima liberada na cobertura.",
+        "en": "Alert: maximum bet unlocked at the penthouse.",
+        "es": "Alerta: apuesta máxima en la cobertura."
+      },
+      {
+        "quem": "kronos",
+        "pose": "kronos_focado",
+        "ambiente": "cobertura_kronos",
+        "pt": "Aposte tudo. O seu corpo já é da casa.",
+        "en": "Bet everything. Your body already belongs.",
+        "es": "Apuesta todo. Tu cuerpo ya es de la casa."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_bravo",
+        "ambiente": "cobertura_kronos",
+        "pt": "Meu corpo não, Kronos. Só as fichas.",
+        "en": "Not my body, Kronos. Just the chips.",
+        "es": "Mi cuerpo no, Kronos. Solo las fichas."
+      }
+    ],
+    "vitoria_jogador": [
+      {
+        "quem": "kronos",
+        "pose": "kronos_surpreso",
+        "ambiente": "cobertura_kronos",
+        "pt": "...Um desvio. Raro. Muito raro.",
+        "en": "...A deviation. Rare. Very rare.",
+        "es": "...Una desviación. Rara. Muy rara."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_convencido",
+        "ambiente": "cobertura_kronos",
+        "pt": "A casa também perde, Kronos.",
+        "en": "The house loses too, Kronos.",
+        "es": "La casa también pierde, Kronos."
+      },
+      {
+        "quem": "kronos",
+        "pose": "kronos_neutro",
+        "ambiente": "cobertura_kronos",
+        "pt": "Você venceu uma rodada. O jogo é maior.",
+        "en": "You won a round. The game is bigger.",
+        "es": "Ganaste una ronda. El juego es mayor."
+      },
+      {
+        "quem": "neoguide",
+        "pose": "neoguide_surpreso",
+        "ambiente": "cobertura_kronos",
+        "pt": "Inacreditável... o jogador virou a mesa!",
+        "en": "Unbelievable... the player turned the table!",
+        "es": "¡Increíble... el jugador volteó la mesa!"
+      }
+    ],
+    "derrota_jogador": [
+      {
+        "quem": "kronos",
+        "pose": "kronos_convencido",
+        "ambiente": "cobertura_kronos",
+        "pt": "Como previsto. Sempre como previsto.",
+        "en": "As predicted. Always as predicted.",
+        "es": "Como lo predije. Siempre como lo predije."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_surpreso",
+        "ambiente": "cobertura_kronos",
+        "pt": "Ele sabia... desde o começo.",
+        "en": "He knew... from the start.",
+        "es": "Él lo sabía... desde el principio."
+      },
+      {
+        "quem": "kronos",
+        "pose": "kronos_focado",
+        "ambiente": "cobertura_kronos",
+        "pt": "A ilusão foi sua, nunca minha. Adeus.",
+        "en": "The illusion was yours, never mine. Goodbye.",
+        "es": "La ilusión fue tuya, nunca mía. Adiós."
+      }
+    ],
+    "revanche": [
+      {
+        "quem": "kronos",
+        "pose": "kronos_rindo",
+        "ambiente": "cobertura_kronos",
+        "pt": "Revanche? Coragem ou desespero?",
+        "en": "Rematch? Courage or desperation?",
+        "es": "¿Revancha? ¿Coraje o desesperación?"
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_bravo",
+        "ambiente": "cobertura_kronos",
+        "pt": "Os dois. E isso basta.",
+        "en": "Both. And that's enough.",
+        "es": "Ambos. Y eso basta."
+      },
+      {
+        "quem": "kronos",
+        "pose": "kronos_convencido",
+        "ambiente": "cobertura_kronos",
+        "pt": "Então venha. A casa adora os teimosos.",
+        "en": "Then come. The house loves the stubborn.",
+        "es": "Entonces ven. La casa ama a los tercos."
+      }
+    ],
+    "blefe": {
+      "aumentar": [
+        {
+          "quem": "kronos",
+          "pose": "kronos_convencido",
+          "ambiente": "cobertura_kronos",
+          "pt": "Aumento. O fim se aproxima pra você.",
+          "en": "Raise. The end draws closer for you.",
+          "es": "Subo. El final se acerca para ti."
+        },
+        {
+          "quem": "kronos",
+          "pose": "kronos_focado",
+          "ambiente": "cobertura_kronos",
+          "pt": "Mais fichas. Mais desespero. Perfeito.",
+          "en": "More chips. More desperation. Perfect.",
+          "es": "Más fichas. Más desesperación. Perfecto."
+        },
+        {
+          "quem": "kronos",
+          "pose": "kronos_rindo",
+          "ambiente": "cobertura_kronos",
+          "pt": "Tudo na mesa. Eu já vejo o resultado.",
+          "en": "All on the table. I already see the outcome.",
+          "es": "Todo a la mesa. Ya veo el resultado."
+        }
+      ],
+      "pagar": [
+        {
+          "quem": "kronos",
+          "pose": "kronos_neutro",
+          "ambiente": "cobertura_kronos",
+          "pt": "Pago. Continue a ilusão.",
+          "en": "Call. Continue the illusion.",
+          "es": "Pago. Continúa la ilusión."
+        },
+        {
+          "quem": "kronos",
+          "pose": "kronos_convencido",
+          "ambiente": "cobertura_kronos",
+          "pt": "Coberto. Quero ver até onde vai.",
+          "en": "Covered. I want to see how far you go.",
+          "es": "Cubierto. Quiero ver hasta dónde llegas."
+        },
+        {
+          "quem": "kronos",
+          "pose": "kronos_focado",
+          "ambiente": "cobertura_kronos",
+          "pt": "Dentro. Sem pressa de te quebrar.",
+          "en": "In. No rush to break you.",
+          "es": "Dentro. Sin prisa por quebrarte."
+        }
+      ],
+      "correr": [
+        {
+          "quem": "kronos",
+          "pose": "kronos_neutro",
+          "ambiente": "cobertura_kronos",
+          "pt": "Recuo. Até a casa escolhe batalhas.",
+          "en": "Fold. Even the house picks its battles.",
+          "es": "Me retiro. Hasta la casa elige batallas."
+        },
+        {
+          "quem": "kronos",
+          "pose": "kronos_focado",
+          "ambiente": "cobertura_kronos",
+          "pt": "Não agora. O tempo trabalha pra mim.",
+          "en": "Not now. Time works for me.",
+          "es": "Ahora no. El tiempo trabaja para mí."
+        },
+        {
+          "quem": "kronos",
+          "pose": "kronos_convencido",
+          "ambiente": "cobertura_kronos",
+          "pt": "Fique com essa. A próxima eu levo.",
+          "en": "Keep this one. The next is mine.",
+          "es": "Quédate esa. La próxima es mía."
+        }
+      ]
+    }
+  }
+}

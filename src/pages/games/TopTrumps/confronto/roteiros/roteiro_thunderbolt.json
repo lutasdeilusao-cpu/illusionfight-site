@@ -1,0 +1,205 @@
+{
+  "personagem": "thunderbolt",
+  "cenas": {
+    "pre_desafio": [
+      {
+        "quem": "thunderbolt",
+        "pose": "thunderbolt_convencido",
+        "ambiente": "elevador_dourado",
+        "pt": "Mil e duzentas vitórias. Cadê as tuas?",
+        "en": "Twelve hundred wins. Where are yours?",
+        "es": "Mil doscientas victorias. ¿Y las tuyas?"
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_focado",
+        "ambiente": "elevador_dourado",
+        "pt": "A próxima vai ser a minha. Relaxa.",
+        "en": "The next one will be mine. Relax.",
+        "es": "La próxima será mía. Relájate."
+      },
+      {
+        "quem": "thunderbolt",
+        "pose": "thunderbolt_rindo",
+        "ambiente": "elevador_dourado",
+        "pt": "Relaxa tu. Eu nem aqueci ainda.",
+        "en": "You relax. I haven't even warmed up.",
+        "es": "Relájate tú. Ni he calentado."
+      },
+      {
+        "quem": "neoguide",
+        "pose": "neoguide_neutro",
+        "ambiente": "elevador_dourado",
+        "pt": "Camarote VIP liberado. Apostas valendo.",
+        "en": "VIP booth open. Bets are live.",
+        "es": "Camarote VIP abierto. Apuestas en juego."
+      },
+      {
+        "quem": "thunderbolt",
+        "pose": "thunderbolt_focado",
+        "ambiente": "elevador_dourado",
+        "pt": "Ficha na mesa. Vamos acabar rápido.",
+        "en": "Chips on the table. Let's end this fast.",
+        "es": "Fichas a la mesa. Terminemos rápido."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_bravo",
+        "ambiente": "elevador_dourado",
+        "pt": "Rápido pra quem? Hoje eu te seguro.",
+        "en": "Fast for who? Today I'll hold you.",
+        "es": "¿Rápido para quién? Hoy te freno."
+      }
+    ],
+    "vitoria_jogador": [
+      {
+        "quem": "thunderbolt",
+        "pose": "thunderbolt_surpreso",
+        "ambiente": "elevador_dourado",
+        "pt": "...Estática. Como tu fez isso?",
+        "en": "...Static. How did you pull that off?",
+        "es": "...Estática. ¿Cómo hiciste eso?"
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_rindo",
+        "ambiente": "elevador_dourado",
+        "pt": "Mil duzentas e uma derrotas começam assim.",
+        "en": "Twelve hundred and one losses start like this.",
+        "es": "Mil doscientas una derrotas empiezan así."
+      },
+      {
+        "quem": "thunderbolt",
+        "pose": "thunderbolt_bravo",
+        "ambiente": "elevador_dourado",
+        "pt": "Curte aí. Na próxima eu apago teu brilho.",
+        "en": "Enjoy it. Next time I'll dim your shine.",
+        "es": "Disfrútalo. La próxima apago tu brillo."
+      }
+    ],
+    "derrota_jogador": [
+      {
+        "quem": "thunderbolt",
+        "pose": "thunderbolt_convencido",
+        "ambiente": "elevador_dourado",
+        "pt": "Mil duzentas e uma. Anota aí.",
+        "en": "Twelve hundred and one. Write it down.",
+        "es": "Mil doscientas una. Anótalo."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_surpreso",
+        "ambiente": "elevador_dourado",
+        "pt": "Esse cara é um raio mesmo...",
+        "en": "This guy really is lightning...",
+        "es": "Este tipo sí que es un rayo..."
+      },
+      {
+        "quem": "thunderbolt",
+        "pose": "thunderbolt_rindo",
+        "ambiente": "elevador_dourado",
+        "pt": "Relâmpago não pede licença, irmão.",
+        "en": "Lightning doesn't ask permission, bro.",
+        "es": "El rayo no pide permiso, hermano."
+      }
+    ],
+    "revanche": [
+      {
+        "quem": "thunderbolt",
+        "pose": "thunderbolt_focado",
+        "ambiente": "elevador_dourado",
+        "pt": "Quer revanche? Corajoso. Eu gosto.",
+        "en": "Want a rematch? Bold. I like it.",
+        "es": "¿Revancha? Valiente. Me gusta."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_convencido",
+        "ambiente": "elevador_dourado",
+        "pt": "Corajoso e preparado. Bora.",
+        "en": "Bold and ready. Let's go.",
+        "es": "Valiente y listo. Vamos."
+      }
+    ],
+    "blefe": {
+      "aumentar": [
+        {
+          "quem": "thunderbolt",
+          "pose": "thunderbolt_convencido",
+          "ambiente": "elevador_dourado",
+          "pt": "Subo. Meu nome banca essa ficha.",
+          "en": "Raise. My name backs this chip.",
+          "es": "Subo. Mi nombre respalda esta ficha."
+        },
+        {
+          "quem": "thunderbolt",
+          "pose": "thunderbolt_rindo",
+          "ambiente": "elevador_dourado",
+          "pt": "Mais alto. Aguenta o trovão?",
+          "en": "Higher. Can you handle the thunder?",
+          "es": "Más alto. ¿Aguantas el trueno?"
+        },
+        {
+          "quem": "thunderbolt",
+          "pose": "thunderbolt_focado",
+          "ambiente": "elevador_dourado",
+          "pt": "Dobrei. Não pisca agora.",
+          "en": "Doubled. Don't blink now.",
+          "es": "Doblé. No pestañees ahora."
+        }
+      ],
+      "pagar": [
+        {
+          "quem": "thunderbolt",
+          "pose": "thunderbolt_neutro",
+          "ambiente": "elevador_dourado",
+          "pt": "Pago. Bora ver.",
+          "en": "Call. Let's see.",
+          "es": "Pago. A ver."
+        },
+        {
+          "quem": "thunderbolt",
+          "pose": "thunderbolt_focado",
+          "ambiente": "elevador_dourado",
+          "pt": "Cobri. Mostra o que tem.",
+          "en": "Matched. Show what you got.",
+          "es": "Igualé. Muestra lo que tienes."
+        },
+        {
+          "quem": "thunderbolt",
+          "pose": "thunderbolt_convencido",
+          "ambiente": "elevador_dourado",
+          "pt": "Tô dentro. Sem susto.",
+          "en": "I'm in. No sweat.",
+          "es": "Dentro. Sin susto."
+        }
+      ],
+      "correr": [
+        {
+          "quem": "thunderbolt",
+          "pose": "thunderbolt_bravo",
+          "ambiente": "elevador_dourado",
+          "pt": "Fora. Não vale meu tempo.",
+          "en": "Out. Not worth my time.",
+          "es": "Fuera. No vale mi tiempo."
+        },
+        {
+          "quem": "thunderbolt",
+          "pose": "thunderbolt_neutro",
+          "ambiente": "elevador_dourado",
+          "pt": "Passo essa. Próxima é minha.",
+          "en": "Pass. Next one's mine.",
+          "es": "Paso. La próxima es mía."
+        },
+        {
+          "quem": "thunderbolt",
+          "pose": "thunderbolt_focado",
+          "ambiente": "elevador_dourado",
+          "pt": "Recuo estratégico. Só isso.",
+          "en": "Strategic retreat. That's all.",
+          "es": "Retirada estratégica. Solo eso."
+        }
+      ]
+    }
+  }
+}

@@ -9,9 +9,11 @@ const TRANSPARENT_SVG =
   encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"></svg>')
 
 export default function ArteImg({ nome, fallbackNome = null, alt = '', className = '', decorativa = false }) {
-  const [falhou, setFalhou] = useState(false)
-  const srcPrimario = !falhou ? urlArte(nome) : null
-  const srcFallback = fallbackNome ? urlArte(fallbackNome) : null
+  const [falhas, setFalhas] = useState([])
+  const primario = urlArte(nome)
+  const fallback = fallbackNome && urlArte(fallbackNome)
+  const srcPrimario = primario && !falhas.includes(primario) ? primario : null
+  const srcFallback = fallback && !falhas.includes(fallback) ? fallback : null
   const src = srcPrimario || srcFallback || TRANSPARENT_SVG
   const ehPlaceholder = !srcPrimario && !srcFallback
 
@@ -21,9 +23,9 @@ export default function ArteImg({ nome, fallbackNome = null, alt = '', className
       alt={decorativa ? '' : alt}
       aria-hidden={decorativa ? 'true' : undefined}
       className={`${className}${ehPlaceholder ? ' is-arte-placeholder' : ''}`}
-      data-arte-prevista={ehPlaceholder ? `${nome}.webp` : undefined}
+      data-arte-prevista={!srcPrimario ? `${nome}.webp` : undefined}
       onError={() => {
-        if (!falhou) setFalhou(true)
+        if (!ehPlaceholder) setFalhas(anteriores => [...anteriores, src])
       }}
       draggable={false}
     />

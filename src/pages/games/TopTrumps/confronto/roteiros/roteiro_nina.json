@@ -1,0 +1,213 @@
+{
+  "personagem": "nina",
+  "cenas": {
+    "pre_desafio": [
+      {
+        "quem": "nina",
+        "pose": "nina_focado",
+        "ambiente": "camarim",
+        "pt": "Joga sério ou levanta da cadeira.",
+        "en": "Play serious or leave the chair.",
+        "es": "Juega en serio o levántate de la silla."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_convencido",
+        "ambiente": "camarim",
+        "pt": "Eu treino pra isso, Nina. Pode vir.",
+        "en": "I train for this, Nina. Bring it.",
+        "es": "Entreno para esto, Nina. Dale."
+      },
+      {
+        "quem": "nina",
+        "pose": "nina_bravo",
+        "ambiente": "camarim",
+        "pt": "Treino sem foco é só barulho.",
+        "en": "Training without focus is just noise.",
+        "es": "Entrenar sin foco es solo ruido."
+      },
+      {
+        "quem": "neoguide",
+        "pose": "neoguide_neutro",
+        "ambiente": "camarim",
+        "pt": "Desafio oficial. Nada de distração na mesa.",
+        "en": "Official challenge. No distractions at the table.",
+        "es": "Desafío oficial. Sin distracciones en la mesa."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_focado",
+        "ambiente": "camarim",
+        "pt": "Beleza. Então valendo de verdade.",
+        "en": "Fine. Then for real.",
+        "es": "Bien. Entonces en serio."
+      },
+      {
+        "quem": "nina",
+        "pose": "nina_convencido",
+        "ambiente": "camarim",
+        "pt": "Sempre foi de verdade. Presta atenção.",
+        "en": "It was always real. Pay attention.",
+        "es": "Siempre fue en serio. Presta atención."
+      }
+    ],
+    "vitoria_jogador": [
+      {
+        "quem": "nina",
+        "pose": "nina_surpreso",
+        "ambiente": "camarim",
+        "pt": "...Boa leitura. Você merece essa.",
+        "en": "...Good read. You earned it.",
+        "es": "...Buena lectura. Te la ganaste."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_rindo",
+        "ambiente": "camarim",
+        "pt": "Técnica contra técnica. Hoje eu levei.",
+        "en": "Skill against skill. Today I took it.",
+        "es": "Técnica contra técnica. Hoy gané yo."
+      },
+      {
+        "quem": "nina",
+        "pose": "nina_neutro",
+        "ambiente": "camarim",
+        "pt": "Levou. Mas eu já vi onde você erra.",
+        "en": "You won. But I already saw where you slip.",
+        "es": "Ganaste. Pero ya vi dónde fallas."
+      }
+    ],
+    "derrota_jogador": [
+      {
+        "quem": "nina",
+        "pose": "nina_convencido",
+        "ambiente": "camarim",
+        "pt": "Precisão ganha de sorte. Sempre.",
+        "en": "Precision beats luck. Always.",
+        "es": "La precisión le gana a la suerte. Siempre."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_surpreso",
+        "ambiente": "camarim",
+        "pt": "Tu não deu uma brecha sequer...",
+        "en": "You didn't give an inch...",
+        "es": "No dejaste ni una abertura..."
+      },
+      {
+        "quem": "nina",
+        "pose": "nina_focado",
+        "ambiente": "camarim",
+        "pt": "Brecha é luxo. Treina mais e volta.",
+        "en": "Openings are a luxury. Train more and come back.",
+        "es": "Las brechas son lujo. Entrena más y vuelve."
+      }
+    ],
+    "revanche": [
+      {
+        "quem": "nina",
+        "pose": "nina_focado",
+        "ambiente": "camarim",
+        "pt": "Revanche aceita. Mas sobe o nível.",
+        "en": "Rematch accepted. But raise your level.",
+        "es": "Revancha aceptada. Pero sube el nivel."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_bravo",
+        "ambiente": "camarim",
+        "pt": "Pode crer. Agora eu não erro.",
+        "en": "You bet. I won't miss now.",
+        "es": "Claro. Ahora no fallo."
+      },
+      {
+        "quem": "nina",
+        "pose": "nina_bravo",
+        "ambiente": "camarim",
+        "pt": "Então prova. Sem desculpa dessa vez.",
+        "en": "Then prove it. No excuses this time.",
+        "es": "Entonces demuéstralo. Sin excusas."
+      }
+    ],
+    "blefe": {
+      "aumentar": [
+        {
+          "quem": "nina",
+          "pose": "nina_convencido",
+          "ambiente": "camarim",
+          "pt": "Aumento. Minha mão aguenta.",
+          "en": "Raise. My hand can take it.",
+          "es": "Subo. Mi mano aguanta."
+        },
+        {
+          "quem": "nina",
+          "pose": "nina_focado",
+          "ambiente": "camarim",
+          "pt": "Subi. Decide logo.",
+          "en": "Raised. Decide now.",
+          "es": "Subí. Decide ya."
+        },
+        {
+          "quem": "nina",
+          "pose": "nina_bravo",
+          "ambiente": "camarim",
+          "pt": "Mais fichas. Você confia no seu jogo?",
+          "en": "More chips. Do you trust your game?",
+          "es": "Más fichas. ¿Confías en tu juego?"
+        }
+      ],
+      "pagar": [
+        {
+          "quem": "nina",
+          "pose": "nina_neutro",
+          "ambiente": "camarim",
+          "pt": "Pago. Quero ver sua carta.",
+          "en": "Call. I want to see your card.",
+          "es": "Pago. Quiero ver tu carta."
+        },
+        {
+          "quem": "nina",
+          "pose": "nina_focado",
+          "ambiente": "camarim",
+          "pt": "Cubri. Sem drama.",
+          "en": "Called. No drama.",
+          "es": "Igualé. Sin drama."
+        },
+        {
+          "quem": "nina",
+          "pose": "nina_convencido",
+          "ambiente": "camarim",
+          "pt": "Dentro. Joga.",
+          "en": "In. Play.",
+          "es": "Dentro. Juega."
+        }
+      ],
+      "correr": [
+        {
+          "quem": "nina",
+          "pose": "nina_neutro",
+          "ambiente": "camarim",
+          "pt": "Fora. Essa mão não vale o risco.",
+          "en": "Out. This hand isn't worth the risk.",
+          "es": "Fuera. Esta mano no vale el riesgo."
+        },
+        {
+          "quem": "nina",
+          "pose": "nina_focado",
+          "ambiente": "camarim",
+          "pt": "Recuo. Jogada inteligente também vence.",
+          "en": "I fold. Smart plays win too.",
+          "es": "Me retiro. La jugada inteligente también gana."
+        },
+        {
+          "quem": "nina",
+          "pose": "nina_bravo",
+          "ambiente": "camarim",
+          "pt": "Não agora. Mas eu volto.",
+          "en": "Not now. But I'll be back.",
+          "es": "Ahora no. Pero vuelvo."
+        }
+      ]
+    }
+  }
+}

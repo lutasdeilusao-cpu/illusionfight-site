@@ -1,49 +1,49 @@
 // Mesa de partida do Super Trunfo LDI (faixas + roleta + baralho + PPT, contra a IA).
 import { useEffect, useMemo, useRef, useState } from 'react'
-import dados from './cartas.json'
+import { POOL_POR_TIER, TODAS_CARTAS } from './catalogo'
+import { prepararDeckParaMesa } from './nivel'
+import { aumentarAposta, apostarTurno, fecharTurnoAposta, registrarResultadoPartida } from './carteira'
+import { marcarTutorialVisto } from './save'
+import { TelaAposta, TelaBlefe } from './telas/TelasSecundarias'
+import CenaDialogo, { falasDaGuia, falasDoRival } from './telas/CenaDialogo'
+import FalasMesa, { RIVAIS_POR_MESA, ReacoesJogador } from './FalasMesa'
 import * as R from './regras'
 import Carta, { ATRIBUTOS_ORDEM } from './Carta'
 import CartaZoom from './CartaZoom'
-import Slot from './Slot'
-import { LequeMao, MesaCartas, ModalSair, PainelPPT, PlacarFinal } from './MesaCartas'
+import Slot, { SaldoAnimado } from './Slot'
+import { AcoesPlacar, LequeMao, MesaCartas, ModalSair, PainelPPT, PlacarFinal, moverAtrib, primeiroAtribLivre } from './MesaCartas'
 import { explicarResultado, nomeDesafio } from './explicacao'
 import useControle from './useControle'
+import ArteImg from './telas/ArteImg'
 import BarraDicas from './telas/BarraDicas'
-
-function primeiroAtribLivre(gastos) {
-  return ATRIBUTOS_ORDEM.find(k => !gastos.includes(k)) || null
-}
-
-function moverAtrib(atual, direcao, gastos) {
-  const livres = ATRIBUTOS_ORDEM.filter(k => !gastos.includes(k))
-  if (!livres.length) return null
-  const idx = atual ? ATRIBUTOS_ORDEM.indexOf(atual) : -1
-  if (idx === -1) return livres[0]
-  const dr = direcao === 'baixo' ? 1 : direcao === 'cima' ? -1 : 0
-  const dc = direcao === 'direita' ? 1 : direcao === 'esquerda' ? -1 : 0
-  let r = Math.floor(idx / 3)
-  let c = idx % 3
-  for (let passo = 0; passo < 9; passo++) {
-    r = (r + dr + 3) % 3
-    c = (c + dc + 3) % 3
-    if (passo === 2 && (dr !== 0 || dc !== 0)) {
-      const posLivre = livres.indexOf(atual)
-      const delta = (dr > 0 || dc > 0) ? 1 : -1
-      return livres[(posLivre + delta + livres.length) % livres.length]
-    }
-    const cand = ATRIBUTOS_ORDEM[r * 3 + c]
-    if (!gastos.includes(cand)) return cand
-  }
-  return livres[0]
-}
-
 function prefereMovimentoReduzido() {
   return typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 }
-
-export default function MesaPartida({ onSairMesa, tt }) {
-  const [p, setP] = useState(() => R.novaPartida(dados.cartas))
-  const [desafios, setDesafios] = useState(() => R.sortearDesafios())
+function resultadoJackpot({ d, r, vJ: [j], vIA: [ia] }) {
+  return r === 1 && ((['alvo', 'estouro'].includes(d.tipo) && j === d.alvo) || Math.abs(j - ia) >= 30)
+}
+export default function MesaPartida({ onSairMesa, tt, mesa, deck, slot, save, onSave, onResultado, onRevanche, trofeu }) {
+  const [p, setP] = useState(() => {
+    const pool = mesa.id === 'rua' ? POOL_POR_TIER.free
+      : mesa.id === 'clube' ? [...POOL_POR_TIER.free, ...POOL_POR_TIER.elite] : TODAS_CARTAS
+    const rival = mesa.deckRival ?? R.embaralhar(pool).slice(0, deck.length)
+    return R.novaPartida(null, deck.length, [
+      prepararDeckParaMesa(deck, mesa), prepararDeckParaMesa(rival, mesa),
+    ])
+  })
+  const [rival] = useState(() => mesa.rival ?? R.embaralhar(RIVAIS_POR_MESA[mesa.id] ?? RIVAIS_POR_MESA.treino)[0])
+  const [cena, setCena] = useState(mesa.revanche ? 'revanche' : 'pre_desafio')
+  const [blefe, setBlefe] = useState(null)
+  const falasBlefe = falasDoRival(rival, 'blefe')
+  const [inicioFalaBlefe] = useState(() => Math.floor(Math.random() * 3))
+  const falaBlefe = acao => {
+    const opcoes = falasBlefe[acao]
+    return opcoes?.[(inicioFalaBlefe + p.turno - 1) % opcoes.length]
+  }
+  const aposta = useRef(null)
+  const apostaAlta = useRef(false)
+  const [saldoPartida, setSaldoPartida] = useState(0)
+  const [desafios, setDesafios] = useState(() => R.desafiosDaMesa(mesa))
   const [fase, setFase] = useState('escolha')
   const [escolhida, setEscolhida] = useState(null)
   const [zoomIdx, setZoomIdx] = useState(null)
@@ -63,25 +63,32 @@ export default function MesaPartida({ onSairMesa, tt }) {
   const [focoPpt, setFocoPpt] = useState(0)
   const [confirmarSair, setConfirmarSair] = useState(false)
   const [focoSair, setFocoSair] = useState(0)
+  const [reacaoJogador, setReacaoJogador] = useState(null)
+  const [reacaoRival, setReacaoRival] = useState(null)
   const timersMao = useRef([])
-
   const nomeAtrib = useMemo(() => {
     const mapa = {}
     for (const k of ATRIBUTOS_ORDEM) mapa[k] = tt(`cf.atrib_${k}`)
     return mapa
   }, [tt])
-
   const quem = r => (r === 1 ? tt('cf.voce') : r === -1 ? tt('cf.ia') : tt('cf.empate'))
-
   function limparTimersMao() {
     timersMao.current.forEach(clearTimeout)
     timersMao.current = []
   }
-
   useEffect(() => () => limparTimersMao(), [])
-
+  useEffect(() => {
+    if (!reacaoJogador) return undefined
+    const t = setTimeout(() => { setReacaoJogador(null); setReacaoRival(null) }, 3200)
+    return () => clearTimeout(t)
+  }, [reacaoJogador])
+  function enviarReacao(tipo) {
+    const id = Date.now()
+    setReacaoJogador({ tipo, id })
+    const mapa = { rindo: 'derrota', bravo: 'vitoria', surpreso: 'aposta_alta', serio: 'entrada' }
+    setReacaoRival({ evento: mapa[tipo] ?? 'entrada', pulso: id })
+  }
   const maoJogador = p?.jogadores?.[0]?.mao || []
-
   useEffect(() => {
     limparTimersMao()
     if (fase !== 'escolha' || !maoJogador.length) return
@@ -100,13 +107,11 @@ export default function MesaPartida({ onSairMesa, tt }) {
     timersMao.current.push(t0)
     return () => limparTimersMao()
   }, [fase, p?.turno])
-
   function finalizarConfirmacao(carta) {
     setCartaJ(carta)
     setCartaIA(R.iaEscolherCarta(p.jogadores[1].mao, desafios))
-    setFase('round')
+    setFase(mesa.apostaMin ? 'aposta' : 'round')
   }
-
   function confirmarCarta(cartaAlvo = escolhida) {
     if (!cartaAlvo || estadoMao === 'voando' || estadoMao === 'embaralhando') return
     setEscolhida(cartaAlvo)
@@ -115,7 +120,6 @@ export default function MesaPartida({ onSairMesa, tt }) {
     setEstadoMao('voando')
     timersMao.current.push(setTimeout(() => finalizarConfirmacao(cartaAlvo), 380))
   }
-
   useEffect(() => {
     if (fase === 'round') {
       setFocoAtrib(prev => (prev && !gJ.includes(prev) ? prev : primeiroAtribLivre(gJ)))
@@ -123,12 +127,18 @@ export default function MesaPartida({ onSairMesa, tt }) {
       setFocoPpt(0)
     }
   }, [fase, rodada, gJ])
-
+  function sairMesa() {
+    if (aposta.current) {
+      const resultado = fecharTurnoAposta(slot, save, { id: aposta.current, venceu: false })
+      aposta.current = null
+      onSave(resultado.save)
+    }
+    onSairMesa()
+  }
   function abrirConfirmacaoSair() {
     setFocoSair(0)
     setConfirmarSair(true)
   }
-
   function trocarCartaMao(delta) {
     if (!maoJogador.length) return
     const idxAtual = maoJogador.indexOf(escolhida)
@@ -137,7 +147,6 @@ export default function MesaPartida({ onSairMesa, tt }) {
       : (idxAtual + delta + maoJogador.length) % maoJogador.length
     setEscolhida(maoJogador[prox])
   }
-
   function onAcaoControle(acao) {
     if (confirmarSair) {
       if (acao === 'voltar') { setConfirmarSair(false); return }
@@ -146,12 +155,11 @@ export default function MesaPartida({ onSairMesa, tt }) {
         return
       }
       if (acao === 'confirmar') {
-        if (focoSair === 1) onSairMesa()
+        if (focoSair === 1) sairMesa()
         else setConfirmarSair(false)
       }
       return
     }
-
     if (fase === 'escolha' && zoomIdx !== null) {
       if (acao === 'voltar' || acao === 'inspecionar') setZoomIdx(null)
       else if ((acao === 'esquerda' || acao === 'direita' || acao === 'anterior' || acao === 'proximo') && maoJogador.length) {
@@ -163,9 +171,7 @@ export default function MesaPartida({ onSairMesa, tt }) {
       }
       return
     }
-
     if (acao === 'voltar') { abrirConfirmacaoSair(); return }
-
     if (fase === 'escolha') {
       if (estadoMao === 'voando' || estadoMao === 'embaralhando' || !maoJogador.length) return
       if (acao === 'esquerda' || acao === 'anterior') trocarCartaMao(-1)
@@ -181,7 +187,6 @@ export default function MesaPartida({ onSairMesa, tt }) {
       }
       return
     }
-
     if (fase === 'round') {
       if (acao === 'esquerda' || acao === 'direita' || acao === 'cima' || acao === 'baixo') {
         const prox = moverAtrib(focoAtrib || sel, acao, gJ)
@@ -194,38 +199,60 @@ export default function MesaPartida({ onSairMesa, tt }) {
       }
       return
     }
-
     if (fase === 'resultado') { if (acao === 'confirmar') seguir(); return }
-
     if (fase === 'ppt') {
       if (acao === 'esquerda' || acao === 'cima') setFocoPpt(i => (i - 1 + R.PPT.length) % R.PPT.length)
       else if (acao === 'direita' || acao === 'baixo') setFocoPpt(i => (i + 1) % R.PPT.length)
       else if (acao === 'confirmar') jogarPPT(R.PPT[focoPpt])
       return
     }
-
     if (fase === 'fim_turno') { if (acao === 'confirmar' && !descartando) proximoTurno(); return }
-    if (fase === 'fim') { if (acao === 'confirmar') comecar() }
+    if (fase === 'fim') {
+      if (onRevanche && ['direita', 'esquerda', 'cima', 'baixo'].includes(acao)) setFocoSair(i => 1 - i)
+      if (acao === 'confirmar') focoSair && onRevanche ? onRevanche(rival) : sairMesa()
+    }
   }
-
   const { modo, focoAtivo } = useControle({
     onAcao: onAcaoControle,
+    ativo: !['aposta', 'blefe'].includes(fase) && !cena,
     ignorarConfirmar: fase === 'roleta' && !confirmarSair,
   })
-
-  function comecar() {
-    setP(R.novaPartida(dados.cartas))
-    novoTurno()
+  function confirmarAposta(valor) {
+    if (aposta.current) return
+    const resultado = apostarTurno(slot, save, valor, mesa)
+    if (!resultado.ok) { onSave(resultado.save); return }
+    aposta.current = resultado.id
+    apostaAlta.current = valor > mesa.apostaMin && valor >= mesa.apostaMax * 0.8
+    onSave(resultado.save)
+    const teto = Math.min(500, mesa.apostaMax)
+    const extra = Math.min(valor, teto - valor, resultado.save.fichas)
+    const acao = extra > 0 ? R.decidirBlefe(rival, cartaIA, desafios) : 'pagar'
+    setBlefe({ acao, valor, extra })
+    setFase('blefe')
   }
-
+  function escolherBlefe(escolha) {
+    if (escolha === 'correr') { fecharTurno(-1, false, 'correr'); return }
+    if (escolha === 'aumentar' || blefe.acao === 'aumentar') {
+      const valor = blefe.valor + blefe.extra
+      const resultado = aumentarAposta(slot, save, aposta.current, valor, mesa, escolha === 'aumentar')
+      if (!resultado.ok) return
+      onSave(resultado.save)
+      if (escolha === 'aumentar' && R.decidirBlefe(rival, cartaIA, desafios, true) === 'correr') {
+        fecharTurno(1, false, 'rival_corriu', resultado.save)
+        setCena('rival-corriu')
+        return
+      }
+    }
+    setFase('round')
+  }
   function novoTurno() {
-    setDesafios(R.sortearDesafios())
+    apostaAlta.current = false
+    setDesafios(R.desafiosDaMesa(mesa))
     setEscolhida(null); setZoomIdx(null); setCartaJ(null); setCartaIA(null)
     setRodada(0); setGJ([]); setGIA([]); setSel(null); setHist([]); setPpt([]); setFimTurno(null)
     setDescartando(false)
     setFase('escolha')
   }
-
   function jogar() {
     const d = desafios[rodada]
     const kIA = R.iaEscolherAtributo(cartaIA, desafios, rodada, gIA)
@@ -237,38 +264,52 @@ export default function MesaPartida({ onSairMesa, tt }) {
     })
     setFase('roleta')
   }
-
   function fimDaRoleta() {
     const it = girando
     setHist([...hist, it]); setGJ([...gJ, it.kJ[0]]); setGIA([...gIA, it.kIA[0]])
     setSel(null); setGirando(null)
     setFase('resultado')
   }
-
   function seguir() {
     const res = hist.map(h => h.r)
-    if (rodada < 2 && !R.turnoDecidido(res)) { setRodada(rodada + 1); setFase('round'); return }
+    if (rodada < 2) { setRodada(rodada + 1); setFase('round'); return }
     const w = R.vencedorDoTurno(res)
     if (w === 0) { setFase('ppt'); return }
     fecharTurno(w)
   }
-
   function jogarPPT(m) {
     const mIA = R.pptIA(), r = R.resolverPPT(m, mIA)
     setPpt([...ppt, { m, mIA, r }])
     if (r !== 0) fecharTurno(r, true)
   }
-
-  function fecharTurno(w, porPPT = false) {
+  function fecharTurno(w, porPPT = false, dobra = null, saveAtual = save) {
+    if (mesa.apostaMin && !aposta.current) return
+    const jackpot = hist.some(resultadoJackpot)
+    const liquidacao = fecharTurnoAposta(slot, saveAtual, {
+      id: aposta.current, venceu: w === 1, limpo: hist.length === 3 && hist.every(h => h.r === 1), jackpot: !porPPT && jackpot,
+      correu: dobra === 'correr', rivalCorreu: dobra === 'rival_corriu',
+    })
+    aposta.current = null
+    setSaldoPartida(n => n + liquidacao.lucroLiquido)
     const placar = [...p.placar]
     placar[w === 1 ? 0 : 1] += 1
+    const venceu = placar[0] > placar[1]
+    if (p.turno === p.turnos) {
+      const salvo = registrarResultadoPartida(slot, liquidacao.save, venceu, mesa.id, placar)
+      const final = onResultado?.(salvo, venceu, placar) ?? salvo
+      setSaldoPartida(n => n + final.fichas - liquidacao.save.fichas)
+      onSave(final)
+    } else onSave(liquidacao.save)
     setFimTurno({ w, porPPT })
     setP({ ...p, placar })
     setFase('fim_turno')
   }
-
   function avancarAposDescarte() {
-    if (p.turno >= p.turnos) { setDescartando(false); setFase('fim'); return }
+    if (p.turno >= p.turnos) {
+      setDescartando(false); setFase('fim')
+      setCena(p.placar[0] > p.placar[1] ? 'vitoria_jogador' : 'derrota_jogador')
+      return
+    }
     const tira = (j, c) => {
       const mao = j.mao.filter(x => x !== c)
       return j.pilha.length ? { mao: [...mao, j.pilha[0]], pilha: j.pilha.slice(1) } : { ...j, mao }
@@ -276,38 +317,74 @@ export default function MesaPartida({ onSairMesa, tt }) {
     setP({ ...p, turno: p.turno + 1, jogadores: [tira(p.jogadores[0], cartaJ), tira(p.jogadores[1], cartaIA)] })
     novoTurno()
   }
-
   function proximoTurno() {
     if (descartando) return
-    if (prefereMovimentoReduzido()) { avancarAposDescarte(); return }
+    if (p.turno === p.turnos || save.opcoes.reduzirMovimento || prefereMovimentoReduzido()) { avancarAposDescarte(); return }
     setDescartando(true)
     timersMao.current.push(setTimeout(avancarAposDescarte, 360))
   }
-
+  if (cena === 'rival-corriu') return <CenaDialogo cena={cena} tt={tt} falas={[falaBlefe('correr')]}
+    reduzirMovimento={save.opcoes.reduzirMovimento} onFechar={() => setCena(null)} />
+  if (cena) return <CenaDialogo key={cena} cena={cena} tt={tt} reduzirMovimento={save.opcoes.reduzirMovimento}
+    falas={cena === 'pre_desafio' || cena === 'revanche'
+      ? [...(mesa.falas ?? []), ...falasDoRival(rival, cena)] : falasDoRival(rival, cena)}
+    onFechar={() => setCena(null)} />
+  const fundoMesa = mesa.arena ?? (mesa.id === 'treino' ? 'cenas/cena_varanda' : `mesa_${mesa.id}`)
+  if (fase === 'blefe' && !save.tutoriaisVistos.blefe) return <CenaDialogo cena="blefe-guia" tt={tt}
+    falas={falasDaGuia('blefe')} reduzirMovimento={save.opcoes.reduzirMovimento}
+    onFechar={() => onSave(marcarTutorialVisto(slot, save, 'blefe'))} />
+  if (fase === 'blefe') return <TelaBlefe {...blefe} rival={rival} fundo={fundoMesa} reduzirMovimento={save.opcoes.reduzirMovimento} onEscolher={escolherBlefe}
+    podeAumentar={blefe.acao !== 'aumentar' && blefe.extra > 0} podePagar
+    fala={falaBlefe(blefe.acao)} tt={tt} />
+  if (fase === 'aposta') {
+    return save.tutoriaisVistos.aposta
+      ? <TelaAposta save={save} mesa={mesa} carta={cartaJ} desafios={desafios.map(d => nomeDesafio(d, tt))}
+          onApostar={confirmarAposta} onVoltar={() => setFase('escolha')} onSemSaldo={onSairMesa} tt={tt} />
+      : <CenaDialogo cena="aposta" tt={tt} reduzirMovimento={save.opcoes.reduzirMovimento} onFechar={() => onSave(marcarTutorialVisto(slot, save, 'aposta'))} />
+  }
   const sair = <button className="cf-sair" aria-label={tt('cf.sair')} onClick={abrirConfirmacaoSair}>✕</button>
-
   const modalSair = confirmarSair && (
     <ModalSair
       focoAtivo={focoAtivo}
       focoSair={focoSair}
       onContinuar={() => setConfirmarSair(false)}
-      onSair={onSairMesa}
-      tt={tt}
+      onSair={sairMesa}
+      tt={tt} comAposta={Boolean(aposta.current)}
     />
   )
-
-  const dAtual = desafios[rodada]
-  const ultimoHist = hist[hist.length - 1]
+  const eventoRival = reacaoRival?.evento
+    ?? (fase === 'fim_turno' ? (fimTurno.w === 1 ? 'derrota' : 'vitoria')
+      : fase === 'round' && rodada === 0 && apostaAlta.current ? 'aposta_alta'
+      : fase === 'escolha' && p.turno === 1 ? 'entrada' : null)
+  const rivaisMesa = RIVAIS_POR_MESA[mesa.id] ?? [rival]
+  const dAtual = desafios[rodada], ultimoHist = hist.at(-1)
   const mostrarMesaCartas = ['round', 'resultado', 'ppt', 'fim_turno'].includes(fase)
-
+  const modLabel = mesa.modificador
+    ? (mesa.modificador === 'faixa_dobrada' ? tt('cf.mod_faixa_dobrada') : nomeDesafio({ tipo: mesa.modificador, alvo: '?' }, tt))
+    : null
   return (
-    <div className={`cf is-fase-${fase}${fase === 'roleta' ? ' is-giro' : ''}`}>
+    <div className={`cf st-partida is-fase-${fase}${fase === 'roleta' ? ' is-giro' : ''}`}>
+      <ArteImg nome={fundoMesa} className="st-partida-fundo" decorativa />
       {sair}
       <header className="cf-topo">
         <span>{tt('cf.turno_hud', { atual: p.turno, total: p.turnos })}</span>
+        {modLabel && <span className="st-partida-mod">{modLabel}</span>}
+        {mesa.apostaMin > 0 && <SaldoAnimado valor={save.fichas} reduzir={save.opcoes.reduzirMovimento} tt={tt} />}
         <span>{tt('cf.placar_hud', { pJ: p.placar[0], pIA: p.placar[1] })}</span>
       </header>
-
+      <div className="st-partida-rivais">
+        {[rival, ...rivaisMesa.filter(id => id !== rival)].map(id => (
+          <div key={id} className={`st-partida-lugar${id === rival ? ' is-rival-ativo' : ''}`}>
+            <ArteImg nome={`rivais/${id}`} className="st-mesa-avatar" alt={tt(`cf.hist_rival_${id}`)} />
+            {id === rival && <FalasMesa rival={rival} evento={eventoRival} turno={p.turno} pulso={reacaoRival?.pulso ?? 0} tt={tt}
+              reduzirMovimento={save.opcoes.reduzirMovimento} />}
+          </div>
+        ))}
+        {fase !== 'fim' && (
+          <ReacoesJogador onReagir={enviarReacao} reacao={reacaoJogador}
+            reduzirMovimento={save.opcoes.reduzirMovimento} tt={tt} />
+        )}
+      </div>
       <div className="cf-arena">
         <ol className="cf-objs">
           {desafios.map((d, i) => (
@@ -317,7 +394,6 @@ export default function MesaPartida({ onSairMesa, tt }) {
             </li>
           ))}
         </ol>
-
         {mostrarMesaCartas && (
           <MesaCartas
             cartaJ={cartaJ}
@@ -328,15 +404,15 @@ export default function MesaPartida({ onSairMesa, tt }) {
           />
         )}
       </div>
-
       {fase === 'resultado' && ultimoHist && (
         <div className="cf-painel cf-explicacao-box" role="status" aria-live="polite">
           <p className="cf-explicacao-texto">
+            {ultimoHist.r !== 0 && <ArteImg nome={`reacoes/${ultimoHist.r === 1 ? 'vitoria' : 'derrota'}`}
+              fallbackNome={ultimoHist.r === 1 ? 'ui/slot_simbolo_coroa' : 'verso'} className="st-mesa-reacao-jogador" decorativa />}
             {explicarResultado(ultimoHist.d, ultimoHist.vJ[0], ultimoHist.vIA[0], ultimoHist.r, tt)}
           </p>
         </div>
       )}
-
       {fase === 'fim_turno' && (
         <div className="cf-painel">
           <p>
@@ -349,9 +425,9 @@ export default function MesaPartida({ onSairMesa, tt }) {
           <p>{tt('cf.cartas_turno', { cartaJ: cartaJ.nome, cartaIA: cartaIA.nome })}</p>
         </div>
       )}
-
-      {fase === 'fim' && <PlacarFinal placar={p.placar} tt={tt} />}
-
+      {fase === 'fim' && <PlacarFinal placar={p.placar} tt={tt} saldo={mesa.apostaMin || saldoPartida ? saldoPartida : null}
+        rival={rival} trofeu={trofeu} reduzirMovimento={save.opcoes.reduzirMovimento}
+        fala={falasDoRival(rival, p.placar[0] > p.placar[1] ? 'vitoria_jogador' : 'derrota_jogador').find(f => f.quem !== 'jogador')} />}
       <div className="cf-baixo">
         {fase === 'escolha' && (
           <LequeMao
@@ -364,7 +440,6 @@ export default function MesaPartida({ onSairMesa, tt }) {
             tt={tt}
           />
         )}
-
         {fase === 'round' && (
           <>
             <p className="cf-instr">
@@ -395,26 +470,25 @@ export default function MesaPartida({ onSairMesa, tt }) {
             </div>
           </>
         )}
-
         {fase === 'roleta' && (
           <Slot
-            item={girando}
+            item={girando} sfx={save.opcoes.sfx}
             nomes={nomeAtrib}
             explicacao={explicarResultado(girando.d, girando.vJ[0], girando.vIA[0], girando.r, tt)}
-            onFim={fimDaRoleta}
+            onFim={fimDaRoleta} pausado={confirmarSair}
+            jackpot={Boolean(aposta.current) && resultadoJackpot(girando)}
+            reduzirMovimento={save.opcoes.reduzirMovimento}
           />
         )}
-
         {fase === 'resultado' && (
           <div className="cf-acoes">
             <button className={`cf-btn${focoAtivo && !confirmarSair ? ' is-foco' : ''}`} onClick={seguir}>
-              {rodada < 2 && !R.turnoDecidido(hist.map(h => h.r))
+              {rodada < 2
                 ? tt('cf.proximo_desafio')
                 : tt('cf.resultado_turno')}
             </button>
           </div>
         )}
-
         {fase === 'ppt' && (
           <PainelPPT
             opcoes={R.PPT}
@@ -426,7 +500,6 @@ export default function MesaPartida({ onSairMesa, tt }) {
             tt={tt}
           />
         )}
-
         {fase === 'fim_turno' && (
           <div className="cf-acoes">
             <button
@@ -438,16 +511,10 @@ export default function MesaPartida({ onSairMesa, tt }) {
             </button>
           </div>
         )}
-
-        {fase === 'fim' && (
-          <div className="cf-acoes">
-            <button className={`cf-btn${focoAtivo && !confirmarSair ? ' is-foco' : ''}`} onClick={comecar}>
-              {tt('cf.jogar_de_novo')}
-            </button>
-          </div>
-        )}
+        {fase === 'fim' && <AcoesPlacar tt={tt} campanha={Boolean(mesa.arena)}
+          foco={focoAtivo && !confirmarSair ? focoSair : null} onFoco={setFocoSair} onSair={sairMesa}
+          onRevanche={onRevanche && (() => onRevanche(rival))} />}
       </div>
-
       {fase === 'escolha' && zoomIdx !== null && (
         <CartaZoom
           cartas={maoJogador}

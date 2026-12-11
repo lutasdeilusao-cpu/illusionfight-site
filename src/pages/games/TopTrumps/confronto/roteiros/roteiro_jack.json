@@ -1,0 +1,213 @@
+{
+  "personagem": "jack",
+  "cenas": {
+    "pre_desafio": [
+      {
+        "quem": "jack",
+        "pose": "jack_rindo",
+        "ambiente": "bar_cassino",
+        "pt": "Relaxa, parceiro. Aula de blefe é grátis hoje.",
+        "en": "Relax, pal. Bluff class is free today.",
+        "es": "Tranquilo, socio. Clase de farol gratis hoy."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_focado",
+        "ambiente": "bar_cassino",
+        "pt": "Vamos ver se tu joga tudo que fala.",
+        "en": "Let's see if you play as much as you talk.",
+        "es": "A ver si juegas todo lo que hablas."
+      },
+      {
+        "quem": "jack",
+        "pose": "jack_convencido",
+        "ambiente": "bar_cassino",
+        "pt": "Falar pouco é perder estilo, meu rei.",
+        "en": "Talking less is losing style, my friend.",
+        "es": "Hablar poco es perder estilo, amigo."
+      },
+      {
+        "quem": "neoguide",
+        "pose": "neoguide_neutro",
+        "ambiente": "bar_cassino",
+        "pt": "Mesa do Beco pronta. Aposta mínima no feltro.",
+        "en": "Alley table ready. Minimum bet on the felt.",
+        "es": "Mesa del Callejón lista. Apuesta mínima en el paño."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_convencido",
+        "ambiente": "bar_cassino",
+        "pt": "Então bora. Hoje a sorte tá do meu lado.",
+        "en": "Then let's go. Luck's on my side today.",
+        "es": "Entonces vamos. Hoy la suerte está conmigo."
+      },
+      {
+        "quem": "jack",
+        "pose": "jack_focado",
+        "ambiente": "bar_cassino",
+        "pt": "Sorte eu fabrico. Puxa a cadeira e aprende.",
+        "en": "I make my own luck. Pull up a chair and learn.",
+        "es": "La suerte la fabrico. Silla y aprende."
+      }
+    ],
+    "vitoria_jogador": [
+      {
+        "quem": "jack",
+        "pose": "jack_surpreso",
+        "ambiente": "bar_cassino",
+        "pt": "Eita! Tu me passou a perna bonito.",
+        "en": "Whoa! You pulled a nice one on me.",
+        "es": "¡Uy! Me la jugaste bien bonita."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_rindo",
+        "ambiente": "bar_cassino",
+        "pt": "Quem dá aula aqui agora, parceiro?",
+        "en": "Who's teaching class now, pal?",
+        "es": "¿Quién da la clase ahora, socio?"
+      },
+      {
+        "quem": "jack",
+        "pose": "jack_rindo",
+        "ambiente": "bar_cassino",
+        "pt": "Boa, boa. Mas próxima rodada eu cobro caro.",
+        "en": "Nice one. But next round I'll charge you.",
+        "es": "Buena. Pero la próxima te cobro caro."
+      }
+    ],
+    "derrota_jogador": [
+      {
+        "quem": "jack",
+        "pose": "jack_rindo",
+        "ambiente": "bar_cassino",
+        "pt": "Viu? Nem precisei mentir muito.",
+        "en": "See? Didn't even have to lie much.",
+        "es": "¿Viste? Ni tuve que mentir mucho."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_surpreso",
+        "ambiente": "bar_cassino",
+        "pt": "Tu blefou o tempo todo, seu malandro!",
+        "en": "You were bluffing the whole time, you snake!",
+        "es": "¡Faroleaste todo el tiempo, pillo!"
+      },
+      {
+        "quem": "jack",
+        "pose": "jack_convencido",
+        "ambiente": "bar_cassino",
+        "pt": "Isso aqui é talento, não trapaça. Paga aí.",
+        "en": "That's talent, not cheating. Pay up.",
+        "es": "Esto es talento, no trampa. Paga."
+      }
+    ],
+    "revanche": [
+      {
+        "quem": "jack",
+        "pose": "jack_focado",
+        "ambiente": "bar_cassino",
+        "pt": "Revanche? Adoro cliente que volta.",
+        "en": "Rematch? Love a returning customer.",
+        "es": "¿Revancha? Amo al cliente que vuelve."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_bravo",
+        "ambiente": "bar_cassino",
+        "pt": "Agora eu já conheço teus truques.",
+        "en": "Now I know your tricks.",
+        "es": "Ahora ya conozco tus trucos."
+      },
+      {
+        "quem": "jack",
+        "pose": "jack_rindo",
+        "ambiente": "bar_cassino",
+        "pt": "Truque eu tenho de sobra, rei. Senta.",
+        "en": "I've got tricks to spare, king. Sit.",
+        "es": "Trucos me sobran, rey. Siéntate."
+      }
+    ],
+    "blefe": {
+      "aumentar": [
+        {
+          "quem": "jack",
+          "pose": "jack_convencido",
+          "ambiente": "bar_cassino",
+          "pt": "Sobe aí. Confia no teu parceiro.",
+          "en": "Raise it. Trust your pal.",
+          "es": "Súbele. Confía en tu socio."
+        },
+        {
+          "quem": "jack",
+          "pose": "jack_rindo",
+          "ambiente": "bar_cassino",
+          "pt": "Dobrei. Tá com medo ou tá com fé?",
+          "en": "Doubled. Scared or faithful?",
+          "es": "Doblé. ¿Miedo o fe?"
+        },
+        {
+          "quem": "jack",
+          "pose": "jack_focado",
+          "ambiente": "bar_cassino",
+          "pt": "Mais ficha na mesa. Agora ficou sério.",
+          "en": "More chips in. Now it's serious.",
+          "es": "Más fichas. Ahora se puso serio."
+        }
+      ],
+      "pagar": [
+        {
+          "quem": "jack",
+          "pose": "jack_neutro",
+          "ambiente": "bar_cassino",
+          "pt": "Pago pra ver. Mostra aí.",
+          "en": "I call. Show me.",
+          "es": "Pago para ver. Muéstralo."
+        },
+        {
+          "quem": "jack",
+          "pose": "jack_convencido",
+          "ambiente": "bar_cassino",
+          "pt": "Cubri. Tô curioso com essa tua cara.",
+          "en": "Called. I'm curious about that face.",
+          "es": "Igualo. Me intriga esa cara tuya."
+        },
+        {
+          "quem": "jack",
+          "pose": "jack_focado",
+          "ambiente": "bar_cassino",
+          "pt": "Tô dentro. Vamos ver quem pisca.",
+          "en": "I'm in. Let's see who blinks.",
+          "es": "Dentro. A ver quién pestañea."
+        }
+      ],
+      "correr": [
+        {
+          "quem": "jack",
+          "pose": "jack_surpreso",
+          "ambiente": "bar_cassino",
+          "pt": "Nessa eu pulo fora. Sou malandro, não doido.",
+          "en": "I'm out. I'm slick, not crazy.",
+          "es": "Me bajo. Soy vivo, no loco."
+        },
+        {
+          "quem": "jack",
+          "pose": "jack_neutro",
+          "ambiente": "bar_cassino",
+          "pt": "Deixa quieto. Guardo minha ficha.",
+          "en": "Never mind. I'll keep my chip.",
+          "es": "Déjalo. Guardo mi ficha."
+        },
+        {
+          "quem": "jack",
+          "pose": "jack_rindo",
+          "ambiente": "bar_cassino",
+          "pt": "Fugi bonito. Isso também é jogada.",
+          "en": "Nice escape. That's a move too.",
+          "es": "Hui bonito. Eso también es jugada."
+        }
+      ]
+    }
+  }
+}

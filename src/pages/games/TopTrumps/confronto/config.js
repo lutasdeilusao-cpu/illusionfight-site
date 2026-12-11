@@ -9,7 +9,7 @@ export function isSwitch() {
   return PLATAFORMA === 'switch'
 }
 
-const ARTE_MODS = import.meta.glob('../arte/*.webp', {
+const ARTE_MODS = import.meta.glob('../arte/**/*.webp', {
   eager: true,
   query: '?url',
   import: 'default',

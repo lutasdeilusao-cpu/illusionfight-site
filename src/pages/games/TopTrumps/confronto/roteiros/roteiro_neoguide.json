@@ -1,0 +1,254 @@
+{
+  "boas_vindas": [
+    {
+      "pose": "neoguide_acenando",
+      "pt": "Bem-vindo ao Grande Cassino do Kronos! Eu sou a NeoGuide e vou cuidar de você por aqui.",
+      "en": "Welcome to the Great Kronos Casino! I'm NeoGuide and I'll take care of you around here.",
+      "es": "¡Bienvenido al Gran Casino de Kronos! Soy NeoGuide y cuidaré de ti por aquí."
+    },
+    {
+      "pose": "neoguide_piscando",
+      "pt": "Só fichas LDI, tá? Nada de dinheiro real — aqui a diversão é a única moeda que a gente leva a sério.",
+      "en": "Only LDI chips, okay? No real money — here fun is the only currency we take seriously.",
+      "es": "Solo fichas LDI, ¿eh? Nada de dinero real — aquí la diversión es la única moneda que tomamos en serio."
+    },
+    {
+      "pose": "neoguide_explicando",
+      "pt": "Tem tutorial em cada mesa e um botão Pular se você já for craque. Sem pressa, eu vou te guiando.",
+      "en": "There's a tutorial at every table and a Skip button if you're already a pro. No rush, I'll guide you.",
+      "es": "Hay tutorial en cada mesa y un botón Saltar si ya eres experto. Sin prisa, yo te guío."
+    }
+  ],
+  "mapa": [
+    {
+      "pose": "neoguide_apontando",
+      "pt": "Este é o mapa do cassino. Selecione um salão pra ver o ambiente.",
+      "en": "This is the casino map. Select a hall to preview it.",
+      "es": "Este es el mapa del casino. Selecciona un salón para verlo."
+    },
+    {
+      "pose": "neoguide_explicando",
+      "pt": "Quer jogar? Abra Mesas, Torres ou Copas pelo mapa.",
+      "en": "Ready to play? Open Tables, Towers or Cups from the map.",
+      "es": "¿Quieres jugar? Abre Mesas, Torres o Copas desde el mapa."
+    },
+    {
+      "pose": "neoguide_comemorando",
+      "pt": "Daqui você também abre o álbum, a sala de troféus e as conquistas.",
+      "en": "You can also open the album, trophy room and achievements from here.",
+      "es": "Desde aquí también puedes abrir el álbum, la sala de trofeos y los logros."
+    }
+  ],
+  "carteira": [
+    {
+      "pose": "neoguide_explicando",
+      "pt": "Sua carteira mostra o saldo de fichas. A mesada cai uma vez por dia, e a sequência de 7 dias vai de 300 até 800.",
+      "en": "Your wallet shows your chip balance. Allowance drops once a day, and the 7-day streak goes from 300 up to 800.",
+      "es": "Tu cartera muestra el saldo de fichas. La mesada llega una vez al día, y la racha de 7 días va de 300 hasta 800."
+    },
+    {
+      "pose": "neoguide_apontando",
+      "pt": "O Cofre acumula fichas por hora até um teto que cresce com seu nível. É só coletar quando entrar.",
+      "en": "The Vault piles up chips every hour up to a cap that grows with your level. Just collect it when you log in.",
+      "es": "La Caja fuerte acumula fichas por hora hasta un tope que crece con tu nivel. Solo recógelas al entrar."
+    },
+    {
+      "pose": "neoguide_piscando",
+      "pt": "Ficou abaixo de 25? O Resgate da Casa te dá +100 fichas, até duas vezes por dia. Ninguém fica parado.",
+      "en": "Dropped below 25? The House Rescue gives you +100 chips, up to twice a day. Nobody gets stuck.",
+      "es": "¿Bajaste de 25? El Rescate de la Casa te da +100 fichas, hasta dos veces al día. Nadie se queda parado."
+    }
+  ],
+  "aposta": [
+    {
+      "pose": "neoguide_explicando",
+      "pt": "Antes de girar, escolha quanto apostar. Os limites variam com a mesa e com o seu saldo.",
+      "en": "Choose your wager before you spin. Limits depend on the table and your balance.",
+      "es": "Elige tu apuesta antes de girar. Los límites dependen de la mesa y de tu saldo."
+    },
+    {
+      "pose": "neoguide_comemorando",
+      "pt": "Ganhou o turno? Leva o pote dobrado. Limpo 3×0 ainda rende +25%!",
+      "en": "Won the round? You take the pot doubled. A clean 3–0 even adds +25%!",
+      "es": "¿Ganaste el turno? Te llevas el bote doblado. ¡Un limpio 3–0 suma +25%!"
+    },
+    {
+      "pose": "neoguide_apontando",
+      "pt": "Jackpot é acertar o alvo exato ou vencer com folga de 30 pra cima. Aí o pote ganha +50%.",
+      "en": "A jackpot is hitting the exact target or winning by a margin of 30 or more. That adds +50% to the pot.",
+      "es": "El jackpot es acertar el objetivo exacto o ganar por un margen de 30 o más. Eso suma +50% al bote."
+    }
+  ],
+  "blefe": [
+    {
+      "pose": "neoguide_explicando",
+      "pt": "Antes de revelar, você pode aumentar, pagar ou correr. Blefe é a alma do jogo, mas tem risco.",
+      "en": "Before the reveal, you can raise, call or fold. Bluffing is the soul of the game, but it's risky.",
+      "es": "Antes de revelar, puedes subir, pagar o retirarte. El farol es el alma del juego, pero tiene riesgo."
+    },
+    {
+      "pose": "neoguide_apontando",
+      "pt": "Aumentar sobe a aposta e pressiona os rivais. Pagar mantém o que já tá na mesa. Correr perde só o que você apostou.",
+      "en": "Raise bumps the bet and pressures rivals. Call keeps what's already on the table. Fold only loses what you bet.",
+      "es": "Subir eleva la apuesta y presiona a los rivales. Pagar mantiene lo que ya está en la mesa. Retirarte solo pierde lo que apostaste."
+    },
+    {
+      "pose": "neoguide_piscando",
+      "pt": "Cada desafiante blefa do seu jeito: Jack mente muito, Nina quase nunca, e o Kronos adora apertar.",
+      "en": "Each challenger bluffs their own way: Jack lies a lot, Nina almost never, and Kronos loves to squeeze.",
+      "es": "Cada retador farolea a su manera: Jack miente mucho, Nina casi nunca, y Kronos adora presionar."
+    },
+    {
+      "pose": "neoguide_preocupada",
+      "pt": "Não vai apostar tudo só pra impressionar, hein? Correr na hora certa também é jogada de mestre.",
+      "en": "Don't bet it all just to show off, okay? Folding at the right time is a master move too.",
+      "es": "No lo apuestes todo solo por presumir, ¿eh? Retirarte a tiempo también es jugada de maestro."
+    }
+  ],
+  "loja_packs": [
+    {
+      "pose": "neoguide_apontando",
+      "pt": "Na Loja de Packs, o Pack Rua custa 400 fichas e traz 3 cartas: 78% comum, 19% elite e 3% evento.",
+      "en": "At the Pack Shop, the Street Pack costs 400 chips and brings 3 cards: 78% common, 19% elite and 3% event.",
+      "es": "En la Tienda de Sobres, el Sobre Calle cuesta 400 fichas y trae 3 cartas: 78% común, 19% élite y 3% evento."
+    },
+    {
+      "pose": "neoguide_explicando",
+      "pt": "O Pack Clube custa 1.000 fichas, vem com 5 cartas e garante uma rara. As chances ficam sempre à mostra.",
+      "en": "The Club Pack costs 1,000 chips, comes with 5 cards and guarantees a rare. The odds are always on display.",
+      "es": "El Sobre Club cuesta 1.000 fichas, trae 5 cartas y garantiza una rara. Las probabilidades siempre están a la vista."
+    },
+    {
+      "pose": "neoguide_comemorando",
+      "pt": "O décimo pack seguido sem carta de Evento garante uma.",
+      "en": "The tenth pack in a row without an Event card guarantees one.",
+      "es": "El décimo sobre seguido sin carta de Evento garantiza una."
+    },
+    {
+      "pose": "neoguide_piscando",
+      "pt": "Carta repetida vira ficha na hora: 60 pra comum, 180 pra elite e 450 pra evento. Nada se perde.",
+      "en": "Duplicate cards turn into chips on the spot: 60 for common, 180 for elite and 450 for event. Nothing is wasted.",
+      "es": "Las cartas repetidas se vuelven fichas al instante: 60 para común, 180 para élite y 450 para evento. Nada se pierde."
+    }
+  ],
+  "mesas": [
+    {
+      "pose": "neoguide_apontando",
+      "pt": "Temos Mesa de Rua, Clube, Salão Neon e Mesa Alta. Cada uma tem entrada mínima e teto de nível próprio.",
+      "en": "We have the Street, Club, Neon Lounge and High Roller tables. Each has its own minimum buy-in and level cap.",
+      "es": "Tenemos Mesa de Calle, Club, Salón Neón y Mesa Alta. Cada una tiene entrada mínima y tope de nivel propio."
+    },
+    {
+      "pose": "neoguide_explicando",
+      "pt": "Você enfrenta um rival de cada vez. No Treino dá pra praticar sem gastar ficha.",
+      "en": "Face one rival at a time. You can practice for free at the Training table.",
+      "es": "Te enfrentas a un rival a la vez. En Entrenamiento puedes practicar sin gastar fichas."
+    },
+    {
+      "pose": "neoguide_comemorando",
+      "pt": "Quer subir no ranking? Ele registra sua colocação nas copas.",
+      "en": "Want to climb the rankings? They track your cup placements.",
+      "es": "¿Quieres subir en la clasificación? Registra tus puestos en las copas."
+    }
+  ],
+  "torres": [
+    {
+      "pose": "neoguide_apontando",
+      "pt": "As torres são desafios no estilo arcade: você sobe andar por andar, um rival por vez.",
+      "en": "The towers are arcade-style challenges: you climb floor by floor, one rival at a time.",
+      "es": "Las torres son desafíos estilo arcade: subes piso por piso, un rival a la vez."
+    },
+    {
+      "pose": "neoguide_explicando",
+      "pt": "Torre da Rua tem 6 andares, a de Gala tem 8 e a do Kronos tem 10. Cada uma guarda um troféu no topo.",
+      "en": "The Street Tower has 6 floors, the Gala one has 8 and Kronos's has 10. Each guards a trophy at the top.",
+      "es": "La Torre de Calle tiene 6 pisos, la de Gala 8 y la de Kronos 10. Cada una guarda un trofeo en la cima."
+    },
+    {
+      "pose": "neoguide_preocupada",
+      "pt": "Perder um andar faz você pagar a entrada de novo, mas o progresso anterior fica salvo. Sem pânico!",
+      "en": "Losing a floor means paying the entry again, but earlier progress stays saved. No panic!",
+      "es": "Perder un piso significa pagar la entrada otra vez, pero el progreso anterior queda guardado. ¡Sin pánico!"
+    }
+  ],
+  "copas": [
+    {
+      "pose": "neoguide_comemorando",
+      "pt": "As copas são torneios eliminatórios de 8 lugares e 3 rodadas. O 1º leva 60% do pote!",
+      "en": "Cups are 8-seat, 3-round elimination tournaments. First place takes 60% of the pot!",
+      "es": "Las copas son torneos eliminatorios de 8 puestos y 3 rondas. ¡El 1º se lleva el 60% del bote!"
+    },
+    {
+      "pose": "neoguide_explicando",
+      "pt": "Cada semana uma regra diferente: Copa Nível 50, Livre, Canônica, Elemental, da Banda... é só escolher a sua.",
+      "en": "Every week a different rule: Level 50, Open, Canon, Elemental, Band Cup... just pick yours.",
+      "es": "Cada semana una regla distinta: Copa Nivel 50, Libre, Canónica, Elemental, de la Banda... solo elige la tuya."
+    },
+    {
+      "pose": "neoguide_apontando",
+      "pt": "Vencer uma copa dá troféu temático pra sua Sala de Troféus. Capricha que a estante tá esperando!",
+      "en": "Winning a cup gives a themed trophy for your Trophy Room. Go all out, the shelf is waiting!",
+      "es": "Ganar una copa da un trofeo temático para tu Sala de Trofeos. ¡Esfuérzate, el estante te espera!"
+    }
+  ],
+  "album": [
+    {
+      "pose": "neoguide_explicando",
+      "pt": "O Álbum tem páginas por coleção, com silhueta nos espaços vazios. A carta que falta fica ali, pedindo pra ser achada.",
+      "en": "The Album has pages per collection, with a silhouette in empty slots. The missing card sits there begging to be found.",
+      "es": "El Álbum tiene páginas por colección, con silueta en los huecos vacíos. La carta que falta se queda ahí pidiendo ser encontrada."
+    },
+    {
+      "pose": "neoguide_comemorando",
+      "pt": "Completou uma página? Brilho na hora e prêmio em fichas pra você!",
+      "en": "Completed a page? Instant sparkle and a chip prize for you!",
+      "es": "¿Completaste una página? ¡Brillo al instante y premio en fichas para ti!"
+    },
+    {
+      "pose": "neoguide_piscando",
+      "pt": "E o contador por página mostra quanto falta. Eu adoro ver você colecionando tudo.",
+      "en": "And the per-page counter shows how much is left. I love watching you collect everything.",
+      "es": "Y el contador por página muestra cuánto falta. Me encanta verte coleccionando todo."
+    }
+  ],
+  "trofeus": [
+    {
+      "pose": "neoguide_apontando",
+      "pt": "Bem-vindo à Sala de Troféus! Cada copa, torre e evento tem um troféu com arte própria na estante art-déco.",
+      "en": "Welcome to the Trophy Room! Every cup, tower and event has its own trophy on the art-deco shelf.",
+      "es": "¡Bienvenido a la Sala de Trofeos! Cada copa, torre y evento tiene un trofeo con arte propio en el estante art-déco."
+    },
+    {
+      "pose": "neoguide_explicando",
+      "pt": "Cada troféu guarda a data e a campanha em que você conquistou. É seu histórico de campeão.",
+      "en": "Each trophy records the date and campaign you won it in. It's your champion's history.",
+      "es": "Cada trofeo guarda la fecha y la campaña en que lo conquistaste. Es tu historial de campeón."
+    },
+    {
+      "pose": "neoguide_comemorando",
+      "pt": "Ver a estante cheia é a melhor recompensa. E tem troféu de platina esperando o topo!",
+      "en": "Seeing the shelf full is the best reward. And a platinum trophy is waiting at the top!",
+      "es": "Ver el estante lleno es la mejor recompensa. ¡Y hay un trofeo de platino esperando en la cima!"
+    }
+  ],
+  "conquistas": [
+    {
+      "pose": "neoguide_explicando",
+      "pt": "As conquistas são internas e cada uma dá fichas. A tela mostra liberadas × faltando e o progresso, tipo 7/10.",
+      "en": "Achievements are internal and each one gives chips. The screen shows unlocked vs. missing and progress, like 7/10.",
+      "es": "Los logros son internos y cada uno da fichas. La pantalla muestra desbloqueados vs. faltantes y el progreso, tipo 7/10."
+    },
+    {
+      "pose": "neoguide_preocupada",
+      "pt": "Algumas conquistas são ocultas — eu só dou uma dica de leve. Descobrir faz parte da graça.",
+      "en": "Some achievements are hidden — I'll only give a little hint. Discovering them is half the fun.",
+      "es": "Algunos logros son ocultos — solo doy una pista ligera. Descubrirlos es parte de la gracia."
+    },
+    {
+      "pose": "neoguide_comemorando",
+      "pt": "Complete todas para chegar a 100% e ganhar o troféu de platina.",
+      "en": "Complete them all to reach 100% and earn the platinum trophy.",
+      "es": "Completa todos para llegar al 100% y ganar el trofeo de platino."
+    }
+  ]
+}

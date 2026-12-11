@@ -1,0 +1,22 @@
+{
+  "personagem": "neoguide",
+  "fundo": "cenas/cassino_entrada",
+  "falas": [
+    {
+      "pose": "neoguide_acenando",
+      "texto": {
+        "pt": "Bem-vindo ao Cassino do Kronos! Sou a NeoGuide.",
+        "en": "Welcome to Kronos’s Casino! I’m NeoGuide.",
+        "es": "¡Bienvenido al Casino de Kronos! Soy NeoGuide."
+      }
+    },
+    {
+      "pose": "neoguide_apontando",
+      "texto": {
+        "pt": "Toque ou selecione um salão no mapa para ver o ambiente. Vou aparecer quando você conhecer uma mecânica nova.",
+        "en": "Select a hall on the map to see what it looks like. I’ll pop in when you try something new.",
+        "es": "Selecciona un salón en el mapa para ver cómo es. Apareceré cuando pruebes una mecánica nueva."
+      }
+    }
+  ]
+}

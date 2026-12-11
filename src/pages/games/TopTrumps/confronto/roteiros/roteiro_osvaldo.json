@@ -1,0 +1,205 @@
+{
+  "personagem": "osvaldo",
+  "cenas": {
+    "pre_desafio": [
+      {
+        "quem": "osvaldo",
+        "pose": "osvaldo_neutro",
+        "ambiente": "palco_bastidor",
+        "pt": "Calma, garoto. Rock bom pede tempo.",
+        "en": "Easy, kid. Good rock takes time.",
+        "es": "Calma, chico. El buen rock pide tiempo."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_convencido",
+        "ambiente": "palco_bastidor",
+        "pt": "Tô calmo. Mas vim pra ganhar.",
+        "en": "I'm calm. But I came to win.",
+        "es": "Estoy calmado. Pero vine a ganar."
+      },
+      {
+        "quem": "osvaldo",
+        "pose": "osvaldo_convencido",
+        "ambiente": "palco_bastidor",
+        "pt": "Ganhar é bom. Mas sentir o jogo é melhor.",
+        "en": "Winning is good. But feeling the game is better.",
+        "es": "Ganar está bien. Pero sentir el juego es mejor."
+      },
+      {
+        "quem": "neoguide",
+        "pose": "neoguide_neutro",
+        "ambiente": "palco_bastidor",
+        "pt": "Palco montado. Osvaldo, segura o ritmo.",
+        "en": "Stage set. Osvaldo, hold the rhythm.",
+        "es": "Escenario listo. Osvaldo, mantén el ritmo."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_focado",
+        "ambiente": "palco_bastidor",
+        "pt": "Bora, maestro. Mostra teu som.",
+        "en": "Let's go, maestro. Show your sound.",
+        "es": "Vamos, maestro. Muestra tu sonido."
+      },
+      {
+        "quem": "osvaldo",
+        "pose": "osvaldo_rindo",
+        "ambiente": "palco_bastidor",
+        "pt": "Meu som é pesado. Aguenta a pressão.",
+        "en": "My sound is heavy. Handle the pressure.",
+        "es": "Mi sonido es pesado. Aguanta la presión."
+      }
+    ],
+    "vitoria_jogador": [
+      {
+        "quem": "osvaldo",
+        "pose": "osvaldo_surpreso",
+        "ambiente": "palco_bastidor",
+        "pt": "Boa, garoto. Mandou bem no compasso.",
+        "en": "Nice, kid. You kept the beat.",
+        "es": "Bien, chico. Seguiste el compás."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_rindo",
+        "ambiente": "palco_bastidor",
+        "pt": "Aprendi ouvindo rock de verdade.",
+        "en": "I learned listening to real rock.",
+        "es": "Aprendí escuchando rock de verdad."
+      },
+      {
+        "quem": "osvaldo",
+        "pose": "osvaldo_rindo",
+        "ambiente": "palco_bastidor",
+        "pt": "Aí sim. Volta sempre que quiser tocar.",
+        "en": "Now that's it. Come back whenever you want to jam.",
+        "es": "Así sí. Vuelve cuando quieras tocar."
+      }
+    ],
+    "derrota_jogador": [
+      {
+        "quem": "osvaldo",
+        "pose": "osvaldo_convencido",
+        "ambiente": "palco_bastidor",
+        "pt": "Viu? Devagar, mas no compasso certo.",
+        "en": "See? Slow, but right on beat.",
+        "es": "¿Ves? Despacio, pero en el compás justo."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_surpreso",
+        "ambiente": "palco_bastidor",
+        "pt": "Tu joga igual toca: sem errar.",
+        "en": "You play like you perform: no mistakes.",
+        "es": "Juegas como tocas: sin errores."
+      },
+      {
+        "quem": "osvaldo",
+        "pose": "osvaldo_neutro",
+        "ambiente": "palco_bastidor",
+        "pt": "Tempo é tudo, garoto. Guarda isso.",
+        "en": "Timing is everything, kid. Remember that.",
+        "es": "El tiempo es todo, chico. Recuerda eso."
+      }
+    ],
+    "revanche": [
+      {
+        "quem": "osvaldo",
+        "pose": "osvaldo_focado",
+        "ambiente": "palco_bastidor",
+        "pt": "Revanche? Afina o instrumento e bora.",
+        "en": "Rematch? Tune your instrument and let's go.",
+        "es": "¿Revancha? Afina el instrumento y vamos."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_focado",
+        "ambiente": "palco_bastidor",
+        "pt": "Agora eu tô no teu ritmo.",
+        "en": "Now I'm on your rhythm.",
+        "es": "Ahora estoy en tu ritmo."
+      }
+    ],
+    "blefe": {
+      "aumentar": [
+        {
+          "quem": "osvaldo",
+          "pose": "osvaldo_convencido",
+          "ambiente": "palco_bastidor",
+          "pt": "Sobe a aposta. Rock pede coragem.",
+          "en": "Raise the bet. Rock needs guts.",
+          "es": "Sube la apuesta. El rock pide coraje."
+        },
+        {
+          "quem": "osvaldo",
+          "pose": "osvaldo_focado",
+          "ambiente": "palco_bastidor",
+          "pt": "Dobrei. Sem desafinar agora.",
+          "en": "Doubled. Don't go off-key now.",
+          "es": "Doblé. No desafines ahora."
+        },
+        {
+          "quem": "osvaldo",
+          "pose": "osvaldo_neutro",
+          "ambiente": "palco_bastidor",
+          "pt": "Mais ficha. Segura o solo.",
+          "en": "More chips. Hold the solo.",
+          "es": "Más fichas. Aguanta el solo."
+        }
+      ],
+      "pagar": [
+        {
+          "quem": "osvaldo",
+          "pose": "osvaldo_neutro",
+          "ambiente": "palco_bastidor",
+          "pt": "Pago. Vamos ver tua mão.",
+          "en": "Call. Let's see your hand.",
+          "es": "Pago. Veamos tu mano."
+        },
+        {
+          "quem": "osvaldo",
+          "pose": "osvaldo_convencido",
+          "ambiente": "palco_bastidor",
+          "pt": "Cobri. Toca essa carta aí.",
+          "en": "Matched. Play that card.",
+          "es": "Igualé. Toca esa carta."
+        },
+        {
+          "quem": "osvaldo",
+          "pose": "osvaldo_focado",
+          "ambiente": "palco_bastidor",
+          "pt": "Tô dentro. No compasso.",
+          "en": "I'm in. On beat.",
+          "es": "Dentro. En el compás."
+        }
+      ],
+      "correr": [
+        {
+          "quem": "osvaldo",
+          "pose": "osvaldo_neutro",
+          "ambiente": "palco_bastidor",
+          "pt": "Saí fora. Essa nota não é minha.",
+          "en": "I'm out. That note isn't mine.",
+          "es": "Me salgo. Esa nota no es mía."
+        },
+        {
+          "quem": "osvaldo",
+          "pose": "osvaldo_focado",
+          "ambiente": "palco_bastidor",
+          "pt": "Parei aqui. Melhor perder pouco.",
+          "en": "Stopping here. Better to lose little.",
+          "es": "Paro aquí. Mejor perder poco."
+        },
+        {
+          "quem": "osvaldo",
+          "pose": "osvaldo_convencido",
+          "ambiente": "palco_bastidor",
+          "pt": "Recuei. Show tem outra música.",
+          "en": "Folded. The show has another song.",
+          "es": "Me retiré. El show tiene otra canción."
+        }
+      ]
+    }
+  }
+}

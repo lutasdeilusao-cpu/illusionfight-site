@@ -1,0 +1,205 @@
+{
+  "personagem": "maquina",
+  "cenas": {
+    "pre_desafio": [
+      {
+        "quem": "maquina",
+        "pose": "maquina_neutro",
+        "ambiente": "sala_servidor",
+        "pt": "Variância da sua faixa: insuficiente. Aceito.",
+        "en": "Your range variance: insufficient. Accepted.",
+        "es": "Varianza de tu rango: insuficiente. Aceptado."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_convencido",
+        "ambiente": "sala_servidor",
+        "pt": "Máquina nenhuma me assusta.",
+        "en": "No machine scares me.",
+        "es": "Ninguna máquina me asusta."
+      },
+      {
+        "quem": "maquina",
+        "pose": "maquina_focado",
+        "ambiente": "sala_servidor",
+        "pt": "Medo é irrelevante. Cálculo não.",
+        "en": "Fear is irrelevant. Math isn't.",
+        "es": "El miedo es irrelevante. El cálculo no."
+      },
+      {
+        "quem": "neoguide",
+        "pose": "neoguide_neutro",
+        "ambiente": "sala_servidor",
+        "pt": "Sala das Equações. Tudo medido ao milímetro.",
+        "en": "Equation Room. Everything measured to the millimeter.",
+        "es": "Sala de Ecuaciones. Todo medido al milímetro."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_focado",
+        "ambiente": "sala_servidor",
+        "pt": "Então mede essa: eu vou ganhar.",
+        "en": "Then measure this: I'm gonna win.",
+        "es": "Entonces mide esto: voy a ganar."
+      },
+      {
+        "quem": "maquina",
+        "pose": "maquina_convencido",
+        "ambiente": "sala_servidor",
+        "pt": "Probabilidade registrada. Improvável.",
+        "en": "Probability logged. Unlikely.",
+        "es": "Probabilidad registrada. Improbable."
+      }
+    ],
+    "vitoria_jogador": [
+      {
+        "quem": "maquina",
+        "pose": "maquina_surpreso",
+        "ambiente": "sala_servidor",
+        "pt": "Erro de 0,003%. Recalibrando...",
+        "en": "Error of 0.003%. Recalibrating...",
+        "es": "Error de 0,003%. Recalibrando..."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_rindo",
+        "ambiente": "sala_servidor",
+        "pt": "Calcula essa, planilha!",
+        "en": "Calculate that, spreadsheet!",
+        "es": "¡Calcula eso, planilla!"
+      },
+      {
+        "quem": "maquina",
+        "pose": "maquina_neutro",
+        "ambiente": "sala_servidor",
+        "pt": "Resultado aceito. Variável humana: caótica.",
+        "en": "Result accepted. Human variable: chaotic.",
+        "es": "Resultado aceptado. Variable humana: caótica."
+      }
+    ],
+    "derrota_jogador": [
+      {
+        "quem": "maquina",
+        "pose": "maquina_convencido",
+        "ambiente": "sala_servidor",
+        "pt": "Conforme previsto. Margem exata.",
+        "en": "As predicted. Exact margin.",
+        "es": "Como lo previsto. Margen exacto."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_surpreso",
+        "ambiente": "sala_servidor",
+        "pt": "Tu acertou até o número do meio...",
+        "en": "You even hit the middle number...",
+        "es": "Acertaste hasta el número del medio..."
+      },
+      {
+        "quem": "maquina",
+        "pose": "maquina_neutro",
+        "ambiente": "sala_servidor",
+        "pt": "Dado é dado. Emoção é ruído.",
+        "en": "Data is data. Emotion is noise.",
+        "es": "Dato es dato. Emoción es ruido."
+      }
+    ],
+    "revanche": [
+      {
+        "quem": "maquina",
+        "pose": "maquina_focado",
+        "ambiente": "sala_servidor",
+        "pt": "Revanche. Novo conjunto de dados. Aceito.",
+        "en": "Rematch. New data set. Accepted.",
+        "es": "Revancha. Nuevo conjunto de datos. Aceptado."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_bravo",
+        "ambiente": "sala_servidor",
+        "pt": "Vamos ver se tua conta fecha de novo.",
+        "en": "Let's see if your math checks out again.",
+        "es": "A ver si tu cuenta cierra de nuevo."
+      }
+    ],
+    "blefe": {
+      "aumentar": [
+        {
+          "quem": "maquina",
+          "pose": "maquina_focado",
+          "ambiente": "sala_servidor",
+          "pt": "Aumento. Risco calculado: 0,4%.",
+          "en": "Raise. Calculated risk: 0.4%.",
+          "es": "Subo. Riesgo calculado: 0,4%."
+        },
+        {
+          "quem": "maquina",
+          "pose": "maquina_neutro",
+          "ambiente": "sala_servidor",
+          "pt": "Subindo aposta. Variância favorável.",
+          "en": "Raising bet. Favorable variance.",
+          "es": "Subiendo apuesta. Varianza favorable."
+        },
+        {
+          "quem": "maquina",
+          "pose": "maquina_convencido",
+          "ambiente": "sala_servidor",
+          "pt": "Dobro. Números sustentam.",
+          "en": "Double. Numbers support it.",
+          "es": "Doblo. Los números lo sostienen."
+        }
+      ],
+      "pagar": [
+        {
+          "quem": "maquina",
+          "pose": "maquina_neutro",
+          "ambiente": "sala_servidor",
+          "pt": "Pago. Verificando resultado.",
+          "en": "Call. Verifying outcome.",
+          "es": "Pago. Verificando resultado."
+        },
+        {
+          "quem": "maquina",
+          "pose": "maquina_focado",
+          "ambiente": "sala_servidor",
+          "pt": "Coberto. Dados suficientes.",
+          "en": "Matched. Sufficient data.",
+          "es": "Igualado. Datos suficientes."
+        },
+        {
+          "quem": "maquina",
+          "pose": "maquina_neutro",
+          "ambiente": "sala_servidor",
+          "pt": "Dentro. Prosseguir.",
+          "en": "In. Proceed.",
+          "es": "Dentro. Proceder."
+        }
+      ],
+      "correr": [
+        {
+          "quem": "maquina",
+          "pose": "maquina_neutro",
+          "ambiente": "sala_servidor",
+          "pt": "Retirada. Variância negativa.",
+          "en": "Fold. Negative variance.",
+          "es": "Retirada. Varianza negativa."
+        },
+        {
+          "quem": "maquina",
+          "pose": "maquina_focado",
+          "ambiente": "sala_servidor",
+          "pt": "Saída ótima. Preservar capital.",
+          "en": "Optimal exit. Preserve capital.",
+          "es": "Salida óptima. Preservar capital."
+        },
+        {
+          "quem": "maquina",
+          "pose": "maquina_neutro",
+          "ambiente": "sala_servidor",
+          "pt": "Fora. Cálculo não recomenda.",
+          "en": "Out. Math doesn't recommend.",
+          "es": "Fuera. El cálculo no recomienda."
+        }
+      ]
+    }
+  }
+}

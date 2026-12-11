@@ -1,0 +1,482 @@
+{
+  "mestre_cerimonias": "nexus_phantasm",
+  "copas": {
+    "copa_rua": {
+      "nome": {
+        "pt": "Copa da Rua",
+        "en": "Street Cup",
+        "es": "Copa de la Calle"
+      },
+      "abertura": [
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_rindo",
+          "ambiente": "palco_bastidor",
+          "pt": "Bem-vindos à Copa Nível 50! Vale tudo, menos chorar.",
+          "en": "Welcome to the Level 50 Cup! Anything goes, no crying.",
+          "es": "¡Bienvenidos a la Copa Nivel 50! Vale todo, menos llorar."
+        },
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_convencido",
+          "ambiente": "palco_bastidor",
+          "pt": "Baralho leve, marra pesada. Boa sorte, lendas.",
+          "en": "Light deck, heavy swagger. Good luck, legends.",
+          "es": "Mazo ligero, actitud pesada. Suerte, leyendas."
+        }
+      ],
+      "final": [
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_focado",
+          "ambiente": "palco_bastidor",
+          "pt": "Última rodada da Nível 50! Quem leva essa quebrada?",
+          "en": "Final round of the Level 50 Cup! Who takes the block?",
+          "es": "¡Última ronda de la Copa Nivel 50! ¿Quién se lleva el barrio?"
+        },
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_rindo",
+          "ambiente": "palco_bastidor",
+          "pt": "Segura o coração. O rolo vai girar!",
+          "en": "Hold your heart. The reel is about to spin!",
+          "es": "Sujeta el corazón. ¡El rodillo va a girar!"
+        }
+      ],
+      "premiacao": [
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_convencido",
+          "ambiente": "palco_bastidor",
+          "pt": "Temos campeão da Nível 50! Respeita a caminhada.",
+          "en": "We have a Level 50 champion! Respect the grind.",
+          "es": "¡Tenemos campeón de Nivel 50! Respeta el camino."
+        },
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_rindo",
+          "ambiente": "palco_bastidor",
+          "pt": "Troféu na mão, ficha no bolso. Até a próxima!",
+          "en": "Trophy in hand, chips in pocket. See you next time!",
+          "es": "Trofeo en mano, fichas en bolsillo. ¡Hasta la próxima!"
+        }
+      ]
+    },
+    "copa_banda": {
+      "nome": {
+        "pt": "Copa da Banda",
+        "en": "Band Cup",
+        "es": "Copa de la Banda"
+      },
+      "abertura": [
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_rindo",
+          "ambiente": "palco_bastidor",
+          "pt": "Copa da Banda! Kim, Jack e Nina no mesmo palco!",
+          "en": "Band Cup! Kim, Jack and Nina on the same stage!",
+          "es": "¡Copa de la Banda! ¡Kim, Jack y Nina en el mismo escenario!"
+        },
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_convencido",
+          "ambiente": "palco_bastidor",
+          "pt": "Aposta aqui é afinada. Sem desafinar, hein.",
+          "en": "Bets here are tuned. Don't go off-key.",
+          "es": "Apuestas afinadas aquí. No desafinen, ¿eh?"
+        }
+      ],
+      "final": [
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_focado",
+          "ambiente": "palco_bastidor",
+          "pt": "Final da Banda! Último acorde, última carta.",
+          "en": "Band final! Last chord, last card.",
+          "es": "¡Final de la Banda! Último acorde, última carta."
+        },
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_rindo",
+          "ambiente": "palco_bastidor",
+          "pt": "Quem vai sair ovacionado dessa mesa?",
+          "en": "Who's getting the standing ovation?",
+          "es": "¿Quién sale ovacionado de esta mesa?"
+        }
+      ],
+      "premiacao": [
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_convencido",
+          "ambiente": "palco_bastidor",
+          "pt": "Campeão da Banda! O palco é todo seu.",
+          "en": "Band champion! The stage is all yours.",
+          "es": "¡Campeón de la Banda! El escenario es todo tuyo."
+        },
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_rindo",
+          "ambiente": "palco_bastidor",
+          "pt": "Troféu de ouro e barulho da torcida!",
+          "en": "Gold trophy and crowd noise!",
+          "es": "¡Trofeo de oro y ruido de la multitud!"
+        }
+      ]
+    },
+    "copa_elemental": {
+      "nome": {
+        "pt": "Copa Elemental",
+        "en": "Elemental Cup",
+        "es": "Copa Elemental"
+      },
+      "abertura": [
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_convencido",
+          "ambiente": "palco_bastidor",
+          "pt": "Copa Elemental! Os elementos decidem hoje.",
+          "en": "Elemental Cup! The elements decide today.",
+          "es": "¡Copa Elemental! Los elementos deciden hoy."
+        },
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_rindo",
+          "ambiente": "palco_bastidor",
+          "pt": "Fogo, água, luz ou caos? A mesa vai ferver.",
+          "en": "Fire, water, light or chaos? The table will burn.",
+          "es": "¿Fuego, agua, luz o caos? La mesa va a arder."
+        }
+      ],
+      "final": [
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_focado",
+          "ambiente": "palco_bastidor",
+          "pt": "Final Elemental! Último choque de poderes!",
+          "en": "Elemental final! Last power clash!",
+          "es": "¡Final Elemental! ¡Último choque de poderes!"
+        },
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_rindo",
+          "ambiente": "palco_bastidor",
+          "pt": "Que vença o elemento mais afiado!",
+          "en": "May the sharpest element win!",
+          "es": "¡Que gane el elemento más afilado!"
+        }
+      ],
+      "premiacao": [
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_convencido",
+          "ambiente": "palco_bastidor",
+          "pt": "Temos o mestre dos elementos!",
+          "en": "We have the master of elements!",
+          "es": "¡Tenemos al maestro de los elementos!"
+        },
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_rindo",
+          "ambiente": "palco_bastidor",
+          "pt": "Troféu Elemental entregue. Brilha muito!",
+          "en": "Elemental trophy delivered. Shine bright!",
+          "es": "Trofeo Elemental entregado. ¡Brilla mucho!"
+        }
+      ]
+    },
+    "copa_mundial": {
+      "nome": {
+        "pt": "Copa Mundial",
+        "en": "World Cup",
+        "es": "Copa Mundial"
+      },
+      "abertura": [
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_convencido",
+          "ambiente": "varanda_vip",
+          "pt": "Copa Mundial! O mundo inteiro nessa mesa.",
+          "en": "World Cup! The whole world at this table.",
+          "es": "¡Copa Mundial! El mundo entero en esta mesa."
+        },
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_focado",
+          "ambiente": "varanda_vip",
+          "pt": "Sem fronteira, sem desculpa. Só jogo.",
+          "en": "No borders, no excuses. Just game.",
+          "es": "Sin fronteras, sin excusas. Solo juego."
+        }
+      ],
+      "final": [
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_focado",
+          "ambiente": "varanda_vip",
+          "pt": "Final Mundial! Dois jogadores, um trono.",
+          "en": "World final! Two players, one throne.",
+          "es": "¡Final Mundial! Dos jugadores, un trono."
+        },
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_rindo",
+          "ambiente": "varanda_vip",
+          "pt": "A última carta cruza o oceano agora!",
+          "en": "The last card crosses the ocean now!",
+          "es": "¡La última carta cruza el océano ahora!"
+        }
+      ],
+      "premiacao": [
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_convencido",
+          "ambiente": "varanda_vip",
+          "pt": "Campeão Mundial do Cassino do Kronos!",
+          "en": "World Champion of Kronos Casino!",
+          "es": "¡Campeón Mundial del Casino de Kronos!"
+        },
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_rindo",
+          "ambiente": "varanda_vip",
+          "pt": "O planeta ouviu esse nome. Respeita!",
+          "en": "The planet heard that name. Respect!",
+          "es": "El planeta escuchó ese nombre. ¡Respeto!"
+        }
+      ]
+    },
+    "copa_ancestral": {
+      "nome": {
+        "pt": "Copa Ancestral",
+        "en": "Ancestral Cup",
+        "es": "Copa Ancestral"
+      },
+      "abertura": [
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_convencido",
+          "ambiente": "templo_xakaxi",
+          "pt": "Copa Ancestral. As runas brilham na mesa.",
+          "en": "Ancestral Cup. The runes glow on the table.",
+          "es": "Copa Ancestral. Las runas brillan en la mesa."
+        },
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_neutro",
+          "ambiente": "templo_xakaxi",
+          "pt": "Honra aos antigos. Joguem com coragem.",
+          "en": "Honor the ancients. Play with courage.",
+          "es": "Honor a los antiguos. Jueguen con coraje."
+        }
+      ],
+      "final": [
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_focado",
+          "ambiente": "templo_xakaxi",
+          "pt": "Final Ancestral. O templo prende a respiração.",
+          "en": "Ancestral final. The temple holds its breath.",
+          "es": "Final Ancestral. El templo contiene la respiración."
+        },
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_convencido",
+          "ambiente": "templo_xakaxi",
+          "pt": "A última jogada ecoa por eras.",
+          "en": "The last move echoes through ages.",
+          "es": "La última jugada resuena por eras."
+        }
+      ],
+      "premiacao": [
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_rindo",
+          "ambiente": "templo_xakaxi",
+          "pt": "Campeão Ancestral! A Kumara aprovou!",
+          "en": "Ancestral champion! Kumara approves!",
+          "es": "¡Campeón Ancestral! ¡Kumara aprueba!"
+        },
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_convencido",
+          "ambiente": "templo_xakaxi",
+          "pt": "Leve o troféu com honra, guerreiro.",
+          "en": "Carry the trophy with honor, warrior.",
+          "es": "Lleva el trofeo con honor, guerrero."
+        }
+      ]
+    },
+    "copa_legends": {
+      "nome": {
+        "pt": "Copa Legends",
+        "en": "Legends Cup",
+        "es": "Copa Legends"
+      },
+      "abertura": [
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_rindo",
+          "ambiente": "cobertura_kronos",
+          "pt": "Copa Legends! Só lenda pesada nessa mesa.",
+          "en": "Legends Cup! Only heavy legends at this table.",
+          "es": "¡Copa Legends! Solo leyendas pesadas en esta mesa."
+        },
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_convencido",
+          "ambiente": "cobertura_kronos",
+          "pt": "Se tremer, a ficha cai sozinha.",
+          "en": "If you shake, the chip falls by itself.",
+          "es": "Si tiemblas, la ficha cae sola."
+        }
+      ],
+      "final": [
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_focado",
+          "ambiente": "cobertura_kronos",
+          "pt": "Final das Lendas. O ar tá elétrico.",
+          "en": "Legends final. The air is electric.",
+          "es": "Final de Leyendas. El aire está eléctrico."
+        },
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_rindo",
+          "ambiente": "cobertura_kronos",
+          "pt": "Uma carta, uma lenda, um campeão.",
+          "en": "One card, one legend, one champion.",
+          "es": "Una carta, una leyenda, un campeón."
+        }
+      ],
+      "premiacao": [
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_convencido",
+          "ambiente": "cobertura_kronos",
+          "pt": "Nasce mais uma lenda no Cassino do Kronos!",
+          "en": "A new legend is born at Kronos Casino!",
+          "es": "¡Nace otra leyenda en el Casino de Kronos!"
+        },
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_rindo",
+          "ambiente": "cobertura_kronos",
+          "pt": "Troféu Legends é seu. Guarda bem.",
+          "en": "Legends trophy is yours. Keep it safe.",
+          "es": "El trofeo Legends es tuyo. Cuídalo bien."
+        }
+      ]
+    },
+  "copa_nivel50": {
+      "nome": {
+        "pt": "Copa Nível 50",
+        "en": "Level 50 Cup",
+        "es": "Copa Nivel 50"
+      },
+      "abertura": [
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_rindo",
+          "ambiente": "elevador_dourado",
+          "pt": "Nível 50 é o teto. Quem conhece a própria faixa já começa na frente.",
+          "en": "Level 50 is the cap. Know your ranges and you start ahead.",
+          "es": "El nivel 50 es el límite. Conoce tus rangos y empezarás con ventaja."
+        }
+      ],
+      "final": [
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_focado",
+          "ambiente": "elevador_dourado",
+          "pt": "Última mesa. Agora o limite vale pros dois.",
+          "en": "Final table. The cap applies to you both.",
+          "es": "Última mesa. Ahora el límite vale para los dos."
+        }
+      ],
+      "premiacao": [
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_convencido",
+          "ambiente": "elevador_dourado",
+          "pt": "A Copa Nível 50 tem campeão. Faixa calculada, troféu conquistado.",
+          "en": "The Level 50 Cup has a champion. You read your ranges and earned that trophy.",
+          "es": "La Copa Nivel 50 tiene campeón. Calculaste tus rangos y ganaste el trofeo."
+        }
+      ]
+    },
+    "copa_canonica": {
+      "nome": {
+        "pt": "Copa Canônica",
+        "en": "Canon Cup",
+        "es": "Copa Canónica"
+      },
+      "abertura": [
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_rindo",
+          "ambiente": "varanda_vip",
+          "pt": "É noite de Copa Canônica. Aqui as cartas carregam a história do nosso mundo.",
+          "en": "It’s Canon Cup night. These cards carry the history of our world.",
+          "es": "Es la noche de la Copa Canónica. Estas cartas llevan la historia de nuestro mundo."
+        }
+      ],
+      "final": [
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_focado",
+          "ambiente": "varanda_vip",
+          "pt": "Duas mãos no palco. Só uma vai escrever o fim desta história.",
+          "en": "Two hands on stage. Only one gets to write the ending.",
+          "es": "Dos manos en el escenario. Solo una escribirá el final."
+        }
+      ],
+      "premiacao": [
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_convencido",
+          "ambiente": "varanda_vip",
+          "pt": "Já tem mais uma história para contar. Leve o troféu!",
+          "en": "Now you have another story to tell. Take your trophy!",
+          "es": "Ya tienes otra historia que contar. ¡Llévate el trofeo!"
+        }
+      ]
+    },
+    "copa_campeao": {
+      "nome": {
+        "pt": "Desafio do Campeão",
+        "en": "Champion’s Challenge",
+        "es": "Desafío del Campeón"
+      },
+      "abertura": [
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_rindo",
+          "ambiente": "cobertura_kronos",
+          "pt": "David Kronos te espera na cobertura. É um duelo, com tudo em jogo.",
+          "en": "David Kronos awaits upstairs. One duel, with everything on the line.",
+          "es": "David Kronos te espera arriba. Un duelo con todo en juego."
+        }
+      ],
+      "final": [
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_focado",
+          "ambiente": "cobertura_kronos",
+          "pt": "A mesa é dele. A próxima jogada é sua.",
+          "en": "It’s his table. The next move is yours.",
+          "es": "La mesa es suya. La próxima jugada es tuya."
+        }
+      ],
+      "premiacao": [
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_convencido",
+          "ambiente": "cobertura_kronos",
+          "pt": "Kronos caiu. O troféu, a carta e o pack são seus.",
+          "en": "Kronos is down. The trophy, card and pack are yours.",
+          "es": "Kronos cayó. El trofeo, la carta y el sobre son tuyos."
+        }
+      ]
+    }
+  }
+}

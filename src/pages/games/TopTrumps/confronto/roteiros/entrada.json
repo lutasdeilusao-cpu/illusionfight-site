@@ -1,0 +1,14 @@
+{
+  "personagem": null,
+  "fundo": null,
+  "falas": [
+    {
+      "fundo": "cenas/cassino_fachada",
+      "textoChave": "cf.hist_fachada"
+    },
+    {
+      "fundo": "cenas/cassino_entrada",
+      "textoChave": "cf.hist_entrada"
+    }
+  ]
+}

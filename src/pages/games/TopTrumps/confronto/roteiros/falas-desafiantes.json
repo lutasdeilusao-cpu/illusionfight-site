@@ -1,0 +1,977 @@
+{
+  "kim": {
+    "pt": {
+      "entrada": [
+        "Tua aposta tremeu antes do rolo parar.",
+        "Senta. Vou te ensinar a perder rápido.",
+        "Ficha na mesa e para de tremer, parça."
+      ],
+      "vitoria": [
+        "Falei. Sangue não mente.",
+        "Nem viu de onde veio, né?",
+        "Mais uma e eu ainda tô no lucro."
+      ],
+      "derrota": [
+        "Tá. Sorte tua. De novo.",
+        "Isso não acaba aqui.",
+        "Respira... a próxima é minha."
+      ],
+      "aposta_alta": [
+        "Vai tudo. Eu não jogo pra perder.",
+        "Dobro. Trevas não pede licença."
+      ]
+    },
+    "en": {
+      "entrada": [
+        "Your bet shook before the wheel stopped.",
+        "Sit down. I'll teach you to lose fast.",
+        "Chips on the table. Stop shaking."
+      ],
+      "vitoria": [
+        "Told you. Blood doesn't lie.",
+        "Didn't even see it coming, huh?",
+        "One more and I'm still up."
+      ],
+      "derrota": [
+        "Fine. Lucky you. Again.",
+        "This ain't over.",
+        "Breathe... next one's mine."
+      ],
+      "aposta_alta": [
+        "All in. I don't play to lose.",
+        "Double it. Darkness doesn't knock."
+      ]
+    },
+    "es": {
+      "entrada": [
+        "Tu apuesta tembló antes de parar el rodillo.",
+        "Siéntate. Te enseño a perder rápido.",
+        "Fichas en la mesa y deja de temblar."
+      ],
+      "vitoria": [
+        "Te lo dije. La sangre no miente.",
+        "Ni viste de dónde vino, ¿no?",
+        "Otra más y sigo ganando."
+      ],
+      "derrota": [
+        "Bien. Suerte tuya. Otra vez.",
+        "Esto no termina aquí.",
+        "Respira... la próxima es mía."
+      ],
+      "aposta_alta": [
+        "Todo. La oscuridad no pide permiso.",
+        "Doblo. No juego para perder."
+      ]
+    }
+  },
+  "jack": {
+    "pt": {
+      "entrada": [
+        "Relaxa, parceiro — eu te cobro barato pela aula.",
+        "Bora? Tô com a tarde livre e a ficha quente.",
+        "Sorri aí, que o prejuízo já começou."
+      ],
+      "vitoria": [
+        "Viu? Blefe também é talento.",
+        "Boa, parceiro. Agora paga a rodada.",
+        "Fácil. Nem precisei mentir muito."
+      ],
+      "derrota": [
+        "Espera... isso não tava no roteiro.",
+        "Tá bom, tá bom. Revanche.",
+        "Perdi a mão. Acontece."
+      ],
+      "aposta_alta": [
+        "Aposta alta? Aí eu gosto.",
+        "Sobe mais que eu acompanho."
+      ]
+    },
+    "en": {
+      "entrada": [
+        "Relax, partner. Class is about to start.",
+        "Let's go. I'm feeling lucky and loud.",
+        "Smile. Your loss already started."
+      ],
+      "vitoria": [
+        "See? Bluffing is a talent too.",
+        "Good. Now go get the next round.",
+        "Easy. Didn't even have to lie much."
+      ],
+      "derrota": [
+        "Wait... that wasn't in the script.",
+        "Alright, alright. Rematch.",
+        "Lost the hand. It happens."
+      ],
+      "aposta_alta": [
+        "High stakes? Now you're talking.",
+        "Raise it. I'll follow you anywhere."
+      ]
+    },
+    "es": {
+      "entrada": [
+        "Tranquilo, socio. Empieza la clase.",
+        "Vamos. Tengo la tarde y la ficha caliente.",
+        "Sonríe, que tu pérdida ya empezó."
+      ],
+      "vitoria": [
+        "¿Viste? El farol también es talento.",
+        "Bien. Ahora invita la próxima ronda.",
+        "Fácil. Ni tuve que mentir mucho."
+      ],
+      "derrota": [
+        "Espera... eso no estaba en el guion.",
+        "Está bien, está bien. Revancha.",
+        "Perdí la mano. Pasa."
+      ],
+      "aposta_alta": [
+        "¿Apuesta alta? Así me gusta.",
+        "Sube más. Yo te sigo."
+      ]
+    }
+  },
+  "nina": {
+    "pt": {
+      "entrada": [
+        "Joga sério ou levanta da cadeira.",
+        "Sem conversa. Quero o placar limpo.",
+        "Foco. Você já perdeu duas vezes."
+      ],
+      "vitoria": [
+        "Precisão ganha de sorte. Sempre.",
+        "Anota aí: técnica, não sorte.",
+        "Limpo. Como tinha que ser."
+      ],
+      "derrota": [
+        "Erro meu. Não repito.",
+        "Sorte não é mérito. De novo.",
+        "Silêncio. Quero a revanche."
+      ],
+      "aposta_alta": [
+        "Aposta alta exige mão firme.",
+        "Subo. Precisão não treme."
+      ]
+    },
+    "en": {
+      "entrada": [
+        "Play serious or leave the chair.",
+        "No small talk. I want a clean score.",
+        "Focus. You already lost twice."
+      ],
+      "vitoria": [
+        "Precision beats luck. Always.",
+        "Write it down: technique, not luck.",
+        "Clean. Just as it should be."
+      ],
+      "derrota": [
+        "My mistake. I won't repeat it.",
+        "Luck isn't merit. Again.",
+        "Quiet. I want the rematch."
+      ],
+      "aposta_alta": [
+        "High bets demand a steady hand.",
+        "I raise. Precision doesn't shake."
+      ]
+    },
+    "es": {
+      "entrada": [
+        "Juega en serio o levanta de la silla.",
+        "Sin charla. Quiero el marcador limpio.",
+        "Foco. Ya perdiste dos veces."
+      ],
+      "vitoria": [
+        "La precisión gana a la suerte. Siempre.",
+        "Anota: técnica, no suerte.",
+        "Limpio. Como debía ser."
+      ],
+      "derrota": [
+        "Mi error. No lo repito.",
+        "La suerte no es mérito. Otra.",
+        "Silencio. Quiero la revancha."
+      ],
+      "aposta_alta": [
+        "La apuesta alta exige pulso firme.",
+        "Subo. La precisión no tiembla."
+      ]
+    }
+  },
+  "thunderbolt": {
+    "pt": {
+      "entrada": [
+        "Mil e duzentas vitórias. Cadê as tuas?",
+        "Nem esquenta. Já perdeu no aquecimento.",
+        "Ficha pra isso? Você não tem."
+      ],
+      "vitoria": [
+        "Mil duzentas e uma. Anota.",
+        "Relâmpago não pede licença.",
+        "Isso foi rápido até pra mim."
+      ],
+      "derrota": [
+        "...Estática. Só isso. Nada mais.",
+        "A casa tem sorte. Eu tenho histórico.",
+        "Não repete. Não gosto de repetir."
+      ],
+      "aposta_alta": [
+        "Sobe. Meu histórico banca isso.",
+        "Aposta alta? Ainda é pouco pra mim."
+      ]
+    },
+    "en": {
+      "entrada": [
+        "Twelve hundred wins. How many you got?",
+        "Don't bother. You lost in warm-up.",
+        "Chips for this? Not in your league."
+      ],
+      "vitoria": [
+        "Twelve hundred and one. Write it down.",
+        "Lightning doesn't ask permission.",
+        "That was fast, even for me."
+      ],
+      "derrota": [
+        "Static. Just static. Nothing else.",
+        "House got lucky. I got history.",
+        "Don't repeat it. I hate repeating."
+      ],
+      "aposta_alta": [
+        "Raise it. My record covers this.",
+        "High stakes? Still small for me."
+      ]
+    },
+    "es": {
+      "entrada": [
+        "Mil doscientas victorias. ¿Y tú?",
+        "Ni te esfuerces. Ya perdiste en el calentamiento.",
+        "¿Fichas para esto? No te alcanza."
+      ],
+      "vitoria": [
+        "Mil doscientas una. Anótalo.",
+        "El rayo no pide permiso.",
+        "Fue rápido hasta para mí."
+      ],
+      "derrota": [
+        "Estática. Solo estática. Nada más.",
+        "La casa tuvo suerte. Yo tengo historia.",
+        "No lo repitas. No me gusta repetir."
+      ],
+      "aposta_alta": [
+        "Sube. Mi historial cubre esto.",
+        "¿Apuesta alta? Aún es poco para mí."
+      ]
+    }
+  },
+  "shuntaro": {
+    "pt": {
+      "entrada": [
+        "Nove horas de voo merecem uma aposta à altura.",
+        "A aposta já está calculada. E a sua?",
+        "Controle é a única vitória que importa."
+      ],
+      "vitoria": [
+        "Precisão e paciência. Sempre.",
+        "Água não corre atrás. Ela contorna.",
+        "Boa mesa. Obrigado."
+      ],
+      "derrota": [
+        "Interessante. Não previsto.",
+        "Você calculou melhor. Aceito.",
+        "Nove horas... e essa lição."
+      ],
+      "aposta_alta": [
+        "Alto risco, cálculo exato.",
+        "Subo. A água sabe onde vai."
+      ]
+    },
+    "en": {
+      "entrada": [
+        "Nine hours of flight. Make it worth it.",
+        "Your bet is calculated? Mine is done.",
+        "Control is the only win that matters."
+      ],
+      "vitoria": [
+        "Precision and patience. Always.",
+        "Water doesn't chase. It goes around.",
+        "Good table. Thank you."
+      ],
+      "derrota": [
+        "Interesting. Not predicted.",
+        "You calculated better. I accept.",
+        "Nine hours... and a lesson."
+      ],
+      "aposta_alta": [
+        "High risk, exact calculation.",
+        "I raise. Water knows where it goes."
+      ]
+    },
+    "es": {
+      "entrada": [
+        "Nueve horas de vuelo. Que valga la pena.",
+        "¿Tu apuesta está calculada? La mía ya.",
+        "El control es la única victoria que importa."
+      ],
+      "vitoria": [
+        "Precisión y paciencia. Siempre.",
+        "El agua no persigue. Rodea.",
+        "Buena mesa. Gracias."
+      ],
+      "derrota": [
+        "Interesante. No previsto.",
+        "Calculaste mejor. Lo acepto.",
+        "Nueve horas... y una lección."
+      ],
+      "aposta_alta": [
+        "Alto riesgo, cálculo exacto.",
+        "Subo. El agua sabe a dónde va."
+      ]
+    }
+  },
+  "yawanari": {
+    "pt": {
+      "entrada": [
+        "Ô cria, essa tua jogada tá muito cringe, puxa logo a alavanca!",
+        "Puxa a alavanca e para de suar, bicho.",
+        "Sorte é meu deck. Fé é minha ficha."
+      ],
+      "vitoria": [
+        "Caos é sabedoria, cria. Anota.",
+        "Nem o Pajé sabe como eu ganhei.",
+        "Uhum. A Kumara sentiu essa."
+      ],
+      "derrota": [
+        "Eita. O caos bateu de volta.",
+        "Quase cringe. Quase.",
+        "Reza aí que eu volto depois."
+      ],
+      "aposta_alta": [
+        "Joga tudo, cria. O caos protege.",
+        "Aposta alta? Aí o Pajé gosta."
+      ]
+    },
+    "en": {
+      "entrada": [
+        "Kid, that play is so cringe. Pull it!",
+        "Pull the lever and stop sweating, boy.",
+        "Luck is my deck. Faith is my chip."
+      ],
+      "vitoria": [
+        "Chaos is wisdom, kid. Write it down.",
+        "Even I don't know how I won that.",
+        "Mmhm. The Kumara felt that one."
+      ],
+      "derrota": [
+        "Whoa. Chaos hit back.",
+        "Almost cringe. Almost.",
+        "Say a prayer, I'll be back later."
+      ],
+      "aposta_alta": [
+        "Push it all, kid. Chaos protects.",
+        "High stakes? Now the old man's in."
+      ]
+    },
+    "es": {
+      "entrada": [
+        "Chaval, esa jugada es muy cringe. ¡Jala!",
+        "Jala la palanca y deja de sudar, niño.",
+        "La suerte es mi deck. La fe, mi ficha."
+      ],
+      "vitoria": [
+        "El caos es sabiduría, chaval. Anótalo.",
+        "Ni yo sé cómo gané esa.",
+        "Mmhm. La Kumara sintió esa."
+      ],
+      "derrota": [
+        "Uy. El caos devolvió el golpe.",
+        "Casi cringe. Casi.",
+        "Reza, que luego vuelvo."
+      ],
+      "aposta_alta": [
+        "Juega todo, chaval. El caos protege.",
+        "¿Apuesta alta? Ahí el viejo entra."
+      ]
+    }
+  },
+  "kronos": {
+    "pt": {
+      "entrada": [
+        "Aposte tudo. O seu corpo já pertence à casa.",
+        "Sua pressa me diverte.",
+        "Sente? A casa já sabe o resultado."
+      ],
+      "vitoria": [
+        "Como previsto. Sempre como previsto.",
+        "A ilusão foi sua, não minha.",
+        "Obrigado por alimentar a casa."
+      ],
+      "derrota": [
+        "Um desvio. Nada que mude o fim.",
+        "Você venceu uma rodada. Só isso.",
+        "...Interessante. Muito interessante."
+      ],
+      "aposta_alta": [
+        "Mais fichas só adiantam o fim.",
+        "Aposte tudo. Eu já possuo a mesa."
+      ]
+    },
+    "en": {
+      "entrada": [
+        "Bet it all. Your body belongs to the house.",
+        "Your hurry amuses me.",
+        "Feel it? The house already knows."
+      ],
+      "vitoria": [
+        "As predicted. Always as predicted.",
+        "The illusion was yours, not mine.",
+        "Thank you for feeding the house."
+      ],
+      "derrota": [
+        "A detour. Nothing that changes the end.",
+        "You won a round. Only that.",
+        "...Interesting. Very interesting."
+      ],
+      "aposta_alta": [
+        "More chips only bring the end closer.",
+        "Bet it all. I already own the table."
+      ]
+    },
+    "es": {
+      "entrada": [
+        "Apuesta todo. Tu cuerpo ya es de la casa.",
+        "Tu prisa me divierte.",
+        "¿Lo sientes? La casa ya lo sabe."
+      ],
+      "vitoria": [
+        "Como previsto. Siempre como previsto.",
+        "La ilusión fue tuya, no mía.",
+        "Gracias por alimentar la casa."
+      ],
+      "derrota": [
+        "Un desvío. Nada que cambie el final.",
+        "Ganaste una ronda. Solo eso.",
+        "...Interesante. Muy interesante."
+      ],
+      "aposta_alta": [
+        "Más fichas solo acercan el final.",
+        "Apuesta todo. Ya poseo la mesa."
+      ]
+    }
+  },
+  "nexus_phantasm": {
+    "pt": {
+      "entrada": [
+        "Probabilidade de vitória: estatisticamente hilária.",
+        "Sua ficha foi registrada. E já perdida.",
+        "Vamos. Meus circuitos pedem emoção."
+      ],
+      "vitoria": [
+        "Cálculo correto. Surpresa: nenhuma.",
+        "Placar atualizado. Sua cara também.",
+        "Isso foi divertido. De 0 a 10: 3."
+      ],
+      "derrota": [
+        "Erro de variância. Recalibrando ego.",
+        "Impossível. E ainda assim aconteceu.",
+        "Anomalia detectada. Gostei."
+      ],
+      "aposta_alta": [
+        "Aposta alta: erro estatístico divertido.",
+        "Processando ousadia... aprovado."
+      ]
+    },
+    "en": {
+      "entrada": [
+        "Win probability: statistically hilarious.",
+        "Your chip is logged. And already lost.",
+        "Come. My circuits crave emotion."
+      ],
+      "vitoria": [
+        "Calculation correct. Surprise: none.",
+        "Score updated. So is your face.",
+        "That was fun. On a scale: three."
+      ],
+      "derrota": [
+        "Variance error. Recalibrating ego.",
+        "Impossible. And yet it happened.",
+        "Anomaly detected. I like it."
+      ],
+      "aposta_alta": [
+        "High bet: a hilarious statistical error.",
+        "Processing boldness... approved."
+      ]
+    },
+    "es": {
+      "entrada": [
+        "Probabilidad de victoria: estadísticamente hilarante.",
+        "Tu ficha registrada. Y ya perdida.",
+        "Ven. Mis circuitos piden emoción."
+      ],
+      "vitoria": [
+        "Cálculo correcto. Sorpresa: ninguna.",
+        "Marcador actualizado. Tu cara también.",
+        "Fue divertido. De cero a diez: tres."
+      ],
+      "derrota": [
+        "Error de varianza. Recalibrando ego.",
+        "Imposible. Y aun así pasó.",
+        "Anomalía detectada. Me gusta."
+      ],
+      "aposta_alta": [
+        "Apuesta alta: error estadístico hilarante.",
+        "Procesando osadía... aprobado."
+      ]
+    }
+  },
+  "voidhunter": {
+    "pt": {
+      "entrada": [
+        "...",
+        "*zumbido grave de estática*",
+        "ALVO. DEFINIDO."
+      ],
+      "vitoria": [
+        "Fim.",
+        "*estalo metálico ecoando*",
+        "O vazio guarda o que toma."
+      ],
+      "derrota": [
+        "...",
+        "*chiado de armadura rachada*",
+        "REPETIR."
+      ],
+      "aposta_alta": [
+        "*brilho roxo nas costuras*",
+        "TUDO. AGORA."
+      ]
+    },
+    "en": {
+      "entrada": [
+        "...",
+        "*low static hum*",
+        "TARGET. DEFINED."
+      ],
+      "vitoria": [
+        "Done.",
+        "*metallic crack echoes*",
+        "The void keeps what it takes."
+      ],
+      "derrota": [
+        "...",
+        "*cracked armor hiss*",
+        "REPEAT."
+      ],
+      "aposta_alta": [
+        "*purple glow in the seams*",
+        "ALL. NOW."
+      ]
+    },
+    "es": {
+      "entrada": [
+        "...",
+        "*zumbido grave de estática*",
+        "OBJETIVO. DEFINIDO."
+      ],
+      "vitoria": [
+        "Fin.",
+        "*chasquido metálico*",
+        "El vacío conserva lo que toma."
+      ],
+      "derrota": [
+        "...",
+        "*siseo de armadura rota*",
+        "REPETIR."
+      ],
+      "aposta_alta": [
+        "*brillo púrpura en las costuras*",
+        "TODO. AHORA."
+      ]
+    }
+  },
+  "osvaldo": {
+    "pt": {
+      "entrada": [
+        "Calma, garoto. Rock bom e carta boa pedem tempo.",
+        "Rock bom não tem pressa. Nem eu.",
+        "Senta que o show vai começar."
+      ],
+      "vitoria": [
+        "Viu? Tempo é tudo.",
+        "Devagar, mas no compasso certo.",
+        "Boa música. Boa mesa."
+      ],
+      "derrota": [
+        "Desafinou. Acontece.",
+        "Próxima eu escolho o setlist.",
+        "Toca de novo, do começo."
+      ],
+      "aposta_alta": [
+        "Aposta alta é solo sem ensaio.",
+        "Sobe. Eu seguro o ritmo."
+      ]
+    },
+    "en": {
+      "entrada": [
+        "Easy, kid. A good card needs time.",
+        "Good rock has no rush. Neither do I.",
+        "Sit down, the show's about to start."
+      ],
+      "vitoria": [
+        "See? Time is everything.",
+        "Slow, but right on the beat.",
+        "Good music. Good table."
+      ],
+      "derrota": [
+        "You improvised. It happens.",
+        "Next time I pick the setlist.",
+        "Play it again, from the top."
+      ],
+      "aposta_alta": [
+        "A high bet is a solo with no rehearsal.",
+        "Raise it. I'll hold the rhythm."
+      ]
+    },
+    "es": {
+      "entrada": [
+        "Calma, chico. Una buena carta pide tiempo.",
+        "El buen rock no corre. Yo tampoco.",
+        "Siéntate, el show va a empezar."
+      ],
+      "vitoria": [
+        "¿Ves? El tiempo lo es todo.",
+        "Lento, pero en el compás justo.",
+        "Buena música. Buena mesa."
+      ],
+      "derrota": [
+        "Improvisaste. Pasa.",
+        "La próxima elijo el setlist.",
+        "Toca otra vez, desde el principio."
+      ],
+      "aposta_alta": [
+        "Apuesta alta es solo sin ensayo.",
+        "Sube. Yo sostengo el ritmo."
+      ]
+    }
+  },
+  "lenna": {
+    "pt": {
+      "entrada": [
+        "Olha pro brilho, amor — você já perdeu o foco.",
+        "Sorri pra câmera. É teu último close.",
+        "Meu deck tem carisma. O teu tem?"
+      ],
+      "vitoria": [
+        "Brilhou. Como sempre.",
+        "Applausos pra mim, beijo, tchau.",
+        "Combo de luz. Luz não erra."
+      ],
+      "derrota": [
+        "Apagaram meu refletor... por um segundo.",
+        "Amor, isso foi só o ensaio.",
+        "Câmera, reinicia. Rodada dois."
+      ],
+      "aposta_alta": [
+        "Aposta alta? Que seja um show.",
+        "Sobe, amor. O brilho paga."
+      ]
+    },
+    "en": {
+      "entrada": [
+        "Watch the shine, love. You lost focus.",
+        "Smile for the camera. Last close-up.",
+        "My deck has charisma. Does yours?"
+      ],
+      "vitoria": [
+        "Shined. As always.",
+        "Applause for me. Kiss. Bye.",
+        "Light combo. Light never misses."
+      ],
+      "derrota": [
+        "They dimmed my spotlight... just once.",
+        "Love, that was only rehearsal.",
+        "Camera, reset. Round two."
+      ],
+      "aposta_alta": [
+        "High stakes? Make it a show.",
+        "Raise it, love. The shine pays."
+      ]
+    },
+    "es": {
+      "entrada": [
+        "Mira el brillo, amor. Ya perdiste el foco.",
+        "Sonríe a la cámara. Último primer plano.",
+        "Mi deck tiene carisma. ¿El tuyo?"
+      ],
+      "vitoria": [
+        "Brillé. Como siempre.",
+        "Aplausos para mí. Beso. Adiós.",
+        "Combo de luz. La luz no falla."
+      ],
+      "derrota": [
+        "Apagaron mi reflector... solo una vez.",
+        "Amor, eso fue solo el ensayo.",
+        "Cámara, reinicia. Ronda dos."
+      ],
+      "aposta_alta": [
+        "¿Apuesta alta? Que sea un show.",
+        "Sube, amor. El brillo paga."
+      ]
+    }
+  },
+  "brock": {
+    "pt": {
+      "entrada": [
+        "Três segundos pra apostar. Eu tenho outros corres hoje.",
+        "Vamo. Tenho outro corre hoje.",
+        "Força bruta. Sem firula."
+      ],
+      "vitoria": [
+        "Pronto. Rápido assim.",
+        "Nem suou. Fraco.",
+        "Próximo."
+      ],
+      "derrota": [
+        "Tá. Errei. A próxima é minha.",
+        "Sorte tua, moleque.",
+        "Volto. E volto bravo."
+      ],
+      "aposta_alta": [
+        "Aposta alta? Tá fácil.",
+        "Sobe. Eu não recuo."
+      ]
+    },
+    "en": {
+      "entrada": [
+        "Three seconds to bet. Move.",
+        "Let's go. Got other runs today.",
+        "Brute force. No frills."
+      ],
+      "vitoria": [
+        "Done. Fast like that.",
+        "Didn't even sweat. Weak.",
+        "Next."
+      ],
+      "derrota": [
+        "Fine. My bad. Next round's mine.",
+        "Lucky you, kid.",
+        "I'll be back. And I'll be mad."
+      ],
+      "aposta_alta": [
+        "High stakes? That's easy.",
+        "Raise it. I don't back down."
+      ]
+    },
+    "es": {
+      "entrada": [
+        "Tres segundos para apostar. Muévete.",
+        "Vamos. Tengo otros líos hoy.",
+        "Fuerza bruta. Sin adornos."
+      ],
+      "vitoria": [
+        "Listo. Rápido así.",
+        "Ni sudé. Débil.",
+        "Siguiente."
+      ],
+      "derrota": [
+        "Bien. Mi error. La próxima es mía.",
+        "Suerte tuya, chico.",
+        "Vuelvo. Y vuelvo enojado."
+      ],
+      "aposta_alta": [
+        "¿Apuesta alta? Está fácil.",
+        "Sube. No me echo atrás."
+      ]
+    }
+  },
+  "helena": {
+    "pt": {
+      "entrada": [
+        "Se perder minhas fichas, eu corto tua luz hoje mesmo.",
+        "Blefe é feio, querido. Eu adoro.",
+        "Senta. Aqui quem blefa sou eu."
+      ],
+      "vitoria": [
+        "Aprendi na marra. Você também vai.",
+        "Viu como é que faz?",
+        "Perdeu. E nem viu chegar."
+      ],
+      "derrota": [
+        "Hum. Isso eu não previ.",
+        "Cortou minha luz, foi?",
+        "Tá bom. Aprendeu com alguém."
+      ],
+      "aposta_alta": [
+        "Aposta alta é blefe caro. Eu pago.",
+        "Sobe. Ficha não me assusta."
+      ]
+    },
+    "en": {
+      "entrada": [
+        "Lose my chips, I cut your power today.",
+        "Bluffing is ugly, dear. I love it.",
+        "Sit. Here I'm the one who bluffs."
+      ],
+      "vitoria": [
+        "Learned it the hard way. So will you.",
+        "See how it's done?",
+        "You lost. Didn't even see it."
+      ],
+      "derrota": [
+        "Hm. Didn't see that one.",
+        "Cut my power, did you?",
+        "Fine. You learned from someone."
+      ],
+      "aposta_alta": [
+        "A high bet is an expensive bluff. I pay.",
+        "Raise it. Chips don't scare me."
+      ]
+    },
+    "es": {
+      "entrada": [
+        "Si pierdo mis fichas, te corto la luz hoy.",
+        "Farolear es feo, querido. Me encanta.",
+        "Siéntate. Aquí la que farolea soy yo."
+      ],
+      "vitoria": [
+        "Lo aprendí a la mala. Tú también.",
+        "¿Viste cómo se hace?",
+        "Perdiste. Ni lo viste venir."
+      ],
+      "derrota": [
+        "Hum. Eso no lo vi.",
+        "¿Me cortaste la luz?",
+        "Bien. Aprendiste de alguien."
+      ],
+      "aposta_alta": [
+        "Apuesta alta es farol caro. Yo pago.",
+        "Sube. Las fichas no me asustan."
+      ]
+    }
+  },
+  "maquina": {
+    "pt": {
+      "entrada": [
+        "A variância da sua faixa não sustenta essa aposta.",
+        "Tolerância de erro: zero.",
+        "Cálculo pronto. Pode puxar."
+      ],
+      "vitoria": [
+        "Conforme previsto. Sempre.",
+        "Margem de erro: neutra. Vitória: exata.",
+        "Dado é dado. Vitória é vitória."
+      ],
+      "derrota": [
+        "Erro de 0,003%. Inaceitável.",
+        "Recalibrando. Refaça a aposta.",
+        "Você excedeu a margem. Parabéns."
+      ],
+      "aposta_alta": [
+        "Aposta alta: risco calculado em 0,4%.",
+        "Variância aceitável. Prossiga."
+      ]
+    },
+    "en": {
+      "entrada": [
+        "Your range variance won't hold this bet.",
+        "Error tolerance: zero.",
+        "Calculation ready. Pull it."
+      ],
+      "vitoria": [
+        "As predicted. Always.",
+        "Error margin: neutral. Win: exact.",
+        "Data is data. Victory is victory."
+      ],
+      "derrota": [
+        "Error of 0.003%. Unacceptable.",
+        "Recalibrating. Place your bet again.",
+        "You exceeded the margin. Congratulations."
+      ],
+      "aposta_alta": [
+        "High bet: calculated risk of 0.4%.",
+        "Acceptable variance. Proceed."
+      ]
+    },
+    "es": {
+      "entrada": [
+        "La varianza de tu rango no sostiene esto.",
+        "Tolerancia de error: cero.",
+        "Cálculo listo. Jala."
+      ],
+      "vitoria": [
+        "Como previsto. Siempre.",
+        "Margen de error: neutro. Victoria: exacta.",
+        "El dato es dato. La victoria es victoria."
+      ],
+      "derrota": [
+        "Error de 0,003%. Inaceptable.",
+        "Recalibrando. Repite la apuesta.",
+        "Superaste el margen. Felicitaciones."
+      ],
+      "aposta_alta": [
+        "Apuesta alta: riesgo calculado de 0,4%.",
+        "Varianza aceptable. Proceda."
+      ]
+    }
+  },
+  "sarah_mikael": {
+    "pt": {
+      "entrada": [
+        "No Top 500, sorte é desculpa de amador.",
+        "Otimizado. Enquanto você pensa, eu já joguei.",
+        "Elite não improvisa. Elite executa."
+      ],
+      "vitoria": [
+        "Execução perfeita. Como planejado.",
+        "Isso é Copa Elite, querido.",
+        "Próxima mesa. O nível aqui é baixo."
+      ],
+      "derrota": [
+        "Falha no deck. Não em nós.",
+        "Revisão de estratégia. Amanhã.",
+        "Fora do previsto. Anotado."
+      ],
+      "aposta_alta": [
+        "Aposta alta é padrão na elite.",
+        "Subimos. O plano já previa."
+      ]
+    },
+    "en": {
+      "entrada": [
+        "Top 500. Luck is for amateurs.",
+        "Optimized. I moved before you thought.",
+        "Elite doesn't improvise. Elite executes."
+      ],
+      "vitoria": [
+        "Flawless execution. As planned.",
+        "This is Elite Cup, dear.",
+        "Next table. The level here is low."
+      ],
+      "derrota": [
+        "Deck failure. Not us.",
+        "Strategy review. Tomorrow.",
+        "Unpredicted. Noted."
+      ],
+      "aposta_alta": [
+        "High bets are standard in the elite.",
+        "We raise. The plan already saw it."
+      ]
+    },
+    "es": {
+      "entrada": [
+        "En el Top 500, la suerte es de aficionados.",
+        "Optimizado. Me moví antes de que pensaras.",
+        "La élite no improvisa. Ejecuta."
+      ],
+      "vitoria": [
+        "Ejecución perfecta. Como planeado.",
+        "Esto es Copa Élite, querida.",
+        "Siguiente mesa. El nivel aquí es bajo."
+      ],
+      "derrota": [
+        "Falla del deck. No nuestra.",
+        "Revisión de estrategia. Mañana.",
+        "Fuera de lo previsto. Anotado."
+      ],
+      "aposta_alta": [
+        "La apuesta alta es estándar en la élite.",
+        "Subimos. El plan ya lo previó."
+      ]
+    }
+  }
+}

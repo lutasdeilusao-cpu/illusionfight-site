@@ -1,0 +1,319 @@
+{
+  "torres": {
+    "torre_rua": {
+      "nome": {
+        "pt": "Torre da Rua",
+        "en": "Street Tower",
+        "es": "Torre de la Calle"
+      },
+      "andares": [
+        {
+          "andar": 1,
+          "desafiante": "helena",
+          "fala": {
+            "quem": "helena",
+            "pose": "helena_convencido",
+            "ambiente": "bar_cassino",
+            "pt": "Primeiro degrau, querido. Mostra que veio.",
+            "en": "First step, dear. Show me you came to play.",
+            "es": "Primer escalón, querido. Muestra que viniste."
+          }
+        },
+        {
+          "andar": 2,
+          "desafiante": "jack",
+          "fala": {
+            "quem": "jack",
+            "pose": "jack_rindo",
+            "ambiente": "bar_cassino",
+            "pt": "Subiu? Boa! Agora é comigo, parceiro.",
+            "en": "Climbed up? Nice! Now you deal with me, pal.",
+            "es": "¿Subiste? ¡Bien! Ahora conmigo, socio."
+          }
+        },
+        {
+          "andar": 3,
+          "desafiante": "brock",
+          "fala": {
+            "quem": "brock",
+            "pose": "brock_bravo",
+            "ambiente": "corredor_neon",
+            "pt": "Parou aqui. Eu sou o muro dessa torre.",
+            "en": "Stops here. I'm the wall of this tower.",
+            "es": "Para aquí. Soy el muro de esta torre."
+          }
+        },
+        {
+          "andar": 4,
+          "desafiante": "osvaldo",
+          "fala": {
+            "quem": "osvaldo",
+            "pose": "osvaldo_neutro",
+            "ambiente": "palco_bastidor",
+            "pt": "Quarto andar. Respira e sente o compasso.",
+            "en": "Fourth floor. Breathe and feel the beat.",
+            "es": "Cuarto piso. Respira y siente el compás."
+          }
+        },
+        {
+          "andar": 5,
+          "desafiante": "nina",
+          "fala": {
+            "quem": "nina",
+            "pose": "nina_focado",
+            "ambiente": "camarim",
+            "pt": "Quase no topo. Mas quase não ganha jogo.",
+            "en": "Almost at the top. Almost doesn't win games.",
+            "es": "Casi arriba. Pero casi no gana juegos."
+          }
+        },
+        {
+          "andar": 6,
+          "desafiante": "kim",
+          "fala": {
+            "quem": "kim",
+            "pose": "kim_bravo",
+            "ambiente": "beco_fumaca",
+            "pt": "Topo da Rua é meu. Quer passar? Me derruba.",
+            "en": "Street top is mine. Wanna pass? Take me down.",
+            "es": "La cima de la Calle es mía. ¿Pasar? Derríbame."
+          }
+        }
+      ]
+    },
+    "torre_gala": {
+      "nome": {
+        "pt": "Torre de Gala",
+        "en": "Gala Tower",
+        "es": "Torre de Gala"
+      },
+      "andares": [
+        {
+          "andar": 1,
+          "desafiante": "maquina",
+          "fala": {
+            "quem": "maquina",
+            "pose": "maquina_neutro",
+            "ambiente": "sala_servidor",
+            "pt": "Andar um. Probabilidade de avanço: baixa.",
+            "en": "Floor one. Advancement probability: low.",
+            "es": "Piso uno. Probabilidad de avance: baja."
+          }
+        },
+        {
+          "andar": 2,
+          "desafiante": "jack",
+          "fala": {
+            "quem": "jack",
+            "pose": "jack_convencido",
+            "ambiente": "varanda_vip",
+            "pt": "De gala eu fico até mais bonito. Bora!",
+            "en": "In gala I look even better. Let's go!",
+            "es": "De gala me veo aún mejor. ¡Vamos!"
+          }
+        },
+        {
+          "andar": 3,
+          "desafiante": "lenna",
+          "fala": {
+            "quem": "lenna",
+            "pose": "lenna_rindo",
+            "ambiente": "palco_bastidor",
+            "pt": "Terceiro andar é palco meu, amor.",
+            "en": "Third floor is my stage, love.",
+            "es": "El tercer piso es mi escenario, amor."
+          }
+        },
+        {
+          "andar": 4,
+          "desafiante": "shuntaro",
+          "fala": {
+            "quem": "shuntaro",
+            "pose": "shuntaro_focado",
+            "ambiente": "sala_servidor",
+            "pt": "Metade da torre. Seu cálculo aguenta?",
+            "en": "Half the tower. Does your math hold?",
+            "es": "Mitad de la torre. ¿Tu cálculo aguanta?"
+          }
+        },
+        {
+          "andar": 5,
+          "desafiante": "sarah_mikael",
+          "fala": {
+            "quem": "sarah",
+            "pose": "sarah_convencido",
+            "ambiente": "varanda_vip",
+            "pt": "Dupla de elite no quinto andar. Problema?",
+            "en": "Elite duo on floor five. Problem?",
+            "es": "Dúo de élite en el quinto piso. ¿Problema?"
+          }
+        },
+        {
+          "andar": 6,
+          "desafiante": "thunderbolt",
+          "fala": {
+            "quem": "thunderbolt",
+            "pose": "thunderbolt_convencido",
+            "ambiente": "elevador_dourado",
+            "pt": "Sexto andar. O ar já tá mais fino aqui.",
+            "en": "Sixth floor. The air's thinner up here.",
+            "es": "Sexto piso. El aire ya es más fino aquí."
+          }
+        },
+        {
+          "andar": 7,
+          "desafiante": "yawanari",
+          "fala": {
+            "quem": "yawanari",
+            "pose": "yawanari_rindo",
+            "ambiente": "templo_xakaxi",
+            "pt": "Penúltimo! O caos te dá boas-vindas, cria.",
+            "en": "Second to last! Chaos welcomes you, kid.",
+            "es": "¡Penúltimo! El caos te da la bienvenida, chico."
+          }
+        },
+        {
+          "andar": 8,
+          "desafiante": "nexus_phantasm",
+          "fala": {
+            "quem": "nexus_phantasm",
+            "pose": "nexus_phantasm_focado",
+            "ambiente": "cobertura_kronos",
+            "pt": "Topo da Gala. Chance de vitória: risível.",
+            "en": "Gala top. Win chance: laughable.",
+            "es": "Cima de Gala. Chance de victoria: risible."
+          }
+        }
+      ]
+    },
+    "torre_kronos": {
+      "nome": {
+        "pt": "Torre do Kronos",
+        "en": "Kronos Tower",
+        "es": "Torre de Kronos"
+      },
+      "andares": [
+        {
+          "andar": 1,
+          "desafiante": "brock",
+          "fala": {
+            "quem": "brock",
+            "pose": "brock_bravo",
+            "ambiente": "corredor_neon",
+            "pt": "Primeiro portão. Ninguém sobe fácil.",
+            "en": "First gate. Nobody climbs easy.",
+            "es": "Primera puerta. Nadie sube fácil."
+          }
+        },
+        {
+          "andar": 2,
+          "desafiante": "helena",
+          "fala": {
+            "quem": "helena",
+            "pose": "helena_focado",
+            "ambiente": "bar_cassino",
+            "pt": "Andar dois. Eu já quebrei gente maior.",
+            "en": "Floor two. I've broken bigger players.",
+            "es": "Piso dos. Ya quebré a gente más grande."
+          }
+        },
+        {
+          "andar": 3,
+          "desafiante": "maquina",
+          "fala": {
+            "quem": "maquina",
+            "pose": "maquina_neutro",
+            "ambiente": "sala_servidor",
+            "pt": "Terceiro andar. Seus erros foram contados.",
+            "en": "Third floor. Your mistakes have been counted.",
+            "es": "Tercer piso. Tus errores fueron contados."
+          }
+        },
+        {
+          "andar": 4,
+          "desafiante": "nina",
+          "fala": {
+            "quem": "nina",
+            "pose": "nina_bravo",
+            "ambiente": "camarim",
+            "pt": "Quarto andar. Aqui só passa quem tem técnica.",
+            "en": "Fourth floor. Only skill gets through here.",
+            "es": "Cuarto piso. Aquí solo pasa quien tiene técnica."
+          }
+        },
+        {
+          "andar": 5,
+          "desafiante": "voidhunter",
+          "fala": {
+            "quem": "voidhunter",
+            "pose": "voidhunter_focado",
+            "ambiente": "sala_servidor",
+            "pt": "...MEIO. DO. CAMINHO. VOLTE.",
+            "en": "...HALF. WAY. TURN BACK.",
+            "es": "...A MITAD. DE CAMINO. VUELVE."
+          }
+        },
+        {
+          "andar": 6,
+          "desafiante": "shuntaro",
+          "fala": {
+            "quem": "shuntaro",
+            "pose": "shuntaro_convencido",
+            "ambiente": "sala_servidor",
+            "pt": "Sexto andar. A maré aqui é contra você.",
+            "en": "Sixth floor. The tide here is against you.",
+            "es": "Sexto piso. La marea aquí va contra ti."
+          }
+        },
+        {
+          "andar": 7,
+          "desafiante": "thunderbolt",
+          "fala": {
+            "quem": "thunderbolt",
+            "pose": "thunderbolt_rindo",
+            "ambiente": "elevador_dourado",
+            "pt": "Sétimo. Trovão não deixa ninguém passar.",
+            "en": "Seventh. Thunder lets no one pass.",
+            "es": "Séptimo. El trueno no deja pasar a nadie."
+          }
+        },
+        {
+          "andar": 8,
+          "desafiante": "sarah_mikael",
+          "fala": {
+            "quem": "mikael",
+            "pose": "mikael_convencido",
+            "ambiente": "varanda_vip",
+            "pt": "Oitavo andar. Elite de verdade mora aqui.",
+            "en": "Eighth floor. Real elite lives here.",
+            "es": "Octavo piso. La élite real vive aquí."
+          }
+        },
+        {
+          "andar": 9,
+          "desafiante": "nexus_phantasm",
+          "fala": {
+            "quem": "nexus_phantasm",
+            "pose": "nexus_phantasm_convencido",
+            "ambiente": "cobertura_kronos",
+            "pt": "Penúltimo andar. O chefe te espera. Boa sorte.",
+            "en": "Second to last. The boss awaits. Good luck.",
+            "es": "Penúltimo piso. El jefe te espera. Buena suerte."
+          }
+        },
+        {
+          "andar": 10,
+          "desafiante": "kronos",
+          "fala": {
+            "quem": "kronos",
+            "pose": "kronos_convencido",
+            "ambiente": "cobertura_kronos",
+            "pt": "Topo do Kronos. Seu fim foi calculado.",
+            "en": "Top of Kronos. Your end was calculated.",
+            "es": "Cima de Kronos. Tu final fue calculado."
+          }
+        }
+      ]
+    }
+  }
+}

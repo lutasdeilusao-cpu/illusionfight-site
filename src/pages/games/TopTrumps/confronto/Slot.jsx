@@ -10,15 +10,14 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useLanguage } from '../../../../context/LanguageContext'
+import ArteImg from './telas/ArteImg'
+import { urlArte } from './config'
+import useControle from './useControle'
 import './Slot.css'
 
-const DIGITO_MODS = import.meta.glob('../arte/digito-*.webp', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-})
-
-const DIGITO_URLS = Array.from({ length: 10 }, (_, d) => DIGITO_MODS[`../arte/digito-${d}.webp`] || null)
+const DIGITO_URLS = Array.from({ length: 10 }, (_, d) => urlArte(`digito-${d}`))
+const SIMBOLOS = ['carta', 'coroa', 'diamante', 'ficha', 'kronos', 'moeda', 'raio', 'sete']
+const RESERVAS_SIMBOLO = { carta: 'verso' }
 
 const CICLOS = 7
 const TIRA_DIGITOS = Array.from({ length: CICLOS * 10 }, (_, i) => i % 10)
@@ -28,7 +27,7 @@ const TEMPOS_MS = {
   jDez: 950,
   jUni: 1500,
   iaDez: 1850,
-  iaUni: 2350,
+  iaUni: 3200,
 }
 
 const LAMPADAS = [0, 1, 2, 3, 4, 5, 6]
@@ -63,17 +62,21 @@ function Rolo({ digito, duracaoMs, extraLento, girando, imediato, travado, ciclo
       <div className="slot-janela">
         <div
           className="slot-tira"
-          style={{ '--slot-pos': pos, '--slot-dur': `${duracaoMs}ms` }}
+          style={{ '--slot-pos': pos, '--slot-inicio': idxInicio, '--slot-dur': `${duracaoMs}ms` }}
         >
-          {TIRA_DIGITOS.map((d, i) => (
-            <span key={i} className="slot-digito">
-              {DIGITO_URLS[d] ? (
-                <img className="slot-digito-img" src={DIGITO_URLS[d]} alt="" draggable={false} />
-              ) : (
-                d
-              )}
-            </span>
-          ))}
+          {TIRA_DIGITOS.map((d, i) => {
+            const simbolo = i > idxInicio + 1 && i < idxFim - 1 && SIMBOLOS[i % SIMBOLOS.length]
+            return (
+              <span key={i} className="slot-digito">
+                {simbolo
+                  ? <ArteImg nome={`ui/slot_simbolo_${simbolo}`} fallbackNome={RESERVAS_SIMBOLO[simbolo] ?? `digito-${d}`}
+                      className="slot-digito-img" decorativa />
+                  : DIGITO_URLS[d]
+                    ? <ArteImg nome={`digito-${d}`} className="slot-digito-img" decorativa />
+                    : d}
+              </span>
+            )
+          })}
         </div>
         <div className="slot-faixa-centro" />
         <div className="slot-vidro" />
@@ -148,9 +151,24 @@ function Maquina({
   )
 }
 
-export default function Slot({ item, nomes, explicacao = '', onFim }) {
+function tocarEfeito(contexto, frequencias, duracao = .09) {
+  frequencias.forEach((frequencia, i) => {
+    const inicio = contexto.currentTime + i * .07
+    const oscilador = contexto.createOscillator()
+    const volume = contexto.createGain()
+    oscilador.type = 'triangle'
+    oscilador.frequency.value = frequencia
+    volume.gain.setValueAtTime(.065, inicio)
+    volume.gain.exponentialRampToValueAtTime(.001, inicio + duracao)
+    oscilador.connect(volume).connect(contexto.destination)
+    oscilador.start(inicio)
+    oscilador.stop(inicio + duracao)
+  })
+}
+
+export default function Slot({ item, nomes, sfx, explicacao = '', onFim, pausado = false, jackpot, reduzirMovimento }) {
   const { tt } = useLanguage()
-  const reduzido = useMemo(() => prefereMovimentoReduzido(), [])
+  const reduzido = useMemo(() => reduzirMovimento || prefereMovimentoReduzido(), [reduzirMovimento])
   const [girando, setGirando] = useState(reduzido)
   const [imediato, setImediato] = useState(reduzido)
   const [travados, setTravados] = useState(() => (
@@ -159,8 +177,20 @@ export default function Slot({ item, nomes, explicacao = '', onFim }) {
       : { jDez: false, jUni: false, iaDez: false, iaUni: false }
   ))
 
+  const audio = useRef(null)
+  useEffect(() => {
+    if (!sfx || typeof AudioContext === 'undefined') return
+    const contexto = new AudioContext()
+    audio.current = contexto
+    contexto.resume().catch(() => {})
+    if (!reduzido) tocarEfeito(contexto, [110, 150])
+    return () => {
+      audio.current = null
+      contexto.close().catch(() => {})
+    }
+  }, [sfx, reduzido])
+
   const acabou = travados.jDez && travados.jUni && travados.iaDez && travados.iaUni
-  const btnFimRef = useRef(null)
 
   const pular = useCallback(() => {
     setImediato(true)
@@ -184,61 +214,22 @@ export default function Slot({ item, nomes, explicacao = '', onFim }) {
     }
   }, [reduzido, imediato])
 
-  // Teclado: Enter / Espaço pula o giro
+  const { focoAtivo } = useControle({
+    ativo: !pausado,
+    onAcao: acao => {
+      if (acao === 'confirmar') (acabou ? onFim : pular)()
+    },
+  })
+
+  const efeito = acabou && (jackpot ? 'jackpot' : item.r > 0 ? 'vitoria' : item.r < 0 ? 'derrota' : '')
+  const totalTravados = Object.values(travados).filter(Boolean).length
   useEffect(() => {
-    if (acabou) return
-    function onKeyDown(e) {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault()
-        pular()
-      }
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [acabou, pular])
-
-  // Gamepad: botão A (índice 0) pula o giro
-  useEffect(() => {
-    if (acabou || typeof navigator === 'undefined' || !navigator.getGamepads) return
-    let ativo = true
-    let anterior = false
-    let raf = 0
-
-    // Lê estado inicial para não pular se o botão A já veio pressionado da tela anterior
-    const padsInit = navigator.getGamepads()
-    for (let i = 0; i < padsInit.length; i++) {
-      if (padsInit[i]?.buttons?.[0]?.pressed) anterior = true
-    }
-
-    function checar() {
-      if (!ativo) return
-      const pads = navigator.getGamepads()
-      let apertado = false
-      for (let i = 0; i < pads.length; i++) {
-        if (pads[i]?.buttons?.[0]?.pressed) {
-          apertado = true
-          break
-        }
-      }
-      if (apertado && !anterior) {
-        pular()
-        return
-      }
-      anterior = apertado
-      raf = requestAnimationFrame(checar)
-    }
-
-    raf = requestAnimationFrame(checar)
-    return () => {
-      ativo = false
-      cancelAnimationFrame(raf)
-    }
-  }, [acabou, pular])
-
-  // Foca o botão "Ver resultado" quando terminar
-  useEffect(() => {
-    if (acabou) btnFimRef.current?.focus()
-  }, [acabou])
+    if (!audio.current || totalTravados === 0) return
+    const notas = efeito === 'jackpot' ? [392, 523, 659, 784]
+      : efeito === 'vitoria' ? [330, 440, 554]
+        : efeito === 'derrota' ? [160, 110] : [135 + totalTravados * 40]
+    tocarEfeito(audio.current, notas)
+  }, [totalTravados, efeito])
 
   const vJ = item.vJ[0]
   const vIA = item.vIA[0]
@@ -246,9 +237,16 @@ export default function Slot({ item, nomes, explicacao = '', onFim }) {
   const estadoIA = acabou ? (item.r === -1 ? 'vencedor' : item.r === 0 ? 'empate' : 'perdedor') : ''
 
   return (
-    <div className="slot-wrap">
+    <div className={`slot-wrap${efeito ? ` is-impacto is-${efeito}` : ''}${reduzido ? ' is-sem-movimento' : ''}`}>
+      {efeito && <ArteImg nome={`vfx/vfx_${efeito}`} className="slot-impacto" decorativa />}
+      {efeito === 'jackpot' && !reduzido && (
+        <div className="slot-chuva" aria-hidden="true">
+          {['slot_simbolo_moeda', 'ficha_25_caveira', 'slot_simbolo_coroa', 'ficha_500_coroa', 'slot_simbolo_diamante']
+            .map(nome => <ArteImg key={nome} nome={`ui/${nome}`} decorativa />)}
+        </div>
+      )}
       <div
-        className={`slot-palco${acabou ? ' is-acabou' : ''}`}
+        className={`slot-palco${acabou ? ' is-acabou' : travados.iaDez ? ' is-antecipacao' : ''}`}
         onClick={!acabou ? pular : undefined}
       >
         <Maquina
@@ -284,7 +282,7 @@ export default function Slot({ item, nomes, explicacao = '', onFim }) {
           travadoUni={travados.iaUni}
           durDez={TEMPOS_MS.iaDez}
           durUni={TEMPOS_MS.iaUni}
-          extraUni={false}
+          extraUni
           estadoResultado={estadoIA}
           labelResultado={tt('cf.resultado')}
           labelGirando={tt('cf.girando')}
@@ -292,6 +290,9 @@ export default function Slot({ item, nomes, explicacao = '', onFim }) {
         />
       </div>
 
+      {acabou && jackpot && (
+        <p className="slot-multiplicador" role="status">{tt('cf.slot_bonus_jackpot')}</p>
+      )}
       {acabou && explicacao && (
         <p className="slot-explicacao" role="status" aria-live="polite">
           {explicacao}
@@ -300,15 +301,41 @@ export default function Slot({ item, nomes, explicacao = '', onFim }) {
 
       <div className="cf-acoes">
         {acabou ? (
-          <button ref={btnFimRef} className="cf-btn" onClick={onFim}>
+          <button className={`cf-btn${focoAtivo && !pausado ? ' is-foco' : ''}`} onClick={onFim}>
             {tt('cf.ver_resultado')}
           </button>
         ) : (
-          <button className="cf-btn cf-btn-sec" onClick={pular}>
+          <button className={`cf-btn cf-btn-sec${focoAtivo && !pausado ? ' is-foco' : ''}`} onClick={pular}>
             {tt('cf.pular')}
           </button>
         )}
       </div>
     </div>
   )
+}
+
+
+export function SaldoAnimado({ valor, reduzir, tt }) {
+  const [exibido, setExibido] = useState(valor)
+  const atual = useRef(valor)
+  useEffect(() => {
+    const anterior = atual.current
+    if (anterior === valor) return
+    if (reduzir || prefereMovimentoReduzido() || valor < anterior) {
+      atual.current = valor
+      setExibido(valor)
+      return
+    }
+    const inicio = performance.now()
+    let quadro
+    function animar(agora) {
+      const progresso = Math.min(1, (agora - inicio) / 680)
+      atual.current = Math.round(anterior + (valor - anterior) * progresso)
+      setExibido(atual.current)
+      if (progresso < 1) quadro = requestAnimationFrame(animar)
+    }
+    quadro = requestAnimationFrame(animar)
+    return () => cancelAnimationFrame(quadro)
+  }, [valor, reduzir])
+  return <output>{tt('cf.slot_fichas', { n: exibido })}</output>
 }

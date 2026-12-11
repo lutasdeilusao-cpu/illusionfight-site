@@ -1,0 +1,197 @@
+{
+  "personagem": "helena",
+  "cenas": {
+    "pre_desafio": [
+      {
+        "quem": "helena",
+        "pose": "helena_neutro",
+        "ambiente": "bar_cassino",
+        "pt": "Senta aí. E não perde minhas fichas.",
+        "en": "Sit down. And don't lose my chips.",
+        "es": "Siéntate. Y no pierdas mis fichas."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_surpreso",
+        "ambiente": "bar_cassino",
+        "pt": "Dona Helena? A senhora joga isso aqui?",
+        "en": "Ms. Helena? You play this?",
+        "es": "¿Doña Helena? ¿Usted juega esto?"
+      },
+      {
+        "quem": "helena",
+        "pose": "helena_convencido",
+        "ambiente": "bar_cassino",
+        "pt": "Jogo e ganho. Aprendi na marra, querido.",
+        "en": "I play and I win. Learned the hard way, dear.",
+        "es": "Juego y gano. Aprendí a la mala, querido."
+      },
+      {
+        "quem": "neoguide",
+        "pose": "neoguide_rindo",
+        "ambiente": "bar_cassino",
+        "pt": "Helena na mesa! Respeito com a lenda.",
+        "en": "Helena at the table! Respect the legend.",
+        "es": "¡Helena en la mesa! Respeto a la leyenda."
+      },
+      {
+        "quem": "helena",
+        "pose": "helena_focado",
+        "ambiente": "bar_cassino",
+        "pt": "Blefe é feio. Eu adoro. Bora.",
+        "en": "Bluffing is ugly. I love it. Let's go.",
+        "es": "Farolear es feo. Me encanta. Vamos."
+      }
+    ],
+    "vitoria_jogador": [
+      {
+        "quem": "helena",
+        "pose": "helena_surpreso",
+        "ambiente": "bar_cassino",
+        "pt": "Olha só... o moleque aprendeu.",
+        "en": "Well well... the kid learned.",
+        "es": "Mira... el chico aprendió."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_rindo",
+        "ambiente": "bar_cassino",
+        "pt": "Aprendi com a melhor, Dona Helena.",
+        "en": "Learned from the best, Ms. Helena.",
+        "es": "Aprendí de la mejor, Doña Helena."
+      },
+      {
+        "quem": "helena",
+        "pose": "helena_rindo",
+        "ambiente": "bar_cassino",
+        "pt": "Tá certo. Mas me paga um refri depois.",
+        "en": "Alright. But buy me a soda after.",
+        "es": "Está bien. Pero invítame un refresco luego."
+      }
+    ],
+    "derrota_jogador": [
+      {
+        "quem": "helena",
+        "pose": "helena_rindo",
+        "ambiente": "bar_cassino",
+        "pt": "Viu como é que faz? Anota, querido.",
+        "en": "See how it's done? Take notes, dear.",
+        "es": "¿Ves cómo se hace? Anota, querido."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_surpreso",
+        "ambiente": "bar_cassino",
+        "pt": "A senhora blefou muito bem!",
+        "en": "You bluffed so well!",
+        "es": "¡Usted faroleó muy bien!"
+      },
+      {
+        "quem": "helena",
+        "pose": "helena_convencido",
+        "ambiente": "bar_cassino",
+        "pt": "Trinta anos pagando conta. Isso é treino.",
+        "en": "Thirty years paying bills. That's training.",
+        "es": "Treinta años pagando cuentas. Eso es entrenamiento."
+      }
+    ],
+    "revanche": [
+      {
+        "quem": "helena",
+        "pose": "helena_focado",
+        "ambiente": "bar_cassino",
+        "pt": "Quer mais? Meu café ainda tá quente.",
+        "en": "Want more? My coffee's still hot.",
+        "es": "¿Quieres más? Mi café aún está caliente."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_convencido",
+        "ambiente": "bar_cassino",
+        "pt": "Bora, Dona Helena. Sem piedade.",
+        "en": "Let's go, Ms. Helena. No mercy.",
+        "es": "Vamos, Doña Helena. Sin piedad."
+      }
+    ],
+    "blefe": {
+      "aumentar": [
+        {
+          "quem": "helena",
+          "pose": "helena_convencido",
+          "ambiente": "bar_cassino",
+          "pt": "Subi. Tu aguenta, querido?",
+          "en": "Raised. Can you handle it, dear?",
+          "es": "Subí. ¿Aguantas, querido?"
+        },
+        {
+          "quem": "helena",
+          "pose": "helena_focado",
+          "ambiente": "bar_cassino",
+          "pt": "Mais ficha. Não me faz perder tempo.",
+          "en": "More chips. Don't waste my time.",
+          "es": "Más fichas. No me hagas perder tiempo."
+        },
+        {
+          "quem": "helena",
+          "pose": "helena_rindo",
+          "ambiente": "bar_cassino",
+          "pt": "Dobrei. E nem pisquei.",
+          "en": "Doubled. Didn't even blink.",
+          "es": "Doblé. Y ni pestañeé."
+        }
+      ],
+      "pagar": [
+        {
+          "quem": "helena",
+          "pose": "helena_neutro",
+          "ambiente": "bar_cassino",
+          "pt": "Pago. Vira logo essa carta.",
+          "en": "Call. Flip that card already.",
+          "es": "Pago. Voltea esa carta ya."
+        },
+        {
+          "quem": "helena",
+          "pose": "helena_convencido",
+          "ambiente": "bar_cassino",
+          "pt": "Cubri. Vamos ver.",
+          "en": "Covered. Let's see.",
+          "es": "Igualé. Vamos a ver."
+        },
+        {
+          "quem": "helena",
+          "pose": "helena_focado",
+          "ambiente": "bar_cassino",
+          "pt": "Tô dentro. Mostra.",
+          "en": "I'm in. Show me.",
+          "es": "Dentro. Muestra."
+        }
+      ],
+      "correr": [
+        {
+          "quem": "helena",
+          "pose": "helena_neutro",
+          "ambiente": "bar_cassino",
+          "pt": "Saí. Ficha minha não é capim.",
+          "en": "Out. My chips aren't grass.",
+          "es": "Salí. Mis fichas no son pasto."
+        },
+        {
+          "quem": "helena",
+          "pose": "helena_focado",
+          "ambiente": "bar_cassino",
+          "pt": "Deixa. Sei quando parar.",
+          "en": "Let it go. I know when to stop.",
+          "es": "Déjalo. Sé cuándo parar."
+        },
+        {
+          "quem": "helena",
+          "pose": "helena_convencido",
+          "ambiente": "bar_cassino",
+          "pt": "Não pago essa. Sou esperta, não boba.",
+          "en": "Not paying that. I'm smart, not dumb.",
+          "es": "No pago eso. Soy lista, no tonta."
+        }
+      ]
+    }
+  }
+}

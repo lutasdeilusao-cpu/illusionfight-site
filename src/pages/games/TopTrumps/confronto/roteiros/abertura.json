@@ -1,0 +1,38 @@
+{
+  "personagem": "paje",
+  "fundo": "cenas/cena_varanda",
+  "falas": [
+    {
+      "pose": "paje_oi",
+      "texto": {
+        "pt": "Chega mais. Essa varanda é um bom lugar pra uma partida.",
+        "en": "Come on up. This porch is a good place for a match.",
+        "es": "Acércate. Este porche es un buen lugar para una partida."
+      }
+    },
+    {
+      "pose": "paje_cartas",
+      "texto": {
+        "pt": "Cinco cartas pra cada um. A cada rodada, pegamos a próxima carta.",
+        "en": "Five cards each. We draw the next card every round.",
+        "es": "Cinco cartas para cada uno. En cada ronda sacamos la siguiente carta."
+      }
+    },
+    {
+      "pose": "paje_pensando",
+      "texto": {
+        "pt": "Escolha um atributo da sua carta. A minha responde com o mesmo atributo.",
+        "en": "Pick a stat on your card. Mine answers with the same stat.",
+        "es": "Elige un atributo de tu carta. La mía responde con el mismo atributo."
+      }
+    },
+    {
+      "pose": "paje_rindo",
+      "texto": {
+        "pt": "O maior número leva a rodada. Bora ver quem ganha mais?",
+        "en": "The higher number takes the round. Let’s see who wins more.",
+        "es": "El número mayor gana la ronda. ¿Vemos quién gana más?"
+      }
+    }
+  ]
+}

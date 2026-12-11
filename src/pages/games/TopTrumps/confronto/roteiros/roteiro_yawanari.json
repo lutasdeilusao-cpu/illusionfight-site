@@ -1,0 +1,213 @@
+{
+  "personagem": "yawanari",
+  "cenas": {
+    "pre_desafio": [
+      {
+        "quem": "yawanari",
+        "pose": "yawanari_rindo",
+        "ambiente": "templo_xakaxi",
+        "pt": "Ô cria, essa tua cara tá muito cringe. Senta aí!",
+        "en": "Kid, that face is so cringe. Sit down!",
+        "es": "Chico, esa cara está muy cringe. ¡Siéntate!"
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_focado",
+        "ambiente": "templo_xakaxi",
+        "pt": "Pajé, hoje eu vim tirar suas fichas.",
+        "en": "Shaman, today I came for your chips.",
+        "es": "Chamán, hoy vine por tus fichas."
+      },
+      {
+        "quem": "yawanari",
+        "pose": "yawanari_convencido",
+        "ambiente": "templo_xakaxi",
+        "pt": "Tirar minhas fichas? Só se a Kumara deixar.",
+        "en": "Take my chips? Only if Kumara allows it.",
+        "es": "¿Quitarme las fichas? Solo si Kumara deja."
+      },
+      {
+        "quem": "neoguide",
+        "pose": "neoguide_neutro",
+        "ambiente": "templo_xakaxi",
+        "pt": "Templo Xakaxi ativo. Respeitem a mesa.",
+        "en": "Xakaxi Temple active. Respect the table.",
+        "es": "Templo Xakaxi activo. Respeten la mesa."
+      },
+      {
+        "quem": "yawanari",
+        "pose": "yawanari_focado",
+        "ambiente": "templo_xakaxi",
+        "pt": "Respeito eu tenho. Medo, nunca tive, cria.",
+        "en": "Respect I have. Fear, never had, kid.",
+        "es": "Respeto tengo. Miedo, nunca tuve, chico."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_rindo",
+        "ambiente": "templo_xakaxi",
+        "pt": "Então puxa a alavanca, vovô!",
+        "en": "Then pull the lever, grandpa!",
+        "es": "¡Entonces jala la palanca, abuelo!"
+      }
+    ],
+    "vitoria_jogador": [
+      {
+        "quem": "yawanari",
+        "pose": "yawanari_surpreso",
+        "ambiente": "templo_xakaxi",
+        "pt": "Eita! A Kumara piscou pra tu, cria.",
+        "en": "Whoa! Kumara winked at you, kid.",
+        "es": "¡Uy! Kumara te guiñó, chico."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_rindo",
+        "ambiente": "templo_xakaxi",
+        "pt": "O caos tá do meu lado hoje, Pajé!",
+        "en": "Chaos is on my side today, Shaman!",
+        "es": "¡El caos está de mi lado hoy, Chamán!"
+      },
+      {
+        "quem": "yawanari",
+        "pose": "yawanari_rindo",
+        "ambiente": "templo_xakaxi",
+        "pt": "Boa! Mas caos empresta, não dá. Lembra.",
+        "en": "Nice! But chaos lends, doesn't give. Remember.",
+        "es": "¡Bien! Pero el caos presta, no da. Recuerda."
+      }
+    ],
+    "derrota_jogador": [
+      {
+        "quem": "yawanari",
+        "pose": "yawanari_rindo",
+        "ambiente": "templo_xakaxi",
+        "pt": "Uhum! Caos é sabedoria, anota aí.",
+        "en": "Mmhm! Chaos is wisdom, write it down.",
+        "es": "¡Ajá! El caos es sabiduría, anótalo."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_surpreso",
+        "ambiente": "templo_xakaxi",
+        "pt": "Como tu ganhou com essa mão maluca?!",
+        "en": "How'd you win with that crazy hand?!",
+        "es": "¡¿Cómo ganaste con esa mano loca?!"
+      },
+      {
+        "quem": "yawanari",
+        "pose": "yawanari_convencido",
+        "ambiente": "templo_xakaxi",
+        "pt": "Nem eu sei. Esse é o charme, cria.",
+        "en": "Even I don't know. That's the charm, kid.",
+        "es": "Ni yo sé. Ese es el encanto, chico."
+      }
+    ],
+    "revanche": [
+      {
+        "quem": "yawanari",
+        "pose": "yawanari_focado",
+        "ambiente": "templo_xakaxi",
+        "pt": "Revanche? Bora! O caos tá com fome.",
+        "en": "Rematch? Let's go! Chaos is hungry.",
+        "es": "¿Revancha? ¡Vamos! El caos tiene hambre."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_convencido",
+        "ambiente": "templo_xakaxi",
+        "pt": "Dessa vez eu quebro tua maré.",
+        "en": "This time I'll break your streak.",
+        "es": "Esta vez rompo tu racha."
+      },
+      {
+        "quem": "yawanari",
+        "pose": "yawanari_rindo",
+        "ambiente": "templo_xakaxi",
+        "pt": "Maré boa não quebra, só vira onda.",
+        "en": "A good tide doesn't break, it turns to wave.",
+        "es": "La buena marea no rompe, se hace ola."
+      }
+    ],
+    "blefe": {
+      "aumentar": [
+        {
+          "quem": "yawanari",
+          "pose": "yawanari_rindo",
+          "ambiente": "templo_xakaxi",
+          "pt": "Sobe tudo! A vida é cringe mesmo.",
+          "en": "All in! Life is cringe anyway.",
+          "es": "¡Todo! La vida es cringe igual."
+        },
+        {
+          "quem": "yawanari",
+          "pose": "yawanari_convencido",
+          "ambiente": "templo_xakaxi",
+          "pt": "Dobrei. A Kumara mandou recado.",
+          "en": "Doubled. Kumara sent a message.",
+          "es": "Doblé. Kumara mandó mensaje."
+        },
+        {
+          "quem": "yawanari",
+          "pose": "yawanari_focado",
+          "ambiente": "templo_xakaxi",
+          "pt": "Mais ficha! Confia no caos, cria.",
+          "en": "More chips! Trust the chaos, kid.",
+          "es": "¡Más fichas! Confía en el caos, chico."
+        }
+      ],
+      "pagar": [
+        {
+          "quem": "yawanari",
+          "pose": "yawanari_neutro",
+          "ambiente": "templo_xakaxi",
+          "pt": "Pago. Bora ver essa magia.",
+          "en": "Call. Let's see that magic.",
+          "es": "Pago. A ver esa magia."
+        },
+        {
+          "quem": "yawanari",
+          "pose": "yawanari_rindo",
+          "ambiente": "templo_xakaxi",
+          "pt": "Cubri, cria. Tô curioso.",
+          "en": "Called, kid. I'm curious.",
+          "es": "Igualé, chico. Tengo curiosidad."
+        },
+        {
+          "quem": "yawanari",
+          "pose": "yawanari_convencido",
+          "ambiente": "templo_xakaxi",
+          "pt": "Tô dentro. O destino resolve.",
+          "en": "I'm in. Destiny decides.",
+          "es": "Estoy dentro. El destino decide."
+        }
+      ],
+      "correr": [
+        {
+          "quem": "yawanari",
+          "pose": "yawanari_surpreso",
+          "ambiente": "templo_xakaxi",
+          "pt": "Eita, não! Nessa eu corro.",
+          "en": "Whoa, nope! I'm running from this one.",
+          "es": "¡Uy, no! En esta salgo corriendo."
+        },
+        {
+          "quem": "yawanari",
+          "pose": "yawanari_neutro",
+          "ambiente": "templo_xakaxi",
+          "pt": "Vou não. A Kumara mandou segurar.",
+          "en": "Nah. Kumara told me to hold.",
+          "es": "No voy. Kumara me dijo que aguante."
+        },
+        {
+          "quem": "yawanari",
+          "pose": "yawanari_rindo",
+          "ambiente": "templo_xakaxi",
+          "pt": "Fugi! Até pajé tem juízo, cria.",
+          "en": "Ran! Even a shaman has sense, kid.",
+          "es": "¡Hui! Hasta el chamán tiene juicio, chico."
+        }
+      ]
+    }
+  }
+}

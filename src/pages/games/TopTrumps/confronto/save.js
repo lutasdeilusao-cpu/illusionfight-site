@@ -1,7 +1,9 @@
-// Módulo de save em slots do Super Trunfo LDI.
+// Módulo de save em slots do Super Trunfo LDI (versão 4 — campanhas e coleção).
 // Interface pronta para migrar de localStorage para Supabase no futuro.
+import { CARTAS_INICIAIS_IDS, CARTAS_POR_ID } from './catalogo'
 
-export const VERSAO_SAVE = 1
+export const VERSAO_SAVE = 4
+export const ETAPAS_ABERTURA = ['abertura', 'classico', 'convite', 'entrada', 'boas-vindas', 'concluida']
 export const TOTAL_SLOTS = 3
 const PREFIXO_CHAVE = 'ldi-st-slot-'
 
@@ -9,14 +11,45 @@ function chaveSlot(slot) {
   return `${PREFIXO_CHAVE}${slot}`
 }
 
+export function criarCarteiraVazia() {
+  return {
+    ultimoDeposito: null,
+    sequencia: 0,
+    resgatesData: null,
+    resgatesHoje: 0,
+    packsSemEvento: 0,
+    apostaPendente: null,
+    extrato: [],
+  }
+}
+
+export function criarTutoriaisVazios() {
+  return {
+    carteira: false,
+    aposta: false,
+    loja: false,
+    mesa: false,
+    deck: false,
+  }
+}
+
+function criarProgresso(agora = Date.now()) {
+  return { cofreDesde: agora, torres: {}, copas: {}, trofeus: {}, album: {}, conquistas: {}, contadores: {} }
+}
+
 export function criarSaveVazio() {
   return {
     versao: VERSAO_SAVE,
     fichas: 0,
-    cartasIds: [],
+    fichasGanhasTotal: 0,
+    cartasIds: [...CARTAS_INICIAIS_IDS],
     partidasJogadas: 0,
     vitorias: 0,
+    etapaAbertura: ETAPAS_ABERTURA[0],
     tutorialVisto: false,
+    tutoriaisVistos: criarTutoriaisVazios(),
+    carteira: criarCarteiraVazia(),
+    progresso: criarProgresso(),
     opcoes: {
       sfx: true,
       musica: true,
@@ -26,31 +59,82 @@ export function criarSaveVazio() {
   }
 }
 
-// Migra dados de versões anteriores para a estrutura atual.
+// Preserva economia e tutoriais antigos. A abertura é nova para os saves migrados.
 export function migrar(dados) {
   if (!dados || typeof dados !== 'object') return null
   const base = criarSaveVazio()
   const versaoOrigem = Number(dados.versao) || 0
 
-  let atual = {
+  const opcoes = {
+    ...base.opcoes,
+    ...(dados.opcoes && typeof dados.opcoes === 'object' ? dados.opcoes : {}),
+  }
+
+  const carteiraBruta = dados.carteira && typeof dados.carteira === 'object' ? dados.carteira : {}
+  const carteira = {
+    ...criarCarteiraVazia(),
+    ...carteiraBruta,
+    sequencia: Math.max(0, Math.min(7, Number(carteiraBruta.sequencia) || 0)),
+    resgatesHoje: Math.max(0, Number(carteiraBruta.resgatesHoje) || 0),
+    packsSemEvento: Math.max(0, Number(carteiraBruta.packsSemEvento) || 0),
+    extrato: Array.isArray(carteiraBruta.extrato) ? carteiraBruta.extrato.slice(0, 20) : [],
+  }
+
+  const tutoriaisBrutos = dados.tutoriaisVistos && typeof dados.tutoriaisVistos === 'object'
+    ? dados.tutoriaisVistos
+    : {}
+  const tutoriaisVistos = {
+    ...criarTutoriaisVazios(),
+    ...tutoriaisBrutos,
+  }
+
+  const atual = {
     ...base,
     ...dados,
-    opcoes: {
-      ...base.opcoes,
-      ...(dados.opcoes && typeof dados.opcoes === 'object' ? dados.opcoes : {}),
-    },
+    opcoes,
+    carteira,
+    tutoriaisVistos,
   }
 
-  if (versaoOrigem < 1) {
-    atual.fichas = Number.isFinite(Number(atual.fichas)) ? Math.max(0, Number(atual.fichas)) : 0
-    atual.cartasIds = Array.isArray(atual.cartasIds) ? [...new Set(atual.cartasIds)] : []
-    atual.partidasJogadas = Number.isFinite(Number(atual.partidasJogadas)) ? Math.max(0, Number(atual.partidasJogadas)) : 0
-    atual.vitorias = Number.isFinite(Number(atual.vitorias)) ? Math.max(0, Number(atual.vitorias)) : 0
-    atual.tutorialVisto = Boolean(atual.tutorialVisto)
-    atual.atualizadoEm = typeof atual.atualizadoEm === 'string' ? atual.atualizadoEm : new Date().toISOString()
-    atual.versao = VERSAO_SAVE
+  atual.fichas = Number.isFinite(Number(atual.fichas)) ? Math.max(0, Math.floor(Number(atual.fichas))) : 0
+  atual.fichasGanhasTotal = Number.isFinite(Number(atual.fichasGanhasTotal))
+    ? Math.max(0, Math.floor(Number(atual.fichasGanhasTotal)))
+    : 0
+  atual.partidasJogadas = Number.isFinite(Number(atual.partidasJogadas))
+    ? Math.max(0, Math.floor(Number(atual.partidasJogadas)))
+    : 0
+  atual.vitorias = Number.isFinite(Number(atual.vitorias))
+    ? Math.max(0, Math.floor(Number(atual.vitorias)))
+    : 0
+  if (!ETAPAS_ABERTURA.includes(atual.etapaAbertura)) atual.etapaAbertura = base.etapaAbertura
+  atual.tutorialVisto = Boolean(atual.tutorialVisto)
+  atual.atualizadoEm = typeof atual.atualizadoEm === 'string' ? atual.atualizadoEm : new Date().toISOString()
+
+  // Migração v0/v1 -> v2: garante coleção inicial (25 cartas base sem evento)
+  if (versaoOrigem < 2) {
+    const existentes = Array.isArray(dados.cartasIds) ? dados.cartasIds.map(Number).filter(id => CARTAS_POR_ID.has(id)) : []
+    atual.cartasIds = [...new Set([...CARTAS_INICIAIS_IDS, ...existentes])]
+    // Conta antiga da v1 ganha +500 fichas de boas-vindas na migração
+    if (versaoOrigem === 1) {
+      atual.fichas += 500
+      atual.carteira.extrato = [{ id: 'boas-vindas-v2', tipo: 'boas_vindas', valor: 500, saldoApos: atual.fichas }, ...atual.carteira.extrato].slice(0, 20)
+    }
+  } else {
+    const existentes = Array.isArray(atual.cartasIds) ? atual.cartasIds.map(Number).filter(id => CARTAS_POR_ID.has(id)) : []
+    atual.cartasIds = existentes.length ? [...new Set(existentes)] : [...CARTAS_INICIAIS_IDS]
   }
 
+  const dataAnterior = Date.parse(dados.atualizadoEm)
+  const progresso = dados.progresso || {}
+  atual.progresso = criarProgresso(Number.isFinite(dataAnterior) ? dataAnterior : Date.now())
+  for (const chave of Object.keys(atual.progresso)) {
+    if (chave === 'cofreDesde') {
+      if (Number.isFinite(progresso[chave]) && progresso[chave] > 0) atual.progresso[chave] = progresso[chave]
+    } else if (progresso[chave] && typeof progresso[chave] === 'object' && !Array.isArray(progresso[chave])) {
+      atual.progresso[chave] = progresso[chave]
+    }
+  }
+  atual.versao = VERSAO_SAVE
   return atual
 }
 
@@ -103,4 +187,17 @@ export function listarSlots() {
     })
   }
   return lista
+}
+
+export function marcarTutorialVisto(slot, dados, chave) {
+  if (!dados || !chave) return dados
+  const proximo = {
+    ...dados,
+    tutoriaisVistos: {
+      ...criarTutoriaisVazios(),
+      ...(dados.tutoriaisVistos || {}),
+      [chave]: true,
+    },
+  }
+  return slot != null ? (salvarSlot(slot, proximo) || proximo) : proximo
 }
