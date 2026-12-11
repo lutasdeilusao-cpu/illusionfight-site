@@ -1,0 +1,2 @@
+var e=2027,t=2090,n=e=>Number(String(e||``).slice(0,4))>=t,r=[`isaiasgamedev@gmail.com`,`gramikgames@gmail.com`],i=`ldi-ver-como`;function a(){try{return localStorage.getItem(i)===`usuario`}catch{return!1}}var o=(e,t)=>t?.is_admin===!0||r.includes(e||``),s={includes:e=>!a()&&r.includes(e||``)},c=r;export{o as a,i,c as n,n as o,e as r,a as s,s as t};
+//# sourceMappingURL=launch-CF3wM-Ed.js.map
