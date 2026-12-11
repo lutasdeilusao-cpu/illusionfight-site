@@ -16,7 +16,7 @@ export const textos = {
 
 const W = 360
 const H = 560
-const FAIXAS = [196, 286, 376]
+const FAIXAS = [222, 296, 369]
 const RIDER_X = 76
 const TOTAL = 3
 const TEMPO_MAX = 85
@@ -220,11 +220,58 @@ export default function EmpregoEntregador({ api, pausado }) {
     s.ents.push({ id: ++s.seq, tipo, faixa, x: W + 70, yy: FAIXAS[faixa], w, h, ax: (120 + w) * 0.27, ay: (110 + h) * 0.2, resolvido: false, assustado: false })
   }
 
+  function tocarSfxObstaculo(tipo) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext
+      if (!AC) { sfx.erro(); return }
+      if (!window.__tamaEmpAc) window.__tamaEmpAc = new AC()
+      const ac = window.__tamaEmpAc
+      if (ac.state === 'suspended') ac.resume()
+      const now = ac.currentTime
+      const g = ac.createGain()
+      g.connect(ac.destination)
+      if (tipo === 'poca') {
+        const buf = ac.createBuffer(1, ac.sampleRate * 0.22, ac.sampleRate)
+        const d = buf.getChannelData(0)
+        for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length)
+        const src = ac.createBufferSource(); src.buffer = buf
+        const flt = ac.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.setValueAtTime(1100, now); flt.frequency.exponentialRampToValueAtTime(320, now + 0.22)
+        g.gain.setValueAtTime(0.28, now); g.gain.exponentialRampToValueAtTime(0.01, now + 0.22)
+        src.connect(flt); flt.connect(g); src.start(now)
+      } else if (tipo === 'buraco') {
+        const osc = ac.createOscillator(); osc.type = 'triangle'
+        osc.frequency.setValueAtTime(125, now); osc.frequency.exponentialRampToValueAtTime(38, now + 0.2)
+        g.gain.setValueAtTime(0.35, now); g.gain.exponentialRampToValueAtTime(0.01, now + 0.2)
+        osc.connect(g); osc.start(now); osc.stop(now + 0.2)
+      } else if (tipo === 'carro') {
+        const osc = ac.createOscillator(); osc.type = 'sawtooth'
+        osc.frequency.setValueAtTime(340, now); osc.frequency.setValueAtTime(280, now + 0.08)
+        g.gain.setValueAtTime(0.22, now); g.gain.exponentialRampToValueAtTime(0.01, now + 0.26)
+        osc.connect(g); osc.start(now); osc.stop(now + 0.26)
+        sfx.erro()
+      } else if (tipo === 'cone') {
+        const osc = ac.createOscillator(); osc.type = 'sine'
+        osc.frequency.setValueAtTime(360, now); osc.frequency.exponentialRampToValueAtTime(170, now + 0.14)
+        g.gain.setValueAtTime(0.26, now); g.gain.exponentialRampToValueAtTime(0.01, now + 0.14)
+        osc.connect(g); osc.start(now); osc.stop(now + 0.14)
+      } else if (tipo === 'cachorro') {
+        const osc = ac.createOscillator(); osc.type = 'square'
+        osc.frequency.setValueAtTime(480, now); osc.frequency.exponentialRampToValueAtTime(680, now + 0.06); osc.frequency.exponentialRampToValueAtTime(320, now + 0.16)
+        g.gain.setValueAtTime(0.18, now); g.gain.exponentialRampToValueAtTime(0.01, now + 0.16)
+        osc.connect(g); osc.start(now); osc.stop(now + 0.16)
+      } else {
+        sfx.erro()
+      }
+    } catch {
+      sfx.erro()
+    }
+  }
+
   function impacto(tipo) {
     s.invuln = 0.85; s.combo = 0
     const dano = tipo === 'poca' ? 12 : 22
     s.integ = Math.max(10, s.integ - dano)
-    sfx.erro(); fx.tremer(); fx.numero(`-${dano}%`, RIDER_X + 20, s.y - 60, '#fca5a5')
+    tocarSfxObstaculo(tipo); fx.tremer(); fx.numero(`-${dano}%`, RIDER_X + 20, s.y - 60, '#fca5a5')
     api.toast(t(tipo === 'cachorro' ? 'tama.empregos.entregador.hitDog' : tipo === 'poca' ? 'tama.empregos.entregador.hitPoca' : 'tama.empregos.entregador.hitBuraco'))
   }
 
@@ -233,12 +280,26 @@ export default function EmpregoEntregador({ api, pausado }) {
   const pertoCasa = s.casa && !s.feita && Math.abs(s.casaX - RIDER_X) <= 74
   const piscando = s.invuln > 0 && Math.floor(performance.now() / 70) % 2 === 0
 
+  const swipeY = useRef(null)
+  const swipeFeito = useRef(false)
+  const aoSwipeInicio = (e) => { swipeY.current = e.clientY; swipeFeito.current = false }
+  const aoSwipeMove = (e) => {
+    if (swipeY.current == null || swipeFeito.current || s.fase !== 'correndo') return
+    const dy = e.clientY - swipeY.current
+    if (Math.abs(dy) >= 24) {
+      swipeFeito.current = true
+      irFaixa(s.faixa + (dy > 0 ? 1 : -1))
+    }
+  }
+  const aoSwipeFim = () => { swipeY.current = null }
+
   return (
     <>
       <div className="emp-hud-duplo">
         <Barra valor={s.integ / 100} cor={corInteg} rotulo={t('tama.empregos.entregador.integridade', { v: Math.round(s.integ) })} />
         <Barra valor={prog} cor="#60a5fa" rotulo={t('tama.empregos.entregador.distancia', { m: Math.ceil(s.distRest) })} />
       </div>
+      <div className="emp-ent-swipe" onPointerDown={aoSwipeInicio} onPointerMove={aoSwipeMove} onPointerUp={aoSwipeFim} onPointerCancel={aoSwipeFim}>
       <Palco largura={W} altura={H} onToque={aoToque} tremendo={fx.tremendo}>
         <FundoRolante emprego="entregador" altura={H} x={s.scroll} />
         {s.casa && !s.feita && (
@@ -270,6 +331,7 @@ export default function EmpregoEntregador({ api, pausado }) {
           </div>
         )}
       </Palco>
+      </div>
       <Controles>
         {s.fase === 'notificacao' ? (
           <BotaoAcao destaque className="is-largo" onAcao={aceitar}>{t('tama.empregos.entregador.aceitarCorrida')}</BotaoAcao>
@@ -284,3 +346,4 @@ export default function EmpregoEntregador({ api, pausado }) {
     </>
   )
 }
+
