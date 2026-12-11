@@ -27,8 +27,9 @@
     <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&family=Orbitron:wght@400;500;600;700;800;900&family=Bangers&family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Fira+Code:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Bebas+Neue&family=Permanent+Marker&display=swap" rel="stylesheet" /></noscript>
     <style>@font-face { font-family: 'RacingGames'; src: url('/fonts/RacingGames.ttf') format('truetype'); font-weight: 900; font-style: normal; font-display: swap; }</style>
     <!-- Abertura (vinheta): sempre cobre o carregamento. Cache hit (hash do build bate
-         com o último que montou com sucesso) = modo silencioso, sem espera; cache miss
-         (deploy novo/1ª visita) = show completo, 2s mín / 4s máx. Some assim que o app
+         com o último que montou com sucesso), sessão que já viu o show ou movimento
+         reduzido = modo silencioso, sem espera; senão show completo, 2s mín / 4s máx,
+         pulável com clique/tecla (QA-10, 11/12/2026). Some assim que o app
          monta. Vive antes do React de propósito — ver o script logo antes de #root. -->
     <style>
       /* overflow:hidden só barra scroll PROGRAMÁTICO/wheel — num toque real
@@ -214,18 +215,18 @@
       "keywords": "illusion fight, lutas de ilusão, web shard, webtoon, jogos táticos, arena virtual, ficção científica"
     }
     </script>
-    <script type="module" crossorigin src="/assets/index-D3d1tBpF.js"></script>
+    <script type="module" crossorigin src="/assets/index-DgvrRnaJ.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/react-GZhdek4G.js">
     <link rel="modulepreload" crossorigin href="/assets/preload-helper-zJ_50EbN.js">
     <link rel="modulepreload" crossorigin href="/assets/supabase-Daped5zY.js">
     <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-BnvnyDTF.js">
-    <link rel="modulepreload" crossorigin href="/assets/launch-DLfn1VNX.js">
+    <link rel="modulepreload" crossorigin href="/assets/launch-HMk-nryE.js">
     <link rel="modulepreload" crossorigin href="/assets/trial-C1GrW-yq.js">
     <link rel="modulepreload" crossorigin href="/assets/creatorConvite-C39nSpU0.js">
-    <link rel="modulepreload" crossorigin href="/assets/AuthContext-DlSDEsaO.js">
+    <link rel="modulepreload" crossorigin href="/assets/AuthContext-Dt7F_RXB.js">
     <link rel="modulepreload" crossorigin href="/assets/creator-BdqIZyP7.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-Cgl0-IKh.css">
-      <meta name="ldi-build" content="/assets/index-D3d1tBpF.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DWai0ECG.css">
+      <meta name="ldi-build" content="/assets/index-DgvrRnaJ.js">
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Música de Luchas de Ilusión","description":"Escucha gratis la banda sonora original de Luchas de Ilusión: las aperturas del anime, las canciones de la banda de Kim y Jack y las exclusivas de Radio Nina.","url":"https://illusionfight.com/es/musicas/","inLanguage":"es"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Illusion Fight","item":"https://illusionfight.com/es/"},{"@type":"ListItem","position":2,"name":"Música de Luchas de Ilusión","item":"https://illusionfight.com/es/musicas/"}]}]}</script>
   </head>
   <body>
@@ -301,16 +302,23 @@
         try { lastBuild = localStorage.getItem(KEY); lang = localStorage.getItem('ldi-locale') || (function(){try{var L=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];for(var i=0;i<L.length;i++){var b=String(L[i]||'').slice(0,2).toLowerCase();if(b==='pt'||b==='es'||b==='en')return b;}}catch(e){}return 'en';})(); } catch (e) {}
         var provavelCache = !!currentBuild && currentBuild === lastBuild;
         var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        // Show completo só UMA vez por sessão (QA-10, relatório da Fernanda,
+        // 10/12/2026: "splash em toda navegação, sem pular"). Depois disso, no
+        // resto da sessão, a vinheta só cobre o carregamento, sem espera.
+        var SKEY = 'ldi-intro-sessao', jaViu = false;
+        try { jaViu = sessionStorage.getItem(SKEY) === '1'; } catch (e) {}
         var word = el.querySelector('.ldi-intro__word');
         if (word) word.textContent = lang === 'en' ? 'ILLUSION FIGHT' : 'LUTAS DE ILUSÃO';
         document.documentElement.classList.add('ldi-intro-on');
-        if (provavelCache) {
+        var show = !provavelCache && !jaViu && !reduce, som = null;
+        if (!show) {
           el.classList.add('ldi-intro--static');
         } else {
-          el.classList.add(reduce ? 'ldi-intro--static' : 'ldi-intro--play');
-          try { var a = new Audio('/sounds/intro.mp3'); a.volume = 0.22; var p = a.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+          el.classList.add('ldi-intro--play');
+          try { sessionStorage.setItem(SKEY, '1'); } catch (e) {}
+          try { som = new Audio('/sounds/intro.mp3'); som.volume = 0.22; var p = som.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
         }
-        var MIN = provavelCache ? 0 : (reduce ? 600 : 2000), MAX = 4000, start = Date.now(), ready = false, done = false;
+        var MIN = show ? 2000 : 0, MAX = 4000, start = Date.now(), ready = false, done = false;
         function finish() {
           if (done) return; done = true;
           el.classList.add('ldi-intro--out');
@@ -322,6 +330,16 @@
           var left = MIN - (Date.now() - start);
           left > 0 ? setTimeout(finish, left) : finish();
         }
+        // Pular: clique, toque ou tecla encerram o show. O texto cru de SEO
+        // continua coberto até o app montar; só a espera mínima some.
+        function pular() {
+          if (done || el.classList.contains('ldi-intro--falha')) return;
+          MIN = 0;
+          if (som) { try { som.pause(); } catch (e) {} }
+          tryFinish();
+        }
+        el.addEventListener('pointerdown', pular);
+        window.addEventListener('keydown', function (e) { if (!e.repeat) pular(); });
         window.addEventListener('ldi:ready', function () {
           ready = true;
           // Montou de verdade (evento real, não o teto de segurança) — só
