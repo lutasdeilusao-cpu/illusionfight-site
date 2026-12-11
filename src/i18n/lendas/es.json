@@ -1686,7 +1686,9 @@
         "continuar": "Continuar",
         "auto_on": "Victoria auto: activada",
         "auto_off": "Victoria auto: desactivada",
-        "menu": "Menú"
+        "menu": "Menú",
+        "sair_games": "Volver a los juegos",
+        "salvo": "Tu progreso se guarda automáticamente."
       },
       "opcoes": {
         "radio": "Radio Nina",

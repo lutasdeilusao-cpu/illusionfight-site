@@ -1686,7 +1686,9 @@
         "continuar": "Continue",
         "auto_on": "Auto win: on",
         "auto_off": "Auto win: off",
-        "menu": "Menu"
+        "menu": "Menu",
+        "sair_games": "Back to games",
+        "salvo": "Your progress is saved automatically."
       },
       "opcoes": {
         "radio": "Nina Radio",

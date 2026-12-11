@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useState } from 'react'
+import { LAUNCH_ANO, semDataMarcada } from '../../config/launch'
 
 export default function RadioNinaPlaylist({
   pool, travadas = [], travaDe, faixaAtualKey, playlistSalva, logado, S, cor, cores, posicao,
@@ -78,7 +79,7 @@ export default function RadioNinaPlaylist({
             <li key={t.key} className="radio-nina-lista__item radio-nina-lista__item--travada">
               <Link className="radio-nina-lista__nome" to="/assinar">
                 🔒 {t.titulo}
-                <small>{S.trava.replace('{data}', `${d}/${m}/${a}`)}</small>
+                <small>{semDataMarcada(trava.liberaEm) ? S.trava_lancamento.replace('{ano}', LAUNCH_ANO) : S.trava.replace('{data}', `${d}/${m}/${a}`)}</small>
               </Link>
             </li>
           )

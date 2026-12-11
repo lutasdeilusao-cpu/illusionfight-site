@@ -403,7 +403,7 @@ export default function JackPreview() {
       data-texto={preferencias.texto} data-sem-movimento={preferencias.movimento}>
       {fundo && <img className="jdb-fundo" src={fundo} alt="" />}
       <Helmet>
-        <title>Jack Dream Beer · {t('menu')}</title>
+        <title>{`Jack Dream Beer · ${t('menu')}`}</title>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Special+Elite&display=swap" />
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>

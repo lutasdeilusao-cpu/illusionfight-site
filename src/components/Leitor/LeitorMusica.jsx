@@ -1,6 +1,7 @@
 import { useLanguage } from '../../context/LanguageContext'
 import { useRadio } from '../RadioNina/RadioNinaContext'
 import musicas from '../../data/musicas.json'
+import { LAUNCH_ANO, semDataMarcada } from '../../config/launch'
 import './LeitorMusica.css'
 
 /* Música dentro do texto de um capítulo.
@@ -80,7 +81,7 @@ export function RadioNinaLink({ id, children }) {
       <span className="leitor-radio__icone" aria-hidden="true">{trava ? '🔒' : '▶'}</span>
       <span className="leitor-radio__texto">
         <strong>{children}</strong>
-        <small>{trava ? t('pages.leitor.radio_trava', { data: trava.liberaEm }) : t('pages.leitor.radio_ouvir')}</small>
+        <small>{trava ? (semDataMarcada(trava.liberaEm) ? t('pages.leitor.radio_trava_lancamento', { ano: LAUNCH_ANO }) : t('pages.leitor.radio_trava', { data: trava.liberaEm.split('-').reverse().join('/') })) : t('pages.leitor.radio_ouvir')}</small>
       </span>
     </button>
   )

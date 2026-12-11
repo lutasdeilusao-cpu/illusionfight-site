@@ -177,7 +177,8 @@ export default function Universo() {
   return (
     <section className="universo-page" data-tema={u.id}>
       <Helmet>
-        <title>{titulo} — {t('pages.mundoHub.titulo')} | Illusion Fight</title>
+        {/* Uma string só: com vários filhos o Helmet deixava a aba em branco (QA-18). */}
+        <title>{`${titulo} — ${t('pages.mundoHub.titulo')} | Illusion Fight`}</title>
         <meta name="description" content={subtitulo} />
         <meta property="og:title" content={`${titulo} — Illusion Fight`} />
         <meta property="og:description" content={subtitulo} />

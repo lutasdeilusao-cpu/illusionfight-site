@@ -171,8 +171,10 @@ export default function Navbar({ hidden, onSearchOpen }) {
       <div className="navbar__mobile-spacer" aria-hidden="true" />
 
       <div className={`drawer-overlay${menuOpen ? ' is-open' : ''}`} onClick={() => setMenuOpen(false)} />
-      <aside className={`drawer${menuOpen ? ' is-open' : ''}`}>
-        <button className="drawer__close" onClick={() => setMenuOpen(false)}>&times;</button>
+      {/* Fechado, o menu do celular fica fora da árvore de acessibilidade e do
+          Tab: sem isso o leitor de tela lia o menu duas vezes (QA-18). */}
+      <aside className={`drawer${menuOpen ? ' is-open' : ''}`} aria-hidden={!menuOpen} inert={!menuOpen}>
+        <button type="button" className="drawer__close" aria-label={t('nav.aria.fechar_menu')} onClick={() => setMenuOpen(false)}>&times;</button>
         {user && (
           <Link to="/perfil" className={`drawer-perfil navbar-perfil--${planoDe(perfil)}`} onClick={() => setMenuOpen(false)}>
             <span className="navbar-perfil__avatar drawer-perfil__avatar">{inicialDe(perfil)}</span>

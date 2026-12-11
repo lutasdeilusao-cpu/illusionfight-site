@@ -14,9 +14,9 @@ export default function Custos() {
   }
 
   const description = {
-    pt: 'Illusion Fight é um projeto independente. Uma pessoa, 23 anos de desenvolvimento, lançando em 2026.',
-    en: 'Illusion Fight is an independent project. One person, 23 years of development, launching in 2026.',
-    es: 'Illusion Fight es un proyecto independiente. Una persona, 23 años de desarrollo, lanzando en 2026.',
+    pt: 'Illusion Fight é um projeto independente. Uma pessoa, 23 anos de desenvolvimento, lançando em 2027.',
+    en: 'Illusion Fight is an independent project. One person, 23 years of development, launching in 2027.',
+    es: 'Illusion Fight es un proyecto independiente. Una persona, 23 años de desarrollo, lanzando en 2027.',
   }
 
   return (
@@ -85,7 +85,7 @@ export default function Custos() {
           <hr className="custos__divider" />
 
           <div className="custos__cta-wrap">
-            <button className="custos__cta" onClick={() => navigate('/assinar')}>
+            <button className="custos__cta" onClick={() => navigate('/assinar/')}>
               {t('custos.cta')}
             </button>
           </div>

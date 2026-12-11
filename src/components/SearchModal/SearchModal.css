@@ -5,7 +5,7 @@
   z-index: 2000;
   display: flex;
   justify-content: center;
-  padding-top: 120px;
+  padding: 120px 16px 0;
 }
 
 .search-modal {
@@ -47,11 +47,11 @@
 
 .search-close {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.65rem;
-  color: var(--text-muted);
+  font-size: 0.75rem;
+  color: var(--text-primary);
   background: none;
   border: 1px solid var(--border-subtle);
-  padding: 3px 8px;
+  padding: 6px 10px;
   border-radius: 4px;
   cursor: pointer;
   flex-shrink: 0;
@@ -91,6 +91,12 @@
   padding: 10px 16px;
   cursor: pointer;
   transition: background 0.15s;
+}
+
+.search-item:focus-visible {
+  outline: 2px solid var(--accent-teal);
+  outline-offset: -2px;
+  background: rgba(0, 180, 216, 0.08);
 }
 
 .search-item:hover {

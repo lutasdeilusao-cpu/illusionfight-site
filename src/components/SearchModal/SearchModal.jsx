@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { TRIAL_ACTIVE } from '../../config/trial'
 import { useLanguage } from '../../context/LanguageContext'
 import searchIndex from '../../data/search-index'
 import './SearchModal.css'
@@ -36,17 +35,29 @@ export default function SearchModal({ open, onClose }) {
     setResults(filtered)
   }, [])
 
+  // Tudo é grátis: item ainda não lançado abre a própria página (que avisa
+  // "em breve"), nunca a página de assinatura.
   const handleSelect = (item) => {
-    if (item.premium && !TRIAL_ACTIVE) {
-      navigate('/assinar')
-    } else {
-      navigate(item.url)
-    }
+    navigate(item.url)
     onClose()
   }
 
-  const handleKeyDown = (e) => {
-    if (e.key === 'Escape') onClose()
+  // Esc fecha de qualquer lugar (antes só funcionava com o foco dentro do
+  // modal) e a página atrás não rola enquanto a busca está aberta (QA-01).
+  useEffect(() => {
+    if (!open) return undefined
+    const onKey = (e) => { if (e.key === 'Escape') onClose() }
+    window.addEventListener('keydown', onKey)
+    const overflowAntes = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = overflowAntes
+    }
+  }, [open, onClose])
+
+  const handleItemKey = (e, item) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleSelect(item) }
   }
 
   if (!open) return null
@@ -58,8 +69,14 @@ export default function SearchModal({ open, onClose }) {
   })
 
   return (
-    <div className="search-overlay" onKeyDown={handleKeyDown}>
-      <div className="search-modal" onClick={e => e.stopPropagation()}>
+    <div className="search-overlay" onClick={onClose}>
+      <div
+        className="search-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-label={t('search.titulo')}
+        onClick={e => e.stopPropagation()}
+      >
         <div className="search-field">
           <svg className="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="20" height="20">
             <circle cx="11" cy="11" r="8" />
@@ -69,11 +86,14 @@ export default function SearchModal({ open, onClose }) {
             ref={inputRef}
             type="text"
             className="search-input"
+            aria-label={t('search.titulo')}
             placeholder={t('search.placeholder')}
             value={query}
             onChange={e => handleSearch(e.target.value)}
           />
-          <button className="search-close" onClick={onClose}>{t('search.fechar')}</button>
+          <button type="button" className="search-close" onClick={onClose} aria-label={t('search.fechar_aria')}>
+            <span aria-hidden="true">✕</span> {t('search.fechar')}
+          </button>
         </div>
 
         {query.length >= 2 && results.length === 0 && (
@@ -89,14 +109,17 @@ export default function SearchModal({ open, onClose }) {
                   <div
                     key={`${item.titulo}-${i}`}
                     className="search-item"
+                    role="button"
+                    tabIndex={0}
                     onClick={() => handleSelect(item)}
+                    onKeyDown={e => handleItemKey(e, item)}
                   >
                     <div className="search-item-header">
                       <span className="search-item-tipo">{item.tipo}</span>
                       {item.premium && <span className="search-item-premium">{t('search.premium')}</span>}
                     </div>
                     <span className="search-item-titulo">{item.titulo}</span>
-                    <p className="search-item-desc">{item.descricao.slice(0, 80)}</p>
+                    <p className="search-item-desc">{String(item.descricao || '').slice(0, 80)}</p>
                   </div>
                 ))}
               </div>

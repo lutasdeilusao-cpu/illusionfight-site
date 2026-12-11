@@ -141,9 +141,33 @@ export const FIXAS = {
   },
   '/assinar': {
     meta: ['0.6', 'monthly'],
-    en: ['Subscribe and Support Illusion Fight', 'See the plans to support Illusion Fight and unlock early chapters and perks across the LDI universe.', 'Subscribe to Illusion Fight', "See the plans and support the creation of Illusion Fight's WEB SHARD comics, games and stories."],
-    pt: ['Assine e apoie Lutas de Ilusão', 'Veja os planos pra apoiar Lutas de Ilusão e liberar capítulos antecipados e vantagens em todo o universo LDI.', 'Assine Lutas de Ilusão', 'Veja os planos e apoie a criação dos quadrinhos WEB SHARD, jogos e histórias de Lutas de Ilusão.'],
-    es: ['Suscríbete y apoya Luchas de Ilusión', 'Mira los planes para apoyar Luchas de Ilusión y desbloquear capítulos anticipados y ventajas en todo el universo LDI.', 'Suscríbete a Luchas de Ilusión', 'Mira los planes y apoya la creación de los cómics WEB SHARD, juegos e historias de Luchas de Ilusión.'],
+    en: ['100% Free — Illusion Fight', 'Everything on Illusion Fight is free: comics, stories, browser games and music. No card, no ads. Subscription coming soon.', 'Illusion Fight is 100% free', 'Comics, stories, games and music: everything live on Illusion Fight is free. An optional subscription is coming soon.'],
+    pt: ['100% grátis — Lutas de Ilusão', 'Tudo em Lutas de Ilusão é grátis: quadrinhos, histórias, jogos no navegador e músicas. Sem cartão e sem anúncio. Assinatura em breve.', 'Lutas de Ilusão é 100% grátis', 'Quadrinhos, histórias, jogos e músicas: tudo o que está no ar em Lutas de Ilusão é grátis. Uma assinatura opcional chega em breve.'],
+    es: ['100% gratis — Luchas de Ilusión', 'Todo en Luchas de Ilusión es gratis: cómics, historias, juegos en el navegador y música. Sin tarjeta y sin anuncios. Suscripción próximamente.', 'Luchas de Ilusión es 100% gratis', 'Cómics, historias, juegos y música: todo lo que está en línea en Luchas de Ilusión es gratis. Una suscripción opcional llega pronto.'],
+  },
+  '/termos': {
+    meta: ['0.2', 'yearly'],
+    en: ['Terms of use — Illusion Fight', 'Terms of use for illusionfight.com: free content, optional account, community rules and rights over the works.', 'Terms of use', 'Rules for using illusionfight.com: the site is in beta until the 2027 launch, the content is free, the account is optional and the works belong to their author.'],
+    pt: ['Termos de uso — Lutas de Ilusão', 'Termos de uso do illusionfight.com: conteúdo grátis, conta opcional, regras de convivência e direitos sobre as obras.', 'Termos de uso', 'Regras de uso do illusionfight.com: o site está em beta até o lançamento em 2027, o conteúdo é grátis, a conta é opcional e as obras pertencem ao autor.'],
+    es: ['Términos de uso — Luchas de Ilusión', 'Términos de uso de illusionfight.com: contenido gratis, cuenta opcional, reglas de convivencia y derechos sobre las obras.', 'Términos de uso', 'Reglas de uso de illusionfight.com: el sitio está en beta hasta el lanzamiento en 2027, el contenido es gratis, la cuenta es opcional y las obras pertenecen al autor.'],
+  },
+  '/privacidade': {
+    meta: ['0.3', 'yearly'],
+    en: ['Privacy Policy — Illusion Fight', 'How illusionfight.com handles your data: optional account, no ads, no data sales, Google Analytics only with consent.', 'Privacy Policy', 'illusionfight.com shows no ads and sells no data. The account is optional. Google Analytics runs only if you accept cookies. To delete your data, write to lutasdeilusao@gmail.com.'],
+    pt: ['Política de Privacidade — Lutas de Ilusão', 'Como o illusionfight.com trata seus dados: conta opcional, sem anúncios, sem venda de dados, Google Analytics só com aceite.', 'Política de Privacidade', 'O illusionfight.com não exibe anúncios e não vende dados. A conta é opcional. O Google Analytics só roda se você aceitar os cookies. Pra apagar seus dados, escreva pra lutasdeilusao@gmail.com.'],
+    es: ['Política de Privacidad — Luchas de Ilusión', 'Cómo illusionfight.com trata tus datos: cuenta opcional, sin anuncios, sin venta de datos, Google Analytics solo con consentimiento.', 'Política de Privacidad', 'illusionfight.com no muestra anuncios y no vende datos. La cuenta es opcional. Google Analytics solo funciona si aceptas las cookies. Para borrar tus datos, escribe a lutasdeilusao@gmail.com.'],
+  },
+  '/faq': {
+    meta: ['0.4', 'monthly'],
+    en: ['FAQ — Illusion Fight', 'Is Illusion Fight free? Do I need an account? When is the launch? Quick answers about the site and the universe.', 'Frequently asked questions', 'Illusion Fight is 100% free, the account is optional, the official launch is in 2027 and the games run in your browser in Portuguese, English and Spanish.'],
+    pt: ['Perguntas frequentes — Lutas de Ilusão', 'Lutas de Ilusão é grátis? Precisa de conta? Quando é o lançamento? Respostas rápidas sobre o site e o universo.', 'Perguntas frequentes', 'Lutas de Ilusão é 100% grátis, a conta é opcional, o lançamento oficial é em 2027 e os jogos rodam no navegador em português, inglês e espanhol.'],
+    es: ['Preguntas frecuentes — Luchas de Ilusión', '¿Luchas de Ilusión es gratis? ¿Necesito cuenta? ¿Cuándo es el lanzamiento? Respuestas rápidas sobre el sitio y el universo.', 'Preguntas frecuentes', 'Luchas de Ilusión es 100% gratis, la cuenta es opcional, el lanzamiento oficial es en 2027 y los juegos funcionan en el navegador en portugués, inglés y español.'],
+  },
+  '/contato': {
+    meta: ['0.3', 'yearly'],
+    en: ['Contact — Illusion Fight', 'Talk to Illusion Fight: questions, bugs, partnerships, press and data requests.', 'Contact', 'Write to lutasdeilusao@gmail.com for questions, bugs in the site or games, partnerships, press and requests about your data.'],
+    pt: ['Contato — Lutas de Ilusão', 'Fale com Lutas de Ilusão: dúvidas, erros, parcerias, imprensa e pedidos sobre seus dados.', 'Contato', 'Escreva pra lutasdeilusao@gmail.com: dúvidas, erros no site ou nos jogos, parcerias, imprensa e pedidos sobre seus dados.'],
+    es: ['Contacto — Luchas de Ilusión', 'Habla con Luchas de Ilusión: dudas, errores, alianzas, prensa y pedidos sobre tus datos.', 'Contacto', 'Escribe a lutasdeilusao@gmail.com para dudas, errores en el sitio o en los juegos, alianzas, prensa y pedidos sobre tus datos.'],
   },
   '/games': {
     meta: ['0.8', 'weekly'],

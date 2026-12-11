@@ -1,4 +1,4 @@
-import { Suspense, useState, useEffect, useRef } from 'react'
+import { Suspense, useState, useEffect, useRef, useCallback } from 'react'
 import { Navigate, Routes, Route, useLocation, useParams } from 'react-router-dom'
 import lazyWithReload from './lib/lazyWithReload'
 import { ROTA_PAINEL } from './lib/painelColeta'
@@ -9,6 +9,7 @@ import { ADMIN_EMAILS } from './config/launch'
 import TrialBanner from './components/TrialBanner'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import ErroLocal from './components/ErroLocal'
 import ScrollToTop from './components/ScrollToTop'
 import ScrollToTopOnNav from './components/ScrollToTopOnNav'
 import CookieBanner from './components/CookieBanner'
@@ -79,6 +80,7 @@ const StabilizerRafael = lazyWithReload(() => import('./pages/games/KernelGames/
 const Loja = lazyWithReload(() => import('./pages/site/Loja/Loja'))
 const Custos = lazyWithReload(() => import('./pages/site/Custos'))
 const TamaPrivacidade = lazyWithReload(() => import('./pages/site/TamaPrivacidade/TamaPrivacidade'))
+const Institucional = lazyWithReload(() => import('./pages/site/Institucional/Institucional'))
 const WebShard = lazyWithReload(() => import('./pages/site/WebShard'))
 const Calendario = lazyWithReload(() => import('./pages/site/Calendario/Calendario'))
 const NotFound = lazyWithReload(() => import('./pages/site/NotFound/NotFound'))
@@ -171,6 +173,7 @@ function ModoTela({ leitura }) {
 export default function App() {
   const { readerMode } = useReader()
   const [searchOpen, setSearchOpen] = useState(false)
+  const fecharBusca = useCallback(() => setSearchOpen(false), [])
   const [deferredUiReady, setDeferredUiReady] = useState(false)
   const { desbloquear } = useAchievements()
   const desbloquearRef = useRef(desbloquear)
@@ -211,9 +214,11 @@ export default function App() {
       <DesktopShellBar />
       <Navbar hidden={readerMode} onSearchOpen={() => setSearchOpen(true)} />
       {searchOpen && (
-        <Suspense fallback={null}>
-          <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
-        </Suspense>
+        <ErroLocal nome="busca" onErro={() => setSearchOpen(false)}>
+          <Suspense fallback={null}>
+            <SearchModal open={searchOpen} onClose={fecharBusca} />
+          </Suspense>
+        </ErroLocal>
       )}
       <Suspense fallback={<div className="route-loading" aria-hidden="true" />}>
       <div role="main" id="main-content">
@@ -301,6 +306,10 @@ export default function App() {
         <Route path="/prototype/arenatestbed" element={<Navigate to="/games/ldi-arena" replace />} />
         <Route path="/custos" element={<Custos />} />
         <Route path="/tama/privacidade" element={<TamaPrivacidade />} />
+        <Route path="/termos" element={<Institucional key="termos" pagina="termos" />} />
+        <Route path="/privacidade" element={<Institucional key="privacidade" pagina="privacidade" />} />
+        <Route path="/faq" element={<Institucional key="faq" pagina="faq" />} />
+        <Route path="/contato" element={<Institucional key="contato" pagina="contato" />} />
         <Route path="/web-shard" element={<WebShard />} />
         <Route path="/calendario" element={<Calendario />} />
         <Route path="*" element={<NotFound />} />

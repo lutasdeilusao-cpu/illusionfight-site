@@ -6,11 +6,16 @@ import mundo from './mundo-pt.json'
 
 const index = []
 
+// Texto seguro: alguns itens dos JSONs usam `texto` em vez de `descricao`
+// (ex.: Aurélia em mundo-pt.json). Antes um campo faltando quebrava o import
+// deste arquivo e a busca deixava a página inteira preta (QA-01, 10/12/2026).
+const txt = (...v) => { const s = v.find(x => typeof x === 'string'); return s || '' }
+
 personagens.forEach(p => {
   index.push({
     tipo: 'Personagem',
-    titulo: p.nome,
-    descricao: p.descricaoBreve || '',
+    titulo: txt(p.nome),
+    descricao: txt(p.descricaoBreve),
     url: `/personagens/${p.id}`,
     premium: false,
   })
@@ -20,7 +25,7 @@ livro.forEach(ch => {
   index.push({
     tipo: 'Capítulo',
     titulo: `Capítulo ${String(ch.numero).padStart(2, '0')} — ${ch.titulo}`,
-    descricao: ch.resumo_pt || '',
+    descricao: txt(ch.resumo_pt),
     url: `/historias/lutas-de-ilusao/${ch.id}`,
     premium: !ch.publicado,
   })
@@ -30,16 +35,16 @@ episodios.filter(ep => ep.publicado).forEach(ep => {
   index.push({
     tipo: 'Webtoon',
     titulo: `Episódio ${String(ep.numero).padStart(2, '0')} — ${ep.titulo_pt}`,
-    descricao: ep.descricao_pt || '',
+    descricao: txt(ep.descricao_pt),
     url: `/webtoon/${ep.id}`,
     premium: false,
   })
 })
 
-musicas.filter(m => m.plataformas.length > 0).forEach(m => {
+musicas.filter(m => Array.isArray(m.plataformas) && m.plataformas.length > 0).forEach(m => {
   index.push({
     tipo: 'Música',
-    titulo: m.titulo,
+    titulo: txt(m.titulo),
     descricao: `${m.artista} — Disponível nas plataformas`,
     url: '/musicas',
     premium: false,
@@ -50,8 +55,8 @@ if (mundo.glossario) {
   mundo.glossario.forEach(g => {
     index.push({
       tipo: 'Lore',
-      titulo: g.sigla,
-      descricao: g.descricao.slice(0, 120),
+      titulo: txt(g.sigla, g.nome),
+      descricao: txt(g.descricao, g.texto).slice(0, 120),
       url: '/universos/lutas-de-ilusao',
       premium: g.premium || false,
     })
@@ -62,8 +67,8 @@ if (mundo.localizacoes) {
   mundo.localizacoes.forEach(l => {
     index.push({
       tipo: 'Lore',
-      titulo: l.nome,
-      descricao: l.descricao.slice(0, 120),
+      titulo: txt(l.nome),
+      descricao: txt(l.descricao, l.texto).slice(0, 120),
       url: '/universos/lutas-de-ilusao',
       premium: false,
     })
@@ -75,7 +80,7 @@ if (mundo.timeline) {
     index.push({
       tipo: 'Lore',
       titulo: `${t.ano} — ${t.titulo}`,
-      descricao: t.texto.slice(0, 120),
+      descricao: txt(t.texto, t.descricao).slice(0, 120),
       url: '/universos/lutas-de-ilusao#timeline',
       premium: false,
     })
