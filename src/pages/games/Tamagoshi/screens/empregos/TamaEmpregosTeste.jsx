@@ -1,10 +1,14 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { useReader } from '../../../../../context/ReaderContext'
 import { useTama2Store } from '../../store/useTama2Store'
 import { EMPREGOS } from '../../engine/tamaEmpregos'
 import { diaEconomia } from '../../engine/tamaEconomiaTrabalho'
+import { TamaIdiomaProvider } from '../../i18n/tamaIdioma'
 import OverlayEmprego from './OverlayEmprego'
 import '../../Tama2.css'
+import '../../Tama2Extras.css'
+import '../../i18n/Tama2Idioma.css'
 import '../../Tama2Empregos.css'
 import '../../Tama2Empregos3b.css'
 import './TamaEmpregosTeste.css'
@@ -19,10 +23,16 @@ const NOMES = {
   panfleteiro: { titulo: 'Panfleteiro Mascote', desc: 'Entregar panfletos no semáforo, evitar selfie e controlar o calor' },
 }
 
-export default function TamaEmpregosTeste() {
+function TamaEmpregosTesteConteudo() {
+  const { setReaderMode } = useReader()
   const [ativo, setAtivo] = useState(null)
   const [rodada, setRodada] = useState(0)
   const coins = useTama2Store((s) => s.coins)
+
+  useEffect(() => {
+    setReaderMode(true)
+    return () => setReaderMode(false)
+  }, [setReaderMode])
 
   const abrirEmprego = (id) => {
     useTama2Store.setState((s) => ({
@@ -95,5 +105,13 @@ export default function TamaEmpregosTeste() {
         document.body
       )}
     </div>
+  )
+}
+
+export default function TamaEmpregosTeste() {
+  return (
+    <TamaIdiomaProvider>
+      <TamaEmpregosTesteConteudo />
+    </TamaIdiomaProvider>
   )
 }
