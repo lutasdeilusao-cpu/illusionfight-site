@@ -1,0 +1,197 @@
+{
+  "personagem": "voidhunter",
+  "cenas": {
+    "pre_desafio": [
+      {
+        "quem": "voidhunter",
+        "pose": "voidhunter_neutro",
+        "ambiente": "sala_servidor",
+        "pt": "...",
+        "en": "...",
+        "es": "..."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_focado",
+        "ambiente": "sala_servidor",
+        "pt": "E aí? Vai falar ou só encarar?",
+        "en": "So? You gonna talk or just stare?",
+        "es": "¿Y? ¿Vas a hablar o solo mirar?"
+      },
+      {
+        "quem": "voidhunter",
+        "pose": "voidhunter_bravo",
+        "ambiente": "sala_servidor",
+        "pt": "ALVO. LOCALIZADO.",
+        "en": "TARGET. LOCATED.",
+        "es": "OBJETIVO. LOCALIZADO."
+      },
+      {
+        "quem": "neoguide",
+        "pose": "neoguide_surpreso",
+        "ambiente": "sala_servidor",
+        "pt": "Sinal instável... cuidado com esse aí.",
+        "en": "Unstable signal... watch this one.",
+        "es": "Señal inestable... cuidado con este."
+      },
+      {
+        "quem": "voidhunter",
+        "pose": "voidhunter_focado",
+        "ambiente": "sala_servidor",
+        "pt": "*chiado de estática* APOSTA.",
+        "en": "*static hiss* BET.",
+        "es": "*chisido de estática* APUESTA."
+      }
+    ],
+    "vitoria_jogador": [
+      {
+        "quem": "voidhunter",
+        "pose": "voidhunter_surpreso",
+        "ambiente": "sala_servidor",
+        "pt": "...ERRO.",
+        "en": "...ERROR.",
+        "es": "...ERROR."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_convencido",
+        "ambiente": "sala_servidor",
+        "pt": "Até o vazio erra, parceiro.",
+        "en": "Even the void misses, pal.",
+        "es": "Hasta el vacío falla, amigo."
+      },
+      {
+        "quem": "voidhunter",
+        "pose": "voidhunter_neutro",
+        "ambiente": "sala_servidor",
+        "pt": "*zumbido baixo* ...anotado.",
+        "en": "*low hum* ...noted.",
+        "es": "*zumbido bajo* ...anotado."
+      }
+    ],
+    "derrota_jogador": [
+      {
+        "quem": "voidhunter",
+        "pose": "voidhunter_convencido",
+        "ambiente": "sala_servidor",
+        "pt": "FIM.",
+        "en": "END.",
+        "es": "FIN."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_surpreso",
+        "ambiente": "sala_servidor",
+        "pt": "Que bicho sinistro...",
+        "en": "What a creepy thing...",
+        "es": "Qué bicho siniestro..."
+      },
+      {
+        "quem": "voidhunter",
+        "pose": "voidhunter_bravo",
+        "ambiente": "sala_servidor",
+        "pt": "O VAZIO GUARDA O QUE TOMA.",
+        "en": "THE VOID KEEPS WHAT IT TAKES.",
+        "es": "EL VACÍO GUARDA LO QUE TOMA."
+      }
+    ],
+    "revanche": [
+      {
+        "quem": "voidhunter",
+        "pose": "voidhunter_focado",
+        "ambiente": "sala_servidor",
+        "pt": "REPETIR. AGORA.",
+        "en": "REPEAT. NOW.",
+        "es": "REPETIR. AHORA."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_bravo",
+        "ambiente": "sala_servidor",
+        "pt": "Beleza, sombra. De novo.",
+        "en": "Fine, shadow. Again.",
+        "es": "Bien, sombra. Otra vez."
+      }
+    ],
+    "blefe": {
+      "aumentar": [
+        {
+          "quem": "voidhunter",
+          "pose": "voidhunter_bravo",
+          "ambiente": "sala_servidor",
+          "pt": "MAIS.",
+          "en": "MORE.",
+          "es": "MÁS."
+        },
+        {
+          "quem": "voidhunter",
+          "pose": "voidhunter_focado",
+          "ambiente": "sala_servidor",
+          "pt": "*estalo* SOBE.",
+          "en": "*crack* RAISE.",
+          "es": "*chasquido* SUBE."
+        },
+        {
+          "quem": "voidhunter",
+          "pose": "voidhunter_convencido",
+          "ambiente": "sala_servidor",
+          "pt": "TUDO. AGORA.",
+          "en": "ALL. NOW.",
+          "es": "TODO. AHORA."
+        }
+      ],
+      "pagar": [
+        {
+          "quem": "voidhunter",
+          "pose": "voidhunter_neutro",
+          "ambiente": "sala_servidor",
+          "pt": "...pago.",
+          "en": "...call.",
+          "es": "...pago."
+        },
+        {
+          "quem": "voidhunter",
+          "pose": "voidhunter_focado",
+          "ambiente": "sala_servidor",
+          "pt": "DENTRO.",
+          "en": "IN.",
+          "es": "DENTRO."
+        },
+        {
+          "quem": "voidhunter",
+          "pose": "voidhunter_neutro",
+          "ambiente": "sala_servidor",
+          "pt": "*chiado* ...coberto.",
+          "en": "*hiss* ...matched.",
+          "es": "*chisido* ...igualado."
+        }
+      ],
+      "correr": [
+        {
+          "quem": "voidhunter",
+          "pose": "voidhunter_neutro",
+          "ambiente": "sala_servidor",
+          "pt": "...fora.",
+          "en": "...out.",
+          "es": "...fuera."
+        },
+        {
+          "quem": "voidhunter",
+          "pose": "voidhunter_focado",
+          "ambiente": "sala_servidor",
+          "pt": "RECUO.",
+          "en": "RETREAT.",
+          "es": "RETIRADA."
+        },
+        {
+          "quem": "voidhunter",
+          "pose": "voidhunter_neutro",
+          "ambiente": "sala_servidor",
+          "pt": "*estática some*",
+          "en": "*static fades*",
+          "es": "*estática se apaga*"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,503 @@
+{
+  "atributos": ["potencia", "agilidade", "resistencia", "protecao", "poder_elemental", "poder_mental", "nivel_xama", "fator_caos", "energia"],
+  "cartas": [
+    {
+      "id": 31, "linha": "canon", "nome": "Xakaxi — O Grande Cacique", "tier": "evento", "elementos": ["terra"], "origem": "xakaxi_cacique",
+      "atributos": {
+        "potencia": {"min": 42, "max": 62}, "agilidade": {"min": 11, "max": 35}, "resistencia": {"min": 57, "max": 78},
+        "protecao": {"min": 56, "max": 82}, "poder_elemental": {"min": 46, "max": 68}, "poder_mental": {"min": 66, "max": 90},
+        "nivel_xama": {"min": 70, "max": 93}, "fator_caos": {"min": 15, "max": 35}, "energia": {"min": 52, "max": 77}
+      }
+    },
+    {
+      "id": 32, "linha": "canon", "nome": "Nara — A Guerreira", "tier": "evento", "elementos": ["luz"], "origem": "nara_guerreira",
+      "atributos": {
+        "potencia": {"min": 67, "max": 92}, "agilidade": {"min": 62, "max": 86}, "resistencia": {"min": 54, "max": 77},
+        "protecao": {"min": 46, "max": 68}, "poder_elemental": {"min": 48, "max": 74}, "poder_mental": {"min": 43, "max": 65},
+        "nivel_xama": {"min": 52, "max": 80}, "fator_caos": {"min": 4, "max": 30}, "energia": {"min": 48, "max": 75}
+      }
+    },
+    {
+      "id": 33, "linha": "canon", "nome": "Powa — O Corrompido", "tier": "evento", "elementos": ["trevas"], "origem": "powa_corrompido",
+      "atributos": {
+        "potencia": {"min": 59, "max": 93}, "agilidade": {"min": 5, "max": 41}, "resistencia": {"min": 42, "max": 75},
+        "protecao": {"min": 25, "max": 62}, "poder_elemental": {"min": 64, "max": 96}, "poder_mental": {"min": 43, "max": 81},
+        "nivel_xama": {"min": 66, "max": 98}, "fator_caos": {"min": 63, "max": 98}, "energia": {"min": 33, "max": 69}
+      }
+    },
+    {
+      "id": 34, "linha": "canon", "nome": "Ryan — O Grato", "tier": "free", "elementos": ["agua"], "origem": "ryan_grato",
+      "atributos": {
+        "potencia": {"min": 15, "max": 33}, "agilidade": {"min": 47, "max": 66}, "resistencia": {"min": 49, "max": 69},
+        "protecao": {"min": 42, "max": 57}, "poder_elemental": {"min": 42, "max": 61}, "poder_mental": {"min": 73, "max": 94},
+        "nivel_xama": {"min": 16, "max": 33}, "fator_caos": {"min": 33, "max": 48}, "energia": {"min": 70, "max": 86}
+      }
+    },
+    {
+      "id": 35, "linha": "canon", "nome": "Samuel — O Valentão", "tier": "free", "elementos": ["neutro"], "origem": "samuel_valentao",
+      "atributos": {
+        "potencia": {"min": 66, "max": 90}, "agilidade": {"min": 47, "max": 67}, "resistencia": {"min": 61, "max": 84},
+        "protecao": {"min": 39, "max": 58}, "poder_elemental": {"min": 23, "max": 45}, "poder_mental": {"min": 39, "max": 60},
+        "nivel_xama": {"min": 11, "max": 30}, "fator_caos": {"min": 67, "max": 92}, "energia": {"min": 43, "max": 66}
+      }
+    },
+    {
+      "id": 36, "linha": "canon", "nome": "Roxy — A Mercenária", "tier": "free", "elementos": ["fogo"], "origem": "roxy_mercenaria",
+      "atributos": {
+        "potencia": {"min": 65, "max": 94}, "agilidade": {"min": 55, "max": 82}, "resistencia": {"min": 42, "max": 75},
+        "protecao": {"min": 20, "max": 52}, "poder_elemental": {"min": 32, "max": 60}, "poder_mental": {"min": 41, "max": 68},
+        "nivel_xama": {"min": 3, "max": 33}, "fator_caos": {"min": 61, "max": 92}, "energia": {"min": 39, "max": 70}
+      }
+    },
+    {
+      "id": 37, "linha": "canon", "nome": "Sarah — Estrategista de Arenia", "tier": "elite", "elementos": ["fogo"], "origem": "sarah_arenia",
+      "atributos": {
+        "potencia": {"min": 46, "max": 68}, "agilidade": {"min": 49, "max": 76}, "resistencia": {"min": 43, "max": 64},
+        "protecao": {"min": 33, "max": 59}, "poder_elemental": {"min": 69, "max": 92}, "poder_mental": {"min": 65, "max": 90},
+        "nivel_xama": {"min": 24, "max": 48}, "fator_caos": {"min": 10, "max": 35}, "energia": {"min": 54, "max": 75}
+      }
+    },
+    {
+      "id": 38, "linha": "canon", "nome": "Alex — Precisão de Draymoor", "tier": "free", "elementos": ["ar"], "origem": "alex_draymoor",
+      "atributos": {
+        "potencia": {"min": 55, "max": 64}, "agilidade": {"min": 66, "max": 80}, "resistencia": {"min": 57, "max": 72},
+        "protecao": {"min": 42, "max": 53}, "poder_elemental": {"min": 53, "max": 66}, "poder_mental": {"min": 70, "max": 85},
+        "nivel_xama": {"min": 28, "max": 40}, "fator_caos": {"min": 18, "max": 27}, "energia": {"min": 62, "max": 72}
+      }
+    },
+    {
+      "id": 39, "linha": "canon", "nome": "Mia — Amazona de Thessor", "tier": "free", "elementos": ["terra"], "origem": "mia_thessor",
+      "atributos": {
+        "potencia": {"min": 9, "max": 32}, "agilidade": {"min": 49, "max": 75}, "resistencia": {"min": 52, "max": 73},
+        "protecao": {"min": 71, "max": 95}, "poder_elemental": {"min": 42, "max": 62}, "poder_mental": {"min": 62, "max": 86},
+        "nivel_xama": {"min": 46, "max": 66}, "fator_caos": {"min": 39, "max": 64}, "energia": {"min": 45, "max": 67}
+      }
+    },
+    {
+      "id": 40, "linha": "canon", "nome": "Jaret — Veterano de Wendor", "tier": "free", "elementos": ["agua"], "origem": "jaret_wendor",
+      "atributos": {
+        "potencia": {"min": 61, "max": 77}, "agilidade": {"min": 20, "max": 28}, "resistencia": {"min": 71, "max": 86},
+        "protecao": {"min": 39, "max": 52}, "poder_elemental": {"min": 40, "max": 50}, "poder_mental": {"min": 48, "max": 57},
+        "nivel_xama": {"min": 39, "max": 50}, "fator_caos": {"min": 22, "max": 34}, "energia": {"min": 57, "max": 69}
+      }
+    },
+    {
+      "id": 41, "linha": "canon", "nome": "Mikael — Calculista de Zylvaron", "tier": "elite", "elementos": ["luz", "digital"], "origem": "mikael_zylvaron",
+      "atributos": {
+        "potencia": {"min": 61, "max": 75}, "agilidade": {"min": 57, "max": 65}, "resistencia": {"min": 51, "max": 61},
+        "protecao": {"min": 66, "max": 78}, "poder_elemental": {"min": 49, "max": 61}, "poder_mental": {"min": 72, "max": 86},
+        "nivel_xama": {"min": 33, "max": 44}, "fator_caos": {"min": 19, "max": 27}, "energia": {"min": 62, "max": 74}
+      }
+    },
+    {
+      "id": 42, "linha": "canon", "nome": "Isabella — Furor de Erendale", "tier": "free", "elementos": ["luz"], "origem": "isabella_erendale",
+      "atributos": {
+        "potencia": {"min": 47, "max": 78}, "agilidade": {"min": 66, "max": 99}, "resistencia": {"min": 31, "max": 61},
+        "protecao": {"min": 3, "max": 37}, "poder_elemental": {"min": 35, "max": 68}, "poder_mental": {"min": 41, "max": 70},
+        "nivel_xama": {"min": 18, "max": 50}, "fator_caos": {"min": 60, "max": 89}, "energia": {"min": 36, "max": 71}
+      }
+    },
+    {
+      "id": 43, "linha": "canon", "nome": "Tira — Estrategista de Valetis", "tier": "free", "elementos": ["agua"], "origem": "tira_valetis",
+      "atributos": {
+        "potencia": {"min": 50, "max": 58}, "agilidade": {"min": 39, "max": 50}, "resistencia": {"min": 53, "max": 65},
+        "protecao": {"min": 67, "max": 75}, "poder_elemental": {"min": 37, "max": 47}, "poder_mental": {"min": 73, "max": 86},
+        "nivel_xama": {"min": 20, "max": 29}, "fator_caos": {"min": 17, "max": 25}, "energia": {"min": 62, "max": 73}
+      }
+    },
+    {
+      "id": 44, "linha": "canon", "nome": "Kawa — O Guerreiro Traído", "tier": "evento", "elementos": ["ar"], "origem": "kawa_traidor",
+      "atributos": {
+        "potencia": {"min": 72, "max": 87}, "agilidade": {"min": 57, "max": 67}, "resistencia": {"min": 59, "max": 74},
+        "protecao": {"min": 67, "max": 81}, "poder_elemental": {"min": 45, "max": 59}, "poder_mental": {"min": 48, "max": 59},
+        "nivel_xama": {"min": 34, "max": 46}, "fator_caos": {"min": 20, "max": 29}, "energia": {"min": 21, "max": 30}
+      }
+    },
+    {
+      "id": 45, "linha": "canon", "nome": "Tawira — O Herdeiro", "tier": "evento", "elementos": ["terra", "agua"], "origem": "tawira_herdeiro",
+      "atributos": {
+        "potencia": {"min": 15, "max": 38}, "agilidade": {"min": 60, "max": 79}, "resistencia": {"min": 40, "max": 59},
+        "protecao": {"min": 37, "max": 61}, "poder_elemental": {"min": 48, "max": 68}, "poder_mental": {"min": 67, "max": 89},
+        "nivel_xama": {"min": 70, "max": 91}, "fator_caos": {"min": 11, "max": 34}, "energia": {"min": 57, "max": 82}
+      }
+    },
+    {
+      "id": 46, "linha": "canon", "nome": "Iara — A Curandeira", "tier": "evento", "elementos": ["agua", "terra"], "origem": "iara_curandeira",
+      "atributos": {
+        "potencia": {"min": 11, "max": 34}, "agilidade": {"min": 37, "max": 61}, "resistencia": {"min": 48, "max": 68},
+        "protecao": {"min": 60, "max": 79}, "poder_elemental": {"min": 40, "max": 59}, "poder_mental": {"min": 67, "max": 89},
+        "nivel_xama": {"min": 70, "max": 91}, "fator_caos": {"min": 15, "max": 38}, "energia": {"min": 57, "max": 82}
+      }
+    },
+    {
+      "id": 47, "linha": "legends", "nome": "Garra Negra — Entidade", "tier": "evento", "elementos": ["trevas"], "origem": "garra_negra_sombra",
+      "atributos": {
+        "potencia": {"min": 59, "max": 93}, "agilidade": {"min": 5, "max": 41}, "resistencia": {"min": 43, "max": 81},
+        "protecao": {"min": 42, "max": 75}, "poder_elemental": {"min": 64, "max": 96}, "poder_mental": {"min": 33, "max": 69},
+        "nivel_xama": {"min": 66, "max": 98}, "fator_caos": {"min": 63, "max": 98}, "energia": {"min": 25, "max": 62}
+      }
+    },
+    {
+      "id": 48, "linha": "legends", "nome": "Ferro Vivo — Construto", "tier": "elite", "elementos": ["terra"], "origem": "ferro_vivo_arma",
+      "atributos": {
+        "potencia": {"min": 57, "max": 65}, "agilidade": {"min": 59, "max": 70}, "resistencia": {"min": 72, "max": 82},
+        "protecao": {"min": 64, "max": 77}, "poder_elemental": {"min": 45, "max": 54}, "poder_mental": {"min": 63, "max": 76},
+        "nivel_xama": {"min": 17, "max": 26}, "fator_caos": {"min": 33, "max": 43}, "energia": {"min": 61, "max": 72}
+      }
+    },
+    {
+      "id": 49, "linha": "legends", "nome": "Kimura — O Espelho", "tier": "elite", "elementos": ["luz"], "origem": "kimura_espelho",
+      "atributos": {
+        "potencia": {"min": 36, "max": 49}, "agilidade": {"min": 65, "max": 79}, "resistencia": {"min": 41, "max": 56},
+        "protecao": {"min": 71, "max": 87}, "poder_elemental": {"min": 51, "max": 63}, "poder_mental": {"min": 71, "max": 81},
+        "nivel_xama": {"min": 21, "max": 31}, "fator_caos": {"min": 14, "max": 28}, "energia": {"min": 60, "max": 71}
+      }
+    },
+    {
+      "id": 50, "linha": "legends", "nome": "Doru — Trovão do Continente", "tier": "elite", "elementos": ["luz"], "origem": "doru_trovao_continente",
+      "atributos": {
+        "potencia": {"min": 47, "max": 74}, "agilidade": {"min": 50, "max": 82}, "resistencia": {"min": 35, "max": 66},
+        "protecao": {"min": 55, "max": 82}, "poder_elemental": {"min": 70, "max": 98}, "poder_mental": {"min": 46, "max": 75},
+        "nivel_xama": {"min": 25, "max": 55}, "fator_caos": {"min": 5, "max": 36}, "energia": {"min": 44, "max": 77}
+      }
+    },
+    {
+      "id": 51, "linha": "legends", "nome": "Sena — Vento Livre", "tier": "free", "elementos": ["ar"], "origem": "sena_vento_livre",
+      "atributos": {
+        "potencia": {"min": 37, "max": 75}, "agilidade": {"min": 66, "max": 98}, "resistencia": {"min": 24, "max": 60},
+        "protecao": {"min": 4, "max": 41}, "poder_elemental": {"min": 64, "max": 96}, "poder_mental": {"min": 40, "max": 76},
+        "nivel_xama": {"min": 19, "max": 54}, "fator_caos": {"min": 49, "max": 83}, "energia": {"min": 36, "max": 69}
+      }
+    },
+    {
+      "id": 52, "linha": "legends", "nome": "Mako — Das Profundezas", "tier": "elite", "elementos": ["agua"], "origem": "mako_profundeza",
+      "atributos": {
+        "potencia": {"min": 47, "max": 72}, "agilidade": {"min": 7, "max": 33}, "resistencia": {"min": 53, "max": 78},
+        "protecao": {"min": 44, "max": 73}, "poder_elemental": {"min": 70, "max": 97}, "poder_mental": {"min": 56, "max": 85},
+        "nivel_xama": {"min": 26, "max": 56}, "fator_caos": {"min": 22, "max": 50}, "energia": {"min": 44, "max": 75}
+      }
+    },
+    {
+      "id": 53, "linha": "legends", "nome": "Kei — Sombra Dupla", "tier": "elite", "elementos": ["trevas"], "origem": "kei_sombra_dupla",
+      "atributos": {
+        "potencia": {"min": 40, "max": 63}, "agilidade": {"min": 69, "max": 93}, "resistencia": {"min": 5, "max": 32},
+        "protecao": {"min": 44, "max": 70}, "poder_elemental": {"min": 51, "max": 73}, "poder_mental": {"min": 55, "max": 81},
+        "nivel_xama": {"min": 24, "max": 49}, "fator_caos": {"min": 48, "max": 76}, "energia": {"min": 45, "max": 67}
+      }
+    },
+    {
+      "id": 54, "linha": "legends", "nome": "Brenda — Furacão", "tier": "free", "elementos": ["fogo", "ar"], "origem": "brenda_furacao",
+      "atributos": {
+        "potencia": {"min": 34, "max": 70}, "agilidade": {"min": 40, "max": 77}, "resistencia": {"min": 34, "max": 69},
+        "protecao": {"min": 6, "max": 39}, "poder_elemental": {"min": 64, "max": 96}, "poder_mental": {"min": 34, "max": 65},
+        "nivel_xama": {"min": 6, "max": 40}, "fator_caos": {"min": 65, "max": 96}, "energia": {"min": 26, "max": 61}
+      }
+    },
+    {
+      "id": 55, "linha": "legends", "nome": "Tairo — Mestre do Solo", "tier": "elite", "elementos": ["terra"], "origem": "tairo_mestre_solo",
+      "atributos": {
+        "potencia": {"min": 53, "max": 74}, "agilidade": {"min": 9, "max": 35}, "resistencia": {"min": 50, "max": 77},
+        "protecao": {"min": 44, "max": 66}, "poder_elemental": {"min": 72, "max": 97}, "poder_mental": {"min": 45, "max": 66},
+        "nivel_xama": {"min": 26, "max": 50}, "fator_caos": {"min": 14, "max": 39}, "energia": {"min": 49, "max": 72}
+      }
+    },
+    {
+      "id": 56, "linha": "legends", "nome": "Luna — Estrelas Cadentes", "tier": "elite", "elementos": ["luz"], "origem": "luna_estrelas_cadentes",
+      "atributos": {
+        "potencia": {"min": 54, "max": 75}, "agilidade": {"min": 46, "max": 68}, "resistencia": {"min": 43, "max": 64},
+        "protecao": {"min": 10, "max": 35}, "poder_elemental": {"min": 69, "max": 92}, "poder_mental": {"min": 65, "max": 90},
+        "nivel_xama": {"min": 24, "max": 48}, "fator_caos": {"min": 33, "max": 59}, "energia": {"min": 49, "max": 76}
+      }
+    },
+    {
+      "id": 57, "linha": "legends", "nome": "Rex — Fera Urbana", "tier": "free", "elementos": ["fogo"], "origem": "rex_fera_urbana",
+      "atributos": {
+        "potencia": {"min": 67, "max": 99}, "agilidade": {"min": 44, "max": 81}, "resistencia": {"min": 47, "max": 85},
+        "protecao": {"min": 40, "max": 74}, "poder_elemental": {"min": 41, "max": 77}, "poder_mental": {"min": 19, "max": 54},
+        "nivel_xama": {"min": 2, "max": 34}, "fator_caos": {"min": 48, "max": 81}, "energia": {"min": 28, "max": 64}
+      }
+    },
+    {
+      "id": 58, "linha": "legends", "nome": "Elara — Dragão Branco", "tier": "elite", "elementos": ["agua", "ar"], "origem": "elara_dragao_branco",
+      "atributos": {
+        "potencia": {"min": 33, "max": 44}, "agilidade": {"min": 72, "max": 86}, "resistencia": {"min": 51, "max": 61},
+        "protecao": {"min": 57, "max": 65}, "poder_elemental": {"min": 66, "max": 78}, "poder_mental": {"min": 61, "max": 75},
+        "nivel_xama": {"min": 49, "max": 61}, "fator_caos": {"min": 19, "max": 27}, "energia": {"min": 62, "max": 74}
+      }
+    },
+    {
+      "id": 59, "linha": "legends", "nome": "Ozzy — Trovão da Rua", "tier": "free", "elementos": ["luz"], "origem": "ozzy_trovao_da_rua",
+      "atributos": {
+        "potencia": {"min": 65, "max": 90}, "agilidade": {"min": 52, "max": 73}, "resistencia": {"min": 56, "max": 83},
+        "protecao": {"min": 39, "max": 62}, "poder_elemental": {"min": 64, "max": 89}, "poder_mental": {"min": 7, "max": 33},
+        "nivel_xama": {"min": 19, "max": 41}, "fator_caos": {"min": 45, "max": 66}, "energia": {"min": 23, "max": 47}
+      }
+    },
+    {
+      "id": 60, "linha": "legends", "nome": "Zeph — Caçador de Bounty", "tier": "elite", "elementos": ["terra"], "origem": "zeph_caçador_bounty",
+      "atributos": {
+        "potencia": {"min": 57, "max": 65}, "agilidade": {"min": 61, "max": 72}, "resistencia": {"min": 63, "max": 76},
+        "protecao": {"min": 64, "max": 77}, "poder_elemental": {"min": 45, "max": 54}, "poder_mental": {"min": 72, "max": 82},
+        "nivel_xama": {"min": 33, "max": 43}, "fator_caos": {"min": 17, "max": 26}, "energia": {"min": 59, "max": 70}
+      }
+    },
+    {
+      "id": 61, "linha": "legends", "nome": "Ora — A Vidente", "tier": "evento", "elementos": ["neutro"], "origem": "ora_vidente",
+      "atributos": {
+        "potencia": {"min": 42, "max": 62}, "agilidade": {"min": 11, "max": 35}, "resistencia": {"min": 46, "max": 68},
+        "protecao": {"min": 52, "max": 77}, "poder_elemental": {"min": 57, "max": 78}, "poder_mental": {"min": 66, "max": 90},
+        "nivel_xama": {"min": 70, "max": 93}, "fator_caos": {"min": 15, "max": 35}, "energia": {"min": 56, "max": 82}
+      }
+    },
+    {
+      "id": 62, "linha": "legends", "nome": "Tank — A Fortaleza", "tier": "free", "elementos": ["terra"], "origem": "tank_fortaleza",
+      "atributos": {
+        "potencia": {"min": 45, "max": 54}, "agilidade": {"min": 21, "max": 31}, "resistencia": {"min": 65, "max": 78},
+        "protecao": {"min": 72, "max": 86}, "poder_elemental": {"min": 38, "max": 46}, "poder_mental": {"min": 54, "max": 64},
+        "nivel_xama": {"min": 26, "max": 38}, "fator_caos": {"min": 28, "max": 36}, "energia": {"min": 59, "max": 73}
+      }
+    },
+    {
+      "id": 63, "linha": "legends", "nome": "Asha — Feiticeira do Vento", "tier": "elite", "elementos": ["ar"], "origem": "asha_feiticeira_vento",
+      "atributos": {
+        "potencia": {"min": 40, "max": 63}, "agilidade": {"min": 48, "max": 76}, "resistencia": {"min": 5, "max": 32},
+        "protecao": {"min": 44, "max": 70}, "poder_elemental": {"min": 45, "max": 67}, "poder_mental": {"min": 69, "max": 93},
+        "nivel_xama": {"min": 51, "max": 73}, "fator_caos": {"min": 24, "max": 49}, "energia": {"min": 55, "max": 81}
+      }
+    },
+    {
+      "id": 64, "linha": "legends", "nome": "Gu — Fantasma de Ferro", "tier": "elite", "elementos": ["trevas", "terra"], "origem": "gu_fantasma_ferro",
+      "atributos": {
+        "potencia": {"min": 55, "max": 82}, "agilidade": {"min": 70, "max": 98}, "resistencia": {"min": 35, "max": 66},
+        "protecao": {"min": 5, "max": 36}, "poder_elemental": {"min": 47, "max": 74}, "poder_mental": {"min": 50, "max": 82},
+        "nivel_xama": {"min": 25, "max": 55}, "fator_caos": {"min": 46, "max": 75}, "energia": {"min": 44, "max": 77}
+      }
+    },
+    {
+      "id": 65, "linha": "legends", "nome": "Neon — Hacker de Luz", "tier": "elite", "elementos": ["luz", "digital"], "origem": "neon_hacker_luz",
+      "atributos": {
+        "potencia": {"min": 47, "max": 72}, "agilidade": {"min": 44, "max": 73}, "resistencia": {"min": 7, "max": 33},
+        "protecao": {"min": 26, "max": 56}, "poder_elemental": {"min": 70, "max": 97}, "poder_mental": {"min": 56, "max": 85},
+        "nivel_xama": {"min": 22, "max": 50}, "fator_caos": {"min": 44, "max": 75}, "energia": {"min": 53, "max": 78}
+      }
+    },
+    {
+      "id": 66, "linha": "legends", "nome": "Vera — Lama de Guerra", "tier": "free", "elementos": ["terra", "agua"], "origem": "vera_lama_de_guerra",
+      "atributos": {
+        "potencia": {"min": 43, "max": 66}, "agilidade": {"min": 47, "max": 67}, "resistencia": {"min": 67, "max": 92},
+        "protecao": {"min": 39, "max": 60}, "poder_elemental": {"min": 39, "max": 58}, "poder_mental": {"min": 11, "max": 30},
+        "nivel_xama": {"min": 23, "max": 45}, "fator_caos": {"min": 66, "max": 90}, "energia": {"min": 61, "max": 84}
+      }
+    },
+    {
+      "id": 67, "linha": "legends", "nome": "Sol Dourado — Ardente", "tier": "elite", "elementos": ["fogo", "luz"], "origem": "sol_dourado_ardente",
+      "atributos": {
+        "potencia": {"min": 71, "max": 81}, "agilidade": {"min": 51, "max": 63}, "resistencia": {"min": 41, "max": 56},
+        "protecao": {"min": 14, "max": 28}, "poder_elemental": {"min": 71, "max": 87}, "poder_mental": {"min": 65, "max": 79},
+        "nivel_xama": {"min": 21, "max": 31}, "fator_caos": {"min": 36, "max": 49}, "energia": {"min": 60, "max": 71}
+      }
+    },
+    {
+      "id": 68, "linha": "legends", "nome": "Frio Eterno — Glacial", "tier": "elite", "elementos": ["agua"], "origem": "frio_eterno_glacial",
+      "atributos": {
+        "potencia": {"min": 57, "max": 65}, "agilidade": {"min": 33, "max": 44}, "resistencia": {"min": 61, "max": 75},
+        "protecao": {"min": 51, "max": 61}, "poder_elemental": {"min": 72, "max": 86}, "poder_mental": {"min": 66, "max": 78},
+        "nivel_xama": {"min": 49, "max": 61}, "fator_caos": {"min": 19, "max": 27}, "energia": {"min": 62, "max": 74}
+      }
+    },
+    {
+      "id": 69, "linha": "legends", "nome": "Ryu — Relâmpago Oriental", "tier": "elite", "elementos": ["luz", "ar"], "origem": "ryu_relampago_oriental",
+      "atributos": {
+        "potencia": {"min": 64, "max": 96}, "agilidade": {"min": 66, "max": 99}, "resistencia": {"min": 7, "max": 45},
+        "protecao": {"min": 3, "max": 31}, "poder_elemental": {"min": 47, "max": 78}, "poder_mental": {"min": 56, "max": 89},
+        "nivel_xama": {"min": 21, "max": 56}, "fator_caos": {"min": 21, "max": 58}, "energia": {"min": 31, "max": 67}
+      }
+    },
+    {
+      "id": 70, "linha": "legends", "nome": "Ana — Terra-Mãe", "tier": "elite", "elementos": ["terra"], "origem": "ana_terra_mae",
+      "atributos": {
+        "potencia": {"min": 43, "max": 64}, "agilidade": {"min": 24, "max": 48}, "resistencia": {"min": 49, "max": 76},
+        "protecao": {"min": 46, "max": 68}, "poder_elemental": {"min": 69, "max": 92}, "poder_mental": {"min": 54, "max": 75},
+        "nivel_xama": {"min": 33, "max": 59}, "fator_caos": {"min": 10, "max": 35}, "energia": {"min": 65, "max": 90}
+      }
+    },
+    {
+      "id": 71, "linha": "legends", "nome": "Vulcão — Pele de Rocha", "tier": "elite", "elementos": ["fogo", "terra"], "origem": "vulcao_vivo_pele_rocha",
+      "atributos": {
+        "potencia": {"min": 55, "max": 90}, "agilidade": {"min": 6, "max": 38}, "resistencia": {"min": 61, "max": 92},
+        "protecao": {"min": 23, "max": 57}, "poder_elemental": {"min": 66, "max": 99}, "poder_mental": {"min": 24, "max": 59},
+        "nivel_xama": {"min": 19, "max": 55}, "fator_caos": {"min": 10, "max": 47}, "energia": {"min": 53, "max": 84}
+      }
+    },
+    {
+      "id": 72, "linha": "legends", "nome": "Ghost — Camaleão", "tier": "elite", "elementos": ["neutro"], "origem": "ghost_camaleao",
+      "atributos": {
+        "potencia": {"min": 35, "max": 66}, "agilidade": {"min": 50, "max": 82}, "resistencia": {"min": 5, "max": 36},
+        "protecao": {"min": 47, "max": 74}, "poder_elemental": {"min": 46, "max": 75}, "poder_mental": {"min": 55, "max": 82},
+        "nivel_xama": {"min": 25, "max": 55}, "fator_caos": {"min": 70, "max": 98}, "energia": {"min": 44, "max": 77}
+      }
+    },
+    {
+      "id": 73, "linha": "legends", "nome": "Berto — O Monstro Calmo", "tier": "free", "elementos": ["terra"], "origem": "berto_monstro_calmo",
+      "atributos": {
+        "potencia": {"min": 69, "max": 91}, "agilidade": {"min": 15, "max": 34}, "resistencia": {"min": 69, "max": 86},
+        "protecao": {"min": 36, "max": 53}, "poder_elemental": {"min": 42, "max": 63}, "poder_mental": {"min": 46, "max": 67},
+        "nivel_xama": {"min": 10, "max": 30}, "fator_caos": {"min": 15, "max": 38}, "energia": {"min": 64, "max": 82}
+      }
+    },
+    {
+      "id": 74, "linha": "legends", "nome": "Yuki — Vento Frio", "tier": "free", "elementos": ["agua", "ar"], "origem": "yuki_vento_frio",
+      "atributos": {
+        "potencia": {"min": 3, "max": 33}, "agilidade": {"min": 61, "max": 92}, "resistencia": {"min": 41, "max": 68},
+        "protecao": {"min": 39, "max": 70}, "poder_elemental": {"min": 65, "max": 94}, "poder_mental": {"min": 55, "max": 82},
+        "nivel_xama": {"min": 20, "max": 52}, "fator_caos": {"min": 32, "max": 60}, "energia": {"min": 42, "max": 75}
+      }
+    },
+    {
+      "id": 75, "linha": "legends", "nome": "Cris — Trovão Urbano", "tier": "free", "elementos": ["luz"], "origem": "cris_trovao_urbano",
+      "atributos": {
+        "potencia": {"min": 36, "max": 69}, "agilidade": {"min": 49, "max": 83}, "resistencia": {"min": 37, "max": 75},
+        "protecao": {"min": 4, "max": 41}, "poder_elemental": {"min": 66, "max": 98}, "poder_mental": {"min": 24, "max": 60},
+        "nivel_xama": {"min": 19, "max": 54}, "fator_caos": {"min": 40, "max": 76}, "energia": {"min": 64, "max": 96}
+      }
+    },
+    {
+      "id": 76, "linha": "legends", "nome": "Ferro Espiral — Engenheiro", "tier": "elite", "elementos": ["terra"], "origem": "ferro_espiral",
+      "atributos": {
+        "potencia": {"min": 59, "max": 70}, "agilidade": {"min": 57, "max": 65}, "resistencia": {"min": 61, "max": 72},
+        "protecao": {"min": 64, "max": 77}, "poder_elemental": {"min": 45, "max": 54}, "poder_mental": {"min": 72, "max": 82},
+        "nivel_xama": {"min": 33, "max": 43}, "fator_caos": {"min": 17, "max": 26}, "energia": {"min": 63, "max": 76}
+      }
+    },
+    {
+      "id": 77, "linha": "legends", "nome": "Dom — O Profeta da Arena", "tier": "elite", "elementos": ["luz"], "origem": "dom_profeta_arena",
+      "atributos": {
+        "potencia": {"min": 44, "max": 66}, "agilidade": {"min": 9, "max": 35}, "resistencia": {"min": 26, "max": 50},
+        "protecao": {"min": 53, "max": 74}, "poder_elemental": {"min": 49, "max": 72}, "poder_mental": {"min": 72, "max": 97},
+        "nivel_xama": {"min": 45, "max": 66}, "fator_caos": {"min": 14, "max": 39}, "energia": {"min": 50, "max": 77}
+      }
+    },
+    {
+      "id": 78, "linha": "legends", "nome": "Mari — Capoeira de Fogo", "tier": "free", "elementos": ["fogo"], "origem": "mari_capoeira_fogo",
+      "atributos": {
+        "potencia": {"min": 41, "max": 70}, "agilidade": {"min": 66, "max": 99}, "resistencia": {"min": 31, "max": 61},
+        "protecao": {"min": 3, "max": 37}, "poder_elemental": {"min": 60, "max": 89}, "poder_mental": {"min": 36, "max": 71},
+        "nivel_xama": {"min": 18, "max": 50}, "fator_caos": {"min": 47, "max": 78}, "energia": {"min": 35, "max": 68}
+      }
+    },
+    {
+      "id": 79, "linha": "legends", "nome": "Sam — Oráculo de Dados", "tier": "evento", "elementos": ["digital"], "origem": "sam_oraculo_dados",
+      "atributos": {
+        "potencia": {"min": 20, "max": 29}, "agilidade": {"min": 34, "max": 46}, "resistencia": {"min": 57, "max": 67},
+        "protecao": {"min": 45, "max": 59}, "poder_elemental": {"min": 48, "max": 59}, "poder_mental": {"min": 72, "max": 87},
+        "nivel_xama": {"min": 21, "max": 30}, "fator_caos": {"min": 67, "max": 81}, "energia": {"min": 59, "max": 74}
+      }
+    },
+    {
+      "id": 80, "linha": "legends", "nome": "Toru — Samurai Digital", "tier": "elite", "elementos": ["luz", "terra"], "origem": "toru_samurai_digital",
+      "atributos": {
+        "potencia": {"min": 56, "max": 85}, "agilidade": {"min": 70, "max": 97}, "resistencia": {"min": 44, "max": 73},
+        "protecao": {"min": 7, "max": 33}, "poder_elemental": {"min": 47, "max": 72}, "poder_mental": {"min": 53, "max": 78},
+        "nivel_xama": {"min": 26, "max": 56}, "fator_caos": {"min": 22, "max": 50}, "energia": {"min": 44, "max": 75}
+      }
+    },
+    {
+      "id": 81, "linha": "legends", "nome": "Bea — Sussurro da Arena", "tier": "elite", "elementos": ["ar"], "origem": "bea_sussurro_arena",
+      "atributos": {
+        "potencia": {"min": 51, "max": 73}, "agilidade": {"min": 44, "max": 70}, "resistencia": {"min": 5, "max": 32},
+        "protecao": {"min": 45, "max": 67}, "poder_elemental": {"min": 69, "max": 93}, "poder_mental": {"min": 55, "max": 81},
+        "nivel_xama": {"min": 24, "max": 49}, "fator_caos": {"min": 40, "max": 63}, "energia": {"min": 48, "max": 76}
+      }
+    },
+    {
+      "id": 82, "linha": "legends", "nome": "Kal — Armadura Viva", "tier": "elite", "elementos": ["terra"], "origem": "kal_armadura_viva",
+      "atributos": {
+        "potencia": {"min": 51, "max": 63}, "agilidade": {"min": 14, "max": 28}, "resistencia": {"min": 71, "max": 81},
+        "protecao": {"min": 71, "max": 87}, "poder_elemental": {"min": 41, "max": 56}, "poder_mental": {"min": 60, "max": 71},
+        "nivel_xama": {"min": 36, "max": 49}, "fator_caos": {"min": 21, "max": 31}, "energia": {"min": 65, "max": 79}
+      }
+    },
+    {
+      "id": 83, "linha": "legends", "nome": "Pip — Ladrão de Tempo", "tier": "elite", "elementos": ["neutro"], "origem": "pip_ladrão_tempo",
+      "atributos": {
+        "potencia": {"min": 33, "max": 59}, "agilidade": {"min": 54, "max": 75}, "resistencia": {"min": 10, "max": 35},
+        "protecao": {"min": 43, "max": 64}, "poder_elemental": {"min": 46, "max": 68}, "poder_mental": {"min": 65, "max": 90},
+        "nivel_xama": {"min": 24, "max": 48}, "fator_caos": {"min": 69, "max": 92}, "energia": {"min": 49, "max": 76}
+      }
+    },
+    {
+      "id": 84, "linha": "legends", "nome": "Zara — Mestre do Veneno", "tier": "elite", "elementos": ["terra"], "origem": "zara_veneno_mestre",
+      "atributos": {
+        "potencia": {"min": 33, "max": 44}, "agilidade": {"min": 61, "max": 75}, "resistencia": {"min": 66, "max": 78},
+        "protecao": {"min": 57, "max": 65}, "poder_elemental": {"min": 51, "max": 61}, "poder_mental": {"min": 72, "max": 86},
+        "nivel_xama": {"min": 19, "max": 27}, "fator_caos": {"min": 49, "max": 61}, "energia": {"min": 62, "max": 74}
+      }
+    },
+    {
+      "id": 85, "linha": "legends", "nome": "Hiro — Escudo Sagrado", "tier": "elite", "elementos": ["luz", "terra"], "origem": "hiro_escudo_sagrado",
+      "atributos": {
+        "potencia": {"min": 33, "max": 43}, "agilidade": {"min": 57, "max": 65}, "resistencia": {"min": 64, "max": 77},
+        "protecao": {"min": 72, "max": 82}, "poder_elemental": {"min": 59, "max": 70}, "poder_mental": {"min": 61, "max": 72},
+        "nivel_xama": {"min": 45, "max": 54}, "fator_caos": {"min": 17, "max": 26}, "energia": {"min": 63, "max": 76}
+      }
+    },
+    {
+      "id": 86, "linha": "legends", "nome": "São — Corredor do Vento", "tier": "free", "elementos": ["ar"], "origem": "sao_corredor_vento",
+      "atributos": {
+        "potencia": {"min": 15, "max": 33}, "agilidade": {"min": 73, "max": 94}, "resistencia": {"min": 49, "max": 69},
+        "protecao": {"min": 42, "max": 61}, "poder_elemental": {"min": 47, "max": 66}, "poder_mental": {"min": 42, "max": 57},
+        "nivel_xama": {"min": 16, "max": 33}, "fator_caos": {"min": 33, "max": 48}, "energia": {"min": 70, "max": 86}
+      }
+    },
+    {
+      "id": 87, "linha": "legends", "nome": "Vale das Cinzas — Destruição", "tier": "evento", "elementos": ["trevas", "fogo"], "origem": "vale_das_cinzas",
+      "atributos": {
+        "potencia": {"min": 52, "max": 80}, "agilidade": {"min": 43, "max": 65}, "resistencia": {"min": 46, "max": 68},
+        "protecao": {"min": 4, "max": 30}, "poder_elemental": {"min": 62, "max": 86}, "poder_mental": {"min": 48, "max": 75},
+        "nivel_xama": {"min": 54, "max": 77}, "fator_caos": {"min": 67, "max": 92}, "energia": {"min": 48, "max": 74}
+      }
+    },
+    {
+      "id": 88, "linha": "canon", "nome": "Alan — O Campeão", "tier": "evento", "elementos": ["neutro"], "origem": "alan_o_campiao",
+      "atributos": {
+        "potencia": {"min": 72, "max": 87}, "agilidade": {"min": 67, "max": 81}, "resistencia": {"min": 57, "max": 67},
+        "protecao": {"min": 45, "max": 59}, "poder_elemental": {"min": 34, "max": 46}, "poder_mental": {"min": 59, "max": 74},
+        "nivel_xama": {"min": 21, "max": 30}, "fator_caos": {"min": 20, "max": 29}, "energia": {"min": 48, "max": 59}
+      }
+    },
+    { "id": 89, "linha": "canon", "nome": "Capangas de Brock — Os Quatro", "tier": "free", "elementos": ["neutro"], "origem": "RETCON cap 2",
+      "atributos": { "potencia": {"min": 64, "max": 96}, "agilidade": {"min": 49, "max": 83}, "resistencia": {"min": 40, "max": 76}, "protecao": {"min": 36, "max": 69}, "poder_elemental": {"min": 19, "max": 54}, "poder_mental": {"min": 37, "max": 75}, "nivel_xama": {"min": 4, "max": 41}, "fator_caos": {"min": 66, "max": 98}, "energia": {"min": 24, "max": 60} } },
+    { "id": 90, "linha": "canon", "nome": "Chen Liu — Monitores Neurais", "tier": "elite", "elementos": ["digital"], "origem": "RETCON cap 4",
+      "atributos": { "potencia": {"min": 22, "max": 50}, "agilidade": {"min": 44, "max": 75}, "resistencia": {"min": 44, "max": 73}, "protecao": {"min": 56, "max": 85}, "poder_elemental": {"min": 53, "max": 78}, "poder_mental": {"min": 70, "max": 97}, "nivel_xama": {"min": 7, "max": 33}, "fator_caos": {"min": 26, "max": 56}, "energia": {"min": 47, "max": 72} } },
+    { "id": 91, "linha": "canon", "nome": "Martinez — Comando de Marelia", "tier": "elite", "elementos": ["digital"], "origem": "RETCON cap 4",
+      "atributos": { "potencia": {"min": 17, "max": 26}, "agilidade": {"min": 45, "max": 54}, "resistencia": {"min": 61, "max": 72}, "protecao": {"min": 64, "max": 77}, "poder_elemental": {"min": 59, "max": 70}, "poder_mental": {"min": 72, "max": 82}, "nivel_xama": {"min": 33, "max": 43}, "fator_caos": {"min": 57, "max": 65}, "energia": {"min": 63, "max": 76} } },
+    { "id": 92, "linha": "canon", "nome": "Professora Romancista", "tier": "free", "elementos": ["neutro"], "origem": "RETCON cap 5",
+      "atributos": { "potencia": {"min": 7, "max": 33}, "agilidade": {"min": 39, "max": 62}, "resistencia": {"min": 45, "max": 66}, "protecao": {"min": 64, "max": 89}, "poder_elemental": {"min": 19, "max": 41}, "poder_mental": {"min": 65, "max": 90}, "nivel_xama": {"min": 23, "max": 47}, "fator_caos": {"min": 52, "max": 73}, "energia": {"min": 56, "max": 83} } },
+    { "id": 93, "linha": "canon", "nome": "Kim — Xakixi Xamã", "tier": "elite", "elementos": ["fogo"], "origem": "RETCON cap 9",
+      "atributos": { "potencia": {"min": 71, "max": 87}, "agilidade": {"min": 71, "max": 81}, "resistencia": {"min": 51, "max": 63}, "protecao": {"min": 60, "max": 71}, "poder_elemental": {"min": 21, "max": 31}, "poder_mental": {"min": 36, "max": 49}, "nivel_xama": {"min": 65, "max": 79}, "fator_caos": {"min": 14, "max": 28}, "energia": {"min": 41, "max": 56} } },
+    { "id": 94, "linha": "canon", "nome": "Jack — Vitória Finals", "tier": "elite", "elementos": ["terra"], "origem": "RETCON cap 9",
+      "atributos": { "potencia": {"min": 66, "max": 99}, "agilidade": {"min": 19, "max": 55}, "resistencia": {"min": 24, "max": 59}, "protecao": {"min": 10, "max": 47}, "poder_elemental": {"min": 61, "max": 92}, "poder_mental": {"min": 53, "max": 84}, "nivel_xama": {"min": 55, "max": 90}, "fator_caos": {"min": 6, "max": 38}, "energia": {"min": 23, "max": 57} } },
+    { "id": 95, "linha": "canon", "nome": "Nina — Angel Luminus Blade", "tier": "elite", "elementos": ["luz"], "origem": "RETCON cap 9",
+      "atributos": { "potencia": {"min": 56, "max": 89}, "agilidade": {"min": 64, "max": 96}, "resistencia": {"min": 21, "max": 56}, "protecao": {"min": 3, "max": 31}, "poder_elemental": {"min": 66, "max": 99}, "poder_mental": {"min": 31, "max": 67}, "nivel_xama": {"min": 47, "max": 78}, "fator_caos": {"min": 7, "max": 45}, "energia": {"min": 21, "max": 58} } },
+    { "id": 96, "linha": "canon", "nome": "Nina — Cerco no Parque", "tier": "free", "elementos": ["neutro"], "origem": "RETCON cap 12",
+      "atributos": { "potencia": {"min": 46, "max": 67}, "agilidade": {"min": 69, "max": 91}, "resistencia": {"min": 36, "max": 53}, "protecao": {"min": 42, "max": 63}, "poder_elemental": {"min": 15, "max": 34}, "poder_mental": {"min": 69, "max": 86}, "nivel_xama": {"min": 10, "max": 30}, "fator_caos": {"min": 64, "max": 82}, "energia": {"min": 15, "max": 38} } },
+    { "id": 97, "linha": "canon", "nome": "Shuntaro — Rei Xamã", "tier": "elite", "elementos": ["agua"], "origem": "RETCON cap 14",
+      "atributos": { "potencia": {"min": 65, "max": 90}, "agilidade": {"min": 43, "max": 64}, "resistencia": {"min": 33, "max": 59}, "protecao": {"min": 69, "max": 92}, "poder_elemental": {"min": 49, "max": 76}, "poder_mental": {"min": 46, "max": 68}, "nivel_xama": {"min": 54, "max": 75}, "fator_caos": {"min": 24, "max": 48}, "energia": {"min": 10, "max": 35} } },
+    { "id": 98, "linha": "canon", "nome": "Kiara — Líder da Caçada", "tier": "elite", "elementos": ["neutro"], "origem": "RETCON cap 14",
+      "atributos": { "potencia": {"min": 61, "max": 75}, "agilidade": {"min": 66, "max": 78}, "resistencia": {"min": 51, "max": 61}, "protecao": {"min": 62, "max": 74}, "poder_elemental": {"min": 33, "max": 44}, "poder_mental": {"min": 72, "max": 86}, "nivel_xama": {"min": 49, "max": 61}, "fator_caos": {"min": 19, "max": 27}, "energia": {"min": 57, "max": 65} } },
+    { "id": 99, "linha": "canon", "nome": "Rudá — Visão e Audição Ampliadas", "tier": "elite", "elementos": ["neutro"], "origem": "RETCON cap 14",
+      "atributos": { "potencia": {"min": 47, "max": 72}, "agilidade": {"min": 56, "max": 85}, "resistencia": {"min": 44, "max": 73}, "protecao": {"min": 53, "max": 78}, "poder_elemental": {"min": 22, "max": 50}, "poder_mental": {"min": 70, "max": 97}, "nivel_xama": {"min": 26, "max": 56}, "fator_caos": {"min": 7, "max": 33}, "energia": {"min": 44, "max": 75} } },
+    { "id": 100, "linha": "canon", "nome": "Juma — Coleta Robotizada", "tier": "free", "elementos": ["neutro"], "origem": "RETCON cap 14",
+      "atributos": { "potencia": {"min": 36, "max": 71}, "agilidade": {"min": 31, "max": 61}, "resistencia": {"min": 41, "max": 70}, "protecao": {"min": 47, "max": 78}, "poder_elemental": {"min": 35, "max": 68}, "poder_mental": {"min": 66, "max": 99}, "nivel_xama": {"min": 18, "max": 50}, "fator_caos": {"min": 3, "max": 37}, "energia": {"min": 60, "max": 89} } },
+    { "id": 101, "linha": "canon", "nome": "Guará — Vigia do Cacique", "tier": "free", "elementos": ["neutro"], "origem": "RETCON cap 14",
+      "atributos": { "potencia": {"min": 42, "max": 75}, "agilidade": {"min": 61, "max": 92}, "resistencia": {"min": 55, "max": 82}, "protecao": {"min": 41, "max": 68}, "poder_elemental": {"min": 20, "max": 52}, "poder_mental": {"min": 65, "max": 94}, "nivel_xama": {"min": 3, "max": 33}, "fator_caos": {"min": 32, "max": 60}, "energia": {"min": 39, "max": 70} } },
+    { "id": 102, "linha": "canon", "nome": "Nhan — Cavalo de Nara", "tier": "free", "elementos": ["neutro"], "origem": "RETCON cap 14",
+      "atributos": { "potencia": {"min": 57, "max": 72}, "agilidade": {"min": 70, "max": 85}, "resistencia": {"min": 62, "max": 72}, "protecao": {"min": 53, "max": 66}, "poder_elemental": {"min": 28, "max": 40}, "poder_mental": {"min": 55, "max": 64}, "nivel_xama": {"min": 18, "max": 27}, "fator_caos": {"min": 42, "max": 53}, "energia": {"min": 66, "max": 80} } },
+    { "id": 103, "linha": "canon", "nome": "Deuses Elementais — Voz do Templo", "tier": "evento", "elementos": ["luz", "trevas"], "origem": "RETCON cap 14",
+      "atributos": { "potencia": {"min": 20, "max": 29}, "agilidade": {"min": 21, "max": 30}, "resistencia": {"min": 34, "max": 46}, "protecao": {"min": 57, "max": 67}, "poder_elemental": {"min": 72, "max": 87}, "poder_mental": {"min": 59, "max": 74}, "nivel_xama": {"min": 67, "max": 81}, "fator_caos": {"min": 45, "max": 59}, "energia": {"min": 48, "max": 59} } },
+    { "id": 104, "linha": "canon", "nome": "Pajé Yawanari — Rito do Selamento", "tier": "evento", "elementos": ["luz", "trevas"], "origem": "RETCON cap 14",
+      "atributos": { "potencia": {"min": 15, "max": 35}, "agilidade": {"min": 11, "max": 35}, "resistencia": {"min": 46, "max": 68}, "protecao": {"min": 66, "max": 90}, "poder_elemental": {"min": 57, "max": 78}, "poder_mental": {"min": 56, "max": 82}, "nivel_xama": {"min": 70, "max": 93}, "fator_caos": {"min": 42, "max": 62}, "energia": {"min": 52, "max": 77} } },
+    { "id": 105, "linha": "canon", "nome": "Arkani — Voz ao Pé do Ouvido", "tier": "evento", "elementos": ["neutro"], "origem": "RETCON cap 14",
+      "atributos": { "potencia": {"min": 4, "max": 30}, "agilidade": {"min": 48, "max": 74}, "resistencia": {"min": 43, "max": 65}, "protecao": {"min": 46, "max": 68}, "poder_elemental": {"min": 48, "max": 75}, "poder_mental": {"min": 62, "max": 86}, "nivel_xama": {"min": 52, "max": 80}, "fator_caos": {"min": 67, "max": 92}, "energia": {"min": 54, "max": 77} } }
+  ]
+}

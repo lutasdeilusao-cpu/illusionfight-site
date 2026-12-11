@@ -241,9 +241,9 @@ export const FIXAS = {
   '/games/toptrumps': {
     meta: ['0.6', 'monthly'],
     og: '/og/toptrumps.jpg',
-    en: ['LDI Trumps — Free Online Top Trumps Card Game | Illusion Fight', 'Play a free online Top Trumps card game with the fighters of Illusion Fight: solo or against other players.', 'LDI Trumps', 'Build your deck and play matches with characters from the LDI universe.'],
-    pt: ['LDI Super Trunfo — Super Trunfo online grátis | Lutas de Ilusão', 'Jogue Super Trunfo online grátis com os lutadores de Lutas de Ilusão: sozinho ou contra outros jogadores.', 'LDI Super Trunfo', 'Monte seu baralho e jogue partidas com os personagens do universo LDI.'],
-    es: ['LDI Trumps — juego de cartas Top Trumps online gratis | Luchas de Ilusión', 'Juega Top Trumps online gratis con los luchadores de Luchas de Ilusión: solo o contra otros jugadores.', 'LDI Trumps', 'Arma tu mazo y juega partidas con los personajes del universo LDI.'],
+    en: ['LDI Trumps — Free Online Card Game in Your Browser | Illusion Fight', 'Play LDI Trumps free in your browser: collect Illusion Fight fighter cards, build decks, and face tables, towers, cups and bluffs at the Grand Casino of Kronos.', 'LDI Trumps', 'Collect cards from the Illusion Fight cast, open packs, build your deck and climb the tables, towers and cups of the Grand Casino of Kronos.'],
+    pt: ['LDI Super Trunfo — Jogo de cartas grátis no navegador | Lutas de Ilusão', 'Jogue LDI Super Trunfo grátis no navegador: colecione cartas dos lutadores de Lutas de Ilusão, monte decks, encare mesas, torres, copas e blefes no Grande Cassino do Kronos.', 'LDI Super Trunfo', 'Colecione cartas do elenco de Lutas de Ilusão, abra packs, monte seu deck e desafie as mesas, torres e copas do Grande Cassino do Kronos.'],
+    es: ['LDI Trumps — Juego de cartas online gratis | Luchas de Ilusión', 'Juega LDI Trumps gratis en tu navegador: colecciona cartas de los luchadores de Luchas de Ilusión, arma mazos y enfrenta mesas, torres, copas y faroles en el Gran Casino de Kronos.', 'LDI Trumps', 'Colecciona cartas del elenco de Luchas de Ilusión, abre sobres, arma tu mazo y desafía las mesas, torres y copas del Gran Casino de Kronos.'],
   },
 }
 

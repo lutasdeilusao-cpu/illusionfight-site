@@ -1,0 +1,197 @@
+{
+  "personagem": "brock",
+  "cenas": {
+    "pre_desafio": [
+      {
+        "quem": "brock",
+        "pose": "brock_bravo",
+        "ambiente": "corredor_neon",
+        "pt": "Três segundos pra apostar. Anda.",
+        "en": "Three seconds to bet. Move.",
+        "es": "Tres segundos para apostar. Muévete."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_focado",
+        "ambiente": "corredor_neon",
+        "pt": "Calma, grandão. Eu tô pensando.",
+        "en": "Easy, big guy. I'm thinking.",
+        "es": "Calma, grandote. Estoy pensando."
+      },
+      {
+        "quem": "brock",
+        "pose": "brock_neutro",
+        "ambiente": "corredor_neon",
+        "pt": "Pensar demais é perder. Eu faço, não penso.",
+        "en": "Overthinking is losing. I act, not think.",
+        "es": "Pensar mucho es perder. Actúo, no pienso."
+      },
+      {
+        "quem": "neoguide",
+        "pose": "neoguide_neutro",
+        "ambiente": "corredor_neon",
+        "pt": "Mesa da boate liberada. Sem briga, hein.",
+        "en": "Club table open. No fighting, okay.",
+        "es": "Mesa del club abierta. Sin peleas, ¿eh?"
+      },
+      {
+        "quem": "brock",
+        "pose": "brock_convencido",
+        "ambiente": "corredor_neon",
+        "pt": "Briga não. Só vou levar tuas fichas.",
+        "en": "No fight. Just taking your chips.",
+        "es": "Pelea no. Solo me llevo tus fichas."
+      }
+    ],
+    "vitoria_jogador": [
+      {
+        "quem": "brock",
+        "pose": "brock_surpreso",
+        "ambiente": "corredor_neon",
+        "pt": "Hã. Tu é mais rápido do que parece.",
+        "en": "Huh. You're faster than you look.",
+        "es": "Ah. Eres más rápido de lo que pareces."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_rindo",
+        "ambiente": "corredor_neon",
+        "pt": "Força bruta não ganha de tudo, Brock.",
+        "en": "Brute force doesn't beat everything, Brock.",
+        "es": "La fuerza bruta no gana todo, Brock."
+      },
+      {
+        "quem": "brock",
+        "pose": "brock_neutro",
+        "ambiente": "corredor_neon",
+        "pt": "Tá. Boa luta. Próximo corre.",
+        "en": "Fine. Good fight. Next job.",
+        "es": "Bien. Buena pelea. Siguiente trabajo."
+      }
+    ],
+    "derrota_jogador": [
+      {
+        "quem": "brock",
+        "pose": "brock_convencido",
+        "ambiente": "corredor_neon",
+        "pt": "Pronto. Nem suei.",
+        "en": "Done. Didn't even sweat.",
+        "es": "Listo. Ni sudé."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_surpreso",
+        "ambiente": "corredor_neon",
+        "pt": "Tu joga na porrada mesmo, hein!",
+        "en": "You really play like a brawler!",
+        "es": "¡Sí que juegas a los golpes!"
+      },
+      {
+        "quem": "brock",
+        "pose": "brock_bravo",
+        "ambiente": "corredor_neon",
+        "pt": "Próximo. Tenho outro corre hoje.",
+        "en": "Next. Got another job today.",
+        "es": "Siguiente. Tengo otro trabajo hoy."
+      }
+    ],
+    "revanche": [
+      {
+        "quem": "brock",
+        "pose": "brock_focado",
+        "ambiente": "corredor_neon",
+        "pt": "De novo? Tá pedindo. Bora.",
+        "en": "Again? You're asking for it. Let's go.",
+        "es": "¿Otra vez? Lo pediste. Vamos."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_bravo",
+        "ambiente": "corredor_neon",
+        "pt": "Agora eu não recuo também.",
+        "en": "Now I'm not backing down either.",
+        "es": "Ahora yo tampoco retrocedo."
+      }
+    ],
+    "blefe": {
+      "aumentar": [
+        {
+          "quem": "brock",
+          "pose": "brock_bravo",
+          "ambiente": "corredor_neon",
+          "pt": "Subi. Paga ou vaza.",
+          "en": "Raised. Pay or leave.",
+          "es": "Subí. Paga o lárgate."
+        },
+        {
+          "quem": "brock",
+          "pose": "brock_convencido",
+          "ambiente": "corredor_neon",
+          "pt": "Mais ficha. Aguenta?",
+          "en": "More chips. Can you take it?",
+          "es": "Más fichas. ¿Aguantas?"
+        },
+        {
+          "quem": "brock",
+          "pose": "brock_focado",
+          "ambiente": "corredor_neon",
+          "pt": "Dobrei. Decide rápido.",
+          "en": "Doubled. Decide fast.",
+          "es": "Doblé. Decide rápido."
+        }
+      ],
+      "pagar": [
+        {
+          "quem": "brock",
+          "pose": "brock_neutro",
+          "ambiente": "corredor_neon",
+          "pt": "Pago. Mostra.",
+          "en": "Call. Show.",
+          "es": "Pago. Muestra."
+        },
+        {
+          "quem": "brock",
+          "pose": "brock_focado",
+          "ambiente": "corredor_neon",
+          "pt": "Cobri. Vamo ver.",
+          "en": "Matched. Let's see.",
+          "es": "Igualé. A ver."
+        },
+        {
+          "quem": "brock",
+          "pose": "brock_bravo",
+          "ambiente": "corredor_neon",
+          "pt": "Tô dentro. Sem enrolação.",
+          "en": "I'm in. No stalling.",
+          "es": "Dentro. Sin rodeos."
+        }
+      ],
+      "correr": [
+        {
+          "quem": "brock",
+          "pose": "brock_neutro",
+          "ambiente": "corredor_neon",
+          "pt": "Tô fora. Não vale o corre.",
+          "en": "I'm out. Not worth the hassle.",
+          "es": "Fuera. No vale el lío."
+        },
+        {
+          "quem": "brock",
+          "pose": "brock_bravo",
+          "ambiente": "corredor_neon",
+          "pt": "Não. Próxima.",
+          "en": "No. Next.",
+          "es": "No. Siguiente."
+        },
+        {
+          "quem": "brock",
+          "pose": "brock_focado",
+          "ambiente": "corredor_neon",
+          "pt": "Recuo. Mas só dessa vez.",
+          "en": "Fold. But just this once.",
+          "es": "Me retiro. Solo esta vez."
+        }
+      ]
+    }
+  }
+}

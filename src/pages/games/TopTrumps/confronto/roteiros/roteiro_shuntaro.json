@@ -1,0 +1,197 @@
+{
+  "personagem": "shuntaro",
+  "cenas": {
+    "pre_desafio": [
+      {
+        "quem": "shuntaro",
+        "pose": "shuntaro_neutro",
+        "ambiente": "sala_servidor",
+        "pt": "Nove horas de voo pra te ver jogar assim?",
+        "en": "Nine hours of flight to watch you play like that?",
+        "es": "¿Nueve horas de vuelo para verte jugar así?"
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_convencido",
+        "ambiente": "sala_servidor",
+        "pt": "Valeu a viagem. Vou te surpreender.",
+        "en": "Worth the trip. I'll surprise you.",
+        "es": "Valió el viaje. Te voy a sorprender."
+      },
+      {
+        "quem": "shuntaro",
+        "pose": "shuntaro_focado",
+        "ambiente": "sala_servidor",
+        "pt": "Surpresa boa é a que eu calculo antes.",
+        "en": "A good surprise is one I calculate first.",
+        "es": "La buena sorpresa es la que calculo antes."
+      },
+      {
+        "quem": "neoguide",
+        "pose": "neoguide_neutro",
+        "ambiente": "sala_servidor",
+        "pt": "Mesa estratégica pronta. Apostem com calma.",
+        "en": "Strategy table ready. Bet carefully.",
+        "es": "Mesa estratégica lista. Apuesten con calma."
+      },
+      {
+        "quem": "shuntaro",
+        "pose": "shuntaro_convencido",
+        "ambiente": "sala_servidor",
+        "pt": "Água não tem pressa. Ela chega.",
+        "en": "Water has no hurry. It arrives.",
+        "es": "El agua no tiene prisa. Llega."
+      }
+    ],
+    "vitoria_jogador": [
+      {
+        "quem": "shuntaro",
+        "pose": "shuntaro_surpreso",
+        "ambiente": "sala_servidor",
+        "pt": "Interessante. Você leu o fluxo melhor.",
+        "en": "Interesting. You read the flow better.",
+        "es": "Interesante. Leíste mejor el flujo."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_rindo",
+        "ambiente": "sala_servidor",
+        "pt": "Até água bate em pedra e aprende, né?",
+        "en": "Even water hits rock and learns, right?",
+        "es": "Hasta el agua choca con piedra y aprende, ¿no?"
+      },
+      {
+        "quem": "shuntaro",
+        "pose": "shuntaro_neutro",
+        "ambiente": "sala_servidor",
+        "pt": "Boa partida. Aceito a lição.",
+        "en": "Good match. I accept the lesson.",
+        "es": "Buena partida. Acepto la lección."
+      }
+    ],
+    "derrota_jogador": [
+      {
+        "quem": "shuntaro",
+        "pose": "shuntaro_convencido",
+        "ambiente": "sala_servidor",
+        "pt": "Precisão e paciência. Sempre funciona.",
+        "en": "Precision and patience. Always works.",
+        "es": "Precisión y paciencia. Siempre funciona."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_surpreso",
+        "ambiente": "sala_servidor",
+        "pt": "Tu nem mudou a cara o jogo todo...",
+        "en": "You didn't change your face the whole game...",
+        "es": "No cambiaste la cara en todo el juego..."
+      },
+      {
+        "quem": "shuntaro",
+        "pose": "shuntaro_focado",
+        "ambiente": "sala_servidor",
+        "pt": "Controle é a única vitória que importa.",
+        "en": "Control is the only win that matters.",
+        "es": "El control es la única victoria que importa."
+      }
+    ],
+    "revanche": [
+      {
+        "quem": "shuntaro",
+        "pose": "shuntaro_focado",
+        "ambiente": "sala_servidor",
+        "pt": "Revanche. Ajustei meu cálculo.",
+        "en": "Rematch. I adjusted my calculation.",
+        "es": "Revancha. Ajusté mi cálculo."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_focado",
+        "ambiente": "sala_servidor",
+        "pt": "Então ajusta aí que eu também ajustei.",
+        "en": "Then adjust, because I did too.",
+        "es": "Entonces ajusta, porque yo también."
+      }
+    ],
+    "blefe": {
+      "aumentar": [
+        {
+          "quem": "shuntaro",
+          "pose": "shuntaro_focado",
+          "ambiente": "sala_servidor",
+          "pt": "Aumento calculado. Responda.",
+          "en": "Calculated raise. Respond.",
+          "es": "Subida calculada. Responde."
+        },
+        {
+          "quem": "shuntaro",
+          "pose": "shuntaro_convencido",
+          "ambiente": "sala_servidor",
+          "pt": "Subi. O risco compensa.",
+          "en": "Raised. The risk is worth it.",
+          "es": "Subí. El riesgo vale."
+        },
+        {
+          "quem": "shuntaro",
+          "pose": "shuntaro_neutro",
+          "ambiente": "sala_servidor",
+          "pt": "Mais fichas. Números não mentem.",
+          "en": "More chips. Numbers don't lie.",
+          "es": "Más fichas. Los números no mienten."
+        }
+      ],
+      "pagar": [
+        {
+          "quem": "shuntaro",
+          "pose": "shuntaro_neutro",
+          "ambiente": "sala_servidor",
+          "pt": "Pago. Vamos conferir os dados.",
+          "en": "Call. Let's check the data.",
+          "es": "Pago. Verifiquemos los datos."
+        },
+        {
+          "quem": "shuntaro",
+          "pose": "shuntaro_focado",
+          "ambiente": "sala_servidor",
+          "pt": "Cobri. Sem pressa.",
+          "en": "Called. No rush.",
+          "es": "Igualé. Sin prisa."
+        },
+        {
+          "quem": "shuntaro",
+          "pose": "shuntaro_convencido",
+          "ambiente": "sala_servidor",
+          "pt": "Dentro. O cálculo permite.",
+          "en": "In. The math allows it.",
+          "es": "Dentro. El cálculo lo permite."
+        }
+      ],
+      "correr": [
+        {
+          "quem": "shuntaro",
+          "pose": "shuntaro_neutro",
+          "ambiente": "sala_servidor",
+          "pt": "Fora. Variância desfavorável.",
+          "en": "Out. Unfavorable variance.",
+          "es": "Fuera. Varianza desfavorable."
+        },
+        {
+          "quem": "shuntaro",
+          "pose": "shuntaro_focado",
+          "ambiente": "sala_servidor",
+          "pt": "Recuo. Preservar ficha é estratégia.",
+          "en": "Fold. Saving chips is strategy.",
+          "es": "Me retiro. Guardar fichas es estrategia."
+        },
+        {
+          "quem": "shuntaro",
+          "pose": "shuntaro_neutro",
+          "ambiente": "sala_servidor",
+          "pt": "Passo. Próxima mão é melhor.",
+          "en": "Pass. Next hand is better.",
+          "es": "Paso. La próxima mano es mejor."
+        }
+      ]
+    }
+  }
+}

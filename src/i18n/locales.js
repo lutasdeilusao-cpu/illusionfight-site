@@ -59,16 +59,32 @@ export async function carregarCore(locale) {
 
 /** Área sob demanda. Devolve null quando a área/idioma não existe. */
 export async function carregarArea(area, locale) {
-  const porIdioma = AREAS[area]
+  const confronto = area === 'confronto'
+  const porIdioma = AREAS[confronto ? 'games' : area]
   if (!porIdioma) return null
   const load = porIdioma[locale] || porIdioma.pt
-  return (await load()).default
+  const base = (await load()).default
+  if (!confronto) return base
+
+  const { default: interfaceConfronto } = await import('../pages/games/TopTrumps/confronto/conteudo/interface.json')
+  const rotulos = Object.fromEntries(Object.entries(interfaceConfronto).map(([chave, textos]) => [chave, textos[locale] ?? textos.pt]))
+  return {
+    ...base,
+    games: {
+      ...base.games,
+      toptrumps: {
+        ...base.games.toptrumps,
+        cf: { ...base.games.toptrumps.cf, ...rotulos },
+      },
+    },
+  }
 }
 
 /** Qual área a rota atual precisa — null quando o núcleo já basta.
  *  O catálogo /games usa site.games.*, que mora no núcleo; só as
  *  telas de dentro (/games/algum-jogo) precisam do pedaço pesado. */
 export function areaDaRota(pathname) {
+  if (/^\/games\/toptrumps(\/(confronto|v2))?\/?$/.test(pathname)) return 'confronto'
   if (pathname.startsWith('/games/ldi-arena')) return 'prototype'
   if (/^\/games\/ldi(\/|$)/.test(pathname)) return 'lendas'
   if (/^\/games\/tamagoshi(\/|$)/.test(pathname)) return 'tama'

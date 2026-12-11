@@ -152,7 +152,13 @@ export function resolverPPT(a, b) {
 export const TURNOS_PADRAO = 5
 
 /** Cada jogador recebe `turnos + 4` cartas: 5 na mão, o resto pra comprar. */
-export function novaPartida(cartas, turnos = TURNOS_PADRAO) {
+export function novaPartida(cartas, turnos = TURNOS_PADRAO, decks = null) {
+  if (decks) {
+    return {
+      turnos, turno: 1, placar: [0, 0],
+      jogadores: decks.map(mao => ({ mao, pilha: [] })),
+    }
+  }
   const tam = turnos + 4
   const pa = embaralhar(cartas).slice(0, tam)
   const pb = embaralhar(cartas).slice(0, tam)
@@ -163,4 +169,78 @@ export function novaPartida(cartas, turnos = TURNOS_PADRAO) {
       { mao: pb.slice(0, 5), pilha: pb.slice(5) },
     ],
   }
+}
+
+export function desafiosDaMesa(mesa) {
+  if (mesa.modificador === 'menor') return Array.from({ length: 3 }, () => ({ tipo: 'menor' }))
+  if (mesa.modificador === 'maior') return Array.from({ length: 3 }, () => ({ tipo: 'maior' }))
+  const desafios = sortearDesafios()
+  if (!mesa.modificador || mesa.modificador === 'faixa_dobrada') return desafios
+  return [{ tipo: mesa.modificador, alvo: alvoDo(mesa.modificador) }, ...desafios.slice(1)]
+}
+
+export function decidirBlefe(rival, carta, desafios, depoisDeAumento = false, acaso = Math.random()) {
+  const plano = melhorPlano(carta, desafios, [])
+  const chanceMedia = plano.nota / desafios.length
+  const perfil = { jack: [0.7, 0.18], nina: [0.02, 0.39], kronos: [0.53, 0.12] }
+  const [frequencia, recuo] = perfil[rival] ?? [0.21, 0.27]
+  if (depoisDeAumento) return chanceMedia < recuo + acaso * 0.17 ? 'correr' : 'pagar'
+  const impulso = frequencia + (chanceMedia - 0.5) * (rival === 'nina' ? 0.25 : 0.6)
+  return acaso < impulso ? 'aumentar' : 'pagar'
+}
+
+export const CONFIG_TORRES = {
+  torre_rua: { teto: 45, tamanho: 3, taxa: 35 },
+  torre_gala: { teto: 70, tamanho: 5, taxa: 70 },
+  torre_kronos: { teto: null, tamanho: 5, taxa: 120 },
+}
+
+export const MODIFICADORES_KRONOS = ['menor', 'faixa_dobrada', 'espelho', 'faixa', 'longe', 'digitos', 'impar', 'estouro', 'alvo', 'maior']
+export const MODIFICADORES_REPLAY = ['padrao', 'menor', 'maior', 'faixa_dobrada', 'par', 'impar', 'espelho', 'alvo', 'estouro']
+
+export function chaveCopa(chave, nivelDif, rng = Math.random) {
+  if (chave.length === 1) return [chave]
+  const duelos = [[null, chave[0]], [chave[1], chave[2]], [chave[3], chave[4]], [chave[5], chave[6]]]
+  const vence = ([a, b]) => rng() < (nivelDif ? 0.35 : 0.5) ? a : b
+  const semi = [[null, vence(duelos[1])], [vence(duelos[2]), vence(duelos[3])]]
+  return [duelos, semi, [[null, vence(semi[1])]]]
+}
+
+export function progressoConquista(save, id, platina = 0) {
+  const p = save.progresso
+  const valores = {
+    primeira_partida: save.partidasJogadas,
+    vitorias_10: save.vitorias,
+    vitorias_50: save.vitorias,
+    vitorias_100: save.vitorias,
+    primeira_carta: save.cartasIds.length,
+    cartas_50: save.cartasIds.length,
+    album_100: save.cartasIds.length,
+    pagina_completa: Object.keys(p.album).length,
+    andares_20: Object.values(p.torres).reduce((soma, torre) => soma + torre.recorde, 0),
+    primeira_aposta: Math.max(p.contadores.primeira_aposta || 0, Number(save.carteira.extrato.some(e => e.tipo === 'aposta'))),
+    primeiro_pack: Math.max(p.contadores.primeiro_pack || 0, Number(save.carteira.extrato.some(e => e.tipo === 'compra_pack'))),
+    primeiro_trofeu: Object.keys(p.trofeus).length,
+    trofeus_5: Object.keys(p.trofeus).length,
+    trofeus_10: Object.keys(p.trofeus).length,
+    platina,
+  }
+  return valores[id] ?? (id.startsWith('torre_') ? Number(!!p.trofeus[id]) : p.contadores[id] || 0)
+}
+
+export function classificacaoCopa(vitorias, total, venceu) {
+  if (venceu && vitorias === total) return { lugar: 1, pontos: 10, parte: 0.6 }
+  if (vitorias + 1 === total) return { lugar: 2, pontos: 6, parte: 0.25 }
+  if (vitorias + 2 === total) return { lugar: 3, pontos: 3, parte: 0.075 }
+  return { lugar: 5, pontos: 1, parte: 0 }
+}
+
+export function deckTematico(cartas, tamanho, cartaDestaque, dificil = false) {
+  const referencia = cartas.find(c => c.id === cartaDestaque)
+  const afinidade = c => c.elementos.filter(e => referencia?.elementos.includes(e)).length
+  const pool = [...cartas].filter(c => c !== referencia)
+  pool.sort((a, b) => afinidade(b) - afinidade(a) || (dificil ? b.nivel - a.nivel : a.id - b.id))
+  const resultado = referencia ? [referencia] : []
+  for (let i = 0; resultado.length < tamanho && i < pool.length; i++) resultado.push(pool[i])
+  return resultado
 }

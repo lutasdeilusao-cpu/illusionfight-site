@@ -1,0 +1,30 @@
+{
+  "personagem": "paje",
+  "fundo": "cenas/cena_varanda",
+  "falas": [
+    {
+      "pose": "paje_entediado",
+      "texto": {
+        "pt": "Mas isso não é divertido… depois da quinta carta, acabou.",
+        "en": "But this isn’t fun… once the fifth card is gone, it’s over.",
+        "es": "Pero esto no es divertido… después de la quinta carta se acaba."
+      }
+    },
+    {
+      "pose": "paje_misterio",
+      "texto": {
+        "pt": "Conhece o Cassino do Kronos? Lá as cartas têm faixas e cada desafio muda o jogo.",
+        "en": "Know Kronos’s Casino? Cards have stat ranges there, and every challenge changes the game.",
+        "es": "¿Conoces el Casino de Kronos? Allí las cartas tienen rangos y cada desafío cambia el juego."
+      }
+    },
+    {
+      "pose": "paje_convite",
+      "texto": {
+        "pt": "Vem comigo conhecer a evolução do Super Trunfo.",
+        "en": "Come with me and see how Top Trumps has evolved.",
+        "es": "Ven conmigo a conocer la evolución de Super Trunfo."
+      }
+    }
+  ]
+}

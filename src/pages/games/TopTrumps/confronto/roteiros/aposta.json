@@ -1,0 +1,10 @@
+{
+  "personagem": "neoguide",
+  "fundo": "cenas/cassino_entrada",
+  "falas": [
+    {
+      "pose": "neoguide_preocupada",
+      "textoChave": "cf.cass_tut_aposta"
+    }
+  ]
+}

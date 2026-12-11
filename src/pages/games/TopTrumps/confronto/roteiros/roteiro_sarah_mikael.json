@@ -1,0 +1,221 @@
+{
+  "personagem": "sarah_mikael",
+  "cenas": {
+    "pre_desafio": [
+      {
+        "quem": "sarah",
+        "pose": "sarah_convencido",
+        "ambiente": "varanda_vip",
+        "pt": "Top 500, amor. Sorte é desculpa de amador.",
+        "en": "Top 500, darling. Luck is an amateur excuse.",
+        "es": "Top 500, amor. La suerte es excusa de amateurs."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_focado",
+        "ambiente": "varanda_vip",
+        "pt": "Dois contra um? Parece medo pra mim.",
+        "en": "Two against one? Sounds like fear to me.",
+        "es": "¿Dos contra uno? Me suena a miedo."
+      },
+      {
+        "quem": "mikael",
+        "pose": "mikael_focado",
+        "ambiente": "varanda_vip",
+        "pt": "Não é medo. É eficiência. A gente otimiza.",
+        "en": "Not fear. Efficiency. We optimize.",
+        "es": "No es miedo. Es eficiencia. Optimizamos."
+      },
+      {
+        "quem": "neoguide",
+        "pose": "neoguide_neutro",
+        "ambiente": "varanda_vip",
+        "pt": "Mesa da Copa Mundial. A dupla está em sintonia.",
+        "en": "World Cup table. The duo is in sync.",
+        "es": "Mesa de Copa Mundial. El dúo está sincronizado."
+      },
+      {
+        "quem": "sarah",
+        "pose": "sarah_rindo",
+        "ambiente": "varanda_vip",
+        "pt": "Relaxa. A gente só joga no nível elite.",
+        "en": "Relax. We only play at elite level.",
+        "es": "Relájate. Solo jugamos a nivel élite."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_bravo",
+        "ambiente": "varanda_vip",
+        "pt": "Então hoje a elite vai tropeçar.",
+        "en": "Then today the elite will trip.",
+        "es": "Entonces hoy la élite tropezará."
+      }
+    ],
+    "vitoria_jogador": [
+      {
+        "quem": "mikael",
+        "pose": "mikael_surpreso",
+        "ambiente": "varanda_vip",
+        "pt": "Falha no deck. Isso não tava no plano.",
+        "en": "Deck failure. That wasn't in the plan.",
+        "es": "Falla en el deck. Eso no estaba en el plan."
+      },
+      {
+        "quem": "sarah",
+        "pose": "sarah_surpreso",
+        "ambiente": "varanda_vip",
+        "pt": "Calma. Foi uma rodada. Nada mais.",
+        "en": "Calm down. One round. Nothing more.",
+        "es": "Calma. Fue una ronda. Nada más."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_rindo",
+        "ambiente": "varanda_vip",
+        "pt": "Anota aí no relatório de elite, hein.",
+        "en": "Put that in the elite report, okay.",
+        "es": "Anótenlo en el informe de élite, ¿eh?"
+      },
+      {
+        "quem": "sarah",
+        "pose": "sarah_neutro",
+        "ambiente": "varanda_vip",
+        "pt": "Anotado. Na próxima a gente ajusta.",
+        "en": "Noted. Next time we adjust.",
+        "es": "Anotado. La próxima ajustamos."
+      }
+    ],
+    "derrota_jogador": [
+      {
+        "quem": "sarah",
+        "pose": "sarah_convencido",
+        "ambiente": "varanda_vip",
+        "pt": "Execução perfeita. Como planejado.",
+        "en": "Flawless execution. As planned.",
+        "es": "Ejecución perfecta. Como lo planeado."
+      },
+      {
+        "quem": "mikael",
+        "pose": "mikael_neutro",
+        "ambiente": "varanda_vip",
+        "pt": "Próxima mesa. Nível aqui tava baixo.",
+        "en": "Next table. The level here was low.",
+        "es": "Siguiente mesa. El nivel aquí estaba bajo."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_surpreso",
+        "ambiente": "varanda_vip",
+        "pt": "Vocês nem hesitaram...",
+        "en": "You didn't even hesitate...",
+        "es": "Ni dudaron..."
+      }
+    ],
+    "revanche": [
+      {
+        "quem": "mikael",
+        "pose": "mikael_focado",
+        "ambiente": "varanda_vip",
+        "pt": "Revanche? Revisamos a estratégia. Bora.",
+        "en": "Rematch? We revised the strategy. Let's go.",
+        "es": "¿Revancha? Revisamos la estrategia. Vamos."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_convencido",
+        "ambiente": "varanda_vip",
+        "pt": "Eu também revisei a minha. Vem.",
+        "en": "I revised mine too. Come on.",
+        "es": "Yo también revisé la mía. Ven."
+      },
+      {
+        "quem": "sarah",
+        "pose": "sarah_rindo",
+        "ambiente": "varanda_vip",
+        "pt": "Adoro confiança. Custa caro, mas adoro.",
+        "en": "Love the confidence. Pricey, but I love it.",
+        "es": "Amo la confianza. Cara, pero la amo."
+      }
+    ],
+    "blefe": {
+      "aumentar": [
+        {
+          "quem": "sarah",
+          "pose": "sarah_convencido",
+          "ambiente": "varanda_vip",
+          "pt": "Subimos. Padrão de elite.",
+          "en": "We raise. Elite standard.",
+          "es": "Subimos. Estándar de élite."
+        },
+        {
+          "quem": "mikael",
+          "pose": "mikael_focado",
+          "ambiente": "varanda_vip",
+          "pt": "Aumento calculado. Segue ou sai.",
+          "en": "Calculated raise. Follow or fold.",
+          "es": "Subida calculada. Sigue o sal."
+        },
+        {
+          "quem": "sarah",
+          "pose": "sarah_rindo",
+          "ambiente": "varanda_vip",
+          "pt": "Dobrei, amor. O plano já previa.",
+          "en": "Doubled, darling. The plan saw it coming.",
+          "es": "Doblé, amor. El plan ya lo veía."
+        }
+      ],
+      "pagar": [
+        {
+          "quem": "mikael",
+          "pose": "mikael_neutro",
+          "ambiente": "varanda_vip",
+          "pt": "Pago. Quero ver os dados.",
+          "en": "Call. I want to see the data.",
+          "es": "Pago. Quiero ver los datos."
+        },
+        {
+          "quem": "sarah",
+          "pose": "sarah_convencido",
+          "ambiente": "varanda_vip",
+          "pt": "Coberto. Mostra, vai.",
+          "en": "Covered. Show us.",
+          "es": "Igualado. Muestra, va."
+        },
+        {
+          "quem": "mikael",
+          "pose": "mikael_focado",
+          "ambiente": "varanda_vip",
+          "pt": "Dentro. Executa.",
+          "en": "In. Execute.",
+          "es": "Dentro. Ejecuta."
+        }
+      ],
+      "correr": [
+        {
+          "quem": "sarah",
+          "pose": "sarah_neutro",
+          "ambiente": "varanda_vip",
+          "pt": "Fora. Não vale o risco.",
+          "en": "Out. Not worth the risk.",
+          "es": "Fuera. No vale el riesgo."
+        },
+        {
+          "quem": "mikael",
+          "pose": "mikael_focado",
+          "ambiente": "varanda_vip",
+          "pt": "Retirada. Preservar banca.",
+          "en": "Retreat. Preserve the bank.",
+          "es": "Retirada. Preservar banca."
+        },
+        {
+          "quem": "sarah",
+          "pose": "sarah_convencido",
+          "ambiente": "varanda_vip",
+          "pt": "Passamos. Próxima mesa rende mais.",
+          "en": "We pass. Next table pays more.",
+          "es": "Pasamos. La próxima mesa rinde más."
+        }
+      ]
+    }
+  }
+}

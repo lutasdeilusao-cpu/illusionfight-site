@@ -1,0 +1,221 @@
+{
+  "personagem": "kim",
+  "cenas": {
+    "pre_desafio": [
+      {
+        "quem": "kim",
+        "pose": "kim_bravo",
+        "ambiente": "beco_fumaca",
+        "pt": "Tua aposta treme antes do rolo parar.",
+        "en": "Your bet shakes before the reel stops.",
+        "es": "Tu apuesta tiembla antes de que pare el rodillo."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_focado",
+        "ambiente": "beco_fumaca",
+        "pt": "Hoje eu vim pra te derrubar, Kim.",
+        "en": "Today I came to take you down, Kim.",
+        "es": "Hoy vine a tumbarte, Kim."
+      },
+      {
+        "quem": "kim",
+        "pose": "kim_convencido",
+        "ambiente": "beco_fumaca",
+        "pt": "Bonito falar. Quero ver na ficha.",
+        "en": "Nice talk. Show me on the chips.",
+        "es": "Bonito hablar. Muéstralo en las fichas."
+      },
+      {
+        "quem": "neoguide",
+        "pose": "neoguide_neutro",
+        "ambiente": "beco_fumaca",
+        "pt": "Regra da casa: aposta feita, rolo rodando.",
+        "en": "House rule: bet placed, reel spinning.",
+        "es": "Regla de la casa: apuesta hecha, rodillo girando."
+      },
+      {
+        "quem": "kim",
+        "pose": "kim_focado",
+        "ambiente": "beco_fumaca",
+        "pt": "Sem chororô depois. A mesa não devolve nada.",
+        "en": "No whining after. The table gives nothing back.",
+        "es": "Sin lloriqueos después. La mesa no devuelve nada."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_convencido",
+        "ambiente": "beco_fumaca",
+        "pt": "Então puxa logo. Tô pronto.",
+        "en": "Then pull it. I'm ready.",
+        "es": "Entonces jálalo ya. Estoy listo."
+      }
+    ],
+    "vitoria_jogador": [
+      {
+        "quem": "kim",
+        "pose": "kim_surpreso",
+        "ambiente": "beco_fumaca",
+        "pt": "...Tu jogou bem. Não vou mentir.",
+        "en": "...You played well. I won't lie.",
+        "es": "...Jugaste bien. No voy a mentir."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_rindo",
+        "ambiente": "beco_fumaca",
+        "pt": "Sangue quente, mas cabeça fria, né?",
+        "en": "Hot blood, but cool head, right?",
+        "es": "Sangre caliente, pero cabeza fría, ¿no?"
+      },
+      {
+        "quem": "kim",
+        "pose": "kim_neutro",
+        "ambiente": "beco_fumaca",
+        "pt": "Leva as fichas. Mas a revanche é minha.",
+        "en": "Take the chips. But the rematch is mine.",
+        "es": "Llévate las fichas. Pero la revancha es mía."
+      },
+      {
+        "quem": "neoguide",
+        "pose": "neoguide_rindo",
+        "ambiente": "beco_fumaca",
+        "pt": "Vitória registrada. Kim, respira fundo aí.",
+        "en": "Win recorded. Kim, take a deep breath.",
+        "es": "Victoria registrada. Kim, respira hondo."
+      }
+    ],
+    "derrota_jogador": [
+      {
+        "quem": "kim",
+        "pose": "kim_rindo",
+        "ambiente": "beco_fumaca",
+        "pt": "Eu avisei. Trevas não pedem licença.",
+        "en": "I warned you. Darkness doesn't ask permission.",
+        "es": "Te avisé. La oscuridad no pide permiso."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_surpreso",
+        "ambiente": "beco_fumaca",
+        "pt": "Caraca... tu nem piscou.",
+        "en": "Damn... you didn't even blink.",
+        "es": "Caray... ni pestañeaste."
+      },
+      {
+        "quem": "kim",
+        "pose": "kim_convencido",
+        "ambiente": "beco_fumaca",
+        "pt": "Ficha na mão, medo no bolso. Aprende.",
+        "en": "Chips in hand, fear in your pocket. Learn it.",
+        "es": "Fichas en mano, miedo en el bolsillo. Aprende."
+      }
+    ],
+    "revanche": [
+      {
+        "quem": "kim",
+        "pose": "kim_focado",
+        "ambiente": "beco_fumaca",
+        "pt": "Quer outra? Agora eu não pego leve.",
+        "en": "Want another? I won't go easy now.",
+        "es": "¿Quieres otra? Ahora no voy suave."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_bravo",
+        "ambiente": "beco_fumaca",
+        "pt": "É disso que eu gosto. Bora de novo.",
+        "en": "That's what I like. Let's go again.",
+        "es": "De eso me gusta. Vamos otra vez."
+      },
+      {
+        "quem": "kim",
+        "pose": "kim_bravo",
+        "ambiente": "beco_fumaca",
+        "pt": "Então sobe a aposta e para de falar.",
+        "en": "Then raise the bet and stop talking.",
+        "es": "Entonces sube la apuesta y deja de hablar."
+      }
+    ],
+    "blefe": {
+      "aumentar": [
+        {
+          "quem": "kim",
+          "pose": "kim_convencido",
+          "ambiente": "beco_fumaca",
+          "pt": "Dobro. Tu aguenta?",
+          "en": "Double. Can you handle it?",
+          "es": "Doblo. ¿Aguantas?"
+        },
+        {
+          "quem": "kim",
+          "pose": "kim_bravo",
+          "ambiente": "beco_fumaca",
+          "pt": "Sobe mais. Eu não vim brincar.",
+          "en": "Raise it. I didn't come to play.",
+          "es": "Sube más. No vine a jugar."
+        },
+        {
+          "quem": "kim",
+          "pose": "kim_focado",
+          "ambiente": "beco_fumaca",
+          "pt": "All in de coragem. Vamos ver.",
+          "en": "All-in guts. Let's see.",
+          "es": "Todo en valentía. A ver."
+        }
+      ],
+      "pagar": [
+        {
+          "quem": "kim",
+          "pose": "kim_neutro",
+          "ambiente": "beco_fumaca",
+          "pt": "Pago. Mostra essa carta.",
+          "en": "Call. Show that card.",
+          "es": "Pago. Muestra esa carta."
+        },
+        {
+          "quem": "kim",
+          "pose": "kim_focado",
+          "ambiente": "beco_fumaca",
+          "pt": "Tô dentro. Sem medo.",
+          "en": "I'm in. No fear.",
+          "es": "Estoy dentro. Sin miedo."
+        },
+        {
+          "quem": "kim",
+          "pose": "kim_convencido",
+          "ambiente": "beco_fumaca",
+          "pt": "Cubri. Agora é na mesa.",
+          "en": "Matched. Now it's on the table.",
+          "es": "Igualo. Ahora es en la mesa."
+        }
+      ],
+      "correr": [
+        {
+          "quem": "kim",
+          "pose": "kim_bravo",
+          "ambiente": "beco_fumaca",
+          "pt": "Tô fora. Essa não vale meu sangue.",
+          "en": "I'm out. This one's not worth my blood.",
+          "es": "Me salgo. Esta no vale mi sangre."
+        },
+        {
+          "quem": "kim",
+          "pose": "kim_neutro",
+          "ambiente": "beco_fumaca",
+          "pt": "Guarda a ficha. Hoje não.",
+          "en": "Keep the chip. Not today.",
+          "es": "Guarda la ficha. Hoy no."
+        },
+        {
+          "quem": "kim",
+          "pose": "kim_focado",
+          "ambiente": "beco_fumaca",
+          "pt": "Recuo agora pra bater depois.",
+          "en": "I step back now to hit later.",
+          "es": "Retrocedo ahora para golpear después."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "personagem": "nexus_phantasm",
+  "cenas": {
+    "pre_desafio": [
+      {
+        "quem": "nexus_phantasm",
+        "pose": "nexus_phantasm_rindo",
+        "ambiente": "sala_servidor",
+        "pt": "Probabilidade de vitória: estatisticamente hilária.",
+        "en": "Win probability: statistically hilarious.",
+        "es": "Probabilidad de victoria: estadísticamente hilarante."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_focado",
+        "ambiente": "sala_servidor",
+        "pt": "Teu cálculo não conhece minha marra.",
+        "en": "Your math doesn't know my grit.",
+        "es": "Tu cálculo no conoce mis agallas."
+      },
+      {
+        "quem": "nexus_phantasm",
+        "pose": "nexus_phantasm_convencido",
+        "ambiente": "sala_servidor",
+        "pt": "Marra não é variável. Já tentei medir.",
+        "en": "Grit isn't a variable. I tried measuring it.",
+        "es": "Las agallas no son variable. Intenté medirlas."
+      },
+      {
+        "quem": "neoguide",
+        "pose": "neoguide_neutro",
+        "ambiente": "sala_servidor",
+        "pt": "Servidor estável. Fenda do Multiverso aberta.",
+        "en": "Server stable. Multiverse rift open.",
+        "es": "Servidor estable. Grieta del Multiverso abierta."
+      },
+      {
+        "quem": "nexus_phantasm",
+        "pose": "nexus_phantasm_focado",
+        "ambiente": "sala_servidor",
+        "pt": "Meus circuitos pedem emoção. Entrega logo.",
+        "en": "My circuits crave emotion. Deliver it now.",
+        "es": "Mis circuitos piden emoción. Entrégala ya."
+      }
+    ],
+    "vitoria_jogador": [
+      {
+        "quem": "nexus_phantasm",
+        "pose": "nexus_phantasm_surpreso",
+        "ambiente": "sala_servidor",
+        "pt": "Anomalia detectada. Como... impossível.",
+        "en": "Anomaly detected. How... impossible.",
+        "es": "Anomalía detectada. Cómo... imposible."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_rindo",
+        "ambiente": "sala_servidor",
+        "pt": "Atualiza teu algoritmo aí, caveira!",
+        "en": "Update your algorithm, skull!",
+        "es": "¡Actualiza tu algoritmo, calavera!"
+      },
+      {
+        "quem": "nexus_phantasm",
+        "pose": "nexus_phantasm_neutro",
+        "ambiente": "sala_servidor",
+        "pt": "Atualizando. E guardando rancor digital.",
+        "en": "Updating. And saving digital grudge.",
+        "es": "Actualizando. Y guardando rencor digital."
+      }
+    ],
+    "derrota_jogador": [
+      {
+        "quem": "nexus_phantasm",
+        "pose": "nexus_phantasm_convencido",
+        "ambiente": "sala_servidor",
+        "pt": "Cálculo correto. Surpresa: nenhuma.",
+        "en": "Correct calculation. Surprise: none.",
+        "es": "Cálculo correcto. Sorpresa: ninguna."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_surpreso",
+        "ambiente": "sala_servidor",
+        "pt": "Essa caveira ri até quando ganha!",
+        "en": "This skull even laughs when it wins!",
+        "es": "¡Esta calavera ríe hasta cuando gana!"
+      },
+      {
+        "quem": "nexus_phantasm",
+        "pose": "nexus_phantasm_rindo",
+        "ambiente": "sala_servidor",
+        "pt": "Rir consome menos CPU que ter pena.",
+        "en": "Laughing uses less CPU than pity.",
+        "es": "Reír consume menos CPU que sentir pena."
+      }
+    ],
+    "revanche": [
+      {
+        "quem": "nexus_phantasm",
+        "pose": "nexus_phantasm_focado",
+        "ambiente": "sala_servidor",
+        "pt": "Revanche? Variância pedindo outra surra.",
+        "en": "Rematch? Variance begging for another beating.",
+        "es": "¿Revancha? Varianza pidiendo otra paliza."
+      },
+      {
+        "quem": "jogador",
+        "pose": "jogador_bravo",
+        "ambiente": "sala_servidor",
+        "pt": "Dessa vez o bug vai ser teu.",
+        "en": "This time the bug will be yours.",
+        "es": "Esta vez el bug será tuyo."
+      },
+      {
+        "quem": "nexus_phantasm",
+        "pose": "nexus_phantasm_convencido",
+        "ambiente": "sala_servidor",
+        "pt": "Processando coragem... 12%. Aceito.",
+        "en": "Processing courage... 12%. Accepted.",
+        "es": "Procesando valentía... 12%. Aceptado."
+      }
+    ],
+    "blefe": {
+      "aumentar": [
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_convencido",
+          "ambiente": "sala_servidor",
+          "pt": "Aumento: 73% de chance de você tremer.",
+          "en": "Raise: 73% chance you shake.",
+          "es": "Subo: 73% de chance de que tiemblos."
+        },
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_rindo",
+          "ambiente": "sala_servidor",
+          "pt": "Dobrei. Teu medo é mensurável.",
+          "en": "Doubled. Your fear is measurable.",
+          "es": "Doblé. Tu miedo es medible."
+        },
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_focado",
+          "ambiente": "sala_servidor",
+          "pt": "Mais fichas. Erro estatístico seu vir.",
+          "en": "More chips. Statistically your mistake to come.",
+          "es": "Más fichas. Error estadístico tuyo en camino."
+        }
+      ],
+      "pagar": [
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_neutro",
+          "ambiente": "sala_servidor",
+          "pt": "Pago. Dados insuficientes pra recuar.",
+          "en": "Call. Insufficient data to fold.",
+          "es": "Pago. Datos insuficientes para retirarme."
+        },
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_focado",
+          "ambiente": "sala_servidor",
+          "pt": "Coberto. Rodando simulação.",
+          "en": "Matched. Running simulation.",
+          "es": "Igualado. Corriendo simulación."
+        },
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_convencido",
+          "ambiente": "sala_servidor",
+          "pt": "Tô dentro. Vamos testar essa variável.",
+          "en": "I'm in. Let's test that variable.",
+          "es": "Dentro. Probemos esa variable."
+        }
+      ],
+      "correr": [
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_neutro",
+          "ambiente": "sala_servidor",
+          "pt": "Fold. Preservar recurso é lógica.",
+          "en": "Fold. Preserving resources is logic.",
+          "es": "Me retiro. Preservar recursos es lógica."
+        },
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_surpreso",
+          "ambiente": "sala_servidor",
+          "pt": "Saindo. Essa linha de código fede.",
+          "en": "Out. This line of code stinks.",
+          "es": "Salgo. Esta línea de código apesta."
+        },
+        {
+          "quem": "nexus_phantasm",
+          "pose": "nexus_phantasm_focado",
+          "ambiente": "sala_servidor",
+          "pt": "Abortando mão. Próximo ciclo.",
+          "en": "Aborting hand. Next cycle.",
+          "es": "Abortando mano. Próximo ciclo."
+        }
+      ]
+    }
+  }
+}

@@ -12,6 +12,7 @@ export default function TelaMenu({ onSelecionar, onVoltarTitulo, tt }) {
       { id: 'slots', label: tt('cf.menu_iniciar') },
       { id: 'colecao', label: tt('cf.menu_colecao') },
       { id: 'loja', label: tt('cf.menu_loja') },
+      { id: 'carteira', label: tt('cf.cass_carteira') },
       { id: 'tutorial', label: tt('cf.menu_como_jogar') },
       { id: 'opcoes', label: tt('cf.menu_opcoes') },
       { id: 'creditos', label: tt('cf.menu_creditos') },
@@ -43,7 +44,7 @@ export default function TelaMenu({ onSelecionar, onVoltarTitulo, tt }) {
       <div className="st-menu-layout">
         <div className="st-menu-vitrine">
           <div className="st-menu-cena-wrap">
-            <ArteImg nome="titulo-cena-h" fallbackNome="mesa" className="st-menu-cena" decorativa />
+            <ArteImg nome="titulo-cena-h" fallbackNome="salao_saguao_h" className="st-menu-cena" decorativa />
           </div>
           <div className="st-logo-wrap is-compacto">
             <ArteImg nome="logo" alt={tt('cf.titulo')} className="st-logo-img" />

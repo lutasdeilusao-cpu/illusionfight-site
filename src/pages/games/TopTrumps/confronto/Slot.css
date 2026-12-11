@@ -157,14 +157,14 @@
   display: flex;
   flex-direction: column;
   will-change: transform;
-  transform: translateY(calc((var(--slot-pos, 0) + 1) * -100cqh));
+  transform: translateY(calc(var(--slot-pos, 0) * -100cqh / 3));
 }
 
 .slot-rolo.is-girando .slot-tira {
   transition: transform var(--slot-dur, 1200ms) cubic-bezier(0.22, 0.08, 0.22, 1.05);
 }
 
-.slot-rolo.is-girando.is-extra .slot-tira {
+.slot-rolo.is-girando.is-extra:not(.is-imediato) .slot-tira {
   transition: transform var(--slot-dur, 1500ms) cubic-bezier(0.16, 0.05, 0.16, 1.06);
 }
 
@@ -173,11 +173,11 @@
 }
 
 .slot-digito {
-  height: 100cqh;
-  flex: 0 0 100cqh;
+  height: calc(100cqh / 3);
+  flex: 0 0 calc(100cqh / 3);
   display: grid;
   place-items: center;
-  font-size: 82cqh;
+  font-size: 28cqh;
   font-weight: 900;
   font-variant-numeric: tabular-nums;
   color: var(--if-ink);
@@ -204,7 +204,7 @@
 /* Moldura do dígito central aceso */
 .slot-faixa-centro {
   position: absolute;
-  inset: 0;
+  inset: calc(100% / 3) 0;
   pointer-events: none;
   border-top: 1px solid rgba(245, 185, 66, 0.35);
   border-bottom: 1px solid rgba(245, 185, 66, 0.35);
@@ -246,7 +246,7 @@
 /* Desktop >= 900px: jogador à esquerda, IA à direita */
 @media (min-width: 900px) {
   .slot-maquina {
-    max-width: 380px;
+    max-width: 490px;
   }
 
   .slot-palco {
@@ -309,4 +309,78 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .slot-explicacao { animation: none; }
+}
+
+.slot-wrap { position: relative; isolation: isolate; }
+.slot-palco.is-antecipacao .is-ia .slot-rolo.is-extra {
+  animation: slot-tremor .2s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px #ffc868);
+}
+.slot-palco .is-ia .slot-rolo.is-girando.is-extra:not(.is-imediato) .slot-tira {
+  transition: none;
+  animation: slot-ultimo var(--slot-dur) both;
+}
+@keyframes slot-ultimo {
+  0% { transform: translateY(calc((var(--slot-inicio) - 1) * -100cqh / 3)); animation-timing-function: cubic-bezier(.16,.62,.3,1); }
+  74%, 93% { transform: translateY(calc((var(--slot-pos) - .45) * -100cqh / 3)); }
+  100% { transform: translateY(calc(var(--slot-pos) * -100cqh / 3)); }
+}
+@keyframes slot-tremor {
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+.cf.is-giro:has(.slot-wrap.is-impacto:not(.is-sem-movimento)) {
+  animation: slot-tremor .13s ease-in-out 3;
+}
+.slot-impacto {
+  --slot-cor: #ffd575;
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  inset: -25% -10%;
+  width: 120%;
+  height: 150%;
+  object-fit: contain;
+  animation: slot-explodir .85s ease-out both;
+}
+.is-derrota > .slot-impacto { --slot-cor: #ff516d; }
+.is-jackpot > .slot-impacto { --slot-cor: #65fbff; }
+.slot-impacto.is-arte-placeholder {
+  background: repeating-conic-gradient(from 17deg, transparent 0deg 18deg, var(--slot-cor) 22deg, transparent 26deg);
+  mask-image: radial-gradient(ellipse, transparent 20%, #000 43%, transparent 69%);
+}
+@keyframes slot-explodir {
+  0% { opacity: .9; transform: scale(.5); }
+  100% { opacity: 0; transform: scale(1.3); }
+}
+.slot-wrap.is-sem-movimento .slot-impacto { animation: none; opacity: .2; }
+@media (prefers-reduced-motion: reduce) {
+  .cf.is-giro:has(.slot-wrap.is-impacto),
+  .slot-palco.is-antecipacao .is-ia .slot-rolo.is-extra,
+  .slot-palco .is-ia .slot-rolo.is-girando.is-extra:not(.is-imediato) .slot-tira,
+  .slot-impacto { animation: none; }
+  .slot-impacto { opacity: .2; }
+}
+.slot-wrap.is-sem-movimento .slot-explicacao,
+.slot-wrap.is-sem-movimento .slot-maquina.is-vencedor::before { animation: none; }
+
+.slot-multiplicador { margin: .25rem 0; color: #ffe198; text-align: center; font-weight: 700; }
+
+.slot-chuva { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.slot-chuva img {
+  position: absolute;
+  inset-block-start: 0;
+  width: clamp(32px, 9vw, 72px);
+  height: auto;
+  animation: slot-chuva .85s ease-in both;
+}
+.slot-chuva img:nth-child(1) { left: 8%; }
+.slot-chuva img:nth-child(2) { left: 24%; animation-delay: .1s; }
+.slot-chuva img:nth-child(3) { left: 46%; animation-delay: .04s; }
+.slot-chuva img:nth-child(4) { left: 68%; animation-delay: .16s; }
+.slot-chuva img:nth-child(5) { left: 84%; animation-delay: .08s; }
+@keyframes slot-chuva {
+  0% { opacity: 0; transform: translateY(-80%) rotate(-50deg); }
+  20%, 60% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(45vh) rotate(140deg); }
 }

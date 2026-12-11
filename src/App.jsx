@@ -44,7 +44,6 @@ const Universo = lazyWithReload(() => import('./pages/content/Universo'))
 const Quiz = lazyWithReload(() => import('./pages/site/Quiz'))
 const Games = lazyWithReload(() => import('./pages/games/Games'))
 const MiniGames = lazyWithReload(() => import('./pages/games/MiniGames/MiniGames'))
-const TopTrumpsSP = lazyWithReload(() => import('./pages/games/TopTrumps/TopTrumpsSP'))
 const TopTrumpsMP = lazyWithReload(() => import('./pages/games/TopTrumps/TopTrumpsMP'))
 const Confronto = lazyWithReload(() => import('./pages/games/TopTrumps/confronto/Confronto'))
 const MultiplayerLobby = lazyWithReload(() => import('./pages/games/MultiplayerLobby/MultiplayerLobby'))
@@ -258,9 +257,9 @@ export default function App() {
         <Route path="/webtoon/:slug/:cap" element={<AgradecimentosSoAdmin><WebshardRota /></AgradecimentosSoAdmin>} />
         {/* privada, sem link em lugar nenhum — ver comentário no import acima */}
         <Route path="/preview-privado/webtoon-00-comparar" element={<WebtoonCompare />} />
-        <Route path="/games/toptrumps/confronto" element={<SoAdminMesmo><Confronto /></SoAdminMesmo>} />
-        <Route path="/games/toptrumps/v2" element={<TopTrumpsSP />} />
-        <Route path="/games/toptrumps" element={<TopTrumpsSP />} />
+        <Route path="/games/toptrumps/confronto" element={<Navigate to="/games/toptrumps" replace />} />
+        <Route path="/games/toptrumps/v2" element={<Navigate to="/games/toptrumps" replace />} />
+        <Route path="/games/toptrumps" element={<GameSessionRoute gameId="top_trumps" gameName="Top Trumps LDI" category="ldi"><Confronto /></GameSessionRoute>} />
         <Route path="/games/toptrumps/lobby" element={<Navigate to="/games/multiplayer/lobby?game=toptrumps&mode=free" replace />} />
         <Route path="/games/toptrumps/multiplayer" element={<GameSessionRoute gameId="top_trumps" gameName="Top Trumps LDI" category="ldi"><TopTrumpsMP /></GameSessionRoute>} />
         <Route path="/games/multiplayer/lobby" element={<GameSessionRoute gameId="top_trumps" gameName="Top Trumps LDI" category="ldi"><MultiplayerLobby /></GameSessionRoute>} />

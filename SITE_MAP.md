@@ -1,7 +1,7 @@
 # ILLUSIONFIGHT.COM — MAPA DO SITE E DO PROJETO
 
 > Referência do estado atual do projeto para navegação humana e contexto de IA.
-> `SITE_VERSION` **10.487.177**.
+> `SITE_VERSION` **10.487.180**.
 > Última atualização: 11/12/2026.
 > Este documento descreve só o que existe hoje. Histórico de mudanças não pertence aqui.
 > Regras de trabalho, arquivos proibidos e decisões arquiteturais: `AGENTS.md`.
@@ -129,12 +129,12 @@ Componentes montados globalmente por `App.jsx`: `AnalyticsPageView`, `AfinidadeT
 | Rota | Jogo/função | Arquivo principal | Acesso |
 |---|---|---|---|
 | `/games` | Vitrine dos 3 jogos da Temporada 1 (Gangues, Lendas, Super Trunfo); admin vê a lista dos fora do catálogo | `src/pages/games/Games.jsx` | Público |
-| `/games/toptrumps` | Top Trumps single-player | `src/pages/games/TopTrumps/TopTrumpsSP.jsx` | Público |
-| `/games/toptrumps/v2` | Alias ativo do single-player | `src/pages/games/TopTrumps/TopTrumpsSP.jsx` | Público |
+| `/games/toptrumps` | Super Trunfo oficial (Confronto 6.7.13: abertura clássica, cassino, torres com modificadores de replay, copas com ranking local, blefe, cofre, reações na mesa, toast de conquistas e controle de reset por slot) | `src/pages/games/TopTrumps/confronto/Confronto.jsx` | Público |
+| `/games/toptrumps/v2` | Redirect legado para `/games/toptrumps` | `Navigate` em `src/App.jsx` | Redirect |
 | `/games/toptrumps/lobby` | Redirect legado para o lobby compartilhado | `Navigate` em `src/App.jsx` | Redirect |
 | `/games/multiplayer/lobby` | Lobby multiplayer compartilhado | `src/pages/games/MultiplayerLobby/MultiplayerLobby.jsx` | |
 | `/games/toptrumps/multiplayer` | Partida Top Trumps multiplayer | `src/pages/games/TopTrumps/TopTrumpsMP.jsx` | |
-| `/games/toptrumps/confronto` | Confronto 6.7.9 com abertura clássica, cassino, torres, copas com ranking local, blefe, cofre e acervo | `src/pages/games/TopTrumps/confronto/Confronto.jsx` | Só admin (`SoAdminMesmo`) |
+| `/games/toptrumps/confronto` | Redirect legado para `/games/toptrumps` | `Navigate` em `src/App.jsx` | Redirect |
 | `/games/ldi` | Título do Lendas do LDI (capa da revista → sumário, com Rádio Nina nas opções) | `src/pages/games/LDI/Lobby.jsx` | gratuito |
 | `/games/ldi/game` | História LDI (cenas, escolhas, diário, jogos das Veias, vitória automática e fim) | `src/pages/games/LDI/Game.jsx` | gratuito |
 | `/games/ldi/luta/pistas` | Teste de duelos rítmicos de 2, 3 e 4 pistas | `src/pages/games/LDI/batalha/PistasLab.jsx` | Link direto, fora do sitemap |
@@ -355,7 +355,7 @@ As Edge Functions ficam em `supabase/functions/`; o frontend de assinatura está
 - `public/404.html` e o script de restauração em `index.html` sustentam deep links da SPA no GitHub Pages.
 - `scripts/prerender-routes.js` roda após o build e gera um HTML estático por rota indexável, em três idiomas (raiz em inglês, `/pt/`, `/es/`), com `canonical`, `hreflang`, JSON-LD (`WebSite`, `Organization`, `WebPage`, `ProfilePage`, `Book`, `Chapter`, `ComicSeries`, `ComicStory`, `VideoGame`) e, nos capítulos liberados, o mesmo trecho que o visitante sem conta lê. Textos SEO das páginas fixas em `scripts/seo-textos.js`; `ogImage` por rota (miniaturas dos contos em `public/og/contos/`, geradas por `scripts/gerar-og-contos.cjs`).
 - `/login/` e `/cadastro/` saem com `noindex` e fora do sitemap; rotas privadas, de admin e de laboratório não entram.
-- Redirects estáticos: `/livro*` → `/historias*`, `/mundo*` → `/universos*`, `/games/toptrumps/lobby`. Links internos da Navbar/Footer usam barra final para evitar o 301 do GitHub Pages.
+- Redirects estáticos: `/livro*` → `/historias*`, `/mundo*` → `/universos*`, `/games/toptrumps/lobby`, `/games/toptrumps/confronto` → `/games/toptrumps`, `/games/toptrumps/v2` → `/games/toptrumps`. Links internos da Navbar/Footer usam barra final para evitar o 301 do GitHub Pages.
 - Divisão de código por rota com `lazyWithReload`; na Home, seções abaixo da dobra carregam por proximidade.
 - `public/sitemap.xml` lista as URLs indexáveis nos três idiomas.
 - Deploy: na mão, só com git (sem script): auditoria de CSS do Gangues, `npm run build`, reposição do preview privado e R2; commit/push da fonte; cópia do `dist/` para o worktree `gh-pages`, commit e push; e conferência da versão no ar antes de dar como pronto. Passo a passo no AGENTS.md.
@@ -430,7 +430,7 @@ Fonte única: `src/config/version.js`. Versão atual de cada módulo.
 
 | Constante | Módulo | Versão |
 |---|---|---:|
-| `SITE_VERSION` | Site global | **10.487.177** |
+| `SITE_VERSION` | Site global | **10.487.180** |
 | `PP_VERSION` | Pesadelo Particular | 2.3.2 |
 | `LDI_VERSION` | Lendas do LDI | **3.67.3** |
 | `JACK_PREVIEW_VERSION` | Jack Dream Beer (campanha Marelia 1951) | 0.14.12 |
@@ -439,7 +439,7 @@ Fonte única: `src/config/version.js`. Versão atual de cada módulo.
 | `TAMA_VERSION` | Tamagoshi LDI | **4.6.1** |
 | `DUELO_VERSION` | Duelo LDI | 2.8.1 |
 | `MINIGAMES_VERSION` | MiniGames | 4.3.7 |
-| `TS_VERSION` | Top Trumps single-player | 6.7.9 |
+| `TS_VERSION` | Top Trumps single-player | **6.7.13** |
 | `TM_VERSION` | Top Trumps multiplayer | 6.0.4 |
 | `TATICS_VERSION` | Arena LDI Tatics | 7.5.1 |
 | `SRGRM_VERSION` | SRGRM 3v3 | 3.5.0 |

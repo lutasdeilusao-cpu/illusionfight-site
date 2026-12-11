@@ -1,0 +1,380 @@
+.cf.st-blefe {
+  isolation: isolate;
+  background: #101413;
+  padding-block: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-bottom));
+}
+
+.st-blefe-cena,
+.st-resultado-cena {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  gap: clamp(.65rem, 2dvh, 1.25rem);
+  width: 100%;
+}
+
+.st-rival-cena {
+  display: grid;
+  justify-items: center;
+  gap: .45rem;
+  margin: 0;
+  width: min(100%, 30rem);
+}
+
+.st-rival-retrato {
+  width: clamp(92px, 20dvh, 220px);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  filter: drop-shadow(0 7px 14px #0009);
+}
+
+.st-rival-fala,
+.st-blefe-aposta,
+.st-resultado-placar {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 1.5rem clamp(1.65rem, 5%, 2.3rem);
+  border-image: url('../../arte/ui/painel.webp') 44 52 45 fill / 1.5rem 1.8rem stretch;
+  text-align: center;
+}
+
+.st-rival-fala strong,
+.st-blefe-aposta strong,
+.st-resultado-placar h2,
+.st-cofre-coleta {
+  color: var(--if-amber);
+}
+
+.st-rival-fala blockquote { margin: .25em 0 0; }
+.st-blefe-aposta p { margin-top: .3em; }
+
+.st-pilha-fichas {
+  display: grid;
+  justify-items: center;
+  padding: .25rem 0 calc(.25rem + var(--andares, 2) * .28 * var(--ficha));
+  --ficha: clamp(2.25rem, 7dvh, 4rem);
+}
+
+.st-pilha-fichas img {
+  grid-area: 1 / 1;
+  width: var(--ficha);
+  aspect-ratio: 1;
+  object-fit: contain;
+  transform: translateY(calc((var(--andares, 2) - var(--degrau, 0)) * .28 * var(--ficha))) rotate(var(--giro, 0deg));
+  animation: st-pilha-chegada .5s cubic-bezier(.2, .7, .3, 1) both;
+  animation-delay: calc(var(--degrau, 0) * 70ms);
+  filter: drop-shadow(0 3px 3px #000a);
+}
+
+.st-pilha-fichas img:nth-child(2) { --degrau: 1; --giro: 18deg; }
+.st-pilha-fichas img:nth-child(3) { --degrau: 2; --giro: -20deg; }
+.st-pilha-fichas img:nth-child(4) { --degrau: 3; --giro: 36deg; }
+.st-pilha-fichas img:nth-child(5) { --degrau: 4; --giro: -37deg; }
+.st-pilha-fichas:has(img:nth-child(4)) { --andares: 3; }
+.st-pilha-fichas:has(img:nth-child(5)) { --andares: 4; }
+.st-pilha-fichas.is-sem-movimento img { animation: none; }
+
+@keyframes st-pilha-chegada {
+  from { opacity: 0; translate: 0 -75%; scale: 1.22; }
+  to { opacity: 1; translate: 0; scale: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-pilha-fichas img { animation: none; }
+}
+
+.st-blefe .st-blefe-acoes,
+.st-partida.is-fase-fim > .cf-baixo {
+  width: min(100%, 42rem);
+}
+
+.st-blefe .st-blefe-acoes .cf-btn { flex: 1 1 0; padding-inline: .45em; }
+
+.cf.st-partida.is-fase-fim {
+  align-items: center;
+  padding-inline: max(12px, env(safe-area-inset-left), env(safe-area-inset-right));
+  padding-block: max(56px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-bottom));
+}
+
+.st-partida.is-fase-fim .cf-sair {
+  position: absolute;
+  z-index: 2;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+}
+
+.st-resultado-cena {
+  width: min(100%, 70rem);
+  background: transparent;
+  font-size: clamp(1rem, 2.15dvh, 1.35rem);
+}
+
+.st-resultado-placar { display: grid; gap: .35em; max-width: 34rem; }
+.st-resultado-placar h2 { margin: 0; font-size: 1.25em; }
+.st-resultado-placar .cf-fichas-placar { align-items: center; }
+.st-resultado-placar .cf-fichas-num { font-size: clamp(2.5rem, 10dvh, 6rem); }
+.st-resultado-placar .cf-fichas-nome { font-size: .8em; }
+.st-resultado-placar .cf-fichas-vs { padding: 0; }
+.st-resultado-premios { display: flex; align-items: center; justify-content: center; gap: 1rem; }
+.st-resultado-premios p { margin: 0; }
+.st-resultado-trofeu { width: clamp(3rem, 13dvh, 7rem); height: auto; }
+
+.st-loja .st-cassino-grade { justify-content: center; }
+.st-loja .st-cassino-pack { width: 100%; }
+.st-loja .st-loja-pack-arte {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: clamp(68px, 16dvh, 180px);
+  margin-bottom: .25em;
+}
+
+.st-mesas .st-mesa-previa {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2.2;
+  border-radius: .35rem;
+}
+.st-mesas .st-cassino-mesa { width: 100%; }
+.st-mesas .st-cassino-grade { gap: .8em; }
+
+.st-cofre .st-e4-layout { align-items: center; }
+.st-cofre-palco { display: grid; place-items: end center; isolation: isolate; }
+.st-cofre-arte {
+  grid-area: 1 / 1;
+  width: 100%;
+  max-height: 48dvh;
+  object-fit: contain;
+}
+
+.st-cofre-coleta {
+  display: grid;
+  justify-items: center;
+  gap: .25rem;
+  width: fit-content;
+  padding: .35em .65em;
+  text-shadow: 0 1px 4px #000;
+}
+
+.st-cofre-palco .st-cofre-coleta {
+  grid-area: 1 / 1;
+  margin-bottom: .5rem;
+  background: #090b10df;
+}
+
+@media (max-width: 899px) and (orientation: portrait), (max-width: 639px) {
+  .st-cassino:is(.st-blefe, .st-mesas, .st-loja, .st-cofre) .st-cassino-miolo {
+    height: 100%;
+    max-height: 82dvh;
+    justify-content: safe center;
+  }
+
+  .st-cassino:is(.st-blefe, .st-mesas, .st-loja, .st-cofre) .st-cassino-conteudo { flex: 1; }
+  .st-blefe .st-cassino-conteudo { overflow: hidden; }
+  .st-blefe .st-blefe-cena {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    align-content: safe center;
+    overscroll-behavior: contain;
+  }
+
+  .st-blefe .st-blefe-acoes .cf-btn:nth-child(2) { flex-grow: 1.45; }
+  .st-blefe .st-rival-retrato { width: clamp(78px, 15dvh, 155px); }
+  .st-blefe .st-pilha-fichas { --ficha: clamp(1.85rem, 6dvh, 3rem); }
+  .st-blefe :is(.st-rival-fala, .st-blefe-aposta) { padding-block: 1.25rem; }
+  .st-mesas .st-cassino-grade section {
+    grid-template-columns: minmax(0, 4.5rem) minmax(0, 1fr);
+    align-items: center;
+    gap: .3rem .75rem;
+    padding-block: .35rem;
+  }
+
+  .st-mesas .st-mesa-previa {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    aspect-ratio: auto;
+    max-height: 88px;
+    object-fit: contain;
+  }
+
+  .st-mesas .st-cassino-mesa {
+    grid-column: 2;
+    align-self: end;
+    font-size: .9rem;
+  }
+
+  .st-mesas .st-cassino-mesa:last-child {
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+
+  .st-mesas .st-cassino-grade p {
+    grid-column: 2;
+    align-self: start;
+    font-size: .875rem;
+    line-height: 1.4;
+  }
+  .st-loja .st-loja-pack-arte { height: clamp(58px, 12dvh, 120px); }
+  .st-cofre-arte { max-height: 35dvh; }
+  .cf.st-partida.is-fase-fim { overflow: hidden; }
+  .st-partida.is-fase-fim .cf-baixo { flex-shrink: 0; }
+  .st-partida.is-fase-fim .st-resultado-cena {
+    flex: 1;
+    min-height: 0;
+    gap: .65rem;
+    overflow-y: auto;
+    align-content: safe center;
+    overscroll-behavior: contain;
+  }
+
+  .st-resultado-cena .st-rival-retrato { width: clamp(85px, 16dvh, 150px); }
+  .st-resultado-cena :is(.st-rival-fala, .st-resultado-placar) {
+    border-image-width: 1.18rem 1.8rem;
+    padding-block: 1.2rem;
+  }
+
+  .st-resultado-placar .cf-fichas-placar { padding-block: .2em; }
+  .st-resultado-placar .cf-fichas-num { font-size: clamp(2.5rem, 8dvh, 4.5rem); }
+  .st-resultado-placar .st-pilha-fichas { --ficha: clamp(1.75rem, 5.5dvh, 3rem); }
+}
+
+@media (orientation: landscape) and (min-width: 640px), (min-width: 900px) {
+  .st-cassino:is(.st-blefe, .st-mesas, .st-loja, .st-cofre) .st-cassino-miolo {
+    width: min(88%, 76rem);
+    height: 86dvh;
+    max-height: 86dvh;
+  }
+
+  .st-blefe-cena, .st-resultado-cena { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .st-blefe-cena { width: min(100%, 62rem); }
+  .st-blefe-aposta { padding-block: 2em; }
+  .st-rival-retrato { width: clamp(112px, 35dvh, 320px); }
+  .st-blefe .st-pilha-fichas { --ficha: clamp(3rem, 13dvh, 6rem); }
+  .st-mesas .st-cassino-grade:has(.st-cassino-mesa) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .st-mesas .st-mesa-previa { max-height: 19dvh; }
+  .st-loja .st-cassino-grade { grid-template-columns: repeat(2, minmax(0, 24rem)); }
+  .st-loja .st-loja-pack-arte { height: clamp(64px, 21dvh, 180px); }
+}
+
+@media (min-width: 1100px) {
+  .st-mesas .st-cassino-grade:has(.st-cassino-mesa) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .st-mesas .st-mesa-previa {
+    aspect-ratio: 1.35;
+    max-height: 26dvh;
+  }
+}
+
+.st-e4-album.is-completo .st-e4-premio {
+  text-shadow: 0 0 .7rem #ffce71;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .st-e4-album.is-completo:not(.is-sem-movimento) .st-e4-premio {
+    animation: st-album-brilho .8s ease-out;
+  }
+}
+
+@keyframes st-album-brilho {
+  from { text-shadow: 0 0 .5rem #fff, 0 0 1.2rem #ffce71; }
+}
+
+.st-toast-acervo {
+  position: fixed;
+  z-index: 40;
+  top: max(10px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  max-width: min(92vw, 24rem);
+  padding: .65rem 1.1rem;
+  border: 0;
+  border-image: url('../../arte/ui/painel.webp') 44 52 45 fill / 1rem 1.2rem stretch;
+  background: #10141ef2;
+  color: var(--if-ink, #f4f1ea);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  animation: st-toast-entrar .32s ease-out both;
+}
+
+.st-toast-acervo.is-sem-movimento { animation: none; }
+.st-toast-acervo strong { display: block; color: var(--if-amber, #f7c95c); font-size: .9rem; }
+.st-toast-acervo small { display: block; font-size: .8rem; opacity: .92; }
+.st-toast-icone { width: 2.25rem; height: 2.25rem; object-fit: contain; flex-shrink: 0; }
+
+@keyframes st-toast-entrar {
+  from { opacity: 0; transform: translate(-50%, -14px) scale(.94); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+.st-partida-mod {
+  padding: .15em .55em;
+  border-radius: 999px;
+  background: #231735dd;
+  color: var(--if-amber, #f7c95c);
+  font-size: .8em;
+  white-space: nowrap;
+}
+
+.st-reacoes-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+.st-reacoes-barra {
+  display: flex;
+  gap: .25rem;
+  align-items: center;
+}
+
+.st-reacao-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 2px;
+  border: 0;
+  border-radius: 50%;
+  background: #121622d9;
+  cursor: pointer;
+  transition: transform .15s ease;
+}
+
+.st-reacao-btn:hover,
+.st-reacao-btn:focus-visible {
+  transform: scale(1.08);
+  outline: 2px solid var(--if-cyan, #4ce8ff);
+  outline-offset: 2px;
+}
+
+.st-reacao-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.st-mesa-fala.is-jogador {
+  right: 0;
+  left: auto;
+  transform: none;
+}
+
+.st-opcoes-lista .cf-btn.is-confirmar {
+  color: var(--if-amber, #f7c95c);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-toast-acervo { animation: none; }
+}

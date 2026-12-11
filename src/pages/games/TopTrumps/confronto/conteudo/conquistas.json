@@ -1,0 +1,367 @@
+[
+  {
+    "id": "primeira_partida",
+    "nome": { "pt": "Primeira Rodada", "en": "First Round", "es": "Primera Ronda" },
+    "descricao": { "pt": "Jogue sua primeira partida de Super Trunfo.", "en": "Play your first game of Super Trunfo.", "es": "Juega tu primera partida de Super Trunfo." },
+    "meta": 1,
+    "fichas": 100,
+    "oculta": false,
+    "categoria": "partidas"
+  },
+  {
+    "id": "vitorias_10",
+    "nome": { "pt": "Dez na Conta", "en": "Ten and Counting", "es": "Diez en la Cuenta" },
+    "descricao": { "pt": "Vença 10 partidas.", "en": "Win 10 matches.", "es": "Gana 10 partidas." },
+    "meta": 10,
+    "fichas": 250,
+    "oculta": false,
+    "categoria": "partidas"
+  },
+  {
+    "id": "vitorias_50",
+    "nome": { "pt": "Meio Século", "en": "Half a Century", "es": "Medio Siglo" },
+    "descricao": { "pt": "Vença 50 partidas.", "en": "Win 50 matches.", "es": "Gana 50 partidas." },
+    "meta": 50,
+    "fichas": 800,
+    "oculta": false,
+    "categoria": "partidas"
+  },
+  {
+    "id": "vitorias_100",
+    "nome": { "pt": "Centurião", "en": "Centurion", "es": "Centurión" },
+    "descricao": { "pt": "Vença 100 partidas.", "en": "Win 100 matches.", "es": "Gana 100 partidas." },
+    "meta": 100,
+    "fichas": 1500,
+    "oculta": false,
+    "categoria": "partidas"
+  },
+  {
+    "id": "sequencia_5",
+    "nome": { "pt": "Mesa Quente", "en": "Hot Streak", "es": "Mesa Caliente" },
+    "descricao": { "pt": "Vença 5 partidas seguidas.", "en": "Win 5 matches in a row.", "es": "Gana 5 partidas seguidas." },
+    "meta": 5,
+    "fichas": 400,
+    "oculta": false,
+    "categoria": "partidas"
+  },
+  {
+    "id": "limpo_3x0",
+    "nome": { "pt": "Limpo!", "en": "Clean Sweep!", "es": "¡Limpio!" },
+    "descricao": { "pt": "Vença uma partida por 3 a 0.", "en": "Win a match 3 to 0.", "es": "Gana una partida por 3 a 0." },
+    "meta": 1,
+    "fichas": 300,
+    "oculta": false,
+    "categoria": "partidas"
+  },
+  {
+    "id": "primeira_aposta",
+    "nome": { "pt": "Ficha na Mesa", "en": "Chips on the Table", "es": "Ficha en la Mesa" },
+    "descricao": { "pt": "Faça sua primeira aposta.", "en": "Place your first bet.", "es": "Haz tu primera apuesta." },
+    "meta": 1,
+    "fichas": 100,
+    "oculta": false,
+    "categoria": "apostas"
+  },
+  {
+    "id": "aposta_250",
+    "nome": { "pt": "Aposta Alta", "en": "High Bet", "es": "Apuesta Alta" },
+    "descricao": { "pt": "Aposte 250 fichas num único turno.", "en": "Bet 250 chips in a single round.", "es": "Apuesta 250 fichas en un solo turno." },
+    "meta": 1,
+    "fichas": 250,
+    "oculta": false,
+    "categoria": "apostas"
+  },
+  {
+    "id": "aposta_maxima",
+    "nome": { "pt": "Tudo ou Nada", "en": "All or Nothing", "es": "Todo o Nada" },
+    "descricao": { "pt": "Aposte 500 fichas num único turno.", "en": "Bet 500 chips in a single round.", "es": "Apuesta 500 fichas en un solo turno." },
+    "meta": 1,
+    "fichas": 500,
+    "dica": {"pt": "Tente chegar ao limite de uma mesa grande.", "en": "Try reaching a high-stakes table’s limit.", "es": "Intenta alcanzar el límite de una mesa grande."},
+    "oculta": true,
+    "categoria": "apostas"
+  },
+  {
+    "id": "banca_5000",
+    "nome": { "pt": "Banca Gorda", "en": "Fat Stack", "es": "Banca Gorda" },
+    "descricao": { "pt": "Acumule 5.000 fichas ganhas em apostas.", "en": "Earn 5,000 chips from bets.", "es": "Acumula 5.000 fichas ganadas en apuestas." },
+    "meta": 5000,
+    "fichas": 1000,
+    "oculta": false,
+    "categoria": "apostas"
+  },
+  {
+    "id": "jackpot_3",
+    "nome": { "pt": "Caçador de Jackpot", "en": "Jackpot Hunter", "es": "Cazador de Jackpot" },
+    "descricao": { "pt": "Estoure o jackpot 3 vezes.", "en": "Hit the jackpot 3 times.", "es": "Revienta el jackpot 3 veces." },
+    "meta": 3,
+    "fichas": 900,
+    "oculta": false,
+    "categoria": "apostas"
+  },
+  {
+    "id": "primeiro_blefe",
+    "nome": { "pt": "Cara de Pau", "en": "Poker Face", "es": "Cara de Póker" },
+    "descricao": { "pt": "Aumente uma aposta pela primeira vez.", "en": "Raise a bet for the first time.", "es": "Sube una apuesta por primera vez." },
+    "meta": 1,
+    "fichas": 150,
+    "oculta": false,
+    "categoria": "blefe"
+  },
+  {
+    "id": "blefe_25",
+    "nome": { "pt": "Blefador de Elite", "en": "Elite Bluffer", "es": "Farolero de Élite" },
+    "descricao": { "pt": "Aumente apostas 25 vezes.", "en": "Raise bets 25 times.", "es": "Sube apuestas 25 veces." },
+    "meta": 25,
+    "fichas": 500,
+    "oculta": false,
+    "categoria": "blefe"
+  },
+  {
+    "id": "correr_certo",
+    "nome": { "pt": "Saber Correr", "en": "Know When to Fold", "es": "Saber Retirarse" },
+    "descricao": { "pt": "Corra de uma aposta 5 vezes.", "en": "Fold from a bet 5 times.", "es": "Retírate de una apuesta 5 veces." },
+    "meta": 5,
+    "fichas": 200,
+    "oculta": false,
+    "categoria": "blefe"
+  },
+  {
+    "id": "blefe_vencido",
+    "nome": { "pt": "Blefe de Mestre", "en": "Master Bluff", "es": "Farol de Maestro" },
+    "descricao": { "pt": "Vença 10 rodadas depois de aumentar a aposta.", "en": "Win 10 rounds after raising the bet.", "es": "Gana 10 rondas después de subir la apuesta." },
+    "meta": 10,
+    "fichas": 700,
+    "dica": {"pt": "A coragem precisa sobreviver à revelação.", "en": "Your nerve has to survive the reveal.", "es": "Tu valentía tiene que sobrevivir a la revelación."},
+    "oculta": true,
+    "categoria": "blefe"
+  },
+  {
+    "id": "primeiro_pack",
+    "nome": { "pt": "Abridor de Pacote", "en": "Pack Opener", "es": "Abridor de Sobres" },
+    "descricao": { "pt": "Abra seu primeiro pack.", "en": "Open your first pack.", "es": "Abre tu primer sobre." },
+    "meta": 1,
+    "fichas": 150,
+    "oculta": false,
+    "categoria": "packs"
+  },
+  {
+    "id": "packs_10",
+    "nome": { "pt": "Viciado em Pacote", "en": "Pack Addict", "es": "Adicto a Sobres" },
+    "descricao": { "pt": "Abra 10 packs.", "en": "Open 10 packs.", "es": "Abre 10 sobres." },
+    "meta": 10,
+    "fichas": 500,
+    "oculta": false,
+    "categoria": "packs"
+  },
+  {
+    "id": "packs_50",
+    "nome": { "pt": "Colecionador de Sobres", "en": "Pack Collector", "es": "Coleccionista de Sobres" },
+    "descricao": { "pt": "Abra 50 packs.", "en": "Open 50 packs.", "es": "Abre 50 sobres." },
+    "meta": 50,
+    "fichas": 1200,
+    "oculta": false,
+    "categoria": "packs"
+  },
+  {
+    "id": "evento_pack",
+    "nome": { "pt": "Carta Evento!", "en": "Event Card!", "es": "¡Carta Evento!" },
+    "descricao": { "pt": "Tire uma carta Evento de um pack.", "en": "Pull an Event card from a pack.", "es": "Saca una carta Evento de un sobre." },
+    "meta": 1,
+    "fichas": 400,
+    "oculta": false,
+    "categoria": "packs"
+  },
+  {
+    "id": "rara_garantida",
+    "nome": { "pt": "Rara na Mão", "en": "Rare in Hand", "es": "Rara en Mano" },
+    "descricao": { "pt": "Abra 10 Packs Clube.", "en": "Open 10 Club Packs.", "es": "Abre 10 Sobres Club." },
+    "meta": 10,
+    "fichas": 800,
+    "oculta": false,
+    "categoria": "packs"
+  },
+  {
+    "id": "primeira_carta",
+    "nome": { "pt": "Primeira da Coleção", "en": "First of the Collection", "es": "Primera de la Colección" },
+    "descricao": { "pt": "Tenha sua primeira carta no álbum.", "en": "Get your first card in the album.", "es": "Ten tu primera carta en el álbum." },
+    "meta": 1,
+    "fichas": 100,
+    "oculta": false,
+    "categoria": "album"
+  },
+  {
+    "id": "cartas_50",
+    "nome": { "pt": "Meia Centena", "en": "Half Hundred", "es": "Media Centena" },
+    "descricao": { "pt": "Reúna 50 cartas.", "en": "Collect 50 cards.", "es": "Reúne 50 cartas." },
+    "meta": 50,
+    "fichas": 500,
+    "oculta": false,
+    "categoria": "album"
+  },
+  {
+    "id": "pagina_completa",
+    "nome": { "pt": "Página Dourada", "en": "Golden Page", "es": "Página Dorada" },
+    "descricao": { "pt": "Complete uma página do álbum.", "en": "Complete one album page.", "es": "Completa una página del álbum." },
+    "meta": 1,
+    "fichas": 600,
+    "oculta": false,
+    "categoria": "album"
+  },
+  {
+    "id": "album_100",
+    "nome": { "pt": "Coleção de Gala", "en": "Gala Collection", "es": "Colección de Gala" },
+    "descricao": { "pt": "Reúna 100 cartas.", "en": "Collect 100 cards.", "es": "Reúne 100 cartas." },
+    "meta": 100,
+    "fichas": 1500,
+    "oculta": false,
+    "categoria": "album"
+  },
+  {
+    "id": "mesa_rua",
+    "nome": { "pt": "Pé na Rua", "en": "Street Cred", "es": "Pie de Calle" },
+    "descricao": { "pt": "Vença uma partida na Mesa de Rua.", "en": "Win a match at the Street Table.", "es": "Gana una partida en la Mesa de Calle." },
+    "meta": 1,
+    "fichas": 150,
+    "oculta": false,
+    "categoria": "mesas"
+  },
+  {
+    "id": "mesa_clube",
+    "nome": { "pt": "Sócio do Clube", "en": "Club Member", "es": "Socio del Club" },
+    "descricao": { "pt": "Vença uma partida na Mesa Clube.", "en": "Win a match at the Club Table.", "es": "Gana una partida en la Mesa Club." },
+    "meta": 1,
+    "fichas": 250,
+    "oculta": false,
+    "categoria": "mesas"
+  },
+  {
+    "id": "mesa_neon",
+    "nome": { "pt": "Noite Neon", "en": "Neon Night", "es": "Noche Neón" },
+    "descricao": { "pt": "Vença uma partida no Salão Neon.", "en": "Win a match at the Neon Lounge.", "es": "Gana una partida en el Salón Neón." },
+    "meta": 1,
+    "fichas": 400,
+    "oculta": false,
+    "categoria": "mesas"
+  },
+  {
+    "id": "mesa_alta",
+    "nome": { "pt": "Mesa Alta", "en": "High Roller", "es": "Mesa Alta" },
+    "descricao": { "pt": "Vença uma partida na Mesa Alta.", "en": "Win a match at the High Roller Table.", "es": "Gana una partida en la Mesa Alta." },
+    "meta": 1,
+    "fichas": 800,
+    "oculta": false,
+    "categoria": "mesas"
+  },
+  {
+    "id": "torre_rua",
+    "nome": { "pt": "Alpinista da Rua", "en": "Street Climber", "es": "Escalador de Calle" },
+    "descricao": { "pt": "Complete a Torre da Rua.", "en": "Complete the Street Tower.", "es": "Completa la Torre de Calle." },
+    "meta": 1,
+    "fichas": 600,
+    "oculta": false,
+    "categoria": "torres"
+  },
+  {
+    "id": "torre_gala",
+    "nome": { "pt": "Gala no Topo", "en": "Gala at the Top", "es": "Gala en la Cima" },
+    "descricao": { "pt": "Complete a Torre de Gala.", "en": "Complete the Gala Tower.", "es": "Completa la Torre de Gala." },
+    "meta": 1,
+    "fichas": 900,
+    "oculta": false,
+    "categoria": "torres"
+  },
+  {
+    "id": "torre_kronos",
+    "nome": { "pt": "Topo do Kronos", "en": "Kronos Peak", "es": "Cima de Kronos" },
+    "descricao": { "pt": "Complete a Torre do Kronos.", "en": "Complete the Kronos Tower.", "es": "Completa la Torre de Kronos." },
+    "meta": 1,
+    "fichas": 1500,
+    "dica": {"pt": "O último andar guarda o dono do cassino.", "en": "The casino owner waits on the top floor.", "es": "El dueño del casino espera en el último piso."},
+    "oculta": true,
+    "categoria": "torres"
+  },
+  {
+    "id": "andares_20",
+    "nome": { "pt": "Escalada Total", "en": "Total Climb", "es": "Escalada Total" },
+    "descricao": { "pt": "Conquiste 20 andares de torre no total.", "en": "Clear 20 tower floors in total.", "es": "Conquista 20 pisos de torre en total." },
+    "meta": 20,
+    "fichas": 700,
+    "oculta": false,
+    "categoria": "torres"
+  },
+  {
+    "id": "copa_primeira",
+    "nome": { "pt": "Primeira Copa", "en": "First Cup", "es": "Primera Copa" },
+    "descricao": { "pt": "Vença uma copa.", "en": "Win a cup.", "es": "Gana una copa." },
+    "meta": 1,
+    "fichas": 500,
+    "oculta": false,
+    "categoria": "copas"
+  },
+  {
+    "id": "copas_5",
+    "nome": { "pt": "Colecionador de Copas", "en": "Cup Collector", "es": "Coleccionista de Copas" },
+    "descricao": { "pt": "Vença 5 copas.", "en": "Win 5 cups.", "es": "Gana 5 copas." },
+    "meta": 5,
+    "fichas": 1200,
+    "oculta": false,
+    "categoria": "copas"
+  },
+  {
+    "id": "copa_dificil",
+    "nome": { "pt": "Modo Difícil", "en": "Hard Mode", "es": "Modo Difícil" },
+    "descricao": { "pt": "Vença uma copa no modo difícil.", "en": "Win a cup in hard mode.", "es": "Gana una copa en modo difícil." },
+    "meta": 1,
+    "fichas": 800,
+    "dica": {"pt": "Depois do primeiro título, aumente a dificuldade.", "en": "After your first title, turn up the difficulty.", "es": "Después del primer título, sube la dificultad."},
+    "oculta": true,
+    "categoria": "copas"
+  },
+  {
+    "id": "invicto_copa",
+    "nome": { "pt": "Invicto", "en": "Undefeated", "es": "Invicto" },
+    "descricao": { "pt": "Vença uma copa sem perder nenhuma rodada.", "en": "Win a cup without losing a single round.", "es": "Gana una copa sin perder ninguna ronda." },
+    "meta": 1,
+    "fichas": 900,
+    "dica": {"pt": "Tente fechar uma chave sem ceder um único turno.", "en": "Try clearing a bracket without dropping a single turn.", "es": "Intenta completar un cuadro sin ceder un solo turno."},
+    "oculta": true,
+    "categoria": "copas"
+  },
+  {
+    "id": "primeiro_trofeu",
+    "nome": { "pt": "Primeiro Troféu", "en": "First Trophy", "es": "Primer Trofeo" },
+    "descricao": { "pt": "Ganhe seu primeiro troféu.", "en": "Earn your first trophy.", "es": "Gana tu primer trofeo." },
+    "meta": 1,
+    "fichas": 300,
+    "oculta": false,
+    "categoria": "trofeus"
+  },
+  {
+    "id": "trofeus_5",
+    "nome": { "pt": "Estante Enchendo", "en": "Shelf Filling Up", "es": "Estante Llenándose" },
+    "descricao": { "pt": "Ganhe 5 troféus.", "en": "Earn 5 trophies.", "es": "Gana 5 trofeos." },
+    "meta": 5,
+    "fichas": 700,
+    "oculta": false,
+    "categoria": "trofeus"
+  },
+  {
+    "id": "trofeus_10",
+    "nome": { "pt": "Galeria de Campeão", "en": "Champion's Gallery", "es": "Galería de Campeón" },
+    "descricao": { "pt": "Ganhe 10 troféus.", "en": "Earn 10 trophies.", "es": "Gana 10 trofeos." },
+    "meta": 10,
+    "fichas": 1400,
+    "oculta": false,
+    "categoria": "trofeus"
+  },
+  {
+    "id": "platina",
+    "nome": { "pt": "Platina da Ilusão", "en": "Illusion Platinum", "es": "Platino de la Ilusión" },
+    "descricao": { "pt": "Complete todas as conquistas e ganhe o troféu de platina e a moldura de perfil.", "en": "Complete every achievement and earn the platinum trophy and profile frame.", "es": "Completa todos los logros y gana el trofeo de platino y el marco de perfil." },
+    "meta": 39,
+    "fichas": 5000,
+    "oculta": false,
+    "categoria": "platina"
+  }
+]
