@@ -31,7 +31,7 @@ export default function Institucional({ pagina }) {
         <meta name="description" content={t(`${base}.metaDescricao`)} />
       </Helmet>
 
-      <main className="tama-priv">
+      <article className="tama-priv">
         <div className="container tama-priv__container">
           <h1 className="tama-priv__title">{t(`${base}.titulo`)}</h1>
           {vigencia && vigencia !== `${base}.vigencia` && <p className="tama-priv__vigencia">{vigencia}</p>}
@@ -62,7 +62,7 @@ export default function Institucional({ pagina }) {
 
           <Link className="tama-priv__voltar" to="/">{t('institucional.voltar')}</Link>
         </div>
-      </main>
+      </article>
     </>
   )
 }
