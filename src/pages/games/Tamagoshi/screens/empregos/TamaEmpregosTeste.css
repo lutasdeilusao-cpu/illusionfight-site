@@ -1,0 +1,106 @@
+.tama-emp-teste {
+  min-height: 100dvh;
+  background: linear-gradient(180deg, #12101f 0%, #1d1733 100%);
+  color: #f7f4ff;
+  padding: 20px 16px 40px;
+  font-family: system-ui, -apple-system, sans-serif;
+  box-sizing: border-box;
+}
+
+.tama-emp-teste-wrap {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.tama-emp-teste-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.tama-emp-teste-tag {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #facc15;
+}
+
+.tama-emp-teste-moedas {
+  font-size: 13px;
+  font-weight: 700;
+  background: rgba(250, 204, 21, 0.16);
+  color: #fde047;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.tama-emp-teste-h1 {
+  font-size: 24px;
+  font-weight: 800;
+  margin: 0 0 6px;
+}
+
+.tama-emp-teste-sub {
+  font-size: 14px;
+  color: #c4b5fd;
+  margin: 0 0 18px;
+  line-height: 1.4;
+}
+
+.tama-emp-teste-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.tama-emp-teste-card {
+  text-align: left;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  padding: 14px 16px;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tama-emp-teste-nome {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.tama-emp-teste-desc {
+  font-size: 13px;
+  color: #d4cced;
+  line-height: 1.35;
+}
+
+.tama-emp-teste-btn {
+  flex-shrink: 0;
+  background: #7c3aed;
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+
+.tama-emp-teste-rodape {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.tama-emp-teste-reset {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #c4b5fd;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  cursor: pointer;
+}
