@@ -38,14 +38,15 @@
       "autor": "AUTOR",
       "creators": "CREATORS",
       "calendario": "CALENDARIO",
-      "assinar": "APOYAR",
+      "assinar": "100% GRATIS",
       "agradecimentos": "Agradecimientos"
     },
     "cta": "CUENTA GRATIS",
     "aria": {
       "menu": "Abrir menú",
       "search": "Buscar",
-      "language": "Elige el idioma del sitio"
+      "language": "Elige el idioma del sitio",
+      "fechar_menu": "Cerrar el menú"
     },
     "languages": {
       "pt": "Português",
@@ -104,9 +105,11 @@
   },
   "search": {
     "placeholder": "Buscar personajes, capítulos, lore...",
-    "fechar": "ESC",
+    "fechar": "Cerrar",
     "vazio": "Sin resultados para \"{q}\"",
-    "premium": "PREMIUM"
+    "premium": "PRÓXIMAMENTE",
+    "titulo": "Buscar en el sitio",
+    "fechar_aria": "Cerrar la búsqueda (Esc)"
   },
   "shop": {
     "titulo": "ARTÍCULOS DEL UNIVERSO",
@@ -170,65 +173,134 @@
       {
         "title": "Navegación",
         "links": [
-          "Cómics",
-          "Historias",
-          "Músicas",
-          "Mundo"
+          {
+            "label": "Cómics",
+            "to": "/webtoon/"
+          },
+          {
+            "label": "Historias",
+            "to": "/historias/"
+          },
+          {
+            "label": "Músicas",
+            "to": "/musicas/"
+          },
+          {
+            "label": "Universos",
+            "to": "/universos/"
+          }
         ]
       },
       {
         "title": "Universo",
         "links": [
-          "Personajes",
-          "Games",
-          "Episodios",
-          "Rankings"
+          {
+            "label": "Personajes",
+            "to": "/personagens/"
+          },
+          {
+            "label": "Games",
+            "to": "/games/"
+          },
+          {
+            "label": "Watch",
+            "to": "/watch/"
+          },
+          {
+            "label": "Rankings",
+            "to": "/leaderboard/"
+          },
+          {
+            "label": "Calendario",
+            "to": "/calendario/"
+          }
         ]
       },
       {
         "title": "Sobre",
         "links": [
-          "Apoyar el Proyecto",
-          "Sobre el Autor",
-          "Newsletter",
-          "Contacto",
-          "FAQ",
-          "Términos",
-          "Privacidad",
-          "Cómo funciona"
+          {
+            "label": "100% gratis",
+            "to": "/assinar/"
+          },
+          {
+            "label": "Sobre el Autor",
+            "to": "/autor/"
+          },
+          {
+            "label": "Newsletter",
+            "href": "newsletter"
+          },
+          {
+            "label": "Contacto",
+            "to": "/contato/"
+          },
+          {
+            "label": "FAQ",
+            "to": "/faq/"
+          },
+          {
+            "label": "Términos de uso",
+            "to": "/termos/"
+          },
+          {
+            "label": "Privacidad",
+            "to": "/privacidade/"
+          },
+          {
+            "label": "Cómo existe el proyecto",
+            "to": "/custos/"
+          }
         ]
       }
     ],
     "copyright": "© 2026 Illusion Fight · By: Isaias Leal · Arte generado con asistencia de IA"
   },
   "assinar": {
-    "titulo": "Tu clase. Tu elección.",
-    "subtitulo": "Cada tier desbloquea un nuevo nivel de acceso al universo. El ranking es real.",
-    "cta": "Suscribirse",
-    "custosBtn": "Nuestros Costos",
-    "nota": "* Los precios en USD y EUR son aproximados. Pago via Stripe o PIX.",
-    "plano_atual": "✓ Plan actual",
-    "pagamento_pendente": "⚠️ Pago pendiente",
-    "cancela_em": "Cancela el {{data}}",
-    "aguarde": "Aguarde...",
-    "feedback": {
-      "sucesso": "✅ ¡Suscripción {{tier}} activada! Bienvenido al club.",
-      "cancelado": "Compra cancelada. No se realizaron cargos.",
-      "erro": "❌ {{mensagem}}"
+    "eyebrow": "Sin tarjeta, sin anuncios",
+    "titulo": "100% gratis. De verdad.",
+    "subtitulo": "Cómics, historias, juegos y música: todo lo que está en línea en Luchas de Ilusión es gratis. No pagas nada para leer, jugar ni escuchar.",
+    "custosBtn": "Cómo existe el proyecto",
+    "itens_titulo": "Empieza aquí",
+    "itens": [
+      {
+        "titulo": "Cómics",
+        "texto": "Lee el capítulo 1 en el celular o en la computadora.",
+        "cta": "Leer gratis",
+        "to": "/webtoon/"
+      },
+      {
+        "titulo": "Juegos",
+        "texto": "Juega en el navegador, sin descargar nada.",
+        "cta": "Jugar gratis",
+        "to": "/games/"
+      },
+      {
+        "titulo": "Historias",
+        "texto": "El libro y los cuentos del universo, capítulo a capítulo.",
+        "cta": "Leer gratis",
+        "to": "/historias/"
+      },
+      {
+        "titulo": "Música",
+        "texto": "La banda sonora del universo en la Rádio Nina, sin parar.",
+        "cta": "Escuchar gratis",
+        "to": "/musicas/"
+      }
+    ],
+    "conta": {
+      "titulo": "Cuenta gratis",
+      "texto": "Crea una cuenta gratis si quieres guardar tu progreso en los juegos y seguir leyendo en cualquier dispositivo.",
+      "cta": "Crear cuenta gratis"
     },
-    "doacao": {
-      "title": "¿Prefieres apoyar sin suscribirte?",
-      "text": "Toda donación ayuda al proyecto a continuar.",
-      "benefit1": "€10 o más = 1 mes de ANCESTRAL gratis",
-      "cta": "HACER UNA DONACIÓN"
+    "em_breve": {
+      "selo": "Próximamente",
+      "titulo": "Suscripción",
+      "texto": "Una suscripción opcional, para quien quiera apoyar el proyecto, todavía va a salir. No está a la venta y aquí no se cobra nada. Cuando llegue, lo avisamos en la newsletter."
     },
-    "gate": {
-      "pre_lancamento": "Suscripciones abren: {{date}}"
-    },
-    "pix": {
-      "title": "¿Prefieres contribuir vía PIX?",
-      "text": "Cualquier valor es bienvenido.",
-      "key": "clavepix@email.com (placeholder)"
+    "apoiar": {
+      "titulo": "¿Quieres ayudar ahora?",
+      "texto": "Lee, juega y muestra Luchas de Ilusión a quien le gusten los webtoons y los juegos indie. Compartir ya ayuda mucho."
     }
   },
   "quiz": {
@@ -250,9 +322,9 @@
     "revisao_correta": "Correcta:",
     "btn_reiniciar": "JUGAR DE NUEVO",
     "btn_home": "VOLVER AL INICIO",
-    "bloqueio_titulo": "Modo exclusivo ANCESTRAL",
-    "bloqueio_desc": "Suscríbete para desbloquear los modos RECRUTA y ANCESTRAL, historial de rangos y universitarios ilimitados.",
-    "bloqueio_btn": "VER PLANES",
+    "bloqueio_titulo": "Modo ANCESTRAL próximamente",
+    "bloqueio_desc": "Los modos RECRUTA y ANCESTRAL, el historial de rangos y los universitarios ilimitados llegan con la suscripción, que aún no abre. El modo normal es gratis.",
+    "bloqueio_btn": "SABER MÁS",
     "bloqueio_voltar": "Volver",
     "modo_recruta_desc": "Básico — cualquier fan entra",
     "modo_ranqueado_desc": "Gratis — 5 fáciles + 5 medias",
@@ -443,7 +515,7 @@
         "trunfo_tag1": "Un jugador",
         "trunfo_tag2": "En línea",
         "proximos_eyebrow": "Ya vienen",
-        "proximos_titulo": "Próximos juegos en el segundo cuatrimestre",
+        "proximos_titulo": "Próximos juegos en 2027",
         "ver_calendario": "Ver el calendario",
         "admin_eyebrow": "En desarrollo · no oficiales",
         "admin_texto": "Juegos todavía en desarrollo, abiertos solo para creators y admins. No forman parte del lanzamiento y pueden cambiar o salir. Los oficiales son los de arriba."
@@ -499,9 +571,9 @@
       "conta_tier": "Tier",
       "conta_pais": "País",
       "billing_titulo": "SUSCRIPCIÓN",
-      "billing_no_subscription": "Aún no tienes una suscripción activa.",
+      "billing_no_subscription": "Todo aquí es gratis. La suscripción abre pronto.",
       "billing_expired": "Tu suscripción ha expirado.",
-      "billing_ver_planos": "VER PLANES",
+      "billing_ver_planos": "SABER MÁS",
       "billing_plan": "Plan",
       "billing_next_charge": "Próximo cobro",
       "billing_access_until": "Acceso hasta",
@@ -686,9 +758,12 @@
       "titulo": "MÚSICAS",
       "videoclipes": "Videoclips",
       "em_breve": "PRÓXIMAMENTE",
-      "trava_titulo": "Exclusiva para suscriptores",
+      "trava_titulo": "Exclusiva de la suscripción (próximamente)",
       "trava_libera": "En Radio Nina se libera para ti el {data}.",
-      "trava_assinar": "Suscríbete y escúchala ya"
+      "trava_assinar": "Sobre la suscripción",
+      "trava_libera_lancamento": "En Radio Nina se libera para ti en el lanzamiento, en {ano}.",
+      "radio_sub_partes": "{n} pistas en la radio: {l} lanzamientos y {e} exclusivas",
+      "exclusivas_eyebrow_n": "Exclusivas · {n} liberadas, {b} bloqueadas"
     },
     "livro": {
       "titulo": "CAPÍTULOS",
@@ -725,7 +800,7 @@
       "estante_hint": "La línea principal, los Cuentos de Ilusión y otros mundos del mismo autor.",
       "proximos_eyebrow": "Lo que viene",
       "proximos": "Próximos capítulos",
-      "proximos_hint": "Los suscriptores leen primero, las cuentas gratis justo después y el público al final.",
+      "proximos_hint": "Con cuenta gratis, lees antes que el público. La suscripción llega pronto.",
       "meta_title": "{nome} — Historias | Illusion Fight",
       "tipo": {
         "livro": "Línea principal",
@@ -844,9 +919,9 @@
       "ranking_sdr": "Ranking SDR",
       "xakaxi": "LOS XAKAXI",
       "mitologia": "MITOLOGÍA",
-      "mitologia_trava_eyebrow": "Solo para suscriptores",
+      "mitologia_trava_eyebrow": "Próximamente, con la suscripción",
       "mitologia_trava_texto": "El origen del mundo de Lutas de Ilusión: el Caos, los siete dioses y la profecía que borró a los Xakaxi.",
-      "mitologia_trava_cta": "Ver planes",
+      "mitologia_trava_cta": "Saber más",
       "glossario": "GLOSARIO",
       "personagens_titulo": "CONOCE A LOS PERSONAJES",
       "ver_todos": "VER TODOS",
@@ -881,8 +956,8 @@
       "em_breve": "El primer capítulo sale pronto."
     },
     "assinar": {
-      "og_title": "Suscríbete — Lutas de Ilusión",
-      "og_desc": "Elige tu plan: Ranqueado, gratis, o Ancestral, la suscripción que apoya el proyecto y libera todo antes en el universo Lutas de Ilusión."
+      "og_title": "100% gratis — Luchas de Ilusión",
+      "og_desc": "Todo en Luchas de Ilusión es gratis: cómics, historias, juegos en el navegador y música. Sin tarjeta y sin anuncios. Suscripción próximamente."
     },
     "leaderboard": {
       "quiz_sdr": "QUIZ SDR",
@@ -904,15 +979,18 @@
       "mundo": "Mundo — Lutas de Ilusión",
       "autor": "Autor — Lutas de Ilusión",
       "personagens": "Personajes — Lutas de Ilusión",
-      "assinar": "Suscríbete — Lutas de Ilusión",
+      "assinar": "100% gratis — Luchas de Ilusión",
       "personagem_nao_encontrado": "Personaje no encontrado — Lutas de Ilusión",
       "capitulo_nao_encontrado": "Capítulo no encontrado — Lutas de Ilusión"
     },
     "notFound": {
       "titulo": "Página no encontrada — Lutas de Ilusión",
       "mensagem": "Esta página no existe.",
-      "redirect": "Serás redirigido a la página principal en",
-      "cta": "Ir ahora"
+      "escolha": "¿A dónde quieres ir?",
+      "ir_home": "Página de inicio",
+      "ir_quadrinhos": "Cómics",
+      "ir_games": "Juegos",
+      "ir_historias": "Historias"
     },
     "leitor": {
       "voltar": "Volver al índice",
@@ -939,7 +1017,8 @@
       "radio_convite": "¿Quieres escuchar \"{musica}\" mientras lees? Yo te la pongo.",
       "radio_sim": "Tocar",
       "radio_nao": "Ahora no",
-      "radio_trava": "Se libera el {data}"
+      "radio_trava": "Se libera el {data}",
+      "radio_trava_lancamento": "Se libera en el lanzamiento, en {ano}"
     }
   },
   "pp": {
@@ -1234,12 +1313,12 @@
       "body": "Hoy los costos son bajos porque la base de usuarios todavía es pequeña. Cuando escale — y va a escalar — va a necesitar servidor dedicado, más capacidad de base de datos, más procesamiento. Cada funcionalidad online tiene un costo real. Multijugador en tiempo real, guardado de progreso, ranking global — todo eso usa infraestructura que cobra por uso."
     },
     "s2": {
-      "title": "Por qué las cuentas gratuitas tienen límites",
-      "body": "No es un castigo. Es matemática. Si mil personas juegan gratis y nadie contribuye, el proyecto cierra o los juegos se desconectan. Los límites existen para que el proyecto pueda existir mientras ofrece acceso real a quienes no pueden pagar. A medida que la base crece, si el número de colaboradores no acompaña, los límites de las cuentas gratuitas van a necesitar ajustarse. Eso se comunicará aquí con anticipación, sin sorpresas."
+      "title": "Por qué todo es gratis ahora",
+      "body": "Hasta el lanzamiento, en 2027, todo aquí es gratis: cómics, historias, juegos y música. Es una decisión: primero la obra necesita ser leída y jugada. A medida que llegue más gente, los costos crecen también. La suscripción vendrá a ayudar a pagar esa cuenta, y cualquier cambio se avisará aquí con anticipación, sin sorpresas."
     },
     "s3": {
-      "title": "En qué se usa tu suscripción",
-      "item1": "Infraestructura para todos — incluyendo quienes no pagan",
+      "title": "Qué financiará la suscripción (próximamente)",
+      "item1": "Infraestructura para todos, incluidos quienes lo usan gratis",
       "item2": "Producción de nuevos capítulos del WEB SHARD",
       "item3": "Nuevos juegos y actualizaciones",
       "item4": "Tiempo — el recurso más escaso aquí"
@@ -1247,11 +1326,11 @@
     "s4": {
       "title": "Algo que vale la pena decir",
       "body": "Ningún centavo va a publicidad. No se venden datos. Sin anuncios. El producto es el producto.",
-      "thanks": "Si lo usas, lo disfrutas y puedes contribuir — gracias. Eso mantiene las luces encendidas.",
-      "free": "Si no puedes contribuir ahora — está bien. Disfruta lo que está disponible."
+      "thanks": "Si lo usas y te gusta, el mejor apoyo hoy es leer, jugar y mostrárselo a alguien. Eso mantiene las luces encendidas.",
+      "free": "No necesitas pagar nada para disfrutarlo. Todo lo que está aquí es tuyo."
     },
     "footer": "Esta página se actualiza cuando los costos cambian.",
-    "cta": "Ver planes"
+    "cta": "Ver lo que es gratis"
   },
   "webShard": {
     "meta_title": "WEB SHARD: Web Cómic y Manga Vertical en Páginas Compuestas",
@@ -1423,8 +1502,8 @@
     "cascata": {
       "voce": "Tú",
       "eyebrow": "¿Quieres leerlo antes?",
-      "texto_publico": "Los suscriptores leen cada capítulo 30 días antes que el público. Con cuenta gratis, 15 días antes — sin pagar nada.",
-      "texto_conta": "Tu cuenta gratis ya te pone 15 días adelante. Suscríbete y lee cada capítulo 30 días antes que el público.",
+      "texto_publico": "Con una cuenta gratis, lees cada capítulo 15 días antes que el público, sin pagar nada.",
+      "texto_conta": "Tu cuenta gratis ya te pone 15 días por delante del público.",
       "assinar": "★ Leer primero",
       "criar_conta": "Cuenta gratis"
     },
@@ -1454,10 +1533,10 @@
     "cadence": "Tres meses de estrenos y uno de descanso. El suscriptor recibe capítulo nuevo cada 15 días (y empieza con dos); la cuenta gratis lo lee 15 días después y el público, 30 días después. WEB SHARD: uno al mes. Primer drop: 2027, fecha por confirmar.",
     "levels_title": "Elige cuándo entrar",
     "you": "Estás aquí",
-    "level_subscriber": "Suscriptor",
+    "level_subscriber": "Suscriptor (próximamente)",
     "level_account": "Cuenta gratis",
     "level_public": "Público",
-    "cost_subscriber": "Plan activo",
+    "cost_subscriber": "Próximamente",
     "cost_account": "€ 0 · con sesión",
     "cost_public": "€ 0 · sin sesión",
     "delay": "Retraso",
@@ -1678,7 +1757,7 @@
     "slide5": {
       "tag": "Apoyar",
       "titulo": "Empecé esto con 17 años. Me tomó 23 realizarlo.",
-      "subtitulo": "Si quieres ser parte de esto, puedes. Y serás muy bien recompensado por ello.",
+      "subtitulo": "Si quieres ser parte de esto, puedes. Todo aquí es gratis: lee, juega y muéstraselo a alguien.",
       "cta1": "Apoyar",
       "cta2": "Apoyar"
     },
@@ -1842,9 +1921,9 @@
     ]
   },
   "homeSupport": {
-    "title": "APOYA EL PROYECTO",
-    "text": "Accede a contenido exclusivo y ayuda a mantener la obra viva.",
-    "cta": "CÓMO COLABORAR"
+    "title": "100% GRATIS",
+    "text": "Cómics, historias, juegos y música gratis, sin anuncios. La suscripción llega pronto.",
+    "cta": "SABER MÁS"
   },
   "newsletter": {
     "titulo": "Mantente al día",
@@ -2200,5 +2279,244 @@
     "esperando": "⏳ Esperando el celular…",
     "fechar": "Cerrar",
     "desligar": "Apagar control"
+  },
+  "institucional": {
+    "indice": "En esta página",
+    "voltar": "Volver al inicio",
+    "email_rotulo": "Correo",
+    "termos": {
+      "metaTitulo": "Términos de uso | Luchas de Ilusión",
+      "metaDescricao": "Términos de uso del sitio illusionfight.com: contenido gratis, cuenta opcional, reglas de convivencia y derechos sobre las obras de Luchas de Ilusión.",
+      "titulo": "Términos de uso",
+      "vigencia": "En vigor desde el 11/12/2026",
+      "intro": "Estos términos valen para quien usa el sitio illusionfight.com (Luchas de Ilusión / Illusion Fight). Al usar el sitio, aceptas estos términos. Si no estás de acuerdo, simplemente no lo uses.",
+      "secoes": [
+        {
+          "id": "beta",
+          "titulo": "El sitio está en beta",
+          "p": [
+            "El sitio está en prueba abierta hasta el lanzamiento oficial, en 2027. Algunas cosas pueden cambiar, salir de línea por un tiempo o tener errores. Si encuentras un problema, cuéntanos al correo de la página de Contacto."
+          ]
+        },
+        {
+          "id": "gratis",
+          "titulo": "Contenido gratis",
+          "p": [
+            "Los cómics, historias, juegos y música que están en línea son gratis. No cobramos nada por leer, jugar ni escuchar. Una suscripción opcional puede llegar en el futuro; si llega, tendrá reglas propias, avisadas antes."
+          ]
+        },
+        {
+          "id": "conta",
+          "titulo": "Cuenta",
+          "p": [
+            "La cuenta es opcional y gratis. Eres responsable del correo y la contraseña que usas y de lo que se hace con tu cuenta. Podemos suspender cuentas usadas para fraude, abuso o para perjudicar el sitio u otras personas."
+          ]
+        },
+        {
+          "id": "conduta",
+          "titulo": "Convivencia",
+          "li": [
+            "No intentes invadir, tumbar ni aprovechar fallas del sitio y de los juegos.",
+            "No uses bots para inflar votos, rankings ni estadísticas.",
+            "Respeta a las demás personas en cualquier espacio de interacción del sitio."
+          ]
+        },
+        {
+          "id": "direitos",
+          "titulo": "Derechos sobre las obras",
+          "p": [
+            "Luchas de Ilusión, sus personajes, historias, cómics, juegos, música y arte pertenecen al autor, Isaias Leal. Puedes compartir enlaces y fragmentos cortos citando la fuente. No se permite copiar, vender ni republicar las obras sin autorización.",
+            "Parte del arte se hace con ayuda de herramientas de inteligencia artificial, bajo la dirección del autor."
+          ]
+        },
+        {
+          "id": "classificacao",
+          "titulo": "Clasificación por edad",
+          "p": [
+            "Algunas obras tienen aviso de edad por contener peleas, violencia o lenguaje fuerte. Respeta el aviso de cada obra."
+          ]
+        },
+        {
+          "id": "mudancas",
+          "titulo": "Cambios en estos términos",
+          "p": [
+            "Si estos términos cambian, la nueva versión se publica en esta página con la fecha de vigencia actualizada."
+          ]
+        },
+        {
+          "id": "contato",
+          "titulo": "Contacto",
+          "p": [
+            "Dudas sobre estos términos: lutasdeilusao@gmail.com."
+          ]
+        }
+      ]
+    },
+    "privacidade": {
+      "metaTitulo": "Política de Privacidad | Luchas de Ilusión",
+      "metaDescricao": "Cómo el sitio illusionfight.com trata tus datos: cuenta opcional, sin anuncios, sin venta de datos y Google Analytics solo con tu consentimiento.",
+      "titulo": "Política de Privacidad",
+      "vigencia": "En vigor desde el 11/12/2026",
+      "intro": "Esta página explica qué datos usa el sitio illusionfight.com y por qué. La app LDI Tama tiene su propia política, en /tama/privacidade.",
+      "secoes": [
+        {
+          "id": "resumo",
+          "titulo": "Resumen",
+          "li": [
+            "El sitio no muestra anuncios y no vende datos.",
+            "La cuenta es opcional: puedes leer, jugar y escuchar sin ella.",
+            "Si creas una cuenta, guardamos tu correo y el progreso de los juegos.",
+            "Google Analytics solo se activa si aceptas las cookies.",
+            "Puedes pedir que borremos tu cuenta y tus datos en cualquier momento."
+          ]
+        },
+        {
+          "id": "dados",
+          "titulo": "Qué datos usamos",
+          "p": [
+            "Sin cuenta: el progreso de algunos juegos y tus preferencias (idioma, sonido) se guardan en tu propio navegador.",
+            "Con cuenta: tu correo, tu contraseña (guardada de forma protegida por el servicio de inicio de sesión) y el progreso y los logros de los juegos, para que sigas en cualquier dispositivo.",
+            "Las reacciones y votos que dejas en las páginas quedan registrados para mostrar qué opinó la gente."
+          ]
+        },
+        {
+          "id": "cookies",
+          "titulo": "Cookies y estadísticas",
+          "p": [
+            "Usamos Google Analytics para entender qué páginas y juegos se usan más. Solo funciona después de que aceptas el aviso de cookies. Si lo rechazas, el sitio sigue funcionando normalmente."
+          ]
+        },
+        {
+          "id": "terceiros",
+          "titulo": "Servicios que usamos",
+          "p": [
+            "La cuenta y la base de datos están en Supabase. El sitio está alojado en GitHub Pages y los archivos pesados (imágenes y audio) los sirve Cloudflare. Estos servicios procesan datos solo para que el sitio funcione."
+          ]
+        },
+        {
+          "id": "exclusao",
+          "titulo": "Cómo borrar tus datos",
+          "p": [
+            "Para borrar la cuenta y los datos asociados, escribe a lutasdeilusao@gmail.com con el correo de la cuenta. Respondemos y borramos en hasta 30 días. Los datos guardados solo en el navegador desaparecen cuando borras los datos del sitio en el navegador."
+          ]
+        },
+        {
+          "id": "criancas",
+          "titulo": "Niños y adolescentes",
+          "p": [
+            "El sitio no pide datos además del correo de la cuenta, que es opcional. Los responsables pueden pedir que se borre una cuenta al correo de abajo."
+          ]
+        },
+        {
+          "id": "mudancas",
+          "titulo": "Cambios en esta política",
+          "p": [
+            "Si el sitio empieza a tratar los datos de otra forma, actualizamos esta página y la fecha de vigencia antes del cambio."
+          ]
+        },
+        {
+          "id": "contato",
+          "titulo": "Contacto",
+          "p": [
+            "Cualquier tema de privacidad: lutasdeilusao@gmail.com."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "metaTitulo": "Preguntas frecuentes | Luchas de Ilusión",
+      "metaDescricao": "Respuestas rápidas sobre Luchas de Ilusión: si es gratis, si necesitas cuenta, cuándo es el lanzamiento, dónde jugar y en qué idiomas.",
+      "titulo": "Preguntas frecuentes",
+      "vigencia": "Actualizado el 11/12/2026",
+      "intro": "Las dudas más comunes sobre el sitio y el universo Luchas de Ilusión.",
+      "secoes": [
+        {
+          "id": "gratis",
+          "titulo": "¿Es gratis?",
+          "p": [
+            "Sí, 100%. Los cómics, historias, juegos y música que están en línea son gratis, sin anuncios y sin tarjeta."
+          ]
+        },
+        {
+          "id": "conta",
+          "titulo": "¿Necesito cuenta?",
+          "p": [
+            "No. La cuenta es gratis y opcional; sirve para guardar tu progreso y seguir en cualquier dispositivo."
+          ]
+        },
+        {
+          "id": "lancamento",
+          "titulo": "¿Cuándo es el lanzamiento oficial?",
+          "p": [
+            "En 2027. Hasta entonces el sitio está en beta abierta: ya puedes leer y jugar, y el contenido sigue creciendo."
+          ]
+        },
+        {
+          "id": "jogar",
+          "titulo": "¿Dónde juego?",
+          "p": [
+            "En el navegador, en illusionfight.com/games, sin descargar nada. Funciona en la computadora y en el celular."
+          ]
+        },
+        {
+          "id": "idiomas",
+          "titulo": "¿En qué idiomas?",
+          "p": [
+            "Portugués, inglés y español. Cambia el idioma arriba en la página."
+          ]
+        },
+        {
+          "id": "assinatura",
+          "titulo": "¿Habrá suscripción?",
+          "p": [
+            "Una suscripción opcional todavía va a salir, para quien quiera apoyar el proyecto. Por ahora no está a la venta y no se cobra nada."
+          ]
+        },
+        {
+          "id": "quem",
+          "titulo": "¿Quién hace Luchas de Ilusión?",
+          "p": [
+            "Isaias Leal, que crea este universo desde hace 23 años. La historia completa está en la página del Autor."
+          ]
+        },
+        {
+          "id": "ajudar",
+          "titulo": "¿Cómo puedo ayudar?",
+          "p": [
+            "Leyendo, jugando, compartiendo con amigos y suscribiéndote a la newsletter gratis. ¿Encontraste un error? Cuéntanos al correo de la página de Contacto."
+          ]
+        }
+      ]
+    },
+    "contato": {
+      "metaTitulo": "Contacto | Luchas de Ilusión",
+      "metaDescricao": "Habla con Luchas de Ilusión: dudas, errores del sitio, alianzas, prensa y pedidos sobre tus datos.",
+      "titulo": "Contacto",
+      "vigencia": "",
+      "intro": "¿Quieres hablar con nosotros? Lo más rápido es por correo.",
+      "secoes": [
+        {
+          "id": "email",
+          "titulo": "Correo",
+          "p": [
+            "Escribe a lutasdeilusao@gmail.com. Sirve para dudas, errores en el sitio o en los juegos, alianzas, prensa y pedidos sobre tus datos."
+          ]
+        },
+        {
+          "id": "bug",
+          "titulo": "¿Encontraste un error?",
+          "p": [
+            "Cuéntanos qué pasó, en qué página y en qué dispositivo. Una captura ayuda mucho."
+          ]
+        },
+        {
+          "id": "redes",
+          "titulo": "Redes sociales",
+          "p": [
+            "Los enlaces de las redes oficiales están en el pie de todas las páginas."
+          ]
+        }
+      ]
+    }
   }
 }

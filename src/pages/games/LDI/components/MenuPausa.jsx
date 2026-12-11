@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { focarPrimeiro } from '../controle/lendasControle'
 import { PV_MAX, CUSTO_RECUPERAR, PRECO_POCAO, CURA_POCAO } from '../batalha/bolso'
@@ -14,7 +15,10 @@ import '../styles/opcoes.css'
 // poções e o ponto de recuperação), tempo do quadro, sair e, só no servidor de
 // desenvolvimento, a vitória automática.
 // O pé da página fica livre: nada cobre a leitura.
+// "Voltar aos games" sai direto pro catálogo do site (QA-03, relatório da
+// Fernanda, 10/12/2026: o SAIR só voltava pra tela de título do jogo).
 export default function MenuPausa({ t, bolso, itens = [], onBolso, tempo, onTempo, auto, onAuto, onDiario, onOpcoes, onBatalhas, onSair, onFechar, onVoltarEscolha }) {
+  const navigate = useNavigate()
   const { pv, grana, pocoes } = bolso || {}
   const cheio = pv >= PV_MAX
   // seletor nasce no Continuar; Esc/B fecha. Só ao ABRIR (onFechar muda a
@@ -60,6 +64,8 @@ export default function MenuPausa({ t, bolso, itens = [], onBolso, tempo, onTemp
         {onBatalhas && <button type="button" className="lk-botao lk-botao--papel" onClick={onBatalhas}>{t('games.ldi.pistas.batalhas')}</button>}
         {onOpcoes && <button type="button" className="lk-botao lk-botao--papel" onClick={onOpcoes}><img src={icoOpcoes} alt="" />{t('games.ldi.opcoes.titulo')}</button>}
         <button type="button" className="lk-botao lk-botao--papel" data-qa="sair" onClick={onSair}><img src={icoSair} alt="" />{t('games.ldi.jogo.sair')}</button>
+        <button type="button" className="lk-botao lk-botao--papel" onClick={() => navigate('/games')}>{t('games.ldi.pausa.sair_games')}</button>
+        <p className="ld-pausa__salvo">{t('games.ldi.pausa.salvo')}</p>
       </motion.div>
     </motion.div>
   )

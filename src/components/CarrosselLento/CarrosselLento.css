@@ -12,6 +12,12 @@
   user-select: none;
 }
 
+/* Cada item encaixa pelo começo: sem isso o trilho parava com o primeiro
+   card cortado pela borda (QA-11, 11/12/2026). */
+.carrossel-lento__trilho.carrossel-lento__trilho > * {
+  scroll-snap-align: start;
+}
+
 .carrossel-lento__trilho.carrossel-lento__trilho.is-arrastando {
   scroll-snap-type: none;
   cursor: grabbing;

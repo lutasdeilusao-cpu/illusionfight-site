@@ -38,14 +38,15 @@
       "autor": "AUTHOR",
       "creators": "CREATORS",
       "calendario": "CALENDAR",
-      "assinar": "SUPPORT",
+      "assinar": "100% FREE",
       "agradecimentos": "Thank You"
     },
     "cta": "FREE ACCOUNT",
     "aria": {
       "menu": "Open menu",
       "search": "Search",
-      "language": "Choose the site language"
+      "language": "Choose the site language",
+      "fechar_menu": "Close the menu"
     },
     "languages": {
       "pt": "Português",
@@ -104,9 +105,11 @@
   },
   "search": {
     "placeholder": "Search characters, chapters, lore...",
-    "fechar": "ESC",
+    "fechar": "Close",
     "vazio": "No results for \"{q}\"",
-    "premium": "PREMIUM"
+    "premium": "COMING SOON",
+    "titulo": "Search the site",
+    "fechar_aria": "Close search (Esc)"
   },
   "shop": {
     "titulo": "UNIVERSE ITEMS",
@@ -170,65 +173,134 @@
       {
         "title": "Navigation",
         "links": [
-          "Comics",
-          "Stories",
-          "Music",
-          "World"
+          {
+            "label": "Comics",
+            "to": "/webtoon/"
+          },
+          {
+            "label": "Stories",
+            "to": "/historias/"
+          },
+          {
+            "label": "Music",
+            "to": "/musicas/"
+          },
+          {
+            "label": "Universes",
+            "to": "/universos/"
+          }
         ]
       },
       {
         "title": "Universe",
         "links": [
-          "Characters",
-          "Games",
-          "Episodes",
-          "Rankings"
+          {
+            "label": "Characters",
+            "to": "/personagens/"
+          },
+          {
+            "label": "Games",
+            "to": "/games/"
+          },
+          {
+            "label": "Watch",
+            "to": "/watch/"
+          },
+          {
+            "label": "Rankings",
+            "to": "/leaderboard/"
+          },
+          {
+            "label": "Calendar",
+            "to": "/calendario/"
+          }
         ]
       },
       {
         "title": "About",
         "links": [
-          "Support the Project",
-          "About the Author",
-          "Newsletter",
-          "Contact",
-          "FAQ",
-          "Terms",
-          "Privacy",
-          "How it works"
+          {
+            "label": "100% free",
+            "to": "/assinar/"
+          },
+          {
+            "label": "About the Author",
+            "to": "/autor/"
+          },
+          {
+            "label": "Newsletter",
+            "href": "newsletter"
+          },
+          {
+            "label": "Contact",
+            "to": "/contato/"
+          },
+          {
+            "label": "FAQ",
+            "to": "/faq/"
+          },
+          {
+            "label": "Terms of use",
+            "to": "/termos/"
+          },
+          {
+            "label": "Privacy",
+            "to": "/privacidade/"
+          },
+          {
+            "label": "How the project exists",
+            "to": "/custos/"
+          }
         ]
       }
     ],
     "copyright": "© 2026 Illusion Fight · By: Isaias Leal · Art generated with AI assistance"
   },
   "assinar": {
-    "titulo": "Your class. Your choice.",
-    "subtitulo": "Each tier unlocks a new level of access to the universe. The ranking is real.",
-    "cta": "Subscribe",
-    "custosBtn": "Our Costs",
-    "nota": "* USD and EUR prices are approximate. Payment via Stripe or PIX.",
-    "plano_atual": "✓ Current plan",
-    "pagamento_pendente": "⚠️ Payment pending",
-    "cancela_em": "Cancels on {{data}}",
-    "aguarde": "Please wait...",
-    "feedback": {
-      "sucesso": "✅ {{tier}} subscription activated! Welcome to the club.",
-      "cancelado": "Purchase cancelled. No charges were made.",
-      "erro": "❌ {{mensagem}}"
+    "eyebrow": "No card, no ads",
+    "titulo": "100% free. For real.",
+    "subtitulo": "Comics, stories, games and music: everything live on Illusion Fight is free. You pay nothing to read, play or listen.",
+    "custosBtn": "How the project exists",
+    "itens_titulo": "Start here",
+    "itens": [
+      {
+        "titulo": "Comics",
+        "texto": "Read chapter 1 on your phone or computer.",
+        "cta": "Read free",
+        "to": "/webtoon/"
+      },
+      {
+        "titulo": "Games",
+        "texto": "Play in your browser, nothing to download.",
+        "cta": "Play free",
+        "to": "/games/"
+      },
+      {
+        "titulo": "Stories",
+        "texto": "The universe's book and short stories, chapter by chapter.",
+        "cta": "Read free",
+        "to": "/historias/"
+      },
+      {
+        "titulo": "Music",
+        "texto": "The universe's soundtrack on Rádio Nina, non-stop.",
+        "cta": "Listen free",
+        "to": "/musicas/"
+      }
+    ],
+    "conta": {
+      "titulo": "Free account",
+      "texto": "Create a free account if you want to save your game progress and keep reading on any device.",
+      "cta": "Create free account"
     },
-    "doacao": {
-      "title": "Prefer to support without subscribing?",
-      "text": "Every donation helps the project continue.",
-      "benefit1": "$10 or more = 1 free month of ANCESTRAL",
-      "cta": "MAKE A DONATION"
+    "em_breve": {
+      "selo": "Coming soon",
+      "titulo": "Subscription",
+      "texto": "An optional subscription, for anyone who wants to support the project, is still to come. It isn't on sale and nothing here is charged. We'll announce it in the newsletter."
     },
-    "gate": {
-      "pre_lancamento": "Subscriptions open: {{date}}"
-    },
-    "pix": {
-      "title": "Prefer to contribute via PIX?",
-      "text": "Any amount is welcome.",
-      "key": "pixkey@email.com (placeholder)"
+    "apoiar": {
+      "titulo": "Want to help now?",
+      "texto": "Read, play and show Illusion Fight to friends who like webtoons and indie games. Sharing already helps a lot."
     }
   },
   "quiz": {
@@ -250,9 +322,9 @@
     "revisao_correta": "Correct:",
     "btn_reiniciar": "PLAY AGAIN",
     "btn_home": "BACK TO HOME",
-    "bloqueio_titulo": "Exclusive ANCESTRAL mode",
-    "bloqueio_desc": "Subscribe to unlock RECRUTA and ANCESTRAL modes, rank history and unlimited university help.",
-    "bloqueio_btn": "VIEW PLANS",
+    "bloqueio_titulo": "ANCESTRAL mode coming soon",
+    "bloqueio_desc": "RECRUTA and ANCESTRAL modes, rank history and unlimited university help come with the subscription, which hasn't opened yet. The normal mode is free.",
+    "bloqueio_btn": "LEARN MORE",
     "bloqueio_voltar": "Go back",
     "modo_recruta_desc": "Basic — any fan can join",
     "modo_ranqueado_desc": "Free — 5 easy + 5 medium",
@@ -443,7 +515,7 @@
         "trunfo_tag1": "Single player",
         "trunfo_tag2": "Online",
         "proximos_eyebrow": "Coming up",
-        "proximos_titulo": "Next games in the second cycle",
+        "proximos_titulo": "More games coming in 2027",
         "ver_calendario": "See the calendar",
         "admin_eyebrow": "In progress · not official",
         "admin_texto": "Games still in development, open only to creators and admins. They are not part of the launch and may change or be removed. The official ones are above."
@@ -499,9 +571,9 @@
       "conta_tier": "Tier",
       "conta_pais": "Country",
       "billing_titulo": "SUBSCRIPTION",
-      "billing_no_subscription": "You don't have an active subscription yet.",
+      "billing_no_subscription": "Everything here is free. The subscription opens soon.",
       "billing_expired": "Your subscription has expired.",
-      "billing_ver_planos": "VIEW PLANS",
+      "billing_ver_planos": "LEARN MORE",
       "billing_plan": "Plan",
       "billing_next_charge": "Next charge",
       "billing_access_until": "Access until",
@@ -686,9 +758,12 @@
       "titulo": "MUSIC",
       "videoclipes": "Music Videos",
       "em_breve": "COMING SOON",
-      "trava_titulo": "Subscribers only",
+      "trava_titulo": "Subscription exclusive (coming soon)",
       "trava_libera": "On Radio Nina it unlocks for you on {data}.",
-      "trava_assinar": "Subscribe and listen now"
+      "trava_assinar": "About the subscription",
+      "trava_libera_lancamento": "On Radio Nina it unlocks for you at launch, in {ano}.",
+      "radio_sub_partes": "{n} tracks on the radio: {l} releases and {e} exclusives",
+      "exclusivas_eyebrow_n": "Exclusives · {n} unlocked, {b} locked"
     },
     "livro": {
       "titulo": "CHAPTERS",
@@ -725,7 +800,7 @@
       "estante_hint": "The main storyline, the Illusion Tales and other worlds by the same author.",
       "proximos_eyebrow": "Coming up",
       "proximos": "Upcoming chapters",
-      "proximos_hint": "Subscribers read first, free accounts right after, and the public last.",
+      "proximos_hint": "With a free account, you read before the public. The subscription is coming soon.",
       "meta_title": "{nome} — Stories | Illusion Fight",
       "tipo": {
         "livro": "Main storyline",
@@ -844,9 +919,9 @@
       "ranking_sdr": "SDR Ranking",
       "xakaxi": "THE XAKAXI",
       "mitologia": "MYTHOLOGY",
-      "mitologia_trava_eyebrow": "Subscribers only",
+      "mitologia_trava_eyebrow": "Coming soon, with the subscription",
       "mitologia_trava_texto": "The origin of the Illusion Fight world: Chaos, the seven gods, and the prophecy that erased the Xakaxi.",
-      "mitologia_trava_cta": "See plans",
+      "mitologia_trava_cta": "Learn more",
       "glossario": "GLOSSARY",
       "personagens_titulo": "MEET THE CHARACTERS",
       "ver_todos": "VIEW ALL",
@@ -881,8 +956,8 @@
       "em_breve": "The first chapter is coming soon."
     },
     "assinar": {
-      "og_title": "Subscribe — Illusion Fight",
-      "og_desc": "Choose your plan: Ranked, free, or Ancestral, the subscription that supports the project and unlocks everything first in the Illusion Fight universe."
+      "og_title": "100% free — Illusion Fight",
+      "og_desc": "Everything on Illusion Fight is free: comics, stories, browser games and music. No card, no ads. Subscription coming soon."
     },
     "leaderboard": {
       "quiz_sdr": "QUIZ SDR",
@@ -904,15 +979,18 @@
       "mundo": "World — Illusion Fight",
       "autor": "Author — Illusion Fight",
       "personagens": "Characters — Illusion Fight",
-      "assinar": "Subscribe — Illusion Fight",
+      "assinar": "100% free — Illusion Fight",
       "personagem_nao_encontrado": "Character not found — Illusion Fight",
       "capitulo_nao_encontrado": "Chapter not found — Illusion Fight"
     },
     "notFound": {
       "titulo": "Page not found — Illusion Fight",
       "mensagem": "This page does not exist.",
-      "redirect": "You will be redirected to the home page in",
-      "cta": "Go now"
+      "escolha": "Where do you want to go?",
+      "ir_home": "Home page",
+      "ir_quadrinhos": "Comics",
+      "ir_games": "Games",
+      "ir_historias": "Stories"
     },
     "leitor": {
       "voltar": "Back to index",
@@ -939,7 +1017,8 @@
       "radio_convite": "Want to hear \"{musica}\" while you read? I'll play it for you.",
       "radio_sim": "Play",
       "radio_nao": "Not now",
-      "radio_trava": "Unlocks on {data}"
+      "radio_trava": "Unlocks on {data}",
+      "radio_trava_lancamento": "Unlocks at launch, in {ano}"
     }
   },
   "pp": {
@@ -1234,12 +1313,12 @@
       "body": "Right now costs are low because the user base is still small. When it scales — and it will — it'll need dedicated servers, more database capacity, more processing power. Every online feature has a real cost. Real-time multiplayer, progress saving, global ranking — all of it runs on infrastructure that charges per use."
     },
     "s2": {
-      "title": "Why free accounts have limits",
-      "body": "It's not punishment. It's math. If a thousand people play for free and nobody contributes, the project shuts down or the games go offline. The limits exist so the project can survive while still giving real access to people who can't pay. As the user base grows, if the number of supporters doesn't keep up, free account limits will need to be adjusted. That'll be communicated here in advance, no surprises."
+      "title": "Why everything is free right now",
+      "body": "Until the launch in 2027, everything here is free: comics, stories, games and music. It's a choice: first the work needs to be read and played. As more people arrive, costs grow too. The subscription will help cover that, and any change will be announced here in advance, with no surprises."
     },
     "s3": {
-      "title": "What your subscription funds",
-      "item1": "Infrastructure for everyone — including people who don't pay",
+      "title": "What the subscription will fund (coming soon)",
+      "item1": "Infrastructure for everyone, including people who use it for free",
       "item2": "Production of new WEB SHARD chapters",
       "item3": "New games and updates",
       "item4": "Time — the scarcest resource here"
@@ -1247,11 +1326,11 @@
     "s4": {
       "title": "One thing worth saying",
       "body": "No money goes to ads. No data is sold. No banners. The product is the product.",
-      "thanks": "If you use it, enjoy it, and can contribute — thank you. That keeps the lights on.",
-      "free": "If you can't contribute right now — that's fine. Enjoy what's available."
+      "thanks": "If you use it and enjoy it, the best support today is to read, play and show someone. That keeps the lights on.",
+      "free": "You don't need to pay anything to enjoy it. Everything here is yours."
     },
     "footer": "This page is updated when costs change.",
-    "cta": "See plans"
+    "cta": "See what's free"
   },
   "webShard": {
     "meta_title": "WEB SHARD: Vertical Web Comic and Manga in Composite Pages",
@@ -1423,8 +1502,8 @@
     "cascata": {
       "voce": "You",
       "eyebrow": "Want to read it sooner?",
-      "texto_publico": "Subscribers read every chapter 30 days before the public. With a free account, 15 days early — at no cost.",
-      "texto_conta": "Your free account already puts you 15 days ahead. Subscribe and read every chapter 30 days before the public.",
+      "texto_publico": "With a free account, you read every chapter 15 days before the public, at no cost.",
+      "texto_conta": "Your free account already puts you 15 days ahead of the public.",
       "assinar": "★ Read it first",
       "criar_conta": "Free account"
     },
@@ -1454,10 +1533,10 @@
     "cadence": "Three months of releases, one month of rest. Subscribers get a new chapter every 15 days (and start with two); free accounts read it 15 days later, everyone 30 days later. WEB SHARD: one a month. First drop: 2027, date to be confirmed.",
     "levels_title": "Choose when to enter",
     "you": "You are here",
-    "level_subscriber": "Subscriber",
+    "level_subscriber": "Subscriber (coming soon)",
     "level_account": "Free account",
     "level_public": "Public",
-    "cost_subscriber": "Active plan",
+    "cost_subscriber": "Coming soon",
     "cost_account": " · signed in",
     "cost_public": " · no login",
     "delay": "Delay",
@@ -1678,7 +1757,7 @@
     "slide5": {
       "tag": "Support",
       "titulo": "I started this at 17. It took me 23 years to make it happen.",
-      "subtitulo": "If you want to be part of this, you can. And you'll be very well rewarded for it.",
+      "subtitulo": "If you want to be part of this, you can. Everything here is free: read, play and show someone.",
       "cta1": "Support",
       "cta2": "Support"
     },
@@ -1842,9 +1921,9 @@
     ]
   },
   "homeSupport": {
-    "title": "SUPPORT THE PROJECT",
-    "text": "Access exclusive content and help keep the work alive.",
-    "cta": "HOW TO SUPPORT"
+    "title": "100% FREE",
+    "text": "Comics, stories, games and music for free, with no ads. The subscription is coming soon.",
+    "cta": "LEARN MORE"
   },
   "newsletter": {
     "titulo": "Stay in the loop",
@@ -2200,5 +2279,244 @@
     "esperando": "⏳ Waiting for the phone…",
     "fechar": "Close",
     "desligar": "Turn off controller"
+  },
+  "institucional": {
+    "indice": "On this page",
+    "voltar": "Back to home",
+    "email_rotulo": "Email",
+    "termos": {
+      "metaTitulo": "Terms of use | Illusion Fight",
+      "metaDescricao": "Terms of use for illusionfight.com: free content, optional account, community rules and rights over the Illusion Fight works.",
+      "titulo": "Terms of use",
+      "vigencia": "Effective December 11, 2026",
+      "intro": "These terms apply to anyone using illusionfight.com (Illusion Fight / Lutas de Ilusão). By using the site, you agree to them. If you disagree, simply don't use it.",
+      "secoes": [
+        {
+          "id": "beta",
+          "titulo": "The site is in beta",
+          "p": [
+            "The site is in open beta until the official launch in 2027. Things may change, go offline for a while or show errors. If you find a problem, tell us at the email on the Contact page."
+          ]
+        },
+        {
+          "id": "gratis",
+          "titulo": "Free content",
+          "p": [
+            "Comics, stories, games and music that are live are free. We charge nothing to read, play or listen. An optional subscription may come in the future; if it does, it will have its own rules, announced in advance."
+          ]
+        },
+        {
+          "id": "conta",
+          "titulo": "Account",
+          "p": [
+            "The account is optional and free. You are responsible for the email and password you use and for what is done with your account. We may suspend accounts used for fraud, abuse or to disrupt the site or other people."
+          ]
+        },
+        {
+          "id": "conduta",
+          "titulo": "Community rules",
+          "li": [
+            "Don't try to hack, take down or exploit flaws in the site and games.",
+            "Don't use bots to inflate votes, rankings or statistics.",
+            "Respect other people in any interactive space on the site."
+          ]
+        },
+        {
+          "id": "direitos",
+          "titulo": "Rights over the works",
+          "p": [
+            "Illusion Fight, its characters, stories, comics, games, music and art belong to the author, Isaias Leal. You may share links and short excerpts crediting the source. Copying, selling or republishing the works without permission is not allowed.",
+            "Part of the art is made with the help of artificial intelligence tools, under the author's direction."
+          ]
+        },
+        {
+          "id": "classificacao",
+          "titulo": "Age guidance",
+          "p": [
+            "Some works carry an age notice for fighting, violence or strong language. Please respect each work's notice."
+          ]
+        },
+        {
+          "id": "mudancas",
+          "titulo": "Changes to these terms",
+          "p": [
+            "If these terms change, the new version is published on this page with the updated effective date."
+          ]
+        },
+        {
+          "id": "contato",
+          "titulo": "Contact",
+          "p": [
+            "Questions about these terms: lutasdeilusao@gmail.com."
+          ]
+        }
+      ]
+    },
+    "privacidade": {
+      "metaTitulo": "Privacy Policy | Illusion Fight",
+      "metaDescricao": "How illusionfight.com handles your data: optional account, no ads, no data sales, and Google Analytics only with your consent.",
+      "titulo": "Privacy Policy",
+      "vigencia": "Effective December 11, 2026",
+      "intro": "This page explains what data illusionfight.com uses and why. The LDI Tama app has its own policy at /tama/privacidade.",
+      "secoes": [
+        {
+          "id": "resumo",
+          "titulo": "Summary",
+          "li": [
+            "The site shows no ads and sells no data.",
+            "The account is optional: you can read, play and listen without one.",
+            "If you create an account, we store your email and your game progress.",
+            "Google Analytics only turns on if you accept cookies.",
+            "You can ask us to delete your account and data at any time."
+          ]
+        },
+        {
+          "id": "dados",
+          "titulo": "What data we use",
+          "p": [
+            "Without an account: progress in some games and your preferences (language, sound) are saved in your own browser.",
+            "With an account: your email, your password (stored securely by the login service) and your game progress and achievements, so you can continue on any device.",
+            "Reactions and votes you leave on pages are recorded to show what people thought."
+          ]
+        },
+        {
+          "id": "cookies",
+          "titulo": "Cookies and statistics",
+          "p": [
+            "We use Google Analytics to understand which pages and games are used most. It only runs after you accept the cookie notice. If you decline, the site keeps working normally."
+          ]
+        },
+        {
+          "id": "terceiros",
+          "titulo": "Services we use",
+          "p": [
+            "Accounts and the database are hosted on Supabase. The site is hosted on GitHub Pages and heavy files (images and audio) are served by Cloudflare. These services process data only to make the site work."
+          ]
+        },
+        {
+          "id": "exclusao",
+          "titulo": "How to delete your data",
+          "p": [
+            "To delete your account and the data tied to it, write to lutasdeilusao@gmail.com with the account email. We reply and delete within 30 days. Data saved only in your browser is removed when you clear the site's data in your browser."
+          ]
+        },
+        {
+          "id": "criancas",
+          "titulo": "Children and teens",
+          "p": [
+            "The site asks for no data beyond the account email, which is optional. Parents or guardians can request an account's deletion at the email below."
+          ]
+        },
+        {
+          "id": "mudancas",
+          "titulo": "Changes to this policy",
+          "p": [
+            "If the site starts handling data differently, we update this page and its effective date before the change."
+          ]
+        },
+        {
+          "id": "contato",
+          "titulo": "Contact",
+          "p": [
+            "Any privacy matter: lutasdeilusao@gmail.com."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "metaTitulo": "FAQ | Illusion Fight",
+      "metaDescricao": "Quick answers about Illusion Fight: is it free, do I need an account, when is the launch, where to play and in which languages.",
+      "titulo": "Frequently asked questions",
+      "vigencia": "Updated December 11, 2026",
+      "intro": "The most common questions about the site and the Illusion Fight universe.",
+      "secoes": [
+        {
+          "id": "gratis",
+          "titulo": "Is it free?",
+          "p": [
+            "Yes, 100%. Comics, stories, games and music that are live are free, with no ads and no card."
+          ]
+        },
+        {
+          "id": "conta",
+          "titulo": "Do I need an account?",
+          "p": [
+            "No. The account is free and optional; it saves your progress so you can continue on any device."
+          ]
+        },
+        {
+          "id": "lancamento",
+          "titulo": "When is the official launch?",
+          "p": [
+            "In 2027. Until then the site is in open beta: you can read and play right now, and the content keeps growing."
+          ]
+        },
+        {
+          "id": "jogar",
+          "titulo": "Where do I play?",
+          "p": [
+            "In your browser, at illusionfight.com/games, with nothing to download. It works on computers and phones."
+          ]
+        },
+        {
+          "id": "idiomas",
+          "titulo": "Which languages?",
+          "p": [
+            "Portuguese, English and Spanish. Switch the language at the top of the page."
+          ]
+        },
+        {
+          "id": "assinatura",
+          "titulo": "Will there be a subscription?",
+          "p": [
+            "An optional subscription is still to come, for anyone who wants to support the project. For now it isn't on sale and nothing is charged."
+          ]
+        },
+        {
+          "id": "quem",
+          "titulo": "Who makes Illusion Fight?",
+          "p": [
+            "Isaias Leal, who has been creating this universe for 23 years. The full story is on the Author page."
+          ]
+        },
+        {
+          "id": "ajudar",
+          "titulo": "How can I help?",
+          "p": [
+            "By reading, playing, sharing with friends and subscribing to the free newsletter. Found a bug? Tell us at the email on the Contact page."
+          ]
+        }
+      ]
+    },
+    "contato": {
+      "metaTitulo": "Contact | Illusion Fight",
+      "metaDescricao": "Talk to Illusion Fight: questions, site bugs, partnerships, press and requests about your data.",
+      "titulo": "Contact",
+      "vigencia": "",
+      "intro": "Want to talk to us? Email is the fastest way.",
+      "secoes": [
+        {
+          "id": "email",
+          "titulo": "Email",
+          "p": [
+            "Write to lutasdeilusao@gmail.com. It works for questions, bugs in the site or games, partnerships, press and requests about your data."
+          ]
+        },
+        {
+          "id": "bug",
+          "titulo": "Found a bug?",
+          "p": [
+            "Tell us what happened, on which page and on which device. A screenshot helps a lot."
+          ]
+        },
+        {
+          "id": "redes",
+          "titulo": "Social media",
+          "p": [
+            "Links to the official social accounts are in the footer of every page."
+          ]
+        }
+      ]
+    }
   }
 }

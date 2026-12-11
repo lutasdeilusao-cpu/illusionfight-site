@@ -18,6 +18,14 @@ export const LAUNCH_DATE = null
 /** Ano previsto do lançamento, mostrado enquanto LAUNCH_DATE é null */
 export const LAUNCH_ANO = 2027
 
+/**
+ * Data de liberação que ainda é só a reserva "80 anos à frente" (ano 2090+):
+ * NUNCA mostrar o dia na tela; mostrar "no lançamento, em 2027" (LAUNCH_ANO).
+ * Antes a página de músicas dizia "libera em 15/01/2107" (QA-05, 10/12/2026).
+ */
+export const ANO_RESERVA = 2090
+export const semDataMarcada = iso => Number(String(iso || '').slice(0, 4)) >= ANO_RESERVA
+
 /** E-mails de administradores que sempre têm acesso completo */
 const LISTA_ADMIN = ['isaiasgamedev@gmail.com', 'gramikgames@gmail.com']
 

@@ -56,6 +56,9 @@
   html.is-wide .mu .ws-hero { grid-template-columns: 420px 1fr; }
   html.is-wide .mu .ws-hero__arte { aspect-ratio: 4 / 3; }
   html.is-wide .perfil-page { padding-top: calc(48px + 1.5rem); }
+  /* No desktop não existe o espaçador do navbar fixo: o título "Quadrinhos"
+     ficava cortado por baixo da barra (QA-11, 11/12/2026). */
+  html.is-wide .ws-hub { padding-top: calc(48px + 1.25rem); }
   html.is-wide .assinar-plans__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 480px)); justify-content: center; gap: 1.5rem; align-items: start; }
   html.is-wide .assinar-card { max-width: none; margin: 0; }
   html.is-wide .personagens-page__grid { grid-template-columns: repeat(6, 1fr); }

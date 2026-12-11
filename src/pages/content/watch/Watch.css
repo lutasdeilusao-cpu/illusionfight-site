@@ -71,6 +71,11 @@ body:has(.watch-page) .scroll-top-btn { display: none; }
 .watch-page__controles { display: flex; gap: .35rem; }
 
 .watch-page__som[aria-pressed="true"] { border-color: #53e2f6; }
+/* Mudo = estado inicial (o navegador só deixa o autoplay começar sem som).
+   O botão de som chama atenção até ser usado (QA-09, 11/12/2026). */
+.watch-page__som[aria-pressed="false"] { border-color: #f5b83d; background: #2a1f08; color: #ffe2a3; animation: watch-som-chama 1.6s ease-in-out 3; }
+@keyframes watch-som-chama { 50% { box-shadow: 0 0 0 4px rgb(245 184 61 / .35); } }
+@media (prefers-reduced-motion: reduce) { .watch-page__som[aria-pressed="false"] { animation: none; } }
 .watch-page__rolagem { position: relative; }
 
 .watch-player {
@@ -128,9 +133,10 @@ body:has(.watch-page) .scroll-top-btn { display: none; }
   display: grid;
   place-items: center;
   transform: translate(-50%, -50%);
-  width: 3.5rem;
-  height: 3.5rem;
-  border: 1px solid rgb(255 255 255 / .65);
+  width: 4.5rem;
+  height: 4.5rem;
+  font-size: 1.6rem;
+  border: 2px solid rgb(255 255 255 / .85);
   border-radius: 50%;
   background: rgb(6 10 14 / .78);
   color: white;

@@ -13,23 +13,11 @@ import './Footer.css'
 // entra a versão por extenso, por idioma.
 const LOGO_COMPLETA = { pt: logoCompletaPt, en: logoCompletaEn, es: logoCompletaEs }
 
-const routeMap = {
-  'Histórias': '/historias/',
-  'Stories': '/historias/',
-  'Historias': '/historias/',
-  'Apoiar o Projeto': '/assinar/',
-  'Sobre o Autor': '/autor/',
-  'Support the Project': '/assinar/',
-  'About the Author': '/autor/',
-  'Apoyar el Proyecto': '/assinar/',
-  'Sobre el Autor': '/autor/',
-  'Como funcionamos': '/custos/',
-  'How it works': '/custos/',
-  'Cómo funciona': '/custos/',
-}
-
-const externalMap = {
-  'Newsletter': 'https://illusionfight.substack.com/subscribe',
+// Cada link do rodapé vem do i18n como { label, to } (rota do site) ou
+// { label, href: 'newsletter' } (externo). Antes eram só textos e metade caía
+// num href="#" morto (QA-02, 10/12/2026). Link sem destino não é desenhado.
+const EXTERNOS = {
+  newsletter: 'https://illusionfight.substack.com/subscribe',
 }
 
 export default function Footer({ hidden }) {
@@ -72,21 +60,20 @@ export default function Footer({ hidden }) {
                 <div className={`footer__list-wrap${isOpen ? ' footer__list-wrap--open' : ''}`}>
                   <ul className="footer__list">
                     {Array.isArray(links) && links.map((link, i) => {
-                      const route = routeMap[link]
-                      const external = externalMap[link]
+                      if (!link || typeof link !== 'object') return null
+                      const external = EXTERNOS[link.href]
+                      if (!link.to && !external) return null
                       return (
                         <li key={i}>
-                          {route ? (
-                            <Link to={route} onClick={() => setOpenSections(new Set())}>{link}</Link>
-                          ) : external ? (
+                          {link.to ? (
+                            <Link to={link.to} onClick={() => setOpenSections(new Set())}>{link.label}</Link>
+                          ) : (
                             <a
                               href={external}
                               target="_blank"
                               rel="noopener noreferrer"
-                              onClick={() => link === 'Newsletter' && trackEvent('newsletter_click', { destination: external })}
-                            >{link}</a>
-                          ) : (
-                            <a href="#">{link}</a>
+                              onClick={() => link.href === 'newsletter' && trackEvent('newsletter_click', { destination: external })}
+                            >{link.label}</a>
                           )}
                         </li>
                       )

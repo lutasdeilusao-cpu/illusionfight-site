@@ -1,6 +1,24 @@
 [
  {
   "data": "2026-12-10",
+  "area": "ESTADO",
+  "texto": "versões no ar 10.487.174 / Lendas 3.67.2",
+  "versao": null
+ },
+ {
+  "data": "2026-12-10",
+  "area": "Lendas",
+  "texto": "Nova Jornada não volta pra capa se a aba recarregar; toque do duelo julgado na hora do dedo; rodapé não baixa a logo em tela de leitura; favicon 512 px 159 KB -> 256 px 11 KB",
+  "versao": "10.487.174"
+ },
+ {
+  "data": "2026-12-10",
+  "area": null,
+  "texto": "Convite da sessão também no leitor do webtoon; fim do episódio com placement próprio (fim_webtoon); clique de conta no \"ler antes\" do webtoon rastreado",
+  "versao": "10.487.173"
+ },
+ {
+  "data": "2026-12-10",
   "area": null,
   "texto": "Convite de conta grátis em todo o site pra visitante, uma vez por sessão (webtoon, histórias, games, universo), rastreado por área e página",
   "versao": "10.487.172"
@@ -880,23 +898,5 @@
   "area": null,
   "texto": "Transforma os comerciantes do Jack em cenas de balcão",
   "versao": "10.487.53"
- },
- {
-  "data": "2026-12-04",
-  "area": null,
-  "texto": "Mantém o palco e os indicadores dentro da tela do celular",
-  "versao": null
- },
- {
-  "data": "2026-12-04",
-  "area": null,
-  "texto": "Cria percursos e inimigos animados para as expedições do Jack",
-  "versao": "10.487.52"
- },
- {
-  "data": "2026-12-04",
-  "area": null,
-  "texto": "Faz Jack percorrer e lutar sozinho nas expedições",
-  "versao": "10.487.51"
  }
 ]

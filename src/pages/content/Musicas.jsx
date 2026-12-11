@@ -8,6 +8,7 @@ import { platformIconMap } from '../../components/PlatformIcons'
 import { capaDaMusica, capaDaFaixa } from '../../lib/capaMusica'
 import arteRadio from '../../assets/images/characters/nina-radio.webp'
 import ninaImg from '../../assets/images/characters/nina-balloon.png'
+import { LAUNCH_ANO, semDataMarcada } from '../../config/launch'
 import './Musicas.css'
 
 /* /musicas — a área de música do portal, com a Rádio Nina dentro (redesign
@@ -31,13 +32,17 @@ function Equalizador({ ativo }) {
 /** Folha "onde ouvir" de uma música: capa, tocar na rádio e as plataformas. */
 // Data no formato curto do idioma (dd/mm/aaaa).
 const dataCurta = (iso, locale) => new Intl.DateTimeFormat(locale === 'en' ? 'en-US' : locale === 'es' ? 'es-ES' : 'pt-BR', { timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`))
+// Quando libera: o dia, ou "no lançamento, em 2027" enquanto a data é só reserva (QA-05).
+const textoLibera = (iso, locale, t) => (semDataMarcada(iso)
+  ? t('pages.musicas.trava_libera_lancamento', { ano: LAUNCH_ANO })
+  : t('pages.musicas.trava_libera', { data: dataCurta(iso, locale) }))
 
 /** Cadeado de música da T1 ainda exclusiva de assinante. */
 function Cadeado({ trava, t, locale }) {
   return (
     <div className="mu-cadeado">
       <strong>🔒 {t('pages.musicas.trava_titulo')}</strong>
-      <span>{t('pages.musicas.trava_libera', { data: dataCurta(trava.liberaEm, locale) })}</span>
+      <span>{textoLibera(trava.liberaEm, locale, t)}</span>
       <Link to="/assinar" className="if-btn if-btn--amber">{t('pages.musicas.trava_assinar')}</Link>
     </div>
   )
@@ -98,6 +103,8 @@ export default function Musicas() {
   const arquivos = useMemo(() => new Set(musicas.map(m => m.arquivo).filter(Boolean)), [])
   const soNaRadio = useMemo(() => pool.filter(f => !arquivos.has(f.key)), [pool, arquivos])
   const soNaRadioTravadas = useMemo(() => travadas.filter(f => !arquivos.has(f.key)), [travadas, arquivos])
+  // QA-06: o total da rádio é a soma das partes que a página mostra.
+  const lancadasNaRadio = pool.length - soNaRadio.length
   const destaque = musicas[0]
 
   const noAr = estado !== 'oculto' && Boolean(faixaAtual)
@@ -157,7 +164,9 @@ export default function Musicas() {
               ) : (
                 <>
                   <p className="mu-radio__texto">{t('pages.musicas.radio_chamada')}</p>
-                  <p className="mu-radio__meta">{t('pages.musicas.radio_sub', { n: pool.length || '…' })}</p>
+                  <p className="mu-radio__meta">{pool.length
+                    ? t('pages.musicas.radio_sub_partes', { n: pool.length, l: lancadasNaRadio, e: soNaRadio.length })
+                    : t('pages.musicas.radio_sub', { n: '…' })}</p>
                   <div className="mu-radio__acoes">
                     <button type="button" className="if-btn if-btn--primary" onClick={() => ligar('musicas')}>▶ {t('pages.musicas.ligar_radio')}</button>
                     <a href="#discografia" className="if-btn if-btn--ghost">{t('pages.musicas.ver_lancamentos')}</a>
@@ -229,7 +238,7 @@ export default function Musicas() {
           {(soNaRadio.length > 0 || soNaRadioTravadas.length > 0) && (
             <section className="mu__secao">
               <div className="mu__secao-cabeca">
-                <span className="if-eyebrow">{t('pages.musicas.exclusivas_eyebrow')}</span>
+                <span className="if-eyebrow">{t('pages.musicas.exclusivas_eyebrow_n', { n: soNaRadio.length, b: soNaRadioTravadas.length })}</span>
                 <h2 className="mu__h2">{t('pages.musicas.so_na_radio')}</h2>
                 <p className="mu__hint">{t('pages.musicas.so_na_radio_dica')}</p>
               </div>
@@ -253,7 +262,7 @@ export default function Musicas() {
                       <img className="mu-faixa__capa" src={capaDaFaixa(f.key)} alt="" width="48" height="72" loading="lazy" decoding="async" />
                       <span className="mu-faixa__texto">
                         <strong>{f.titulo}</strong>
-                        <small>{t('pages.musicas.trava_libera', { data: dataCurta(travaDe(f.key)?.liberaEm || '2099-01-01', locale) })}</small>
+                        <small>{textoLibera(travaDe(f.key)?.liberaEm || '2099-01-01', locale, t)}</small>
                       </span>
                     </Link>
                   </li>

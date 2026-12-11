@@ -1,8 +1,8 @@
 # ILLUSIONFIGHT.COM — MAPA DO SITE E DO PROJETO
 
 > Referência do estado atual do projeto para navegação humana e contexto de IA.
-> `SITE_VERSION` **10.487.174**.
-> Última atualização: 23/10/2026.
+> `SITE_VERSION` **10.487.175**.
+> Última atualização: 11/12/2026.
 > Este documento descreve só o que existe hoje. Histórico de mudanças não pertence aqui.
 > Regras de trabalho, arquivos proibidos e decisões arquiteturais: `AGENTS.md`.
 
@@ -43,7 +43,8 @@ Inline em `index.html`, **antes** do React — um componente montaria tarde dema
 
 - **Detecção é por cache real, não por dia de calendário.** `prerender-routes.js` extrai o hash de conteúdo do chunk de entrada (ex.: `index-qeKNvZ-p.js` — o mesmo em toda rota) e grava em `<meta name="ldi-build">`. O script compara esse hash com `localStorage['ldi-intro-build']` (o hash do último build que terminou de montar nesse navegador — gravado só no evento `ldi:ready`, nunca no teto de segurança).
   - **Hash bate** (`provavelCache = true`, bundle quase certo já em cache — deploy não mudou): modo silencioso — mesma classe `--static` (logo/wordmark visíveis na hora, sem animação), **sem som**, **sem espera mínima** (`MIN = 0`). Cobre só o necessário e some assim que o React monta.
-  - **Hash não bate ou nunca visitou** (deploy novo ou 1ª visita — cache miss de verdade): show completo — logo com scale-in + glow pulsante, wordmark em `RacingGames` com varredura de luz, barra de progresso ciano→roxo, som. Duração **mínimo 2 s, teto absoluto 4 s**. Com `prefers-reduced-motion` vira `--static` (sem keyframes, mínimo 600 ms).
+  - **Hash não bate ou nunca visitou** (deploy novo ou 1ª visita — cache miss de verdade): show completo — logo com scale-in + glow pulsante, wordmark em `RacingGames` com varredura de luz, barra de progresso ciano→roxo, som. Duração **mínimo 2 s, teto absoluto 4 s**. Com `prefers-reduced-motion` vira `--static` (sem keyframes, sem som, sem espera mínima).
+  - O show completo toca **uma vez por sessão** (`sessionStorage['ldi-intro-sessao']`); depois disso a vinheta só cobre o carregamento, sem espera. Clique, toque ou tecla pulam a espera mínima (o texto cru continua coberto até o app montar). Com `prefers-reduced-motion`, nunca há show nem espera.
   - Em ambos os casos, teto de **4 s** como rede de segurança caso `ldi:ready` nunca dispare.
 - `App.jsx` dispara `window.dispatchEvent(new Event('ldi:ready'))` ao montar; a vinheta encerra assim que recebe o evento, respeitando o mínimo (0 ou 2000/600ms conforme o caso).
 - Visual: `#ldi-intro` fixo (z-index 2147483000, acima de tudo), símbolo IF (`/favicon-ldi.png`, já em cache pelo ícone da aba — zero download extra). Texto: `LUTAS DE ILUSÃO` (pt/es) ou `ILLUSION FIGHT` (en) via `ldi-locale`.
@@ -100,7 +101,8 @@ Componentes montados globalmente por `App.jsx`: `AnalyticsPageView`, `AfinidadeT
 | `/historias/autor` · `/historias/autor/:cap` | Histórias do Autor: a vida real do Isaias em capítulos, 1ª pessoa. Dado em `historias/autor.json` + `historias/autor/{pt,en,es}/NN.md` (só aparece capítulo com texto); começa exclusivo de creator | `src/pages/content/historias/HistoriaTitulo.jsx` · `src/pages/content/AutorCapitulo.jsx` |
 | `/loja` | Loja | `src/pages/site/Loja/Loja.jsx` |
 | `/quiz` | Quiz | `src/pages/site/Quiz.jsx` |
-| `/custos` | Custos da plataforma | `src/pages/site/Custos.jsx` |
+| `/custos` | Como o projeto existe (custos e por que tudo é grátis agora) | `src/pages/site/Custos.jsx` |
+| `/termos`, `/privacidade`, `/faq`, `/contato` | Páginas institucionais (PT/EN/ES), um componente só com o texto em `institucional.<pagina>` do i18n | `src/pages/site/Institucional/Institucional.jsx` |
 | `/tama/privacidade` | Política de Privacidade do LDI Tama (pública, PT/EN/ES, âncora `#data-deletion` pra exclusão de dados) | `src/pages/site/TamaPrivacidade/TamaPrivacidade.jsx` |
 | `/web-shard` | Explicação do termo próprio "WEB SHARD" (SEO) — linkado a partir de `/webtoon` | `src/pages/site/WebShard.jsx` |
 | `/calendario` | Hub público de lançamentos; capítulos e WEB SHARD gerados das datas `liberacao` dos índices (`data/season-one-schedule.js`), games por fase | `src/pages/site/Calendario/Calendario.jsx` |
@@ -109,7 +111,7 @@ Componentes montados globalmente por `App.jsx`: `AnalyticsPageView`, `AfinidadeT
 
 | Rota | Página | Arquivo principal |
 |---|---|---|
-| `/assinar` | Planos e assinatura | `src/pages/platform/Assinar.jsx` |
+| `/assinar` | "100% grátis": o que é grátis, conta grátis e a assinatura como "em breve" (sem planos, preços nem PIX; `planos.json` e `lib/stripe.js` ficam pro futuro) | `src/pages/platform/Assinar.jsx` |
 | `/leaderboard` | Rankings | `src/pages/platform/Leaderboard.jsx` |
 | `/login` | Login | `src/pages/platform/Login.jsx` |
 | `/cadastro` | Cadastro | `src/pages/platform/Cadastro.jsx` |
@@ -138,7 +140,7 @@ Componentes montados globalmente por `App.jsx`: `AnalyticsPageView`, `AfinidadeT
 | `/games/ldi/luta/pistas` | Teste de duelos rítmicos de 2, 3 e 4 pistas | `src/pages/games/LDI/batalha/PistasLab.jsx` | Link direto, fora do sitemap |
 | `/games/ldi/luta` | Laboratório da luta rítmica | `src/pages/games/LDI/batalha/BatalhaLab.jsx` | Só admin (a própria página confere; no dev abre para todos) |
 | `/games/ldi/jogos` | Laboratório dos jogos do Lendas (todos os jogos das Veias, direto) | `src/pages/games/LDI/jogos/JogosLab.jsx` | Só admin (no dev abre para todos) |
-| `/games/jackcandy` | Jack Dream Beer 0.14.10 (campanha Marelia 1951, oficial) | `src/pages/games/JackDreamBeer/JackPreview.jsx` | só admin (fora do catálogo); `/games/jackdreambeer/preview` redireciona |
+| `/games/jackcandy` | Jack Dream Beer 0.14.12 (campanha Marelia 1951, oficial) | `src/pages/games/JackDreamBeer/JackPreview.jsx` | só admin (fora do catálogo); `/games/jackdreambeer/preview` redireciona |
 | `/games/minigames` | Coleção MiniGames | `src/pages/games/MiniGames/MiniGames.jsx` | só admin (fora do catálogo) |
 | `/games/ldi-gangues` | LDI Gangues | `src/pages/games/Gangues/GanguesRoute.jsx` | |
 | `/games/ldi-tatics` | Arena LDI Tatics | `src/pages/games/ArenaTatics/ArenaTaticsRoute.jsx` | só admin (fora do catálogo) |
@@ -168,7 +170,7 @@ Os Kernel Games usam layout portrait compartilhado em `src/pages/games/KernelGam
 | `/prototype/srgrm` | Protótipo SRGRM 3v3 | `src/pages/lab/Prototype/SRGRM/SRGRM.jsx` |
 | `/preview-privado/webtoon-00-comparar` | Comparação privada de páginas do WEB SHARD (imagens repostas por `scripts/restaurar-preview-privado.cjs` na preparação do deploy) | `src/pages/preview/WebtoonCompare.jsx` |
 | `/games/ldi-arena` | LDI Arena (só admin; `/prototype/arenatestbed` redireciona) | `src/pages/lab/Prototype/ArenaTestbed/ArenaTestbed.jsx` |
-| `*` | Página 404 interna | `src/pages/site/NotFound/NotFound.jsx` |
+| `*` | Página 404 interna (fica até a pessoa escolher: home, quadrinhos, games, histórias) | `src/pages/site/NotFound/NotFound.jsx` |
 
 ### 3.6 Arquitetura de Histórias e Universos
 
@@ -428,10 +430,10 @@ Fonte única: `src/config/version.js`. Versão atual de cada módulo.
 
 | Constante | Módulo | Versão |
 |---|---|---:|
-| `SITE_VERSION` | Site global | **10.487.174** |
+| `SITE_VERSION` | Site global | **10.487.175** |
 | `PP_VERSION` | Pesadelo Particular | 2.3.2 |
-| `LDI_VERSION` | Lendas do LDI | **3.67.2** |
-| `JACK_PREVIEW_VERSION` | Jack Dream Beer (campanha Marelia 1951) | 0.14.10 |
+| `LDI_VERSION` | Lendas do LDI | **3.67.3** |
+| `JACK_PREVIEW_VERSION` | Jack Dream Beer (campanha Marelia 1951) | 0.14.12 |
 | `JACK_VERSION` | Jack Dream Beer | 5.4.1 |
 | `GANGUES_VERSION` | LDI Gangues | **3.131.0** |
 | `TAMA_VERSION` | Tamagoshi LDI | **4.6.1** |
