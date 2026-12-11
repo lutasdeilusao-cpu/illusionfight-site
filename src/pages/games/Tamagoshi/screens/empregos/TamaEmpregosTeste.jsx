@@ -1,6 +1,8 @@
 import { useState } from 'react'
+import { createPortal } from 'react-dom'
 import { useTama2Store } from '../../store/useTama2Store'
 import { EMPREGOS } from '../../engine/tamaEmpregos'
+import { diaEconomia } from '../../engine/tamaEconomiaTrabalho'
 import OverlayEmprego from './OverlayEmprego'
 import '../../Tama2.css'
 import '../../Tama2Empregos.css'
@@ -26,10 +28,10 @@ export default function TamaEmpregosTeste() {
     useTama2Store.setState((s) => ({
       trabalho: {
         ...(s.trabalho || {}),
-        dia: new Date().toISOString().slice(0, 10),
-        oferta: [id, ...EMPREGOS.map((e) => e.id).filter((x) => x !== id)].slice(0, 3),
-        escolhido: null,
-        turnosHoje: 0,
+        dia: diaEconomia(),
+        emprego: '',
+        empregosUsados: 0,
+        primeiraSessaoPaga: false,
       },
     }))
     setRodada((r) => r + 1)
@@ -39,7 +41,7 @@ export default function TamaEmpregosTeste() {
   const resetarTutoriais = () => {
     useTama2Store.setState((s) => {
       const next = { ...(s.tutorialsSeen || {}) }
-      EMPREGOS.forEach((e) => { delete next[`emprego_${e.id}`] })
+      EMPREGOS.forEach((id) => { delete next[`emprego_${id}`] })
       return { tutorialsSeen: next }
     })
   }
@@ -58,14 +60,14 @@ export default function TamaEmpregosTeste() {
         </p>
 
         <div className="tama-emp-teste-grid">
-          {EMPREGOS.map((emp, idx) => {
-            const info = NOMES[emp.id] || { titulo: emp.id, desc: '' }
+          {EMPREGOS.map((id, idx) => {
+            const info = NOMES[id] || { titulo: id, desc: '' }
             return (
               <button
-                key={emp.id}
+                key={id}
                 type="button"
                 className="tama-emp-teste-card"
-                onClick={() => abrirEmprego(emp.id)}
+                onClick={() => abrirEmprego(id)}
               >
                 <div>
                   <div className="tama-emp-teste-nome">{idx + 1}. {info.titulo}</div>
@@ -84,12 +86,13 @@ export default function TamaEmpregosTeste() {
         </div>
       </div>
 
-      {ativo && (
+      {ativo && createPortal(
         <OverlayEmprego
           key={`${ativo}-${rodada}`}
           inicial={ativo}
           onFechar={() => setAtivo(null)}
-        />
+        />,
+        document.body
       )}
     </div>
   )
