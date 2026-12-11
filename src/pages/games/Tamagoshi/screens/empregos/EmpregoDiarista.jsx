@@ -76,7 +76,7 @@ export default function EmpregoDiarista({ api, pausado }) {
     for (let i = 0; i < qtd; i++) {
       let p = [0, 0]
       for (let tent = 0; tent < 40; tent++) {
-        p = [rand(58, 302), rand(168, 452)]
+        p = [rand(58, 302), rand(230, 456)]
         const folga = tent > 24 ? 66 : 92
         if (dist(p, s.pos) < 90) continue
         if (!usadas.some((u) => dist(p, u) < folga)) break

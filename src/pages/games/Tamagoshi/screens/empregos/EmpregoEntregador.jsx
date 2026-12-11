@@ -16,7 +16,7 @@ export const textos = {
 
 const W = 360
 const H = 560
-const FAIXAS = [222, 296, 369]
+const FAIXAS = [196, 277, 358]
 const RIDER_X = 76
 const TOTAL = 3
 const TEMPO_MAX = 85
@@ -313,7 +313,7 @@ export default function EmpregoEntregador({ api, pausado }) {
           <Peca key={e.id} emprego="entregador" nome={ARTE[e.tipo]} style={{ width: e.w, height: e.h, left: 0, top: 0, transform: `translate(${e.x - e.w / 2}px, ${e.yy - e.h / 2}px) ${e.assustado ? 'rotate(30deg)' : ''}`, opacity: e.assustado ? 0.8 : 1 }} />
         ))}
         {s.fase !== 'notificacao' && (
-          <Peca emprego="entregador" nome="entregador-moto" style={{ width: 128, height: 128, left: 0, top: 0, opacity: piscando ? 0.45 : 1, transform: `translate(${RIDER_X - 64}px, ${s.y - 70 + Math.sin(performance.now() / 36) * 1.6}px) rotate(${clamp((FAIXAS[s.faixa] - s.y) * 0.12, -12, 12)}deg)` }} />
+          <Peca emprego="entregador" nome="entregador-moto" style={{ width: 112, height: 112, left: 0, top: 0, opacity: piscando ? 0.45 : 1, transform: `translate(${RIDER_X - 56}px, ${s.y - 62 + Math.sin(performance.now() / 36) * 1.6}px) rotate(${clamp((FAIXAS[s.faixa] - s.y) * 0.12, -12, 12)}deg)` }} />
         )}
         {s.pacote && (
           <Peca emprego="entregador" nome="pacote" style={{ width: 44, height: 44, left: 0, top: 0, transform: `translate(${s.pacote.de[0] + (s.pacote.para[0] - s.pacote.de[0]) * s.pacote.t - 22}px, ${s.pacote.de[1] + (s.pacote.para[1] - s.pacote.de[1]) * s.pacote.t - Math.sin(s.pacote.t * Math.PI) * 70 - 22}px) rotate(${s.pacote.t * 360}deg)` }} />

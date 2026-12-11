@@ -1,4 +1,10 @@
 /* Repositor (Lote 3c). Prefixo emp-rep-. Arte da Unity; nada de painel chapado. */
+.emp-rep-palco,
+.emp-rep-palco * {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
 .emp-rep-fundo { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
 .emp-rep-escuro { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 5, 20, 0.35), rgba(10, 5, 20, 0.15) 40%, rgba(10, 5, 20, 0.5)); pointer-events: none; }
 .emp-rep-fase { position: absolute; left: 0; right: 0; top: 8px; display: flex; justify-content: center; z-index: 5; pointer-events: none; }

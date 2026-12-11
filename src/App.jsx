@@ -306,7 +306,7 @@ export default function App() {
         <Route path="/prototype/arenatestbed" element={<Navigate to="/games/ldi-arena" replace />} />
         <Route path="/custos" element={<Custos />} />
         <Route path="/tama/privacidade" element={<TamaPrivacidade />} />
-        <Route path="/tama/empregos" element={<SoAdmin><TamaEmpregosTeste /></SoAdmin>} />
+        <Route path="/tama/empregos" element={import.meta.env.DEV ? <TamaEmpregosTeste /> : <SoAdmin><TamaEmpregosTeste /></SoAdmin>} />
         <Route path="/termos" element={<Institucional key="termos" pagina="termos" />} />
         <Route path="/privacidade" element={<Institucional key="privacidade" pagina="privacidade" />} />
         <Route path="/faq" element={<Institucional key="faq" pagina="faq" />} />

@@ -27,6 +27,7 @@ const Y_MEIO = 352
 const Y_FIM = 560
 const MASCOTE_Y = 436
 const NTIPOS = 5
+const HITBOX_SPRITE = 0.78
 
 export default function EmpregoPanfleteiro({ api, pausado }) {
   const { t, tw } = useEmpregosI18n(textos)
@@ -38,6 +39,7 @@ export default function EmpregoPanfleteiro({ api, pausado }) {
   }
   const s = S.current
   const eixo = useRef({ x: 0, y: 0 })
+  const gesto = useRef({ inicioX: null, mudouFaixa: false })
 
   useEffect(() => {
     if (s.iniciou) return
@@ -48,6 +50,7 @@ export default function EmpregoPanfleteiro({ api, pausado }) {
   function comecar(fonte) {
     if (pausado || s.fim || s.segurando || s.tontura > 0 || s.selfieCd > 0) return
     s.segurando = true; s.fonte = fonte; s.poseT = 0
+    sfx.confirmar()
   }
 
   function soltar(fonte) {
@@ -56,7 +59,8 @@ export default function EmpregoPanfleteiro({ api, pausado }) {
     if (s.tontura > 0) return
     const alvo = s.peds.find((p) => !p.resolvido && p.faixa === s.faixa && p.maoT >= 0 && p.maoT <= JANELA_MAO)
     if (!alvo) {
-      if (s.poseT > 0.3) { api.toast(t('tama.empregos.panfleteiro.poseVento')); sfx.swipe() }
+      if (s.poseT > 0.3) { api.toast(t('tama.empregos.panfleteiro.poseVento')); sfx.erro() }
+      else sfx.swipe()
       s.poseT = 0; return
     }
     const estilo = s.poseT >= 0.4
@@ -80,7 +84,7 @@ export default function EmpregoPanfleteiro({ api, pausado }) {
   function abanar() {
     if (pausado || s.fim) return
     s.calor = Math.max(0, s.calor - 0.12); s.poseT = 0
-    sfx.swipe(); api.toast(t('tama.empregos.panfleteiro.abanou')); fx.numero(`-${t('tama.empregos.panfleteiro.calor')}`, s.mx, MASCOTE_Y - 80, '#7dd3fc')
+    sfx.banho(); api.toast(t('tama.empregos.panfleteiro.abanou')); fx.numero(`-${t('tama.empregos.panfleteiro.calor')}`, s.mx, MASCOTE_Y - 80, '#7dd3fc')
   }
 
   // Espaço/Enter seguram a pose (keydown/keyup), antes do useEntrada (que só trata o keydown de ação). Controle: botão A.
@@ -89,8 +93,17 @@ export default function EmpregoPanfleteiro({ api, pausado }) {
     const down = (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); e.stopImmediatePropagation(); comecar('teclado') } else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); e.stopImmediatePropagation() } }
     const up = (e) => { if (e.key === ' ' || e.key === 'Enter') soltar('teclado') }
     const solta = () => soltar('toque')
+    const move = (e) => {
+      if (!s.segurando || s.fonte !== 'toque' || gesto.current.inicioX == null) return
+      const dx = e.clientX - gesto.current.inicioX
+      if (!gesto.current.mudouFaixa && Math.abs(dx) >= 18) {
+        gesto.current.mudouFaixa = true
+        irFaixa(dx > 0 ? 1 : 0)
+      }
+    }
     window.addEventListener('keydown', down, true)
     window.addEventListener('keyup', up, true)
+    window.addEventListener('pointermove', move, true)
     window.addEventListener('pointerup', solta, true)
     window.addEventListener('pointercancel', solta, true)
     let raf = 0
@@ -105,6 +118,7 @@ export default function EmpregoPanfleteiro({ api, pausado }) {
     raf = requestAnimationFrame(poll)
     return () => {
       window.removeEventListener('keydown', down, true); window.removeEventListener('keyup', up, true)
+      window.removeEventListener('pointermove', move, true)
       window.removeEventListener('pointerup', solta, true); window.removeEventListener('pointercancel', solta, true); cancelAnimationFrame(raf)
       if (s.segurando) { s.segurando = false; s.poseT = 0 }
     }
@@ -112,7 +126,17 @@ export default function EmpregoPanfleteiro({ api, pausado }) {
 
   useEntrada({ nav: (dx, dy) => { if (dx) irFaixa(dx > 0 ? 1 : 0); else if (dy > 0) abanar() }, eixo }, !pausado)
 
-  const aoToque = (x) => { irFaixa(x < W / 2 ? 0 : 1); comecar('toque') }
+  const aoToque = (x, y, e) => {
+    const faixaHit = LANE_X.findIndex((cx) => (
+      Math.abs(x - cx) <= (124 * HITBOX_SPRITE) / 2
+      && y >= 44 + (500 * (1 - HITBOX_SPRITE)) / 2
+      && y <= 44 + 500 - (500 * (1 - HITBOX_SPRITE)) / 2
+    ))
+    if (faixaHit < 0) return
+    gesto.current = { inicioX: e?.clientX ?? null, mudouFaixa: false }
+    irFaixa(faixaHit)
+    comecar('toque')
+  }
 
   function pedY(tt) {
     return tt <= 0.8 ? Y_TOPO + (Y_MEIO - Y_TOPO) * (tt / 0.8) : Y_MEIO + (Y_FIM - Y_MEIO) * ((tt - 0.8) / 0.5)
@@ -146,7 +170,7 @@ export default function EmpregoPanfleteiro({ api, pausado }) {
         p.resolvido = true; s.selfies += 1; s.pontos = Math.max(0, s.pontos - 3)
         const x = LANE_X[p.faixa]
         const y = pedY(p.t)
-        fx.estouro(x, y - 30); fx.numero(t('tama.empregos.panfleteiro.selfie'), x, y - 70, '#7dd3fc'); sfx.clique?.()
+        fx.estouro(x, y - 30); fx.numero(t('tama.empregos.panfleteiro.selfie'), x, y - 70, '#7dd3fc'); sfx.minigameDerrota()
         api.toast(t('tama.empregos.panfleteiro.selfieMsg'))
         s.segurando = false; s.poseT = 0; s.selfieCd = 0.6
       }
@@ -165,7 +189,7 @@ export default function EmpregoPanfleteiro({ api, pausado }) {
       if (p.maoT < 0 && p.t >= 0.5 && !p.resolvido) p.maoT = 0
       if (p.maoT >= 0) {
         p.maoT += dt
-        if (p.maoT > JANELA_MAO && !p.resolvido) { p.resolvido = true; s.perdidos += 1; api.toast(t('tama.empregos.panfleteiro.ignorou')) }
+        if (p.maoT > JANELA_MAO && !p.resolvido) { p.resolvido = true; s.perdidos += 1; sfx.erro(); api.toast(t('tama.empregos.panfleteiro.ignorou')) }
       }
       if (p.t > 1.3) s.peds.splice(i, 1)
     }
@@ -196,7 +220,7 @@ export default function EmpregoPanfleteiro({ api, pausado }) {
         <Placa>{t('tama.empregos.panfleteiro.hudResumo', { entregues: s.entregues, selfies: s.selfies })}</Placa>
         <Barra valor={s.calor} cor={s.calor > 0.8 ? '#ef4444' : '#f59e0b'} rotulo={t('tama.empregos.panfleteiro.calor')} />
       </div>
-      <Palco largura={W} altura={H} onToque={aoToque} tremendo={fx.tremendo}>
+      <Palco largura={W} altura={H} onToque={aoToque} tremendo={fx.tremendo} className="emp-pan-palco">
         <Peca emprego="panfleteiro" nome="cenario" className="emp-pan-fundo" />
         <div className="emp-pan-escuro" />
         {LANE_X.map((x, i) => (

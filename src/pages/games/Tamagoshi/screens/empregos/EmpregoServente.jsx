@@ -8,13 +8,13 @@ import { FEITOS_EMPREGO } from '../../engine/tamaEmpregos'
 import '../../Tama2Empregos3b.css'
 
 export const textos = {
-  pt: { tutorial: 'Leve o material do depósito ao pedreiro, na ordem do pedido dele. Toque numa pilha para pegar (até 3) e toque no pedreiro para entregar. Com carga, a pilha balança: toque nas setas dos lados para equilibrar, ou ela cai! O botão grande de baixo age no que está perto ou leva ao próximo passo (teclado: setas andam e equilibram, Espaço age).', pegar: 'Pegar', entregar: 'Entregar', irPegar: 'Ir pegar', irEntregar: 'Ir entregar', esq: 'Equilibrar à esquerda', dir: 'Equilibrar à direita' },
-  en: { tutorial: 'Carry materials from the depot to the mason, in the order he asks. Tap a pile to grab it (up to 3) and tap the mason to deliver. While carrying, the stack wobbles: tap the side arrows to balance it, or it falls! The big button below acts on what is close or heads to the next step (keyboard: arrows walk and balance, Space acts).', pegar: 'Grab', entregar: 'Deliver', irPegar: 'Go grab', irEntregar: 'Go deliver', esq: 'Balance left', dir: 'Balance right' },
-  es: { tutorial: 'Lleva material del depósito al albañil, en el orden que pide. Toca una pila para tomarla (hasta 3) y toca al albañil para entregar. Con carga, la pila se tambalea: toca las flechas de los lados para equilibrarla, ¡o se cae! El botón grande de abajo actúa sobre lo que está cerca o va al siguiente paso (teclado: flechas andan y equilibran, Espacio actúa).', pegar: 'Tomar', entregar: 'Entregar', irPegar: 'Ir a tomar', irEntregar: 'Ir a entregar', esq: 'Equilibrar a la izquierda', dir: 'Equilibrar a la derecha' },
-  ja: { tutorial: '倉庫から親方へ、頼まれた順番に材料を運ぼう。山をタップして取り(最大3つ)、親方をタップして渡す。運んでいる間は荷が揺れるので、左右の矢印をタップしてバランスをとろう。倒れちゃうよ! 下の大きなボタンは近くのものに合わせて動くか、次の行き先へ向かう(キーボードは矢印で移動・バランス、スペースで実行)。', pegar: '取る', entregar: '渡す', irPegar: '取りにいく', irEntregar: '渡しにいく', esq: '左にバランス', dir: '右にバランス' },
-  ko: { tutorial: '창고에서 미장공에게 주문한 순서대로 자재를 날라주세요. 더미를 탭해 집고(최대 3개) 미장공을 탭해 전달하세요. 짐을 들면 더미가 흔들려요. 양옆 화살표를 탭해 균형을 잡지 않으면 쓰러져요! 아래 큰 버튼은 가까운 대상에 동작하거나 다음 단계로 이동합니다(키보드는 방향키 이동·균형, 스페이스 실행).', pegar: '집기', entregar: '전달', irPegar: '가져오기', irEntregar: '전달하러', esq: '왼쪽 균형', dir: '오른쪽 균형' },
-  'zh-Hans': { tutorial: '按泥瓦匠要求的顺序，把材料从仓库搬给他。点击材料堆来拿（最多3个），点击泥瓦匠来交付。搬运时材料堆会摇晃：点击两侧的箭头来保持平衡，不然会倒！下方大按钮会对附近目标执行动作，或前往下一步（键盘：方向键走动并平衡，空格执行）。', pegar: '拿取', entregar: '交付', irPegar: '去拿', irEntregar: '去交付', esq: '向左平衡', dir: '向右平衡' },
-  'zh-Hant': { tutorial: '依泥水匠要求的順序，把材料從倉庫搬給他。點擊材料堆來拿（最多3個），點擊泥水匠來交付。搬運時材料堆會搖晃：點擊兩側的箭頭來保持平衡，不然會倒！下方大按鈕會對附近目標執行動作，或前往下一步（鍵盤：方向鍵走動並平衡，空白鍵執行）。', pegar: '拿取', entregar: '交付', irPegar: '去拿', irEntregar: '去交付', esq: '向左平衡', dir: '向右平衡' },
+  pt: { tutorial: 'Leve o material do depósito ao pedreiro, na ordem do pedido dele. Toque numa pilha para pegar (até 3) e toque no pedreiro para entregar. Com carga, a pilha balança: toque nas setas dos lados ou deslize na horizontal sobre a obra para equilibrar, ou ela cai! O botão grande de baixo age no que está perto ou leva ao próximo passo (teclado: setas andam e equilibram, Espaço age).', pegar: 'Pegar', entregar: 'Entregar', irPegar: 'Ir pegar', irEntregar: 'Ir entregar', esq: 'Equilibrar à esquerda', dir: 'Equilibrar à direita' },
+  en: { tutorial: 'Carry materials from the depot to the mason, in the order he asks. Tap a pile to grab it (up to 3) and tap the mason to deliver. While carrying, the stack wobbles: tap the side arrows or swipe sideways across the worksite to balance it, or it falls! The big button below acts on what is close or heads to the next step (keyboard: arrows walk and balance, Space acts).', pegar: 'Grab', entregar: 'Deliver', irPegar: 'Go grab', irEntregar: 'Go deliver', esq: 'Balance left', dir: 'Balance right' },
+  es: { tutorial: 'Lleva material del depósito al albañil, en el orden que pide. Toca una pila para tomarla (hasta 3) y toca al albañil para entregar. Con carga, la pila se tambalea: toca las flechas de los lados o desliza el dedo horizontalmente sobre la obra para equilibrarla, ¡o se cae! El botón grande de abajo actúa sobre lo que está cerca o va al siguiente paso (teclado: flechas andan y equilibran, Espacio actúa).', pegar: 'Tomar', entregar: 'Entregar', irPegar: 'Ir a tomar', irEntregar: 'Ir a entregar', esq: 'Equilibrar a la izquierda', dir: 'Equilibrar a la derecha' },
+  ja: { tutorial: '倉庫から親方へ、頼まれた順番に材料を運ぼう。山をタップして取り(最大3つ)、親方をタップして渡す。運んでいる間は荷が揺れるので、左右の矢印をタップするか、作業場を横にスワイプしてバランスをとろう。倒れちゃうよ! 下の大きなボタンは近くのものに合わせて動くか、次の行き先へ向かう(キーボードは矢印で移動・バランス、スペースで実行)。', pegar: '取る', entregar: '渡す', irPegar: '取りにいく', irEntregar: '渡しにいく', esq: '左にバランス', dir: '右にバランス' },
+  ko: { tutorial: '창고에서 미장공에게 주문한 순서대로 자재를 날라주세요. 더미를 탭해 집고(최대 3개) 미장공을 탭해 전달하세요. 짐을 들면 더미가 흔들려요. 양옆 화살표를 탭하거나 작업장 위에서 옆으로 밀어 균형을 잡지 않으면 쓰러져요! 아래 큰 버튼은 가까운 대상에 동작하거나 다음 단계로 이동합니다(키보드는 방향키 이동·균형, 스페이스 실행).', pegar: '집기', entregar: '전달', irPegar: '가져오기', irEntregar: '전달하러', esq: '왼쪽 균형', dir: '오른쪽 균형' },
+  'zh-Hans': { tutorial: '按泥瓦匠要求的顺序，把材料从仓库搬给他。点击材料堆来拿（最多3个），点击泥瓦匠来交付。搬运时材料堆会摇晃：点击两侧的箭头或在工地上横向滑动来保持平衡，不然会倒！下方大按钮会对附近目标执行动作，或前往下一步（键盘：方向键走动并平衡，空格执行）。', pegar: '拿取', entregar: '交付', irPegar: '去拿', irEntregar: '去交付', esq: '向左平衡', dir: '向右平衡' },
+  'zh-Hant': { tutorial: '依泥水匠要求的順序，把材料從倉庫搬給他。點擊材料堆來拿（最多3個），點擊泥水匠來交付。搬運時材料堆會搖晃：點擊兩側的箭頭或在工地上橫向滑動來保持平衡，不然會倒！下方大按鈕會對附近目標執行動作，或前往下一步（鍵盤：方向鍵走動並平衡，空白鍵執行）。', pegar: '拿取', entregar: '交付', irPegar: '去拿', irEntregar: '去交付', esq: '向左平衡', dir: '向右平衡' },
 }
 
 const W = 360
@@ -27,11 +27,20 @@ const ARTE = ['tijolo', 'cimento', 'balde-massa']
 const PESOS = [0.28, 0.55, 0.4]
 const PILHAS_X = [62, 180, 298]
 const PILHA_Y = 438
-const ENTREGA = [250, 272]
+const ENTREGA = [252, 338]
+const PEDREIRO = { x: 288, y: 216, largura: 94, altura: 100 }
+// Limites opacos da pilha no sprite de 80 px, sem os resíduos no topo da imagem.
+const PILHAS = [
+  { y: 496, largura: 60, altura: 51 },
+  { y: 493, largura: 57, altura: 58 },
+  { y: 493, largura: 58, altura: 56 },
+]
 const LIM = { x: [36, 324], y: [212, 442] }
 const RAIO = 62
 
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1])
+const acertouSprite = (x, y, cx, sprite) =>
+  Math.abs(x - cx) <= sprite.largura * 0.4 && Math.abs(y - sprite.y) <= sprite.altura * 0.4
 
 function novoEstado() {
   return {
@@ -48,6 +57,7 @@ export default function EmpregoServente({ api, pausado }) {
   if (!S.current) S.current = novoEstado()
   const s = S.current
   const eixo = useRef({ x: 0, y: 0 })
+  const gesto = useRef(null)
   const nomeMat = (m) => t(`tama.empregos.servente.mat.${MATS[m]}`)
 
   useEffect(() => {
@@ -55,6 +65,10 @@ export default function EmpregoServente({ api, pausado }) {
     s.iniciou = true
     api.setTempo(DURACAO); novoPedido(); api.toast(t('tama.empregos.servente.inicio')); forcar()
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (pausado) gesto.current = null
+  }, [pausado])
 
   function novoPedido() {
     const qtd = s.ordens >= 2 ? randInt(2, 3) : 2
@@ -108,7 +122,7 @@ export default function EmpregoServente({ api, pausado }) {
       s.ordens += 1; s.itens += s.carga.length; s.combo = 0
       const ganho = 20 + s.carga.length * 4
       s.pontos += ganho
-      sfx.confirmar(); fx.estouro(px, py, 'particula-brilho'); fx.numero(`+${ganho}`, px, py + 16, '#86efac'); api.toast(t('tama.empregos.servente.ordemTrocada'))
+      sfx.conclusao(); fx.estouro(px, py, 'particula-brilho'); fx.numero(`+${ganho}`, px, py + 16, '#86efac'); api.toast(t('tama.empregos.servente.ordemTrocada'))
       s.carga = []; novoPedido()
     } else {
       s.combo = 0; sfx.erro(); fx.tremer(); api.toast(t('tama.empregos.servente.materialErrado')); s.carga = []
@@ -155,16 +169,49 @@ export default function EmpregoServente({ api, pausado }) {
 
   const aoToque = (x, y) => {
     if (pausado || s.fim) return
-    const k = y > 440 ? PILHAS_X.findIndex((px) => Math.abs(px - x) < 54) : -1
+    const k = PILHAS_X.findIndex((px, i) => acertouSprite(x, y, px, PILHAS[i]))
     if (k >= 0) {
       if (dist(s.pos, [PILHAS_X[k], PILHA_Y]) < RAIO) { s.destino = null; pegar(k) } else { s.destino = { pos: [PILHAS_X[k], PILHA_Y], agir: 'pegar', i: k }; sfx.navegar() }
       return
     }
-    if (x > 205 && y < 214) {
+    if (acertouSprite(x, y, PEDREIRO.x, PEDREIRO)) {
       if (pertoPedreiro()) { s.destino = null; entregar() } else { s.destino = { pos: ENTREGA, agir: 'entregar' }; sfx.navegar() }
       return
     }
     s.destino = { pos: [clamp(x, ...LIM.x), clamp(y + 20, ...LIM.y)], agir: null }
+  }
+
+  function pontoNoPalco(e) {
+    const r = e.currentTarget.getBoundingClientRect()
+    return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]
+  }
+
+  function iniciarGesto(e) {
+    if (!e.isPrimary || e.button !== 0 || pausado || s.fim) return
+    const [x, y] = pontoNoPalco(e)
+    if (e.pointerType === 'mouse') { aoToque(x, y); return }
+    gesto.current = { id: e.pointerId, x, y }
+    e.currentTarget.setPointerCapture(e.pointerId)
+  }
+
+  function cancelarGesto(e) {
+    if (gesto.current?.id === e.pointerId) gesto.current = null
+  }
+
+  function concluirGesto(e) {
+    const inicio = gesto.current
+    if (inicio?.id !== e.pointerId) return
+    gesto.current = null
+    if (pausado || s.fim) return
+    const [x, y] = pontoNoPalco(e)
+    const dx = x - inicio.x
+    const dy = y - inicio.y
+    if (Math.hypot(dx, dy) < 20) aoToque(x, y)
+    else if (Math.abs(dx) > Math.abs(dy) && s.carga.length) contrapeso(Math.sign(dx))
+    else {
+      s.destino = { pos: [clamp(x, ...LIM.x), clamp(y + 20, ...LIM.y)], agir: null }
+      sfx.navegar()
+    }
   }
 
   useLoop((dt) => {
@@ -231,12 +278,18 @@ export default function EmpregoServente({ api, pausado }) {
       <div className="emp-hud-duplo emp-hud-unico">
         <Placa>{t('tama.empregos.servente.hudResumo', { ordens: s.ordens, quedas: s.quedas })}</Placa>
       </div>
-      <Palco largura={W} altura={H} onToque={aoToque} tremendo={fx.tremendo}>
+      <Palco largura={W} altura={H} tremendo={fx.tremendo}>
+        <style>{`
+          .emp-palco .emp-ser-pedreiro { left: 238px; top: 162px; }
+          .emp-palco .emp-ser-carrinho { left: 214px; top: 237px; }
+          .emp-palco .emp-ser-pilha > .emp-peca { position: static; clip-path: inset(10% 0 0); }
+          .emp-ser-toque { position: absolute; inset: 0; touch-action: none; }
+        `}</style>
         <Peca emprego="servente" nome="cenario" className="emp-ser-fundo" />
-        <Peca emprego="servente" nome="carrinho" className="emp-ser-carrinho" />
         <div className={`emp-ser-pedreiro ${s.tremePed > 0 ? 'is-pulso' : ''}`}>
           <Peca emprego="servente" nome="pedreiro" />
         </div>
+        <Peca emprego="servente" nome="carrinho" className="emp-ser-carrinho" />
         <div className="emp-ser-balao">
           <strong>{t('tama.empregos.servente.ordemPedreiro')}</strong>
           <div className="emp-ser-pedido">
@@ -266,6 +319,8 @@ export default function EmpregoServente({ api, pausado }) {
           )}
         </div>
         {fx.camada}
+        <div className="emp-ser-toque" onPointerDown={iniciarGesto} onPointerUp={concluirGesto}
+          onPointerCancel={cancelarGesto} onLostPointerCapture={cancelarGesto} />
       </Palco>
       <Controles>
         <BotaoAcao onAcao={() => nav(-1, 0)} aria-label={tw('esq')}><Seta dir="esquerda" /></BotaoAcao>

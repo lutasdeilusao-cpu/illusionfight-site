@@ -26,6 +26,7 @@ const PRODUTOS = [['banana', 'tomate', 'melancia'], ['leite', 'queijo', 'iogurte
 const POS_PRATELEIRA = [[16, 64], [194, 64], [16, 226], [194, 226]]
 const TAM_PRAT = [150, 139]
 const ETQ = [[0, -86], [86, 0], [0, 86], [-86, 0]] // cima, direita, baixo, esquerda
+const HITBOX_SPRITE = 0.78
 
 export default function EmpregoRepositor({ api, pausado }) {
   const { t, tw } = useEmpregosI18n(textos)
@@ -85,7 +86,7 @@ export default function EmpregoRepositor({ api, pausado }) {
     const [px, py] = POS_PROD_CAIXA
     if (s.prod.escondido || s.dirEtq !== 2) {
       s.tentativas += 1; s.naoLeu += 1; s.seq = 0
-      sfx.erro(); fx.tremer(); api.toast(t(s.prod.escondido ? 'tama.empregos.repositor.etiquetaEscondida' : 'tama.empregos.repositor.naoLeu'))
+      sfx.drop(); fx.tremer(); api.toast(t(s.prod.escondido ? 'tama.empregos.repositor.etiquetaEscondida' : 'tama.empregos.repositor.naoLeu'))
       forcar(); return
     }
     const primeira = s.tentativas === 0
@@ -103,7 +104,7 @@ export default function EmpregoRepositor({ api, pausado }) {
     if (pausado || s.fim || s.repor || !s.prod) return
     if (s.prod.escondido) return virar()
     s.dirEtq = (s.dirEtq + (d > 0 ? 1 : 3)) % 4
-    sfx.clique?.(); forcar()
+    sfx.confirmar(); forcar()
   }
 
   function virar() {
@@ -130,12 +131,25 @@ export default function EmpregoRepositor({ api, pausado }) {
   const aoToque = (x, y) => {
     if (pausado || s.fim || !s.prod) return
     if (s.repor) {
-      const i = POS_PRATELEIRA.findIndex(([px, py]) => x >= px && x <= px + TAM_PRAT[0] && y >= py && y <= py + TAM_PRAT[1])
+      const i = POS_PRATELEIRA.findIndex(([px, py]) => {
+        const cx = px + TAM_PRAT[0] / 2
+        const cy = py + TAM_PRAT[1] / 2
+        return Math.abs(x - cx) <= (TAM_PRAT[0] * HITBOX_SPRITE) / 2
+          && Math.abs(y - cy) <= (TAM_PRAT[1] * HITBOX_SPRITE) / 2
+      })
       if (i >= 0) guardar(i)
     } else {
       const [px, py] = POS_PROD_CAIXA
-      if (Math.abs(x - px) < 95 && Math.abs(y - py) < 95) { if (s.prod.escondido) virar(); else girar(1) }
-      else if (y > 340 && y < 480) escanear()
+      const produtoRaio = tam * HITBOX_SPRITE / 2
+      if (Math.abs(x - px) <= produtoRaio && Math.abs(y - py) <= produtoRaio) {
+        if (s.prod.escondido) virar()
+        else girar(1)
+      } else {
+        const scannerCx = 180
+        const scannerCy = 453
+        if (Math.abs(x - scannerCx) <= (160 * HITBOX_SPRITE) / 2
+          && Math.abs(y - scannerCy) <= (122 * HITBOX_SPRITE) / 2) escanear()
+      }
     }
   }
 
@@ -174,7 +188,7 @@ export default function EmpregoRepositor({ api, pausado }) {
       <div className="emp-hud-duplo emp-hud-unico">
         <Placa>{t('tama.empregos.repositor.hudResumo', { guardados: s.guardados, escaneados: s.escaneados })}</Placa>
       </div>
-      <Palco largura={W} altura={H} onToque={aoToque} tremendo={fx.tremendo}>
+      <Palco largura={W} altura={H} onToque={aoToque} tremendo={fx.tremendo} className="emp-rep-palco">
         <Peca emprego="repositor" nome="cenario" className="emp-rep-fundo" />
         <div className="emp-rep-escuro" />
         <div className="emp-rep-fase"><Placa>{t(s.repor ? 'tama.empregos.repositor.faseRepor' : 'tama.empregos.repositor.faseCaixa')}</Placa></div>
