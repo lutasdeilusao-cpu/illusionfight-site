@@ -1,0 +1,1559 @@
+{
+ "tama": {
+  "conq": {
+   "titulo": "일 업적",
+   "progresso": "{a}/{b}",
+   "desbloqueou": "{nome}\n일 보수 +{n}",
+   "bloqueada": "잠김",
+   "geral": "{n}/20",
+   "premio": "일 보수 +{n}",
+   "t_01": {
+    "nome": "멀쩡한 아사이",
+    "desc": "한 근무에 주문 3건을 온전히 배달하세요."
+   },
+   "t_02": {
+    "nome": "올리브",
+    "desc": "쟁반을 떨어뜨리지 않고 한 근무에 주문 5건을 서빙하세요."
+   },
+   "t_03": {
+    "nome": "대청소",
+    "desc": "시간 안에 방 3개를 모두 청소하세요."
+   },
+   "t_04": {
+    "nome": "벽돌 나르기",
+    "desc": "자재를 떨어뜨리지 않고 공사 주문 3건을 완료하세요."
+   },
+   "t_05": {
+    "nome": "반짝이는 보닛",
+    "desc": "한 근무에 자동차 3대를 세차하세요."
+   },
+   "t_06": {
+    "nome": "수박",
+    "desc": "상품 3개를 연속으로 한 번에 스캔하세요."
+   },
+   "t_07": {
+    "nome": "마스코트 근무",
+    "desc": "마스코트로 한 근무에 전단지 10장을 나눠 주세요."
+   },
+   "t_08": {
+    "nome": "일곱 가지 일",
+    "desc": "같은 교대 주기에 일곱 가지 일을 한 번씩 마치세요."
+   },
+   "t_09": {
+    "nome": "제때 낸 관리비",
+    "desc": "납부일에 관리비를 내세요."
+   },
+   "t_10": {
+    "nome": "번개 납부",
+    "desc": "한 달 청구서 5건을 기한 내에 내세요."
+   },
+   "t_11": {
+    "nome": "깨끗한 신용",
+    "desc": "3개월 연속 모든 청구서를 기한 내에 내세요."
+   },
+   "t_12": {
+    "nome": "다녀왔어",
+    "desc": "외출에서 돌아오세요."
+   },
+   "t_13": {
+    "nome": "인플루언서 일정",
+    "desc": "같은 달에 서로 다른 외출 3곳에서 돌아오세요."
+   },
+   "t_14": {
+    "nome": "사교 생활",
+    "desc": "서로 다른 외출 36곳에서 돌아오세요."
+   },
+   "t_15": {
+    "nome": "목욕 가운을 입고 귀환",
+    "desc": "휴가에서 돌아오세요."
+   },
+   "t_16": {
+    "nome": "단골 여행객",
+    "desc": "서로 다른 휴가 6곳에서 돌아오세요."
+   },
+   "t_17": {
+    "nome": "반짝반짝",
+    "desc": "앨범의 월별 페이지 하나를 완성하세요."
+   },
+   "t_18": {
+    "nome": "완벽한 컬렉션",
+    "desc": "달력 스티커 72장을 모으세요."
+   },
+   "t_19": {
+    "nome": "귀에 거품",
+    "desc": "서로 다른 5일에 직접 목욕시키세요."
+   },
+   "t_20": {
+    "nome": "별 대신 발바닥 다섯",
+    "desc": "집에 있는 같은 반려동물에게 7일 연속 밥을 주고 목욕시키세요."
+   }
+  },
+  "assistente": {
+   "titulo": "지금 무엇을 할까요?",
+   "urgente": "긴급",
+   "aviso": "도우미에 긴급한 일이 {n}개 있어요.",
+   "destino": {
+    "Cuidar": "돌보기",
+    "Carteira": "지갑",
+    "Empregos": "오늘의 알바",
+    "MissaoRetorno": "보금자리로 돌아왔어요",
+    "Roles": "나들이",
+    "Ferias": "휴가",
+    "Album": "앨범",
+    "Passeio": "산책하기",
+    "Minigame": "미니게임",
+    "Carinho": "쓰다듬기",
+    "Conquistas": "업적",
+    "LojaPremium": "프리미엄 상점"
+   },
+   "tarefa": {
+    "cuidar": {
+     "comida": "{pet}에게 밥 주기",
+     "banho": "{pet} 목욕시키기",
+     "dormir": "{pet} 재우기",
+     "brincar": "{pet}와 놀기"
+    },
+    "conta": "오늘까지 내야 하거나 연체된 청구서 확인하기",
+    "emprego": "오늘 근무 마치기",
+    "empregoEscolher": "오늘의 일 고르기",
+    "missaoRetorno": "돌아온 반려동물 맞이하기",
+    "figurinha": "{nome} 수집하기",
+    "figurinhaFalta": "{nome}까지 일 보수 {faltam} 부족",
+    "premium": "한 번 더 일해서 {item} 구매하기",
+    "conquista": "거의 완료: {nome} ({a}/{b})",
+    "passeio": "반려동물과 산책하기",
+    "minigame": "{nome} 플레이하기",
+    "carinho": "반려동물 쓰다듬기"
+   }
+  },
+  "roles": {
+   "titulo": "이번 달 나들이",
+   "duracao": "{min}분",
+   "faltaTrabalho": "일한 돈 {n} 부족",
+   "confirmar": "일한 돈 {preco}을 내고 {nome}에 갈까요?",
+   "petFora": "이 친구는 이미 외출 중이에요.",
+   "petDormindo": "이 친구는 잠들어 있어요.",
+   "outroPetFora": "다른 친구가 이미 같은 종류의 외출 중이에요.",
+   "jaTem": "스티커 수집 완료",
+   "semPet": "이 외출에 갈 수 있는 친구가 없어요.",
+   "saiu": "{pet} 님이 출발했어요!",
+   "voltaEm": "{pet} 님이 {tempo} 후 돌아와요",
+   "facaEmprego": "{emprego} 근무를 해 보세요.",
+   "escolhaEmprego": "지갑에서 오늘의 일을 골라 보세요.",
+   "trocarPet": "친구 바꾸기"
+  },
+  "ferias": {
+   "titulo": "이번 달 휴가",
+   "duracao": "24시간",
+   "confirmar": "일한 돈 {preco}을 내고 {nome}에 24시간 다녀올까요?",
+   "volta24h": "게임을 꺼도 현실 시간으로 24시간 뒤에 돌아와요.",
+   "voltou": "{pet} 님이 {destino}에서 돌아왔어요!"
+  },
+  "retorno": {
+   "titulo": "보금자리로 돌아왔어요",
+   "figurinha": "앨범에 스티커를 추가했어요!",
+   "bonus": "용돈 +{mesada} · 일한 돈 +{trabalho}"
+  },
+  "album": {
+   "titulo": "스티커 앨범",
+   "abrir": "열기",
+   "voltar": "뒤로",
+   "aba": "페이지",
+   "trocarMoldura": "액자 변경",
+   "trocarCartao": "스티커",
+   "pagina": "{n}/6",
+   "total": "앨범 {n}/72",
+   "vazio": "미수집 스티커",
+   "disponivelEm": "{mes}에 이용 가능",
+   "nova": "새 스티커!",
+   "paginaCompleta": "페이지 완성!",
+   "paginaPremio": "페이지 보상 받기",
+   "moldura": "기본 액자 {n}",
+   "passeios": "산책",
+   "semFiguinha": "함께 산책하며 사진을 찍으면 스티커를 받아요."
+  },
+  "meses": {
+   "1": "1월",
+   "2": "2월",
+   "3": "3월",
+   "4": "4월",
+   "5": "5월",
+   "6": "6월",
+   "7": "7월",
+   "8": "8월",
+   "9": "9월",
+   "10": "10월",
+   "11": "11월",
+   "12": "12월"
+  },
+  "cat": {
+   "r-01-1": {
+    "nome": "오후의 영화관",
+    "leg": "깜짝 놀라 팝콘 통에서 튀어나왔다."
+   },
+   "r-01-2": {
+    "nome": "슬리퍼 비치 테니스 대회",
+    "leg": "서브부터 이빨 자국이 찍혔다."
+   },
+   "r-01-3": {
+    "nome": "선풍기 레이브",
+    "leg": "DJ가 선풍기를 3단으로 틀었다."
+   },
+   "f-01-1": {
+    "nome": "프라이아그란지 파로파 VIP",
+    "leg": "선글라스를 쓰고 파로파 통을 꼭 껴안았다."
+   },
+   "f-01-2": {
+    "nome": "알테르두샹 낮잠 섬",
+    "leg": "낮잠 섬"
+   },
+   "f-01-3": {
+    "nome": "주앙페소아 게 관찰소",
+    "leg": "게 관찰소"
+   },
+   "r-02-1": {
+    "nome": "발바닥 카니발 행진",
+    "leg": "오늘의 분장은 연체 고지서."
+   },
+   "r-02-2": {
+    "nome": "시장 노래방",
+    "leg": "후렴은 바나나 할인 안내."
+   },
+   "r-02-3": {
+    "nome": "골판지 가면무도회",
+    "leg": "택배 상자가 부업을 시작했다."
+   },
+   "f-02-1": {
+    "nome": "리우데자네이루 슈거로프산",
+    "leg": "텅 빈 치즈빵 바구니가 범행을 말해 준다."
+   },
+   "f-02-2": {
+    "nome": "올린다 거대 인형 행진",
+    "leg": "거대 인형 행진"
+   },
+   "f-02-3": {
+    "nome": "부에노스아이레스 살롱 탱고",
+    "leg": "장미 한 송이, 양말 한 짝, 그리고 극적인 포즈."
+   },
+   "r-03-1": {
+    "nome": "현대 미술관",
+    "leg": "받침대 위 슬리퍼, 우리 집사 거다!"
+   },
+   "r-03-2": {
+    "nome": "속 빈 파스텔 축제",
+    "leg": "속이 들어가기 전에 사진부터 찍었다."
+   },
+   "r-03-3": {
+    "nome": "천문관 파자마 파티",
+    "leg": "토성에서 잠들고 기념품점에서 깼다."
+   },
+   "f-03-1": {
+    "nome": "벨루오리존치 치즈빵 투어",
+    "leg": "케이블카에 빵집에서 산 빵을 가져왔다."
+   },
+   "f-03-2": {
+    "nome": "오루프레투 언덕길 커피 타임",
+    "leg": "언덕길 커피 타임"
+   },
+   "f-03-3": {
+    "nome": "도쿄 한밤의 편의점",
+    "leg": "바구니 가득 오니기리."
+   },
+   "r-04-1": {
+    "nome": "발레 아기 오리의 호수",
+    "leg": "포스터 자세를 따라 하다 코 스트레칭이 됐다."
+   },
+   "r-04-2": {
+    "nome": "양말 달걀 찾기",
+    "leg": "상품은 빨래하다 사라진 양말 한 켤레."
+   },
+   "r-04-3": {
+    "nome": "눈부신 플래시 클럽",
+    "leg": "사진에는 눈 하나랑 귀 둘이 찍혔다."
+   },
+   "f-04-1": {
+    "nome": "이과수 폭포 물안개 특등석",
+    "leg": "사진 구석에 폭포가 살짝 보인다."
+   },
+   "f-04-2": {
+    "nome": "보니투 튜브처럼 둥둥",
+    "leg": "튜브처럼 둥둥"
+   },
+   "f-04-3": {
+    "nome": "암스테르담 오리 경적 운하 투어",
+    "leg": "오리 경적 운하 투어"
+   },
+   "r-05-1": {
+    "nome": "냉장고 메모 낭독회",
+    "leg": "“파란 통에 밥 있어요”를 열창한다."
+   },
+   "r-05-2": {
+    "nome": "동네 빙고",
+    "leg": "상품으로 받은 선풍기에 날개가 없다."
+   },
+   "r-05-3": {
+    "nome": "골판지 상자 스파",
+    "leg": "뽁뽁이 마사지 포함."
+   },
+   "f-05-1": {
+    "nome": "파리 탑이 보이는 점심",
+    "leg": "크루아상은 또렷하고 탑은 흐릿하다."
+   },
+   "f-05-2": {
+    "nome": "몬테비데오 람블라에서 마테차",
+    "leg": "람블라에서 마테차"
+   },
+   "f-05-3": {
+    "nome": "프라이아그란지 보케이랑 공예 장터",
+    "leg": "보케이랑 공예 장터"
+   },
+   "r-06-1": {
+    "nome": "수줍은 옥수수 축제",
+    "leg": "춤 행렬이 옥수수밭에서 단체로 길을 잃었다."
+   },
+   "r-06-2": {
+    "nome": "너무 익명인 연애편지",
+    "leg": "보낸 사람도 받는 사람을 잊었다."
+   },
+   "r-06-3": {
+    "nome": "창고 저음 레이브",
+    "leg": "네온 팔찌가 어둠 속에서 귀를 밝힌다."
+   },
+   "f-06-1": {
+    "nome": "캄피나그란지 삐뚤 모자 축제",
+    "leg": "삐뚤 모자 축제"
+   },
+   "f-06-2": {
+    "nome": "카루아루 여행 가방 속 왕모자 장터",
+    "leg": "여행 가방 속 왕모자 장터"
+   },
+   "f-06-3": {
+    "nome": "벨루오리존치 중앙시장의 사라진 치즈",
+    "leg": "중앙시장의 사라진 치즈"
+   },
+   "r-07-1": {
+    "nome": "크림치즈 컵 수프 축제",
+    "leg": "트로피는 뚜껑 달린 컵."
+   },
+   "r-07-2": {
+    "nome": "낙서 레시피 독서 모임",
+    "leg": "‘쪼끔’이 공식 계량 단위일까?"
+   },
+   "r-07-3": {
+    "nome": "광낸 바닥에서 양말 스케이트",
+    "leg": "빗자루가 구하러 왔다."
+   },
+   "f-07-1": {
+    "nome": "그라마두 쇼핑몰의 겨울",
+    "leg": "머리보다 큰 핫초코."
+   },
+   "f-07-2": {
+    "nome": "바릴로체 목도리 썰매",
+    "leg": "목도리 썰매"
+   },
+   "f-07-3": {
+    "nome": "이과수 폭포 큰부리새 감독관",
+    "leg": "폭포 큰부리새 감독관"
+   },
+   "r-08-1": {
+    "nome": "여섯 번 핥는 고급 만찬",
+    "leg": "접시 한가운데 사료 한 알."
+   },
+   "r-08-2": {
+    "nome": "통 없는 뚜껑 전시회",
+    "leg": "집에서 가져온 뚜껑이 드디어 짝을 찾았다."
+   },
+   "r-08-3": {
+    "nome": "뒤바뀐 헤드폰 댄스 파티",
+    "leg": "절반은 포호, 절반은 테크노에 맞춰 춤춘다."
+   },
+   "f-08-1": {
+    "nome": "카이로 피라미드 투어",
+    "leg": "앞발 하나로 피라미드를 밀어 봤다."
+   },
+   "f-08-2": {
+    "nome": "마라케시 낮잠 카펫 장터",
+    "leg": "낮잠 카펫 장터"
+   },
+   "f-08-3": {
+    "nome": "부에노스아이레스 산텔모의 벤치",
+    "leg": "산텔모의 벤치"
+   },
+   "r-09-1": {
+    "nome": "바람을 기다리는 연 만들기",
+    "leg": "딱 한 번 분 바람에 영수증이 날아갔다."
+   },
+   "r-09-2": {
+    "nome": "압력솥 오케스트라",
+    "leg": "지휘자는 오븐 장갑을 끼고 있다."
+   },
+   "r-09-3": {
+    "nome": "빨래집게 패션쇼",
+    "leg": "빨랫줄에서 갓 내린 오트 쿠튀르."
+   },
+   "f-09-1": {
+    "nome": "렌소이스마라녠시스 엉뚱한 다이빙 호수",
+    "leg": "엉뚱한 다이빙 호수"
+   },
+   "f-09-2": {
+    "nome": "베아데이루스 고원 발 시린 폭포",
+    "leg": "고원 발 시린 폭포"
+   },
+   "f-09-3": {
+    "nome": "파리 뤽상부르 공원 소풍",
+    "leg": "뤽상부르 공원 소풍"
+   },
+   "r-10-1": {
+    "nome": "청소기 귀신의 집",
+    "leg": "플러그를 꽂아야 유령이 나온다."
+   },
+   "r-10-2": {
+    "nome": "거실 구슬치기 대회",
+    "leg": "결승전은 소파 밑에서 열린다."
+   },
+   "r-10-3": {
+    "nome": "동물 더빙 세션",
+    "leg": "몹시 지친 카피바라의 목소리를 연기했다."
+   },
+   "f-10-1": {
+    "nome": "판타나우 낮잠 카피바라 사파리",
+    "leg": "낮잠 카피바라 사파리"
+   },
+   "f-10-2": {
+    "nome": "에든버러 목도리 유령의 성",
+    "leg": "목도리 유령의 성"
+   },
+   "f-10-3": {
+    "nome": "카이로 나일강 펠루카 유람",
+    "leg": "나일강 펠루카 유람"
+   },
+   "r-11-1": {
+    "nome": "엘리베이터 단편 영화제",
+    "leg": "가장 좋아하는 영화는 3층 전에 끝난다."
+   },
+   "r-11-2": {
+    "nome": "이름표 붙인 페이조아다",
+    "leg": "모두 자기 밀폐 용기를 지킨다."
+   },
+   "r-11-3": {
+    "nome": "플라스틱 의자 삼바",
+    "leg": "의자 끄는 소리도 타악기다."
+   },
+   "f-11-1": {
+    "nome": "몰디브 올인클루시브 리조트",
+    "leg": "돌아갈 수 있을 때 돌아갈게."
+   },
+   "f-11-2": {
+    "nome": "페르난두지노로냐 사진에 끼어든 물고기",
+    "leg": "사진에 끼어든 물고기"
+   },
+   "f-11-3": {
+    "nome": "도쿄 아키하바라 꽝 인형 뽑기",
+    "leg": "아키하바라 꽝 인형 뽑기"
+   },
+   "r-12-1": {
+    "nome": "비밀 나뭇가지 선물 교환",
+    "leg": "모두 똑같은 나뭇가지를 뽑았다."
+   },
+   "r-12-2": {
+    "nome": "옆집 창문 합창단",
+    "leg": "옆집 사람이 가사도 모르고 합창에 끼었다."
+   },
+   "r-12-3": {
+    "nome": "뽁뽁이 송년회",
+    "leg": "열두 번 터뜨리고 새해 낮잠."
+   },
+   "f-12-1": {
+    "nome": "리우데자네이루 킨타다보아비스타 소풍",
+    "leg": "킨타다보아비스타 소풍"
+   },
+   "f-12-2": {
+    "nome": "그라마두 네그루 호수 페달 보트",
+    "leg": "네그루 호수 페달 보트"
+   },
+   "f-12-3": {
+    "nome": "몰디브 모래톱 소풍",
+    "leg": "모래톱 소풍"
+   }
+  },
+  "trabalho": {
+   "carteira": "지갑",
+   "loja": "프리미엄 상점",
+   "mesada": "용돈",
+   "dinheiro": "일해서 번 돈",
+   "historico": "최근 거래",
+   "saldo": "{moeda} · {valor}",
+   "contas": "{mes} 청구서",
+   "conta": "{dia}일 · {nome} · {valor} · {estado}",
+   "movimento": "{nome} · {moeda} {valor}",
+   "paga": "납부 완료",
+   "pendente": "미납",
+   "prevista": "납부 예정",
+   "vazio": "아직 거래 내역이 없어요",
+   "consumiveis": "소모품",
+   "moveis": "가구",
+   "acessorios": "{pet}의 액세서리",
+   "alvo": "대상 {pet}",
+   "preco": "일해서 번 돈 {valor}",
+   "equipado": "착용 중",
+   "possui": "구매 완료",
+   "efeitoAtivo": "효과 적용 중",
+   "alimentado": "48시간 배부름",
+   "limpo": "48시간 깨끗함",
+   "comprar": "구매",
+   "equipar": "장착",
+   "tirar": "벗기기",
+   "sucesso": "변경 사항을 저장했어요",
+   "semSaldo": "일해서 번 돈이 부족해요",
+   "dicaCarteira": "DPADV:페이지",
+   "dicaLoja": "LR:탭|DPADH:품목",
+   "nome": {
+    "paginaAlbum": "페이지 완성!",
+    "mesada": "매일 받는 용돈",
+    "condominio": "반려동물 집 관리비",
+    "lavanderia": "담요 세탁비",
+    "graveto": "나뭇가지 클럽",
+    "seguro": "슬리퍼 보험",
+    "passarinhos": "새 구경 스트리밍",
+    "entregador": "배달원",
+    "garcom": "식당 종업원",
+    "diarista": "가사 청소",
+    "servente": "공사장 보조",
+    "lavajato": "세차원",
+    "repositor": "상품 진열",
+    "panfleteiro": "전단지 배포",
+    "marmita": "할머니의 도시락",
+    "espuma": "진흙 방지 거품 목욕",
+    "chapeu": "치즈빵 모자",
+    "capa": "낮잠 감독관 망토",
+    "sofa_premium": "고급 종이 상자 소파",
+    "poltrona_premium": "창가 안락의자",
+    "passeio": "산책",
+    "missao": "미션",
+    "cuidado": "돌보기",
+    "mercado": "시장",
+    "decoracao": "꾸미기",
+    "conquista": "업적",
+    "bau": "일일 보물 상자",
+    "checkin": "일일 보너스",
+    "parque": "공원"
+   }
+  },
+  "decorar": {
+   "titulo": "꾸미기",
+   "casinha": "집",
+   "caminha": "침대",
+   "tapete": "러그",
+   "vaso-grande": "화분",
+   "base-casinha": "기본 집",
+   "casinha-madeira": "나무 집",
+   "casinha-nuvem": "구름 집",
+   "base-caminha": "기본 침대",
+   "caminha-rosa": "분홍 침대",
+   "caminha-cesto": "바구니 침대",
+   "base-tapete": "기본 러그",
+   "tapete-nuvem": "구름 러그",
+   "tapete-arcoiris": "무지개 러그",
+   "base-vaso-grande": "기본 화분",
+   "vaso-grande-cacto": "선인장",
+   "vaso-grande-sakura": "벚꽃",
+   "equipado": "사용 중",
+   "gratis": "무료",
+   "desbloqueado": "구매 완료",
+   "indisponivel": "꾸미기 불가"
+  },
+  "tutorial": {
+   "assistente": {
+    "title": "지금 무엇을 할까요?"
+   },
+   "album": {
+    "title": "스티커 앨범"
+   },
+   "decorar": {
+    "title": "꾸미기"
+   },
+   "telaLimpa": {
+    "title": "화면 숨기기"
+   },
+   "casa": {
+    "title": "우리 집"
+   },
+   "passear": {
+    "title": "산책 시간"
+   },
+   "continue": "알겠어요",
+   "skip": "건너뛰기",
+   "skipAll": "모두 건너뛰기",
+   "cooldown": "{time} 뒤 다시 가능",
+   "reduced": "보상 감소 · {time}",
+   "streakSaved": "연속 출석을 지켰어요! 주 1회 출석 보호로 빠진 하루를 채웠어요.",
+   "santuario": {
+    "title": "펫 쉼터",
+    "body": "탭에서 펫을 골라요. 상태 표시를 보면서 아래 메뉴로 돌봐 주세요."
+   },
+   "alimentar": {
+    "title": "먹이 주기",
+    "body": "먹이를 입에 가져다 대고 게이지가 찰 때까지 A 버튼을 눌러요."
+   },
+   "banhar": {
+    "title": "목욕 시간",
+    "body": "목욕 게이지가 가득 찰 때까지 스펀지로 펫을 문질러 씻겨 주세요."
+   },
+   "brincar": {
+    "title": "놀이 시간",
+    "body": "장난감을 겨냥하고 A 버튼으로 쳐서 게이지를 채워요."
+   },
+   "mercado": {
+    "title": "상점과 가방",
+    "body": "상점에서 코인으로 아이템을 사세요. 산 아이템은 가방에서 사용할 수 있어요."
+   },
+   "minigames": {
+    "title": "미니게임",
+    "body": "미니게임을 골라 보세요. 펫의 에너지를 쓰면 보상을 받을 수 있어요."
+   },
+   "checkin": {
+    "title": "출석 체크",
+    "body": "매일 보상을 하나씩 받아요. 일주일에 한 번, 빠진 하루를 무료로 채워 연속 출석을 이어 갈 수 있어요."
+   },
+   "passeio_guiado": {
+    "title": "함께 산책하기"
+   },
+   "esconde": {
+    "title": "숨바꼭질"
+   },
+   "emprego_entregador": {
+    "title": "배달 알바"
+   },
+   "emprego_garcom": {
+    "title": "홀 서빙"
+   },
+   "emprego_diarista": {
+    "title": "청소부"
+   },
+   "emprego_servente": {
+    "title": "공사장 인부"
+   },
+   "emprego_lavajato": {
+    "title": "세차장"
+   },
+   "emprego_repositor": {
+    "title": "진열 & 계산"
+   },
+   "emprego_panfleteiro": {
+    "title": "마스코트 전단지 알바"
+   }
+  },
+  "brand": {
+   "eyebrow": "ILLUSION FIGHT",
+   "title": "LDI TAMA",
+   "subtitle": "가상 펫 쉼터",
+   "badge": "LDI TAMA"
+  },
+  "titulo": {
+   "continuar": "이어 하기 ({count}{petWord})",
+   "petSingular": "마리",
+   "petPlural": "마리",
+   "novoJogo": "새 게임",
+   "trocarAdotar": "펫 변경 / 입양",
+   "opcoes": "설정",
+   "sairPortal": "LDI Games로 돌아가기",
+   "menuAria": "메인 메뉴",
+   "gamepadConectado": "컨트롤러 연결됨",
+   "dicaControles": "🖱️ 클릭·터치 · ⌨️ 방향키 + Enter · 🎮 방향 버튼 + A"
+  },
+  "selecao": {
+   "titulo": "펫을 골라 보세요",
+   "resp0": "시작할 펫을 1~3마리 선택하세요!",
+   "resp1": "1마리 • 여유로운 힐링",
+   "resp2": "2마리 • 즐거움 두 배 (서로 수다도 떨어요!)",
+   "resp3": "3마리 • 귀여운 대소동! (돌볼 게 많아요)",
+   "inicio": "← 타이틀로",
+   "sortear3": "🎲 랜덤 3마리",
+   "opcoesTitle": "설정",
+   "irSantuario": "쉼터로 ({count}/3) →",
+   "irSantuarioBtn": "▶ 쉼터로 ({count}/3)",
+   "noGrupo": "✓ 그룹에 포함됨",
+   "gamepadAtivo": "🎮 컨트롤러 활성",
+   "dicaMouse": "🖱️／👆 클릭·터치",
+   "dicaTeclado": "⌨️ 방향키·WASD + Enter · 🎮 방향 버튼·A",
+   "dicaGamepad": "🎮 방향 버튼 + A (B로 뒤로)"
+  },
+  "santuario": {
+   "tabsAria": "입양한 펫",
+   "palcoAria": "펫 쉼터",
+   "adotarMais": "+ 입양 ({count}/3)",
+   "nivelCurto": "Lv.{nivel}",
+   "trocarGrupo": "그룹 변경",
+   "amizadeNivel": "💖 친밀도 Lv.{nivel}",
+   "xpFormato": "{xp}/{meta} XP",
+   "missoesTitulo": "🎯 오늘의 미션",
+   "telaInicialTitle": "타이틀 화면",
+   "opcoesTitle": "설정",
+   "dicaToque": "{nome} 터치로 쓰다듬기 • 두 번 터치로 간지럼!",
+   "dicaCarinhoTitle": "터치로 쓰다듬기 • 두 번 터치로 간지럼!",
+   "trocarPara": "{nome}(으)로 전환",
+   "gamepadBadge": "🎮 컨트롤러",
+   "dicaTeclado": "⌨️ 방향키·WASD + Enter · 1-3 펫 전환 · C 쓰다듬기 · T 대화. 🎮 방향 버튼·A · L/R 전환 · X 쓰다듬기 · Y 대화",
+   "dicaGamepad": "🎮 방향 버튼 + A • L/R 펫 전환 • X 쓰다듬기 • Y 대화 • + 설정"
+  },
+  "cenarios": {
+   "dia": "☀️ 화창한 아침",
+   "tarde": "🌅 노을 진 오후",
+   "noite": "🌙 별빛 가득한 밤"
+  },
+  "stats": {
+   "fome": "포만감",
+   "diversao": "즐거움",
+   "higiene": "청결",
+   "energia": "에너지"
+  },
+  "acoes": {
+   "alimentar": "먹이",
+   "brincar": "놀기",
+   "banhar": "목욕",
+   "dormir": "재우기",
+   "acordar": "깨우기",
+   "carinho": "쓰다듬기",
+   "conversar": "대화"
+  },
+  "dock": {
+   "social": "교류",
+   "trabalho": "일",
+   "sair": "산책",
+   "colecao": "컬렉션",
+   "lazer": "여가",
+   "assistente": "도우미",
+   "conquistas": "업적",
+   "ferias": "휴가",
+   "roles": "나들이",
+   "album": "앨범",
+   "mercado": "상점",
+   "minigames": "미니게임"
+  },
+  "atividade": {
+   "sairAria": "활동 나가기",
+   "rebaterAria": "공 받아치기",
+   "arrastarTitle": "펫의 입으로 옮겨 주세요!",
+   "tituloAlimentar": "🍖 {nome}의 입 가까이 {comida}을(를) 가져가요!",
+   "tituloBanhar": "🛁 스펀지로 {nome} 깨끗이 씻겨 줘요!",
+   "tituloBrincar": "🎮 공을 터치해서 {nome}와(과) 놀아요 ({acertos}/5)!",
+   "dicaAlimentarTouch": "먹이를 펫 입까지 끌어다 놓아요",
+   "dicaBanharTouch": "스펀지를 누른 채로 펫을 씻겨 줘요",
+   "dicaBrincarTouch": "공을 5번 터치해요!",
+   "dicaAlimentarFull": "먹이를 입까지 끌기 · 스페이스바 또는 A",
+   "dicaBanharFull": "스펀지를 누른 채 문지르기 · 스페이스바 또는 A",
+   "dicaBrincarFull": "공을 5번 클릭·터치 · 스페이스바 또는 A"
+  },
+  "comidas": {
+   "petisco": "간식",
+   "fruta": "과일",
+   "bolinho": "머핀"
+  },
+  "missoes": {
+   "carinho": "3번 쓰다듬어 주기",
+   "cuidado": "2번 돌봐 주기 (먹이 주기·목욕·놀기)",
+   "conversa": "우리 펫과 2번 대화하기",
+   "minigame": "미니게임 공원에서 한 번 이기기",
+   "bauPronto": "🎁 보물 상자 열기 (+{moedas} 🪙)",
+   "bauAberto": "✅ 일일 보물 상자를 받았어요!",
+   "bauFalta": "미션 4개를 모두 마치면 일일 보물 상자를 열 수 있어요."
+  },
+  "bonus": {
+   "checkinTitulo": "🎁 출석 보상 · {dia}/7일 차",
+   "checkinBotao": "받기 +{moedas} 🪙",
+   "checkinDia7Extra": "+ 1 🍯 고대의 꽃꿀!",
+   "checkinResgatado": "{dia}일 차 출석 보상을 받았어요! +{moedas} 🪙",
+   "subiuNivel": "🎉 {nome}의 친밀도 Lv.{nivel} 달성! +{moedas} 🪙",
+   "renomearPlaceholder": "새 별명…",
+   "renomearTitle": "펫 이름 바꾸기",
+   "salvar": "저장",
+   "cancelar": "취소"
+  },
+  "mercado": {
+   "titulo": "🏪 펫 쉼터 상점",
+   "subtitulo": "코인으로 간식, 돌봄 용품, 영구 효과 아이템을 살 수 있어요.",
+   "abaComida": "🍓 간식",
+   "abaCuidado": "🧼 케어",
+   "abaSantuario": "🏮 쉼터",
+   "abaMochila": "🎒 가방",
+   "comprar": "구매 • 🪙 {preco}",
+   "usar": "{nome}에게 사용",
+   "adquirido": "✓ 쉼터에 적용됨",
+   "naMochila": "보유 중: {qty}",
+   "semMoedas": "코인이 부족해요! 미니게임이나 미션으로 모아 보세요.",
+   "mochilaVazia": "가방이 비어 있어요. 다른 탭에서 아이템을 둘러보세요!",
+   "comprouToast": "구매 완료: {item}",
+   "usouToast": "{nome}이(가) {item}을(를) 정말 좋아해요!",
+   "itens": {
+    "fruta_doce": {
+     "nome": "달콤한 과일"
+    },
+    "bolinho_real": {
+     "nome": "로열 컵케이크"
+    },
+    "nectar_ancestral": {
+     "nome": "고대의 꽃꿀"
+    },
+    "sabonete_espuma": {
+     "nome": "보글보글 비누"
+    },
+    "shampoo_brilho": {
+     "nome": "별빛 샴푸"
+    },
+    "soneca_dourada": {
+     "nome": "황금 낮잠차"
+    },
+    "tapete_real": {
+     "nome": "로열 발바닥 러그",
+     "desc": "행동·미션·보물 상자·출석·미니게임 코인 +15% (한도 내)"
+    },
+    "sino_amizade": {
+     "nome": "친밀도의 방울",
+     "desc": "영구 효과: 모든 행동의 친밀도 XP +25%"
+    },
+    "lanterna_zen": {
+     "nome": "평온의 랜턴",
+     "desc": "영구 효과: 포만감·청결·즐거움 감소 속도 −20%"
+    },
+    "petisco": {
+     "nome": "바삭한 간식"
+    },
+    "ensopado_santuario": {
+     "nome": "쉼터 스튜"
+    },
+    "esponja_basica": {
+     "nome": "기본 스펀지"
+    },
+    "espuma_nuvem": {
+     "nome": "구름 거품"
+    },
+    "sais_lavanda": {
+     "nome": "라벤더 입욕제"
+    },
+    "bolinha_papel": {
+     "nome": "종이 공"
+    },
+    "bola_saltitante": {
+     "nome": "통통 튀는 공"
+    },
+    "peteca_arcoiris": {
+     "nome": "무지개 셔틀콕"
+    },
+    "frisbee_luminoso": {
+     "nome": "빛나는 원반"
+    },
+    "varinha_estelar": {
+     "nome": "별빛 지팡이"
+    },
+    "tapete_fino": {
+     "nome": "얇은 낮잠 매트"
+    },
+    "cha_camomila": {
+     "nome": "캐모마일 차"
+    },
+    "travesseiro_nuvem": {
+     "nome": "구름 베개"
+    },
+    "rede_estrelar": {
+     "nome": "별빛 해먹"
+    },
+    "passeio_livre": {
+     "nome": "자유 산책"
+    },
+    "guia_pano": {
+     "nome": "천 목줄"
+    },
+    "mapa_parque": {
+     "nome": "공원 지도"
+    },
+    "cesta_piquenique": {
+     "nome": "피크닉 바구니"
+    },
+    "bussola_estelar": {
+     "nome": "별빛 나침반"
+    },
+    "despensa_real": {
+     "nome": "왕실 찬장",
+     "desc": "소모품 가격 −10%"
+    },
+    "altar_santuario": {
+     "nome": "쉼터 제단",
+     "desc": "선물을 받을 수 있는 산책 하루 +1회 · 효과 지속 시간 +25%"
+    }
+   }
+  },
+  "minigames": {
+   "titulo": "🕹️ 미니게임 공원",
+   "subtitulo": "{nome}와(과) 신나게 놀고 코인과 친밀도 XP를 얻으세요!",
+   "energiaAtual": "⚡ {nome}의 에너지: {val}%",
+   "custoEnergia": "소모 −{custo} ⚡",
+   "semEnergia": "{nome}의 에너지가 부족해요! 재우거나 황금 낮잠차를 써 보세요.",
+   "escolhaDificuldade": "난이도 선택",
+   "facil": "쉬움",
+   "medio": "보통",
+   "dificil": "어려움",
+   "recompensa": "+{moedas} 🪙 · +{xp} XP",
+   "recorde": "최고 기록: {tempo}",
+   "jogar": "플레이",
+   "voltarParque": "← 공원으로",
+   "vitoriaTitulo": "🏆 이겼어요!",
+   "derrotaTitulo": "💫 아깝다!",
+   "derrotaSub": "그래도 {nome}은(는) 즐거웠대요!",
+   "bonusPrimeiroDia": "🌟 오늘의 첫 승리 보너스: +{bonus} 🪙",
+   "ganhos": "+{moedas} 🪙 · +{diversao} 🎮 · +{xp} XP",
+   "jogarNovamente": "다시 하기",
+   "cozy": {
+    "slidingPreview": "완성 그림",
+    "slidingInstrucao": "나무 조각을 밀어 쉼터의 소풍 그림을 완성해요!",
+    "labirintoInstrucao": "펫을 마법의 분수 ⛲까지 데려가요!",
+    "abelhaChegando": "🐝 장난꾸러기 벌 등장까지 {n}초",
+    "abelhaAlerta": "🐝 장난꾸러기 벌이 깨어났어요! 얼른 분수로 가요!",
+    "decoderInstrucao": "음파가 모두 딱 맞도록 크리스털을 조율해요!",
+    "decoderPronto": "✨ 음파가 맞았어요! 눌러서 공명시켜요!",
+    "decoderOk": "✨ 쉼터에 고운 소리가 울려 퍼져요!",
+    "decoderBotao": "✨ 공명시키기",
+    "stealthInstrucao": "랜턴 불빛 🏮을 피해 간식 상자 🎁까지 가요!",
+    "stealthAchado": "😳 들켰다! 랜턴 불빛에 비춰졌어요!"
+   },
+   "catalogo": {
+    "simon": {
+     "nome": "크리스털 리듬",
+     "desc": "크리스털이 빛나는 순서를 기억하고 그대로 눌러요."
+    },
+    "sliding": {
+     "nome": "발바닥 퍼즐",
+     "desc": "마법 조각을 밀어서 전체 그림을 완성하세요."
+    },
+    "labirinto": {
+     "nome": "정원 미로",
+     "desc": "시간이 다 되기 전에 마법의 분수로 가는 길을 찾으세요."
+    },
+    "decoder": {
+     "nome": "마법의 음파",
+     "desc": "크리스털 종의 소리를 알맞은 주파수에 맞춰요."
+    },
+    "stealth": {
+     "nome": "숨바꼭질",
+     "desc": "순찰하는 랜턴의 불빛을 피해 정원을 살금살금 지나가요."
+    }
+   }
+  },
+  "opcoes": {
+   "telaLimpa": "화면 숨기기",
+   "titulo": "⚙️ 게임 설정",
+   "subtitulo": "사운드, 언어, 알림 및 시간대",
+   "fecharAria": "닫기",
+   "abaJogo": "🎮 게임",
+   "abaAcelerado": "⚡ 터보 모드",
+   "audioLabel": "사운드 및 효과음",
+   "somLigado": "🔊 사운드 켜짐",
+   "somMutado": "🔇 음소거",
+   "idiomaLabel": "언어",
+   "notificacoesLabel": "펫 알림",
+   "notifLigadas": "🔔 알림 켜짐 (배고픔, 목욕, 그리움)",
+   "notifDesligadas": "🔕 알림 꺼짐",
+   "notifPermissaoNegada": "알림을 받으려면 Android 설정에서 알림을 켜 주세요.",
+   "estatisticasLabel": "사용 통계",
+   "estatisticasLigadas": "통계 켜짐",
+   "estatisticasDesligadas": "통계 꺼짐",
+   "estatisticasExplica": "게임 개선에 도움이 됩니다. 개인 정보를 수집하지 않으며 광고 ID도 사용하지 않습니다.",
+   "secaoAudio": "오디오",
+   "secaoJogo": "게임",
+   "secaoAcoes": "동작",
+   "somDeFundo": "배경음",
+   "ambiente": "환경음",
+   "radioNina": "니나 라디오",
+   "faixaRadio": "니나 라디오 곡",
+   "faixaAleatoria": "무작위",
+   "efeitosLigados": "켜짐",
+   "efeitosDesligados": "꺼짐",
+   "voltarMenu": "메인 메뉴로",
+   "confirmarVoltarMenu": "메인 메뉴로 돌아갈까요? 진행 상황은 저장돼요.",
+   "horarioLabel": "시간대",
+   "periodoAuto": "🕒 자동",
+   "periodoDia": "☀️ 낮",
+   "periodoTarde": "🌅 오후",
+   "periodoNoite": "🌙 밤",
+   "navegacaoLabel": "이동",
+   "telaInicial": "🏠 타이틀 화면",
+   "trocarGrupo": "🐾 그룹 변경",
+   "sairPortal": "🚪 LDI Games로 나가기",
+   "velocidadeLabel": "시간 속도",
+   "vel1": "1x 보통",
+   "vel10": "10x 빠름",
+   "vel60": "60x 초고속",
+   "vel300": "300x 터보",
+   "reacoesLabel": "6가지 스프라이트 반응 테스트",
+   "acoesRapidasLabel": "빠른 실행",
+   "conversaPets": "🗣️ 펫 대화",
+   "maisAmizade": "❤️ 친밀도 Lv +1",
+   "drenarBarras": "⚠️ 게이지 비우기",
+   "encherTudo": "✨ 모두 채우기 (100%)",
+   "sortearPets": "🎲 랜덤 3마리",
+   "resetarMissoes": "🎯 미션 초기화"
+  },
+  "notificacoesPrompt": {
+   "titulo": "펫의 알림을 받아 보시겠어요?",
+   "texto": "배고프거나 목욕이 필요할 때, 또는 보고 싶을 때 알려 드려요. 수면 시간에는 방해하지 않아요.",
+   "ativar": "🔔 알림 켜기",
+   "agoraNao": "나중에"
+  },
+  "notificacoes": {
+   "fomeTitulo": "🍖 {nome}이(가) 배고파요!",
+   "fomeCorpo": "{nome}의 배에서 꼬르륵 소리가 나요. 쉼터에 들러 간식을 주세요!",
+   "higieneTitulo": "🛁 {nome} 목욕 시간이에요!",
+   "higieneCorpo": "{nome}이(가) 다시 반짝반짝해지도록 꼼꼼히 씻겨 주세요.",
+   "diversaoTitulo": "🎮 {nome}이(가) 놀고 싶어 해요!",
+   "diversaoCorpo": "{nome}도 쉼터에서 같이 공놀이하고 싶어 해요.",
+   "acordouTitulo": "☀️ {nome}이(가) 깨어났어요!",
+   "acordouCorpo": "에너지 100% 충전 완료! {nome}이(가) 신나게 놀 준비를 마쳤어요.",
+   "saudadeTitulo": "🥺 {nome}이(가) 보고 싶어 해요!",
+   "saudadeCorpo": "쉼터에서 기다리고 있어요. 들러서 쓰다듬어 주세요!"
+  },
+  "reacoes": {
+   "feliz": "행복",
+   "comendo": "냠냠",
+   "brincando": "노는 중",
+   "banho": "목욕 중",
+   "sono": "졸림",
+   "fome": "외로움"
+  },
+  "raridades": {
+   "comum": "일반",
+   "incomum": "고급",
+   "raro": "희귀",
+   "epico": "영웅",
+   "lendario": "전설"
+  },
+  "tipos": {
+   "AGRESSIVO": "까칠함",
+   "INDEPENDENTE": "독립적",
+   "CARENTE": "애교쟁이",
+   "FILOSOFO": "철학가",
+   "FOFO": "귀요미",
+   "COMICO": "엉뚱함"
+  },
+  "sistemaFalas": {
+   "acordei": "개운하게 잘 잤어! 이제 재밌는 일 해 볼까?",
+   "adotarMaisUm": "친구를 한 마리 더 데려오면 여기가 파티장이 될 거야!",
+   "recarregado": "에너지 풀충전! 완전 행복해! ✨",
+   "nivelAmizade": "친밀도 Lv.{nivel} 달성!! 우린 완전 단짝이야! ❤️",
+   "extras": {
+    "alimentar": "냠냠! 정말 맛있었어!",
+    "brincar": "완전 재밌었어! 또 놀자!",
+    "banho": "개운하고 반짝반짝해! ✨",
+    "sono": "쿨쿨… 쉼터에서 달콤한 꿈을…",
+    "fome": "배에서 꼬르륵 소리가 나… 🥺",
+    "conversa": "있잖아! 너랑 같이 있는 시간이 제일 좋아!"
+   }
+  },
+  "banter": [
+   "{b}, 인간이 간식 어디 숨겼는지 봤어?",
+   "있잖아, {b}! 누구부터 쓰다듬어 주는지 내기할래?",
+   "{b}, 오늘 쉼터 진짜 아늑하지 않아?",
+   "쉿, {b}… 인간이 쳐다보면 제일 귀여운 표정 짓자!",
+   "{b}, 같이 자면 밤 시간이 훨씬 빨리 지나가!",
+   "야 {b}, 사실 여기 대장은 우리 아니야?",
+   "{b}! 간식 먹고 나서 같이 놀자!"
+  ],
+  "criaturas": {
+   "1": {
+    "tagline": "성미 급하고 까칠하지만 시간 약속만큼은 철저해요.",
+    "carinho": [
+     "야! 손 치워... 뭐, 조금만 더는 봐줄게.",
+     "좋아했다고 아무한테도 말하지 마.",
+     "흥. 쓰다듬는 솜씨가 아주 나쁘진 않네."
+    ],
+    "cutucar": [
+     "야! 지금 시비 거는 거냐, 인간?!",
+     "한 번만 더 콕 찌르면 네 알람 시간 바꿔 버린다!"
+    ]
+   },
+   "2": {
+    "tagline": "신비로운 매력을 지닌 조용한 전략가예요.",
+    "carinho": [
+     "흥미롭군. 네 애정 수치는 합격이다.",
+     "계속해. 전술적 스트레스가 줄어드는군.",
+     "손이 따뜻하네. 승인한다."
+    ],
+    "cutucar": [
+     "반사 신경 테스트 완료. 손가락을 잃을 뻔했군.",
+     "굳이 찔러야 했나? 이미 지켜보고 있었는데."
+    ]
+   },
+   "3": {
+    "tagline": "겉은 무섭지만 속은 여린 츤데레예요.",
+    "carinho": [
+     "난 무시무시한 존재다! ...앗, 귀 뒤는 안 돼, 녹아 버린다고.",
+     "좋아, 오늘은 나한테 점수 좀 땄어.",
+     "알았어, 알았어. 나도 너 좋아해."
+    ],
+    "cutucar": [
+     "크아앙! ...봤지? 놀란 게 아니라 훈련 중이었다고!",
+     "한 번만 더 찌르면 무서운 표정 보여 준다!"
+    ]
+   },
+   "4": {
+    "tagline": "호들갑도 애교도 만점! 관심받는 걸 정말 좋아해요.",
+    "carinho": [
+     "꺄아, 역시 나 사랑하는 거 맞지?!",
+     "절대 멈추지 마, 제발!",
+     "내 작은 심장이 반짝반짝 빛나!"
+    ],
+    "cutucar": [
+     "아야! 쓰다듬은 거야, 놀린 거야?",
+     "히히, 간지러워! 한 번 더 해 줘!"
+    ]
+   },
+   "5": {
+    "tagline": "마음이 여리고 한결같아요. 늘 네 기분을 살펴요.",
+    "carinho": [
+     "머리 쓰다듬어 주길 기다렸어…",
+     "네가 곁에 있으면 마음이 한결 가벼워져.",
+     "오늘도 날 생각해 줘서 고마워!"
+    ],
+    "cutucar": [
+     "앗! 깜짝이야! 차가운 물방울인 줄 알았어!",
+     "하하, 나랑 놀고 싶은 거지?"
+    ]
+   },
+   "6": {
+    "tagline": "늘 연결되어 있는 수다쟁이 사랑둥이예요.",
+    "carinho": [
+     "애정 시그널 100% 수신 완료! ❤️",
+     "온 우주에서 제일 좋아하는 인간이야!",
+     "이 손길, 기억 장치에 저장해 둘게!"
+    ],
+    "cutucar": [
+     "삐빅! 호기심 가득한 손가락 감지!",
+     "잠깐! 안테나가 간지럽다고!"
+    ]
+   },
+   "7": {
+    "tagline": "쿠키 하나에서도 시를 발견하는 몽상가 예술가예요.",
+    "carinho": [
+     "애정은 이 세상에서 가장 희귀한 잉크야.",
+     "오늘은 걸작을 그릴 수 있을 것 같아.",
+     "참 부드러운 손길이네. 우주도 고마워할 거야."
+    ],
+    "cutucar": [
+     "갑작스러운 방해... 하지만 리듬감이 있네!",
+     "간지럼의 물리학을 실험하는 중이야?"
+    ]
+   },
+   "8": {
+    "tagline": "에너지 넘치고 용감하며 모든 걸 파티로 만들어요.",
+    "carinho": [
+     "와아! 챔피언급 손길이다!",
+     "이 손길만 있으면 무적이 된 기분이야!",
+     "세상에서 제일 멋진 단짝이야!!"
+    ],
+    "cutucar": [
+     "하하하! 술래잡기다! 이제 내 차례야!",
+     "간지럼은 반칙이야, 너무 웃겨!"
+    ]
+   },
+   "9": {
+    "tagline": "엉뚱하고 유쾌하며 늘 기발한 생각을 떠올려요.",
+    "carinho": [
+     "오호! 공짜로 머리 쓰다듬어 준다고? 두 번 부탁해!",
+     "조심해, 그러다 버릇없어진다고!",
+     "좋아! 이제 간식만 있으면 콤보 완성인데."
+    ],
+    "cutucar": [
+     "어이! 터보 버튼 누르면 안 되지!",
+     "하하하, 나 웃음 터지면 다 네 책임이야!"
+    ]
+   },
+   "10": {
+    "tagline": "쉼터의 팝 스타. 반짝반짝 빛나는 수다쟁이예요!",
+    "carinho": [
+     "팬들도 좋아하고 나도 좋아하고, 모두 반짝반짝! ✨",
+     "어머, 스타를 대하는 법을 정확히 아네!",
+     "이 완벽한 순간, 마음속 셀카로 저장!"
+    ],
+    "cutucar": [
+     "잠깐! 셀럽 헤어스타일 조심해 줘!",
+     "히히, 사인 원해? 먼저 더 많이 쓰다듬어 줘야지!"
+    ]
+   }
+  },
+  "economia": {
+   "gratis": "무료 · 무제한",
+   "nivel": "🔒 친밀도 Lv.{n}",
+   "pacote": "{n}회 묶음",
+   "estoque": "가방에는 아이템마다 99회분까지 담을 수 있어요.",
+   "indisponivel": "지금은 이 아이템을 사용할 수 없어요.",
+   "presentesHoje": "오늘 선물 기회가 있는 산책: {n}/{max}",
+   "semPresentes": "선물 한도에 도달했어요 ({n}/{max}). 산책으로 즐거움과 XP는 얻을 수 있어요.",
+   "parqueMoedas": "오늘 미니게임 코인: {n}/{max}",
+   "parqueTeto": "오늘 코인 한도 ({max}개)에 도달했어요. 즐거움과 XP는 계속 얻고 기록도 갱신할 수 있어요.",
+   "passos_comida": "{n}입",
+   "passos_banho": "A {n}회",
+   "passos_brincar": "{n}회 맞히기",
+   "rebater": "{nome}도 함께 놀 수 있게 장난감을 겨냥해요!",
+   "trocarItem": "LR:아이템 변경",
+   "conquista": "업적 {n}/15 · +{moedas} 코인",
+   "abas": {
+    "comida": "먹이",
+    "banho": "목욕",
+    "brincar": "놀이",
+    "dormir": "수면",
+    "passeio": "산책",
+    "santuario": "쉼터",
+    "mochila": "가방"
+   },
+   "efeitos": {
+    "ensopado_santuario": "포만감 감소 속도 −30% (3시간)",
+    "nectar_ancestral": "포만감 감소 속도 −40% (4시간)",
+    "sais_lavanda": "청결 감소 속도 −35% (4시간)",
+    "shampoo_brilho": "청결 감소 속도 −45% (6시간) · XP +10% (1시간)",
+    "frisbee_luminoso": "즐거움 감소 속도 −35% (4시간)",
+    "varinha_estelar": "즐거움 감소 속도 −45% (6시간)",
+    "travesseiro_nuvem": "자는 동안 포만감·청결 감소 속도 −30%",
+    "soneca_dourada": "즉시 회복",
+    "rede_estrelar": "에너지 감소 속도 −40% (5시간) · 다음 미니게임 에너지 소모 절반",
+    "presente": "선물 확률 {n}%",
+    "mapa_parque": "산책 중 게이지 감소 속도 −50%",
+    "cesta_piquenique": "산책 중 게이지 유지",
+    "bussola_estelar": "코인 30개와 아이템 1개 · 산책 중 게이지 유지"
+   }
+  },
+  "passeio": {
+   "modoJunto": "함께 산책하기 (광장)",
+   "modoSozinho": "혼자 다녀오게 하기",
+   "semEnergia": "함께 산책하려면 에너지 20 이상, 포만감 15 이상이 필요합니다.",
+   "saida": "안식처로 돌아가기",
+   "moedas": "코인",
+   "hudPontos": "지점: {feitos}/{total}",
+   "acao": {
+    "cheirar": "냄새 맡기",
+    "cavar": "땅 파기",
+    "poca": "물웅덩이 점프",
+    "foto": "사진 찍기"
+   },
+   "fotoTirada": "사진을 남겼어요!",
+   "aproveitou": "반려동물이 충분히 즐겼어요! 계속 둘러보거나 B로 돌아갈 수 있어요.",
+   "confirmarSair": "지금 안식처로 돌아갈까요?",
+   "resumoTitulo": "산책 일기",
+   "cansaco": "반려동물이 조금 피곤해 보여요! 이제 집으로 돌아가요.",
+   "resumoFotos": "찍은 사진: {n}장",
+   "itemDevolvido": "빠른 종료: 산책 아이템을 가방으로 돌려놓았습니다.",
+   "presenteItem": "산책 선물: {item} ×1!",
+   "presenteMoedas": "산책 선물: +{n} 코인!",
+   "voltarSantuario": "안식처로 돌아가기",
+   "lugar": {
+    "pracinha": "안식처 광장"
+   }
+  },
+  "esconde": {
+   "titulo": "숨바꼭질",
+   "conviteTitulo": "펫이 숨었어요!",
+   "conviteFala": "{nome}: 돌아왔구나! 나 못 찾을걸? 지금 숨을게!",
+   "procurar": "찾기",
+   "depois": "나중에",
+   "dicaQuente": "쉿... 아주 가까이 있어!",
+   "dicaFrio": "히히, 차가워! 여긴 아니야!",
+   "erro": "여긴 아무것도 없어... 먼지 뭉치뿐!",
+   "achou": "으악! 내 꼬리를 어떻게 봤어?! 투명했는데!",
+   "qaForcar": "[QA] 숨바꼭질 강제 시작",
+   "movel": {
+    "tapete": "러그",
+    "vaso-grande": "화분",
+    "caminha": "침대",
+    "casinha": "집",
+    "arranhador": "스크래처",
+    "cesto_cozinha": "장난감 바구니",
+    "fogao_bancada": "가스레인지",
+    "bancada_pia": "주방 싱크대",
+    "comedouro_duplo": "밥그릇",
+    "geladeira": "냉장고",
+    "cesto_toalhas": "수건 바구니",
+    "banheira_madeira": "욕조",
+    "gabinete_pia": "세면대 수납장",
+    "cesto_quarto": "침실 바구니",
+    "estante_pelucias": "인형 선반",
+    "cama_fofa": "폭신한 침대",
+    "vaso_porta": "현관 화분",
+    "canteiro_flores": "꽃밭",
+    "pedra_arbusto": "바위와 덤불",
+    "tronco_arvore": "나무 줄기",
+    "casinha_quintal": "뒷마당 집"
+   },
+   "dicaComodoFrio": "히히, 차가워! 이 방에는 없어!",
+   "dicaComodoMorno": "따뜻해! 바로 옆방에 있어!",
+   "dicaComodoQuente": "뜨거워! 이 방이긴 한데 다른 곳이야!",
+   "dicaComodoRevela": "{comodo}... 저기서 작은 소리가 난 것 같아!"
+  },
+  "slots": {
+   "titulo": "저장 슬롯",
+   "vazio": "슬롯 {n} · 비어 있음",
+   "indisponivel": "슬롯 {n} · 저장 데이터 사용 불가",
+   "resumo": "슬롯 {n} · 펫 {count}마리",
+   "data": "마지막 저장: {data}",
+   "sequencia": "연속 기록: {dias}일",
+   "apagarTitulo": "저장 데이터 삭제",
+   "apagarPergunta": "슬롯 {n}의 저장 데이터를 삭제할까요? 이 슬롯의 진행 상황이 모두 사라집니다. 삭제한 데이터는 복구할 수 없습니다.",
+   "apagado": "슬롯 {n}의 저장 데이터를 삭제했습니다.",
+   "erro": "저장 데이터 작업을 완료하지 못했습니다."
+  },
+  "empregos": {
+   "titulo": "오늘의 알바",
+   "subtituloEscolha": "오늘 일할 알바를 선택하세요 ({n}개 남음)",
+   "avisoRotacao": "하루에 1개 알바를 고르고, 원할 만큼 추가 근무로 일당 코인을 모을 수 있어요.",
+   "pagamentoPrimeiro": "오늘 첫 근무: 기본 +40 (보너스 최대 +10)",
+   "pagamentoExtra": "추가 근무: 기본 +20 (보너스 최대 +5)",
+   "comecarTurno": "근무 시작",
+   "trocarEmprego": "알바 바꾸기",
+   "sair": "나가기",
+   "confirmarDesistir": "지금 근무를 마칠까요? 보수는 받을 수 없어요.",
+   "pagamentoTitulo": "근무 종료 · 정산",
+   "rankOuro": "알바의 전설!",
+   "rankPrata": "든든한 근무!",
+   "rankBronze": "무사히 완주!",
+   "rankSobreviveu": "아슬아슬 정산 성공!",
+   "notaFormato": "성과: {nota}/100",
+   "valorRecebido": "+{total} 일당 코인  (기본 {base} + 보너스 {bonus})",
+   "primeiroTurnoBadge": "오늘 첫 근무 보너스 적용!",
+   "jogarDeNovo": "한 번 더 근무",
+   "voltarSantuario": "안식처로 돌아가기",
+   "tempoRestante": "남은 시간: {s}초",
+   "catalogo": {
+    "entregador": {
+     "nome": "배달 알바",
+     "curta": "3건 스피드 배달",
+     "intro": "앱 알림이 울렸어요! 주문을 받고 포트홀, 물웅덩이, 강아지를 피해 음식을 온전히 배달하세요.",
+     "humor": "\"우리 펫 호강시키려면 열심히 뛰어야지!\""
+    },
+    "garcom": {
+     "nome": "홀 서빙",
+     "curta": "서빙·균형·청소",
+     "intro": "카운터에서 음식을 챙겨 손님에게 서빙하고, 어지러운 곳을 치우며 흔들리는 쟁반을 지켜내세요!",
+     "humor": "\"올리브 하나만 살려도 홀 전체가 박수!\""
+    },
+    "diarista": {
+     "nome": "청소 도우미",
+     "curta": "대청소 타임",
+     "intro": "방 3곳을 청소하세요. 어지러운 물건은 바구니에, 얼룩은 문질러서 시간 안에!",
+     "humor": "\"공짜 청소는 없지만 짝 잃은 양말은 있죠.\""
+    },
+    "servente": {
+     "nome": "현장 보조",
+     "curta": "벽돌과 시멘트",
+     "intro": "벽돌, 시멘트, 모르타르를 주문 순서대로 미장공에게. 균형을 잡고 떨어뜨리지 마세요!",
+     "humor": "\"헬멧은 선택, 허리 통증은 필수.\""
+    },
+    "lavajato": {
+     "nome": "세차장 알바",
+     "curta": "거품과 광택",
+     "intro": "줄 선 차를 비누칠, 얼룩 문지르기, 헹구기. 구역별로 최대한 빨리!",
+     "humor": "\"비둘기 똥은 모든 차의 최종 보스예요.\""
+    },
+    "repositor": {
+     "nome": "진열·계산대",
+     "curta": "마트 러시",
+     "intro": "상품을 알맞은 코너에 채우고, 호출되면 라벨을 스캐너 쪽으로 돌려 계산하세요.",
+     "humor": "\"네, 수박은 무거워요. 네, 라벨은 밑에 있어요.\""
+    },
+    "panfleteiro": {
+     "nome": "인형탈 알바",
+     "curta": "신호등 리듬",
+     "intro": "횡단보도에서 차선을 고르고 A로 포즈, 보행자가 손을 내밀면 떼세요. 더위 조심!",
+     "humor": "\"탈 안은 45도. 밖에서는 '좋은 아침!'\""
+    }
+   },
+   "entregador": {
+    "appNome": "바로배달 · 새 주문!",
+    "aceitarCorrida": "주문 수락",
+    "cabecalho": "배달 {n}/{total}",
+    "integridade": "상태: {v}%",
+    "distancia": "{m}m 남음",
+    "rotaInfo": "경로: {rota} · {dist}m",
+    "partiu": "출발! 배달 가방 꽉 잡아!",
+    "casaChegando": "고객 집 도착 임박! 초록 구역에서 A!",
+    "entregaPerfeita": "완벽한 배달!",
+    "clienteFeliz": "별점 5점 받았어요!",
+    "jogouMuro": "담 너머로 던졌다!",
+    "passouDireto": "지나쳤지만… 마당엔 도착!",
+    "buzinouDog": "빵빵!",
+    "carameloFugiu": "강아지가 길을 비켜줬어요!",
+    "hitDog": "강아지가 바퀴를 쫓아왔어요!",
+    "hitPoca": "첨벙! 양말이 젖었어요!",
+    "hitBuraco": "덜컹! 음식이 흔들렸어요!",
+    "destaqueInteiro": "무사히 도착! 앱 별점 5점!",
+    "destaqueCaramelo": "경적의 달인! 동네 강아지들도 인정.",
+    "destaqueGeral": "완벽한 배달 {n}/{total}건 완료.",
+    "pedido": {
+     "acai": "뚜껑 없는 아사이볼",
+     "pizza": "대형 페퍼로니 피자",
+     "marmita": "국물 찰랑 도시락",
+     "combo": "버거 세트 + 뚜껑 느슨한 음료",
+     "sushi": "흔들리는 초밥 세트",
+     "pastel": "바삭 튀김 + 사탕수수 주스"
+    },
+    "rota": {
+     "ladeira": "아찔한 언덕길",
+     "buracos": "포트홀 대로",
+     "caramelo": "강아지 골목",
+     "pico": "퇴근길 도심"
+    },
+    "obs": {
+     "acai": "\"가방만은 기울이지 말아주세요!\"",
+     "pizza": "\"치즈가 뚜껑에 붙으면 울어요.\"",
+     "marmita": "\"국물이 위에 있어요, 천천히요.\"",
+     "combo": "\"컵 밀봉이 약해요, 믿습니다.\"",
+     "sushi": "\"초인종 3번 눌러주세요.\"",
+     "pastel": "\"대문 앞 강아지 조심하세요.\""
+    }
+   },
+   "garcom": {
+    "cozinha": "주방 카운터",
+    "hudResumo": "서빙: {servidos} · 청소: {limpos}",
+    "cabecalho": "아찔한 구출: {salvos}",
+    "sustoDireita": "기울었다! 오른쪽으로 →",
+    "sustoEsquerda": "기울었다! ← 왼쪽으로",
+    "salvouAzeitona": "올리브를 살렸다!",
+    "clientesAplaudem": "손님들이 모두 박수쳤어요!",
+    "derrubou": "쟁반이 떨어졌어요!",
+    "caiuFeijao": "엎질렀다! 카운터에서 새로 가져오세요.",
+    "limpo": "반짝반짝!",
+    "chaoBrilhando": "바닥 청소 완료! 미끄러질 일 없어요.",
+    "mesaLimpa": "테이블 정리 끝!",
+    "salaoLimpo": "다음 손님 맞을 준비 완료!",
+    "servido": "서빙 완료!",
+    "clienteSatisfeito": "손님이 아주 만족했어요!",
+    "pratoErrado": "앗! 이 테이블 주문이 아니에요!",
+    "pegouPrato": "쟁반: {prato}",
+    "clienteSaiu": "손님이 기다리다 나가버렸어요…",
+    "destaqueAzeitona": "올리브 생존! 홀 전체 기립박수!",
+    "destaqueSalao": "베테랑 근무! {n}테이블 완벽 서빙.",
+    "destaqueGeral": "{servidos}건 서빙, {limpos}곳 청소 완료.",
+    "prato": {
+     "pf": "오늘의 정식",
+     "suco": "생과일 주스",
+     "sobremesa": "푸딩",
+     "cafe": "에스프레소"
+    }
+   },
+   "diarista": {
+    "comodo": {
+     "sala": "거실",
+     "cozinha": "주방",
+     "quarto": "침실",
+     "banheiro": "욕실"
+    },
+    "comodoTitulo": "방 {n}/{total}: {nome}",
+    "comentarioInicio": "\"주인은 자기가 안 그랬다고 우기는 더러움이네요.\"",
+    "recolheu": "바구니에 쏙!",
+    "brilhando": "반짝반짝!",
+    "manchaDificilLimpa": "사연 있던 얼룩도 사라졌다!",
+    "comodoLimpo": "방 청소 끝!",
+    "comodoConcluido": "방 {n} 완료. 주인은 고맙단 말도 안 하네요.",
+    "progressoComodo": "{a}/{b} 개",
+    "hudResumo": "방 {comodos}/{total} · 처리 {itens}",
+    "cabecalho": "청소: {total}곳 중 {n}곳",
+    "destaqueTestemunhas": "온 집이 깨끗! 양말만 진실을 알지요.",
+    "destaqueGeral": "방 {comodos}곳, {itens}개 처리. 고된 청소였어요."
+   },
+   "servente": {
+    "ordemPedreiro": "미장공 주문",
+    "equilibrio": "균형",
+    "inicio": "\"서둘러! 시멘트는 기다려주지 않아!\"",
+    "maosVazias": "빈손이에요. 자재 창고로!",
+    "pilhaCheia": "더미가 가득! 먼저 전달하세요.",
+    "pegou": "집음: {mat}",
+    "mat": {
+     "tijolo": "벽돌",
+     "cimento": "시멘트",
+     "massa": "모르타르"
+    },
+    "ordemPerfeita": "완벽한 주문! 미장공이 거의 웃었어요.",
+    "ordemTrocada": "순서는 틀렸지만 뭐…",
+    "materialErrado": "그게 아니잖아요!",
+    "derrubou": "떨어졌다!",
+    "tijoloSentimento": "벽돌이 떨어졌어요. 벽돌도 미안해해요.",
+    "pedreiroReclamou": "\"여긴 공사장이야, 산책이 아니라고!\"",
+    "hudResumo": "주문 {ordens} · 낙하 {quedas}",
+    "cabecalho": "전달한 자재: {n}",
+    "destaqueSemQueda": "낙하 0! 미장공도 할 말이 없네요.",
+    "destaqueGeral": "주문 {ordens}건, 자재 {itens}개를 등으로 날랐어요."
+   },
+   "lavajato": {
+    "carro": {
+     "hatch": "빨간 해치백",
+     "sedan": "파란 세단",
+     "pickup": "회색 픽업트럭",
+     "kombi": "노란 밴"
+    },
+    "chegou": "다음 차! 줄은 기다려주지 않아요.",
+    "manchaSaiu": "얼룩이 빠졌다!",
+    "aindaSuja": "얼룩이 남았어요! 먼저 문지르세요.",
+    "brilhando": "반짝반짝!",
+    "donoGostou": "주인은 보지도 않고 계산했어요. 이게 팁이죠.",
+    "etapaEnsaboar": "비누칠",
+    "etapaEsfregar": "문지르기",
+    "etapaEnxaguar": "헹구기",
+    "fila": "대기: {n}대",
+    "hudResumo": "세차 {carros} · 얼룩 {manchas}",
+    "cabecalho": "세차한 차: {n}대",
+    "destaqueFila": "근성으로 줄을 없앴어요. 손가락이 쭈글쭈글.",
+    "destaqueGeral": "차 {carros}대 세차, 얼룩 {manchas}개 제거."
+   },
+   "repositor": {
+    "secao": {
+     "horti": "청과",
+     "laticinios": "유제품",
+     "limpeza": "청소용품",
+     "padaria": "베이커리"
+    },
+    "prod": {
+     "banana": "바나나",
+     "tomate": "토마토",
+     "melancia": "수박",
+     "leite": "우유",
+     "queijo": "치즈",
+     "iogurte": "요거트",
+     "sabao": "비누",
+     "detergente": "세제",
+     "esponja": "스펀지",
+     "pao": "빵",
+     "bolo": "케이크",
+     "rosca": "링 빵"
+    },
+    "faseRepor": "진열대 채우기",
+    "faseCaixa": "계산대",
+    "chamaramCaixa": "\"진열 직원, 계산대로! 지금 당장!\"",
+    "guardou": "제자리에 진열!",
+    "secaoErrada": "그건 {secao} 상품이에요!",
+    "bip": "삑!",
+    "naoLeu": "인식 안 됨! 라벨을 아래로 돌리세요.",
+    "etiquetaEscondida": "라벨이 밑에 있어요! 위/아래로 뒤집기.",
+    "virouMelancia": "수박을 뒤집었어요. 허리가 울어요.",
+    "jingle": "찰칵! 3연속 한 번에 성공!",
+    "hudResumo": "진열 {guardados} · 계산 {escaneados}",
+    "cabecalho": "처리한 상품: {n}",
+    "destaqueImpecavel": "완벽한 근무! 점장은 못 본 척했어요.",
+    "destaqueGeral": "상품 {guardados}개 진열, {escaneados}개 계산."
+   },
+   "panfleteiro": {
+    "dicaTontura": "더위에 어지러워요… 잠깐!",
+    "inicio": "\"웃어요, 탈이 12kg예요!\"",
+    "abanou": "부채질! 시원해요.",
+    "poseVento": "바람에게 포즈. 아무도 못 봤어요.",
+    "poseBoa": "완벽한 포즈! 웃기까지 했어요.",
+    "pegou": "전단지 전달!",
+    "selfie": "셀카!",
+    "selfieMsg": "너무 오래 잡았어요. 셀카만 찍고 가버렸어요.",
+    "ignorou": "그냥 지나가네요…",
+    "tontura": "너무 더워요! 머리가 빙글빙글…",
+    "sinalVermelho": "빨간불: 보행자 등장!",
+    "sinalVerde": "초록불: 한산해요",
+    "calor": "더위",
+    "hudResumo": "전달 {entregues} · 셀카 {selfies}",
+    "cabecalho": "나눠준 전단지: {n}장",
+    "destaqueSelfie": "셀카 {n}번, 전단지는 거의 못 줬어요. 마스코트는 유명해졌네요.",
+    "destaqueGeral": "땡볕 아래 전단지 {entregues}장 전달."
+   }
+  }
+ }
+}

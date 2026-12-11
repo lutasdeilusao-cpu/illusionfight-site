@@ -1,0 +1,23 @@
+{
+ "esquema": 7,
+ "empregos": [
+  "entregador",
+  "garcom",
+  "diarista",
+  "servente",
+  "lavajato",
+  "repositor",
+  "panfleteiro"
+ ],
+ "rotacao": "semanal: cada dia sorteia entre os não usados; ao usar os 7, zera a máscara",
+ "mesadaDiaria": 30,
+ "pagamento": {
+  "primeiraSessao": 40,
+  "sessaoExtra": 20,
+  "bonusPrimeira": 0.1,
+  "bonusExtra": 0.05,
+  "desempenhoMax": 100,
+  "arredondamento": "RoundJs (Math.round do JS)"
+ },
+ "limiteHistorico": 24
+}

@@ -1,5 +1,7 @@
+import { MERCADO_ITENS } from '../data/tama2Economy'
 import { dataLocalHoje } from '../data/tama2Economy'
 import { trackTama } from '../engine/tamaAnalytics'
+import { creditarTrabalho, criarSlicesV5, gastarTrabalho, migrarV4ParaV5 } from './tamaSaveV5'
 
 export const SOCIAL_WINDOW_MS = 60 * 60 * 1000
 export const SOCIAL_FULL_USES = 3
@@ -7,12 +9,13 @@ export const SOCIAL_REDUCED_USES = 1
 export const SOCIAL_REDUCED_MULTIPLIER = 0.25
 export const STREAK_FREEZES_PER_WEEK = 1
 
-export const TAMA_SAVE_VERSION = 4
+export const TAMA_SAVE_VERSION = 5 // v5 = esquema 7 da Unity (ver tamaSaveV5.js)
 export const TAMA_COMODOS = Object.freeze(['sala', 'cozinha', 'banheiro', 'quarto', 'quintal'])
 export const MOEDAS_PASSEIO = 15
 
 const MINUTO_MS = 60_000
 export const MAX_PASSEIO_MS = 30 * MINUTO_MS
+export const MAX_SAIDA_LONGA_MS = 25 * 60 * MINUTO_MS
 export const MAX_PROX_PASSEIO_MS = 240 * MINUTO_MS
 const MAX_REACAO_MS = 10_000
 const MAX_FALA_MS = 10_000
@@ -49,11 +52,14 @@ export function sortearDuracaoPasseioMs() {
   return minutos * MINUTO_MS
 }
 
-export function sortearPresentePasseio() {
-  const sorte = Math.floor(Math.random() * 4)
-  if (sorte === 0) return 'moedas'
-  if (sorte === 1) return 'fruta_doce'
-  return ''
+export function sortearPresentePasseio(tier = 0, rng = Math.random) {
+  const sorte = Math.floor(rng() * 100)
+  const totalMoedas = [15, 20, 30, 42, 30][tier]
+  if (sorte < [15, 30, 45, 50, 0][tier]) return { itemId: '', moedas: totalMoedas }
+  if (sorte >= [30, 60, 85, 100, 100][tier]) return { itemId: '', moedas: 0 }
+  const tierAlvo = [1, 1, 2, 2 + Math.floor(rng() * 2), sorte < 85 ? 3 : 4][tier]
+  const itens = MERCADO_ITENS.filter((i) => !i.permanente && i.tier === tierAlvo && i.categoria !== 'passeio')
+  return { itemId: itens[Math.floor(rng() * itens.length)].id, moedas: tier === 4 ? totalMoedas : 0 }
 }
 
 /**
@@ -63,8 +69,10 @@ export function protegerTimersPet(pet, now = Date.now()) {
   if (!pet) return pet
   const ultimoTick = !pet.ultimoTick || pet.ultimoTick > now ? now : pet.ultimoTick
   const saiuEm = pet.saiuEm > now ? now : Math.max(0, Number(pet.saiuEm) || 0)
-  const voltaEmRaw = Math.max(0, Number(pet.voltaEm) || 0)
-  const voltaEm = voltaEmRaw > 0 ? Math.min(voltaEmRaw, now + MAX_PASSEIO_MS) : 0
+  const longa = pet.saidaTipo === 'role' || pet.saidaTipo === 'ferias' // rolê/férias: duração própria (até 24 h)
+  let voltaEmRaw = Math.max(0, Number(pet.voltaEm) || 0)
+  if (longa && voltaEmRaw > 0 && Number(pet.saiuEm) > now) voltaEmRaw = now + (voltaEmRaw - pet.saiuEm) // relógio voltou: não encurta
+  const voltaEm = voltaEmRaw > 0 ? Math.min(voltaEmRaw, now + (longa ? MAX_SAIDA_LONGA_MS : MAX_PASSEIO_MS)) : 0
   const proxRaw = Math.max(0, Number(pet.proximoPasseioEm) || 0)
   const proximoPasseioEm = proxRaw > now + MAX_PROX_PASSEIO_MS ? now + MAX_PROX_PASSEIO_MS : proxRaw
   const reacaoAteRaw = Math.max(0, Number(pet.reacaoAte) || 0)
@@ -127,6 +135,10 @@ export function migrarSaveTama(persisted, fromVersion = 0, now = Date.now()) {
     }
   }
 
+  // v4 -> v5: esquema 7 (economia de trabalho, álbum, conquistas, saídas). Aditivo e idempotente:
+  // roda sempre, só preenche o que falta.
+  state = migrarV4ParaV5(state)
+
   // Sanitiza timers mesmo na versão corrente (proteção contra relógio voltando entre sessões)
   if (Array.isArray(state.pets)) {
     state.pets = state.pets.map((p) => protegerTimersPet(p, now))
@@ -171,6 +183,7 @@ export const tamaProgressDefaults = {
   tutorialsSkipped: false,
   streakFreeze: null,
   streakFreezeNotice: false,
+  ...criarSlicesV5(),
 }
 
 export function tamaProgressActions(set) {
@@ -183,6 +196,25 @@ export function tamaProgressActions(set) {
       }))
     },
     dismissStreakFreezeNotice: () => set({ streakFreezeNotice: false }),
+    // Único caminho para mexer no Dinheiro de Trabalho (um set atômico). origem 'compra' = gancho de IAP.
+    creditarTrabalho: (valor, origem = 'emprego', sku = '') => {
+      let ok = false
+      set((s) => {
+        const t = creditarTrabalho(s.trabalho, valor, origem, sku)
+        ok = Boolean(t)
+        return t ? { trabalho: t } : {}
+      })
+      return ok
+    },
+    gastarTrabalho: (valor, motivo = 'compra') => {
+      let ok = false
+      set((s) => {
+        const t = gastarTrabalho(s.trabalho, valor, motivo)
+        ok = Boolean(t)
+        return t ? { trabalho: t } : {}
+      })
+      return ok
+    },
   }
 }
 

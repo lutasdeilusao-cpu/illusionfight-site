@@ -42,6 +42,10 @@
       "passear": {
         "title": "Time for a walk",
         "body": "Your pet may go out on its own or when you choose Walk. It returns in 10 to 30 minutes, even with the game closed, and sometimes brings a gift."
+      },
+      "esconde": {
+        "title": "Hide and Seek",
+        "body": "Your pet is hiding in one of the rooms! Tap objects to investigate, swipe or use the tabs to change rooms, and ask for a Hint when you get stuck."
       }
     },
     "brand": {
@@ -556,6 +560,18 @@
         "A game from the Lutas de Ilusão universe",
         "Illusion Fight"
       ]
+    },
+    "esconde": {
+      "btnDica": "Hint",
+      "btnSair": "Leave",
+      "dicaToque": "Tap objects to investigate",
+      "cenaAria": "Hide and seek scene",
+      "comodosAria": "Rooms",
+      "objetosAria": "Room objects",
+      "achouRecompensa": "Found! Tap to continue",
+      "marcado": "Checked",
+      "dicaTeclado": "Arrows: pick · Enter: investigate · Q/E: room · H: hint · Esc: leave",
+      "continuar": "Continue"
     }
   },
   "games": {

@@ -1,0 +1,18 @@
+{
+ "esquema": 7,
+ "acoesPagasPorDia": 10,
+ "acaoPagaMoedasPorDegrau": 5,
+ "minigameMoedasPorDia": 180,
+ "passeiosPremiadosPorDia": 3,
+ "passeiosPremiadosComAltar": 4,
+ "moedasPasseio": 15,
+ "figurinhasPasseioMax": 12,
+ "buffsPremium75minPorUnidade": {
+  "decay_fome": 4,
+  "decay_higiene": 6,
+  "decay_diversao": 6,
+  "decay_energia": 5,
+  "desconto_minigame": 5,
+  "xp_bonus": 1
+ }
+}

@@ -1,0 +1,32 @@
+/* Idioma do Tama: fonte CJK sob demanda + seletor em retrato */
+.t2-lang-root { display: contents; }
+
+.t2-lang-ja .t2-root, .t2-lang-ja .t2-root * { font-family: 'LDI Tama JA', 'Noto Sans CJK JP', 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', 'Inter', system-ui, sans-serif; }
+.t2-lang-ko .t2-root, .t2-lang-ko .t2-root * { font-family: 'LDI Tama KO', 'Noto Sans CJK KR', 'Noto Sans KR', 'Malgun Gothic', 'Inter', system-ui, sans-serif; }
+.t2-lang-zh-Hans .t2-root, .t2-lang-zh-Hans .t2-root * { font-family: 'LDI Tama SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Inter', system-ui, sans-serif; }
+.t2-lang-zh-Hant .t2-root, .t2-lang-zh-Hant .t2-root * { font-family: 'LDI Tama TC', 'Noto Sans CJK TC', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', 'Inter', system-ui, sans-serif; }
+
+/* CJK não tem caixa-alta/espaço entre palavras: letter-spacing aberto e
+   uppercase só atrapalham, e a quebra precisa aceitar qualquer caractere */
+.t2-lang-ja .t2-root, .t2-lang-ko .t2-root, .t2-lang-zh-Hans .t2-root, .t2-lang-zh-Hant .t2-root,
+.t2-lang-ja .t2-root *, .t2-lang-ko .t2-root *, .t2-lang-zh-Hans .t2-root *, .t2-lang-zh-Hant .t2-root * {
+  letter-spacing: 0;
+  text-transform: none;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  line-break: strict;
+}
+.t2-lang-ko .t2-root, .t2-lang-ko .t2-root * { word-break: keep-all; }
+
+.t2-idiomas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.t2-idioma-btn {
+  min-height: 54px; font-size: 0.95rem; font-weight: 800; white-space: nowrap; padding: 0 4px; color: #f5f0ff;
+  background: none; border: solid transparent; border-width: 14px 22px;
+  border-image: var(--tid-botao) 100 fill / 14px 22px stretch;
+}
+.t2-idioma-btn.is-on { border-image-source: var(--tid-foco); color: #fff7e0; text-shadow: 0 1px 2px #000; }
+.t2-idioma-btn[lang='ja'] { font-family: 'LDI Tama Rotulo ja', 'Noto Sans CJK JP', sans-serif !important; }
+.t2-idioma-btn[lang='ko'] { font-family: 'LDI Tama Rotulo ko', 'Noto Sans CJK KR', sans-serif !important; }
+.t2-idioma-btn[lang='zh-Hans'] { font-family: 'LDI Tama Rotulo zh-Hans', 'Noto Sans CJK SC', sans-serif !important; }
+.t2-idioma-btn[lang='zh-Hant'] { font-family: 'LDI Tama Rotulo zh-Hant', 'Noto Sans CJK TC', sans-serif !important; }
+@media (min-width: 700px) { .t2-idiomas { grid-template-columns: repeat(4, 1fr); } }

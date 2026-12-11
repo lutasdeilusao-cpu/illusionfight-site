@@ -88,14 +88,10 @@ export const PERS_NOME_KEY = {
   COMICO: 'comico',
 }
 
-import { FALAS_CRIATURA as FALAS_PT } from './falas-criatura-pt'
-import { FALAS_CRIATURA as FALAS_EN } from './falas-criatura-en'
-import { FALAS_CRIATURA as FALAS_ES } from './falas-criatura-es'
-
-const FALAS_MAP = { pt: FALAS_PT, en: FALAS_EN, es: FALAS_ES }
+import { falasDoIdioma } from './tamaFalas'
 
 export function getFala(tipo, chave, criaturaId, tFn, locale) {
-  const FALAS = FALAS_MAP[locale] || FALAS_PT
+  const FALAS = falasDoIdioma(locale)
   console.log('[FALA] locale=' + locale + ' tipo=' + tipo + ' chave=' + chave + ' criaturaId=' + criaturaId + ' hasFALAS=' + (criaturaId && FALAS[criaturaId] ? 'YES' : 'NO'))
   if (tFn) {
     const tipoKey = PERS_NOME_KEY[tipo] || 'carente'

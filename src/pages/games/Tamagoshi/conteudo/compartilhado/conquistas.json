@@ -1,0 +1,122 @@
+{
+ "esquema": 7,
+ "moeda": "trabalho",
+ "feitosEmprego": [
+  "entregador_3_comidas_dia",
+  "garcom_5_sem_derrubar",
+  "diarista_tudo_no_tempo",
+  "servente_sem_derrubar",
+  "lavajato_3_carros",
+  "repositor_3_seguidos",
+  "panfleteiro_10_mascote"
+ ],
+ "conquistas": [
+  {
+   "id": "t_01",
+   "premio": 25,
+   "meta": 1,
+   "feito": "entregador_3_comidas_dia"
+  },
+  {
+   "id": "t_02",
+   "premio": 30,
+   "meta": 1,
+   "feito": "garcom_5_sem_derrubar"
+  },
+  {
+   "id": "t_03",
+   "premio": 30,
+   "meta": 1,
+   "feito": "diarista_tudo_no_tempo"
+  },
+  {
+   "id": "t_04",
+   "premio": 35,
+   "meta": 1,
+   "feito": "servente_sem_derrubar"
+  },
+  {
+   "id": "t_05",
+   "premio": 35,
+   "meta": 1,
+   "feito": "lavajato_3_carros"
+  },
+  {
+   "id": "t_06",
+   "premio": 30,
+   "meta": 1,
+   "feito": "repositor_3_seguidos"
+  },
+  {
+   "id": "t_07",
+   "premio": 35,
+   "meta": 1,
+   "feito": "panfleteiro_10_mascote"
+  },
+  {
+   "id": "t_08",
+   "premio": 90,
+   "meta": 7
+  },
+  {
+   "id": "t_09",
+   "premio": 20,
+   "meta": 1
+  },
+  {
+   "id": "t_10",
+   "premio": 60,
+   "meta": 5
+  },
+  {
+   "id": "t_11",
+   "premio": 110,
+   "meta": 3
+  },
+  {
+   "id": "t_12",
+   "premio": 20,
+   "meta": 1
+  },
+  {
+   "id": "t_13",
+   "premio": 50,
+   "meta": 3
+  },
+  {
+   "id": "t_14",
+   "premio": 125,
+   "meta": 36
+  },
+  {
+   "id": "t_15",
+   "premio": 40,
+   "meta": 1
+  },
+  {
+   "id": "t_16",
+   "premio": 80,
+   "meta": 6
+  },
+  {
+   "id": "t_17",
+   "premio": 75,
+   "meta": 6
+  },
+  {
+   "id": "t_18",
+   "premio": 150,
+   "meta": 72
+  },
+  {
+   "id": "t_19",
+   "premio": 25,
+   "meta": 5
+  },
+  {
+   "id": "t_20",
+   "premio": 50,
+   "meta": 7
+  }
+ ]
+}

@@ -1,0 +1,172 @@
+{
+ "slots": [
+  {
+   "id": "tapete",
+   "camada": "chao",
+   "posicao": {
+    "x": 0.49375,
+    "y": 0.181944
+   },
+   "ancora": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "escala": {
+    "x": 0.56875,
+    "y": 0.297222
+   },
+   "sombra": false,
+   "esconderijo": {
+    "ativo": true,
+    "posicao": {
+     "x": 0.492188,
+     "y": 0.113889
+    }
+   }
+  },
+  {
+   "id": "vaso-grande",
+   "camada": "fundo",
+   "posicao": {
+    "x": 0.224219,
+    "y": 0.413889
+   },
+   "ancora": {
+    "x": 0.5,
+    "y": 0
+   },
+   "escala": {
+    "x": 0.154688,
+    "y": 0.366667
+   },
+   "sombra": true,
+   "esconderijo": {
+    "ativo": true,
+    "posicao": {
+     "x": 0.225,
+     "y": 0.486111
+    }
+   }
+  },
+  {
+   "id": "caminha",
+   "camada": "fundo",
+   "posicao": {
+    "x": 0.825,
+    "y": 0.363889
+   },
+   "ancora": {
+    "x": 0.5,
+    "y": 0
+   },
+   "escala": {
+    "x": 0.190625,
+    "y": 0.2
+   },
+   "sombra": true,
+   "esconderijo": {
+    "ativo": true,
+    "posicao": {
+     "x": 0.815625,
+     "y": 0.438889
+    }
+   }
+  },
+  {
+   "id": "casinha",
+   "camada": "frente",
+   "posicao": {
+    "x": 0.085156,
+    "y": 0.333333
+   },
+   "ancora": {
+    "x": 0.5,
+    "y": 0
+   },
+   "escala": {
+    "x": 0.179688,
+    "y": 0.302778
+   },
+   "sombra": true,
+   "esconderijo": {
+    "ativo": true,
+    "posicao": {
+     "x": 0.098437,
+     "y": 0.422222
+    }
+   }
+  },
+  {
+   "id": "arranhador",
+   "camada": "frente",
+   "posicao": {
+    "x": 0.926562,
+    "y": 0.372222
+   },
+   "ancora": {
+    "x": 0.5,
+    "y": 0
+   },
+   "escala": {
+    "x": 0.125,
+    "y": 0.430556
+   },
+   "sombra": true,
+   "esconderijo": {
+    "ativo": true,
+    "posicao": {
+     "x": 0.939063,
+     "y": 0.577778
+    }
+   }
+  },
+  {
+   "id": "brinquedo",
+   "camada": "frente",
+   "posicao": {
+    "x": 0.220312,
+    "y": 0.325
+   },
+   "ancora": {
+    "x": 0.5,
+    "y": 0
+   },
+   "escala": {
+    "x": 0.09375,
+    "y": 0.119444
+   },
+   "sombra": true,
+   "esconderijo": {
+    "ativo": false,
+    "posicao": {
+     "x": 0,
+     "y": 0
+    }
+   }
+  },
+  {
+   "id": "pote",
+   "camada": "frente",
+   "posicao": {
+    "x": 0.935937,
+    "y": 0.233333
+   },
+   "ancora": {
+    "x": 0.5,
+    "y": 0
+   },
+   "escala": {
+    "x": 0.115625,
+    "y": 0.111111
+   },
+   "sombra": true,
+   "esconderijo": {
+    "ativo": false,
+    "posicao": {
+     "x": 0,
+     "y": 0
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,241 @@
+{
+ "id": "pracinha",
+ "largura": 2560,
+ "altura": 1600,
+ "nivelAmizade": 1,
+ "spawn": {
+  "x": 1280,
+  "y": 230
+ },
+ "portaoSaida": {
+  "x": 1280,
+  "y": 135,
+  "r": 85
+ },
+ "bloqueiosRect": [
+  {
+   "x": 0,
+   "y": 0,
+   "w": 2560,
+   "h": 90
+  },
+  {
+   "x": 0,
+   "y": 1510,
+   "w": 2560,
+   "h": 90
+  },
+  {
+   "x": 0,
+   "y": 0,
+   "w": 90,
+   "h": 1600
+  },
+  {
+   "x": 2470,
+   "y": 0,
+   "w": 90,
+   "h": 1600
+  },
+  {
+   "x": 1100,
+   "y": 710,
+   "w": 360,
+   "h": 210
+  },
+  {
+   "x": 420,
+   "y": 620,
+   "w": 170,
+   "h": 65
+  },
+  {
+   "x": 1970,
+   "y": 620,
+   "w": 170,
+   "h": 65
+  }
+ ],
+ "bloqueiosCirculo": [
+  {
+   "x": 520,
+   "y": 1140,
+   "r": 65
+  },
+  {
+   "x": 2040,
+   "y": 1140,
+   "r": 65
+  },
+  {
+   "x": 860,
+   "y": 1280,
+   "r": 42
+  },
+  {
+   "x": 1700,
+   "y": 1280,
+   "r": 42
+  }
+ ],
+ "pontos": [
+  {
+   "id": "fl_1",
+   "tipo": "cheirar",
+   "x": 740,
+   "y": 420,
+   "r": 80,
+   "sprite": "flores_cheirar"
+  },
+  {
+   "id": "fl_2",
+   "tipo": "cheirar",
+   "x": 1820,
+   "y": 420,
+   "r": 80,
+   "sprite": "flores_cheirar"
+  },
+  {
+   "id": "fl_3",
+   "tipo": "cheirar",
+   "x": 460,
+   "y": 920,
+   "r": 80,
+   "sprite": "flores_cheirar"
+  },
+  {
+   "id": "fl_4",
+   "tipo": "cheirar",
+   "x": 2100,
+   "y": 920,
+   "r": 80,
+   "sprite": "flores_cheirar"
+  },
+  {
+   "id": "cv_1",
+   "tipo": "cavar",
+   "x": 620,
+   "y": 1340,
+   "r": 80,
+   "sprite": "montinho_terra"
+  },
+  {
+   "id": "cv_2",
+   "tipo": "cavar",
+   "x": 1940,
+   "y": 1340,
+   "r": 80,
+   "sprite": "montinho_terra"
+  },
+  {
+   "id": "cv_3",
+   "tipo": "cavar",
+   "x": 1560,
+   "y": 380,
+   "r": 80,
+   "sprite": "montinho_terra"
+  },
+  {
+   "id": "cv_4",
+   "tipo": "cavar",
+   "x": 980,
+   "y": 380,
+   "r": 80,
+   "sprite": "montinho_terra"
+  },
+  {
+   "id": "pc_1",
+   "tipo": "poca",
+   "x": 860,
+   "y": 820,
+   "r": 85,
+   "sprite": "poca_agua"
+  },
+  {
+   "id": "pc_2",
+   "tipo": "poca",
+   "x": 1700,
+   "y": 820,
+   "r": 85,
+   "sprite": "poca_agua"
+  },
+  {
+   "id": "pc_3",
+   "tipo": "poca",
+   "x": 1280,
+   "y": 1220,
+   "r": 85,
+   "sprite": "poca_agua"
+  },
+  {
+   "id": "ft_1",
+   "tipo": "foto",
+   "x": 1280,
+   "y": 590,
+   "r": 90,
+   "sprite": "placa_foto"
+  }
+ ],
+ "propsFrente": [
+  {
+   "sprite": "arvore",
+   "x": 520,
+   "y": 1140,
+   "w": 300,
+   "h": 360
+  },
+  {
+   "sprite": "arvore",
+   "x": 2040,
+   "y": 1140,
+   "w": 300,
+   "h": 360
+  },
+  {
+   "sprite": "poste",
+   "x": 860,
+   "y": 1280,
+   "w": 110,
+   "h": 240
+  },
+  {
+   "sprite": "poste",
+   "x": 1700,
+   "y": 1280,
+   "w": 110,
+   "h": 240
+  }
+ ],
+ "bichos": [
+  {
+   "tipo": "borboleta",
+   "x": 760,
+   "y": 500
+  },
+  {
+   "tipo": "borboleta",
+   "x": 1780,
+   "y": 500
+  },
+  {
+   "tipo": "borboleta",
+   "x": 1280,
+   "y": 1060
+  },
+  {
+   "tipo": "pombo",
+   "x": 1020,
+   "y": 640
+  },
+  {
+   "tipo": "pombo",
+   "x": 1540,
+   "y": 640
+  },
+  {
+   "tipo": "pombo",
+   "x": 1180,
+   "y": 1100
+  }
+ ]
+}

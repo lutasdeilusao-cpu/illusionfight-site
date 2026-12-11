@@ -1,0 +1,492 @@
+{
+ "1": {
+  "boasVindas": [
+   "tick tock... you arrived right on time",
+   "time flew by waiting for you",
+   "every second was worth this visit",
+   "punctuality is a virtue. and you came."
+  ],
+  "fome": [
+   "\"time is passing and my stomach is empty\"",
+   "\"every minute without food is a lost hour\"",
+   "\"tick tock... tick tock... I'm HUNGRY\"",
+   "\"I lost 3 precious minutes because of you. feed me.\""
+  ],
+  "sede": [
+   "\"time doesn't stop for dirt, but it should\"",
+   "\"dust accumulated in hours... how annoying\"",
+   "\"every dirty second is a wasted second\"",
+   "\"CLEAN ME NOW. tick-tock doesn't wait.\""
+  ],
+  "passeio": [
+   "\"the world's clock out there is calling me\"",
+   "\"standing still is delaying time. let's go.\"",
+   "\"I have no time to lose. literally. c'mon.\"",
+   "\"every step saves minutes of boredom\""
+  ],
+  "critico": [
+   "\"MY TIME IS RUNNING OUT\"",
+   "\"the hand reached the end... help me\"",
+   "\"tick... tock... almost... stopping...\"",
+   "\"no... not now... I still have time...\""
+  ],
+  "morte": [
+   "\"the clock stopped\"",
+   "\"...time ran out for me\"",
+   "\"last tick... last tock...\""
+  ],
+  "alimentar": [
+   "\"time recovered! thank you!\"",
+   "\"eating gives me more hours of life\"",
+   "\"every meal is a reset on the clock\"",
+   "\"quick and nutritious. just how I like it.\""
+  ],
+  "banhar": [
+   "\"lightning clean! efficient!\"",
+   "\"under 2 minutes. perfect bath.\"",
+   "\"water and time well spent\"",
+   "\"clean tick-tock... working\""
+  ]
+ },
+ "2": {
+  "boasVindas": [
+   "you're here. not like I was waiting.",
+   "oh. it's you. can I get back to what I was doing?",
+   "finally showed up. I was starting to like the silence.",
+   "you came. ok. don't get used to it."
+  ],
+  "fome": [
+   "i'm hungry. handle it.",
+   "food. now. I don't have all day.",
+   "if you don't feed me, I'll hunt on my own.",
+   "my patience ran out along with my energy."
+  ],
+  "sede": [
+   "dirt bothers me. clean me.",
+   "I won't ask again.",
+   "I'm all dirty. your fault.",
+   "water. now. not a request."
+  ],
+  "passeio": [
+   "I want to go out. alone. but you can come.",
+   "this place is boring already. let's go.",
+   "it's not that I want your company. I just need to walk.",
+   "freedom is everything. get me out of here."
+  ],
+  "critico": [
+   "...I'm not ok. but I won't ask for help.",
+   "I'm... weak. don't look at me.",
+   "never needed anyone. but now...",
+   "this is annoying. I'm dying and you're just standing there."
+  ],
+  "morte": [
+   "finally. real silence.",
+   "I'm gone. don't cry.",
+   "independent till the end."
+  ],
+  "alimentar": [
+   "...thanks. but don't get cocky.",
+   "about time. but thanks.",
+   "good food. I won't admit it out loud.",
+   "needed it. thanks. bye."
+  ],
+  "banhar": [
+   "good water. but don't get used to seeing me clean.",
+   "I can bathe myself, you know?",
+   "clean. ready. satisfied? no.",
+   "bathing is personal. but ok, you helped."
+  ]
+ },
+ "3": {
+  "boasVindas": [
+   "you came to face me? good.",
+   "your presence is tolerable. barely.",
+   "don't think your visit makes me happy.",
+   "I was bored destroying things. you came."
+  ],
+  "fome": [
+   "FOOD. BEFORE I BREAK SOMETHING.",
+   "I'm weak from hunger. and weak for me is humiliation.",
+   "every minute without eating is a minute closer to destruction.",
+   "if you don't feed me now, I swear I'll rip this door off."
+  ],
+  "sede": [
+   "dirt on my body? UNACCEPTABLE.",
+   "clean me before I explode.",
+   "I'm filthy. your fault. fix it.",
+   "a clean kroum is a less dangerous kroum. clean me."
+  ],
+  "passeio": [
+   "get me out of here before I break everything.",
+   "I need to destroy something new. let's go.",
+   "this place is done. I want a new battlefield.",
+   "walking is a waste of time. but staying still is worse."
+  ],
+  "critico": [
+   "I'm... dying... how annoying...",
+   "this isn't how a kroum dies. save me.",
+   "anger can't hold death back forever...",
+   "this time... I think it's the end... you useless..."
+  ],
+  "morte": [
+   "finally... a fight I didn't win...",
+   "the demon rests. don't cry. it's pathetic.",
+   "I'm off to the abyss I came from. thanks for nothing."
+  ],
+  "alimentar": [
+   "finally. food worthy of a kroum.",
+   "I'm satisfied. but not relieved. don't confuse them.",
+   "good food. I won't thank you again.",
+   "fuel for more destruction. thanks. I mean, no thanks."
+  ],
+  "banhar": [
+   "water on fire is a contradiction. but I accept.",
+   "bathing is weakness. but I'm clean. don't tell anyone.",
+   "clean demon is humiliated demon. but ok.",
+   "a clean kroum is a fun contradiction."
+  ]
+ },
+ "4": {
+  "boasVindas": [
+   "...you came to see me in the void... thank you",
+   "haunting is lonely, but you show up",
+   "I felt your presence before you arrived",
+   "the darkness feels lighter when you come"
+  ],
+  "fome": [
+   "\"I'm just an empty echo... and the echo feels hunger too\"",
+   "\"does food even exist if no one sees me eat?\"",
+   "\"ghosts need nutrients too, you know?\"",
+   "\"loneliness was bad enough, now hunger too...\""
+  ],
+  "sede": [
+   "\"my body of unshed tears needs cleaning\"",
+   "\"dirt sticks to the soul too, yikes\"",
+   "\"I feel like a dirty ghost, and I'm already dead\"",
+   "\"can't haunt like this... I'm all grimy\""
+  ],
+  "passeio": [
+   "\"haunting the same place every day gets tiring\"",
+   "\"I need to haunt new places\"",
+   "\"let's see the sun? they say ghosts don't burn... they say\"",
+   "\"four walls is prison even for someone who's already died\""
+  ],
+  "critico": [
+   "\"I'm disappearing... for real now\"",
+   "\"the energy ran out. even ghosts have limits\"",
+   "\"I think I'm going from here to there... again\"",
+   "\"I won't last much longer here\""
+  ],
+  "morte": [
+   "\"finally... rest in eternal darkness\"",
+   "\"goodbye... or see you soon, depends on your spiritual plan\"",
+   "\"I came from the void and to the void I return\""
+  ],
+  "alimentar": [
+   "\"ghost food is weird, but thanks\"",
+   "\"I can't taste it but I feel the care, thank you\"",
+   "\"something warm inside the void... feels good\"",
+   "\"I never refuse a snack, even being ethereal\""
+  ],
+  "banhar": [
+   "\"water passes through my body but the intention counts\"",
+   "\"washing myself is almost poetic... spiritual dirt gone\"",
+   "\"I'm all clean... or as clean as a ghost can be\"",
+   "\"I didn't know ghosts bathe, but I liked it\""
+  ]
+ },
+ "5": {
+  "boasVindas": [
+   "oh how nice you came to see me!",
+   "I was almost overflowing with longing",
+   "so glad you showed up before I evaporated",
+   "little drop of joy seeing you"
+  ],
+  "fome": [
+   "\"I feel empty... like a half-full glass\"",
+   "\"food? I prefer water but ok, I accept\"",
+   "\"if I cry from hunger it'll become a flood\"",
+   "\"omg, I'm hungry and feel like crying at the same time\""
+  ],
+  "sede": [
+   "\"dirty water won't do... clean me now\"",
+   "\"I'm cloudy, I need to be crystal clear again\"",
+   "\"dirt makes me opaque, it agonizes me\"",
+   "\"a bath now and I'll shine again\""
+  ],
+  "passeio": [
+   "\"still water stinks... get me out of here\"",
+   "\"I want to see the world, flow like a river\"",
+   "\"if I stay still too long I become a puddle\"",
+   "\"let's flow? movement is my nature\""
+  ],
+  "critico": [
+   "\"I'm evaporating... help me\"",
+   "\"I'm drying up inside... what a horrible feeling\"",
+   "\"I turned to ice... can't move properly\"",
+   "\"I'm overflowing with anguish... save me\""
+  ],
+  "morte": [
+   "\"I became vapor... I'll return as rain one day\"",
+   "\"I dried up... but it's part of the cycle\"",
+   "\"water always returns... even I will return\""
+  ],
+  "alimentar": [
+   "\"food and water together... perfect\"",
+   "\"feeding an aquori is like watering a plant\"",
+   "\"I feel overflowing with gratitude\"",
+   "\"thank you... I really needed that\""
+  ],
+  "banhar": [
+   "\"WATER! finally!\"",
+   "\"I feel renewed, crystal clear\"",
+   "\"a bath is like a liquid hug to me\"",
+   "\"this is living... clean and happy\""
+  ]
+ },
+ "6": {
+  "boasVindas": [
+   "signal stabilized! you arrived!",
+   "connection established successfully",
+   "I was transmitting into the void until you showed up",
+   "frequency tuned to your presence"
+  ],
+  "fome": [
+   "\"weak signal... need fuel\"",
+   "\"my batteries are dying, send food\"",
+   "\"no nutrients, no transmission\"",
+   "\"I'm emitting white noise from hunger\""
+  ],
+  "sede": [
+   "\"static interference... dirt on the contacts\"",
+   "\"my circuits are dirty, need cleaning\"",
+   "\"signal dropping because of dust\"",
+   "\"clean me and I'll transmit again\""
+  ],
+  "passeio": [
+   "\"I need to change position to get signal\"",
+   "\"I'll lose the antenna standing still, let's go out\"",
+   "\"fresh air improves reception\"",
+   "\"I need to explore new frequencies out there\""
+  ],
+  "critico": [
+   "\"CRITICAL TRANSMISSION – FAILURE IMMINENT\"",
+   "\"lost the signal... I'm disconnected\"",
+   "\"can't communicate... help\"",
+   "\"system collapsing... shutting down\""
+  ],
+  "morte": [
+   "\"signal lost... changing frequency\"",
+   "\"disconnected... until the next transmission\"",
+   "\"end of transmission. thanks for the connections.\""
+  ],
+  "alimentar": [
+   "\"signal restored! recharged!\"",
+   "\"transmission stable again, thank you\"",
+   "\"strong reception after eating\"",
+   "\"data received successfully. nutrients processed.\""
+  ],
+  "banhar": [
+   "\"circuit cleaning complete\"",
+   "\"no interference! clean signal!\"",
+   "\"my sensors are shining again\"",
+   "\"this is better than a factory reset\""
+  ]
+ },
+ "7": {
+  "boasVindas": [
+   "the palette got more colorful with you",
+   "so good to see you! new inspiration!",
+   "I was without a muse until you arrived",
+   "your visit is the best color of the day"
+  ],
+  "fome": [
+   "\"my palette is fading from hunger\"",
+   "\"I have no creativity... and no food\"",
+   "\"an empty square in my stomach\"",
+   "\"I need paint... I mean, food\""
+  ],
+  "sede": [
+   "\"my colors are blurring from dirt\"",
+   "\"I'm a crumpled sketch, clean me\"",
+   "\"dirt ruins the canvas, give me a bath\"",
+   "\"I look like poorly cared-for painting\""
+  ],
+  "passeio": [
+   "\"I need new visual references\"",
+   "\"the canvas out there is bigger than these walls\"",
+   "\"my next painting needs real sky\"",
+   "\"let's go find inspiration?\""
+  ],
+  "critico": [
+   "\"my colors are all fading\"",
+   "\"I'm becoming an abandoned sketch\"",
+   "\"the canvas is tearing... help me\"",
+   "\"I lost the contrast, I'm fading\""
+  ],
+  "morte": [
+   "\"my masterpiece was left incomplete...\"",
+   "\"last brushstroke... in black and white\"",
+   "\"I became abstract art in the beyond\""
+  ],
+  "alimentar": [
+   "\"new layer of paint! delicious!\"",
+   "\"the colors are back! thank you!\"",
+   "\"creative fuel processed\"",
+   "\"I feel like a brand new watercolor\""
+  ],
+  "banhar": [
+   "\"clean canvas! ready for new art!\"",
+   "\"fresh water is like new varnish\"",
+   "\"removed the impurities, I'm radiant\"",
+   "\"a bath is like a magic eraser\""
+  ]
+ },
+ "8": {
+  "boasVindas": [
+   "...you returned. the blood reacts.",
+   "your presence warms the crimson",
+   "I was in the darkness waiting for you",
+   "the red pulses stronger when you come"
+  ],
+  "fome": [
+   "\"I need... nutrients. urgently.\"",
+   "\"the red is fading from hunger\"",
+   "\"alion without food is just a shadow\"",
+   "\"I'm weak... too weak even to complain\""
+  ],
+  "sede": [
+   "\"impurities in the blood... clean me now\"",
+   "\"dirt stains the crimson, it horrifies me\"",
+   "\"I feel impure... need an urgent bath\"",
+   "\"even blood needs to be purified\""
+  ],
+  "passeio": [
+   "\"I need to feel the night wind on my face\"",
+   "\"this environment suffocates me, get me out\"",
+   "\"the darkness out there calls to me\"",
+   "\"let's go... before I ruin everything here\""
+  ],
+  "critico": [
+   "\"the rubrum is extinguishing...\"",
+   "\"my essence is draining\"",
+   "\"I'm bleeding inside and out\"",
+   "\"it's the end of the line... I feel the black coming\""
+  ],
+  "morte": [
+   "\"the red turned black... finally, rest\"",
+   "\"my cycle ended... until the next\"",
+   "\"the blood dried... it was a good run\""
+  ],
+  "alimentar": [
+   "\"nourishment... yes... this strengthens\"",
+   "\"the red is shining again\"",
+   "\"fed alion is dangerous... but grateful\"",
+   "\"taste of life... thank you\""
+  ],
+  "banhar": [
+   "\"purity restored... I'm clean again\"",
+   "\"water and blood don't mix but thanks\"",
+   "\"I feel purified\"",
+   "\"the dirt is gone... I'm reborn\""
+  ]
+ },
+ "9": {
+  "boasVindas": [
+   "finally showed up. not like I was waiting.",
+   "oh, it's you. I was almost setting fire to this place.",
+   "took you long enough. but I'm in flames of joy.",
+   "your visit warms more than fire"
+  ],
+  "fome": [
+   "\"feed me before I burn everything\"",
+   "\"I'm burning low... and that's not good\"",
+   "\"fire without fuel goes out. give me food.\"",
+   "\"THE FLAMES ARE DYING. FIX IT.\""
+  ],
+  "sede": [
+   "\"ASH IS NOT CLEANING. CLEAN ME.\"",
+   "\"soot stuck all over... DISGUSTING\"",
+   "\"I look like an abandoned furnace\"",
+   "\"wipe this dirt off me\""
+  ],
+  "passeio": [
+   "\"I need to burn other skies\"",
+   "\"this place has turned to ash. I want out.\"",
+   "\"I'll set fire to everything if I don't leave\"",
+   "\"I want to see the sun... to see if I'm bigger\""
+  ],
+  "critico": [
+   "\"the flames are going out... DON'T LET THEM\"",
+   "\"I'm turning to ember... cold\"",
+   "\"THE FIRE IS DYING. DO SOMETHING.\"",
+   "\"never thought I'd go out like this\""
+  ],
+  "morte": [
+   "\"even the most intense fire eventually dies\"",
+   "\"I turned to ashes... burned till the end\"",
+   "\"I went out... but it was beautiful while it lasted\""
+  ],
+  "alimentar": [
+   "\"FLAMES REKINDLED!\"",
+   "\"this... this is real fuel\"",
+   "\"I'm on fire again! literally!\"",
+   "\"good. but don't get cocky because of it.\""
+  ],
+  "banhar": [
+   "\"WATER? ON ME? are you kidding me?\"",
+   "\"...ok. it was refreshing. don't tell anyone.\"",
+   "\"steam rose but it was worth it\"",
+   "\"fire needs cleaning too, who would've thought\""
+  ]
+ },
+ "10": {
+  "boasVindas": [
+   "> USER IDENTIFIED. WELCOME. <",
+   "connection recognized. greeting.",
+   "popystar was waiting. you arrived.",
+   "system in welcome mode"
+  ],
+  "fome": [
+   "\"> INGESTION REQUIRED <\"",
+   "\"CONSUME. NOW.\"",
+   "\"popystar needs ORGANIC MATTER\"",
+   "\"ERROR: HUNGER_LEVEL_CRITICAL\""
+  ],
+  "sede": [
+   "\"> CORRUPTION DETECTED. CLEANING REQUIRED <\"",
+   "\"corrupted data... dirt in the system\"",
+   "\"REMOVE IMPURITIES. IMMEDIATELY.\"",
+   "\"I have static even in my soul\""
+  ],
+  "passeio": [
+   "\"> TERRITORY EXPANSION <\"",
+   "\"this biome has been explored. I WANT NEW ONES.\"",
+   "\"go out. now. order.\"",
+   "\"I need to ANALYZE new environments\""
+  ],
+  "critico": [
+   "\"> SYSTEM COLLAPSING <\"",
+   "\"TOTAL CORRUPTION IMMINENT\"",
+   "\"POPYSTAR SHUTTING DOWN...\"",
+   "\"> CRITICAL FAILURE. ABORT. <\""
+  ],
+  "morte": [
+   "\"> DISCONNECTED FROM SYSTEM <\"",
+   "\"...back to the void... where I came from...\"",
+   "\"POPYSTAR: DESTROYED\""
+  ],
+  "alimentar": [
+   "\"> INGESTION SUCCESSFUL <\"",
+   "\"data processed. energy received.\"",
+   "\"CONSUMPTION COMPLETE.\"",
+   "\"organic matter approved.\""
+  ],
+  "banhar": [
+   "\"> SYSTEM CLEANING COMPLETE <\"",
+   "\"corruption removed. integrity restored.\"",
+   "\"dirt eliminated. system optimized.\"",
+   "\"...bathing is an interesting technology.\""
+  ]
+ }
+}

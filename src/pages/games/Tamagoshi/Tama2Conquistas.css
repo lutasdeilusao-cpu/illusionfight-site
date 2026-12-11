@@ -1,0 +1,154 @@
+.tconq-dialogo {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: max(10px, env(safe-area-inset-top)) 8px max(10px, env(safe-area-inset-bottom));
+  border: 0;
+  background: transparent;
+  color: #f5f0ff;
+}
+
+.tconq-dialogo[open] {
+  display: grid;
+  place-items: center;
+}
+
+.tconq-dialogo::backdrop {
+  background: rgb(8 2 14 / 84%);
+}
+
+.tconq-dialogo .tconq-folha {
+  min-height: 0;
+  margin: 0;
+}
+
+.tconq-total {
+  color: #ffc857;
+  font-weight: 800;
+  text-align: center;
+}
+
+.tconq-folha .tconq-grade,
+.tconq-folha .tconq-tarefas {
+  flex: 0 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 4px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}
+
+.tconq-grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  text-align: center;
+}
+
+.tconq-grade li {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 3px 12px;
+  border-bottom: 1px solid rgb(245 240 255 / 15%);
+  overflow-wrap: anywhere;
+}
+
+.tconq-grade .tconq-destaque {
+  outline: 2px solid #ffc857;
+  outline-offset: -2px;
+}
+
+.tconq-medalha {
+  width: clamp(50px, 18vw, 80px);
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.tconq-grade h3,
+.tconq-grade p {
+  margin: 0;
+}
+
+.tconq-grade h3 {
+  font-size: 0.95rem;
+}
+
+.tconq-grade p {
+  flex: 1;
+  font-size: 0.82rem;
+}
+
+.tconq-grade progress {
+  width: min(100%, 7rem);
+  height: 0.55rem;
+  accent-color: #ffc857;
+}
+
+.tconq-grade span,
+.tconq-grade small {
+  font-size: 0.77rem;
+}
+
+.tconq-tarefas {
+  display: grid;
+  gap: 8px;
+}
+
+.tconq-tarefa {
+  display: grid;
+  width: 100%;
+  justify-items: start;
+  gap: 4px;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.tconq-tarefa small,
+.tconq-tarefa span {
+  color: #ffc857;
+}
+
+.tconq-aviso {
+  position: fixed;
+  z-index: 10001;
+  inset: max(12px, env(safe-area-inset-top)) 10px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: min(440px, calc(100% - 20px));
+  margin: 0 auto;
+  padding: 6px;
+  border: solid transparent;
+  border-width: 15px 22px;
+  border-image: var(--alb-balao) 100 fill / 15px 22px stretch;
+  color: #f5f0ff;
+  font-weight: 800;
+  white-space: pre-line;
+  pointer-events: none;
+}
+
+.tconq-aviso img {
+  flex: 0 0 48px;
+  width: 48px;
+}
+
+@media (min-width: 800px) {
+  .tconq-dialogo .tconq-folha {
+    max-width: 590px;
+  }
+
+  .tconq-grade {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

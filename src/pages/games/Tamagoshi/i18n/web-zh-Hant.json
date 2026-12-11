@@ -1,0 +1,141 @@
+{
+ "tama": {
+  "creditos": {
+   "subtitulo": "LDI Tama · 製作團隊、音樂與音訊授權",
+   "cc0": "CC0 1.0",
+   "comercial": "商用授權",
+   "titulo": "📜 製作人員",
+   "audioTitulo": "音訊與授權",
+   "linhas": [
+    "LDI Tama",
+    "",
+    "創作與監製",
+    "Isaias Leal",
+    "",
+    "音樂",
+    "Isaias Leal Music · 妮娜電台",
+    "",
+    "Lutas de Ilusão 宇宙中的遊戲",
+    "Illusion Fight"
+   ],
+   "licencaPropria": "素材包自帶授權"
+  },
+  "opcoes": {
+   "somFundoLabel": "背景音",
+   "somFundoAmbiente": "🌿 環境音",
+   "creditos": "📜 製作人員與授權",
+   "volumeMusicaLabel": "音樂／環境音音量",
+   "confirmar": "確認",
+   "somFundoHint": "可選擇樂園環境音或妮娜電台（開啟其中一個，另一個會關閉）。",
+   "volumeEfeitosLabel": "音效音量",
+   "somFundoRadio": "📻 妮娜電台",
+   "efeitosLabel": "音效與寵物叫聲（SFX）"
+  },
+  "casa": {
+   "presenteMoedas": "{nome}從散步帶回了 +{moedas} 🪙！",
+   "pularCaminhada": "點擊或按 Enter 跳過散步",
+   "fora": "{nome}出去散步了，很快就回來！",
+   "dormindo": "換房間之前，先叫醒{nome}。",
+   "cozinha": "廚房",
+   "quarto": "臥室",
+   "banheiro": "浴室",
+   "sala": "客廳",
+   "presenteItem": "{nome}從散步帶回了{item}！",
+   "voltou": "{nome}散步回來啦！",
+   "passear": "散步",
+   "quintal": "後院",
+   "aria": "家裡的房間"
+  },
+  "reacoes": {
+   "andando": "散步中",
+   "carinho": "摸摸",
+   "cutucar": "搔癢"
+  },
+  "mercado": {
+   "itens": {
+    "sabonete_espuma": {
+     "desc": "清潔 +55 · 心情 +15 · XP +35"
+    },
+    "shampoo_brilho": {
+     "desc": "清潔 100% · 心情 +25 · XP +60"
+    },
+    "nectar_ancestral": {
+     "desc": "飽腹 100% · 體力 +35 · XP +80"
+    },
+    "soneca_dourada": {
+     "desc": "體力立即 +65 · 心情 +10 · XP +30"
+    },
+    "bolinho_real": {
+     "desc": "飽腹 +65 · 心情 +20 · XP +45"
+    },
+    "fruta_doce": {
+     "desc": "飽腹 +45 · 體力 +12 · XP +28"
+    }
+   }
+  },
+  "santuario": {
+   "dicaGamepadBase": "🎮 方向鍵 + A　L／R 換房間　X 摸摸　Y 聊天　+ 設定",
+   "dicaGamepadTrocar": "LB／RB 換寵物",
+   "dicaTecladoBase": "⌨️ 方向鍵／WASD + Enter　Z/X 房間　C 摸摸　T 聊天　H 設定",
+   "dicaTecladoTrocar": "1-3 / Q-E 換寵物"
+  },
+  "tutorial": {
+   "casa": {
+    "body": "點上方的房間（或按 Z/X、L/R），帶著寵物逛逛家裡。照顧寵物時，會自動帶你去合適的房間！"
+   },
+   "passear": {
+    "body": "寵物會自己出門，或在你選擇散步時出門。即使關掉遊戲，牠也會在 10 到 30 分鐘後回來，有時還會帶回禮物。"
+   }
+  },
+  "acoes": {
+   "passear": "散步"
+  },
+  "titulo": {
+   "creditos": "製作人員"
+  }
+ },
+ "games": {
+  "minigames": {
+   "simon": {
+    "observando": "👁️ 仔細看…",
+    "round_label": "第 {n}/{max} 輪",
+    "repita": "👆 照著按！"
+   },
+   "decoder": {
+    "instrucao_1": "調到正確的頻率，解讀訊息。",
+    "travado": "✓ 已鎖定",
+    "descer": "↓ 調低",
+    "decifrado": "✓ 訊號已破譯！",
+    "decodificar": "[ 破譯（{n}/{total}） ]",
+    "titulo_jogo": "📡 頻率解碼器",
+    "alvo": "目標",
+    "subir": "↑ 調高",
+    "alinhado": "✓ 頻率已對齊 — 請確認",
+    "instrucao_n": "調好所有頻率，解讀訊息。"
+   },
+   "confirmar": "確認",
+   "sliding": {
+    "desistir": "[ 放棄 ]",
+    "movimentos": "步數：{n}",
+    "titulo_jogo": "🧩 撕碎的文件",
+    "instrucao": "把文件重新拼好，按順序排列碎片。可用方向鍵或點擊移動。",
+    "objetivo": "目標：把 1–{n} 從左到右排好，空格留在右下角"
+   },
+   "labirinto": {
+    "titulo_jogo": "🌀 迷宮",
+    "policial_alerta": "🚨 迷宮裡來了警察！",
+    "instrucao": "找到出口。可用 WASD、方向鍵或滑動移動。",
+    "policial_chegando": "🚨 警察 {n} 秒後到達"
+   },
+   "passou": "✓ 通過！",
+   "stealth": {
+    "capturado": "被發現了",
+    "titulo_jogo": "🥷 潛入網格",
+    "instrucao": "避開攝影機和它們的視野。可用按鈕、方向鍵或滑動操作。"
+   },
+   "timer": "⏱ {s} 秒",
+   "erros": "失誤：{a}/{b}",
+   "tentativas": "嘗試：{a}/{b}"
+  }
+ }
+}

@@ -7,6 +7,7 @@ import { REACOES_GRID } from '../data/tama2Catalog'
 import { useTama2Store } from '../store/useTama2Store'
 import { sfx } from '../sfx'
 import { trackTama } from '../engine/tamaAnalytics'
+import { TAMA_IDIOMAS, useTamaIdioma } from '../i18n/tamaIdioma'
 
 const SPEEDS = [
   { val: 1,   key: 'vel1' },
@@ -22,15 +23,11 @@ const PERIODOS = [
   { val: 'noite', key: 'periodoNoite' },
 ]
 
-const IDIOMAS = [
-  { code: 'pt', label: '🇧🇷 PT' },
-  { code: 'en', label: '🇺🇸 EN' },
-  { code: 'es', label: '🌎 ES' },
-]
 
 export default function OpcoesModal() {
   const navigate = useNavigate()
-  const { t, locale, changeLocale } = useLanguage()
+  const { t, locale } = useLanguage()
+  const { escolher: escolherIdioma } = useTamaIdioma()
   const radio = useRadio()
   const [aba, setAba] = useState('jogo') // 'jogo' | 'acelerado'
   const [permNegada, setPermNegada] = useState(false)
@@ -305,19 +302,20 @@ export default function OpcoesModal() {
 
               <div className="t2-qa-section">
                 <label>{t('tama.opcoes.idiomaLabel')}</label>
-                <div className="t2-qa-grid-3">
-                  {IDIOMAS.map((lang) => (
+                <div className="t2-idiomas" role="group" aria-label={t('tama.opcoes.idiomaLabel')}>
+                  {TAMA_IDIOMAS.map((lang) => (
                     <button
                       key={lang.code}
                       type="button"
-                      className={`t2-qa-btn ${locale === lang.code ? 'is-on' : ''}`}
+                      lang={lang.code}
+                      className={`t2-qa-btn t2-idioma-btn ${locale === lang.code ? 'is-on' : ''}`}
                       onClick={() => {
                         sfx.alternar()
                         trackTama('language_change', { idioma: lang.code })
-                        changeLocale(lang.code)
+                        escolherIdioma(lang.code)
                       }}
                     >
-                      {lang.label}
+                      {lang.nativo}
                     </button>
                   ))}
                 </div>

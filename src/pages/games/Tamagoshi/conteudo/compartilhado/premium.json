@@ -1,0 +1,46 @@
+{
+ "esquema": 7,
+ "moeda": "trabalho",
+ "duracaoEfeitoHoras": 48,
+ "itens": [
+  {
+   "id": "marmita",
+   "icone": "ensopado_santuario",
+   "tipo": "alimentacao",
+   "preco": 100
+  },
+  {
+   "id": "espuma",
+   "icone": "espuma_nuvem",
+   "tipo": "limpeza",
+   "preco": 100
+  },
+  {
+   "id": "chapeu",
+   "icone": "bolinho_real",
+   "tipo": "acessorio",
+   "preco": 180
+  },
+  {
+   "id": "capa",
+   "icone": "travesseiro_nuvem",
+   "tipo": "acessorio",
+   "preco": 220
+  },
+  {
+   "id": "sofa_premium",
+   "icone": "tapete_real",
+   "tipo": "movel",
+   "preco": 320,
+   "slot": "caminha"
+  },
+  {
+   "id": "poltrona_premium",
+   "icone": "tapete_fino",
+   "tipo": "movel",
+   "preco": 440,
+   "slot": "caminha"
+  }
+ ],
+ "precoAcessorioPorPet": true
+}

@@ -2,14 +2,14 @@ import { useEffect, useRef, useState } from 'react'
 import { useLanguage } from '../../../../context/LanguageContext'
 import { platform } from '../../../../platform'
 import { getCriaturaById } from '../data/tama2Catalog'
-import { MERCADO_ITENS } from '../data/tama2Economy'
+import { getItemMercado, MERCADO_ITENS } from '../data/tama2Economy'
 import { useTama2Store } from '../store/useTama2Store'
 import { sfx } from '../sfx'
 import TamaSprite6x from './TamaSprite6x'
 
 const COMIDA_BASICA = { id: 'petisco', emoji: '🍖', basica: true }
 
-export default function AtividadeInterativa({ modo, pet, onConcluir, onCancelar }) {
+export default function AtividadeInterativa({ modo, pet, itemId, onConcluir, onCancelar }) {
   const { t } = useLanguage()
   const inventario = useTama2Store((s) => s.inventario)
   const criatura = getCriaturaById(pet.criaturaId)
@@ -28,7 +28,8 @@ export default function AtividadeInterativa({ modo, pet, onConcluir, onCancelar 
   const [fxList, setFxList] = useState([])
   const [mastigando, setMastigando] = useState(false)
 
-  const [comidaSel, setComidaSel] = useState(COMIDA_BASICA)
+  const [comidaSel, setComidaSel] = useState(() => comidasDisponiveis.find((comida) => comida.id === itemId) || COMIDA_BASICA)
+  const itemAtivo = getItemMercado(modo === 'alimentar' ? comidaSel.id : itemId)
   const [draggingFood, setDraggingFood] = useState(false)
   const [foodPos, setFoodPos] = useState({ x: 50, y: 82 })
 
@@ -49,20 +50,20 @@ export default function AtividadeInterativa({ modo, pet, onConcluir, onCancelar 
   useEffect(() => {
     if (progresso >= 100) {
       const timer = setTimeout(
-        () => onConcluir(modo, comidaSel.basica ? {} : { itemId: comidaSel.id }),
+        () => onConcluir(modo, { itemId: modo === 'alimentar' ? comidaSel.id : itemId }),
         520
       )
       return () => clearTimeout(timer)
     }
-  }, [progresso, modo, comidaSel, onConcluir])
+  }, [progresso, modo, comidaSel, itemId, onConcluir])
 
   useEffect(() => {
     if (modo !== 'brincar' || progresso >= 100) return
     const id = setInterval(() => {
       setBallPos({ x: 16 + Math.random() * 68, y: 20 + Math.random() * 48 })
-    }, 1450)
+    }, itemAtivo?.intervalo ? itemAtivo.intervalo * 1000 : 1450)
     return () => clearInterval(id)
-  }, [modo, progresso])
+  }, [modo, progresso, itemAtivo])
 
   const darMordida = () => {
     if (comidaSel.id === 'nectar_ancestral' || comidaSel.id === 'soneca_dourada') sfx.beber()
@@ -71,7 +72,7 @@ export default function AtividadeInterativa({ modo, pet, onConcluir, onCancelar 
     setMastigando(true)
     spawnFx(comidaSel.emoji, 50, 42)
     spawnFx('😋', 56, 34)
-    setProgresso((p) => Math.min(100, p + 34))
+    setProgresso((p) => Math.min(100, p + (itemAtivo?.passo || 34)))
     setTimeout(() => setMastigando(false), 450)
   }
 
@@ -82,7 +83,7 @@ export default function AtividadeInterativa({ modo, pet, onConcluir, onCancelar 
     setAcertos(prox)
     spawnFx('⭐', ballPos.x, ballPos.y)
     spawnFx('✨', 50, 40)
-    setProgresso(Math.min(100, prox * 20))
+    setProgresso(Math.min(100, prox * (itemAtivo?.passo || 20)))
     setBallPos({ x: 16 + Math.random() * 68, y: 20 + Math.random() * 48 })
   }
 
@@ -94,7 +95,7 @@ export default function AtividadeInterativa({ modo, pet, onConcluir, onCancelar 
       } else if (modo === 'banhar') {
         sfx.banho()
         platform.haptics.impact('light')
-        setProgresso((p) => Math.min(100, p + 14))
+        setProgresso((p) => Math.min(100, p + (itemAtivo?.esfrega || 14)))
         spawnFx('🫧', 35 + Math.random() * 30, 35 + Math.random() * 30)
       } else if (modo === 'brincar') {
         acertarBolinha()
@@ -176,7 +177,7 @@ export default function AtividadeInterativa({ modo, pet, onConcluir, onCancelar 
           lastScrubRef.current = { x: e.clientX, y: e.clientY, ts: now }
           sfx.banho()
           platform.haptics.impact('light')
-          setProgresso((p) => Math.min(100, p + 9))
+          setProgresso((p) => Math.min(100, p + (itemAtivo?.esfrega || 9)))
           spawnFx('🫧', xPct, yPct)
         }
       }
@@ -248,7 +249,7 @@ export default function AtividadeInterativa({ modo, pet, onConcluir, onCancelar 
           if (modo === 'banhar') {
             sfx.banho()
             platform.haptics.impact('light')
-            setProgresso((p) => Math.min(100, p + 8))
+            setProgresso((p) => Math.min(100, p + (itemAtivo?.esfrega || 8)))
             spawnFx('🫧', 50, 45)
           }
         }}

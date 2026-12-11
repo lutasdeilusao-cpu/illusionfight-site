@@ -42,6 +42,10 @@
       "passear": {
         "title": "Hora de pasear",
         "body": "Tu mascota puede salir por su cuenta o cuando eliges Pasear. Vuelve en 10 a 30 minutos, incluso con el juego cerrado, y a veces trae un regalo."
+      },
+      "esconde": {
+        "title": "Escondite",
+        "body": "¡Tu mascota se escondió en alguna habitación! Toca los objetos para investigar, desliza o usa las pestañas para cambiar de habitación y pide una Pista cuando te atasques."
       }
     },
     "brand": {
@@ -556,6 +560,18 @@
         "Un juego del universo Lutas de Ilusão",
         "Illusion Fight"
       ]
+    },
+    "esconde": {
+      "btnDica": "Pista",
+      "btnSair": "Salir",
+      "dicaToque": "Toca los objetos para investigar",
+      "cenaAria": "Escena del escondite",
+      "comodosAria": "Habitaciones",
+      "objetosAria": "Objetos de la habitación",
+      "achouRecompensa": "¡Encontrado! Toca para continuar",
+      "marcado": "Revisado",
+      "dicaTeclado": "Flechas: elegir · Enter: investigar · Q/E: habitación · H: pista · Esc: salir",
+      "continuar": "Continuar"
     }
   },
   "games": {

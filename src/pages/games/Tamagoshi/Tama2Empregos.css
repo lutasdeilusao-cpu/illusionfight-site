@@ -1,0 +1,158 @@
+/* Empregos (Lote 3). Prefixo emp-. Mobile first (retrato 390x844), dark, centralizado na coluna do app.
+   Molduras/botões/placas/barras = arte da Unity (variáveis --emp-* vindas do tamaAsset) em 9-slice. */
+.emp-raiz {
+  position: fixed; inset: 0 var(--app-gutter, 0px); z-index: 10000; display: flex; flex-direction: column; align-items: center;
+  padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom));
+  background: radial-gradient(ellipse at 50% 20%, #241438 0%, #0b0614 75%); color: #f5f0ff; box-sizing: border-box; user-select: none; -webkit-user-select: none;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.emp-coluna { width: 100%; max-width: 460px; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; justify-content: safe center; }
+.emp-peca { display: block; pointer-events: none; -webkit-user-drag: none; }
+
+/* placas, barras, botões em arte */
+.emp-placa {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 4px; color: #fff7e0; font-weight: 800; font-size: 0.92rem; text-shadow: 0 1px 2px #000;
+  border: solid transparent; border-width: 10px 22px; border-image: var(--emp-dicas) 40 120 fill / 10px 22px stretch; box-sizing: border-box; max-width: 100%;
+}
+.emp-placa > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.emp-barra { position: relative; height: 34px; border: solid transparent; border-width: 8px 14px; border-image: var(--emp-trilho) 30 60 fill / 8px 14px stretch; box-sizing: border-box; }
+.emp-barra-cheio { position: absolute; left: 3px; top: 3px; bottom: 3px; max-width: calc(100% - 6px); border-radius: 10px; background: var(--emp-cor, #4ade80); box-shadow: inset 0 -5px 0 rgba(0,0,0,0.28), inset 0 3px 0 rgba(255,255,255,0.3); transition: width 0.12s linear; }
+.emp-barra-rot { position: absolute; inset: 0; display: grid; place-items: center; font-size: 0.74rem; font-weight: 800; color: #fff; text-shadow: 0 1px 2px #000, 0 0 3px #000; }
+.emp-btn {
+  min-height: 68px; min-width: 76px; padding: 0 8px; color: #f5f0ff; font: inherit; font-weight: 800; font-size: 1rem; cursor: pointer; touch-action: none;
+  border: solid transparent; border-width: 16px 24px; border-image: var(--emp-botao) 100 fill / 16px 24px stretch; background: none; box-sizing: border-box;
+  display: inline-flex; align-items: center; justify-content: center; text-shadow: 0 1px 2px #000;
+}
+.emp-btn > span { display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-align: center; line-height: 1.1; }
+.emp-btn.is-destaque, .emp-btn:focus-visible { border-image-source: var(--emp-foco); color: #fff7e0; outline: none; }
+.emp-btn:active { transform: scale(0.96); filter: brightness(1.15); }
+.emp-btn:disabled { opacity: 0.45; cursor: default; filter: grayscale(0.6); }
+.emp-seta { display: block; }
+.emp-controles { display: flex; gap: 8px; align-items: stretch; flex: none; padding: 2px 0 4px; }
+.emp-controles .emp-btn { flex: 1; min-height: 84px; font-size: 1.05rem; }
+.emp-controles .emp-btn.is-largo { flex: 2; }
+
+/* palco escalado */
+.emp-palco-caixa { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.emp-palco {
+  position: absolute; left: 50%; top: 50%; transform-origin: center center; overflow: hidden; border-radius: 14px; background: #1b1330;
+  box-shadow: 0 0 0 3px rgba(255, 200, 87, 0.55), 0 10px 30px rgba(0, 0, 0, 0.6); touch-action: none;
+}
+.emp-palco.is-tremendo { animation: emp-treme 0.26s linear; }
+@keyframes emp-treme { 0%, 100% { margin-left: 0; } 20% { margin-left: -7px; } 40% { margin-left: 7px; } 60% { margin-left: -5px; } 80% { margin-left: 4px; } }
+.emp-palco .emp-peca, .emp-palco .emp-ent { position: absolute; }
+.emp-rolante { position: absolute; left: 0; top: 0; display: flex; will-change: transform; }
+.emp-rolante .emp-peca { position: static; flex: none; }
+.emp-fx { position: absolute; inset: 0; pointer-events: none; z-index: 50; }
+.emp-fx-num { position: absolute; transform: translate(-50%, -50%); font-weight: 900; font-size: 1.3rem; text-shadow: 0 2px 0 #000, 0 0 6px #000; animation: emp-num 0.9s ease-out forwards; white-space: nowrap; }
+@keyframes emp-num { from { opacity: 1; transform: translate(-50%, -50%) scale(0.8); } 20% { transform: translate(-50%, -80%) scale(1.15); } to { opacity: 0; transform: translate(-50%, -190%) scale(1); } }
+.emp-fx-est { position: absolute; width: 0; height: 0; }
+.emp-fx-est .emp-peca { position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; object-fit: contain; animation: emp-est 0.75s ease-out forwards; }
+@keyframes emp-est { from { opacity: 1; transform: translate(0, 0) scale(0.5); } to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.2) rotate(120deg); } }
+
+/* topo do jogo */
+.emp-topo { display: flex; align-items: center; gap: 6px; flex: none; }
+.emp-topo .emp-placa { flex: 1; min-width: 0; font-size: 0.8rem; border-width: 10px 16px; border-image-width: 10px 16px; }
+.emp-topo .emp-placa:first-child { flex: 1.5; }
+.emp-x { flex: none; min-width: 54px; min-height: 50px; padding: 0; font-size: 1.3rem; border-width: 12px 14px; border-image-width: 12px 14px; }
+.emp-sub { flex: none; text-align: center; min-height: 20px; }
+.emp-sub .emp-placa { font-size: 0.74rem; min-height: 28px; border-image-source: var(--emp-aviso); border-image-slice: 90; border-width: 8px 18px; border-image-width: 8px 18px; }
+.emp-toast { position: absolute; left: 50%; top: 158px; transform: translateX(-50%); z-index: 60; max-width: 94%; animation: emp-toast 0.25s ease-out; pointer-events: none; }
+.emp-toast .emp-placa { font-size: 0.8rem; }
+@keyframes emp-toast { from { opacity: 0; transform: translate(-50%, -10px) scale(0.85); } }
+
+/* folhas (lista, intro, tutorial, resumo, confirmação) */
+.emp-folha {
+  width: 100%; display: flex; flex-direction: column; gap: 10px; box-sizing: border-box; position: relative; max-height: 100%; min-height: 0;
+  border: solid transparent; border-width: 40px 26px 30px; border-image: var(--emp-painel) 120 80 80 80 fill / 40px 26px 30px stretch; margin-top: 18px;
+  animation: emp-pop 0.28s ease-out;
+}
+@keyframes emp-pop { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: none; } }
+.emp-folha > * { margin: 0 4px; }
+.emp-folha-titulo { position: absolute; top: -40px; left: 50%; transform: translateX(-50%); width: 62%; margin: 0 !important; font-size: 0.95rem; line-height: 36px; text-align: center; color: #ffc857; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.emp-folha-sub { text-align: center; font-size: 0.82rem; color: #d8cfee; margin: 0; }
+.emp-folha-rolagem { overflow-y: auto; overscroll-behavior: contain; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+.emp-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.emp-card {
+  width: 100%; min-height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0 2px; color: #f5f0ff; font: inherit; cursor: pointer;
+  border: solid transparent; border-width: 16px 20px; border-image: var(--emp-botao) 100 fill / 16px 20px stretch; background: none; box-sizing: border-box;
+}
+.emp-card:focus-visible, .emp-card.is-hoje { border-image-source: var(--emp-foco); outline: none; }
+.emp-card .emp-peca { width: 76px; height: 76px; object-fit: contain; }
+.emp-card strong { font-size: 0.86rem; line-height: 1.1; text-align: center; text-shadow: 0 1px 2px #000; }
+.emp-card small { font-size: 0.7rem; color: #e6dcfa; text-align: center; line-height: 1.15; }
+.emp-card:disabled { filter: grayscale(0.85) brightness(0.75); cursor: default; }
+.emp-card:disabled .emp-peca { opacity: 0.65; }
+.emp-intro-banner { position: relative; width: 100%; height: 140px; border-radius: 10px; overflow: hidden; background: #1b1330; flex: none; }
+.emp-intro-banner .emp-peca.cen { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.emp-intro-banner .emp-peca.ico { position: absolute; right: 8px; bottom: 4px; width: 112px; height: 112px; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.6)); }
+.emp-texto { font-size: 0.92rem; line-height: 1.4; color: #f5f0ff; margin: 0; }
+.emp-humor { font-size: 0.82rem; color: #ffc857; margin: 0; font-style: italic; }
+.emp-pagto { display: flex; align-items: center; justify-content: center; text-align: center; }
+.emp-acoes { display: flex; gap: 8px; flex: none; }
+.emp-acoes .emp-btn { flex: 1; }
+.emp-tut-demo { display: flex; justify-content: center; }
+.emp-tut-demo .emp-peca { width: 120px; height: 120px; object-fit: contain; animation: emp-bob 1.4s ease-in-out infinite; }
+@keyframes emp-bob { 50% { transform: translateY(-8px) rotate(-3deg); } }
+.emp-fundo-modal { position: absolute; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; padding: 14px; background: rgba(8, 2, 14, 0.78); }
+.emp-fundo-modal .emp-folha { max-width: 360px; margin-top: 0; }
+
+/* resumo com pagamento */
+.emp-rank { text-align: center; font-size: 1.25rem; font-weight: 900; color: #ffc857; margin: 0; text-shadow: 0 2px 0 #000; }
+.emp-nota { text-align: center; font-size: 1.7rem; font-weight: 900; margin: 0; }
+.emp-pago { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 1.5rem; font-weight: 900; color: #86efac; animation: emp-pago 0.5s 0.15s both; }
+.emp-pago .emp-peca { width: 38px; height: 38px; object-fit: contain; }
+@keyframes emp-pago { from { opacity: 0; transform: scale(0.5); } 70% { transform: scale(1.18); } to { opacity: 1; transform: none; } }
+.emp-detalhe { text-align: center; font-size: 0.84rem; color: #d8cfee; margin: 0; }
+.emp-chuva { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 5; }
+.emp-chuva .emp-peca { position: absolute; top: 50%; width: 34px; height: 34px; object-fit: contain; animation: emp-moeda 1.2s ease-out forwards; }
+@keyframes emp-moeda { from { opacity: 1; transform: translate(0, 0) scale(0.6); } to { opacity: 0; transform: translate(var(--dx), -220px) scale(1.1) rotate(200deg); } }
+
+/* desktop: mesma coluna do app, mais folga */
+@media (min-height: 700px) { .emp-card { min-height: 164px; } }
+@media (prefers-reduced-motion: reduce) { .emp-folha, .emp-palco.is-tremendo, .emp-tut-demo .emp-peca { animation: none; } }
+
+/* entregador */
+.emp-hud-duplo { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; flex: none; }
+.emp-marcador { width: 80px; height: 80px; left: 0; top: 0; object-fit: contain; opacity: 0.6; animation: emp-pulso 0.6s ease-in-out infinite alternate; }
+.emp-marcador.is-ok { opacity: 1; filter: hue-rotate(60deg) brightness(1.3); }
+@keyframes emp-pulso { to { opacity: 0.25; } }
+.emp-ent-app { position: absolute; inset: 0; background: rgba(8, 4, 16, 0.78); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 8px; z-index: 40; animation: emp-pop 0.3s ease-out; }
+.emp-ent-app .emp-app-tela { position: static; width: 236px; height: auto; }
+.emp-app-txt { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; width: 100%; }
+.emp-app-txt strong { color: #ffc857; font-size: 0.95rem; }
+.emp-app-pedido { font-size: 1.05rem; font-weight: 800; }
+.emp-app-rota { font-size: 0.82rem; color: #7dd3fc; }
+.emp-app-txt em { font-size: 0.78rem; color: #d8cfee; }
+
+/* garçom */
+.emp-hud-unico { grid-template-columns: 1fr; justify-items: center; }
+.emp-gar-fundo { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 56% 50%; }
+.emp-gar-balcao { left: 0; top: 0; width: 100%; height: 92px; object-fit: cover; object-position: 50% 40%; }
+.emp-gar-slot { position: absolute; width: 104px; height: 86px; display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+.emp-gar-slot .emp-peca { position: static; width: 54px; height: 54px; object-fit: contain; filter: drop-shadow(0 3px 2px rgba(0,0,0,0.5)); }
+.emp-gar-slot span { margin-top: 2px; font-size: 0.66rem; font-weight: 800; color: #fff7e0; text-shadow: 0 1px 2px #000, 0 0 4px #000; text-align: center; line-height: 1; }
+.emp-gar-slot.is-perto .emp-peca { animation: emp-bob 0.7s ease-in-out infinite; }
+.emp-gar-mesa { position: absolute; width: 170px; height: 106px; pointer-events: none; }
+.emp-gar-mesa > .emp-peca { position: absolute; }
+.emp-gar-mesa-img { left: 0; top: 0; width: 170px; height: 106px; object-fit: contain; }
+.emp-gar-suja { left: 30px; top: 30px; width: 100px; height: 66px; object-fit: contain; }
+.emp-gar-cliente { left: 24px; top: -2px; width: 96px; height: 96px; object-fit: contain; }
+.emp-gar-mesa.is-perto .emp-gar-mesa-img { filter: drop-shadow(0 0 8px #ffc857) brightness(1.1); }
+.emp-gar-balao {
+  position: absolute; left: 56px; top: -50px; width: 128px; height: 52px; display: flex; align-items: center; gap: 2px; padding: 0 2px 6px 2px; box-sizing: border-box;
+  border: solid transparent; border-width: 12px 16px 20px; border-image: var(--emp-balao) 60 100 90 fill / 12px 16px 20px stretch;
+}
+.emp-gar-balao .emp-peca { position: static; width: 28px; height: 28px; flex: none; object-fit: contain; }
+.emp-gar-balao span { font-size: 0.62rem; font-weight: 800; color: #fff7e0; text-shadow: 0 1px 2px #000; line-height: 1; overflow: hidden; }
+.emp-gar-balao i { position: absolute; left: 4px; bottom: -14px; height: 5px; border-radius: 3px; max-width: 80%; }
+.emp-gar-garcom { position: absolute; left: 0; top: 0; width: 100px; height: 104px; pointer-events: none; will-change: transform; }
+.emp-gar-garcom > .emp-peca { position: absolute; left: 0; top: 0; width: 100px; height: 100px; object-fit: contain; }
+.emp-gar-bandeja { position: absolute; left: 52px; top: 6px; width: 64px; height: 40px; transform-origin: 20% 80%; }
+.emp-gar-bandeja .emp-peca { position: absolute; left: 0; top: 14px; width: 64px; height: 32px; }
+.emp-gar-bandeja .emp-peca.emp-gar-prato { left: 12px; top: -10px; width: 40px; height: 40px; }
+.emp-gar-susto {
+  position: absolute; left: 8px; right: 8px; top: 96px; z-index: 30; display: flex; flex-direction: column; gap: 4px; padding: 4px 6px 6px; box-sizing: border-box;
+  border: solid transparent; border-width: 12px 24px; border-image: var(--emp-aviso) 90 fill / 12px 24px stretch; animation: emp-treme 0.3s linear infinite;
+}
+.emp-gar-susto span { text-align: center; font-weight: 900; font-size: 0.85rem; color: #fff; text-shadow: 0 1px 2px #000; line-height: 1.1; }
