@@ -22,12 +22,15 @@ const W = 360
 const H = 560
 const DURACAO = 65
 const NZ = 5
-const PASSO = 66
-const CY = 300
 const CARROS = ['hatch', 'sedan', 'pickup', 'kombi']
+// Largura opaca de cada carro no quadro de 1900 × 500, exibido a 28%.
+const LARGURAS_CARRO = [823, 1135, 992, 900]
+const CY = 323
+const ALTURA_CARRO = 132
+const CENTRO_CARRO_Y = 315
+const TOQUE = { x: 15, y: 205, largura: 330, altura: 190 }
 const MANCHAS = ['barro', 'pombo', 'adesivo']
 const ETAPAS = ['Ensaboar', 'Esfregar', 'Enxaguar']
-const zonaX = (i) => W / 2 + (i - (NZ - 1) / 2) * PASSO
 
 function novoEstado() {
   return {
@@ -44,12 +47,23 @@ export default function EmpregoLavajato({ api, pausado }) {
   if (!S.current) S.current = novoEstado()
   const s = S.current
   const segurando = useSegurar(!pausado)
+  const ponteiro = useRef(null)
+  const larguraHit = LARGURAS_CARRO[s.carro] * 0.28 * 0.8
+  const passo = larguraHit / NZ
+  const zonaX = (i) => W / 2 + (i - (NZ - 1) / 2) * passo
 
   useEffect(() => {
     if (s.iniciou) return
     s.iniciou = true
     api.setTempo(DURACAO); proximoCarro(); forcar()
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    const soltar = () => { ponteiro.current = null }
+    if (pausado) soltar()
+    window.addEventListener('blur', soltar)
+    return () => window.removeEventListener('blur', soltar)
+  }, [pausado])
 
   function proximoCarro() {
     s.saindo = false; s.carrosVistos += 1
@@ -76,9 +90,9 @@ export default function EmpregoLavajato({ api, pausado }) {
   function esfregarHit() {
     if (!ativo() || s.etapa !== 1) return
     const z = s.zonas[s.sel]
-    if (z.precisa <= 0) { sfx.swipe(); return }
+    if (z.precisa <= 0) { sfx.erro(); return }
     z.esfregou += 1; s.esp = 0.15
-    sfx.banho()
+    sfx.swipe()
     if (z.esfregou >= z.precisa) {
       z.precisa = 0; z.mancha = ''
       s.manchasTiradas += 1; s.pontos += 12
@@ -96,15 +110,37 @@ export default function EmpregoLavajato({ api, pausado }) {
 
   const zonaDoPonteiro = (e) => {
     const r = e.currentTarget.getBoundingClientRect()
-    return clamp(Math.floor(((e.clientX - r.left) / r.width) * NZ), 0, NZ - 1)
+    const x = TOQUE.x + (e.clientX - r.left) * TOQUE.largura / r.width
+    const y = TOQUE.y + (e.clientY - r.top) * TOQUE.altura / r.height
+    const rel = x - (W - larguraHit) / 2
+    if (rel < 0 || rel >= larguraHit || Math.abs(y - CENTRO_CARRO_Y) > ALTURA_CARRO * 0.4) return -1
+    const i = Math.floor(rel / passo)
+    if (s.etapa === 1) {
+      const z = s.zonas[i]
+      const escala = z.esfregou ? 1.06 : 1
+      const larguraMancha = z.mancha === 'adesivo' ? 32.2 : 40.4
+      if (Math.abs(x - zonaX(i)) > larguraMancha * escala * 0.4 || Math.abs(y - CY) > 31.5 * escala * 0.4) return -1
+    }
+    return i
   }
   const aoApertar = (e) => {
-    if (e.button > 0) return
-    s.sel = zonaDoPonteiro(e)
-    segurando.current = true
-    esfregarHit()
+    if (!e.isPrimary || e.button !== 0 || !ativo()) return
+    const zona = zonaDoPonteiro(e)
+    if (zona < 0) { sfx.erro(); return }
+    s.sel = zona
+    if (s.etapa === 1) { esfregarHit(); return }
+    ponteiro.current = { id: e.pointerId, zona }
+    e.currentTarget.setPointerCapture(e.pointerId)
   }
-  const aoArrastar = (e) => { if (segurando.current) s.sel = zonaDoPonteiro(e) }
+  const aoArrastar = (e) => {
+    const gesto = ponteiro.current
+    if (gesto?.id !== e.pointerId || !ativo()) return
+    gesto.zona = zonaDoPonteiro(e)
+    if (gesto.zona >= 0) s.sel = gesto.zona
+  }
+  const aoSoltar = (e) => {
+    if (ponteiro.current?.id === e.pointerId) ponteiro.current = null
+  }
 
   useLoop((dt) => {
     if (s.fim) return
@@ -125,19 +161,18 @@ export default function EmpregoLavajato({ api, pausado }) {
       forcar(); return
     }
     s.tCarro -= dt
-    const z = s.zonas[s.sel]
-    if (segurando.current && s.etapa === 0) {
+    const zonaAtiva = ponteiro.current?.zona ?? (segurando.current ? s.sel : -1)
+    const z = s.zonas[zonaAtiva]
+    if (z && s.etapa === 0 && z.espumou < 1) {
       z.espumou = Math.min(1, z.espumou + dt * 1.1); s.esp = 0.15
       if (s.sfxCd <= 0) { sfx.banho(); s.sfxCd = 0.25 }
-    } else if (segurando.current && s.etapa === 2) {
-      if (z.precisa > 0) {
-        if (s.sfxCd <= 0) { sfx.erro(); api.toast(t('tama.empregos.lavajato.aindaSuja')); s.sfxCd = 0.6 }
-      } else {
-        z.enxaguou = Math.min(1, z.enxaguou + dt * 1.4); s.esp = 0.15
-        if (s.sfxCd <= 0) { sfx.beber(); s.sfxCd = 0.25 }
-      }
+    } else if (z && s.etapa === 2 && z.enxaguou < 1) {
+      z.enxaguou = Math.min(1, z.enxaguou + dt * 1.4); s.esp = 0.15
+      if (s.sfxCd <= 0) { sfx.beber(); s.sfxCd = 0.25 }
     }
     if (etapaCompleta()) {
+      ponteiro.current = null
+      s.sfxCd = 0
       if (s.etapa === 2) lavou()
       else {
         s.etapa += 1; s.pontos += 6; sfx.notificacao()
@@ -179,20 +214,28 @@ export default function EmpregoLavajato({ api, pausado }) {
         <Barra valor={prog} cor="#60a5fa" rotulo={t(`tama.empregos.lavajato.etapa${nomeEtapa}`)} />
       </div>
       <Palco largura={W} altura={H} tremendo={fx.tremendo}>
+        <style>{`
+          .emp-palco .emp-lav-carro-img { left: -86px; top: 245px; width: 532px; height: 140px; }
+          .emp-palco .emp-lav-zona { top: 239px; }
+          .emp-palco .emp-lav-espuma { left: 50%; transform: translateX(-50%); }
+          .emp-palco .emp-lav-mancha { width: 46px; height: 34px; }
+          .emp-palco .emp-lav-realce { top: 205px; }
+        `}</style>
         <Peca emprego="lavajato" nome="cenario" className="emp-lav-fundo" />
         <div className="emp-lav-fila"><Placa>{t('tama.empregos.lavajato.fila', { n: fila })}</Placa></div>
         <div className="emp-lav-carro" style={{ transform: `translate(${s.carX}px, 0)` }}>
           <Peca emprego="lavajato" nome={`carro-${CARROS[s.carro]}`} className="emp-lav-carro-img" />
           <div className="emp-lav-nome"><Placa>{t(`tama.empregos.lavajato.carro.${CARROS[s.carro]}`)}</Placa></div>
           {s.zonas.map((z, i) => (
-            <div key={i} className={`emp-lav-zona ${s.sel === i && !s.saindo && s.trans <= 0 ? 'is-sel' : ''}`} style={{ left: zonaX(i) - PASSO / 2 }}>
+            <div key={i} className={`emp-lav-zona ${s.sel === i && !s.saindo && s.trans <= 0 ? 'is-sel' : ''}`} style={{ left: zonaX(i) - passo / 2, width: passo }}>
               <Peca emprego="lavajato" nome="espuma" className="emp-lav-espuma" style={{ opacity: (s.etapa === 2 ? 1 - z.enxaguou : z.espumou) * 0.92 }} />
               {z.precisa > 0 && <Peca emprego="lavajato" nome={`mancha-${z.mancha}`} className="emp-lav-mancha" style={{ opacity: 1 - (z.esfregou / z.precisa) * 0.85, transform: `translate(-50%, -50%) scale(${1 + (z.esfregou ? 0.06 : 0)})` }} />}
               {z.precisa > 0 && s.etapa === 1 && <i className="emp-lav-prog" style={{ '--p': `${(z.esfregou / z.precisa) * 100}%` }} />}
             </div>
           ))}
         </div>
-        <div className="emp-lav-toque" onPointerDown={aoApertar} onPointerMove={aoArrastar} />
+        <div className="emp-lav-toque" onPointerDown={aoApertar} onPointerMove={aoArrastar}
+          onPointerUp={aoSoltar} onPointerCancel={aoSoltar} onLostPointerCapture={aoSoltar} />
         <Peca arte="VFX/particula-brilho" className="emp-lav-realce" style={{ left: zonaX(s.sel) - 27, opacity: s.trans <= 0 && !s.saindo ? 0.8 : 0 }} />
         <Peca emprego="lavajato" nome="esponja" className="emp-lav-esponja" style={{ left: zonaX(s.sel) - 48, transform: `translateY(${Math.sin(performance.now() / 80) * 4}px) rotate(${s.esp > 0 ? Math.sin(performance.now() / 30) * 14 : 0}deg)` }} />
         <div className="emp-lav-dica"><Placa>{tw(`dica${nomeEtapa}`)}</Placa></div>
