@@ -269,4 +269,10 @@
     animation: none;
   }
   .hero-show__arte { transition-duration: 0.2s; }
+  /* A barrinha é o relógio do slide (o fim dela chama o próximo). O Home.css
+     encurta toda animação da Home pra 0.01ms com "reduzir movimento": sem esta
+     exceção o carrossel trocava de slide a cada frame (relato 11/12/2026). */
+  .hero-show__barra.is-ativa .hero-show__barra-fill {
+    animation-duration: var(--hero-tempo) !important;
+  }
 }
