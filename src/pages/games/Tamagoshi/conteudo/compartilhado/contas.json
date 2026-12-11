@@ -1,0 +1,30 @@
+{
+ "esquema": 7,
+ "contas": [
+  {
+   "id": "condominio",
+   "dia": 4,
+   "valor": 16
+  },
+  {
+   "id": "lavanderia",
+   "dia": 9,
+   "valor": 12
+  },
+  {
+   "id": "graveto",
+   "dia": 14,
+   "valor": 10
+  },
+  {
+   "id": "seguro",
+   "dia": 20,
+   "valor": 8
+  },
+  {
+   "id": "passarinhos",
+   "dia": 26,
+   "valor": 6
+  }
+ ]
+}

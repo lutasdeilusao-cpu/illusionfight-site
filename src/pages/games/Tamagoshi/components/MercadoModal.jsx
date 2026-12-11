@@ -1,38 +1,69 @@
 import { useEffect, useState } from 'react'
 import { useLanguage } from '../../../../context/LanguageContext'
 import { platform } from '../../../../platform'
-import { MERCADO_ITENS, getItemMercado } from '../data/tama2Economy'
+import {
+  LIMITE_ESTOQUE_MERCADO,
+  MERCADO_ACOES,
+  MERCADO_ITENS,
+  getItemMercado,
+  nivelMercado,
+  podeUsarItemMercado,
+  precoItemMercado,
+} from '../data/tama2Economy'
 import { getCriaturaById } from '../data/tama2Catalog'
+import { tamaAsset, tamaAssetExiste } from '../engine/tamaAssets'
 import { useTama2Store } from '../store/useTama2Store'
 import { sfx } from '../sfx'
+import bannerMercado from '../arte/mercado-tama.webp'
 
-const MERCADO_ARTES = import.meta.glob('../arte/mercado-tama.webp', {
-  eager: true,
-  import: 'default',
-})
-const BANNER_MERCADO = Object.values(MERCADO_ARTES)[0] || null
+const ABAS = [...Object.keys(MERCADO_ACOES), 'santuario', 'mochila']
+const BARRAS = ['fome', 'higiene', 'diversao', 'energia']
+const MOTIVOS_COMPRA = {
+  sem_moedas: 'tama.mercado.semMoedas',
+  estoque_cheio: 'tama.economia.estoque',
+  ja_possui: 'tama.mercado.adquirido',
+}
 
-export default function MercadoModal({ open, onClose }) {
-  const { t } = useLanguage()
-  const [aba, setAba] = useState('comida') // 'comida' | 'cuidado' | 'santuario' | 'mochila'
+function itemIcone(item) {
+  const original = `Icones/${item.id}`
+  if (tamaAssetExiste(original)) return tamaAsset(original)
+  return tamaAsset(`Icones/acao-${MERCADO_ACOES[item.categoria] || 'mercado'}`)
+}
+
+function descreverItem(item, t, numero) {
+  if (item.permanente) return t(`tama.mercado.itens.${item.id}.desc`)
+  const detalhes = BARRAS.filter((barra) => item.efeitos[barra]).map(
+    (barra) => `${numero.format(item.efeitos[barra])} ${t(`tama.stats.${barra}`)}`,
+  )
+  if (item.passeioMin) detalhes.push(`${item.passeioMin}–${item.passeioMax} min`)
+  detalhes.push(`${numero.format(item.efeitos.xp)} XP`)
+  return detalhes.join(' · ')
+}
+
+export default function MercadoModal({ open, onClose, onAtividade, categoriaInicial = 'comida' }) {
+  const { t, locale } = useLanguage()
+  const [aba, setAba] = useState(categoriaInicial)
   const [aviso, setAviso] = useState(null)
-
-  const {
-    moedas,
-    inventario,
-    upgrades,
-    pets,
-    activeIndex,
-    comprarItemMercado,
-    usarItemMercado,
-  } = useTama2Store()
+  const moedas = useTama2Store((s) => s.moedas)
+  const inventario = useTama2Store((s) => s.inventario)
+  const upgrades = useTama2Store((s) => s.upgrades)
+  const pets = useTama2Store((s) => s.pets)
+  const activeIndex = useTama2Store((s) => s.activeIndex)
+  const comprarItemMercado = useTama2Store((s) => s.comprarItemMercado)
+  const usarItemMercado = useTama2Store((s) => s.usarItemMercado)
 
   useEffect(() => {
     if (!open) return
+    setAba(categoriaInicial)
+    setAviso(null)
     sfx.abrirPainel()
-    const onKey = (e) => {
-      if (e.key === 'Escape') {
-        e.preventDefault()
+  }, [open, categoriaInicial])
+
+  useEffect(() => {
+    if (!open) return undefined
+    const onKey = (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault()
         sfx.fecharPainel()
         onClose()
       }
@@ -42,7 +73,7 @@ export default function MercadoModal({ open, onClose }) {
   }, [open, onClose])
 
   useEffect(() => {
-    if (!aviso) return
+    if (!aviso) return undefined
     const id = setTimeout(() => setAviso(null), 2600)
     return () => clearTimeout(id)
   }, [aviso])
@@ -50,96 +81,111 @@ export default function MercadoModal({ open, onClose }) {
   if (!open) return null
 
   const activePet = pets[activeIndex] || pets[0]
-  const petNome = activePet?.apelido || (activePet ? getCriaturaById(activePet.criaturaId).nome : '')
+  const criatura = activePet ? getCriaturaById(activePet.criaturaId) : null
+  const petNome = activePet?.apelido || criatura?.nome || ''
+  const nivel = nivelMercado(pets)
+  const numero = new Intl.NumberFormat(locale, { signDisplay: 'always' })
 
-  const handleComprar = (item) => {
-    const tinha = item.permanente ? (upgrades || []).includes(item.id) : (inventario?.[item.id] || 0) > 0
+  function falhou(chave, vars) {
+    sfx.erro()
+    platform.haptics.notification('error')
+    setAviso({ tipo: 'err', texto: t(chave, vars) })
+  }
+
+  function handleComprar(item) {
     const res = comprarItemMercado(item.id)
-    if (res.ok) {
-      sfx.compra()
-      if (item.permanente || !tinha) sfx.itemNovo()
-      platform.haptics.notification('success')
-      setAviso({ tipo: 'ok', texto: t('tama.mercado.comprouToast', { item: t(`tama.mercado.itens.${item.id}.nome`) }) })
-    } else if (res.motivo === 'sem_moedas') {
-      sfx.erro()
-      platform.haptics.notification('error')
-      setAviso({ tipo: 'err', texto: t('tama.mercado.semMoedas') })
+    if (!res.ok) {
+      const chave = MOTIVOS_COMPRA[res.motivo] || (res.motivo === 'bloqueado' ? 'tama.economia.nivel' : 'tama.economia.indisponivel')
+      falhou(chave, { n: item.nivel })
+      return
     }
+    sfx.compra()
+    if (item.permanente || !inventario[item.id]) sfx.itemNovo()
+    platform.haptics.notification('success')
+    setAviso({
+      tipo: 'ok',
+      texto: t('tama.mercado.comprouToast', { item: t(`tama.mercado.itens.${item.id}.nome`) }),
+    })
   }
 
-  const handleUsar = (itemId) => {
-    const item = getItemMercado(itemId)
-    const ok = usarItemMercado(itemId)
-    if (ok) {
-      if (itemId === 'nectar_ancestral' || itemId === 'soneca_dourada') sfx.beber()
-      else if (item?.categoria === 'comida') sfx.comer()
-      else sfx.banho()
-      if (activePet) {
-        const c = getCriaturaById(activePet.criaturaId)
-        sfx.vozPet(c.slug, item?.categoria === 'comida' ? 'comendo' : 'feliz')
-      }
-      platform.haptics.impact('medium')
-      setAviso({
-        tipo: 'ok',
-        texto: t('tama.mercado.usouToast', {
-          nome: petNome,
-          item: t(`tama.mercado.itens.${itemId}.nome`),
-        }),
-      })
-    } else {
-      sfx.erro()
+  function handleUsar(item) {
+    if (!podeUsarItemMercado(item, activePet)) {
+      falhou('tama.economia.indisponivel')
+      return
     }
+    if (onAtividade && item.id !== 'soneca_dourada') {
+      if (onAtividade(item)) onClose()
+      else falhou('tama.economia.indisponivel')
+      return
+    }
+    if (!usarItemMercado(item.id)) {
+      falhou('tama.economia.indisponivel')
+      return
+    }
+    if (item.id === 'nectar_ancestral' || item.id === 'soneca_dourada') sfx.beber()
+    else if (item.categoria === 'comida') sfx.comer()
+    else if (item.categoria === 'banho') sfx.banho()
+    else sfx.confirmar()
+    if (criatura) sfx.vozPet(criatura.slug, item.categoria === 'comida' ? 'comendo' : 'feliz')
+    platform.haptics.impact('medium')
+    setAviso({
+      tipo: 'ok',
+      texto: t('tama.mercado.usouToast', { nome: petNome, item: t(`tama.mercado.itens.${item.id}.nome`) }),
+    })
   }
 
-  const itensDaAba =
-    aba === 'mochila'
-      ? Object.entries(inventario || {})
-          .filter(([, qty]) => qty > 0)
-          .map(([id, qty]) => ({ ...getItemMercado(id), qty }))
-          .filter((x) => x.id)
-      : MERCADO_ITENS.filter((i) => i.categoria === aba)
-
-  const totalMochila = Object.values(inventario || {}).reduce((acc, q) => acc + (q > 0 ? q : 0), 0)
+  const itensMochila = Object.keys(inventario)
+    .filter((id) => inventario[id] > 0)
+    .map(getItemMercado)
+    .filter((item) => item && !item.permanente && item.preco > 0)
+  const mochila = aba === 'mochila'
+  const itensDaAba = mochila ? itensMochila : MERCADO_ITENS.filter((item) => item.categoria === aba)
 
   return (
     <div className="t2-qa-backdrop" onClick={onClose}>
-      <div className="t2-qa-panel t2-market-panel" onClick={(e) => e.stopPropagation()}>
+      <div
+        className="t2-qa-panel t2-market-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="t2-market-title"
+        onClick={(event) => event.stopPropagation()}
+      >
         <div className="t2-qa-header">
           <div>
-            <strong>{t('tama.mercado.titulo')}</strong>
+            <strong id="t2-market-title">{t('tama.mercado.titulo')}</strong>
             <span className="t2-qa-sub">{t('tama.mercado.subtitulo')}</span>
           </div>
           <div className="t2-market-hero-right">
-            <span className="t2-pill is-coin">🪙 {moedas}</span>
-            <button className="t2-qa-close" onClick={onClose} aria-label={t('tama.opcoes.fecharAria')}>
+            <span className="t2-pill is-coin">
+              <img src={tamaAsset('Icones/st-moeda')} alt="" width="18" height="18" /> {moedas}
+            </span>
+            <button type="button" className="t2-qa-close" onClick={onClose} aria-label={t('tama.opcoes.fecharAria')}>
               ✕
             </button>
           </div>
         </div>
 
-        {BANNER_MERCADO && (
-          <div className="t2-market-banner">
-            <img src={BANNER_MERCADO} alt="" className="t2-banner-img" decoding="sync" />
-          </div>
-        )}
+        <div className="t2-market-banner">
+          <img src={bannerMercado} alt="" className="t2-banner-img" decoding="async" />
+        </div>
 
         <div className="t2-market-tabs">
-          <button className={`t2-opt-tab ${aba === 'comida' ? 'is-on' : ''}`} onClick={() => { sfx.swipe(); setAba('comida') }}>
-            {t('tama.mercado.abaComida')}
-          </button>
-          <button className={`t2-opt-tab ${aba === 'cuidado' ? 'is-on' : ''}`} onClick={() => { sfx.swipe(); setAba('cuidado') }}>
-            {t('tama.mercado.abaCuidado')}
-          </button>
-          <button className={`t2-opt-tab ${aba === 'santuario' ? 'is-on' : ''}`} onClick={() => { sfx.swipe(); setAba('santuario') }}>
-            {t('tama.mercado.abaSantuario')}
-          </button>
-          <button className={`t2-opt-tab ${aba === 'mochila' ? 'is-on' : ''}`} onClick={() => { sfx.swipe(); setAba('mochila') }}>
-            {t('tama.mercado.abaMochila')} ({totalMochila})
-          </button>
+          {ABAS.map((id) => (
+            <button
+              key={id}
+              type="button"
+              className={`t2-opt-tab ${aba === id ? 'is-on' : ''}`}
+              aria-pressed={aba === id}
+              onClick={() => { sfx.swipe(); setAba(id); setAviso(null) }}
+            >
+              {t(`tama.economia.abas.${id}`)}
+              {id === 'mochila' && ` (${itensMochila.length})`}
+            </button>
+          ))}
         </div>
 
         {aviso && (
-          <div className={`t2-market-toast ${aviso.tipo === 'err' ? 'is-err' : 'is-ok'}`}>
+          <div role="status" className={`t2-market-toast is-${aviso.tipo}`}>
             {aviso.texto}
           </div>
         )}
@@ -147,58 +193,53 @@ export default function MercadoModal({ open, onClose }) {
         <div className="t2-market-list">
           {itensDaAba.length === 0 ? (
             <p className="t2-market-empty">{t('tama.mercado.mochilaVazia')}</p>
-          ) : (
-            itensDaAba.map((item) => {
-              const possuiUpgrade = item.permanente && (upgrades || []).includes(item.id)
-              const qty = inventario?.[item.id] || 0
-              return (
-                <div key={item.id} className={`t2-market-card ${possuiUpgrade ? 'is-owned' : ''}`}>
-                  <div className="t2-market-icon">{item.emoji}</div>
-                  <div className="t2-market-info">
-                    <strong>{t(`tama.mercado.itens.${item.id}.nome`)}</strong>
-                    <p>{t(`tama.mercado.itens.${item.id}.desc`)}</p>
-                    {!item.permanente && qty > 0 && (
-                      <span className="t2-market-qty">{t('tama.mercado.naMochila', { qty })}</span>
-                    )}
-                  </div>
-                  <div className="t2-market-cta">
-                    {aba === 'mochila' ? (
-                      <button
-                        type="button"
-                        className="t2-btn-primary t2-btn-sm"
-                        onClick={() => handleUsar(item.id)}
-                        disabled={!activePet}
-                      >
-                        {t('tama.mercado.usar', { nome: petNome })}
-                      </button>
-                    ) : possuiUpgrade ? (
-                      <span className="t2-owned-badge">{t('tama.mercado.adquirido')}</span>
-                    ) : (
-                      <>
-                        <button
-                          type="button"
-                          className="t2-btn-primary t2-btn-sm"
-                          onClick={() => handleComprar(item)}
-                          disabled={moedas < item.preco}
-                        >
-                          {t('tama.mercado.comprar', { preco: item.preco })}
-                        </button>
-                        {!item.permanente && qty > 0 && activePet && (
-                          <button
-                            type="button"
-                            className="t2-btn-ghost t2-btn-sm"
-                            onClick={() => handleUsar(item.id)}
-                          >
-                            {t('tama.mercado.usar', { nome: petNome })}
-                          </button>
-                        )}
-                      </>
-                    )}
-                  </div>
+          ) : itensDaAba.map((item) => {
+            const possuiUpgrade = item.permanente && upgrades.includes(item.id)
+            const bloqueado = !mochila && !possuiUpgrade && nivel < item.nivel
+            const qty = inventario[item.id] || 0
+            const preco = precoItemMercado(item, upgrades)
+            const estoqueCheio = !item.permanente && qty + item.pacote > LIMITE_ESTOQUE_MERCADO
+            const podeUsar = !item.permanente && (preco === 0 || qty > 0)
+            const indisponivel = !podeUsarItemMercado(item, activePet)
+            return (
+              <div key={item.id} className={`t2-market-card ${possuiUpgrade ? 'is-owned' : ''} ${bloqueado ? 'is-locked' : ''}`}>
+                <img className="t2-market-icon" src={itemIcone(item)} alt="" width="44" height="44" loading="lazy" />
+                <div className="t2-market-info">
+                  <strong>{t(`tama.mercado.itens.${item.id}.nome`)}</strong>
+                  <p>{descreverItem(item, t, numero)}</p>
+                  {preco === 0 && <span className="t2-market-qty">{t('tama.economia.gratis')}</span>}
+                  {!mochila && item.pacote > 1 && <p>{t('tama.economia.pacote', { n: item.pacote })}</p>}
+                  {!item.permanente && qty > 0 && (
+                    <span className="t2-market-qty">{t('tama.mercado.naMochila', { qty })}</span>
+                  )}
                 </div>
-              )
-            })
-          )}
+                <div className="t2-market-cta">
+                  {possuiUpgrade && <span className="t2-owned-badge">{t('tama.mercado.adquirido')}</span>}
+                  {bloqueado && <span className="t2-market-requisito">{t('tama.economia.nivel', { n: item.nivel })}</span>}
+                  {!mochila && !possuiUpgrade && !bloqueado && preco > 0 && (
+                    <button
+                      type="button"
+                      className="t2-btn-primary t2-btn-sm"
+                      onClick={() => handleComprar(item)}
+                      disabled={moedas < preco || estoqueCheio}
+                    >
+                      {estoqueCheio ? t('tama.economia.estoque') : t('tama.mercado.comprar', { preco })}
+                    </button>
+                  )}
+                  {podeUsar && (
+                    <button
+                      type="button"
+                      className={`t2-btn-${mochila || preco === 0 ? 'primary' : 'ghost'} t2-btn-sm`}
+                      onClick={() => handleUsar(item)}
+                      disabled={indisponivel}
+                    >
+                      {t('tama.mercado.usar', { nome: petNome })}
+                    </button>
+                  )}
+                </div>
+              </div>
+            )
+          })}
         </div>
       </div>
     </div>

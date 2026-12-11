@@ -1,10 +1,25 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import { readFileSync } from 'node:fs'
+import { readFileSync, existsSync } from 'node:fs'
+import { homedir } from 'node:os'
+import { join, normalize } from 'node:path'
 
 export default defineConfig({
   base: '/',
   plugins: [react(), {
+    // DEV: serve a arte do Tama já convertida pelo tama-sync (~/.cache/tama-sync/art); produção usa o R2.
+    name: 'tama-art-dev',
+    apply: 'serve',
+    configureServer(server) {
+      const raiz = join(homedir(), '.cache', 'tama-sync', 'art')
+      server.middlewares.use('/__tama-art/', (req, res, next) => {
+        const arq = normalize(join(raiz, decodeURIComponent((req.url || '').split('?')[0])))
+        if (!arq.startsWith(raiz) || !existsSync(arq)) return next()
+        res.setHeader('Content-Type', 'image/webp')
+        res.end(readFileSync(arq))
+      })
+    },
+  }, {
     name: 'webshard-docs',
     apply: 'build',
     generateBundle() {

@@ -46,6 +46,12 @@ const AUDIO_CREDITS = [
     url: 'https://yema7582.itch.io/puzzle-loops-vol1',
   },
   {
+    autor: 'Noto Sans CJK (Adobe / Google)',
+    pacote: 'Fonts for 日本語 · 한국어 · 简体中文 · 繁體中文',
+    licenca: 'SIL OFL 1.1',
+    url: 'https://github.com/notofonts/noto-cjk',
+  },
+  {
     autor: 'ElevenLabs Sound Effects',
     pacote: 'Pet Voices (Commercial Starter Plan)',
     licencaKey: 'comercial',
@@ -126,7 +132,7 @@ export default function CreditosModal({ open, onClose }) {
                     <a href={c.url} target="_blank" rel="noopener noreferrer" className="t2-creditos-link">
                       {c.autor}
                     </a>
-                    <span className="t2-creditos-licenca">{t(`tama.creditos.${c.licencaKey}`)}</span>
+                    <span className="t2-creditos-licenca">{c.licenca || t(`tama.creditos.${c.licencaKey}`)}</span>
                   </div>
                   <p className="t2-creditos-pacote">{c.pacote}</p>
                 </li>

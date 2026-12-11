@@ -42,6 +42,10 @@
       "passear": {
         "title": "Hora de passear",
         "body": "Seu bichinho pode sair sozinho ou quando você escolhe Passear. Ele volta em 10 a 30 minutos, mesmo com o jogo fechado, e às vezes traz um presente."
+      },
+      "esconde": {
+        "title": "Esconde-Esconde",
+        "body": "Seu bichinho se escondeu em algum cômodo! Toque nos objetos para investigar, deslize ou use as abas para trocar de cômodo e peça uma Dica quando travar."
       }
     },
     "brand": {
@@ -556,6 +560,18 @@
         "Um jogo do universo Lutas de Ilusão",
         "Illusion Fight"
       ]
+    },
+    "esconde": {
+      "btnDica": "Dica",
+      "btnSair": "Sair",
+      "dicaToque": "Toque nos objetos para investigar",
+      "cenaAria": "Cenário do esconde-esconde",
+      "comodosAria": "Cômodos",
+      "objetosAria": "Objetos do cômodo",
+      "achouRecompensa": "Achou! Toque para continuar",
+      "marcado": "Já olhei",
+      "dicaTeclado": "Setas: escolher · Enter: investigar · Q/E: cômodo · H: dica · Esc: sair",
+      "continuar": "Continuar"
     }
   },
   "games": {

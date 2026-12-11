@@ -1,0 +1,44 @@
+{
+ "esquema": 7,
+ "urgenteSePrioridadeMenorQue": 100,
+ "prioridades": {
+  "conta": 20,
+  "missaoRetorno": 40,
+  "figurinha": 50,
+  "carinho": 140,
+  "premium": 100,
+  "conquista": 110,
+  "figurinhaFalta": 120,
+  "passeio": 130,
+  "minigame": 140,
+  "cuidar": 10,
+  "emprego": 30,
+  "empregoEscolher": 30
+ },
+ "barrasCuidado": [
+  {
+   "id": "comida",
+   "campo": "fome",
+   "limite": 35
+  },
+  {
+   "id": "banho",
+   "campo": "higiene",
+   "limite": 35
+  },
+  {
+   "id": "dormir",
+   "campo": "energia",
+   "limite": 25
+  },
+  {
+   "id": "brincar",
+   "campo": "diversao",
+   "limite": 25
+  }
+ ],
+ "intervaloEntreSugestoesMs": 600000,
+ "premiumProximoSeFaltaAte": 20,
+ "conquistaProximaFracao": "3/5",
+ "maxTarefas": 5
+}

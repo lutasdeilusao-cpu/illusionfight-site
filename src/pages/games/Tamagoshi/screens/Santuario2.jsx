@@ -5,7 +5,7 @@ import bgNoite from '../arte/cenario-noite.webp'
 import { useLanguage } from '../../../../context/LanguageContext'
 import { platform } from '../../../../platform'
 import { getCriaturaById, resolverFalaPet } from '../data/tama2Catalog'
-import { BAU_DIARIO_RECOMPENSA, STREAK_RECOMPENSAS, dataLocalHoje } from '../data/tama2Economy'
+import { BAU_DIARIO_RECOMPENSA, MERCADO_ACOES, STREAK_RECOMPENSAS, dataLocalHoje } from '../data/tama2Economy'
 import {
   MOEDAS_PASSEIO,
   TAMA_COMODOS,
@@ -23,8 +23,16 @@ import { sfx } from '../sfx'
 import TamaSprite6x from '../components/TamaSprite6x'
 import AtividadeInterativa from '../components/AtividadeInterativa'
 import MercadoModal from '../components/MercadoModal'
+import EconomiaTrabalhoHost from './EconomiaTrabalhoHost'
+import EmpregosHost from './empregos/EmpregosHost'
+import AlbumHost from './album/AlbumHost'
 import MinigamesModal from '../components/MinigamesModal'
+import PasseioGuiado from './PasseioGuiado'
 import TamaTutorial from '../components/TamaTutorial'
+import EscondeEsconde from '../components/ModoEsconde'
+import Decoracao, { MoveisSala } from '../components/Decoracao'
+import ConquistasAssistente from '../components/ConquistasAssistente'
+import { tamaAsset } from '../engine/tamaAssets'
 import { trackTama } from '../engine/tamaAnalytics'
 import { socialReward, streakStatus } from '../store/tamaProgress'
 import { useTamaInput } from '../components/useTamaInput'
@@ -57,17 +65,8 @@ const COMODO_ICONES = {
   quintal: '🌳',
 }
 
-const ACOES = [
-  { id: 'alimentar', emoji: '🍖' },
-  { id: 'brincar',   emoji: '🎮' },
-  { id: 'banhar',    emoji: '🛁' },
-  { id: 'dormir',    emoji: '💤' },
-  { id: 'carinho',   emoji: '❤️' },
-  { id: 'conversar', emoji: '💬' },
-  { id: 'mercado',   emoji: '🏪' },
-  { id: 'minigames', emoji: '🕹️' },
-  { id: 'passear',   emoji: '🌳' },
-]
+const ACOES = ['alimentar', 'brincar', 'banhar', 'dormir', 'carinho', 'conversar', 'mercado', 'minigames', 'passear']
+  .map((id) => ({ id }))
 
 function StatBar({ icon, label, value, color }) {
   const pct = Math.round(value)
@@ -112,6 +111,7 @@ export default function Santuario2() {
     socialHistory,
     tutorialsSeen,
     tutorialsSkipped,
+    escondeAberto,
     dismissTutorial,
     verificarNovoDia,
     ultimoCheckin,
@@ -133,8 +133,13 @@ export default function Santuario2() {
   const [hearts, setHearts] = useState([])
   const [now, setNow] = useState(Date.now())
   const [atividade, setAtividade] = useState(null)
+  const [decoracaoOpen, setDecoracaoOpen] = useState(false)
   const [mercadoOpen, setMercadoOpen] = useState(false)
+  const economiaUi = useTama2Store((s) => s.economiaUi)
+  const conquistasUi = useTama2Store((s) => s.conquistasUi)
+  const tarefaPendente = useRef(null)
   const [minigamesOpen, setMinigamesOpen] = useState(false)
+  const [passeioOpen, setPasseioOpen] = useState(false)
   const [editandoNome, setEditandoNome] = useState(false)
   const [novoNome, setNovoNome] = useState('')
   const [pendingLesson, setPendingLesson] = useState(null)
@@ -245,11 +250,11 @@ export default function Santuario2() {
     travessiaTimersRef.current = [t1, t2, t3]
   }, [mudarComodo])
 
-  const iniciarSaidaPasseio = useCallback((pet) => {
+  const iniciarSaidaPasseio = useCallback((pet, itemId) => {
     if (!pet || !podePassear(pet)) return
     const finalizarSaida = () => {
       sfx.porta()
-      iniciarPasseio(pet.uid)
+      iniciarPasseio(pet.uid, itemId)
     }
     if (pet.uid === activePet?.uid) {
       executarTravessiaComodo(pet, 'quintal', () => {
@@ -278,11 +283,12 @@ export default function Santuario2() {
       if (missoesData !== dataLocalHoje()) verificarNovoDia()
       setNow(agora)
 
+      useTama2Store.getState().verificarConquistas()
       const st = useTama2Store.getState()
       const petAtivo = st.pets[st.activeIndex] || st.pets[0]
       if (!petAtivo) return
 
-      const semOverlay = !lesson && !st.qaOpen && !st.creditosOpen && !atividade && !mercadoOpen && !minigamesOpen && !editandoNome
+      const semOverlay = !lesson && !st.escondeAberto && !st.qaOpen && !st.creditosOpen && !st.conquistasUi && !st.economiaUi && !st.albumUi && !decoracaoOpen && !atividade && !mercadoOpen && !minigamesOpen && !passeioOpen && !editandoNome
 
       // Vozes automáticas (acordou sozinho, precisa atenção ou espontânea a cada 20-40s)
       if (semOverlay && !travessia && !petEstaFora(petAtivo) && !document.hidden) {
@@ -310,7 +316,7 @@ export default function Santuario2() {
           tocarVoz(voltando, 'feliz')
           if (voltando.presentePasseio === 'moedas') {
             sfx.moeda()
-            mostrarToast('tama.casa.presenteMoedas', { nome, moedas: MOEDAS_PASSEIO })
+            mostrarToast('tama.casa.presenteMoedas', { nome, moedas: voltando.moedasPresentePasseio || MOEDAS_PASSEIO })
           } else if (voltando.presentePasseio) {
             sfx.itemNovo()
             mostrarToast('tama.casa.presenteItem', {
@@ -339,7 +345,9 @@ export default function Santuario2() {
     lesson,
     atividade,
     mercadoOpen,
+    decoracaoOpen,
     minigamesOpen,
+    passeioOpen,
     editandoNome,
     travessia,
     tocarVoz,
@@ -369,12 +377,14 @@ export default function Santuario2() {
     return platform.navigation.onBackButton(() => {
       if (lesson) { closeLesson(); return true }
       if (atividade) { setAtividade(null); return true }
+      if (economiaUi) { useTama2Store.getState().fecharEconomia(); return true }
       if (mercadoOpen) { setMercadoOpen(false); return true }
       if (minigamesOpen) { setMinigamesOpen(false); return true }
+      if (passeioOpen) { window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); return true }
       if (editandoNome) { setEditandoNome(false); return true }
       return false
     })
-  }, [atividade, mercadoOpen, minigamesOpen, editandoNome, lesson])
+  }, [atividade, mercadoOpen, minigamesOpen, passeioOpen, editandoNome, lesson, economiaUi])
 
   const spawnHeart = (emoji = '❤️') => {
     const id = Date.now() + Math.random()
@@ -412,7 +422,7 @@ export default function Santuario2() {
     handleTrocarComodo(prox, delta)
   }
 
-  const handleAction = (acaoId) => {
+  const handleAction = (acaoId, { minigame, itemId } = {}) => {
     if (travessia) { pularTravessia(); return }
     if (acaoId === 'mercado') {
       sfx.clique()
@@ -426,7 +436,7 @@ export default function Santuario2() {
     if (acaoId === 'minigames') {
       sfx.clique()
       platform.haptics.impact('light')
-      const abrir = () => setMinigamesOpen(true)
+      const abrir = () => setMinigamesOpen(minigame || true)
       if (!teach('minigames', abrir)) abrir()
       return
     }
@@ -435,18 +445,18 @@ export default function Santuario2() {
       if (!podePassear(activePet)) { sfx.erro(); return }
       sfx.clique()
       platform.haptics.impact('light')
-      const sair = () => iniciarSaidaPasseio(activePet)
+      const sair = () => setPasseioOpen(itemId || true)
       if (!teach('passear', sair)) sair()
-      return
+      return true
     }
     if (acaoId === 'alimentar' || acaoId === 'banhar' || acaoId === 'brincar') {
       if (!garantirAcordado()) return
       sfx.clique()
       platform.haptics.impact('light')
       const destino = acaoId === 'alimentar' ? 'cozinha' : acaoId === 'banhar' ? 'banheiro' : 'quintal'
-      const abrir = () => executarTravessiaComodo(activePet, destino, () => setAtividade(acaoId))
+      const abrir = () => executarTravessiaComodo(activePet, destino, () => setAtividade({ modo: acaoId, itemId }))
       if (!teach(acaoId, abrir)) abrir()
-      return
+      return true
     }
     if (acaoId === 'dormir') {
       if (activePet.dormindo) {
@@ -461,7 +471,7 @@ export default function Santuario2() {
         }
       } else {
         executarTravessiaComodo(activePet, 'quarto', () => {
-          const res = executarAcao('dormir')
+          const res = executarAcao('dormir', { itemId })
           if (res?.ok) {
             sfx.dormir()
             tocarVoz(activePet, 'dormindo')
@@ -471,7 +481,7 @@ export default function Santuario2() {
           }
         })
       }
-      return
+      return true
     }
 
     const res = executarAcao(acaoId)
@@ -487,7 +497,7 @@ export default function Santuario2() {
       return
     }
     if (acaoId === 'carinho') {
-      sfx.carinho()
+      sfx.coracaoPop()
       tocarVoz(activePet, 'feliz')
       spawnHeart('❤️')
     } else if (acaoId === 'cutucar') {
@@ -495,6 +505,7 @@ export default function Santuario2() {
       tocarVoz(activePet, 'brincando')
       spawnHeart('😆')
     } else if (acaoId === 'conversar') {
+      sfx.mensagem()
       tocarVoz(activePet, 'chamando')
       spawnHeart('💬')
     } else {
@@ -560,6 +571,47 @@ export default function Santuario2() {
     }
   }
 
+  const executarTarefaAssistente = ({ destino, param }) => {
+    const store = useTama2Store.getState()
+    switch (destino) {
+      case 'Carteira': store.abrirEconomia('carteira'); break
+      case 'LojaPremium': store.abrirEconomia('loja'); break
+      case 'Empregos':
+        window.dispatchEvent(new CustomEvent('tama:abrir-empregos', { detail: { id: param } }))
+        break
+      case 'Album': store.abrirAlbumUi('album'); break
+      case 'Roles': store.abrirAlbumUi('roles', { entradaId: param }); break
+      case 'Ferias': store.abrirAlbumUi('ferias', { entradaId: param }); break
+      case 'MissaoRetorno': window.dispatchEvent(new Event('tama:abrir-esconde')); break
+      case 'Passeio': handleAction('passear'); break
+      case 'Minigame': handleAction('minigames', { minigame: param }); break
+      case 'Carinho': handleAction('carinho'); break
+      case 'Cuidar': {
+        const acao = { comida: 'alimentar', banho: 'banhar', brincar: 'brincar', dormir: 'dormir' }[param]
+        if (acao) handleAction(acao)
+        break
+      }
+    }
+  }
+
+  const handleTarefaAssistente = (tarefa) => {
+    const alvo = pets.findIndex((pet) => pet.uid === tarefa.petUid)
+    if (tarefa.petUid && alvo === -1) return
+    if (alvo !== -1 && alvo !== activeIndex) {
+      tarefaPendente.current = tarefa
+      setActiveIndex(alvo)
+      return
+    }
+    executarTarefaAssistente(tarefa)
+  }
+
+  useEffect(() => {
+    const tarefa = tarefaPendente.current
+    if (!tarefa || tarefa.petUid !== activePet?.uid) return
+    tarefaPendente.current = null
+    executarTarefaAssistente(tarefa)
+  })
+
   const { focusIndex, inputMode, gamepadName } = useTamaInput({
     itemCount: ACOES.length,
     onSelect: (idx) => {
@@ -595,7 +647,7 @@ export default function Santuario2() {
     onPetAction: () => handleAction('carinho'),
     onTalkAction: () => handleAction('conversar'),
     onToggleQa: toggleQa,
-    enabled: !lesson && !qaOpen && !creditosOpen && !atividade && !mercadoOpen && !minigamesOpen && !editandoNome,
+    enabled: !lesson && !escondeAberto && !qaOpen && !creditosOpen && !atividade && !mercadoOpen && !minigamesOpen && !passeioOpen && !editandoNome && !economiaUi && !conquistasUi && !decoracaoOpen,
   })
 
   if (!activePet || !activeCriatura) return null
@@ -679,6 +731,23 @@ export default function Santuario2() {
           >
             🪙 {moedas}
           </button>
+          <EconomiaTrabalhoHost />
+          <EmpregosHost />
+          <AlbumHost />
+          {comodoAtual === 'sala' && (
+            <button type="button" className="t2-pill is-clickable" onClick={() => setDecoracaoOpen(true)}>
+              {t('tama.decorar.titulo')}
+            </button>
+          )}
+          {[['assistente', 'ic-assistente'], ['conquistas', 'ic-conquistas']].map(([tela, icone]) => {
+            const titulo = t(`tama.dock.${tela}`)
+            return (
+              <button key={tela} type="button" className="t2-btn-icon" title={titulo} aria-label={titulo}
+                onClick={() => useTama2Store.getState().abrirConquistasUi(tela)}>
+                <img className="t2-dock-icon" src={tamaAsset(`Icones/${icone}`)} alt="" />
+              </button>
+            )
+          })}
           {platform.features.showQaTools && timeScale > 1 && (
             <span className="t2-pill is-speed">⚡ {timeScale}x</span>
           )}
@@ -776,6 +845,7 @@ export default function Santuario2() {
           aria-label={t('tama.santuario.palcoAria')}
           onClick={travessia ? pularTravessia : undefined}
         >
+          {comodoAtual === 'sala' && <MoveisSala periodo={periodo} />}
           <div className="t2-stage-vignette" />
           <div className={`t2-stage-fade ${travessia?.fase === 'fade' ? 'is-on' : ''}`} aria-hidden="true" />
 
@@ -857,7 +927,8 @@ export default function Santuario2() {
 
           {atividade && !lesson && (
             <AtividadeInterativa
-              modo={atividade}
+              modo={atividade.modo}
+              itemId={atividade.itemId}
               pet={activePet}
               onConcluir={handleConcluirAtividade}
               onCancelar={handleCancelarAtividade}
@@ -971,7 +1042,7 @@ export default function Santuario2() {
                   className="t2-btn-primary t2-btn-full"
                   onClick={() => {
                     if (resgatarBauDiario()) {
-                      sfx.moeda()
+                      sfx.bauAbrir()
                       sfx.levelUp()
                       platform.haptics.notification('success')
                       spawnHeart('🎁')
@@ -1015,7 +1086,7 @@ export default function Santuario2() {
                 aria-disabled={desabilitado || undefined}
                 onClick={() => handleAction(a.id)}
               >
-                <span className="t2-action-emoji">{a.emoji}</span>
+                <img className="t2-dock-icon" src={tamaAsset(`Icones/acao-${a.id}`)} alt="" />
                 <span className="t2-action-label">{label}</span>
                 {!ativoFora && waitMs > 0 && (
                   <small className="t2-social-countdown">
@@ -1028,21 +1099,34 @@ export default function Santuario2() {
         </div>
         {(gamepadName || platform.features.showPointerHints) && (
           <div className="t2-input-hint">
-            <span>
+            {platform.features.showPointerHints && <span className="t2-keyboard-hint">
               {t('tama.santuario.dicaTecladoBase')}
               {pets.length > 1 ? ` • ${t('tama.santuario.dicaTecladoTrocar')}` : ''}
-            </span>
-            <span>
+            </span>}
+            {gamepadName && <span>
               {t('tama.santuario.dicaGamepadBase')}
               {pets.length > 1 ? ` • ${t('tama.santuario.dicaGamepadTrocar')}` : ''}
-            </span>
+            </span>}
           </div>
         )}
       </footer>
 
-      <MercadoModal open={mercadoOpen && !lesson} onClose={() => setMercadoOpen(false)} />
+      <MercadoModal
+        open={mercadoOpen && !lesson}
+        onClose={() => setMercadoOpen(false)}
+        onAtividade={(item) => handleAction(MERCADO_ACOES[item.categoria], { itemId: item.id })}
+      />
       {lesson && <TamaTutorial lesson={lesson} onDismiss={closeLesson} />}
-      <MinigamesModal open={minigamesOpen && !lesson} onClose={() => setMinigamesOpen(false)} />
+      <MinigamesModal open={Boolean(minigamesOpen) && !lesson} inicial={typeof minigamesOpen === 'string' ? minigamesOpen : null} onClose={() => setMinigamesOpen(false)} />
+      <PasseioGuiado
+        open={Boolean(passeioOpen) && !lesson}
+        itemId={typeof passeioOpen === 'string' ? passeioOpen : undefined}
+        onClose={() => setPasseioOpen(false)}
+        onSozinho={(itemId) => iniciarSaidaPasseio(activePet, itemId)}
+      />
+      <EscondeEsconde periodo={periodo} />
+      <ConquistasAssistente onTarefa={handleTarefaAssistente} />
+      {decoracaoOpen && <Decoracao periodo={periodo} onClose={() => setDecoracaoOpen(false)} />}
     </div>
   )
 }

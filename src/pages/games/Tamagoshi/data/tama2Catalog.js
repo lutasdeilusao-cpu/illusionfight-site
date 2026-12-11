@@ -20,9 +20,7 @@ import animAlion from '../arte/tama-alion-anim.webp'
 import animIndye from '../arte/tama-indye-anim.webp'
 import animPopystar from '../arte/tama-popystar-anim.webp'
 
-import { FALAS_CRIATURA as FALAS_PT } from './falas-criatura-pt'
-import { FALAS_CRIATURA as FALAS_EN } from './falas-criatura-en'
-import { FALAS_CRIATURA as FALAS_ES } from './falas-criatura-es'
+import { falasDoIdioma } from './tamaFalas'
 
 // Segunda folha animada 4x4 (sono, fome, andando, carinho) — carregada quando existir
 const ANIM2_GLOB = import.meta.glob('../arte/tama-*-anim2.webp', {
@@ -34,7 +32,6 @@ function resolverAnim2(slug, arquivo) {
   return ANIM2_GLOB[`../arte/tama-${slug}-anim2.webp`] || ANIM2_GLOB[`../arte/tama-${arquivo}-anim2.webp`] || null
 }
 
-const FALAS_POR_LOCALE = { pt: FALAS_PT, en: FALAS_EN, es: FALAS_ES }
 
 // Grade 3x2 dos spritesheets 6x (background-size: 300% 200%)
 export const REACOES_GRID = {
@@ -115,7 +112,7 @@ export function resolverFalaPet(pet, locale, t) {
     }
   }
 
-  const falasBanco = FALAS_POR_LOCALE[locale] || FALAS_PT
+  const falasBanco = falasDoIdioma(locale)
   const porCriatura = falasBanco?.[pet.criaturaId]
   const mapChave = {
     alimentar: 'alimentar',

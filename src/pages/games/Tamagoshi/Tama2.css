@@ -678,8 +678,10 @@
   transform: scale(0.96);
 }
 
-.t2-action-emoji {
-  font-size: 1.45rem;
+.t2-dock-icon {
+  width: 1.55rem;
+  height: 1.55rem;
+  object-fit: contain;
 }
 
 .t2-action-label {
@@ -959,6 +961,17 @@
   border-radius: 999px;
 }
 
+@media (pointer: coarse) {
+  .t2-menu-emoji,
+  .t2-titulo-hint {
+    display: none;
+  }
+
+  .t2-titulo-footer:has(:only-child.t2-titulo-hint) {
+    display: none;
+  }
+}
+
 /* Botões icônicos da HUD de Jogo (substitui botão QA) */
 .t2-btn-icon {
   width: 38px;
@@ -1220,4 +1233,10 @@
   25%, 49.99%  { background-position-x: 33.3333%; }
   50%, 74.99%  { background-position-x: 66.6666%; }
   75%, 100%    { background-position-x: 100%; }
+}
+
+@media (pointer: coarse) {
+  .t2-keyboard-hint {
+    display: none;
+  }
 }

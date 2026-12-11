@@ -1,0 +1,122 @@
+{
+ "slots": [
+  {
+   "id": "casinha",
+   "itens": [
+    {
+     "id": "base-casinha",
+     "arquivo": "movel-casinha",
+     "raridade": "comum",
+     "preco": 0,
+     "nivel": 0
+    },
+    {
+     "id": "casinha-madeira",
+     "arquivo": "var-casinha-madeira",
+     "raridade": "incomum",
+     "preco": 260,
+     "nivel": 2
+    },
+    {
+     "id": "casinha-nuvem",
+     "arquivo": "var-casinha-nuvem",
+     "raridade": "raro",
+     "preco": 460,
+     "nivel": 6
+    }
+   ]
+  },
+  {
+   "id": "caminha",
+   "itens": [
+    {
+     "id": "base-caminha",
+     "arquivo": "movel-caminha",
+     "raridade": "comum",
+     "preco": 0,
+     "nivel": 0
+    },
+    {
+     "id": "caminha-rosa",
+     "arquivo": "var-caminha-rosa",
+     "raridade": "incomum",
+     "preco": 260,
+     "nivel": 2
+    },
+    {
+     "id": "caminha-cesto",
+     "arquivo": "var-caminha-cesto",
+     "raridade": "raro",
+     "preco": 460,
+     "nivel": 5
+    },
+    {
+     "id": "sofa_premium",
+     "arquivo": "var-caminha-cesto",
+     "raridade": "epico",
+     "preco": 320,
+     "premium": true
+    },
+    {
+     "id": "poltrona_premium",
+     "arquivo": "var-caminha-rosa",
+     "raridade": "epico",
+     "preco": 440,
+     "premium": true
+    }
+   ]
+  },
+  {
+   "id": "tapete",
+   "itens": [
+    {
+     "id": "base-tapete",
+     "arquivo": "movel-tapete",
+     "raridade": "comum",
+     "preco": 0,
+     "nivel": 0
+    },
+    {
+     "id": "tapete-nuvem",
+     "arquivo": "var-tapete-nuvem",
+     "raridade": "incomum",
+     "preco": 180,
+     "nivel": 2
+    },
+    {
+     "id": "tapete-arcoiris",
+     "arquivo": "var-tapete-arcoiris",
+     "raridade": "raro",
+     "preco": 320,
+     "nivel": 5
+    }
+   ]
+  },
+  {
+   "id": "vaso-grande",
+   "itens": [
+    {
+     "id": "base-vaso-grande",
+     "arquivo": "movel-vaso-grande",
+     "raridade": "comum",
+     "preco": 0,
+     "nivel": 0
+    },
+    {
+     "id": "vaso-grande-cacto",
+     "arquivo": "var-vaso-grande-cacto",
+     "raridade": "incomum",
+     "preco": 180,
+     "nivel": 2
+    },
+    {
+     "id": "vaso-grande-sakura",
+     "arquivo": "var-vaso-grande-sakura",
+     "raridade": "raro",
+     "preco": 320,
+     "nivel": 5
+    }
+   ]
+  }
+ ]
+}

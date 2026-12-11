@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import bgTitulo from '../arte/titulo-tama.webp'
 import { useLanguage } from '../../../../context/LanguageContext'
@@ -5,11 +6,14 @@ import { platform } from '../../../../platform'
 import { useTama2Store } from '../store/useTama2Store'
 import { sfx } from '../sfx'
 import TamaSprite6x from '../components/TamaSprite6x'
+import { rotuloSavesTama } from '../components/tamaSavesTextos'
+import { TamaSavesPanel } from '../components/TamaSavesPanel'
 import { useTamaInput } from '../components/useTamaInput'
 
 export default function Titulo2() {
   const navigate = useNavigate()
-  const { t } = useLanguage()
+  const { t, locale } = useLanguage()
+  const [savesAberto, setSavesAberto] = useState(false)
   const { pets, setScreen, setQaOpen, qaOpen, creditosOpen, setCreditosOpen } = useTama2Store()
   const temSave = pets.length > 0
   const petWord = pets.length === 1 ? t('tama.titulo.petSingular') : t('tama.titulo.petPlural')
@@ -24,6 +28,9 @@ export default function Titulo2() {
       label: temSave ? t('tama.titulo.trocarAdotar') : t('tama.titulo.novoJogo'),
       primary: !temSave,
     },
+    ...(import.meta.env.VITE_ENABLE_TAMA_CLOUD === 'true'
+      ? [{ id: 'saves', label: rotuloSavesTama(locale) }]
+      : []),
     { id: 'opcoes', emoji: '⚙️', label: t('tama.titulo.opcoes') },
     { id: 'creditos', emoji: '📜', label: t('tama.titulo.creditos') },
     ...(platform.features.showExitToPortal
@@ -36,6 +43,7 @@ export default function Titulo2() {
     platform.haptics.impact('light')
     if (id === 'continuar') setScreen('santuario')
     else if (id === 'novo') setScreen('selecao')
+    else if (id === 'saves') setSavesAberto(true)
     else if (id === 'opcoes') setQaOpen(true)
     else if (id === 'creditos') setCreditosOpen(true)
     else if (id === 'sair' && platform.features.showExitToPortal) navigate('/games')
@@ -48,7 +56,7 @@ export default function Titulo2() {
       if (item) executarMenu(item.id)
     },
     onToggleQa: () => setQaOpen(!qaOpen),
-    enabled: !qaOpen && !creditosOpen,
+    enabled: !qaOpen && !creditosOpen && !savesAberto,
   })
 
   const previewIds = temSave ? pets.map((p) => p.criaturaId) : [8, 4, 10]
@@ -56,6 +64,7 @@ export default function Titulo2() {
   return (
     <div className="t2-titulo" style={{ backgroundImage: `url(${bgTitulo})` }}>
       <div className="t2-titulo-overlay" />
+      {savesAberto && <TamaSavesPanel onClose={() => setSavesAberto(false)} />}
 
       <div className="t2-titulo-content">
         <div className="t2-logo-wrap">
@@ -86,7 +95,9 @@ export default function Titulo2() {
                 className={`t2-menu-btn ${item.primary ? 'is-primary' : ''} ${focused ? 'is-focused' : ''}`}
                 onClick={() => executarMenu(item.id)}
               >
-                <span className="t2-menu-emoji">{item.emoji}</span>
+                {platform.features.showPointerHints && (
+                  <span className="t2-menu-emoji" aria-hidden="true">{item.emoji}</span>
+                )}
                 <span>{item.label}</span>
               </button>
             )
@@ -95,7 +106,7 @@ export default function Titulo2() {
 
         {(gamepadName || platform.features.showPointerHints) && (
           <div className="t2-titulo-footer">
-            {gamepadName && <span className="t2-pad-badge">🎮 {t('tama.titulo.gamepadConectado')}</span>}
+            {gamepadName && <span className="t2-pad-badge">{t('tama.titulo.gamepadConectado')}</span>}
             {platform.features.showPointerHints && (
               <span className="t2-titulo-hint">{t('tama.titulo.dicaControles')}</span>
             )}

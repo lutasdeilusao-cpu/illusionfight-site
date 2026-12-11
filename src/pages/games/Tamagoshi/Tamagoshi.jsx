@@ -12,13 +12,16 @@ import Titulo2 from './screens/Titulo2'
 import Selecao2 from './screens/Selecao2'
 import Santuario2 from './screens/Santuario2'
 import OpcoesModal from './components/OpcoesModal'
+import { TamaSavesRuntime } from './components/TamaSavesPanel'
 import CreditosModal from './components/CreditosModal'
 import './Tama2.css'
 import './Tama2Extras.css'
+import './i18n/Tama2Idioma.css'
+import { TamaIdiomaProvider } from './i18n/tamaIdioma'
 
 console.log(`[TAMA 2.0] versão carregada: ${TAMA_VERSION}`)
 
-export default function Tamagoshi() {
+function TamagoshiJogo() {
   const { setReaderMode } = useReader()
   const { t, locale } = useLanguage()
   const radio = useRadio()
@@ -114,9 +117,10 @@ export default function Tamagoshi() {
   }, [t, locale, verificarNovoDia, focarPetPorUid])
 
   // Reagenda notificacoes ao alterar preferencia ou lista de pets
+  const petUids = pets.map(({ uid }) => uid).join(',')
   useEffect(() => {
     sincronizarNotificacoesTama(useTama2Store.getState(), t)
-  }, [notificationsEnabled, pets.length, locale, t])
+  }, [notificationsEnabled, petUids, locale, t])
 
   // Botao Voltar fisico/gesto do Android — no Santuario nao leva direto ao titulo
   useEffect(() => {
@@ -157,11 +161,20 @@ export default function Tamagoshi() {
           </button>
         </aside>
       )}
+      {import.meta.env.VITE_ENABLE_TAMA_CLOUD === 'true' && <TamaSavesRuntime />}
       {screen === 'titulo' && <Titulo2 />}
       {screen === 'selecao' && <Selecao2 />}
       {screen === 'santuario' && pets.length > 0 && <Santuario2 />}
       <OpcoesModal />
       <CreditosModal open={creditosOpen} onClose={() => setCreditosOpen(false)} />
     </div>
+  )
+}
+
+export default function Tamagoshi() {
+  return (
+    <TamaIdiomaProvider>
+      <TamagoshiJogo />
+    </TamaIdiomaProvider>
   )
 }

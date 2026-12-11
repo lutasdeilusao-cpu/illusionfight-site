@@ -20,6 +20,7 @@ export const sfx = {
   erro:         () => tocarSfx('erro'),
   swipe:        () => tocarSfx('swipe'),
   notificacao:  () => tocarSfx('notificacao'),
+  mensagem:     () => tocarSfx('mensagem'),
 
   // Jogo / Ações
   sucesso:         () => tocarSfx('sucesso'),
@@ -44,6 +45,14 @@ export const sfx = {
   minigameVitoria: () => tocarSfx('minigameVitoria'),
   minigameDerrota: () => tocarSfx('minigameDerrota'),
   contagem:        () => tocarSfx('contagem'),
+  bauAbrir:        () => tocarSfx('bauAbrir'),
+  cavar:           () => tocarSfx('cavar'),
+  cheirar:         () => tocarSfx('cheirar'),
+  coracaoPop:      () => tocarSfx('coracaoPop'),
+  estouroBrilho:   () => tocarSfx('estouroBrilho'),
+  foto:            () => tocarSfx('foto'),
+  movelBalanca:    () => tocarSfx('movelBalanca'),
+  poca:            () => tocarSfx('poca'),
 
   // Voz própria do pet por emoção (com fallback _generico)
   vozPet: (slug, emocao) => tocarVozPet(slug, emocao),

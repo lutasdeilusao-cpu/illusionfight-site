@@ -1,0 +1,63 @@
+.t2-saves-panel {
+  box-sizing: border-box;
+  color: inherit;
+  width: min(540px, calc(100% - 28px));
+  max-height: calc(100dvh - 28px);
+  margin: auto;
+}
+
+.t2-saves-panel::backdrop {
+  background: rgba(2, 6, 23, 0.76);
+}
+
+.t2-saves-panel p {
+  margin: 0;
+}
+
+.t2-saves-form,
+.t2-saves-list,
+.t2-saves-slot {
+  display: grid;
+  gap: 8px;
+}
+
+.t2-saves-form label {
+  display: grid;
+  gap: 4px;
+}
+
+.t2-saves-form input {
+  min-width: 0;
+  border-radius: 8px;
+  border: 1px solid #64748b;
+  background: #111827;
+  color: #f8fafc;
+  min-height: 44px;
+  padding: 0 10px;
+  font: inherit;
+}
+
+.t2-saves-slot > .t2-btn-ghost {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 44px;
+  gap: 12px;
+  justify-content: space-between;
+  text-align: left;
+}
+
+.t2-saves-slot button span {
+  overflow-wrap: anywhere;
+}
+
+.t2-saves-slot > .t2-btn-mini,
+.t2-saves-actions > button {
+  min-height: 44px;
+}
+
+.t2-saves-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

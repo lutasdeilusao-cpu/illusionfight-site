@@ -1,0 +1,492 @@
+{
+ "1": {
+  "boasVindas": [
+   "tick tock… você chegou na hora certa",
+   "o tempo passou voando esperando você",
+   "cada segundo valeu por essa visita",
+   "pontualidade é virtude. e você veio."
+  ],
+  "fome": [
+   "\"o tempo tá passando e eu de estômago vazio\"",
+   "\"cada minuto sem comida é uma hora perdida\"",
+   "\"tick tock… tick tock… tô COM FOME\"",
+   "\"perdi 3 minutos preciosos por sua culpa. me alimenta.\""
+  ],
+  "sede": [
+   "\"o tempo não para pra sujeira, mas devia\"",
+   "\"poeira acumulada em horas… que ódio\"",
+   "\"cada segundo sujo é um segundo desperdiçado\"",
+   "\"LIMPA LOGO. tique-taque não espera.\""
+  ],
+  "passeio": [
+   "\"o relógio do mundo lá fora tá me chamando\"",
+   "\"ficar parado é atrasar o tempo. vamos.\"",
+   "\"não tenho tempo a perder. literalmente. bora.\"",
+   "\"cada passo economiza minutos de tédio\""
+  ],
+  "critico": [
+   "\"MEU TEMPO TÁ ACABANDO\"",
+   "\"o ponteiro chegou no fim… me ajuda\"",
+   "\"tique… taque… quase… parando…\"",
+   "\"não… não agora… ainda tenho tempo…\""
+  ],
+  "morte": [
+   "\"o relógio parou\"",
+   "\"…o tempo acabou pra mim\"",
+   "\"último tick… último tock…\""
+  ],
+  "alimentar": [
+   "\"tempo recuperado! obrigado!\"",
+   "\"comer me dá mais horas de vida\"",
+   "\"cada refeição é um reset no relógio\"",
+   "\"rápido e nutritivo. do jeito que eu gosto.\""
+  ],
+  "banhar": [
+   "\"limpeza relâmpago! eficiente!\"",
+   "\"menos de 2 minutos. banho perfeito.\"",
+   "\"água e tempo bem gastos\"",
+   "\"tiquetaque limpinho… funcionando\""
+  ]
+ },
+ "2": {
+  "boasVindas": [
+   "chegou. não que eu estivesse esperando.",
+   "ah. é você. posso continuar o que eu tava fazendo?",
+   "finalmente apareceu. tava começando a gostar do silêncio.",
+   "você veio. ok. não se acostume."
+  ],
+  "fome": [
+   "tô com fome. resolva.",
+   "comida. agora. não tenho o dia todo.",
+   "se não me alimentar, vou caçar sozinha.",
+   "minha paciência acabou junto com a energia."
+  ],
+  "sede": [
+   "sujeira me incomoda. me limpa.",
+   "não vou pedir de novo.",
+   "tô toda suja. culpa sua.",
+   "água. agora. não é pedido."
+  ],
+  "passeio": [
+   "quero sair. sozinha. mas você pode vir.",
+   "esse lugar já encheu. bora.",
+   "não é que eu queira sua companhia. só preciso andar.",
+   "liberdade é tudo. me tira daqui."
+  ],
+  "critico": [
+   "…não tô bem. mas não vou pedir ajuda.",
+   "tô… fraca. não olha pra mim.",
+   "nunca precisei de ninguém. mas agora…",
+   "isso é irritante. tô morrendo e você aí parado."
+  ],
+  "morte": [
+   "finalmente. silêncio de verdade.",
+   "fui. não chore.",
+   "independente até o fim."
+  ],
+  "alimentar": [
+   "…obrigada. mas não se ache.",
+   "tava na hora. mas valeu.",
+   "comida boa. não vou admitir em voz alta.",
+   "precisava. obrigada. tchau."
+  ],
+  "banhar": [
+   "água boa. mas não se acostume a me ver limpa.",
+   "me viro sozinha no banho, sabia?",
+   "limpa. pronta. satisfeita? não.",
+   "banho é pessoal. mas ok, você ajudou."
+  ]
+ },
+ "3": {
+  "boasVindas": [
+   "você veio me encarar? bom.",
+   "sua presença é tolerável. malmente.",
+   "não pense que sua visita me faz feliz.",
+   "tava entediado de destruir coisas. você veio."
+  ],
+  "fome": [
+   "COMIDA. ANTES QUE EU QUEBRE ALGO.",
+   "tô fraco de fome. e fraco pra mim é humilhação.",
+   "cada minuto sem comer é um minuto mais perto da destruição.",
+   "se não me der comida agora, juro que vou arrancar essa porta."
+  ],
+  "sede": [
+   "sujeira no meu corpo? INADMISSÍVEL.",
+   "me limpa antes que eu exploda.",
+   "tô imundo. culpa sua. resolve.",
+   "um kroum limpo é um kroum menos perigoso. me limpa."
+  ],
+  "passeio": [
+   "me tira daqui antes que eu quebre tudo.",
+   "preciso destruir algo novo. bora.",
+   "esse lugar já era. quero um campo de batalha novo.",
+   "andar é perder tempo. mas ficar parado é pior."
+  ],
+  "critico": [
+   "tô… morrendo… que ódio…",
+   "não é assim que um kroum morre. me salva.",
+   "a raiva não segura a morte pra sempre…",
+   "dessa vez… acho que é o fim… seu inútil…"
+  ],
+  "morte": [
+   "enfim… uma luta que eu não venci…",
+   "o demônio descansa. não chore. é patético.",
+   "fui pro abismo de onde vim. valeu por nada."
+  ],
+  "alimentar": [
+   "finalmente. comida digna de um kroum.",
+   "tô satisfeito. mas não aliviado. não confunda.",
+   "comida boa. não vou agradecer de novo.",
+   "combustível pra mais destruição. obrigado. digo, não obrigado."
+  ],
+  "banhar": [
+   "água no fogo é contradição. mas aceito.",
+   "banho é fraqueza. mas tô limpo. não conta pra ninguém.",
+   "demônio limpo é demônio humilhado. mas ok.",
+   "um kroum limpo é uma contradição divertida."
+  ]
+ },
+ "4": {
+  "boasVindas": [
+   "...você veio me ver no vazio... obrigado",
+   "assombrar é solitário, mas você aparece",
+   "senti sua presença antes de você chegar",
+   "a escuridão fica mais leve quando você vem"
+  ],
+  "fome": [
+   "\"sou só um eco vazio… e o eco também sente fome\"",
+   "\"será que comida existe se ninguém me ver comer?\"",
+   "\"fantasmas também precisam de nutrientes, sabia?\"",
+   "\"a solidão já bastava, agora fome também…\""
+  ],
+  "sede": [
+   "\"meu corpo de lágrimas não secas precisa de limpeza\"",
+   "\"sujeira gruda em alma também, credo\"",
+   "\"tô me sentindo um fantasma sujo, e olha que já sou morto\"",
+   "\"não dá pra assombrar assim… tô todo encardido\""
+  ],
+  "passeio": [
+   "\"assombrar o mesmo lugar todo dia cansa\"",
+   "\"preciso assombrar ares novos\"",
+   "\"vamos ver o sol? dizem que fantasma não queima… dizem\"",
+   "\"quatro paredes é prisão até pra quem já morreu\""
+  ],
+  "critico": [
+   "\"tô desaparecendo… de verdade agora\"",
+   "\"a energia acabou. até fantasma tem limite\"",
+   "\"acho que tô passando dessa praquela… de novo\"",
+   "\"não vou aguentar muito mais tempo aqui\""
+  ],
+  "morte": [
+   "\"finalmente… descanço na escuridão eterna\"",
+   "\"adeus… ou até breve, depende do seu plano espiritual\"",
+   "\"vim do vazio e pro vazio volto\""
+  ],
+  "alimentar": [
+   "\"comida de fantasma é estranha, mas valeu\"",
+   "\"não sinto gosto mas sinto carinho, obrigado\"",
+   "\"algo quente dentro do vazio… é bom\"",
+   "\"nunca recuso um lanche, mesmo sendo etéreo\""
+  ],
+  "banhar": [
+   "\"água atravessa meu corpo mas a intenção vale\"",
+   "\"me lavar é quase poético… sujeira espiritual embora\"",
+   "\"tô limpinho… ou tão limpo quanto um fantasma pode ficar\"",
+   "\"não sabia que assombração tomava banho, mas gostei\""
+  ]
+ },
+ "5": {
+  "boasVindas": [
+   "ai que bom você veio me ver!",
+   "tava quase transbordando de saudade",
+   "que bom que você apareceu antes de eu evaporar",
+   "gotinha de alegria vendo você"
+  ],
+  "fome": [
+   "\"tô me sentindo vazio… tipo um copo pela metade\"",
+   "\"comida? eu prefiro água mas tudo bem, aceito\"",
+   "\"se eu chorar de fome vira enchente\"",
+   "\"mdhc, tô com fome e vontade de chorar ao mesmo tempo\""
+  ],
+  "sede": [
+   "\"água suja não dá… me limpa logo\"",
+   "\"tô turvo, preciso ficar cristalino de novo\"",
+   "\"sujeira me deixa opaco, me dá agonia\"",
+   "\"um banho agora e eu volto a brilhar\""
+  ],
+  "passeio": [
+   "\"água parada fede… me tira daqui\"",
+   "\"quero ver o mundo, fluir como rio\"",
+   "\"se eu ficar parado muito tempo viro poça\"",
+   "\"vamos fluir? movimento é minha natureza\""
+  ],
+  "critico": [
+   "\"tô evaporando… me ajuda\"",
+   "\"tô secando por dentro… que sensação horrível\"",
+   "\"virei gelo… não consigo me mexer direito\"",
+   "\"tô transbordando de angústia… me salva\""
+  ],
+  "morte": [
+   "\"virei vapor… volto pra chuva um dia\"",
+   "\"sequei… mas faz parte do ciclo\"",
+   "\"água sempre volta… até eu vou voltar\""
+  ],
+  "alimentar": [
+   "\"comida e água juntas… perfeito\"",
+   "\"alimentar um aquori é como regar uma planta\"",
+   "\"me sinto transbordando de gratidão\"",
+   "\"obrigado… tava precisando mesmo\""
+  ],
+  "banhar": [
+   "\"ÁGUA! finalmente!\"",
+   "\"me sinto renovado, cristalino\"",
+   "\"banho é tipo abraço líquido pra mim\"",
+   "\"isso sim é viver… limpinho e feliz\""
+  ]
+ },
+ "6": {
+  "boasVindas": [
+   "sinal estabilizado! você chegou!",
+   "conexão estabelecida com sucesso",
+   "tava transmitindo no vácuo até você aparecer",
+   "frequência sintonizada na sua presença"
+  ],
+  "fome": [
+   "\"sinal fraco… preciso de combustível\"",
+   "\"minhas baterias estão acabando, manda comida\"",
+   "\"sem nutriente não tem transmissão\"",
+   "\"tô emitindo ruído branco de fome\""
+  ],
+  "sede": [
+   "\"interferência estática… sujeira nos contatos\"",
+   "\"meus circuitos tão sujos, preciso limpar\"",
+   "\"sinal caindo por causa de poeira\"",
+   "\"me limpa que volto a transmitir\""
+  ],
+  "passeio": [
+   "\"preciso mudar de posição pra pegar sinal\"",
+   "\"vou perder a antena parada, bora sair\"",
+   "\"ar fresco melhora a recepção\"",
+   "\"preciso explorar novas frequências lá fora\""
+  ],
+  "critico": [
+   "\"TRANSMISSÃO CRÍTICA — FALHA IMINENTE\"",
+   "\"perdi o sinal… tô desconectado\"",
+   "\"não consigo me comunicar… socorro\"",
+   "\"sistema em colapso… desligando\""
+  ],
+  "morte": [
+   "\"sinal perdido… mudando de frequência\"",
+   "\"desconectado… até a próxima transmissão\"",
+   "\"fim da transmissão. obrigado pelos contatos.\""
+  ],
+  "alimentar": [
+   "\"sinal restaurado! recarregado!\"",
+   "\"transmissão estável novamente, obrigado\"",
+   "\"recepção forte depois de comer\"",
+   "\"dados recebidos com sucesso. nutrientes processados.\""
+  ],
+  "banhar": [
+   "\"limpeza de circuitos concluída\"",
+   "\"sem interferência! sinal limpo!\"",
+   "\"meus sensores tão brilhando de novo\"",
+   "\"isso é melhor que reset de fábrica\""
+  ]
+ },
+ "7": {
+  "boasVindas": [
+   "a paleta ficou mais colorida com você",
+   "que bom te ver! nova inspiração!",
+   "tava sem musa até você chegar",
+   "sua visita é a melhor cor do dia"
+  ],
+  "fome": [
+   "\"minha paleta tá desbotando de fome\"",
+   "\"tô sem criatividade… e sem comida\"",
+   "\"um quadrado vazio no estômago\"",
+   "\"preciso de tinta… digo, comida\""
+  ],
+  "sede": [
+   "\"minhas cores tão borrando de sujeira\"",
+   "\"tô um rascunho amassado, me limpa\"",
+   "\"sujeira estraga a tela, me dá banho\"",
+   "\"tô parecendo pintura mal cuidada\""
+  ],
+  "passeio": [
+   "\"preciso de novos referenciais visuais\"",
+   "\"a tela lá fora é maior que essas paredes\"",
+   "\"meu próximo quadro precisa de céu de verdade\"",
+   "\"bora buscar inspiração?\""
+  ],
+  "critico": [
+   "\"minhas cores tão todas apagando\"",
+   "\"tô virando um esboço abandonado\"",
+   "\"a tela tá rasgando… me ajuda\"",
+   "\"perdi o contraste, tô desbotando\""
+  ],
+  "morte": [
+   "\"minha obra-prima ficou incompleta…\"",
+   "\"última pincelada… em preto e branco\"",
+   "\"virei arte abstrata no além\""
+  ],
+  "alimentar": [
+   "\"nova camada de tinta! que delícia\"",
+   "\"as cores voltaram! obrigado!\"",
+   "\"combustível criativo processado\"",
+   "\"tô me sentindo uma aquarela nova\""
+  ],
+  "banhar": [
+   "\"tela limpa! pronta pra nova arte!\"",
+   "\"água fresca é como verniz novo\"",
+   "\"removi as impurezas, tô radiante\"",
+   "\"banho é tipo borracha mágica\""
+  ]
+ },
+ "8": {
+  "boasVindas": [
+   "...você voltou. o sangue reage.",
+   "sua presença aquece o carmesim",
+   "estava na escuridão esperando você",
+   "o vermelho pulsa mais forte quando você vem"
+  ],
+  "fome": [
+   "\"preciso de… nutrientes. urgentemente.\"",
+   "\"o vermelho tá desbotando de fome\"",
+   "\"alion sem comida é só sombra\"",
+   "\"tô fraco… fraco demais até pra reclamar\""
+  ],
+  "sede": [
+   "\"impurezas no sangue… me limpa logo\"",
+   "\"sujeira mancha o carmesim, me dá horror\"",
+   "\"tô me sentindo impuro… preciso de banho urgente\"",
+   "\"até o sangue precisa ser purificado\""
+  ],
+  "passeio": [
+   "\"preciso sentir o vento noturno no rosto\"",
+   "\"esse ambiente me sufoca, me tira daqui\"",
+   "\"a escuridão lá fora me chama\"",
+   "\"vamos… antes que eu estrague tudo aqui\""
+  ],
+  "critico": [
+   "\"o rubrum está se apagando…\"",
+   "\"minha essência está drenando\"",
+   "\"tô sangrando por dentro e por fora\"",
+   "\"é o fim da linha… sinto o preto chegando\""
+  ],
+  "morte": [
+   "\"o vermelho virou preto… enfim, descanço\"",
+   "\"meu ciclo terminou… até o próximo\"",
+   "\"o sangue secou… foi uma boa corrida\""
+  ],
+  "alimentar": [
+   "\"nutrição… sim… isso fortalece\"",
+   "\"o vermelho voltou a brilhar\"",
+   "\"alion alimentado é perigoso… mas grato\"",
+   "\"sabor de vida… obrigado\""
+  ],
+  "banhar": [
+   "\"pureza recuperada… tô limpo de novo\"",
+   "\"água e sangue não se misturam mas valeu\"",
+   "\"me sinto purificado\"",
+   "\"a sujeira foi embora… renasci\""
+  ]
+ },
+ "9": {
+  "boasVindas": [
+   "finalmente apareceu. não que eu tava esperando.",
+   "ah, é você. tava quase botando fogo aqui.",
+   "demorou. mas tô em chamas de alegria.",
+   "sua visita aquece mais que fogo"
+  ],
+  "fome": [
+   "\"me alimenta antes que eu queime tudo\"",
+   "\"tô queimando baixo… e não é bom\"",
+   "\"fogo sem lenha apaga. me dá comida.\"",
+   "\"AS CHAMAS ESTÃO MORRENDO. RESOLVE.\""
+  ],
+  "sede": [
+   "\"CINZA NÃO É LIMPEZA. ME LIMPA.\"",
+   "\"fuligem grudada… QUE NOJO\"",
+   "\"tô parecendo fornalha abandonada\"",
+   "\"apaga essa sujeira de mim\""
+  ],
+  "passeio": [
+   "\"preciso queimar outros ares\"",
+   "\"esse lugar já virou cinza. quero sair.\"",
+   "\"vou colocar fogo em tudo se não sair\"",
+   "\"quero ver o sol… pra ver se sou maior\""
+  ],
+  "critico": [
+   "\"as chamas tão apagando… NÃO DEIXA\"",
+   "\"tô virando brasa… fria\"",
+   "\"O FOGO TÁ MORRENDO. FAZ ALGO.\"",
+   "\"nunca pensei que apagaria assim\""
+  ],
+  "morte": [
+   "\"até o fogo mais intenso um dia se apaga\"",
+   "\"virei cinzas… queimou até o fim\"",
+   "\"apaguei… mas foi bonito enquanto durou\""
+  ],
+  "alimentar": [
+   "\"CHAMAS REACENDIDAS!\"",
+   "\"isso… isso é combustível de verdade\"",
+   "\"tô pegando fogo de novo! literalmente!\"",
+   "\"boa. mas não se ache por causa disso.\""
+  ],
+  "banhar": [
+   "\"ÁGUA? EM MIM? tá de sacanagem?\"",
+   "\"…ok. foi refrescante. não conta pra ninguém.\"",
+   "\"vapor subiu mas valeu\"",
+   "\"fogo também precisa se limpar, quem diria\""
+  ]
+ },
+ "10": {
+  "boasVindas": [
+   "> USUÁRIO IDENTIFICADO. BEM-VINDO. <",
+   "conexão reconhecida. saudação.",
+   "popystar aguardava. você chegou.",
+   "sistema em modo de boas-vindas"
+  ],
+  "fome": [
+   "\"> INGESTÃO NECESSÁRIA <\"",
+   "\"CONSUMO. AGORA.\"",
+   "\"popystar precisa de MATÉRIA ORGÂNICA\"",
+   "\"ERROR: HUNGER_LEVEL_CRITICAL\""
+  ],
+  "sede": [
+   "\"> CORRUPÇÃO DETECTADA. LIMPEZA REQUERIDA <\"",
+   "\"dados corrompidos… sujeira no sistema\"",
+   "\"REMOVA IMPUREZAS. IMEDIATAMENTE.\"",
+   "\"tô com estática até na alma\""
+  ],
+  "passeio": [
+   "\"> EXPANSÃO DE TERRITÓRIO <\"",
+   "\"esse bioma já foi explorado. QUERO NOVOS.\"",
+   "\"sair. agora. ordem.\"",
+   "\"preciso ANALISAR novos ambientes\""
+  ],
+  "critico": [
+   "\"> SISTEMA EM COLAPSO <\"",
+   "\"CORRUPÇÃO TOTAL IMINENTE\"",
+   "\"POPYSTAR DESLIGANDO…\"",
+   "\"> FALHA CRÍTICA. ABORTAR. <\""
+  ],
+  "morte": [
+   "\"> DESCONECTADO DO SISTEMA <\"",
+   "\"…volto pro vazio… de onde vim…\"",
+   "\"POPYSTAR: DESTRUIDO\""
+  ],
+  "alimentar": [
+   "\"> INGESTÃO BEM-SUCEDIDA <\"",
+   "\"dados processados. energia recebida.\"",
+   "\"CONSUMO CONCLUÍDO.\"",
+   "\"matéria orgânica aprovada.\""
+  ],
+  "banhar": [
+   "\"> LIMPEZA DE SISTEMA CONCLUÍDA <\"",
+   "\"corrupção removida. integridade restaurada.\"",
+   "\"sujeira eliminada. sistema otimizado.\"",
+   "\"…banho é uma tecnologia interessante.\""
+  ]
+ }
+}

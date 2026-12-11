@@ -1,0 +1,1559 @@
+{
+ "tama": {
+  "conq": {
+   "titulo": "Logros de trabajo",
+   "progresso": "{a}/{b}",
+   "desbloqueou": "{nome}\n+{n} de dinero de trabajo",
+   "bloqueada": "Bloqueado",
+   "geral": "{n}/20",
+   "premio": "+{n} de dinero de trabajo",
+   "t_01": {
+    "nome": "Açaí intacto",
+    "desc": "Entrega 3 pedidos intactos en un turno."
+   },
+   "t_02": {
+    "nome": "La aceituna",
+    "desc": "Sirve 5 pedidos en un turno sin tirar la bandeja."
+   },
+   "t_03": {
+    "nome": "Limpieza total",
+    "desc": "Limpia las 3 habitaciones antes de que se acabe el tiempo."
+   },
+   "t_04": {
+    "nome": "Ladrillo a ladrillo",
+    "desc": "Completa 3 pedidos de la obra sin que se caigan materiales."
+   },
+   "t_05": {
+    "nome": "Capó brillante",
+    "desc": "Lava 3 coches en un turno."
+   },
+   "t_06": {
+    "nome": "Sandía",
+    "desc": "Escanea 3 productos seguidos a la primera."
+   },
+   "t_07": {
+    "nome": "Mascota de turno",
+    "desc": "Reparte 10 folletos en un turno de mascota."
+   },
+   "t_08": {
+    "nome": "Siete empleos",
+    "desc": "Completa un turno de cada empleo en el mismo ciclo."
+   },
+   "t_09": {
+    "nome": "Ladrido al día",
+    "desc": "Paga la cuota de la casita el día de su vencimiento."
+   },
+   "t_10": {
+    "nome": "Facturas al instante",
+    "desc": "Paga las 5 facturas del mes a tiempo."
+   },
+   "t_11": {
+    "nome": "Crédito impecable",
+    "desc": "Paga todas las facturas a tiempo durante 3 meses seguidos."
+   },
+   "t_12": {
+    "nome": "Ida y vuelta",
+    "desc": "Vuelve de una salida."
+   },
+   "t_13": {
+    "nome": "Agenda influencer",
+    "desc": "Vuelve de 3 salidas distintas del mismo mes."
+   },
+   "t_14": {
+    "nome": "Vida social",
+    "desc": "Vuelve de las 36 salidas distintas."
+   },
+   "t_15": {
+    "nome": "Regreso en albornoz",
+    "desc": "Vuelve de unas vacaciones."
+   },
+   "t_16": {
+    "nome": "Viajero frecuente",
+    "desc": "Vuelve de 6 vacaciones distintas."
+   },
+   "t_17": {
+    "nome": "Brillante",
+    "desc": "Completa una página mensual del álbum."
+   },
+   "t_18": {
+    "nome": "Colección completa",
+    "desc": "Colecciona las 72 pegatinas del calendario."
+   },
+   "t_19": {
+    "nome": "Espuma en las orejas",
+    "desc": "Da un baño manual en 5 días distintos."
+   },
+   "t_20": {
+    "nome": "Hotel cinco patas",
+    "desc": "Alimenta y baña a la misma mascota durante 7 días seguidos en casa."
+   }
+  },
+  "assistente": {
+   "titulo": "¿Qué hago ahora?",
+   "urgente": "Urgente",
+   "aviso": "El asistente tiene {n} tareas urgentes.",
+   "destino": {
+    "Cuidar": "Cuidados",
+    "Carteira": "Cartera",
+    "Empregos": "Trabajos del Día",
+    "MissaoRetorno": "De vuelta al Santuario",
+    "Roles": "Salidas",
+    "Ferias": "Vacaciones",
+    "Album": "Álbum",
+    "Passeio": "Pasear",
+    "Minigame": "Juegos",
+    "Carinho": "Cariño",
+    "Conquistas": "Logros",
+    "LojaPremium": "Tienda prémium"
+   },
+   "tarefa": {
+    "cuidar": {
+     "comida": "Alimenta a {pet}",
+     "banho": "Baña a {pet}",
+     "dormir": "Acuesta a {pet}",
+     "brincar": "Juega con {pet}"
+    },
+    "conta": "Revisa las facturas vencidas o que vencen hoy",
+    "emprego": "Completa un turno hoy",
+    "empregoEscolher": "Elige el empleo del día",
+    "missaoRetorno": "Revisa el regreso de tu mascota",
+    "figurinha": "Colecciona {nome}",
+    "figurinhaFalta": "Faltan {faltam} de dinero de trabajo para {nome}",
+    "premium": "Un turno más para comprar {item}",
+    "conquista": "Casi conseguido: {nome} ({a}/{b})",
+    "passeio": "Pasea con tu mascota",
+    "minigame": "Juega a {nome}",
+    "carinho": "Acaricia a tu mascota"
+   }
+  },
+  "roles": {
+   "titulo": "Salidas del mes",
+   "duracao": "{min} min",
+   "faltaTrabalho": "Faltan {n} de dinero de trabajo",
+   "confirmar": "¿Pagar {preco} de dinero de trabajo para ir a {nome}?",
+   "petFora": "Esta mascota ya está fuera.",
+   "petDormindo": "Esta mascota está durmiendo.",
+   "outroPetFora": "Otra mascota ya está en este tipo de salida.",
+   "jaTem": "Cromo conseguido",
+   "semPet": "No hay ninguna mascota disponible para esta salida.",
+   "saiu": "¡{pet} ha salido!",
+   "voltaEm": "{pet} vuelve en {tempo}",
+   "facaEmprego": "Haz un turno de {emprego}.",
+   "escolhaEmprego": "Elige un trabajo de hoy en la cartera.",
+   "trocarPet": "Cambiar mascota"
+  },
+  "ferias": {
+   "titulo": "Vacaciones del mes",
+   "duracao": "24 h",
+   "confirmar": "¿Pagar {preco} de dinero de trabajo por 24 horas en {nome}?",
+   "volta24h": "Tu mascota vuelve sola tras 24 horas reales, aunque cierres el juego.",
+   "voltou": "¡{pet} volvió de {destino}!"
+  },
+  "retorno": {
+   "titulo": "De vuelta al Santuario",
+   "figurinha": "¡Cromo añadido al álbum!",
+   "bonus": "+{mesada} Paga · +{trabalho} Dinero de trabajo"
+  },
+  "album": {
+   "titulo": "Álbum de cromos",
+   "abrir": "Abrir",
+   "voltar": "Volver",
+   "aba": "Página",
+   "trocarMoldura": "Cambiar marco",
+   "trocarCartao": "Cromo",
+   "pagina": "{n}/6",
+   "total": "{n}/72 en el álbum",
+   "vazio": "Cromo pendiente",
+   "disponivelEm": "Disponible en {mes}",
+   "nova": "¡Cromo nuevo!",
+   "paginaCompleta": "¡Página completa!",
+   "paginaPremio": "Cobrar premio de página",
+   "moldura": "Marco predeterminado {n}",
+   "passeios": "Paseos",
+   "semFiguinha": "Haz una foto en un paseo guiado para conseguir un cromo."
+  },
+  "meses": {
+   "1": "enero",
+   "2": "febrero",
+   "3": "marzo",
+   "4": "abril",
+   "5": "mayo",
+   "6": "junio",
+   "7": "julio",
+   "8": "agosto",
+   "9": "septiembre",
+   "10": "octubre",
+   "11": "noviembre",
+   "12": "diciembre"
+  },
+  "cat": {
+   "r-01-1": {
+    "nome": "Cine de matiné",
+    "leg": "El susto hace saltar a la mascota del cubo de palomitas."
+   },
+   "r-01-2": {
+    "nome": "Torneo de palas con chanclas",
+    "leg": "El saque ya lleva marcas de mordisco."
+   },
+   "r-01-3": {
+    "nome": "Rave de los ventiladores",
+    "leg": "El DJ pone el ventilador al tres."
+   },
+   "f-01-1": {
+    "nome": "Praia Grande — Paquete Farofa VIP",
+    "leg": "Con gafas de sol, abraza el bote de farofa."
+   },
+   "f-01-2": {
+    "nome": "Alter do Chão — Isla de la Siesta",
+    "leg": "Isla de la Siesta"
+   },
+   "f-01-3": {
+    "nome": "João Pessoa — Avistamiento de cangrejos",
+    "leg": "Avistamiento de cangrejos"
+   },
+   "r-02-1": {
+    "nome": "Carnaval para patas",
+    "leg": "El disfraz de hoy: una factura vencida."
+   },
+   "r-02-2": {
+    "nome": "Karaoke del mercado",
+    "leg": "El estribillo anuncia una oferta de bananas."
+   },
+   "r-02-3": {
+    "nome": "Baile de máscaras de cartón",
+    "leg": "La caja de reparto consigue un segundo trabajo."
+   },
+   "f-02-1": {
+    "nome": "Río de Janeiro — Pan de Azúcar",
+    "leg": "La cesta vacía delata el robo de pan de queso."
+   },
+   "f-02-2": {
+    "nome": "Olinda — Desfile de muñecos gigantes",
+    "leg": "Desfile de muñecos gigantes"
+   },
+   "f-02-3": {
+    "nome": "Buenos Aires — Tango de salón",
+    "leg": "Una rosa, un calcetín y mucho drama."
+   },
+   "r-03-1": {
+    "nome": "Museo de Arte Contemporáneo",
+    "leg": "¡Esa chancla del pedestal es de mi humano!"
+   },
+   "r-03-2": {
+    "nome": "Feria de empanadas de aire",
+    "leg": "La foto llega antes que el relleno."
+   },
+   "r-03-3": {
+    "nome": "Noche de pijamas en el planetario",
+    "leg": "Se duerme en Saturno y despierta en la tienda."
+   },
+   "f-03-1": {
+    "nome": "Belo Horizonte — Ruta del pan de queso",
+    "leg": "Llevó pan de panadería al teleférico."
+   },
+   "f-03-2": {
+    "nome": "Ouro Preto — Cuesta con pausa para café",
+    "leg": "Cuesta con pausa para café"
+   },
+   "f-03-3": {
+    "nome": "Tokio — Madrugada en el konbini",
+    "leg": "Una cesta llena de onigiri."
+   },
+   "r-04-1": {
+    "nome": "Ballet: El lago de los patitos",
+    "leg": "La pose del cartel acaba en un estiramiento de hocico."
+   },
+   "r-04-2": {
+    "nome": "Búsqueda del huevo de calcetín",
+    "leg": "El premio es el par perdido en la colada."
+   },
+   "r-04-3": {
+    "nome": "Discoteca del flash cegador",
+    "leg": "La cabina capta un ojo y dos orejas."
+   },
+   "f-04-1": {
+    "nome": "Foz de Iguazú — Palco de niebla",
+    "leg": "Las cataratas apenas se ven en una esquina."
+   },
+   "f-04-2": {
+    "nome": "Bonito — Flotar como boya",
+    "leg": "Flotar como boya"
+   },
+   "f-04-3": {
+    "nome": "Ámsterdam — Canal con bocina de pato",
+    "leg": "Canal con bocina de pato"
+   },
+   "r-05-1": {
+    "nome": "Velada de notas de nevera",
+    "leg": "Declama con emoción: «Hay arroz en el táper azul»."
+   },
+   "r-05-2": {
+    "nome": "Bingo vecinal",
+    "leg": "El ventilador del premio no tiene aspas."
+   },
+   "r-05-3": {
+    "nome": "Spa de caja de cartón",
+    "leg": "Incluye masaje con plástico de burbujas."
+   },
+   "f-05-1": {
+    "nome": "París — Almuerzo con vista a la torre",
+    "leg": "El cruasán sale nítido. La torre, borrosa."
+   },
+   "f-05-2": {
+    "nome": "Montevideo — Mate en la Rambla",
+    "leg": "Mate en la Rambla"
+   },
+   "f-05-3": {
+    "nome": "Praia Grande — Feria artesanal de Boqueirão",
+    "leg": "Feria artesanal de Boqueirão"
+   },
+   "r-06-1": {
+    "nome": "Fiesta del maíz tímido",
+    "leg": "Toda la cuadrilla se pierde de camino al maizal."
+   },
+   "r-06-2": {
+    "nome": "Cartas de amor demasiado anónimas",
+    "leg": "Hasta quien la escribió olvidó para quién era."
+   },
+   "r-06-3": {
+    "nome": "Rave de graves en el almacén",
+    "leg": "La pulsera de neón ilumina las orejas."
+   },
+   "f-06-1": {
+    "nome": "Campina Grande — San Juan del sombrero torcido",
+    "leg": "San Juan del sombrero torcido"
+   },
+   "f-06-2": {
+    "nome": "Caruaru — Feria del sombrero más grande de la maleta",
+    "leg": "Feria del sombrero más grande de la maleta"
+   },
+   "f-06-3": {
+    "nome": "Belo Horizonte — El queso perdido del mercado central",
+    "leg": "El queso perdido del mercado central"
+   },
+   "r-07-1": {
+    "nome": "Festival de sopa en vaso de queso crema",
+    "leg": "El trofeo es un vaso con tapa."
+   },
+   "r-07-2": {
+    "nome": "Club de recetas garabateadas",
+    "leg": "¿Una pizquita es una medida oficial?"
+   },
+   "r-07-3": {
+    "nome": "Patinaje en calcetines sobre suelo encerado",
+    "leg": "La escoba viene al rescate."
+   },
+   "f-07-1": {
+    "nome": "Gramado — Invierno en el centro comercial",
+    "leg": "Chocolate caliente más grande que la cabeza."
+   },
+   "f-07-2": {
+    "nome": "Bariloche — Trineo de bufandas",
+    "leg": "Trineo de bufandas"
+   },
+   "f-07-3": {
+    "nome": "Foz de Iguazú — Inspector de tucanes",
+    "leg": "Inspector de tucanes"
+   },
+   "r-08-1": {
+    "nome": "Alta cocina en seis lamidas",
+    "leg": "Una sola croqueta ocupa el centro del plato."
+   },
+   "r-08-2": {
+    "nome": "Exposición de tapas sin recipientes",
+    "leg": "Una tapa de casa por fin encuentra pareja."
+   },
+   "r-08-3": {
+    "nome": "Baile de los auriculares cambiados",
+    "leg": "La mitad baila forró y la otra mitad, tecno."
+   },
+   "f-08-1": {
+    "nome": "El Cairo — Excursión a las pirámides",
+    "leg": "Empujando la pirámide con una pata."
+   },
+   "f-08-2": {
+    "nome": "Marrakech — Feria de alfombras para siestas",
+    "leg": "Feria de alfombras para siestas"
+   },
+   "f-08-3": {
+    "nome": "Buenos Aires — Banco de plaza en San Telmo",
+    "leg": "Banco de plaza en San Telmo"
+   },
+   "r-09-1": {
+    "nome": "Taller de cometas con cola para el viento",
+    "leg": "La única ráfaga se lleva el recibo."
+   },
+   "r-09-2": {
+    "nome": "Orquesta de ollas a presión",
+    "leg": "El director lleva guantes de horno."
+   },
+   "r-09-3": {
+    "nome": "Desfile de moda de pinzas",
+    "leg": "Alta costura recién salida del tendedero."
+   },
+   "f-09-1": {
+    "nome": "Lençóis Maranhenses — Laguna del salto equivocado",
+    "leg": "Laguna del salto equivocado"
+   },
+   "f-09-2": {
+    "nome": "Chapada dos Veadeiros — Cascada de pies fríos",
+    "leg": "Cascada de pies fríos"
+   },
+   "f-09-3": {
+    "nome": "París — Picnic en los Jardines de Luxemburgo",
+    "leg": "Picnic en los Jardines de Luxemburgo"
+   },
+   "r-10-1": {
+    "nome": "Casa encantada por la aspiradora",
+    "leg": "El fantasma solo aparece al enchufarlo."
+   },
+   "r-10-2": {
+    "nome": "Torneo de canicas en la sala",
+    "leg": "La final se juega debajo del sofá."
+   },
+   "r-10-3": {
+    "nome": "Sesión de doblaje de animales",
+    "leg": "La mascota pone voz a un capibara agotado."
+   },
+   "f-10-1": {
+    "nome": "Pantanal — Safari de capibaras a la hora de la siesta",
+    "leg": "Safari de capibaras a la hora de la siesta"
+   },
+   "f-10-2": {
+    "nome": "Edimburgo — Castillo del fantasma con bufanda",
+    "leg": "Castillo del fantasma con bufanda"
+   },
+   "f-10-3": {
+    "nome": "El Cairo — Paseo en faluca por el Nilo",
+    "leg": "Paseo en faluca por el Nilo"
+   },
+   "r-11-1": {
+    "nome": "Festival de cortos de ascensor",
+    "leg": "El corto favorito acaba antes del tercer piso."
+   },
+   "r-11-2": {
+    "nome": "Feijoada en táper con nombre",
+    "leg": "Cada invitado vigila su propio táper."
+   },
+   "r-11-3": {
+    "nome": "Samba de la silla de plástico",
+    "leg": "Arrastrar una silla cuenta como percusión."
+   },
+   "f-11-1": {
+    "nome": "Maldivas — Resort todo incluido",
+    "leg": "Volveré cuando pueda."
+   },
+   "f-11-2": {
+    "nome": "Fernando de Noronha — Buceo con pez entrometido",
+    "leg": "Buceo con pez entrometido"
+   },
+   "f-11-3": {
+    "nome": "Tokio — La garra sin suerte de Akihabara",
+    "leg": "La garra sin suerte de Akihabara"
+   },
+   "r-12-1": {
+    "nome": "Intercambio secreto de ramitas",
+    "leg": "A todos les toca la misma ramita."
+   },
+   "r-12-2": {
+    "nome": "Coro de la ventana vecina",
+    "leg": "El vecino canta sin saber la letra."
+   },
+   "r-12-3": {
+    "nome": "Nochevieja de plástico de burbujas",
+    "leg": "Doce estallidos y una siesta para recibir el año."
+   },
+   "f-12-1": {
+    "nome": "Río de Janeiro — Picnic en Quinta da Boa Vista",
+    "leg": "Picnic en Quinta da Boa Vista"
+   },
+   "f-12-2": {
+    "nome": "Gramado — Hidropedal en Lago Negro",
+    "leg": "Hidropedal en Lago Negro"
+   },
+   "f-12-3": {
+    "nome": "Maldivas — Picnic en el banco de arena",
+    "leg": "Picnic en el banco de arena"
+   }
+  },
+  "trabalho": {
+   "carteira": "Cartera",
+   "loja": "Tienda prémium",
+   "mesada": "Paga",
+   "dinheiro": "Dinero de trabajo",
+   "historico": "Movimientos recientes",
+   "saldo": "{moeda} · {valor}",
+   "contas": "Facturas de {mes}",
+   "conta": "Día {dia} · {nome} · {valor} · {estado}",
+   "movimento": "{nome} · {valor} de {moeda}",
+   "paga": "Pagada",
+   "pendente": "Pendiente",
+   "prevista": "Próxima",
+   "vazio": "Todavía no hay movimientos",
+   "consumiveis": "Consumibles",
+   "moveis": "Muebles",
+   "acessorios": "Accesorios de {pet}",
+   "alvo": "Para {pet}",
+   "preco": "{valor} de dinero de trabajo",
+   "equipado": "Equipado",
+   "possui": "Comprado",
+   "efeitoAtivo": "Efecto activo",
+   "alimentado": "Alimentado durante 48 h",
+   "limpo": "Limpio durante 48 h",
+   "comprar": "Comprar",
+   "equipar": "Equipar",
+   "tirar": "Quitar",
+   "sucesso": "Cambio guardado",
+   "semSaldo": "Falta dinero de trabajo",
+   "dicaCarteira": "DPADV:Página",
+   "dicaLoja": "LR:Pestañas|DPADH:Artículo",
+   "nome": {
+    "paginaAlbum": "¡Página completa!",
+    "mesada": "Paga diaria",
+    "condominio": "Cuota de la casita",
+    "lavanderia": "Lavandería de mantas",
+    "graveto": "Club del palito",
+    "seguro": "Seguro de la pantufla",
+    "passarinhos": "Canal de pajaritos",
+    "entregador": "Repartidor",
+    "garcom": "Camarero",
+    "diarista": "Personal de limpieza",
+    "servente": "Peón de obra",
+    "lavajato": "Lavacoches",
+    "repositor": "Reponedor",
+    "panfleteiro": "Reparto de folletos",
+    "marmita": "Comida de la abuela",
+    "espuma": "Baño de espuma antibarro",
+    "chapeu": "Sombrero de pan de queso",
+    "capa": "Capa de inspector de siestas",
+    "sofa_premium": "Sofá de cartón de lujo",
+    "poltrona_premium": "Sillón de ventana",
+    "passeio": "Paseo",
+    "missao": "Misión",
+    "cuidado": "Cuidados",
+    "mercado": "Mercado",
+    "decoracao": "Decoración",
+    "conquista": "Logro",
+    "bau": "Cofre diario",
+    "checkin": "Bono diario",
+    "parque": "Parque"
+   }
+  },
+  "decorar": {
+   "titulo": "Decorar",
+   "casinha": "Casita",
+   "caminha": "Camita",
+   "tapete": "Alfombra",
+   "vaso-grande": "Maceta",
+   "base-casinha": "Casita clásica",
+   "casinha-madeira": "Casita de madera",
+   "casinha-nuvem": "Casita de nube",
+   "base-caminha": "Camita clásica",
+   "caminha-rosa": "Camita rosa",
+   "caminha-cesto": "Camita de cesta",
+   "base-tapete": "Alfombra clásica",
+   "tapete-nuvem": "Alfombra de nube",
+   "tapete-arcoiris": "Alfombra arcoíris",
+   "base-vaso-grande": "Maceta clásica",
+   "vaso-grande-cacto": "Cactus",
+   "vaso-grande-sakura": "Cerezo en flor",
+   "equipado": "En uso",
+   "gratis": "Gratis",
+   "desbloqueado": "Desbloqueado",
+   "indisponivel": "Decoración no disponible"
+  },
+  "tutorial": {
+   "assistente": {
+    "title": "¿Qué hago ahora?"
+   },
+   "album": {
+    "title": "Álbum de cromos"
+   },
+   "decorar": {
+    "title": "Decorar"
+   },
+   "telaLimpa": {
+    "title": "Pantalla limpia"
+   },
+   "casa": {
+    "title": "La casa"
+   },
+   "passear": {
+    "title": "Hora de pasear"
+   },
+   "continue": "Entendido",
+   "skip": "Saltar",
+   "skipAll": "Saltar todo",
+   "cooldown": "Vuelve en {time}",
+   "reduced": "Premio reducido · {time}",
+   "streakSaved": "¡Tu racha se salvó! La protección semanal cubrió el día que perdiste.",
+   "santuario": {
+    "title": "Santuario",
+    "body": "Elige una mascota en las pestañas. Vigila sus barras y usa las acciones de abajo para cuidarla."
+   },
+   "alimentar": {
+    "title": "Alimentar",
+    "body": "Lleva la comida a su boca y pulsa A hasta llenar la barra."
+   },
+   "banhar": {
+    "title": "Baño",
+    "body": "Frota a tu mascota con la esponja hasta llenar la barra del baño."
+   },
+   "brincar": {
+    "title": "Jugar",
+    "body": "Apunta al juguete y pulsa A para golpearlo hasta llenar la barra."
+   },
+   "mercado": {
+    "title": "Mercado y mochila",
+    "body": "Compra artículos con monedas en el Mercado. Abre la mochila para usar lo que compraste."
+   },
+   "minigames": {
+    "title": "Minijuegos",
+    "body": "Elige un minijuego. Jugar consume energía de tu mascota y te da premios."
+   },
+   "checkin": {
+    "title": "Registro diario",
+    "body": "Reclama un premio al día. Una protección gratis por semana cubre un día perdido y salva tu racha."
+   },
+   "passeio_guiado": {
+    "title": "Paseo guiado"
+   },
+   "esconde": {
+    "title": "Escondite"
+   },
+   "emprego_entregador": {
+    "title": "Repartidor de App"
+   },
+   "emprego_garcom": {
+    "title": "Mesero de Salón"
+   },
+   "emprego_diarista": {
+    "title": "Limpieza"
+   },
+   "emprego_servente": {
+    "title": "Peón de obra"
+   },
+   "emprego_lavajato": {
+    "title": "Autolavado"
+   },
+   "emprego_repositor": {
+    "title": "Reponedor y cajero"
+   },
+   "emprego_panfleteiro": {
+    "title": "Mascota repartidora"
+   }
+  },
+  "brand": {
+   "eyebrow": "LUCHAS DE ILUSIÓN",
+   "title": "LDI TAMA",
+   "subtitle": "Santuario de Compañeros Virtuales",
+   "badge": "LDI TAMA"
+  },
+  "titulo": {
+   "continuar": "Continuar ({count} {petWord})",
+   "petSingular": "mascota",
+   "petPlural": "mascotas",
+   "novoJogo": "Nuevo Juego",
+   "trocarAdotar": "Cambiar / Adoptar Mascotas",
+   "opcoes": "Opciones",
+   "sairPortal": "Salir a LDI Games",
+   "menuAria": "Menú principal",
+   "gamepadConectado": "Gamepad conectado",
+   "dicaControles": "🖱️ Ratón/Táctil • ⌨️ Flechas + Enter • 🎮 D-Pad + A"
+  },
+  "selecao": {
+   "titulo": "Elige tus Mascotas",
+   "resp0": "¡Elige de 1 a 3 mascotas para empezar!",
+   "resp1": "1 mascota • Ritmo Tranquilo",
+   "resp2": "2 mascotas • Doble Agitación (¡se comunican entre ellas!)",
+   "resp3": "3 mascotas • ¡Caos Adorable! (Alta responsabilidad)",
+   "inicio": "← Inicio",
+   "sortear3": "🎲 Sortear 3",
+   "opcoesTitle": "Opciones",
+   "irSantuario": "Ir al Santuario ({count}/3) →",
+   "irSantuarioBtn": "▶ Ir al Santuario ({count}/3)",
+   "noGrupo": "✓ En el Grupo",
+   "gamepadAtivo": "🎮 Gamepad activo",
+   "dicaMouse": "🖱️ Clic/Táctil",
+   "dicaTeclado": "⌨️ Flechas/WASD + Enter",
+   "dicaGamepad": "🎮 D-Pad + A (B volver)"
+  },
+  "santuario": {
+   "tabsAria": "Mascotas adoptadas",
+   "palcoAria": "Santuario de las mascotas",
+   "adotarMais": "+ Adoptar ({count}/3)",
+   "nivelCurto": "Nv.{nivel}",
+   "trocarGrupo": "Cambiar Grupo",
+   "amizadeNivel": "💖 Amistad Nivel {nivel}",
+   "xpFormato": "{xp}/{meta} XP",
+   "missoesTitulo": "🎯 Misiones Rápidas",
+   "telaInicialTitle": "Pantalla Inicio",
+   "opcoesTitle": "Opciones",
+   "dicaToque": "Toca a {nome} para hacer cariño • ¡Doble toque para cosquillas!",
+   "dicaCarinhoTitle": "¡Toca para hacer cariño • Doble toque para cosquillas!",
+   "trocarPara": "Cambiar a {nome}",
+   "gamepadBadge": "🎮 Gamepad",
+   "dicaTeclado": "⌨️ Flechas/WASD + Enter • 1-3 Cambiar Mascota • C Cariño • T Hablar",
+   "dicaGamepad": "🎮 D-Pad + A • LB/RB Cambiar Mascota • X Cariño • Y Hablar • Start Opciones"
+  },
+  "cenarios": {
+   "dia": "☀️ Mañana Soleada",
+   "tarde": "🌅 Final de la Tarde",
+   "noite": "🌙 Noche Estrellada"
+  },
+  "stats": {
+   "fome": "Hambre",
+   "diversao": "Diversión",
+   "higiene": "Higiene",
+   "energia": "Energía"
+  },
+  "acoes": {
+   "alimentar": "Alimentar",
+   "brincar": "Jugar",
+   "banhar": "Baño",
+   "dormir": "Dormir",
+   "acordar": "Despertar",
+   "carinho": "Cariño",
+   "conversar": "Conversar"
+  },
+  "dock": {
+   "social": "Social",
+   "trabalho": "Trabajo",
+   "sair": "Pasear",
+   "colecao": "Colección",
+   "lazer": "Ocio",
+   "assistente": "Asistente",
+   "conquistas": "Logros",
+   "ferias": "Vacaciones",
+   "roles": "Salidas",
+   "album": "Álbum",
+   "mercado": "Mercado",
+   "minigames": "Juegos"
+  },
+  "atividade": {
+   "sairAria": "Salir de la actividad",
+   "rebaterAria": "Rebotar la bolita",
+   "arrastarTitle": "¡Arrastra hasta la boca del bichito!",
+   "tituloAlimentar": "🍖 ¡Lleva {comida} hasta la boca de {nome}!",
+   "tituloBanhar": "🛁 ¡Frota la esponja en {nome} hasta que brille!",
+   "tituloBrincar": "🎮 ¡Toca la bolita para jugar con {nome} ({acertos}/5)!",
+   "dicaAlimentarTouch": "Arrastra la comida hasta la boca del bichito",
+   "dicaBanharTouch": "Mantén presionado y frota sobre el bichito",
+   "dicaBrincarTouch": "¡Toca la bolita 5 veces!",
+   "dicaAlimentarFull": "Arrastra la comida hasta la boca • Teclado/Gamepad: Espacio o A",
+   "dicaBanharFull": "Mantén presionado y frota sobre tu mascota • Teclado/Gamepad: Espacio o A",
+   "dicaBrincarFull": "Haz clic/toca la bolita 5 veces • Teclado/Gamepad: Espacio o A"
+  },
+  "comidas": {
+   "petisco": "Galletita",
+   "fruta": "Frutita",
+   "bolinho": "Muffin"
+  },
+  "missoes": {
+   "carinho": "Haz 3 cariños",
+   "cuidado": "Cuida 2 veces (comida/baño/jugar)",
+   "conversa": "Conversa con tu grupo 2 veces",
+   "minigame": "Gana 1 minijuego en el Parque",
+   "bauPronto": "🎁 Abrir Cofre Diario (+{moedas} 🪙)",
+   "bauAberto": "✅ ¡Cofre Diario reclamado!",
+   "bauFalta": "Completa las 4 misiones para abrir el Cofre Diario"
+  },
+  "bonus": {
+   "checkinTitulo": "🎁 Bono Diario • Día {dia}/7",
+   "checkinBotao": "Reclamar +{moedas} 🪙",
+   "checkinDia7Extra": "+ 1 🍯 ¡Néctar Ancestral!",
+   "checkinResgatado": "¡Bono del Día {dia} reclamado! +{moedas} 🪙",
+   "subiuNivel": "🎉 ¡{nome} subió a Amistad Nivel {nivel}! +{moedas} 🪙",
+   "renomearPlaceholder": "Nuevo apodo...",
+   "renomearTitle": "Renombrar bichito",
+   "salvar": "Guardar",
+   "cancelar": "Cancelar"
+  },
+  "mercado": {
+   "titulo": "🏪 Mercado del Santuario",
+   "subtitulo": "Usa tus monedas en comiditas, cuidados y mejoras permanentes",
+   "abaComida": "🍓 Comidas",
+   "abaCuidado": "🧼 Cuidados",
+   "abaSantuario": "🏮 Santuario",
+   "abaMochila": "🎒 Mochila",
+   "comprar": "Comprar • 🪙 {preco}",
+   "usar": "Usar en {nome}",
+   "adquirido": "✓ Activo en el Santuario",
+   "naMochila": "En la mochila: {qty}",
+   "semMoedas": "¡Monedas insuficientes! Juega minijuegos o completa misiones.",
+   "mochilaVazia": "Tu mochila está vacía. ¡Compra artículos en las pestañas de al lado!",
+   "comprouToast": "¡Compraste {item}!",
+   "usouToast": "¡A {nome} le encantó {item}!",
+   "itens": {
+    "fruta_doce": {
+     "nome": "Fruta Dulce"
+    },
+    "bolinho_real": {
+     "nome": "Pastelito Real"
+    },
+    "nectar_ancestral": {
+     "nome": "Néctar Ancestral"
+    },
+    "sabonete_espuma": {
+     "nome": "Jabón de Espuma"
+    },
+    "shampoo_brilho": {
+     "nome": "Shampoo Estelar"
+    },
+    "soneca_dourada": {
+     "nome": "Té de Siesta Dorada"
+    },
+    "tapete_real": {
+     "nome": "Tapete Real de Patita",
+     "desc": "+15% monedas de acciones, misiones, cofres, bonos y minijuegos hasta el límite"
+    },
+    "sino_amizade": {
+     "nome": "Campana de la Amistad",
+     "desc": "Permanente: +25% XP de amistad en todas las acciones"
+    },
+    "lanterna_zen": {
+     "nome": "Linterna Zen del Santuario",
+     "desc": "Permanente: los bichitos sienten 20% menos hambre, suciedad y aburrimiento"
+    },
+    "petisco": {
+     "nome": "Bocadito Seco"
+    },
+    "ensopado_santuario": {
+     "nome": "Estofado del Santuario"
+    },
+    "esponja_basica": {
+     "nome": "Esponja Sencilla"
+    },
+    "espuma_nuvem": {
+     "nome": "Espuma de Nube"
+    },
+    "sais_lavanda": {
+     "nome": "Sales de Lavanda"
+    },
+    "bolinha_papel": {
+     "nome": "Bola de Papel"
+    },
+    "bola_saltitante": {
+     "nome": "Pelota Saltarina"
+    },
+    "peteca_arcoiris": {
+     "nome": "Volante Arcoíris"
+    },
+    "frisbee_luminoso": {
+     "nome": "Disco Volador Luminoso"
+    },
+    "varinha_estelar": {
+     "nome": "Varita Estelar"
+    },
+    "tapete_fino": {
+     "nome": "Estera Fina"
+    },
+    "cha_camomila": {
+     "nome": "Té de Manzanilla"
+    },
+    "travesseiro_nuvem": {
+     "nome": "Almohada de Nube"
+    },
+    "rede_estrelar": {
+     "nome": "Hamaca Estrellada"
+    },
+    "passeio_livre": {
+     "nome": "Paseo Libre"
+    },
+    "guia_pano": {
+     "nome": "Correa de Tela"
+    },
+    "mapa_parque": {
+     "nome": "Mapa del Parque"
+    },
+    "cesta_piquenique": {
+     "nome": "Cesta de Pícnic"
+    },
+    "bussola_estelar": {
+     "nome": "Brújula Estelar"
+    },
+    "despensa_real": {
+     "nome": "Despensa Real",
+     "desc": "−10% en consumibles"
+    },
+    "altar_santuario": {
+     "nome": "Altar del Santuario",
+     "desc": "+1 paseo con premio al día · mejoras temporales duran un 25% más"
+    }
+   }
+  },
+  "minigames": {
+   "titulo": "🕹️ Parque de Minijuegos",
+   "subtitulo": "¡Divierte a {nome} y gana monedas + XP de amistad!",
+   "energiaAtual": "⚡ Energía de {nome}: {val}%",
+   "custoEnergia": "Cuesta -{custo} ⚡",
+   "semEnergia": "¡{nome} está cansado! Ponlo a dormir o usa un Té Dorado.",
+   "escolhaDificuldade": "Elige la dificultad",
+   "facil": "Fácil",
+   "medio": "Medio",
+   "dificil": "Difícil",
+   "recompensa": "+{moedas} 🪙 · +{xp} XP",
+   "recorde": "Récord: {tempo}",
+   "jogar": "Jugar",
+   "voltarParque": "← Volver al Parque",
+   "vitoriaTitulo": "🏆 ¡Victoria en el Parque!",
+   "derrotaTitulo": "💫 ¡Casi lo logras!",
+   "derrotaSub": "¡{nome} se divirtió de todos modos!",
+   "bonusPrimeiroDia": "🌟 Bono 1ª victoria del día: +{bonus} 🪙",
+   "ganhos": "+{moedas} 🪙 · +{diversao} 🎮 · +{xp} XP",
+   "jogarNovamente": "Jugar de nuevo",
+   "cozy": {
+    "slidingPreview": "Imagen completa",
+    "slidingInstrucao": "¡Desliza las piezas de madera para armar la escena del picnic!",
+    "labirintoInstrucao": "¡Guía a tu mascota hasta la fuente encantada ⛲!",
+    "abelhaChegando": "🐝 Abejita juguetona aparece en {n}s",
+    "abelhaAlerta": "🐝 ¡La abejita despertó! ¡Corre hacia la fuente!",
+    "decoderInstrucao": "¡Ajusta los cristales hasta alinear todas las ondas musicales!",
+    "decoderPronto": "✨ ¡Ondas en armonía! ¡Toca para sintonizar!",
+    "decoderOk": "✨ ¡Sintonía perfecta del Santuario!",
+    "decoderBotao": "✨ Sintonizar Cristales",
+    "stealthInstrucao": "¡Llega al cofre de premios 🎁 sin pisar la luz de las linternas 🏮!",
+    "stealthAchado": "😳 ¡Te descubrieron! ¡La linterna te iluminó!"
+   },
+   "catalogo": {
+    "simon": {
+     "nome": "Ritmo de los Cristales",
+     "desc": "Memoriza y repite la secuencia luminosa de los cristales musicales."
+    },
+    "sliding": {
+     "nome": "Rompecabezas de la Patita",
+     "desc": "Desliza las piezas mágicas hasta ordenar el tablero completo."
+    },
+    "labirinto": {
+     "nome": "Laberinto del Jardín",
+     "desc": "Encuentra el camino hasta la fuente encantada antes de que se acabe el tiempo."
+    },
+    "decoder": {
+     "nome": "Sintonía Mágica",
+     "desc": "Alinea las ondas de las campanas de cristal en la frecuencia exacta."
+    },
+    "stealth": {
+     "nome": "Escondite",
+     "desc": "Cruza el jardín esquivando las luces de las linternas patrulleras."
+    }
+   }
+  },
+  "opcoes": {
+   "telaLimpa": "Pantalla limpia",
+   "titulo": "⚙️ Opciones del Juego",
+   "subtitulo": "Audio, idioma, notificaciones y clima",
+   "fecharAria": "Cerrar",
+   "abaJogo": "🎮 Juego",
+   "abaAcelerado": "⚡ Modo Acelerado",
+   "audioLabel": "Audio y Efectos",
+   "somLigado": "🔊 Sonido Activado",
+   "somMutado": "🔇 Sonido Silenciado",
+   "idiomaLabel": "Idioma",
+   "notificacoesLabel": "Notificaciones de las Mascotas",
+   "notifLigadas": "🔔 Avisos Activados (hambre, baño, nostalgia)",
+   "notifDesligadas": "🔕 Avisos Desactivados",
+   "notifPermissaoNegada": "Activa las notificaciones en la configuración de Android para recibir avisos.",
+   "estatisticasLabel": "Estadísticas de uso",
+   "estatisticasLigadas": "Estadísticas activadas",
+   "estatisticasDesligadas": "Estadísticas desactivadas",
+   "estatisticasExplica": "Ayuda a mejorar el juego. No recopila datos personales ni usa el ID de publicidad.",
+   "secaoAudio": "Audio",
+   "secaoJogo": "Juego",
+   "secaoAcoes": "Acciones",
+   "somDeFundo": "Sonido de fondo",
+   "ambiente": "Ambiente",
+   "radioNina": "Radio Nina",
+   "faixaRadio": "Pista de Radio Nina",
+   "faixaAleatoria": "Aleatoria",
+   "efeitosLigados": "Activados",
+   "efeitosDesligados": "Desactivados",
+   "voltarMenu": "Volver al menú principal",
+   "confirmarVoltarMenu": "¿Volver al menú principal? Se guardará tu progreso.",
+   "horarioLabel": "Momento del día",
+   "periodoAuto": "🕒 Auto",
+   "periodoDia": "☀️ Día",
+   "periodoTarde": "🌅 Tarde",
+   "periodoNoite": "🌙 Noche",
+   "navegacaoLabel": "Navegación",
+   "telaInicial": "🏠 Pantalla Inicial",
+   "trocarGrupo": "🐾 Cambiar Grupo",
+   "sairPortal": "🚪 Salir a LDI Games",
+   "velocidadeLabel": "Velocidad del Tiempo",
+   "vel1": "1x Normal",
+   "vel10": "10x Rápido",
+   "vel60": "60x Ágil",
+   "vel300": "300x Turbo",
+   "reacoesLabel": "Probar las 6 Reacciones del Sprite Activo",
+   "acoesRapidasLabel": "Acciones Rápidas",
+   "conversaPets": "🗣️ Conversa entre Mascotas",
+   "maisAmizade": "❤️ +1 Nivel de Amistad",
+   "drenarBarras": "⚠️ Drenar Barras",
+   "encherTudo": "✨ Llenar Todo (100%)",
+   "sortearPets": "🎲 Sortear 3 Mascotas",
+   "resetarMissoes": "🎯 Reiniciar Misiones"
+  },
+  "notificacoesPrompt": {
+   "titulo": "¿Quieres recibir avisos de tus mascotas?",
+   "texto": "Te avisan cuando tienen hambre, hora del baño o te extrañan — siempre respetando tu horario de sueño.",
+   "ativar": "🔔 Activar avisos",
+   "agoraNao": "Ahora no"
+  },
+  "notificacoes": {
+   "fomeTitulo": "🍖 ¡{nome} tiene hambre!",
+   "fomeCorpo": "La pancita de {nome} está rugiendo. ¡Pasa por el Santuario para darle un bocadito!",
+   "higieneTitulo": "🛁 ¡Hora del baño de {nome}!",
+   "higieneCorpo": "{nome} necesita un buen restregón para volver a brillar.",
+   "diversaoTitulo": "🎮 ¡{nome} quiere jugar!",
+   "diversaoCorpo": "{nome} te extraña y quiere jugar a la bolita contigo en el Santuario.",
+   "acordouTitulo": "☀️ ¡{nome} se despertó!",
+   "acordouCorpo": "¡Energía al 100% recargada! {nome} ya está listo para hacer travesuras.",
+   "saudadeTitulo": "🥺 ¡{nome} te extraña!",
+   "saudadeCorpo": "Hace rato que no apareces en el Santuario. ¡Ven a darle un mimito!"
+  },
+  "reacoes": {
+   "feliz": "Feliz",
+   "comendo": "Comiendo",
+   "brincando": "Jugando",
+   "banho": "Baño",
+   "sono": "Sueño",
+   "fome": "Cariñoso"
+  },
+  "raridades": {
+   "comum": "Común",
+   "incomum": "Poco común",
+   "raro": "Raro",
+   "epico": "Épico",
+   "lendario": "Legendario"
+  },
+  "tipos": {
+   "AGRESSIVO": "Agresivo",
+   "INDEPENDENTE": "Independiente",
+   "CARENTE": "Cariñoso",
+   "FILOSOFO": "Filósofo",
+   "FOFO": "Tierno",
+   "COMICO": "Gracioso"
+  },
+  "sistemaFalas": {
+   "acordei": "¡Desperté renovado! ¿Vamos a hacer travesuras?",
+   "adotarMaisUm": "¡Si adoptas a otro amigo, hacemos una fiesta aquí!",
+   "recarregado": "¡Estoy al 100% recargado y súper feliz! ✨",
+   "nivelAmizade": "¡Nivel de Amistad {nivel}! ¡Somos inseparables! ❤️",
+   "extras": {
+    "alimentar": "Ñam ñam! ¡Estaba delicioso!",
+    "brincar": "¡Eso estuvo genial! ¡Vamos otra vez!",
+    "banho": "¡Aromático y brillando! ✨",
+    "sono": "Zzz... sueños bonitos en el santuario...",
+    "fome": "Mi pancita está haciendo ruiditos... 🥺",
+    "conversa": "¡Hola! ¡Qué bueno pasar este rato contigo!"
+   }
+  },
+  "banter": [
+   "{b}, ¿viste dónde escondió el humano las galletas?",
+   "Eh {b}, ¿apuestas cuánto gano yo en caricias primero?",
+   "{b}, hoy el santuario está súper acogedor, ¿verdad?",
+   "Psst, {b}... ¡pon cara de tierno cuando el humano mire!",
+   "{b}, ¡si dormimos juntos, el sueño pasa más rápido!",
+   "Oye {b}, ¿tú también crees que nosotros mandamos aquí?",
+   "¡{b}! ¡Vamos a jugar después del bocadito!"
+  ],
+  "criaturas": {
+   "1": {
+    "tagline": "Impaciente, peleoso y adicto a la puntualidad.",
+    "carinho": [
+     "¡Eh! Quita la mano... bueno, un poquito más nomás.",
+     "No le cuentes a nadie que me gustó esto.",
+     "Hmph. Hasta sabes dar buenos cariños."
+    ],
+    "cutucar": [
+     "¡EH! ¿Quieres problemas, humano?!",
+     "Si me picas otra vez, ¡te voy a retrasar el despertador!"
+    ]
+   },
+   "2": {
+    "tagline": "Estratega silenciosa con encanto misterioso.",
+    "carinho": [
+     "Interesante. Tu nivel de cariño es aceptable.",
+     "Continúa. Esto reduce mi estrés táctico.",
+     "Tienes manos cálidas. Aprobado."
+    ],
+    "cutucar": [
+     "Reflejos probados. Casi pierdes el dedo.",
+     "¿Necesitabas picarme? Ya te estaba observando."
+    ]
+   },
+   "3": {
+    "tagline": "Cáscara dura por fuera, mantequilla derretida por dentro.",
+    "carinho": [
+     "¡SOY TEMIBLE! ...ay, detrás de la oreja no, que me derrito.",
+     "Está bien, ganaste puntos conmigo hoy.",
+     "Sí, sí, tú también me agradas."
+    ],
+    "cutucar": [
+     "¡ROAR! ¿...Ves? No me asusté, ¡solo estoy entrenando!",
+     "¡Pícame una vez más para ver mi cara de bravo!"
+    ]
+   },
+   "4": {
+    "tagline": "Dramático, cariñoso y apasionado por la atención.",
+    "carinho": [
+     "¡Aaah, sabía que me amabas!",
+     "¡No pares nunca más, por favorcito!",
+     "¡Mi corazoncito casi brilló con esto!"
+    ],
+    "cutucar": [
+     "¡Ay! ¿Esto fue cariño o me estás provocando?",
+     "Jeje, ¡hace cosquillas! ¡Hazlo de nuevo!"
+    ]
+   },
+   "5": {
+    "tagline": "Sensible, leal y siempre pendiente de tu humor.",
+    "carinho": [
+     "Necesitaba tanto este mimito...",
+     "Cuando estás aquí, el día se siente más ligero.",
+     "¡Gracias por acordarte de mí hoy!"
+    ],
+    "cutucar": [
+     "¡Ui! ¡Qué susto! ¡Pensé que era una gota fría!",
+     "Jaja, ¿quieres jugar conmigo, eh?"
+    ]
+   },
+   "6": {
+    "tagline": "Conectada a todo, parlanchina y llena de cariño.",
+    "carinho": [
+     "¡Señal de amor recibida al 100%! ❤️",
+     "¡Eres mi humano favorito del universo!",
+     "¡Estoy guardando este cariño en mi memoria!"
+    ],
+    "cutucar": [
+     "¡Bip-bop! ¡Detecté un dedo curioso!",
+     "¡Ey! ¡Mi antena hace cosquillas!"
+    ]
+   },
+   "7": {
+    "tagline": "Artista soñador que ve poesía en cada galleta.",
+    "carinho": [
+     "El afecto es la tinta más rara de la existencia.",
+     "Siento que hoy voy a pintar una obra maestra.",
+     "Qué gesto tan gentil. El universo lo agradece."
+    ],
+    "cutucar": [
+     "Una interrupción súbita... ¡pero llena de ritmo!",
+     "¿Estás poniendo a prueba la física de las cosquillas?"
+    ]
+   },
+   "8": {
+    "tagline": "Energía pura, valiente y convierte todo en fiesta.",
+    "carinho": [
+     "¡SII!! ¡CARIÑO DE CAMPEÓN!",
+     "¡Me siento invencible con este mimito!",
+     "¡Eres el mejor compañero del mundo!"
+    ],
+    "cutucar": [
+     "¡JAJAJA! ¡A las atrapadas! ¡Ahora es mi turno!",
+     "¡Las cosquillas no valen, me estoy riendo demasiado!"
+    ]
+   },
+   "9": {
+    "tagline": "Pícaro, divertido y siempre con una idea loca.",
+    "carinho": [
+     "¡Uy! ¿Mimito gratis? ¡Acepto dos!",
+     "¡Así me vas a malacostumbrar, eh!",
+     "¡Bien! Ahora solo falta un snack para cerrar el combo."
+    ],
+    "cutucar": [
+     "¡Ey! ¡No presiones el botón del turbo!",
+     "¡Jajaja, si me exploto de risa la culpa es tuya!"
+    ]
+   },
+   "10": {
+    "tagline": "Estrella pop del santuario, brillante y muy parlanchina.",
+    "carinho": [
+     "¡Los fans aman, yo amo, todos brillan! ✨",
+     "Aww, ¡sabes exactamente cómo tratar a una estrella!",
+     "¡Selfie mental de este momento perfecto!"
+    ],
+    "cutucar": [
+     "¡Ey! ¡Cuidado con el peinado de la celebridad!",
+     "Jeje, ¿quieres un autógrafo? ¡Primero dame más cariño!"
+    ]
+   }
+  },
+  "economia": {
+   "gratis": "Gratis · ilimitado",
+   "nivel": "🔒 Amistad Nv. {n}",
+   "pacote": "Paquete ×{n}",
+   "estoque": "Límite de 99 usos por objeto en la mochila.",
+   "indisponivel": "Tu mascota no puede usar este objeto ahora.",
+   "presentesHoje": "Paseos con posibilidad de regalo hoy: {n}/{max}",
+   "semPresentes": "Límite de regalos alcanzado ({n}/{max}). Este paseo aún da Diversión y XP.",
+   "parqueMoedas": "Monedas del Parque hoy: {n}/{max}",
+   "parqueTeto": "Límite diario de {max} monedas alcanzado. Aún puedes ganar Diversión, XP y récords.",
+   "passos_comida": "{n} mordisco(s)",
+   "passos_banho": "{n} pulsaciones de A",
+   "passos_brincar": "{n} aciertos",
+   "rebater": "¡Apunta al juguete para jugar con {nome}!",
+   "trocarItem": "LR:Cambiar objeto",
+   "conquista": "Logros {n}/15 · +{moedas} monedas",
+   "abas": {
+    "comida": "Comida",
+    "banho": "Baño",
+    "brincar": "Jugar",
+    "dormir": "Dormir",
+    "passeio": "Paseo",
+    "santuario": "Santuario",
+    "mochila": "Mochila"
+   },
+   "efeitos": {
+    "ensopado_santuario": "Pérdida de Saciedad −30% / 3 h",
+    "nectar_ancestral": "Pérdida de Saciedad −40% / 4 h",
+    "sais_lavanda": "Pérdida de Higiene −35% / 4 h",
+    "shampoo_brilho": "Pérdida de Higiene −45% / 6 h · XP +10% / 1 h",
+    "frisbee_luminoso": "Pérdida de Diversión −35% / 4 h",
+    "varinha_estelar": "Pérdida de Diversión −45% / 6 h",
+    "travesseiro_nuvem": "Pérdida de Saciedad e Higiene −30% al dormir",
+    "soneca_dourada": "Instantáneo",
+    "rede_estrelar": "Pérdida de Energía −40% / 5 h · el próximo juego cuesta la mitad de Energía",
+    "presente": "{n}% de probabilidad de regalo",
+    "mapa_parque": "Pérdida de atributos −50% durante el paseo",
+    "cesta_piquenique": "Atributos estables durante el paseo",
+    "bussola_estelar": "30 monedas y un objeto · atributos estables durante el paseo"
+   }
+  },
+  "passeio": {
+   "modoJunto": "Pasear juntos (Placita)",
+   "modoSozinho": "Dejar ir solo",
+   "semEnergia": "Tu mascota necesita al menos 20 de Energía y 15 de Hambre para pasear juntos.",
+   "saida": "Volver al Santuario",
+   "moedas": "monedas",
+   "hudPontos": "Puntos: {feitos}/{total}",
+   "acao": {
+    "cheirar": "Oler",
+    "cavar": "Cavar",
+    "poca": "Saltar charco",
+    "foto": "Tomar foto"
+   },
+   "fotoTirada": "¡Foto guardada!",
+   "aproveitou": "¡Tu mascota disfrutó mucho! Sigue explorando o pulsa B para volver.",
+   "confirmarSair": "¿Volver al Santuario ahora?",
+   "resumoTitulo": "Diario del Paseo",
+   "cansaco": "¡Tu mascota se cansó un poco! Hora de volver a casa.",
+   "resumoFotos": "Fotos tomadas: {n}",
+   "itemDevolvido": "Salida rápida: el objeto de paseo volvió a tu mochila.",
+   "presenteItem": "Regalo del paseo: 1× {item}!",
+   "presenteMoedas": "Regalo del paseo: +{n} monedas!",
+   "voltarSantuario": "Volver al Santuario",
+   "lugar": {
+    "pracinha": "Placita del Santuario"
+   }
+  },
+  "esconde": {
+   "titulo": "Escondite",
+   "conviteTitulo": "¡Tu mascota se escondió!",
+   "conviteFala": "{nome}: ¡Volviste! ¡Apuesto a que no me encuentras! ¡Me escondo ya!",
+   "procurar": "Buscar",
+   "depois": "Luego",
+   "dicaQuente": "Psst... ¡estoy muy cerquita!",
+   "dicaFrio": "¡Jeje, frío! ¡No estoy por aquí!",
+   "erro": "Nada por aquí... ¡solo una bolita de polvo!",
+   "achou": "¡AAH! ¿Cómo viste mi cola?! ¡Era invisible!",
+   "qaForcar": "[QA] Forzar Escondite",
+   "movel": {
+    "tapete": "Alfombra",
+    "vaso-grande": "Maceta",
+    "caminha": "Camita",
+    "casinha": "Casita",
+    "arranhador": "Rascador",
+    "cesto_cozinha": "Cesta de Juguetes",
+    "fogao_bancada": "Estufa",
+    "bancada_pia": "Fregadero",
+    "comedouro_duplo": "Comedero",
+    "geladeira": "Nevera",
+    "cesto_toalhas": "Cesta de Toallas",
+    "banheira_madeira": "Bañera",
+    "gabinete_pia": "Mueble del Lavabo",
+    "cesto_quarto": "Cesta del Cuarto",
+    "estante_pelucias": "Estante de Peluches",
+    "cama_fofa": "Cama Mullida",
+    "vaso_porta": "Maceta del Porche",
+    "canteiro_flores": "Macizo de Flores",
+    "pedra_arbusto": "Roca y Arbusto",
+    "tronco_arvore": "Tronco del Árbol",
+    "casinha_quintal": "Casita del Patio"
+   },
+   "dicaComodoFrio": "¡Jeje, frío! ¡No estoy en esta habitación!",
+   "dicaComodoMorno": "¡Tibio! ¡Estoy en una habitación vecina!",
+   "dicaComodoQuente": "¡Caliente! ¡Estoy en esta habitación, pero en otro rincón!",
+   "dicaComodoRevela": "{comodo}... ¡escuché un ruidito por ahí!"
+  },
+  "slots": {
+   "titulo": "Ranuras de guardado",
+   "vazio": "Ranura {n} · Vacía",
+   "indisponivel": "Ranura {n} · Partida no disponible",
+   "resumo": "Ranura {n} · Mascotas: {count}",
+   "data": "Guardado: {data}",
+   "sequencia": "Racha: {dias} d",
+   "apagarTitulo": "Borrar partida",
+   "apagarPergunta": "¿Quieres borrar la partida de la ranura {n}? Se perderá todo el progreso de esa ranura. Esta acción no se puede deshacer.",
+   "apagado": "Partida de la ranura {n} borrada.",
+   "erro": "No se pudo completar la operación de guardado."
+  },
+  "empregos": {
+   "titulo": "Trabajos del Día",
+   "subtituloEscolha": "Elige tu trabajo de hoy ({n} en el ciclo)",
+   "avisoRotacao": "Elige 1 trabajo al día y repite turnos cuando quieras para ganar Dinero de Trabajo.",
+   "pagamentoPrimeiro": "1.er turno del día: +40 base (hasta +10 bono)",
+   "pagamentoExtra": "Turno extra: +20 base (hasta +5 bono)",
+   "comecarTurno": "Empezar turno",
+   "trocarEmprego": "Cambiar trabajo",
+   "sair": "Salir",
+   "confirmarDesistir": "¿Terminar este turno ahora? Volverás sin recibir pago.",
+   "pagamentoTitulo": "Fin del Turno · Pago",
+   "rankOuro": "¡Leyenda del Turno!",
+   "rankPrata": "¡Buen Turno!",
+   "rankBronze": "¡Sobreviviste al Turno!",
+   "rankSobreviveu": "¡Casi Despedido, pero Cobraste!",
+   "notaFormato": "Desempeño: {nota}/100",
+   "valorRecebido": "+{total} Dinero de Trabajo  ({base} base + {bonus} bono)",
+   "primeiroTurnoBadge": "¡Bono del 1.er turno del día aplicado!",
+   "jogarDeNovo": "Hacer otro turno",
+   "voltarSantuario": "Volver al Santuario",
+   "tempoRestante": "Tiempo: {s}s",
+   "catalogo": {
+    "entregador": {
+     "nome": "Repartidor de App",
+     "curta": "3 entregas rápidas",
+     "intro": "¡Sonó la app! Acepta el pedido, esquiva baches, charcos y perros callejeros, y entrega la comida intacta.",
+     "humor": "\"¡A trabajar, que tu mascota tiene gustos caros!\""
+    },
+    "garcom": {
+     "nome": "Mesero de Salón",
+     "curta": "Servir, equilibrar y limpiar",
+     "intro": "Toma platos de la barra, sirve las mesas a tiempo, limpia el desorden y salva la bandeja en el susto.",
+     "humor": "\"Si solo sobrevive la aceituna, igual aplauden.\""
+    },
+    "diarista": {
+     "nome": "Limpieza",
+     "curta": "Limpieza total",
+     "intro": "Limpia 3 habitaciones: lleva el desorden al cesto y friega las manchas antes de que acabe el tiempo.",
+     "humor": "\"Limpieza gratis no existe, pero el calcetín perdido sí.\""
+    },
+    "servente": {
+     "nome": "Ayudante de Obra",
+     "curta": "Ladrillo y cemento",
+     "intro": "Lleva ladrillos, cemento y mezcla al albañil en el orden pedido. ¡Equilibra la pila y no la tires!",
+     "humor": "\"El casco es opcional. El dolor de espalda, no.\""
+    },
+    "lavajato": {
+     "nome": "Autolavado",
+     "curta": "Espuma y brillo",
+     "intro": "Enjabona, friega manchas y enjuaga cada coche de la fila, zona por zona, lo más rápido posible.",
+     "humor": "\"La caca de paloma es el jefe final de todo coche.\""
+    },
+    "repositor": {
+     "nome": "Reponedor / Caja",
+     "curta": "Fila del mercado",
+     "intro": "Repón productos en la sección correcta y, cuando te llamen, pasa las compras girando la etiqueta hacia el escáner.",
+     "humor": "\"Sí, la sandía pesa. Sí, la etiqueta está debajo.\""
+    },
+    "panfleteiro": {
+     "nome": "Mascota Callejera",
+     "curta": "Ritmo en el semáforo",
+     "intro": "En el semáforo, elige carril, mantén A para posar y suelta cuando el peatón extienda la mano. ¡Ojo con el calor!",
+     "humor": "\"Dentro del disfraz hay 45 grados. Fuera, '¡buenos días!'\""
+    }
+   },
+   "entregador": {
+    "appNome": "RicoYa · ¡Nuevo Pedido!",
+    "aceitarCorrida": "Aceptar pedido",
+    "cabecalho": "Entrega {n}/{total}",
+    "integridade": "Pedido: {v}%",
+    "distancia": "Faltan {m}m",
+    "rotaInfo": "Ruta: {rota} · {dist}m",
+    "partiu": "¡En marcha! ¡Sujeta la mochila!",
+    "casaChegando": "¡Casa del cliente cerca! ¡Pulsa A en la zona verde!",
+    "entregaPerfeita": "¡Entrega Perfecta!",
+    "clienteFeliz": "¡El cliente dio 5 estrellas!",
+    "jogouMuro": "¡Lo lanzaste al patio!",
+    "passouDireto": "Pasaste de largo... al menos llegó.",
+    "buzinouDog": "¡Bip-bip!",
+    "carameloFugiu": "¡El perrito dejó paso!",
+    "hitDog": "¡El perro mordió la rueda!",
+    "hitPoca": "¡Splash! ¡Pies mojados!",
+    "hitBuraco": "¡Qué bache! ¡Se sacudió todo!",
+    "destaqueInteiro": "¡El pedido llegó intacto! ¡5 estrellas!",
+    "destaqueCaramelo": "¡Rey de la bocina! Los perritos te respetan.",
+    "destaqueGeral": "Lograste {n}/{total} entregas perfectas.",
+    "pedido": {
+     "acai": "Açaí sin tapa",
+     "pizza": "Pizza Gigante de Calabresa",
+     "marmita": "Menú del Día con caldo",
+     "combo": "Combo Hamburguesa + Refresco",
+     "sushi": "Sushi en caja floja",
+     "pastel": "Empanada + Jugo de Caña"
+    },
+    "rota": {
+     "ladeira": "Cuesta del Susto",
+     "buracos": "Avenida de Baches",
+     "caramelo": "Barrio del Perrito",
+     "pico": "Centro en Hora Pico"
+    },
+    "obs": {
+     "acai": "\"¡No inclines la mochila por favor!\"",
+     "pizza": "\"Si el queso toca la tapa lloro.\"",
+     "marmita": "\"El caldo va arriba, despacio.\"",
+     "combo": "\"El vaso va sin sello, confío en ti.\"",
+     "sushi": "\"Toca el timbre 3 veces, el 2 falla.\"",
+     "pastel": "\"Cuidado con el perro en el portón.\""
+    }
+   },
+   "garcom": {
+    "cozinha": "Barra de Cocina",
+    "hudResumo": "Servidos: {servidos} · Limpios: {limpos}",
+    "cabecalho": "Bandejas salvadas: {salvos}",
+    "sustoDireita": "¡Se cae! Inclina a la DERECHA →",
+    "sustoEsquerda": "¡Se cae! ← Inclina a la IZQUIERDA",
+    "salvouAzeitona": "¡Salvaste la aceituna!",
+    "clientesAplaudem": "¡Todo el salón aplaudió!",
+    "derrubou": "¡Al suelo!",
+    "caiuFeijao": "¡Se cayó el plato! Pide otro en la barra.",
+    "limpo": "¡Reluciente!",
+    "chaoBrilhando": "¡Piso limpio! Nadie resbala.",
+    "mesaLimpa": "¡Mesa limpia!",
+    "salaoLimpo": "¡Mesa lista para el siguiente cliente!",
+    "servido": "¡Servido!",
+    "clienteSatisfeito": "¡Cliente feliz y satisfecho!",
+    "pratoErrado": "¡Ups! ¡Esa mesa pidió otro plato!",
+    "pegouPrato": "En bandeja: {prato}",
+    "clienteSaiu": "Un cliente se cansó de esperar...",
+    "destaqueAzeitona": "¡La aceituna sobrevivió! ¡Ovación total!",
+    "destaqueSalao": "¡Turno maestro! {n} mesas servidas.",
+    "destaqueGeral": "Serviste {servidos} pedidos y limpiaste {limpos}.",
+    "prato": {
+     "pf": "Plato del Día",
+     "suco": "Jugo Natural",
+     "sobremesa": "Flan",
+     "cafe": "Cafecito"
+    }
+   },
+   "diarista": {
+    "comodo": {
+     "sala": "Sala",
+     "cozinha": "Cocina",
+     "quarto": "Dormitorio",
+     "banheiro": "Baño"
+    },
+    "comodoTitulo": "Habitación {n}/{total}: {nome}",
+    "comentarioInicio": "\"Aquí hay suciedad que el dueño jura que no hizo.\"",
+    "recolheu": "¡Al cesto!",
+    "brilhando": "¡Reluciente!",
+    "manchaDificilLimpa": "Esa mancha tenía historia. Ya no.",
+    "comodoLimpo": "¡Habitación limpia!",
+    "comodoConcluido": "Habitación {n} impecable. El dueño ni dio las gracias.",
+    "progressoComodo": "{a}/{b} cosas",
+    "hudResumo": "Habitaciones: {comodos}/{total} · Cosas: {itens}",
+    "cabecalho": "Limpieza: {n} de {total} habitaciones",
+    "destaqueTestemunhas": "Casa entera limpia. Solo los calcetines saben lo que vieron.",
+    "destaqueGeral": "{comodos} habitaciones y {itens} cosas: faena dura."
+   },
+   "servente": {
+    "ordemPedreiro": "Pedido del albañil",
+    "equilibrio": "Equilibrio",
+    "inicio": "\"¡Rápido! ¡El cemento no espera!\"",
+    "maosVazias": "Manos vacías. Coge algo del depósito.",
+    "pilhaCheia": "¡Pila llena! Entrega antes de coger más.",
+    "pegou": "Cogiste: {mat}",
+    "mat": {
+     "tijolo": "Ladrillo",
+     "cimento": "Cemento",
+     "massa": "Mezcla"
+    },
+    "ordemPerfeita": "¡Pedido perfecto! El albañil casi sonríe.",
+    "ordemTrocada": "En otro orden, pero sirve...",
+    "materialErrado": "¡Eso no fue lo que pidió!",
+    "derrubou": "¡Se cayó!",
+    "tijoloSentimento": "Se cayó el ladrillo. El ladrillo lo siente.",
+    "pedreiroReclamou": "\"¡Esto es una obra, no un paseo!\"",
+    "hudResumo": "Pedidos: {ordens} · Caídas: {quedas}",
+    "cabecalho": "Materiales entregados: {n}",
+    "destaqueSemQueda": "¡Cero caídas! Hasta el albañil se quedó sin quejas.",
+    "destaqueGeral": "{ordens} pedidos y {itens} materiales cargados a cuestas."
+   },
+   "lavajato": {
+    "carro": {
+     "hatch": "Hatchback rojo",
+     "sedan": "Sedán azul",
+     "pickup": "Camioneta gris",
+     "kombi": "Furgoneta amarilla"
+    },
+    "chegou": "¡Siguiente coche! La fila no perdona.",
+    "manchaSaiu": "¡La mancha salió!",
+    "aindaSuja": "¡Aún hay mancha! Friega primero.",
+    "brilhando": "¡Reluciente!",
+    "donoGostou": "El dueño ni miró, pero pagó. Eso es propina.",
+    "etapaEnsaboar": "Enjabonar",
+    "etapaEsfregar": "Fregar",
+    "etapaEnxaguar": "Enjuagar",
+    "fila": "En fila: {n}",
+    "hudResumo": "Lavados: {carros} · Manchas: {manchas}",
+    "cabecalho": "Coches lavados: {n}",
+    "destaqueFila": "Fila despachada a pulso. Tus dedos son pasas.",
+    "destaqueGeral": "{carros} coches lavados y {manchas} manchas vencidas."
+   },
+   "repositor": {
+    "secao": {
+     "horti": "Frutas y verduras",
+     "laticinios": "Lácteos",
+     "limpeza": "Limpieza",
+     "padaria": "Panadería"
+    },
+    "prod": {
+     "banana": "Plátano",
+     "tomate": "Tomate",
+     "melancia": "Sandía",
+     "leite": "Leche",
+     "queijo": "Queso",
+     "iogurte": "Yogur",
+     "sabao": "Jabón",
+     "detergente": "Detergente",
+     "esponja": "Esponja",
+     "pao": "Pan",
+     "bolo": "Pastel",
+     "rosca": "Rosca"
+    },
+    "faseRepor": "Reponiendo estantes",
+    "faseCaixa": "En la caja",
+    "chamaramCaixa": "\"¡Reponedor, a caja! ¡Ya!\"",
+    "guardou": "¡En la sección correcta!",
+    "secaoErrada": "¡Ese es de: {secao}!",
+    "bip": "¡Bip!",
+    "naoLeu": "¡No leyó! Gíralo para que la etiqueta mire abajo.",
+    "etiquetaEscondida": "¡La etiqueta está debajo! Arriba/abajo para voltear.",
+    "virouMelancia": "Volteaste la sandía. Tu espalda lo agradece.",
+    "jingle": "¡Cha-ching! ¡3 a la primera!",
+    "hudResumo": "Colocados: {guardados} · Pasados: {escaneados}",
+    "cabecalho": "Productos atendidos: {n}",
+    "destaqueImpecavel": "Turno impecable. El gerente fingió no notarlo.",
+    "destaqueGeral": "{guardados} productos colocados y {escaneados} pasados por caja."
+   },
+   "panfleteiro": {
+    "dicaTontura": "Mareado por el calor... ¡espera!",
+    "inicio": "\"¡Sonríe, el disfraz pesa 12 kilos!\"",
+    "abanou": "¡Abaniqueo! Qué alivio.",
+    "poseVento": "Posaste para el viento. Nadie vio.",
+    "poseBoa": "¡Pose perfecta! Hasta sonrió.",
+    "pegou": "¡Folleto entregado!",
+    "selfie": "¡Selfie!",
+    "selfieMsg": "Aguantaste demasiado: se hizo una selfie y se fue sin el folleto.",
+    "ignorou": "Pasó de largo...",
+    "tontura": "¡Demasiado calor! La cabeza da vueltas...",
+    "sinalVermelho": "Semáforo rojo: ¡peatones!",
+    "sinalVerde": "Semáforo verde: calma",
+    "calor": "Calor",
+    "hudResumo": "Entregados: {entregues} · Selfies: {selfies}",
+    "cabecalho": "Folletos entregados: {n}",
+    "destaqueSelfie": "{n} selfies y casi ningún folleto. Al menos la mascota se hizo famosa.",
+    "destaqueGeral": "{entregues} folletos entregados bajo un sol abrasador."
+   }
+  }
+ }
+}
