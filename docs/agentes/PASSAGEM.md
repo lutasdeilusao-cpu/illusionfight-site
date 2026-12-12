@@ -1,17 +1,19 @@
 # Passagem de bastão (quem está no comando agora)
 > Quando ler: ao assumir o comando porque a IA anterior ficou sem cota.
-> Atualizado: 2026-12-11 — Super Trunfo, finalização da arte
+> Atualizado: 2026-12-11 — Super Trunfo Evolution, coordenação e QA
 
 Quem comanda escreve aqui **durante** o trabalho (não só no fim), substituindo:
 
-- **Comandante atual:** claude-opus (sessão Friday "você vai ser nossa").
+- **Comandante atual:** Codex, nesta retomada do Friday.
 - **Pedido do Isaias (palavras dele):** "finalizar o LDI SUPER TRUNFO EVOLUTION". Detalhe completo, passo a passo: [docs/Games/TopTrumps/SUPER_TRUNFO_PASSAGEM.md](../Games/TopTrumps/SUPER_TRUNFO_PASSAGEM.md).
-- **Feito até agora:** retratos 101–105 e `slot_simbolo_carta` importados (OK). Filas montadas: `webshard_refs/supertrunfo/retomada/arte_poses/` (78 poses; `refs.txt` = pose|ficha de gala; Sarah/Mikael usam `retrato-037`; `jogador_*` fica fora, sem rosto canônico, reserva = verso) e `arte_conquistas/` (41 conquistas + 2 balões + 3 reações, destino `UI/`). **Rota oficial publicada na `main` (`SITE_VERSION 10.487.180` / `TS_VERSION 6.7.13`):** `Confronto` no ar em `/games/toptrumps` para todos (sem `SoAdminMesmo`), `/games/toptrumps/confronto` e `/games/toptrumps/v2` redirecionam para `/games/toptrumps`, `TopTrumpsSP` antigo removido, SEO/redirects/sitemap atualizados e `st-cassino-qa.mjs` apontado para `/games/toptrumps`.
-- **Próximo passo exato (comando/arquivo):** quando as duas `roda.out` mostrarem `ARTE_FIM`: conferir por prancha + alpha nos cantos, apagar o que estiver errado e rodar de novo; depois `nice -n 19 node scripts/supertrunfo-arte-importa.mjs`, build e QA (ver arquivo do Trunfo).
-- **Agentes rodando (PID, log, como conferir):** dois `bash roda.sh` (setsid) em `arte_poses/` e `arte_conquistas/`; a de conquistas espera a de poses terminar. Log: `roda.out` de cada pasta e `~/webshard_refs/supertrunfo/lote.log`. `~/webshard_refs/supertrunfo/COTA` = conta do ChatGPT no limite.
-- **Não fazer:** commit/deploy sem OK do Isaias; nome do logo pendente ("Super Trunfo" é marca da Grow).
+- **Feito até agora:** retratos 101–105 e `slot_simbolo_carta` importados. A rota pública `/games/toptrumps` foi publicada como Confronto no site 10.487.180, jogo 6.7.13. As rotas `/confronto` e `/v2` redirecionam para o endereço oficial. O build local gerou os dois redirects em PT, EN e ES.
+- **Retomada:** os quatro arquivos entregues pelo Codex da Crew já estavam no checkout principal (`SITE_MAP.md`, `version.js`, `Confronto.jsx`, `MesaPartida.jsx`). A Neo fez QA em `friday/team-neo`, no mesmo commit da main, sem diff para integrar. O build da revisão local 10.487.181 / 6.7.14 passou em `/tmp/st-evolution-coordenacao-build.log`.
+- **QA da revisão local:** o robô em `scripts/qa/st-cassino-qa.mjs` entra direto no mapa e usa as cartas da tela nova de deck. Toque, mouse, gamepad e teclado chegaram ao fim da partida. As últimas mesas ficaram acessíveis em 360×640 com o Voltar visível. Teclado: 24 OK, duas falhas de layout nas dicas abaixo da área visível. Switch simulado: 28 OK, zero falhas. Logs e prints em `/tmp/st-evolution-coordenacao-{verificacao,teclado,switch}*`. Fechar os avisos de layout da roleta e da Copa, além de EN/ES e multiplayer na revisão final.
+- **Trabalho anterior:** a regeneração do Pajé produziu uma pose e falhou nas outras seis (`/tmp/paje_roda.out`). O lote 2/3 do Neon parou por DNS (`/tmp/claude-1000/st/lote23.log`). Antes de retomar a otimização da arte, conferir o script e o backup do lote 1. Commit e deploy dependem do OK do Isaias.
 
-## Fila de arte (11/12, 07:48)
-- Roda `~/webshard_refs/supertrunfo/fila_total.sh` (saída em `fila_total.out`): poses e depois conquistas, até 4 passadas para refazer falhas. Os `roda.sh` antigos foram encerrados.
-- Cota: `gera_ficha.sh` chama `troca_conta.sh`, que alterna entre as contas lutasdeilusao e gramikgames no Chrome CDP e marca a que esgotou com `COTA_<email>`. Se as duas esgotarem, cria `COTA`, espera 2 h e tenta de novo.
-- Ao ver `ARTE_FIM` em `fila_total.out`: confere.py, reimportar, build, QA nos 5 modos.
+## Arte do Super Trunfo concluída (11/12, 12:10)
+- Fila terminou (ARTE_FIM): 78/78 poses, 46/46 conquistas e balões. Mikael refeito com a ref certa (retrato-041; a 037 é a Sarah).
+- Importador: tudo OK, exceto as 5 poses `jogador_*`, que aguardam o Isaias decidir o visual do jogador.
+- Rodada anterior: build OK; QA web 142 OK / 0 FALHA; QA Switch 35 OK / 0 FALHA. A versão local mais recente precisa de nova validação.
+- Cota: `troca_conta.sh` troca para a outra conta quando uma esgota, e o serviço continua.
+- Falta: OK do Isaias para commit/deploy da arte, visual do jogador. Nome resolvido: "Super Trunfo Evolution" (decisão do Isaias, 11/12).

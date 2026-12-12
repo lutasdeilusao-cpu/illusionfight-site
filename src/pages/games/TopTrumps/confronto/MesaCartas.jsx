@@ -15,6 +15,7 @@ export function LequeMao({
   focoAtivo,
   onAbrirZoom,
   onConfirmar,
+  mostrarAcoes = true,
   tt,
 }) {
   return (
@@ -59,15 +60,17 @@ export function LequeMao({
           })}
         </div>
       </div>
-      <div className="cf-acoes">
-        <button
-          className={`cf-btn${focoAtivo && escolhida ? ' is-foco' : ''}`}
-          disabled={!escolhida || estadoMao === 'voando' || estadoMao === 'embaralhando'}
-          onClick={onConfirmar}
-        >
-          {tt('cf.confirmar_carta')}
-        </button>
-      </div>
+      {mostrarAcoes && (
+        <div className="cf-acoes">
+          <button
+            className={`cf-btn${focoAtivo && escolhida ? ' is-foco' : ''}`}
+            disabled={!escolhida || estadoMao === 'voando' || estadoMao === 'embaralhando'}
+            onClick={onConfirmar}
+          >
+            {tt('cf.confirmar_carta')}
+          </button>
+        </div>
+      )}
     </>
   )
 }

@@ -3,8 +3,7 @@
 import { useState } from 'react'
 import { apagarSlot, criarSaveVazio, listarSlots, salvarSlot } from '../save'
 import useControle from '../useControle'
-import ArteImg from './ArteImg'
-import BarraDicas from './BarraDicas'
+import TelaBase from './TelaBase'
 
 function formatarData(iso) {
   if (!iso) return '—'
@@ -16,7 +15,7 @@ function formatarData(iso) {
   }
 }
 
-export default function TelaSlots({ onEntrarSlot, onVoltar, tt }) {
+export default function TelaSlots({ onEntrarSlot, onVoltar, slotAtual = null, tt }) {
   const [slots, setSlots] = useState(() => listarSlots())
   // focoLinha: 0..2 = slots, 3 = botão Voltar
   const [focoLinha, setFocoLinha] = useState(0)
@@ -88,113 +87,108 @@ export default function TelaSlots({ onEntrarSlot, onVoltar, tt }) {
     },
   })
 
-  return (
-    <div className="cf st-tela st-slots">
-      <div className="st-subtela-miolo">
-        <header className="st-subtela-topo">
-          <ArteImg nome="placa" className="st-topo-placa" decorativa />
-          <h2 className="st-subtela-titulo">{tt('cf.slots_titulo')}</h2>
-        </header>
-
-        <div className="st-slots-grade">
-          {slots.map((item, idx) => {
-            const ocupado = Boolean(item.dados)
-            const linhaAtiva = focoLinha === idx
-            return (
-              <div
-                key={item.slot}
-                className={`st-slot-card${linhaAtiva ? ' is-ativo' : ''}`}
-                onMouseEnter={modo === 'mouse' ? (() => { setFocoLinha(idx); if (!ocupado) setFocoCol(0) }) : undefined}
-              >
-                <ArteImg nome="slot-save" fallbackNome="placa" className="st-slot-fundo" decorativa />
-                <div className="st-slot-conteudo">
-                  <div className="st-slot-cabecalho">
-                    <span className="st-slot-num">{tt('cf.slot_n', { n: item.slot })}</span>
-                    {ocupado && (
-                      <span className="st-slot-data">{formatarData(item.dados.atualizadoEm)}</span>
-                    )}
-                  </div>
-
-                  {ocupado ? (
-                    <div className="st-slot-stats">
-                      <span>{tt('cf.slot_fichas', { n: item.dados.fichas || 0 })}</span>
-                      <span>{tt('cf.slot_cartas', { n: item.dados.cartasIds?.length || 0 })}</span>
-                    </div>
-                  ) : (
-                    <p className="st-slot-vazio">{tt('cf.slot_vazio')}</p>
-                  )}
-
-                  <div className="st-slot-acoes">
-                    <button
-                      type="button"
-                      className={`cf-btn st-slot-btn${linhaAtiva && focoCol === 0 && focoAtivo ? ' is-foco' : ''}`}
-                      onMouseEnter={modo === 'mouse' ? (() => { setFocoLinha(idx); setFocoCol(0) }) : undefined}
-                      onClick={() => iniciarOuContinuar(item)}
-                    >
-                      {ocupado ? tt('cf.slot_continuar') : tt('cf.slot_novo')}
-                    </button>
-                    {ocupado && (
-                      <button
-                        type="button"
-                        className={`cf-btn cf-btn-sec st-slot-btn-apagar${linhaAtiva && focoCol === 1 && focoAtivo ? ' is-foco' : ''}`}
-                        onMouseEnter={modo === 'mouse' ? (() => { setFocoLinha(idx); setFocoCol(1) }) : undefined}
-                        onClick={() => abrirApagar(item.slot)}
-                      >
-                        {tt('cf.slot_apagar')}
-                      </button>
-                    )}
-                  </div>
-                </div>
-              </div>
-            )
-          })}
-        </div>
-
-        <div className="st-subtela-rodape">
+  const modalApagar = confirmarApagar != null && (
+    <div className="cf-modal-fundo" role="dialog" aria-modal="true" aria-labelledby="st-apagar-titulo">
+      <div className="st-moldura-painel st-modal-moldura">
+        <h3 id="st-apagar-titulo" className="cf-modal-titulo">
+          {tt('cf.slot_apagar_titulo', { n: confirmarApagar })}
+        </h3>
+        <p className="cf-modal-texto">{tt('cf.slot_apagar_texto')}</p>
+        <div className="cf-acoes">
           <button
             type="button"
-            className={`cf-btn cf-btn-sec st-btn-voltar${focoLinha === 3 && focoAtivo ? ' is-foco' : ''}`}
-            onMouseEnter={modo === 'mouse' ? (() => setFocoLinha(3)) : undefined}
-            onClick={onVoltar}
+            className={`cf-btn cf-btn-sec${focoAtivo && focoModal === 0 ? ' is-foco' : ''}`}
+            onMouseEnter={modo === 'mouse' ? (() => setFocoModal(0)) : undefined}
+            onClick={() => setConfirmarApagar(null)}
           >
-            {tt('cf.voltar')}
+            {tt('cf.cancelar')}
+          </button>
+          <button
+            type="button"
+            className={`cf-btn${focoAtivo && focoModal === 1 ? ' is-foco' : ''}`}
+            onMouseEnter={modo === 'mouse' ? (() => setFocoModal(1)) : undefined}
+            onClick={executarApagar}
+          >
+            {tt('cf.slot_apagar_confirmar')}
           </button>
         </div>
       </div>
+    </div>
+  )
 
-      {confirmarApagar != null && (
-        <div className="cf-modal-fundo" role="dialog" aria-modal="true" aria-labelledby="st-apagar-titulo">
-          <div className="st-modal-arte">
-            <ArteImg nome="painel" fallbackNome="placa" className="st-modal-fundo" decorativa />
-            <div className="st-modal-conteudo">
-              <h3 id="st-apagar-titulo" className="cf-modal-titulo">
-                {tt('cf.slot_apagar_titulo', { n: confirmarApagar })}
-              </h3>
-              <p className="cf-modal-texto">{tt('cf.slot_apagar_texto')}</p>
-              <div className="cf-acoes">
+  return (
+    <TelaBase
+      titulo={tt('cf.slots_titulo')}
+      className="st-slots"
+      largo
+      controleExterno
+      modo={modo}
+      mostrarVoltar
+      onVoltar={onVoltar}
+      tt={tt}
+      extras={modalApagar}
+      rodape={(
+        <button
+          type="button"
+          className={`cf-btn cf-btn-sec st-shell-voltar${focoLinha === 3 && focoAtivo ? ' is-foco' : ''}`}
+          onMouseEnter={modo === 'mouse' ? (() => setFocoLinha(3)) : undefined}
+          onClick={onVoltar}
+        >
+          {tt('cf.voltar')}
+        </button>
+      )}
+    >
+      <div className="st-slots-grade">
+        {slots.map((item, idx) => {
+          const ocupado = Boolean(item.dados)
+          const linhaAtiva = focoLinha === idx
+          const atual = slotAtual === item.slot
+          return (
+            <div
+              key={item.slot}
+              className={`st-moldura-painel st-slot-card${linhaAtiva ? ' is-ativo' : ''}${atual ? ' is-atual' : ''}`}
+              onMouseEnter={modo === 'mouse' ? (() => { setFocoLinha(idx); if (!ocupado) setFocoCol(0) }) : undefined}
+            >
+              <div className="st-slot-cabecalho">
+                <span className="st-slot-num">{tt('cf.slot_n', { n: item.slot })}</span>
+                {ocupado && (
+                  <span className="st-slot-data">{formatarData(item.dados.atualizadoEm)}</span>
+                )}
+              </div>
+
+              {ocupado ? (
+                <div className="st-slot-stats">
+                  <span>{tt('cf.slot_fichas', { n: item.dados.fichas || 0 })}</span>
+                  <span>{tt('cf.slot_cartas', { n: item.dados.cartasIds?.length || 0 })}</span>
+                </div>
+              ) : (
+                <p className="st-slot-vazio">{tt('cf.slot_vazio')}</p>
+              )}
+
+              <div className="st-slot-acoes">
                 <button
                   type="button"
-                  className={`cf-btn cf-btn-sec${focoAtivo && focoModal === 0 ? ' is-foco' : ''}`}
-                  onMouseEnter={modo === 'mouse' ? (() => setFocoModal(0)) : undefined}
-                  onClick={() => setConfirmarApagar(null)}
+                  className={`cf-btn st-slot-btn${linhaAtiva && focoCol === 0 && focoAtivo ? ' is-foco' : ''}`}
+                  onMouseEnter={modo === 'mouse' ? (() => { setFocoLinha(idx); setFocoCol(0) }) : undefined}
+                  onClick={() => iniciarOuContinuar(item)}
                 >
-                  {tt('cf.cancelar')}
+                  {ocupado ? tt('cf.slot_continuar') : tt('cf.slot_novo')}
                 </button>
-                <button
-                  type="button"
-                  className={`cf-btn${focoAtivo && focoModal === 1 ? ' is-foco' : ''}`}
-                  onMouseEnter={modo === 'mouse' ? (() => setFocoModal(1)) : undefined}
-                  onClick={executarApagar}
-                >
-                  {tt('cf.slot_apagar_confirmar')}
-                </button>
+                {ocupado && (
+                  <button
+                    type="button"
+                    className={`cf-btn cf-btn-sec st-slot-btn-apagar${linhaAtiva && focoCol === 1 && focoAtivo ? ' is-foco' : ''}`}
+                    onMouseEnter={modo === 'mouse' ? (() => { setFocoLinha(idx); setFocoCol(1) }) : undefined}
+                    onClick={() => abrirApagar(item.slot)}
+                  >
+                    {tt('cf.slot_apagar')}
+                  </button>
+                )}
               </div>
             </div>
-          </div>
-        </div>
-      )}
-
-      <BarraDicas modo={modo} mostrarVoltar tt={tt} />
-    </div>
+          )
+        })}
+      </div>
+    </TelaBase>
   )
 }

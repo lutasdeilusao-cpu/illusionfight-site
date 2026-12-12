@@ -4,11 +4,12 @@ import falas from './roteiros/falas-desafiantes.json'
 import ArteImg from './telas/ArteImg'
 
 export const RIVAIS_POR_MESA = {
-  treino: ['kim', 'jack', 'nina'],
-  rua: ['shuntaro', 'osvaldo', 'brock'],
-  clube: ['thunderbolt', 'lenna', 'helena'],
-  neon: ['nexus_phantasm', 'voidhunter', 'maquina'],
-  alta: ['kronos', 'yawanari', 'sarah_mikael'],
+  // Entradas com secundários; protagonistas da lore (Kim, Jack, Nina, Helena, Yawanari, Kronos) só no fim.
+  treino: ['osvaldo', 'brock', 'shuntaro'],
+  rua: ['thunderbolt', 'lenna', 'voidhunter'],
+  clube: ['nexus_phantasm', 'maquina', 'sarah_mikael'],
+  neon: ['helena', 'yawanari', 'nina'],
+  alta: ['kim', 'jack', 'kronos'],
 }
 
 const FIGURINHAS = {
@@ -18,6 +19,8 @@ const FIGURINHAS = {
 }
 
 const REACOES_JOGADOR = ['rindo', 'surpreso', 'serio', 'bravo']
+// O jogador é invisível (é a própria pessoa): reação sem rosto de personagem.
+const EMOJI_REACAO = { rindo: '😄', surpreso: '😮', serio: '😐', bravo: '😠' }
 
 export function ReacoesJogador({ onReagir, reacao, reduzirMovimento, tt }) {
   return (
@@ -25,13 +28,11 @@ export function ReacoesJogador({ onReagir, reacao, reduzirMovimento, tt }) {
       {reacao && (
         <aside key={reacao.id} role="status"
           className={`st-mesa-fala is-jogador${reduzirMovimento ? ' is-sem-movimento' : ''}`}>
-          <div className="st-mesa-balao">
-            <ArteImg nome="ui/balao_mesa" fallbackNome="ui/painel" className="st-historia-moldura" decorativa />
+          <div className="st-mesa-balao st-moldura-balao-mesa">
             <strong>{tt('cf.voce')}</strong>
             <p>{tt(`cf.reacao_jogador_${reacao.tipo}`)}</p>
             <span className="st-mesa-reacao" aria-hidden="true">
-              <ArteImg nome={`reacoes/kim_${reacao.tipo}`} fallbackNome="rivais/kim"
-                className="st-mesa-figurinha" decorativa />
+              <span className="st-mesa-figurinha st-reacao-emoji">{EMOJI_REACAO[reacao.tipo]}</span>
             </span>
           </div>
         </aside>
@@ -41,7 +42,7 @@ export function ReacoesJogador({ onReagir, reacao, reduzirMovimento, tt }) {
           <button key={tipo} type="button" className="st-reacao-btn"
             aria-label={tt(`cf.reacao_jogador_${tipo}`)}
             onClick={() => onReagir(tipo)}>
-            <ArteImg nome={`reacoes/kim_${tipo}`} fallbackNome="rivais/kim" decorativa />
+            <span className="st-reacao-emoji" aria-hidden="true">{EMOJI_REACAO[tipo]}</span>
           </button>
         ))}
       </div>
@@ -49,33 +50,42 @@ export function ReacoesJogador({ onReagir, reacao, reduzirMovimento, tt }) {
   )
 }
 
-export default function FalasMesa({ rival, evento, turno, pulso = 0, reduzirMovimento, tt }) {
+export default function FalasMesa({ rival, evento, textoInline = null, turno, pulso = 0, reduzirMovimento, tt }) {
   const { locale } = useLanguage()
   const [mensagem, setMensagem] = useState(null)
 
   useEffect(() => {
-    if (!evento) return
-    setMensagem({ rival, evento, turno, pulso, escolha: Math.random() })
-  }, [rival, evento, turno, pulso])
+    if (!evento && !textoInline) return
+    setMensagem({ rival, evento, textoInline, turno, pulso, escolha: Math.random() })
+  }, [rival, evento, textoInline, turno, pulso])
 
   useEffect(() => {
     if (!mensagem) return
-    const timer = setTimeout(() => setMensagem(null), 4200)
+    const timer = setTimeout(() => setMensagem(null), 4600)
     return () => clearTimeout(timer)
   }, [mensagem])
 
   if (!mensagem) return null
   const falante = mensagem.rival
-  const idioma = falas[falante][locale] ?? falas[falante].pt
-  const opcoes = idioma[mensagem.evento]
+  const textoResolvido = mensagem.textoInline
+    ? (typeof mensagem.textoInline === 'string'
+      ? mensagem.textoInline
+      : (mensagem.textoInline.textoChave
+        ? tt(mensagem.textoInline.textoChave)
+        : (mensagem.textoInline.texto ?? mensagem.textoInline)[locale]
+          ?? (mensagem.textoInline.texto ?? mensagem.textoInline).pt))
+    : null
+  const idioma = falas[falante]?.[locale] ?? falas[falante]?.pt
+  const opcoes = mensagem.evento ? idioma?.[mensagem.evento] : null
+  const textoFinal = textoResolvido || (opcoes?.length ? opcoes[Math.floor(mensagem.escolha * opcoes.length)] : null)
+  if (!textoFinal) return null
   const figurinha = FIGURINHAS[mensagem.evento]
   return (
-    <aside key={`${mensagem.turno}-${mensagem.evento}`} role="status"
+    <aside key={`${mensagem.turno}-${mensagem.evento || 'inline'}-${mensagem.pulso}`} role="status"
       className={`st-mesa-fala${reduzirMovimento ? ' is-sem-movimento' : ''}`}>
-      <div className="st-mesa-balao">
-        <ArteImg nome="ui/balao_mesa" fallbackNome="ui/painel" className="st-historia-moldura" decorativa />
+      <div className="st-mesa-balao st-moldura-balao-mesa">
         <strong>{tt(`cf.hist_rival_${falante}`)}</strong>
-        <p>{opcoes[Math.floor(mensagem.escolha * opcoes.length)]}</p>
+        <p>{textoFinal}</p>
         {figurinha && (
           <span className="st-mesa-reacao" aria-hidden="true">
             <ArteImg nome={`reacoes/${falante}_${figurinha}`}

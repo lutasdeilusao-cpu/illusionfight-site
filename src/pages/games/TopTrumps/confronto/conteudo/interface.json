@@ -98,5 +98,13 @@
   "reacao_jogador_rindo": {"pt": "Essa mesa é minha!", "en": "This table is mine!", "es": "¡Esta mesa es mía!"},
   "reacao_jogador_surpreso": {"pt": "Que virada!", "en": "What a twist!", "es": "¡Qué giro!"},
   "reacao_jogador_serio": {"pt": "Foco total.", "en": "Locked in.", "es": "Concentración total."},
-  "reacao_jogador_bravo": {"pt": "Agora vai!", "en": "Now it’s on!", "es": "¡Ahora sí!"}
+  "reacao_jogador_bravo": {"pt": "Agora vai!", "en": "Now it’s on!", "es": "¡Ahora sí!"},
+  "saguao_jogar_agora": {"pt": "Jogar agora", "en": "Play now", "es": "Jugar ahora"},
+  "op_trocar_slot": {"pt": "Trocar slot de save", "en": "Switch save slot", "es": "Cambiar espacio de guardado"},
+  "op_rever_historia": {"pt": "Rever história", "en": "Replay story", "es": "Volver a ver la historia"},
+  "dica_mao": {"pt": "Toque numa carta para ver detalhes e confirme embaixo para jogar.", "en": "Tap a card for details and confirm below to play it.", "es": "Toca una carta para ver detalles y confirma abajo para jugarla."},
+  "dica_atrib": {"pt": "Escolha o atributo que melhor vence o desafio no topo.", "en": "Choose the stat that best beats the challenge at the top.", "es": "Elige el atributo que mejor supere el desafío de arriba."},
+  "dica_aposta": {"pt": "Aposte ou blefe: quem ganhar 2 de 3 desafios leva o pote.", "en": "Bet or bluff: winning 2 of 3 challenges takes the pot.", "es": "Apuesta o haz farol: quien gane 2 de 3 desafíos se lleva el bote."},
+  "dica_fechar": {"pt": "Fechar dica", "en": "Dismiss tip", "es": "Cerrar consejo"},
+  "dica_aria": {"pt": "Dica rápida", "en": "Quick tip", "es": "Consejo rápido"}
 }

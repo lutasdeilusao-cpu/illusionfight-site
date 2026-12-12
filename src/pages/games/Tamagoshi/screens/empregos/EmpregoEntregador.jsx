@@ -313,7 +313,7 @@ export default function EmpregoEntregador({ api, pausado }) {
           <Peca key={e.id} emprego="entregador" nome={ARTE[e.tipo]} style={{ width: e.w, height: e.h, left: 0, top: 0, transform: `translate(${e.x - e.w / 2}px, ${e.yy - e.h / 2}px) ${e.assustado ? 'rotate(30deg)' : ''}`, opacity: e.assustado ? 0.8 : 1 }} />
         ))}
         {s.fase !== 'notificacao' && (
-          <Peca emprego="entregador" nome="entregador-moto" style={{ width: 104, height: 104, left: 0, top: 0, opacity: piscando ? 0.45 : 1, transform: `translate(${RIDER_X - 52}px, ${s.y - 92 + Math.sin(performance.now() / 36) * 1.6}px) rotate(${clamp((FAIXAS[s.faixa] - s.y) * 0.12, -12, 12)}deg)` }} />
+          <Peca emprego="entregador" nome={s.invuln > 0 ? 'entregador-hit' : s.turbo > 0 ? 'entregador-turbo' : 'entregador-moto'} style={{ width: 104, height: 104, left: 0, top: 0, opacity: piscando ? 0.65 : 1, transform: `translate(${RIDER_X - 52}px, ${s.y - 92 + Math.sin(performance.now() / 36) * 1.6}px) rotate(${clamp((FAIXAS[s.faixa] - s.y) * 0.12, -12, 12)}deg)` }} />
         )}
         {s.pacote && (
           <Peca emprego="entregador" nome="pacote" style={{ width: 44, height: 44, left: 0, top: 0, transform: `translate(${s.pacote.de[0] + (s.pacote.para[0] - s.pacote.de[0]) * s.pacote.t - 22}px, ${s.pacote.de[1] + (s.pacote.para[1] - s.pacote.de[1]) * s.pacote.t - Math.sin(s.pacote.t * Math.PI) * 70 - 22}px) rotate(${s.pacote.t * 360}deg)` }} />

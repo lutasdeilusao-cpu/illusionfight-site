@@ -4,11 +4,12 @@ import { cartasDaCopa, COPAS, PAGINAS_ALBUM, POOL_POR_TIER, RETRATOS_RIVAIS } fr
 import { CONFIG_TORRES, MODIFICADORES_KRONOS, MODIFICADORES_REPLAY, embaralhar, progressoConquista, resolverDesafio, vencedorDoTurno } from '../regras'
 import { nomeDesafio } from '../explicacao'
 import { saldoCofre } from '../carteira'
+import { isSwitch } from '../config'
 import conquistas from '../conteudo/conquistas.json'
 import { roteiroDe } from './CenaDialogo'
 import { ATRIBUTOS_ORDEM } from '../Carta'
 import ArteImg from './ArteImg'
-import { PainelCassino } from './TelasSecundarias'
+import TelaBase from './TelaBase'
 
 const TOTAL_CLASSICO = 5
 const valorClassico = ({ min, max }) => Math.round((min + max) / 2)
@@ -37,102 +38,144 @@ export function TelaClassico({ onFechar, tt }) {
   }
 
   return (
-    <PainelCassino titulo={tt('cf.hist_classico')} onVoltar={onFechar} tt={tt}
-      rotuloVoltar={tt('cf.pular')} className="st-classico">
-      <p>{tt('cf.hist_placar', { a: placar.filter(r => r === 1).length, b: placar.filter(r => r === -1).length })}</p>
+    <TelaBase
+      titulo={tt('cf.hist_classico')}
+      onVoltar={onFechar}
+      rotuloVoltar={tt('cf.pular')}
+      largo
+      tt={tt}
+      className="st-cassino st-classico"
+    >
+      <p className="st-classico-hud">
+        {tt('cf.hist_placar', { a: placar.filter(r => r === 1).length, b: placar.filter(r => r === -1).length })}
+        {!terminou && <> · {tt('cf.turno_hud', { atual: rodada + 1, total: TOTAL_CLASSICO })}</>}
+      </p>
       {terminou ? (
-        <>
+        <div className="st-moldura-painel">
           <p role="status">{vencedorDoTurno(placar) === 0 ? tt('cf.empate') : tt('cf.hist_resultado', { quem: vencedor(vencedorDoTurno(placar)) })}</p>
           <button type="button" className="cf-btn" onClick={onFechar}>{tt('cf.proximo')}</button>
-        </>
+        </div>
       ) : (
-        <>
-          <p>{tt('cf.turno_hud', { atual: rodada + 1, total: TOTAL_CLASSICO })}</p>
-          <div className="st-classico-duelo">
-            <div className="st-classico-cartas">
-              <ArteImg nome="cenas/cena_varanda" className="st-classico-fundo" decorativa />
-              <ArteImg nome="poses/paje_cartas" fallbackNome="retrato-20" className="st-classico-paje" decorativa />
-              <figure>
-                <ArteImg key={jogador.id} nome={`retrato-${String(jogador.id).padStart(2, '0')}`}
-                  fallbackNome="verso" className="st-classico-carta" decorativa />
-                <figcaption>{jogador.nome}</figcaption>
-              </figure>
-              <figure>
-                <ArteImg key={resultado ? paje.id : 'verso'} nome={resultado ? `retrato-${String(paje.id).padStart(2, '0')}` : 'verso'}
-                  fallbackNome="verso" className="st-classico-carta" decorativa />
-                <figcaption>{resultado ? paje.nome : tt('cf.hist_paje')}</figcaption>
-              </figure>
-            </div>
-            {resultado ? (
-              <div className="st-classico-resultado">
-                <p role="status">{tt(`cf.atrib_${resultado.atributo}`)} · {resultado.a} × {resultado.b} · {vencedor(resultado.r)}</p>
-                <button type="button" className="cf-btn" onClick={continuar}>{tt('cf.proximo')}</button>
-              </div>
-            ) : (
-              <div className="st-classico-atributos">
-                {ATRIBUTOS_ORDEM.map(atributo => (
-                  <button key={atributo} type="button" className="cf-btn cf-btn-sec" onClick={() => comparar(atributo)}>
-                    {tt(`cf.atrib_curto_${atributo}`)} <strong>{valorClassico(jogador.atributos[atributo])}</strong>
-                  </button>
-                ))}
-              </div>
-            )}
+        <div className="st-classico-duelo">
+          <div className="st-classico-cartas">
+            <ArteImg nome="cenas/cena_varanda" className="st-classico-fundo" decorativa />
+            <ArteImg nome="poses/paje_cartas" fallbackNome="retrato-20" className="st-classico-paje" decorativa />
+            <figure>
+              <ArteImg key={jogador.id} nome={`retrato-${String(jogador.id).padStart(2, '0')}`}
+                fallbackNome="verso" className="st-classico-carta" decorativa />
+              <figcaption>{jogador.nome}</figcaption>
+            </figure>
+            <figure>
+              <ArteImg key={resultado ? paje.id : 'verso'} nome={resultado ? `retrato-${String(paje.id).padStart(2, '0')}` : 'verso'}
+                fallbackNome="verso" className="st-classico-carta" decorativa />
+              <figcaption>{resultado ? paje.nome : tt('cf.hist_paje')}</figcaption>
+            </figure>
           </div>
-        </>
+          {resultado ? (
+            <div className="st-moldura-painel st-classico-resultado">
+              <p role="status">{tt(`cf.atrib_${resultado.atributo}`)} · {resultado.a} × {resultado.b} · {vencedor(resultado.r)}</p>
+              <button type="button" className="cf-btn" onClick={continuar}>{tt('cf.proximo')}</button>
+            </div>
+          ) : (
+            <div className="st-classico-atributos">
+              {ATRIBUTOS_ORDEM.map(atributo => (
+                <button key={atributo} type="button" className="cf-btn cf-btn-sec" onClick={() => comparar(atributo)}>
+                  <span>{tt(`cf.atrib_curto_${atributo}`)}</span>
+                  <strong>{valorClassico(jogador.atributos[atributo])}</strong>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
       )}
-    </PainelCassino>
+    </TelaBase>
   )
 }
 
-const SALOES = {
-  beco: 'beco_do_corre', anexo: 'anexo_abandonado', boate: 'boate_risca_a_faca',
-  equacoes: 'sala_equacoes', superconcerto: 'palco_superconcerto', azuma: 'pavilhao_azuma',
-  camarote: 'camarote_yohualticit', templo: 'templo_xakaxi', fenda: 'fenda_servidor',
-  obsidiana: 'cobertura_obsidiana',
-}
-const SAGUAO = [
-  ['mesas', 'cf.cass_mesa'], ['carteira', 'cf.cass_carteira'],
-  ['loja', 'cf.menu_loja'], ['colecao', 'cf.e4_colecao'],
-  ...['torres', 'copas', 'cofre', 'trofeus', 'conquistas'].map(id => [id, `cf.e4_${id}`]),
+const ATALHOS_PRINCIPAIS = [
+  ['mesas', 'cf.cass_mesa'],
+  ['torres', 'cf.e4_torres'],
+  ['copas', 'cf.e4_copas'],
+  ['loja', 'cf.menu_loja'],
+  ['colecao', 'cf.e4_colecao'],
+  ['opcoes', 'cf.menu_opcoes'],
 ]
 
-export function TelaMapa({ onDestino, onVoltar, tt, coleta, reduzir }) {
-  const [salao, setSalao] = useState(null)
-  const fundo = SALOES[salao] ?? 'saguao'
+const ATALHOS_SERVICOS = [
+  ['carteira', 'cf.cass_carteira'],
+  ['cofre', 'cf.e4_cofre'],
+  ['trofeus', 'cf.e4_trofeus'],
+  ['conquistas', 'cf.e4_conquistas'],
+]
+
+export function TelaMapa({ save, mesaRapida, onJogarAgora, onDestino, onVoltar, onSair, tt, coleta, reduzir }) {
   return (
-    <PainelCassino titulo={tt('cf.hist_mapa')} onVoltar={onVoltar} tt={tt} className="st-mapa">
-      <div className="st-mapa-vista" aria-live="polite">
-        <ArteImg nome={`salao_${fundo}_v`} fallbackNome="cenarios/bg_saguao_ilusoes_1080x1920"
-          className="st-mapa-fundo is-vertical" decorativa />
-        <ArteImg nome={`salao_${fundo}_h`} fallbackNome="cenarios/bg_saguao_ilusoes_1920x1080"
-          className="st-mapa-fundo is-horizontal" decorativa />
-        <strong className="st-mapa-legenda">{tt(salao ? `cf.hist_sala_${salao}` : 'cf.hist_saguao')}</strong>
-      </div>
-      <div className="st-mapa-destinos">
-        {Boolean(coleta) && (
-          <p className={`st-e4-coleta${reduzir ? ' is-sem-movimento' : ''}`} role="status">
-            <ArteImg nome="ui/ficha_25_caveira" decorativa />{tt('cf.e4_coletou', { n: coleta })}
-          </p>
-        )}
-        <div className="st-mapa-grade">
-          {SAGUAO.map(([id, rotulo]) => (
-            <button key={id} type="button" className="cf-btn" onClick={() => onDestino(id)}>{tt(rotulo)}</button>
-          ))}
+    <TelaBase
+      titulo={tt('cf.hist_saguao')}
+      onVoltar={onVoltar}
+      lista
+      largo
+      tt={tt}
+      className="st-cassino st-mapa"
+      topoDireita={save && (
+        <button type="button" className="cf-btn cf-btn-sec st-saguao-saldo" onClick={() => onDestino('carteira')}>
+          {tt('cf.slot_fichas', { n: save.fichas })}
+        </button>
+      )}
+      rodape={(
+        <>
+          <button type="button" className="cf-btn cf-btn-sec st-shell-voltar" onClick={onVoltar}>
+            {tt('cf.voltar')}
+          </button>
+          {!isSwitch() && onSair && (
+            <button type="button" className="cf-btn cf-btn-sec st-shell-voltar" onClick={onSair}>
+              {tt('cf.menu_sair')}
+            </button>
+          )}
+        </>
+      )}
+    >
+      <div className="st-mapa-layout">
+        <div className="st-mapa-vista" aria-live="polite">
+          <ArteImg nome="salao_saguao_v" fallbackNome="cenarios/bg_saguao_ilusoes_1080x1920"
+            className="st-mapa-fundo is-vertical" decorativa />
+          <ArteImg nome="salao_saguao_h" fallbackNome="cenarios/bg_saguao_ilusoes_1920x1080"
+            className="st-mapa-fundo is-horizontal" decorativa />
+          <strong className="st-mapa-legenda">{tt('cf.hist_saguao')}</strong>
         </div>
-        <h3>{tt('cf.hist_saloes')}</h3>
-        <ul className="st-mapa-grade st-mapa-saloes">
-          {Object.keys(SALOES).map(id => (
-            <li key={id}>
-              <button type="button" className="cf-btn cf-btn-sec" aria-pressed={salao === id}
-                onClick={() => setSalao(salao === id ? null : id)}>
-                <ArteImg nome={`salao_${SALOES[id]}_h`} className="st-mapa-miniatura" decorativa />
-                <span>{tt(`cf.hist_sala_${id}`)}</span>
+
+        <div className="st-mapa-destinos">
+          {Boolean(coleta) && (
+            <p className={`st-e4-coleta${reduzir ? ' is-sem-movimento' : ''}`} role="status">
+              <ArteImg nome="ui/ficha_25_caveira" decorativa />{tt('cf.e4_coletou', { n: coleta })}
+            </p>
+          )}
+
+          {onJogarAgora && (
+            <button type="button" className="cf-btn st-saguao-jogar" onClick={onJogarAgora}>
+              <span>{tt('cf.saguao_jogar_agora')}</span>
+              {mesaRapida && <small>{tt(`cf.cass_mesa_${mesaRapida.id}`)}</small>}
+            </button>
+          )}
+
+          <div className="st-mapa-grade">
+            {ATALHOS_PRINCIPAIS.map(([id, rotulo]) => (
+              <button key={id} type="button" className="cf-btn cf-btn-sec" onClick={() => onDestino(id)}>
+                {tt(rotulo)}
               </button>
-            </li>
-          ))}
-        </ul>
+            ))}
+          </div>
+
+          <div className="st-mapa-extras">
+            {ATALHOS_SERVICOS.map(([id, rotulo]) => (
+              <button key={id} type="button" className="cf-btn cf-btn-sec st-mapa-extra-btn" onClick={() => onDestino(id)}>
+                {tt(rotulo)}
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
-    </PainelCassino>
+    </TelaBase>
   )
 }
 
@@ -180,11 +223,16 @@ export function TelaCampanhas({ tela, torres, save, idioma, selecionada, element
     .flatMap(([copa, r]) => (r.historico ?? []).map(partida => ({ ...partida, copa })))
     .filter(r => ranking === 'geral' || ranking === r.copa)
     .sort((a, b) => b.pontos - a.pontos || a.data.localeCompare(b.data))
+
   return (
-    <PainelCassino titulo={tt(`cf.e4_${tela}`)} onVoltar={onVoltar} tt={tt} className="st-e4">
+    <TelaBase titulo={tt(`cf.e4_${tela}`)} onVoltar={onVoltar} lista largo tt={tt} className="st-cassino st-e4">
       <nav className="st-e4-seletor" aria-label={tt(`cf.e4_${tela}`)}>
-        {Object.keys(itens).map(chave => <button key={chave} type="button" className="cf-btn cf-btn-sec"
-          aria-pressed={chave === id} onClick={() => { setId(chave); setRanking(null); setDif(false); setModReplay('padrao') }}>{nome(chave)}</button>)}
+        {Object.keys(itens).map(chave => (
+          <button key={chave} type="button" className="cf-btn cf-btn-sec"
+            aria-pressed={chave === id} onClick={() => { setId(chave); setRanking(null); setDif(false); setModReplay('padrao') }}>
+            {nome(chave)}
+          </button>
+        ))}
       </nav>
       <div className="st-e4-layout">
         <section className="st-e4-palco" aria-label={nome(id)}>
@@ -230,38 +278,53 @@ export function TelaCampanhas({ tela, torres, save, idioma, selecionada, element
           {totalDeck < 3 && <p>{tt('cf.e4_sem_cartas')}</p>}
           {save.fichas < entrada && <p>{tt('cf.cass_sem_saldo')}</p>}
           {rival && <p><NomeRival id={rival} tt={tt} /></p>}
-          {(platina || (!torre && (save.progresso.contadores.copa_primeira || 0) > 0)) && !registro?.ativa && (!torre || completo || !fase && registro?.dificil === undefined) && <button className="cf-btn cf-btn-sec" aria-pressed={dif} onClick={() => setDif(!dif)}>
-            {tt('cf.e4_dificil')}
-          </button>}
-          {!completo ? <button type="button" className="cf-btn" disabled={!podeJogar}
-            onClick={() => onJogar(tela, id, registro?.dificil ?? dif, false, modReplay)}>{tt(entrada ? 'cf.e4_inscrever' : 'cf.continuar')}</button> :
-            <button type="button" className="cf-btn" disabled={!podeJogar} onClick={() => onJogar(tela, id, dif, true, modReplay)}>{tt('cf.e4_rejogar')}</button>}
-          {!torre && <div className="st-e4-seletor">
-            <button type="button" className="cf-btn cf-btn-sec" aria-pressed={ranking === id} onClick={() => setRanking(id)}>
-              {tt('cf.e4_ranking_copa')}
+          {(platina || (!torre && (save.progresso.contadores.copa_primeira || 0) > 0)) && !registro?.ativa && (!torre || completo || !fase && registro?.dificil === undefined) && (
+            <button type="button" className="cf-btn cf-btn-sec" aria-pressed={dif} onClick={() => setDif(!dif)}>
+              {tt('cf.e4_dificil')}
             </button>
-            <button type="button" className="cf-btn cf-btn-sec" aria-pressed={ranking === 'geral'} onClick={() => setRanking('geral')}>
-              {tt('cf.e4_ranking_geral')}
+          )}
+          {!completo ? (
+            <button type="button" className="cf-btn" disabled={!podeJogar}
+              onClick={() => onJogar(tela, id, registro?.dificil ?? dif, false, modReplay)}>
+              {tt(entrada ? 'cf.e4_inscrever' : 'cf.continuar')}
             </button>
-          </div>}
-          {ranking && (historico.length ? <>
-            <p>{tt('cf.e4_ranking_pontos', { n: historico.reduce((soma, item) => soma + item.pontos, 0) })}</p>
-            <ol className="st-e4-ranking">{historico.map((r, i) => <li key={i}>
-              {tt('cf.e4_ranking_linha', { copa: nome(r.copa), lugar: r.lugar, pontos: r.pontos })} · {new Date(r.data).toLocaleDateString(idioma)}
-            </li>)}</ol>
-          </> : <p>{tt('cf.e4_ranking_vazio')}</p>)}
+          ) : (
+            <button type="button" className="cf-btn" disabled={!podeJogar} onClick={() => onJogar(tela, id, dif, true, modReplay)}>
+              {tt('cf.e4_rejogar')}
+            </button>
+          )}
+          {!torre && (
+            <div className="st-e4-seletor">
+              <button type="button" className="cf-btn cf-btn-sec" aria-pressed={ranking === id} onClick={() => setRanking(id)}>
+                {tt('cf.e4_ranking_copa')}
+              </button>
+              <button type="button" className="cf-btn cf-btn-sec" aria-pressed={ranking === 'geral'} onClick={() => setRanking('geral')}>
+                {tt('cf.e4_ranking_geral')}
+              </button>
+            </div>
+          )}
+          {ranking && (historico.length ? (
+            <>
+              <p>{tt('cf.e4_ranking_pontos', { n: historico.reduce((soma, item) => soma + item.pontos, 0) })}</p>
+              <ol className="st-e4-ranking">{historico.map((r, i) => <li key={i}>
+                {tt('cf.e4_ranking_linha', { copa: nome(r.copa), lugar: r.lugar, pontos: r.pontos })} · {new Date(r.data).toLocaleDateString(idioma)}
+              </li>)}</ol>
+            </>
+          ) : <p>{tt('cf.e4_ranking_vazio')}</p>)}
         </section>
       </div>
-    </PainelCassino>
+    </TelaBase>
   )
 }
 
 function MoedasCofre({ coleta, reduzir, tt }) {
   if (!coleta) return null
-  return <div className="st-cofre-coleta" role="status">
-    <PilhaFichas valor={coleta} reduzida={reduzir} />
-    <strong>{tt('cf.e4_coletou', { n: coleta })}</strong>
-  </div>
+  return (
+    <div className="st-cofre-coleta" role="status">
+      <PilhaFichas valor={coleta} reduzida={reduzir} />
+      <strong>{tt('cf.e4_coletou', { n: coleta })}</strong>
+    </div>
+  )
 }
 
 export function TelaCofre({ save, coleta, onColetar, onVoltar, tt }) {
@@ -272,20 +335,22 @@ export function TelaCofre({ save, coleta, onColetar, onVoltar, tt }) {
   }, [])
   const info = saldoCofre(save, agora)
   return (
-    <PainelCassino titulo={tt('cf.e4_cofre')} onVoltar={onVoltar} tt={tt} className="st-e4 st-cofre">
+    <TelaBase titulo={tt('cf.e4_cofre')} onVoltar={onVoltar} largo tt={tt} className="st-cassino st-e4 st-cofre">
       <div className="st-e4-layout">
         <div className="st-cofre-palco">
           <ArteImg nome="cofre" className="st-cofre-arte" decorativa />
           <MoedasCofre key={save.progresso.cofreDesde} coleta={coleta} reduzir={save.opcoes.reduzirMovimento} tt={tt} />
         </div>
-        <section className="st-e4-info">
+        <section className="st-moldura-painel st-e4-info">
           <p>{tt('cf.e4_cofre_taxa', { taxa: info.taxa, teto: info.teto, nivel: info.nivel })}</p>
           <p>{tt('cf.e4_cofre_pronto', { n: info.valor })}</p>
           <p>{tt('cf.slot_fichas', { n: save.fichas })}</p>
-          <button type="button" className="cf-btn" disabled={!info.valor} onClick={() => { onColetar(); setAgora(Date.now()) }}>{tt('cf.e4_coletar')}</button>
+          <button type="button" className="cf-btn" disabled={!info.valor} onClick={() => { onColetar(); setAgora(Date.now()) }}>
+            {tt('cf.e4_coletar')}
+          </button>
         </section>
       </div>
-    </PainelCassino>
+    </TelaBase>
   )
 }
 
@@ -302,68 +367,94 @@ export function TelaAcervo({ tela, save, idioma, onVoltar, onReplay, tt }) {
   const nomeTrofeu = id => CONFIG_TORRES[id] ? traduza(roteiroDe('torres').torres[id].nome, idioma)
     : tt(id === 'platina' ? 'cf.e4_platina' : `cf.e4_copa_${id}`)
   return (
-    <PainelCassino titulo={tt(`cf.e4_${tela}`)} onVoltar={onVoltar} tt={tt}
-      className={`st-e4 st-e4-acervo${platina ? ' is-platina' : ''}`}>
-      {tela === 'colecao' && <>
-        <nav className="st-e4-seletor" aria-label={tt('cf.e4_colecao')}>
-          {Object.keys(PAGINAS_ALBUM).map(id => <button key={id} type="button" className="cf-btn cf-btn-sec"
-            aria-pressed={pagina === id} onClick={() => setPagina(id)}>{tt(`cf.e4_album_${id}`)}</button>)}
-        </nav>
-        <section key={pagina} className={`st-e4-palco st-e4-album${p.album[pagina] ? ' is-completo' : ''}${save.opcoes.reduzirMovimento ? ' is-sem-movimento' : ''}`}>
-          <ArteImg nome="album" className="st-e4-fundo" decorativa />
-          <p>{tt('cf.colecao_resumo', { obtidas, total: base.length })}</p>
-          {p.album[pagina] && <p className="st-e4-premio">{tt('cf.e4_album_premio', { n: 250 })}</p>}
-          <ul className="st-e4-cartas">
-            {base.map(c => {
-              const tem = save.cartasIds.includes(c.id)
-              return <li key={c.id} className={tem ? '' : 'is-faltante'}>
-                <ArteImg nome={`retrato-${String(c.id).padStart(2, '0')}`} fallbackNome="verso" decorativa />
-                <span>{tem ? c.nome : tt('cf.e4_carta_faltante', { n: c.id })}</span>
+    <TelaBase
+      titulo={tt(`cf.e4_${tela}`)}
+      onVoltar={onVoltar}
+      lista
+      largo
+      tt={tt}
+      className={`st-cassino st-e4 st-e4-acervo${platina ? ' is-platina' : ''}`}
+    >
+      {tela === 'colecao' && (
+        <>
+          <nav className="st-e4-seletor" aria-label={tt('cf.e4_colecao')}>
+            {Object.keys(PAGINAS_ALBUM).map(id => (
+              <button key={id} type="button" className="cf-btn cf-btn-sec"
+                aria-pressed={pagina === id} onClick={() => setPagina(id)}>
+                {tt(`cf.e4_album_${id}`)}
+              </button>
+            ))}
+          </nav>
+          <section key={pagina} className={`st-e4-palco st-e4-album${p.album[pagina] ? ' is-completo' : ''}${save.opcoes.reduzirMovimento ? ' is-sem-movimento' : ''}`}>
+            <ArteImg nome="album" className="st-e4-fundo" decorativa />
+            <p>{tt('cf.colecao_resumo', { obtidas, total: base.length })}</p>
+            {p.album[pagina] && <p className="st-e4-premio">{tt('cf.e4_album_premio', { n: 250 })}</p>}
+            <ul className="st-e4-cartas">
+              {base.map(c => {
+                const tem = save.cartasIds.includes(c.id)
+                return (
+                  <li key={c.id} className={tem ? '' : 'is-faltante'}>
+                    <ArteImg nome={`retrato-${String(c.id).padStart(2, '0')}`} fallbackNome="verso" decorativa />
+                    <span>{tem ? c.nome : tt('cf.e4_carta_faltante', { n: c.id })}</span>
+                  </li>
+                )
+              })}
+            </ul>
+          </section>
+        </>
+      )}
+      {tela === 'trofeus' && (
+        <section className="st-e4-palco st-e4-estante">
+          <ArteImg nome="sala_trofeus" className="st-e4-fundo" decorativa />
+          <ul>{[...Object.keys(CONFIG_TORRES), ...Object.keys(COPAS), 'platina'].map(id => {
+            const data = p.trofeus[id]
+            return (
+              <li key={id} className={data ? '' : 'is-faltante'}>
+                <div className="st-trofeu-pedestal"><ArteImg nome={`trofeu_${id}`} decorativa /></div>
+                <strong>{nomeTrofeu(id)}</strong>
+                {data && <time dateTime={data}>{new Date(data).toLocaleDateString(idioma)}</time>}
               </li>
+            )
+          })}</ul>
+        </section>
+      )}
+      {tela === 'conquistas' && (
+        <>
+          <p>{tt('cf.e4_progresso', { n: total, total: conquistas.length, pct: Math.floor(total * 100 / conquistas.length) })}</p>
+          <div className="st-e4-seletor">
+            {['todas', 'liberadas', 'faltando'].map(id => (
+              <button key={id} type="button" className="cf-btn cf-btn-sec"
+                aria-pressed={filtro === id} onClick={() => setFiltro(id)}>
+                {tt(`cf.e4_${id}`)}
+              </button>
+            ))}
+          </div>
+          {platina && (
+            <div className="st-e4-seletor">
+              <button type="button" className="cf-btn" onClick={() => onReplay('torres')}>{tt('cf.e4_replay_torres')}</button>
+              <button type="button" className="cf-btn" onClick={() => onReplay('copas')}>{tt('cf.e4_replay_copas')}</button>
+            </div>
+          )}
+          <ul className="st-e4-conquistas">
+            {conquistas.filter(c => filtro === 'todas' || !!p.conquistas[c.id] === (filtro === 'liberadas')).map(c => {
+              const ganhou = !!p.conquistas[c.id]
+              const progresso = ganhou ? c.meta : Math.min(c.meta, progressoConquista(save, c.id, total))
+              const oculta = c.oculta && !ganhou
+              return (
+                <li key={c.id}>
+                  <strong className="st-conquista-titulo">
+                    <ArteImg nome={`ui/conquista_${oculta ? 'oculta' : c.id}`} fallbackNome="trofeu_platina" decorativa />
+                    {oculta ? tt('cf.e4_oculta') : traduza(c.nome, idioma)}
+                  </strong>
+                  <p>{traduza((oculta ? c.dica : null) ?? c.descricao, idioma)}</p>
+                  <progress value={progresso} max={c.meta} aria-label={tt('cf.e4_meta', { n: progresso, total: c.meta })} />
+                  <span>{tt('cf.e4_meta', { n: progresso, total: c.meta })} · {tt('cf.slot_fichas', { n: c.fichas })}</span>
+                </li>
+              )
             })}
           </ul>
-        </section>
-      </>}
-      {tela === 'trofeus' && <section className="st-e4-palco st-e4-estante">
-        <ArteImg nome="sala_trofeus" className="st-e4-fundo" decorativa />
-        <ul>{[...Object.keys(CONFIG_TORRES), ...Object.keys(COPAS), 'platina'].map(id => {
-          const data = p.trofeus[id]
-          return (
-            <li key={id} className={data ? '' : 'is-faltante'}>
-              <div className="st-trofeu-pedestal"><ArteImg nome={`trofeu_${id}`} decorativa /></div>
-              <strong>{nomeTrofeu(id)}</strong>
-              {data && <time dateTime={data}>{new Date(data).toLocaleDateString(idioma)}</time>}
-            </li>
-          )
-        })}</ul>
-      </section>}
-      {tela === 'conquistas' && <>
-        <p>{tt('cf.e4_progresso', { n: total, total: conquistas.length, pct: Math.floor(total * 100 / conquistas.length) })}</p>
-        <div className="st-e4-seletor">
-          {['todas', 'liberadas', 'faltando'].map(id => <button key={id} type="button" className="cf-btn cf-btn-sec"
-            aria-pressed={filtro === id} onClick={() => setFiltro(id)}>{tt(`cf.e4_${id}`)}</button>)}
-        </div>
-        {platina && <div className="st-e4-seletor">
-          <button type="button" className="cf-btn" onClick={() => onReplay('torres')}>{tt('cf.e4_replay_torres')}</button>
-          <button type="button" className="cf-btn" onClick={() => onReplay('copas')}>{tt('cf.e4_replay_copas')}</button>
-        </div>}
-        <ul className="st-e4-conquistas">
-          {conquistas.filter(c => filtro === 'todas' || !!p.conquistas[c.id] === (filtro === 'liberadas')).map(c => {
-            const ganhou = !!p.conquistas[c.id]
-            const progresso = ganhou ? c.meta : Math.min(c.meta, progressoConquista(save, c.id, total))
-            const oculta = c.oculta && !ganhou
-            return <li key={c.id}>
-              <strong className="st-conquista-titulo">
-                <ArteImg nome={`ui/conquista_${oculta ? 'oculta' : c.id}`} fallbackNome="trofeu_platina" decorativa />
-                {oculta ? tt('cf.e4_oculta') : traduza(c.nome, idioma)}
-              </strong>
-              <p>{traduza((oculta ? c.dica : null) ?? c.descricao, idioma)}</p>
-              <progress value={progresso} max={c.meta} aria-label={tt('cf.e4_meta', { n: progresso, total: c.meta })} />
-              <span>{tt('cf.e4_meta', { n: progresso, total: c.meta })} · {tt('cf.slot_fichas', { n: c.fichas })}</span>
-            </li>
-          })}
-        </ul>
-      </>}
-    </PainelCassino>
+        </>
+      )}
+    </TelaBase>
   )
 }

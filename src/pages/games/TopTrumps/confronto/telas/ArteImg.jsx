@@ -18,7 +18,7 @@ export default function ArteImg({ nome, fallbackNome = null, alt = '', className
   const ehPlaceholder = !srcPrimario && !srcFallback
 
   return (
-    <img
+    <img decoding="async"
       src={src}
       alt={decorativa ? '' : alt}
       aria-hidden={decorativa ? 'true' : undefined}

@@ -9,14 +9,14 @@ import { cartasDaCopa, COPAS, ELEMENTOS_COPA, obterCartasPorIds, PAGINAS_ALBUM, 
 import conquistas from './conteudo/conquistas.json'
 import { AberturaPack } from './Carta'
 import { CONFIG_TORRES, MODIFICADORES_KRONOS, chaveCopa, classificacaoCopa, deckTematico, progressoConquista } from './regras'
-import { abrirPackPremio, coletarCofre, comprarPack, contarEvento, depositarDiario, movimentarFichas, resgatarCasa } from './carteira'
-import { carregarSlot, criarSaveVazio, criarTutoriaisVazios, ETAPAS_ABERTURA, marcarTutorialVisto, salvarSlot } from './save'
+import { abrirPackPremio, calcularLimitesAposta, coletarCofre, comprarPack, contarEvento, depositarDiario, movimentarFichas, resgatarCasa } from './carteira'
+import { MESAS_CASSINO, mesaDesbloqueada } from './nivel'
+import { carregarSlot, criarSaveVazio, criarTutoriaisVazios, ETAPAS_ABERTURA, obterUltimoSlot, salvarSlot, salvarUltimoSlot } from './save'
 import MesaPartida from './MesaPartida'
-import CenaDialogo, { falasDaGuia, falasDoRival, roteiroDe } from './telas/CenaDialogo'
+import CenaDialogo, { roteiroDe } from './telas/CenaDialogo'
 import { TelaClassico, TelaMapa, TelaCampanhas, TelaCofre, TelaAcervo } from './telas/TelasHistoria'
 import ArteImg from './telas/ArteImg'
 import TelaTitulo from './telas/TelaTitulo'
-import TelaMenu from './telas/TelaMenu'
 import TelaSlots from './telas/TelaSlots'
 import {
   TelaCarteira, TelaCreditos, TelaDeck, TelaLoja, TelaMesas,
@@ -27,7 +27,6 @@ import './telas/Telas.css'
 import './telas/CassinoArte.css'
 
 const TORRES = roteiroDe('torres').torres
-const GUIAS = { mapa: 'mapa', torres: 'torres', copas: 'copas', colecao: 'album', trofeus: 'trofeus', conquistas: 'conquistas' }
 const ELEMENTO_SEMANA = () => ELEMENTOS_COPA[Math.floor(Date.now() / 604800000) % ELEMENTOS_COPA.length]
 
 function verificarAcervo(save, avisos = null) {
@@ -57,6 +56,15 @@ function falasCopa(id, fase) {
   return id === 'nivel50' ? [...falas, ...roteiro.copa_rua[fase]] : falas
 }
 
+function resolverMesaRapida(save) {
+  const treino = MESAS_CASSINO[0]
+  if (!save) return treino
+  const candidata = MESAS_CASSINO.find(m => m.id === save.ultimaMesa) || treino
+  const liberada = mesaDesbloqueada(candidata, save)
+  const { livre, podeApostar } = calcularLimitesAposta(save.fichas, candidata)
+  return liberada && (livre || podeApostar) ? candidata : treino
+}
+
 export default function Confronto() {
   const navegar = useNavigate()
   const { t, tt, locale } = useLanguage()
@@ -64,19 +72,18 @@ export default function Confronto() {
   const [tela, setTela] = useState('titulo')
   const [slot, setSlot] = useState(null)
   const [save, setSave] = useState(null)
-  const [destinoSlot, setDestinoSlot] = useState('mapa')
-  const [voltarCarteira, setVoltarCarteira] = useState('menu')
+  const [voltarCarteira, setVoltarCarteira] = useState('mapa')
+  const [voltarDeck, setVoltarDeck] = useState('mapa')
   const [mesa, setMesa] = useState(null)
   const [deck, setDeck] = useState([])
   const [opcoes, setOpcoes] = useState(() => criarSaveVazio().opcoes)
   const [replay, setReplay] = useState(false)
-  const [voltarServico, setVoltarServico] = useState('menu')
   const [campanha, setCampanha] = useState(null)
   const [apresentacao, setApresentacao] = useState(null)
   const [premio, setPremio] = useState(null)
   const [coleta, setColeta] = useState(0)
   const [avisoAcervo, setAvisoAcervo] = useState(null)
-  const menu = () => setTela('menu')
+  const saguao = () => setTela('mapa')
 
   useEffect(() => {
     setReaderMode(true)
@@ -111,6 +118,32 @@ export default function Confronto() {
     return resultado.save
   }
 
+  function onEntrarSlot(numero, dados, destino = 'mapa') {
+    const inicial = dados || criarSaveVazio()
+    const atualizado = gravar(abrirCofre(numero, depositarDiario(numero, inicial).save), numero)
+    salvarUltimoSlot(numero)
+    setSlot(numero)
+    setOpcoes(atualizado.opcoes)
+    setReplay(false)
+    setVoltarCarteira('mapa')
+    setTela(destino)
+  }
+
+  function entrarDoTitulo() {
+    if (slot != null && save) {
+      const atual = carregarSlot(slot)
+      if (atual) {
+        setSave(depositarDiario(slot, atual).save)
+        setTela('mapa')
+        return
+      }
+    }
+    const numero = obterUltimoSlot() ?? 1
+    const existente = carregarSlot(numero)
+    const inicial = existente || salvarSlot(numero, criarSaveVazio())
+    onEntrarSlot(numero, inicial, 'mapa')
+  }
+
   function escolherCampanha(tipo, id, dificil = false, reiniciar = false, modEscolha = null) {
     const atual = carregarSlot(slot) ?? save
     const torre = tipo === 'torres'
@@ -133,6 +166,7 @@ export default function Confronto() {
         modificador: modAtivo,
         deckRival: deckTematico(TODAS_CARTAS, config.tamanho, RETRATOS_RIVAIS[andar.desafiante], dificil),
       })
+      setVoltarDeck(tipo)
       setTela('deck')
       return
     }
@@ -155,6 +189,7 @@ export default function Confronto() {
       deckRival: deckTematico(pool, tamanho, RETRATOS_RIVAIS[rival], registro.dificil),
       modificador: registro.dificil ? MODIFICADORES_KRONOS[fase] : null,
     })
+    setVoltarDeck(tipo)
     setTela('deck')
   }
 
@@ -189,7 +224,12 @@ export default function Confronto() {
           ...(fase === registro.chave.length - 1 ? falasCopa(id, 'final') : [])]
         mostrar('copa', falas, () => setTela('partida'))
       } else setTela('partida')
-    } else setTela('partida')
+    } else {
+      if (mesa?.id && save?.ultimaMesa !== mesa.id) {
+        gravar({ ...save, ultimaMesa: mesa.id })
+      }
+      setTela('partida')
+    }
     setDeck(selecionadas)
   }
 
@@ -244,48 +284,13 @@ export default function Confronto() {
   }
 
   function sairPartida() {
-    const destino = campanha?.tipo ?? 'mesas'
+    const destino = campanha?.tipo ?? voltarDeck ?? 'mesas'
     setTela(destino)
     if (premio?.copa) {
       mostrar('premiacao', falasCopa(premio.copa, 'premiacao'), () => {
         if (!premio.pack) setPremio(null)
       })
-    } else if (campanha && !premio) {
-      const { tipo, id, fase } = campanha
-      const registro = carregarSlot(slot)?.progresso[tipo][id]
-      if (registro?.fase === fase + 1 && (tipo === 'torres' || registro.ativa)) {
-        mostrar('proximo-desafio', [{
-          quem: 'neoguide', pose: 'neoguide_comemorando',
-          fundo: 'cenas/cassino_entrada', textoChave: 'cf.proximo_desafio_campanha',
-        }], () => {})
-      }
     }
-  }
-
-  function onSelecionarMenu(id) {
-    if (id === 'sair') { navegar('/games'); return }
-    if (id === 'slots' || (!save && ['carteira', 'loja', 'colecao'].includes(id))) {
-      setDestinoSlot(id === 'slots' ? 'mapa' : id)
-      setTela('slots')
-      return
-    }
-    setVoltarServico('menu')
-    if (id === 'carteira') setVoltarCarteira('menu')
-    if (save && ['carteira', 'loja', 'colecao'].includes(id)) {
-      setSave(depositarDiario(slot, save).save)
-    }
-    setTela(id)
-  }
-
-  function onEntrarSlot(numero, dados) {
-    const inicial = dados || criarSaveVazio()
-    const atualizado = gravar(abrirCofre(numero, depositarDiario(numero, inicial).save), numero)
-    setSlot(numero)
-    setOpcoes(atualizado.opcoes)
-    setReplay(false)
-    setVoltarServico('menu')
-    setVoltarCarteira('menu')
-    setTela(atualizado.etapaAbertura === 'concluida' ? destinoSlot : atualizado.etapaAbertura)
   }
 
   function onAlterarOpcoes(novas) {
@@ -295,7 +300,7 @@ export default function Confronto() {
 
   function avancarAbertura() {
     const proxima = ETAPAS_ABERTURA[ETAPAS_ABERTURA.indexOf(tela) + 1]
-    if (!replay) {
+    if (!replay && slot != null && save) {
       const atual = carregarSlot(slot) ?? save
       const etapaSalva = ETAPAS_ABERTURA.indexOf(atual.etapaAbertura)
       if (etapaSalva < ETAPAS_ABERTURA.indexOf(proxima)) {
@@ -313,10 +318,21 @@ export default function Confronto() {
   }
 
   function irPeloMapa(id) {
-    setVoltarServico('mapa')
     setVoltarCarteira('mapa')
-    if (id === 'cofre') gravar(abrirCofre(slot, depositarDiario(slot, save).save, true))
+    if (id === 'cofre' && slot != null && save) {
+      gravar(abrirCofre(slot, depositarDiario(slot, save).save, true))
+    } else if (['carteira', 'loja', 'colecao'].includes(id) && slot != null && save) {
+      setSave(depositarDiario(slot, save).save)
+    }
     setTela(id)
+  }
+
+  function jogarAgora() {
+    const escolhida = resolverMesaRapida(save)
+    setCampanha(null)
+    setMesa(escolhida)
+    setVoltarDeck('mapa')
+    setTela('deck')
   }
 
   function resetarSlot(alvo) {
@@ -363,82 +379,211 @@ export default function Confronto() {
   )
 
   const renderizarTela = () => {
-    if (apresentacao) return <CenaDialogo key={apresentacao.cena} cena={apresentacao.cena} falas={apresentacao.falas}
-      tt={tt} reduzirMovimento={opcoes.reduzirMovimento} onFechar={() => {
-        setApresentacao(null)
-        apresentacao.proxima()
-      }} />
+    if (apresentacao) {
+      return (
+        <CenaDialogo
+          key={apresentacao.cena}
+          cena={apresentacao.cena}
+          falas={apresentacao.falas}
+          tt={tt}
+          reduzirMovimento={opcoes.reduzirMovimento}
+          onFechar={() => {
+            setApresentacao(null)
+            apresentacao.proxima()
+          }}
+        />
+      )
+    }
     if (premio?.pack && tela !== 'partida') return <AberturaPack compra={premio.pack} tt={tt} onFechar={() => setPremio(null)} />
 
     if (tela === 'classico') return <TelaClassico onFechar={avancarAbertura} tt={tt} />
     if (ETAPAS_ABERTURA.includes(tela)) {
-      return <CenaDialogo key={tela} cena={tela} tt={tt} onFechar={avancarAbertura}
-        reduzirMovimento={opcoes.reduzirMovimento} />
+      return (
+        <CenaDialogo
+          key={tela}
+          cena={tela}
+          tt={tt}
+          onFechar={avancarAbertura}
+          reduzirMovimento={opcoes.reduzirMovimento}
+        />
+      )
     }
 
-    if (tela === 'titulo') return <TelaTitulo onAvancar={menu} tt={tt} />
-    if (tela === 'menu') return <TelaMenu onSelecionar={onSelecionarMenu} onVoltarTitulo={() => setTela('titulo')} tt={tt} />
-    if (tela === 'slots') return <TelaSlots onEntrarSlot={onEntrarSlot} onVoltar={() => {
-      if (slot != null && !carregarSlot(slot)) {
-        setSlot(null)
-        setSave(null)
-      }
-      menu()
-    }} tt={tt} />
-    if (tela === 'tutorial') return <TelaTutorial onFechar={menu} tt={tt} />
-    if (tela === 'opcoes') return <TelaOpcoes opcoes={opcoes} onAlterar={onAlterarOpcoes} onVoltar={menu}
-      onRever={() => { setReplay(true); setTela('abertura') }}
-      temSlot={slot != null && Boolean(save)} onResetarSlot={resetarSlot} tt={tt} />
-    if (tela === 'creditos') return <TelaCreditos onVoltar={menu} tt={tt} />
+    if (tela === 'titulo') return <TelaTitulo onAvancar={entrarDoTitulo} tt={tt} />
+    if (tela === 'slots') {
+      return (
+        <TelaSlots
+          slotAtual={slot}
+          onEntrarSlot={(n, d) => onEntrarSlot(n, d, 'mapa')}
+          onVoltar={() => {
+            if (slot != null && !carregarSlot(slot)) {
+              setSlot(null)
+              setSave(null)
+              setTela('titulo')
+              return
+            }
+            setTela(save ? 'opcoes' : 'titulo')
+          }}
+          tt={tt}
+        />
+      )
+    }
+    if (tela === 'tutorial') return <TelaTutorial onFechar={() => setTela('opcoes')} tt={tt} />
+    if (tela === 'opcoes') {
+      return (
+        <TelaOpcoes
+          opcoes={opcoes}
+          onAlterar={onAlterarOpcoes}
+          onVoltar={saguao}
+          onTrocarSlot={() => setTela('slots')}
+          onRever={() => { setReplay(true); setTela('abertura') }}
+          onTutorial={() => setTela('tutorial')}
+          onCreditos={() => setTela('creditos')}
+          temSlot={slot != null && Boolean(save)}
+          onResetarSlot={resetarSlot}
+          tt={tt}
+        />
+      )
+    }
+    if (tela === 'creditos') return <TelaCreditos onVoltar={() => setTela('opcoes')} tt={tt} />
 
-    const guia = GUIAS[tela]
-    if (guia && !save.tutoriaisVistos[guia]) return <CenaDialogo key={guia} cena={guia} tt={tt}
-      falas={falasDaGuia(guia)}
-      reduzirMovimento={opcoes.reduzirMovimento} onFechar={() => setSave(marcarTutorialVisto(slot, save, guia))} />
+    if (!save) return <TelaTitulo onAvancar={entrarDoTitulo} tt={tt} />
 
-    if (tela === 'mapa') return <>{toastAcervo}<TelaMapa onDestino={irPeloMapa} onVoltar={menu} tt={tt} coleta={coleta} reduzir={opcoes.reduzirMovimento} /></>
-
-    const tutorial = { mesas: 'mesa', carteira: 'carteira', loja: 'loja', deck: 'deck' }[tela]
-    if (tutorial && !save.tutoriaisVistos[tutorial]) {
-      return <CenaDialogo key={tutorial} cena={tutorial} tt={tt} reduzirMovimento={opcoes.reduzirMovimento}
-        onFechar={() => setSave(marcarTutorialVisto(slot, save, tutorial))} />
+    if (tela === 'mapa') {
+      return (
+        <>
+          {toastAcervo}
+          <TelaMapa
+            save={save}
+            mesaRapida={resolverMesaRapida(save)}
+            onJogarAgora={jogarAgora}
+            onDestino={irPeloMapa}
+            onVoltar={() => setTela('titulo')}
+            onSair={() => navegar('/games')}
+            tt={tt}
+            coleta={coleta}
+            reduzir={opcoes.reduzirMovimento}
+          />
+        </>
+      )
     }
 
     const cartas = obterCartasPorIds(save.cartasIds)
-    const sairServico = () => setTela(voltarServico)
-    if (['colecao', 'conquistas', 'trofeus'].includes(tela)) return <>{toastAcervo}<TelaAcervo key={tela} tela={tela} save={save}
-      idioma={locale} onVoltar={sairServico} onReplay={setTela} tt={tt} /></>
-    if (tela === 'cofre') return <>{toastAcervo}<TelaCofre save={save} coleta={coleta} onColetar={() => gravar(abrirCofre(slot, save))}
-      onVoltar={sairServico} tt={tt} /></>
-    if (['torres', 'copas'].includes(tela)) return <>{toastAcervo}<TelaCampanhas key={tela} tela={tela} torres={TORRES} save={save}
-      idioma={locale} selecionada={campanha?.tipo === tela ? campanha.id : undefined} elemento={ELEMENTO_SEMANA()} onVoltar={sairServico} onJogar={escolherCampanha} tt={tt} /></>
-    if (tela === 'carteira') return <>{toastAcervo}<TelaCarteira save={save} onResgate={() => setSave(resgatarCasa(slot, save).save)} onVoltar={() => setTela(voltarCarteira)} tt={tt} /></>
-    if (tela === 'loja') return <>{toastAcervo}<TelaLoja save={save} onComprar={id => {
-      const resultado = comprarPack(slot, save, id)
-      resultado.save = gravar(resultado.save)
-      return resultado
-    }} onVoltar={sairServico} tt={tt} /></>
-    if (tela === 'mesas') return <TelaMesas save={save} onMesa={escolhida => {
-      setCampanha(null)
-      setMesa(escolhida)
-      setTela('deck')
-    }} onCarteira={() => {
-      setVoltarCarteira('mesas')
-      setSave(depositarDiario(slot, save).save)
-      setTela('carteira')
-    }} onVoltar={() => setTela('mapa')} tt={tt} />
+    if (['colecao', 'conquistas', 'trofeus'].includes(tela)) {
+      return (
+        <>
+          {toastAcervo}
+          <TelaAcervo key={tela} tela={tela} save={save} idioma={locale} onVoltar={saguao} onReplay={setTela} tt={tt} />
+        </>
+      )
+    }
+    if (tela === 'cofre') {
+      return (
+        <>
+          {toastAcervo}
+          <TelaCofre save={save} coleta={coleta} onColetar={() => gravar(abrirCofre(slot, save))} onVoltar={saguao} tt={tt} />
+        </>
+      )
+    }
+    if (['torres', 'copas'].includes(tela)) {
+      return (
+        <>
+          {toastAcervo}
+          <TelaCampanhas
+            key={tela}
+            tela={tela}
+            torres={TORRES}
+            save={save}
+            idioma={locale}
+            selecionada={campanha?.tipo === tela ? campanha.id : undefined}
+            elemento={ELEMENTO_SEMANA()}
+            onVoltar={saguao}
+            onJogar={escolherCampanha}
+            tt={tt}
+          />
+        </>
+      )
+    }
+    if (tela === 'carteira') {
+      return (
+        <>
+          {toastAcervo}
+          <TelaCarteira save={save} onResgate={() => setSave(resgatarCasa(slot, save).save)} onVoltar={() => setTela(voltarCarteira)} tt={tt} />
+        </>
+      )
+    }
+    if (tela === 'loja') {
+      return (
+        <>
+          {toastAcervo}
+          <TelaLoja
+            save={save}
+            onComprar={id => {
+              const resultado = comprarPack(slot, save, id)
+              resultado.save = gravar(resultado.save)
+              return resultado
+            }}
+            onVoltar={saguao}
+            tt={tt}
+          />
+        </>
+      )
+    }
+    if (tela === 'mesas') {
+      return (
+        <TelaMesas
+          save={save}
+          onMesa={escolhida => {
+            setCampanha(null)
+            setMesa(escolhida)
+            setVoltarDeck('mesas')
+            setTela('deck')
+          }}
+          onCarteira={() => {
+            setVoltarCarteira('mesas')
+            setSave(depositarDiario(slot, save).save)
+            setTela('carteira')
+          }}
+          onVoltar={saguao}
+          tt={tt}
+        />
+      )
+    }
     if (tela === 'deck') {
       const pool = campanha?.tipo === 'copas'
         ? cartasDaCopa(campanha.id, campanha.registro.elemento).filter(c => save.cartasIds.includes(c.id))
         : cartas
-      return <TelaDeck cartas={pool} mesa={mesa} onJogar={iniciarPartida}
-        onVoltar={() => setTela(campanha?.tipo ?? 'mesas')} tt={tt} />
+      return (
+        <TelaDeck
+          cartas={pool}
+          mesa={mesa}
+          onJogar={iniciarPartida}
+          onVoltar={() => setTela(campanha?.tipo ?? voltarDeck)}
+          tt={tt}
+        />
+      )
     }
 
-    return <>{toastAcervo}<MesaPartida key={mesa.revancheId || 0} mesa={mesa} deck={deck} slot={slot} save={save} onSave={setSave} onResultado={resultadoCampanha}
-      trofeu={premio?.trofeu} onSairMesa={sairPartida} onRevanche={campanha ? null : rival => {
-        setMesa({ ...mesa, rival, revanche: true, revancheId: (mesa.revancheId || 0) + 1 })
-      }} tt={tt} /></>
+    return (
+      <>
+        {toastAcervo}
+        <MesaPartida
+          key={mesa.revancheId || 0}
+          mesa={mesa}
+          deck={deck}
+          slot={slot}
+          save={save}
+          onSave={setSave}
+          onResultado={resultadoCampanha}
+          trofeu={premio?.trofeu}
+          onSairMesa={sairPartida}
+          onRevanche={campanha ? null : rival => {
+            setMesa({ ...mesa, rival, revanche: true, revancheId: (mesa.revancheId || 0) + 1 })
+          }}
+          tt={tt}
+        />
+      </>
+    )
   }
 
   return <>{helmet}{renderizarTela()}</>

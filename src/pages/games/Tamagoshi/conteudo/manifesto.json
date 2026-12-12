@@ -1,5 +1,5 @@
 {
- "versao": "9378ddd1fc9f",
+ "versao": "07cf9324b2f2",
  "prefixoR2": "site/tama/art/",
  "arquivos": {
   "Album/Adesivos/base-0.webp": {
@@ -597,10 +597,24 @@
    "alpha": false,
    "subido": true
   },
+  "Empregos/entregador/entregador-hit.webp": {
+   "md5": "fe4b8c9d44ac952913fd5b0c2b06e13b",
+   "bytes": 1084930,
+   "origem": "b8e1896be016ec2b07fc56216a79d4fb",
+   "alpha": true,
+   "subido": true
+  },
   "Empregos/entregador/entregador-moto.webp": {
    "md5": "b89a79405d35da8a4d95e3bd544b8a08",
    "bytes": 240026,
    "origem": "a5a8ffbf618266a641d20d2b83ab9b25",
+   "alpha": true,
+   "subido": true
+  },
+  "Empregos/entregador/entregador-turbo.webp": {
+   "md5": "4b783631a6db4790f16c23c568df53f1",
+   "bytes": 1036610,
+   "origem": "8a63661b6d2c1471f8a7c2891e49543d",
    "alpha": true,
    "subido": true
   },

@@ -62,21 +62,20 @@ export default function CenaDialogo({ cena, falas, onFechar, tt, reduzirMoviment
   })
 
   return (
-    <div className={`cf st-historia${reduzirMovimento ? ' is-sem-movimento' : ''}`} data-cena={cena}>
+    <div className={`cf st-shell st-historia${reduzirMovimento ? ' is-sem-movimento' : ''}`} data-cena={cena}>
       <div className="st-historia-cena">
         <div className="st-historia-palco" onClick={avancar}>
           {fala.ambiente ? ['v', 'h'].map(orientacao => (
             <ArteImg key={`${fala.ambiente}_${orientacao}`} nome={`conversa_${fala.ambiente}_${orientacao}`}
               fallbackNome={`salao_saguao_${orientacao}`} className={`st-historia-fundo is-conversa-${orientacao}`} decorativa />
           )) : <ArteImg key={fundo} nome={fundo} className="st-historia-fundo" decorativa />}
-          {fala.pose && (
+          {fala.pose && pessoa !== 'jogador' && (
             <ArteImg key={fala.pose} nome={`poses/${fala.pose}`} fallbackNome={reserva}
               className={`st-historia-retrato${RETRATOS[pessoa] ? '' : ' is-reserva-rival'}`} decorativa />
           )}
         </div>
         <section className="st-historia-painel">
-          <button type="button" className="st-historia-balao" onClick={avancar}>
-            <ArteImg nome="ui/balao_dialogo" fallbackNome="ui/painel" className="st-historia-moldura" decorativa />
+          <button type="button" className="st-historia-balao st-moldura-balao" onClick={avancar}>
             <span aria-live="polite">
               {personagem && <strong>{personagem}</strong>}
               {texto}
