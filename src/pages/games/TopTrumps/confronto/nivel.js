@@ -263,3 +263,68 @@ export function prepararDeckParaMesa(cartas, mesa) {
   }
   return preparadas
 }
+
+/**
+ * Seleciona automaticamente o melhor deck válido de `tamanho` cartas para a mesa,
+ * priorizando o maior nível efetivo dentro do teto individual e da soma máxima.
+ */
+export function selecionarMelhorDeck(cartas, mesa) {
+  if (!Array.isArray(cartas) || !cartas.length) return []
+  const tamanho = Math.min(mesa?.tamDeck || 5, cartas.length >= 5 ? 5 : Math.min(3, cartas.length))
+  if (tamanho <= 0) return []
+
+  const teto = mesa?.tetoNivel || null
+  const medidas = cartas.map(carta => {
+    const nv = calcularNivel(carta)
+    const efetivo = teto ? Math.min(nv, teto) : nv
+    return { carta, nv, efetivo, excesso: Math.max(0, nv - efetivo) }
+  })
+
+  const ordenadas = [...medidas].sort((a, b) =>
+    b.efetivo - a.efetivo || a.excesso - b.excesso || b.nv - a.nv
+  )
+
+  const somaMax = mesa?.somaMax || null
+  if (!somaMax) return ordenadas.slice(0, tamanho).map(item => item.carta)
+
+  const top = ordenadas.slice(0, tamanho)
+  if (top.reduce((acc, it) => acc + it.efetivo, 0) <= somaMax) {
+    return top.map(it => it.carta)
+  }
+
+  // Ordena por nível efetivo crescente para calcular piso das cartas restantes
+  const escolhidas = []
+  let soma = 0
+  for (let i = 0; i < ordenadas.length && escolhidas.length < tamanho; i++) {
+    const cand = ordenadas[i]
+    const faltam = tamanho - escolhidas.length - 1
+    if (faltam === 0) {
+      if (soma + cand.efetivo <= somaMax) {
+        escolhidas.push(cand)
+        soma += cand.efetivo
+      }
+      continue
+    }
+    const menoresRestantes = ordenadas
+      .slice(i + 1)
+      .sort((a, b) => a.efetivo - b.efetivo)
+      .slice(0, faltam)
+    if (menoresRestantes.length < faltam) continue
+    const piso = menoresRestantes.reduce((acc, it) => acc + it.efetivo, 0)
+    if (soma + cand.efetivo + piso <= somaMax) {
+      escolhidas.push(cand)
+      soma += cand.efetivo
+    }
+  }
+
+  if (escolhidas.length < tamanho) {
+    const usados = new Set(escolhidas.map(it => it.carta))
+    const sobrando = [...ordenadas].reverse().filter(it => !usados.has(it.carta))
+    for (const it of sobrando) {
+      if (escolhidas.length >= tamanho) break
+      escolhidas.push(it)
+    }
+  }
+
+  return escolhidas.slice(0, tamanho).map(it => it.carta)
+}

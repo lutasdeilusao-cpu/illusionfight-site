@@ -1,66 +1,12 @@
-import { useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ATALHOS_APOSTA, PACKS_LOJA, REPETIDA_FICHAS, calcularLimitesAposta, infoResgate, obterExtrato, proximoDepositoInfo } from '../carteira'
-import { MESAS_CASSINO, mesaDesbloqueada, prepararDeckParaMesa } from '../nivel'
-// Telas secundárias do Super Trunfo LDI:
-// Coleção, Loja de packs, Como jogar (tutorial curto com Pular), Opções e Créditos.
+import { MESAS_CASSINO, mesaDesbloqueada, prepararDeckParaMesa, selecionarMelhorDeck } from '../nivel'
 import { isSwitch } from '../config'
 import useControle from '../useControle'
-import { AberturaPack } from '../Carta'
+import Carta, { AberturaPack } from '../Carta'
 import { PilhaFichas, RetratoComFala } from '../MesaCartas'
 import ArteImg from './ArteImg'
-import BarraDicas from './BarraDicas'
-
-function SubtelaBase({ titulo, onVoltar, children, tt, extraAcoes = null, focoVoltar = true, onFocoVoltar, modo, focoAtivo }) {
-  return (
-    <div className="cf st-tela st-subtela">
-      <div className="st-subtela-miolo">
-        <header className="st-subtela-topo">
-          <ArteImg nome="placa" className="st-topo-placa" decorativa />
-          <h2 className="st-subtela-titulo">{titulo}</h2>
-        </header>
-
-        <div className="st-painel-arte">
-          <ArteImg nome="painel" fallbackNome="placa" className="st-painel-fundo" decorativa />
-          <div className="st-painel-conteudo">{children}</div>
-        </div>
-
-        <div className="st-subtela-rodape">
-          {extraAcoes}
-          <button
-            type="button"
-            className={`cf-btn cf-btn-sec st-btn-voltar${focoVoltar && focoAtivo ? ' is-foco' : ''}`}
-            onFocus={onFocoVoltar}
-            onMouseEnter={modo === 'mouse' ? (onFocoVoltar) : undefined}
-            onClick={onVoltar}
-          >
-            {tt('cf.voltar')}
-          </button>
-        </div>
-      </div>
-      <BarraDicas modo={modo} mostrarVoltar tt={tt} />
-    </div>
-  )
-}
-
-export function TelaColecao({ totalCatalogo, cartasSave, onVoltar, tt }) {
-  const [pagina, setPagina] = useState(0)
-  return (
-    <PainelCassino titulo={tt('cf.menu_colecao')} onVoltar={onVoltar} tt={tt}>
-      <p>{tt('cf.colecao_resumo', { obtidas: cartasSave.length, total: totalCatalogo })}</p>
-      <ul className="st-cassino-lista">
-        {cartasSave.slice(pagina * 5, pagina * 5 + 5).map(c => (
-          <li key={c.id}>{c.nome} · {tt(`cf.cass_tier_${c.tier}`)} · {tt('cf.cass_nivel', { n: c.nivel })}</li>
-        ))}
-      </ul>
-      <div className="cf-acoes">
-        <button type="button" className="cf-btn cf-btn-sec" disabled={pagina === 0}
-          onClick={() => setPagina(pagina - 1)}>{tt('cf.anterior')}</button>
-        <button type="button" className="cf-btn cf-btn-sec" disabled={(pagina + 1) * 5 >= cartasSave.length}
-          onClick={() => setPagina(pagina + 1)}>{tt('cf.proximo')}</button>
-      </div>
-    </PainelCassino>
-  )
-}
+import TelaBase from './TelaBase'
 
 export function TelaTutorial({ onFechar, tt }) {
   const passos = [
@@ -100,24 +46,15 @@ export function TelaTutorial({ onFechar, tt }) {
   })
 
   return (
-    <div className="cf st-tela st-subtela">
-      <div className="st-subtela-miolo">
-        <header className="st-subtela-topo">
-          <ArteImg nome="placa" className="st-topo-placa" decorativa />
-          <h2 className="st-subtela-titulo">
-            {tt('cf.menu_como_jogar')} ({passo + 1}/{passos.length})
-          </h2>
-        </header>
-
-        <div className="st-painel-arte">
-          <ArteImg nome="painel" fallbackNome="placa" className="st-painel-fundo" decorativa />
-          <div className="st-painel-conteudo">
-            <h3 className="st-tut-titulo">{passos[passo].titulo}</h3>
-            <p className="cf-texto">{passos[passo].texto}</p>
-          </div>
-        </div>
-
-        <div className="st-subtela-rodape">
+    <TelaBase
+      titulo={`${tt('cf.menu_como_jogar')} (${passo + 1}/${passos.length})`}
+      controleExterno
+      modo={modo}
+      mostrarVoltar
+      onVoltar={onFechar}
+      tt={tt}
+      rodape={(
+        <>
           <button
             type="button"
             className={`cf-btn cf-btn-sec${foco === 0 && focoAtivo ? ' is-foco' : ''}`}
@@ -144,25 +81,45 @@ export function TelaTutorial({ onFechar, tt }) {
           >
             {ultimo ? tt('cf.entendi') : tt('cf.proximo')}
           </button>
-        </div>
+        </>
+      )}
+    >
+      <div className="st-moldura-painel">
+        <h3 className="st-tut-titulo">{passos[passo].titulo}</h3>
+        <p className="cf-texto">{passos[passo].texto}</p>
       </div>
-      <BarraDicas modo={modo} mostrarVoltar tt={tt} />
-    </div>
+    </TelaBase>
   )
 }
 
-export function TelaOpcoes({ opcoes, onAlterar, onVoltar, onRever, temSlot = false, onResetarSlot, tt }) {
-  const itens = [
+export function TelaOpcoes({
+  opcoes,
+  onAlterar,
+  onVoltar,
+  onRever,
+  onTrocarSlot,
+  onTutorial,
+  onCreditos,
+  temSlot = false,
+  onResetarSlot,
+  tt,
+}) {
+  const toggles = [
     { chave: 'sfx', label: tt('cf.op_sfx') },
     { chave: 'musica', label: tt('cf.op_musica') },
     { chave: 'reduzirMovimento', label: tt('cf.op_reduzir_mov') },
+  ]
+  const atalhos = [
+    ...(onTrocarSlot ? [{ id: 'slots', label: tt('cf.op_trocar_slot'), acao: onTrocarSlot }] : []),
+    ...(onRever ? [{ id: 'rever', label: tt('cf.op_rever_historia'), acao: onRever }] : []),
+    ...(onTutorial ? [{ id: 'tutorial', label: tt('cf.menu_como_jogar'), acao: onTutorial }] : []),
+    ...(onCreditos ? [{ id: 'creditos', label: tt('cf.menu_creditos'), acao: onCreditos }] : []),
   ]
   const acoesSlot = temSlot ? ['tutoriais', 'campanhas', 'conquistas'] : []
   const [foco, setFoco] = useState(0)
   const [confirmar, setConfirmar] = useState(null)
   const [aviso, setAviso] = useState(null)
-  const totalAntesVoltar = itens.length + 1 + acoesSlot.length
-  const idxVoltar = totalAntesVoltar
+  const idxVoltar = toggles.length + atalhos.length + acoesSlot.length
 
   function alternar(chave) {
     onAlterar({ ...opcoes, [chave]: !opcoes[chave] })
@@ -197,29 +154,40 @@ export function TelaOpcoes({ opcoes, onAlterar, onVoltar, onRever, temSlot = fal
       else if (acao === 'confirmar' || acao === 'esquerda' || acao === 'direita') {
         if (foco === idxVoltar) {
           if (acao === 'confirmar') onVoltar()
-        } else if (foco === itens.length) {
-          if (acao === 'confirmar') onRever()
-        } else if (foco > itens.length) {
-          if (acao === 'confirmar') acionarReset(acoesSlot[foco - itens.length - 1])
-        } else {
-          alternar(itens[foco].chave)
+        } else if (foco < toggles.length) {
+          alternar(toggles[foco].chave)
+        } else if (foco < toggles.length + atalhos.length) {
+          if (acao === 'confirmar') atalhos[foco - toggles.length].acao()
+        } else if (acao === 'confirmar') {
+          acionarReset(acoesSlot[foco - toggles.length - atalhos.length])
         }
       }
     },
   })
 
   return (
-    <SubtelaBase
+    <TelaBase
       titulo={tt('cf.menu_opcoes')}
+      lista
+      controleExterno
+      modo={modo}
+      mostrarVoltar
       onVoltar={onVoltar}
       tt={tt}
-      modo={modo}
-      focoAtivo={focoAtivo}
-      focoVoltar={foco === idxVoltar}
-      onFocoVoltar={() => setFoco(idxVoltar)}
+      rodape={(
+        <button
+          type="button"
+          className={`cf-btn cf-btn-sec st-shell-voltar${foco === idxVoltar && focoAtivo ? ' is-foco' : ''}`}
+          onFocus={() => setFoco(idxVoltar)}
+          onMouseEnter={modo === 'mouse' ? (() => setFoco(idxVoltar)) : undefined}
+          onClick={onVoltar}
+        >
+          {tt('cf.voltar')}
+        </button>
+      )}
     >
-      <div className="st-opcoes-lista">
-        {itens.map((item, idx) => (
+      <div className="st-moldura-painel st-opcoes-lista">
+        {toggles.map((item, idx) => (
           <button
             key={item.chave}
             type="button"
@@ -232,25 +200,44 @@ export function TelaOpcoes({ opcoes, onAlterar, onVoltar, onRever, temSlot = fal
             <b>{opcoes[item.chave] ? tt('cf.ligado') : tt('cf.desligado')}</b>
           </button>
         ))}
-        <button type="button" className={`cf-btn cf-btn-sec${foco === itens.length && focoAtivo ? ' is-foco' : ''}`}
-          onMouseEnter={modo === 'mouse' ? (() => setFoco(itens.length)) : undefined}
-          onFocus={() => setFoco(itens.length)} onClick={onRever}>{tt('cf.hist_rever')}</button>
+
+        {atalhos.map((item, i) => {
+          const idx = toggles.length + i
+          return (
+            <button
+              key={item.id}
+              type="button"
+              className={`cf-btn cf-btn-sec${foco === idx && focoAtivo ? ' is-foco' : ''}`}
+              onMouseEnter={modo === 'mouse' ? (() => setFoco(idx)) : undefined}
+              onFocus={() => setFoco(idx)}
+              onClick={item.acao}
+            >
+              {item.label}
+            </button>
+          )
+        })}
+
         {acoesSlot.map((alvo, i) => {
-          const idx = itens.length + 1 + i
+          const idx = toggles.length + atalhos.length + i
           const pend = confirmar === alvo
           return (
-            <button key={alvo} type="button"
+            <button
+              key={alvo}
+              type="button"
               className={`cf-btn cf-btn-sec${pend ? ' is-confirmar' : ''}${foco === idx && focoAtivo ? ' is-foco' : ''}`}
               onMouseEnter={modo === 'mouse' ? (() => setFoco(idx)) : undefined}
-              onFocus={() => setFoco(idx)} onClick={() => acionarReset(alvo)}>
+              onFocus={() => setFoco(idx)}
+              onClick={() => acionarReset(alvo)}
+            >
               {pend ? tt('cf.op_reset_confirmar') : tt(`cf.op_reset_${alvo}`)}
             </button>
           )
         })}
+
         {aviso && <p role="status" className="st-nota-rodape">{aviso}</p>}
+        {isSwitch() && <p className="st-nota-rodape">{tt('cf.op_switch_nota')}</p>}
       </div>
-      {isSwitch() && <p className="st-nota-rodape">{tt('cf.op_switch_nota')}</p>}
-    </SubtelaBase>
+    </TelaBase>
   )
 }
 
@@ -262,41 +249,29 @@ export function TelaCreditos({ onVoltar, tt }) {
   })
 
   return (
-    <SubtelaBase titulo={tt('cf.menu_creditos')} onVoltar={onVoltar} tt={tt} modo={modo} focoAtivo={focoAtivo}>
-      <p className="st-destaque">{tt('cf.titulo')}</p>
-      <p className="cf-texto">{tt('cf.creditos_criacao')}</p>
-      <p className="cf-texto">{tt('cf.creditos_universo')}</p>
-    </SubtelaBase>
-  )
-}
-
-export function PainelCassino({ titulo, children, onVoltar, tt, rotuloVoltar, fundo, className = '' }) {
-  const painel = useRef(null)
-  const { modo } = useControle({
-    onAcao: acao => {
-      if (acao === 'voltar') { onVoltar(); return }
-      const botoes = [...(painel.current?.querySelectorAll('button:not(:disabled)') || [])]
-      if (!botoes.length) return
-      const atual = botoes.indexOf(document.activeElement)
-      if (acao === 'confirmar') { botoes[Math.max(0, atual)].click(); return }
-      if (acao === 'inspecionar') return
-      const delta = ['cima', 'esquerda', 'anterior'].includes(acao) ? -1 : 1
-      botoes[atual < 0 ? 0 : (atual + delta + botoes.length) % botoes.length].focus()
-    },
-  })
-  return (
-    <div className={`cf st-tela st-cassino ${className}`} data-modo={modo}>
-      {fundo && <ArteImg nome={fundo} fallbackNome="mesa_rua" className="st-partida-fundo" decorativa />}
-      <section ref={painel} className="st-cassino-miolo">
-        <header className="st-subtela-topo">
-          <ArteImg nome="placa" className="st-topo-placa" decorativa />
-          <h2 className="st-subtela-titulo">{titulo}</h2>
-        </header>
-        <div className="st-cassino-conteudo">{children}</div>
-        <button type="button" className="cf-btn cf-btn-sec" onClick={onVoltar}>{rotuloVoltar || tt('cf.voltar')}</button>
-      </section>
-      <BarraDicas modo={modo} mostrarVoltar tt={tt} />
-    </div>
+    <TelaBase
+      titulo={tt('cf.menu_creditos')}
+      controleExterno
+      modo={modo}
+      mostrarVoltar
+      onVoltar={onVoltar}
+      tt={tt}
+      rodape={(
+        <button
+          type="button"
+          className={`cf-btn cf-btn-sec st-shell-voltar${focoAtivo ? ' is-foco' : ''}`}
+          onClick={onVoltar}
+        >
+          {tt('cf.voltar')}
+        </button>
+      )}
+    >
+      <div className="st-moldura-painel">
+        <p className="st-destaque">{tt('cf.titulo')}</p>
+        <p className="cf-texto">{tt('cf.creditos_criacao')}</p>
+        <p className="cf-texto">{tt('cf.creditos_universo')}</p>
+      </div>
+    </TelaBase>
   )
 }
 
@@ -304,19 +279,23 @@ export function TelaCarteira({ save, onResgate, onVoltar, tt }) {
   const diario = proximoDepositoInfo(save)
   const resgate = infoResgate(save)
   return (
-    <PainelCassino titulo={tt('cf.cass_carteira')} onVoltar={onVoltar} tt={tt}>
-      <strong>{tt('cf.slot_fichas', { n: save.fichas })}</strong>
-      <p>{tt('cf.cass_diario', { dia: diario.sequenciaAtual })}</p>
-      <button type="button" className="cf-btn" disabled={!resgate.disponivel} onClick={onResgate}>
-        {tt('cf.cass_resgate', { n: resgate.restantesHoje })}
-      </button>
-      <h3>{tt('cf.cass_extrato')}</h3>
-      <ul className="st-cassino-lista">
-        {obterExtrato(save).map(item => (
-          <li key={item.id}>{tt(`cf.cass_mov_${item.tipo}`)} {item.valor > 0 ? '+' : ''}{item.valor}</li>
-        ))}
-      </ul>
-    </PainelCassino>
+    <TelaBase titulo={tt('cf.cass_carteira')} onVoltar={onVoltar} lista tt={tt} className="st-cassino">
+      <div className="st-moldura-painel st-carteira-resumo">
+        <strong className="st-destaque">{tt('cf.slot_fichas', { n: save.fichas })}</strong>
+        <p>{tt('cf.cass_diario', { dia: diario.sequenciaAtual })}</p>
+        <button type="button" className="cf-btn" disabled={!resgate.disponivel} onClick={onResgate}>
+          {tt('cf.cass_resgate', { n: resgate.restantesHoje })}
+        </button>
+      </div>
+      <div className="st-moldura-painel">
+        <h3 className="st-tut-titulo">{tt('cf.cass_extrato')}</h3>
+        <ul className="st-cassino-lista">
+          {obterExtrato(save).map(item => (
+            <li key={item.id}>{tt(`cf.cass_mov_${item.tipo}`)} {item.valor > 0 ? '+' : ''}{item.valor}</li>
+          ))}
+        </ul>
+      </div>
+    </TelaBase>
   )
 }
 
@@ -327,14 +306,16 @@ export function TelaLoja({ save, onComprar, onVoltar, tt }) {
     `${tt(`cf.cass_tier_${tier}`)} ${pct}%`
   )).join(' · ')
   return (
-    <PainelCassino titulo={tt('cf.menu_loja')} onVoltar={onVoltar} tt={tt} className="st-loja">
-      <strong>{tt('cf.slot_fichas', { n: save.fichas })}</strong>
-      <p>{tt('cf.cass_garantia', { n: save.carteira.packsSemEvento })}</p>
-      {save.carteira.packsSemEvento >= 9 && <p>{tt('cf.cass_garantia_proxima')}</p>}
-      <p>{tt('cf.cass_repetidas', REPETIDA_FICHAS)}</p>
+    <TelaBase titulo={tt('cf.menu_loja')} onVoltar={onVoltar} lista largo tt={tt} className="st-cassino st-loja">
+      <div className="st-cassino-resumo">
+        <strong>{tt('cf.slot_fichas', { n: save.fichas })}</strong>
+        <p>{tt('cf.cass_garantia', { n: save.carteira.packsSemEvento })}</p>
+        {save.carteira.packsSemEvento >= 9 && <p>{tt('cf.cass_garantia_proxima')}</p>}
+        <p>{tt('cf.cass_repetidas', REPETIDA_FICHAS)}</p>
+      </div>
       <div className="st-cassino-grade">
         {Object.values(PACKS_LOJA).map(pack => (
-          <section key={pack.id}>
+          <section key={pack.id} className="st-moldura-painel st-loja-card">
             <ArteImg nome={`ui/pack_${pack.id}_fechado`} className="st-loja-pack-arte" decorativa />
             <button type="button" className="cf-btn st-cassino-pack" disabled={save.fichas < pack.preco}
               onClick={() => {
@@ -349,21 +330,38 @@ export function TelaLoja({ save, onComprar, onVoltar, tt }) {
           </section>
         ))}
       </div>
-    </PainelCassino>
+    </TelaBase>
   )
 }
 
 export function TelaMesas({ save, onMesa, onCarteira, onVoltar, tt }) {
   return (
-    <PainelCassino titulo={tt('cf.cass_mesa')} onVoltar={onVoltar} tt={tt} className="st-mesas">
-      <strong>{tt('cf.slot_fichas', { n: save.fichas })}</strong>
+    <TelaBase
+      titulo={tt('cf.cass_mesa')}
+      onVoltar={onVoltar}
+      lista
+      largo
+      tt={tt}
+      className="st-cassino st-mesas"
+      rodape={(
+        <>
+          {save.fichas < 50 && (
+            <button type="button" className="cf-btn" onClick={onCarteira}>{tt('cf.cass_carteira')}</button>
+          )}
+          <button type="button" className="cf-btn cf-btn-sec st-shell-voltar" onClick={onVoltar}>
+            {tt('cf.voltar')}
+          </button>
+        </>
+      )}
+    >
+      <strong className="st-destaque">{tt('cf.slot_fichas', { n: save.fichas })}</strong>
       <div className="st-cassino-grade">
         {MESAS_CASSINO.map(mesa => {
           const { min, livre, podeApostar } = calcularLimitesAposta(save.fichas, mesa)
           const liberada = mesaDesbloqueada(mesa, save)
           const disponivel = liberada && (livre || podeApostar)
           return (
-            <section key={mesa.id}>
+            <section key={mesa.id} className="st-mesa-card">
               <ArteImg nome={`mesa_${mesa.id}`} fallbackNome="cenas/cena_varanda" className="st-mesa-previa" decorativa />
               <button type="button" className="cf-btn st-cassino-mesa" disabled={!disponivel} onClick={() => onMesa(mesa)}>
                 {tt(`cf.cass_mesa_${mesa.id}`)}
@@ -383,92 +381,160 @@ export function TelaMesas({ save, onMesa, onCarteira, onVoltar, tt }) {
           )
         })}
       </div>
-      {save.fichas < 50 && (
-        <button type="button" className="cf-btn cf-btn-sec" onClick={onCarteira}>{tt('cf.cass_carteira')}</button>
-      )}
-    </PainelCassino>
+    </TelaBase>
   )
 }
 
 export function TelaDeck({ cartas, mesa, onJogar, onVoltar, tt }) {
-  const [selecionadas, setSelecionadas] = useState([])
-  const [pagina, setPagina] = useState(0)
+  const [selecionadas, setSelecionadas] = useState(() => selecionarMelhorDeck(cartas, mesa))
   const tamanho = Math.min(mesa.tamDeck, cartas.length >= 5 ? 5 : 3)
+
+  useEffect(() => {
+    setSelecionadas(selecionarMelhorDeck(cartas, mesa))
+  }, [cartas, mesa])
+
   const deck = prepararDeckParaMesa(selecionadas, selecionadas.length === tamanho ? mesa : { ...mesa, somaMax: null })
   const niveladas = deck.filter(c => c.nivelada)
-  const total = Math.ceil(cartas.length / 5)
+  const pronto = deck.length === tamanho && deck.length >= 3
+
   function alternar(carta) {
     setSelecionadas(atuais => atuais.includes(carta)
       ? atuais.filter(c => c !== carta)
       : atuais.length < tamanho ? [...atuais, carta] : atuais)
   }
+
   return (
-    <PainelCassino titulo={tt('cf.cass_deck', { atual: deck.length, total: tamanho })} onVoltar={onVoltar} tt={tt}>
-      <div className="st-cassino-cartas">
-        {cartas.slice(pagina * 5, pagina * 5 + 5).map(carta => (
-          <button type="button" className="cf-btn" key={carta.id} aria-pressed={selecionadas.includes(carta)}
-            onClick={() => alternar(carta)}>
-            {selecionadas.includes(carta) ? '✓ ' : ''}{carta.nome} · {tt('cf.cass_nivel', { n: carta.nivel })}
+    <TelaBase
+      lista
+      largo
+      onVoltar={onVoltar}
+      tt={tt}
+      className="st-deck"
+      topo={(
+        <div className="st-deck-topo">
+          <button type="button" className="cf-btn cf-btn-sec st-deck-voltar" onClick={onVoltar}>
+            {tt('cf.voltar')}
           </button>
-        ))}
+          <div className="st-moldura-placa">
+            <h2 className="st-shell-titulo">{tt('cf.cass_deck', { atual: deck.length, total: tamanho })}</h2>
+          </div>
+        </div>
+      )}
+      rodape={(
+        <div className="st-deck-rodape-wrap">
+          {niveladas.length > 0 && (
+            <p className="st-deck-aviso">{niveladas.map(c => `${c.nome} ${c.nivelOriginal}→${c.nivel}`).join(' · ')}</p>
+          )}
+          <button type="button" className="cf-btn st-deck-jogar" disabled={!pronto}
+            onClick={() => onJogar(selecionadas)}>
+            {tt('cf.jogar')} ({deck.length}/{tamanho})
+          </button>
+        </div>
+      )}
+    >
+      <div className="st-deck-grade">
+        {cartas.map(carta => {
+          const i = selecionadas.indexOf(carta)
+          return (
+            <button type="button" key={carta.id} className="st-deck-item" aria-pressed={i >= 0}
+              aria-label={`${carta.nome} · ${tt('cf.cass_nivel', { n: carta.nivel })}`}
+              onClick={() => alternar(carta)}>
+              <Carta carta={carta} tamanho="mini" selecionada={i >= 0} />
+              {i >= 0 && <span className="st-deck-ordem">{i + 1}</span>}
+            </button>
+          )
+        })}
       </div>
-      <div className="cf-acoes">
-        <button type="button" className="cf-btn cf-btn-sec" disabled={pagina === 0}
-          onClick={() => setPagina(pagina - 1)}>{tt('cf.anterior')}</button>
-        <button type="button" className="cf-btn cf-btn-sec" disabled={pagina + 1 >= total}
-          onClick={() => setPagina(pagina + 1)}>{tt('cf.proximo')}</button>
-      </div>
-      {niveladas.map(c => (
-        <p key={c.id}>{c.nome} · <del>{c.nivelOriginal}</del> → {tt('cf.cass_capada', { n: c.nivel })}</p>
-      ))}
-      <button type="button" className="cf-btn" disabled={deck.length !== tamanho || deck.length < 3}
-        onClick={() => onJogar(selecionadas)}>{tt('cf.jogar')}</button>
-    </PainelCassino>
+    </TelaBase>
   )
 }
 
 const ARTE_FICHAS = { 25: 'caveira', 50: 'raio', 100: 'katana', 250: 'machado', 500: 'coroa' }
 
-export function TelaAposta({ save, mesa, carta, desafios, onApostar, onVoltar, onSemSaldo, tt }) {
+export function TelaAposta({ save, mesa, carta, desafios, onApostar, onVoltar, onSemSaldo, dica = null, onAgirAposta, tt }) {
   const limites = calcularLimitesAposta(save.fichas, mesa)
   const [valor, setValor] = useState(limites.min)
   const v = Math.min(valor, limites.max)
   const opcoes = [...new Set([limites.min, ...ATALHOS_APOSTA, limites.max])]
     .filter(n => n >= limites.min && n <= limites.max).sort((a, b) => a - b)
+
+  function mudarValor(novo) {
+    onAgirAposta?.()
+    setValor(novo)
+  }
+
   return (
-    <PainelCassino titulo={tt('cf.cass_aposta')} onVoltar={limites.podeApostar ? onVoltar : onSemSaldo} tt={tt}>
-      <p>{carta.nome}</p>
-      <p>{desafios.join(' · ')}</p>
-      <strong>{tt('cf.slot_fichas', { n: save.fichas })}</strong>
-      {limites.podeApostar ? (
+    <TelaBase
+      titulo={tt('cf.cass_aposta')}
+      onVoltar={limites.podeApostar ? onVoltar : onSemSaldo}
+      tt={tt}
+      className="st-cassino st-aposta"
+      extras={dica}
+      rodape={(
         <>
-          <div className="cf-acoes">
-            {opcoes.map(n => (
-              <button type="button" className="cf-btn cf-btn-sec" key={n}
-                aria-pressed={n === v} onClick={() => setValor(n)}>
-                {ARTE_FICHAS[n] && <ArteImg nome={`ui/ficha_${n}_${ARTE_FICHAS[n]}`} className="st-aposta-ficha" decorativa />}
-                {n}
-              </button>
-            ))}
-          </div>
-          <div className="cf-acoes">
-            <button type="button" className="cf-btn cf-btn-sec" aria-label={tt('cf.cass_diminuir')}
-              disabled={v <= limites.min} onClick={() => setValor(v - 1)}>−</button>
-            <button type="button" className="cf-btn cf-btn-sec" aria-label={tt('cf.cass_aumentar')}
-              disabled={v >= limites.max} onClick={() => setValor(v + 1)}>+</button>
-          </div>
-          <button type="button" className="cf-btn" onClick={() => onApostar(v)}>
-            {tt('cf.cass_confirmar_aposta', { n: v, pote: v * 2 })}
+          {limites.podeApostar && (
+            <button type="button" className="cf-btn" onClick={() => { onAgirAposta?.(); onApostar(v) }}>
+              {tt('cf.cass_confirmar_aposta', { n: v, pote: v * 2 })}
+            </button>
+          )}
+          <button type="button" className="cf-btn cf-btn-sec st-shell-voltar"
+            onClick={limites.podeApostar ? onVoltar : onSemSaldo}>
+            {tt('cf.voltar')}
           </button>
         </>
-      ) : <p role="status">{tt('cf.cass_sem_saldo')}</p>}
-    </PainelCassino>
+      )}
+    >
+      <div className="st-moldura-painel st-aposta-painel">
+        <strong className="st-destaque">{carta.nome}</strong>
+        <p className="st-aposta-desafios">{desafios.join(' · ')}</p>
+        <strong>{tt('cf.slot_fichas', { n: save.fichas })}</strong>
+        {limites.podeApostar ? (
+          <>
+            <div className="cf-acoes st-aposta-opcoes">
+              {opcoes.map(n => (
+                <button type="button" className="cf-btn cf-btn-sec st-aposta-btn" key={n}
+                  aria-pressed={n === v} onClick={() => mudarValor(n)}>
+                  {ARTE_FICHAS[n] && <ArteImg nome={`ui/ficha_${n}_${ARTE_FICHAS[n]}`} className="st-aposta-ficha" decorativa />}
+                  <span>{n}</span>
+                </button>
+              ))}
+            </div>
+            <div className="cf-acoes st-aposta-ajuste">
+              <button type="button" className="cf-btn cf-btn-sec" aria-label={tt('cf.cass_diminuir')}
+                disabled={v <= limites.min} onClick={() => mudarValor(v - 1)}>−</button>
+              <button type="button" className="cf-btn cf-btn-sec" aria-label={tt('cf.cass_aumentar')}
+                disabled={v >= limites.max} onClick={() => mudarValor(v + 1)}>+</button>
+            </div>
+          </>
+        ) : <p role="status">{tt('cf.cass_sem_saldo')}</p>}
+      </div>
+    </TelaBase>
   )
 }
 
 export function TelaBlefe({ acao, valor, extra, podeAumentar, podePagar, fala, rival, fundo, reduzirMovimento, onEscolher, tt }) {
   return (
-    <PainelCassino titulo={tt('cf.e4_blefe')} onVoltar={() => onEscolher('correr')} tt={tt} fundo={fundo} className="st-blefe">
+    <TelaBase
+      titulo={tt('cf.e4_blefe')}
+      onVoltar={() => onEscolher('correr')}
+      fundo={fundo}
+      largo
+      tt={tt}
+      className="st-cassino st-blefe"
+      rodape={(
+        <div className="cf-acoes st-blefe-acoes">
+          <button type="button" className="cf-btn" disabled={!podePagar} onClick={() => onEscolher('pagar')}>
+            {tt('cf.e4_pagar')}
+          </button>
+          <button type="button" className="cf-btn" disabled={!podeAumentar} onClick={() => onEscolher('aumentar')}>
+            {tt('cf.e4_aumentar', { extra })}
+          </button>
+          <button type="button" className="cf-btn cf-btn-sec" onClick={() => onEscolher('correr')}>
+            {tt('cf.e4_correr')}
+          </button>
+        </div>
+      )}
+    >
       <div className="st-blefe-cena">
         <RetratoComFala rival={rival} fala={fala} expressao={acao === 'aumentar' ? 'rindo' : 'serio'} tt={tt} />
         <section className="st-blefe-aposta">
@@ -477,17 +543,6 @@ export function TelaBlefe({ acao, valor, extra, podeAumentar, podePagar, fala, r
           {acao === 'aumentar' && <p>{tt('cf.e4_blefe_ia', { extra })}</p>}
         </section>
       </div>
-      <div className="cf-acoes st-blefe-acoes">
-        <button type="button" className="cf-btn" disabled={!podePagar} onClick={() => onEscolher('pagar')}>
-          {tt('cf.e4_pagar')}
-        </button>
-        <button type="button" className="cf-btn" disabled={!podeAumentar} onClick={() => onEscolher('aumentar')}>
-          {tt('cf.e4_aumentar', { extra })}
-        </button>
-        <button type="button" className="cf-btn" onClick={() => onEscolher('correr')}>
-          {tt('cf.e4_correr')}
-        </button>
-      </div>
-    </PainelCassino>
+    </TelaBase>
   )
 }

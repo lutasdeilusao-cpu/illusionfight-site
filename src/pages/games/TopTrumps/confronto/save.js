@@ -6,6 +6,7 @@ export const VERSAO_SAVE = 4
 export const ETAPAS_ABERTURA = ['abertura', 'classico', 'convite', 'entrada', 'boas-vindas', 'concluida']
 export const TOTAL_SLOTS = 3
 const PREFIXO_CHAVE = 'ldi-st-slot-'
+const CHAVE_ULTIMO_SLOT = 'ldi-st-ultimo-slot'
 
 function chaveSlot(slot) {
   return `${PREFIXO_CHAVE}${slot}`
@@ -30,6 +31,9 @@ export function criarTutoriaisVazios() {
     loja: false,
     mesa: false,
     deck: false,
+    dica_mao: false,
+    dica_atrib: false,
+    dica_aposta: false,
   }
 }
 
@@ -45,6 +49,7 @@ export function criarSaveVazio() {
     cartasIds: [...CARTAS_INICIAIS_IDS],
     partidasJogadas: 0,
     vitorias: 0,
+    ultimaMesa: 'treino',
     etapaAbertura: ETAPAS_ABERTURA[0],
     tutorialVisto: false,
     tutoriaisVistos: criarTutoriaisVazios(),
@@ -200,4 +205,27 @@ export function marcarTutorialVisto(slot, dados, chave) {
     },
   }
   return slot != null ? (salvarSlot(slot, proximo) || proximo) : proximo
+}
+
+export function obterUltimoSlot() {
+  if (typeof window === 'undefined' || !window.localStorage) return null
+  try {
+    const salvo = Number(window.localStorage.getItem(CHAVE_ULTIMO_SLOT))
+    if (salvo >= 1 && salvo <= TOTAL_SLOTS && carregarSlot(salvo)) return salvo
+  } catch {
+    // ignora
+  }
+  const ocupados = listarSlots()
+    .filter(item => Boolean(item.dados))
+    .sort((a, b) => Date.parse(b.dados.atualizadoEm || 0) - Date.parse(a.dados.atualizadoEm || 0))
+  return ocupados[0]?.slot ?? null
+}
+
+export function salvarUltimoSlot(slot) {
+  if (typeof window === 'undefined' || !window.localStorage || slot == null) return
+  try {
+    window.localStorage.setItem(CHAVE_ULTIMO_SLOT, String(slot))
+  } catch {
+    // ignora
+  }
 }

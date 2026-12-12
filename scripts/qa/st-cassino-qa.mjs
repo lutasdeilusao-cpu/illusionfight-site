@@ -10,8 +10,9 @@ const { chromium } = createRequire(import.meta.url)('playwright')
 const AQUI = path.dirname(fileURLToPath(import.meta.url))
 const RAIZ = path.resolve(AQUI, '..', '..')
 const URL_BASE = (process.env.QA_URL || 'http://localhost:4795').replace(/\/$/, '')
-const ROTA_CONFRONTO = `${URL_BASE}/games/toptrumps`
-const PASTA_PRINTS = process.env.QA_PRINTS || '/tmp/st-qa'
+const IDIOMA = process.env.QA_IDIOMA || 'pt'
+const ROTA_CONFRONTO = `${URL_BASE}${IDIOMA === 'en' ? '' : `/${IDIOMA}`}/games/toptrumps`
+const PASTA_PRINTS = process.env.QA_PRINTS || `/tmp/st-qa/${process.env.QA_IDIOMA || 'pt'}`
 
 const CENAS_RESPONSIVAS = [
   'titulo', 'mesas', 'loja', 'torre', 'copa-chave', 'cofre', 'album', 'trofeus', 'conquistas', 'blefe', 'partida-fim',
@@ -116,7 +117,7 @@ async function auditarPasso(page, tamanho, passo, coletorErros, resultados, erro
       const r = el.getBoundingClientRect()
       if (r.width < 1 || r.height < 1) continue
 
-      const recorte = el.closest('.st-cassino-conteudo')?.getBoundingClientRect()
+      const recorte = el.closest('.st-cassino-conteudo, .st-deck-grade')?.getBoundingClientRect()
       if (recorte && (r.top < recorte.top || r.bottom > recorte.bottom)) continue
       const fora = r.left < -1 || r.top < -1 || r.right > vw + 1 || r.bottom > vh + 1
       if (fora) {
@@ -137,8 +138,45 @@ async function auditarPasso(page, tamanho, passo, coletorErros, resultados, erro
         botoesFora.push(`ação principal encoberta: ${el.innerText.trim()}`)
       }
     }
+    // Texto desalinhado: cortado dentro da caixa, vazando do botão/painel ou saindo da tela
+    const textosRuins = []
+    const raiz = document.querySelector('.cf')
+    const andar = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT)
+    const vistos = new Set()
+    while (andar.nextNode()) {
+      const no = andar.currentNode
+      const txt = no.textContent.replace(/\s+/g, ' ').trim()
+      const el = no.parentElement
+      if (!txt || !el || vistos.has(el) || el.closest('[aria-hidden="true"], .sr-only, kbd')) continue
+      vistos.add(el)
+      const st = getComputedStyle(el)
+      if (st.display === 'none' || st.visibility === 'hidden' || parseFloat(st.opacity) === 0) continue
+      const intervalo = document.createRange()
+      intervalo.selectNodeContents(no)
+      const r = st.textOverflow === 'ellipsis' && st.overflowX === 'hidden'
+        ? el.getBoundingClientRect()
+        : intervalo.getBoundingClientRect()
+      if (r.width < 1 || r.height < 1) continue
+      const nome = `"${txt.slice(0, 40)}"`
+      const rolavel = el.closest('.st-cassino-conteudo, .st-deck-grade, [data-rolavel]')
+      if (!rolavel && (r.left < -1 || r.right > vw + 1 || r.top < -1 || r.bottom > vh + 1)) {
+        textosRuins.push(`${nome} sai da tela`)
+        continue
+      }
+      if (st.textOverflow !== 'ellipsis' && st.overflow !== 'visible' && el.scrollWidth > el.clientWidth + 2) {
+        textosRuins.push(`${nome} cortado na horizontal`)
+        continue
+      }
+      const caixa = el.closest('button, [role="button"], .st-mesa-balao, .st-historia-balao, .st-painel')
+      if (caixa && caixa !== el) {
+        const c = caixa.getBoundingClientRect()
+        if (r.left < c.left - 2 || r.right > c.right + 2 || r.top < c.top - 2 || r.bottom > c.bottom + 2) {
+          textosRuins.push(`${nome} vaza da caixa .${String(caixa.className).split(' ')[0]}`)
+        }
+      }
+    }
     const dicas = [...document.querySelectorAll('.cf kbd')].map(el => el.textContent)
-    return { chavesCruas, botoesFora, dicas }
+    return { chavesCruas, botoesFora, dicas, textosRuins }
   }).catch(err => ({ chavesCruas: [], botoesFora: [`falha ao inspecionar DOM: ${err.message}`] }))
 
   const erros = [
@@ -148,6 +186,7 @@ async function auditarPasso(page, tamanho, passo, coletorErros, resultados, erro
       ? ['Dica de teclado na versão Switch'] : []),
     ...inspecao.chavesCruas.map(c => `chave i18n crua: ${c}`),
     ...inspecao.botoesFora.map(b => `botão fora da viewport: ${b}`),
+    ...(inspecao.textosRuins ?? []).map(t => `texto desalinhado: ${t}`),
   ]
 
   resultados.push({
@@ -192,7 +231,7 @@ async function executar(browser, storageState, { nome, width, height, ...entrada
   const reduzido = process.env.QA_MOVIMENTO === 'reduce'
   const viewport = process.env.QA_360 === '1' ? { width: 360, height: 640 } : { width, height }
   const ctx = await browser.newContext({
-    viewport, storageState, reducedMotion: reduzido ? 'reduce' : 'no-preference', ...entrada,
+    viewport, storageState, locale: IDIOMA === 'en' ? 'en-US' : IDIOMA === 'es' ? 'es-ES' : 'pt-BR', reducedMotion: reduzido ? 'reduce' : 'no-preference', ...entrada,
   })
   const resultados = []
   const page = await ctx.newPage()
@@ -210,7 +249,7 @@ async function executar(browser, storageState, { nome, width, height, ...entrada
     }
   }, { controle })
 
-  const botoes = { Enter: 0, Escape: 1, ArrowDown: 13, ArrowRight: 15 }
+  const botoes = { Enter: 0, Escape: 1, ArrowUp: 12, ArrowDown: 13, ArrowRight: 15 }
   async function tecla(tecla) {
     if (controle) {
       await page.evaluate(async indice => {
@@ -233,13 +272,13 @@ async function executar(browser, storageState, { nome, width, height, ...entrada
     await alvo.waitFor()
     if (nome === 'mouse') return alvo.click()
     if (nome === 'toque') return alvo.tap()
-    if (tipo === 'painel' || tipo === 'menu') {
+    if (tipo !== 'direto') {
       const ativo = tipo === 'menu'
         ? el => el.classList.contains('is-selecionado')
         : el => el === document.activeElement
       for (let i = 0; i < 25; i++) {
         if (await alvo.evaluate(ativo)) return tecla('Enter')
-        await tecla('ArrowDown')
+        await tecla(tipo === 'painel-reverso' ? 'ArrowUp' : 'ArrowDown')
       }
       throw new Error('O foco não alcançou o botão')
     }
@@ -307,38 +346,27 @@ async function executar(browser, storageState, { nome, width, height, ...entrada
     await acionar(loc('.st-menu-btn').first())
     await auditar('slots')
     await acionar(loc('.st-slot-card button').first())
-    await page.locator('.st-historia').waitFor()
-    await auditar('paje')
-    await dialogos()
-    await page.locator('.st-classico').waitFor()
-    await auditar('classico')
-    for (let i = 0; i < 5; i++) {
-      await acionar(loc('.st-classico-atributos button').first(), 'painel')
-      await acionar(loc('.st-classico-resultado button'), 'painel')
-    }
-    await acionar(texto(/^Próximo$/), 'painel')
-    await page.locator('.st-historia').waitFor()
-    await auditar('convite')
-    await dialogos()
     await page.locator('.st-mapa').waitFor()
     await auditar('mapa')
 
     const saveSlot = () => page.evaluate(() => JSON.parse(localStorage.getItem('ldi-st-slot-1')))
     const mapa = rotulo => acionar(texto(rotulo), 'painel')
     async function montarDeck() {
-      for (let i = 0; i < 5 && !(await texto(/^Jogar$/).isEnabled()); i++) {
-        await acionar(loc('.st-cassino-cartas button[aria-pressed="false"]').first(), 'painel')
+      const jogar = loc('.st-deck-jogar')
+      for (let i = 0; i < 5 && !(await jogar.isEnabled()); i++) {
+        const carta = loc('.st-deck-item[aria-pressed="false"]').first()
+        await acionar(carta, 'painel')
       }
-      await acionar(texto(/^Jogar$/), 'painel')
+      await acionar(jogar, 'painel-reverso')
     }
 
-    // A mesada inicial é de 300. Preserve o save criado na abertura e financie
-    // o teste da compra e das apostas em todos os modos de entrada.
+    // Simule um slot v3 com saldo para testar a migração, a compra e as apostas.
     await page.evaluate(() => {
       const chave = 'ldi-st-slot-1'
       const save = JSON.parse(localStorage.getItem(chave))
-      if (save.etapaAbertura !== 'concluida') throw new Error('A abertura não foi registrada')
-      localStorage.setItem(chave, JSON.stringify({ ...save, versao: 3, progresso: undefined, fichas: 1400,
+      if (!save) throw new Error('O slot novo não foi registrado')
+      localStorage.setItem(chave, JSON.stringify({ ...save, versao: 3, etapaAbertura: 'concluida',
+        progresso: undefined, fichas: 1400,
         atualizadoEm: new Date(Date.now() - 7200000).toISOString() }))
     })
     await page.reload()
@@ -391,6 +419,7 @@ async function executar(browser, storageState, { nome, width, height, ...entrada
     await dialogos()
     const copa = (await saveSlot()).progresso.copas.nivel50
     if (!copa?.ativa || copa.chave.map(rodada => rodada.length).join() !== '4,2,1') throw new Error('Chave de oito lugares não gravada')
+    await loc('.cf-leque.is-pronto').waitFor()
     await auditar('copa-partida')
     if (ponteiro) await acionar(loc('.cf-sair'))
     else await tecla('Escape')
@@ -399,8 +428,7 @@ async function executar(browser, storageState, { nome, width, height, ...entrada
     await voltarPainel()
 
     await acionar(loc('.st-mapa-grade button').nth(2), 'painel')
-    await page.locator('.st-historia[data-cena="loja"]').waitFor()
-    await dialogos()
+    await loc('.st-cassino-pack').first().waitFor()
     await auditar('loja')
     await acionar(loc('.st-cassino-pack:not(:disabled)').first(), 'painel')
     await page.locator('.st-pack-abertura').waitFor()
@@ -431,8 +459,7 @@ async function executar(browser, storageState, { nome, width, height, ...entrada
 
     await voltarPainel()
     await acionar(loc('.st-mapa-grade button').first(), 'painel')
-    await page.locator('.st-historia[data-cena="mesa"]').waitFor()
-    await dialogos()
+    await page.locator('.st-mesas').waitFor()
     await auditar('mesas')
     if (nome === 'toque') {
       await page.setViewportSize({ width: 360, height: 640 })
@@ -516,10 +543,6 @@ async function executar(browser, storageState, { nome, width, height, ...entrada
     await voltarPainel()
     await acionar(texto(/^Opções$/), 'menu')
     await auditar('opcoes')
-    const tutoriais = (await saveSlot()).tutoriaisVistos
-    if (!['mapa', 'mesa', 'loja', 'aposta', 'blefe', 'torres', 'copas', 'album', 'trofeus', 'conquistas'].every(id => tutoriais[id])) {
-      throw new Error('O progresso dos tutoriais da NeoGuide não foi salvo')
-    }
     if (!fases.has('aposta') || !fases.has('roleta') || !fases.has('blefe')) throw new Error('Partida sem aposta, blefe ou slot')
   } catch (erro) {
     await auditarPasso(page, nome, 'falha', erros, resultados, [erro.message])

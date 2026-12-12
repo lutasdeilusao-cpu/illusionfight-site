@@ -1,0 +1,469 @@
+/* Casca mobile-first única (.st-shell), molduras 9-slice, Saguão, Deck e DicaContextual.
+ * Garante 100dvh sem scroll indesejado em 360x640 e 390x844, e scroll controlado
+ * exclusivamente no miolo quando .is-lista estiver ativa.
+ */
+
+.st-shell {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 6px;
+  box-sizing: border-box;
+  isolation: isolate;
+  padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right))
+    max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  background: #0b0e14 url('../../arte/mesa.webp') center / cover no-repeat;
+  color: var(--if-ink, #f0f3f7);
+  font-size: 14px;
+  --st-col: 520px;
+  animation: st-shell-entrar .22s ease-out both;
+}
+
+.st-shell *,
+.st-shell *::before,
+.st-shell *::after {
+  box-sizing: border-box;
+}
+
+@keyframes st-shell-entrar {
+  from { opacity: 0; transform: scale(.99); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.st-shell-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(.68);
+  pointer-events: none;
+}
+
+.st-shell-topo,
+.st-shell-miolo,
+.st-shell-rodape {
+  width: min(100%, var(--st-col));
+  margin-inline: auto;
+  min-width: 0;
+}
+
+.st-shell-topo {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.st-shell-topo:empty {
+  min-height: 0;
+  display: none;
+}
+
+.st-shell-miolo {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.st-shell.is-lista .st-shell-miolo {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  justify-content: flex-start;
+  align-items: stretch;
+  padding: 2px 2px 6px;
+}
+
+.st-shell-miolo > * {
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.st-shell-rodape {
+  flex-shrink: 0;
+  padding-top: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.st-shell-rodape:empty {
+  display: none;
+  padding-top: 0;
+}
+
+.st-shell-rodape-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.st-shell-rodape-acoes > .cf-btn {
+  flex: 1 1 120px;
+  max-width: 280px;
+}
+
+.st-shell-voltar {
+  max-width: 240px;
+}
+
+/* Botões unificados dentro da casca */
+.st-shell .cf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  padding: 8px 14px;
+  min-height: 44px;
+  line-height: 1.2;
+  border-radius: 10px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.st-shell .cf-btn-sec {
+  background: #1b222de6;
+  color: #f0f3f7;
+  border: 1px solid #f5b94299;
+}
+
+.st-shell .cf-btn-sec:hover:not(:disabled),
+.st-shell .cf-btn-sec:focus-visible,
+.st-shell .cf-btn-sec.is-foco:not(:disabled) {
+  background: rgba(245, 185, 66, .22);
+  color: #fff;
+}
+
+.st-shell .cf-btn:focus-visible:not(.is-foco),
+.st-shell:is([data-modo="controle"], [data-modo="switch"], [data-modo="teclado"]) .cf-btn:focus {
+  outline: 2px solid var(--if-cyan, #4ce8ff);
+  outline-offset: 2px;
+}
+
+.st-shell .cf-btn[aria-pressed="true"] {
+  border-color: #ffce71;
+  box-shadow: inset 0 -3px #d69747;
+}
+
+/* Molduras 9-slice: porcentagens preservam cantos em qualquer resolução,
+ * padding >= espessura da borda e overflow-wrap: anywhere impedem texto fora da moldura. */
+.st-moldura-placa {
+  flex: 1 1 auto;
+  max-width: min(100%, 420px);
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border: 0;
+  border-image: url('../../arte/placa.webp') 26% 12% fill / 12px 20px stretch;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.st-shell-titulo {
+  margin: 0;
+  font-size: clamp(14px, 3.8vw, 20px);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--if-amber, #f5b942);
+  text-shadow: 0 2px 4px #000;
+  text-align: center;
+  line-height: 1.15;
+}
+
+.st-moldura-painel {
+  width: 100%;
+  padding: 20px 24px;
+  border: 0;
+  border-image: url('../../arte/ui/painel.webp') 26% 11% fill / 16px 20px stretch;
+  text-align: center;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 3px #000;
+  display: grid;
+  gap: 10px;
+}
+
+.st-moldura-balao {
+  width: 100%;
+  padding: 22px 26px;
+  border: 0;
+  border-image: url('../../arte/ui/balao_dialogo.webp') 24% 14% fill / 18px 22px stretch;
+  background: transparent;
+  color: #f0f3f7;
+  text-align: center;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 3px #000;
+}
+
+.st-moldura-balao-mesa {
+  padding: 14px 18px;
+  border: 0;
+  border-image: url('../../arte/ui/balao_mesa.webp') 24% 14% fill / 12px 16px stretch;
+  background: transparent;
+  color: #f1f5f3;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 2px #000;
+}
+
+/* Deck rápido */
+.st-deck-topo {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.st-deck-voltar.cf-btn {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding-inline: 12px;
+}
+
+.st-deck-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 10px;
+  width: 100%;
+  padding: 4px 2px 8px;
+  align-content: start;
+}
+
+.st-deck-item {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: transform .18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.st-deck-item .st-carta.is-mini {
+  max-width: none;
+  width: 100%;
+}
+
+.st-deck-item:active { transform: scale(.96); }
+.st-deck-item:focus-visible { outline: 2px solid var(--if-amber, #f5b942); outline-offset: -2px; }
+.st-deck-item[aria-pressed="false"] .st-carta { filter: saturate(.75) brightness(.85); }
+.st-deck-item[aria-pressed="true"] { transform: translateY(-3px); }
+
+.st-deck-ordem {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 13px;
+  background: var(--if-amber, #f5b942);
+  color: #0b0e14;
+  box-shadow: 0 2px 6px #000a;
+}
+
+.st-deck-rodape-wrap {
+  width: 100%;
+  display: grid;
+  gap: 6px;
+}
+
+.st-deck-aviso {
+  margin: 0;
+  font-size: 12px;
+  text-align: center;
+  color: #ffd080;
+}
+
+.st-deck-jogar.cf-btn {
+  width: 100%;
+  max-width: none;
+}
+
+/* Saguão enxuto */
+.st-saguao-saldo.cf-btn {
+  flex: 0 0 auto;
+  min-height: 40px;
+  font-size: .85em;
+  padding: 6px 10px;
+  color: var(--if-amber, #f5b942);
+}
+
+.st-mapa-layout {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+}
+
+.st-saguao-jogar.cf-btn {
+  width: 100%;
+  min-height: 58px;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 1.05em;
+  font-weight: 800;
+}
+
+.st-saguao-jogar small {
+  font-size: .72em;
+  font-weight: 600;
+  opacity: .92;
+  letter-spacing: .04em;
+}
+
+.st-mapa-extras {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.st-mapa-extra-btn.cf-btn {
+  min-height: 40px;
+  font-size: .88em;
+  padding: 6px 8px;
+}
+
+/* Aposta */
+.st-aposta-painel {
+  max-width: 440px;
+}
+
+.st-aposta-desafios {
+  margin: 0;
+  font-size: .92em;
+  opacity: .92;
+}
+
+.st-aposta-opcoes,
+.st-aposta-ajuste {
+  justify-content: center;
+}
+
+.st-aposta-btn.cf-btn {
+  flex: 0 1 auto;
+  min-width: 68px;
+}
+
+/* Dica contextual não bloqueante */
+.st-dica-ctx-wrap {
+  position: fixed;
+  left: 50%;
+  top: calc(max(8px, env(safe-area-inset-top)) + 50px);
+  transform: translateX(-50%);
+  z-index: 65;
+  width: min(calc(100vw - 20px), 440px);
+  pointer-events: none;
+  animation: st-dica-entrar .28s ease-out both;
+}
+
+.st-dica-ctx-wrap.is-sem-movimento {
+  animation: none;
+}
+
+.st-dica-ctx {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  pointer-events: none;
+}
+
+.st-dica-ctx-arte {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.st-dica-ctx-texto {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.3;
+  text-align: left;
+  color: #f4f7fb;
+}
+
+.st-dica-ctx-fechar {
+  pointer-events: auto;
+  min-width: 32px;
+  min-height: 32px;
+  border: 1px solid #f5b94288;
+  border-radius: 8px;
+  background: #10141ee0;
+  color: var(--if-amber, #f5b942);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+@keyframes st-dica-entrar {
+  from { opacity: 0; transform: translate(-50%, -10px) scale(.96); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+/* Telas baixas (ex.: 360x640) */
+@media (max-height: 680px) {
+  .st-shell {
+    gap: 4px;
+    font-size: 13px;
+  }
+  .st-shell-topo { min-height: 40px; }
+  .st-moldura-placa { min-height: 40px; padding: 9px 18px; }
+  .st-moldura-painel { padding: 14px 18px; gap: 6px; }
+  .st-shell-rodape { padding-top: 4px; }
+}
+
+/* Horizontal e desktop */
+@media (min-width: 440px) {
+  .st-mapa-extras { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (orientation: landscape) and (min-width: 640px), (min-width: 900px) {
+  .st-shell {
+    --st-col: min(92vw, 760px);
+    padding: 12px 16px;
+  }
+  .st-shell.is-largo {
+    --st-col: min(96vw, 1120px);
+  }
+  .st-deck-grade {
+    grid-template-columns: repeat(auto-fill, minmax(144px, 1fr));
+  }
+  .st-mapa-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-shell,
+  .st-dica-ctx-wrap {
+    animation: none;
+  }
+}

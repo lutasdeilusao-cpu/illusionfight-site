@@ -243,6 +243,16 @@
   filter: grayscale(0.35) brightness(0.55);
 }
 
+@media (max-height: 680px) {
+  .slot-wrap { gap: 6px; }
+  .slot-palco { gap: 4px; }
+  .slot-maquina { gap: 4px; }
+  .slot-placa { padding: 3px 8px; font-size: 11px; }
+  .slot-vs { font-size: 14px; }
+  .slot-explicacao { padding: 5px 10px; font-size: 12px; line-height: 1.25; }
+  .slot-multiplicador { margin: 0; font-size: 12px; }
+}
+
 /* Desktop >= 900px: jogador à esquerda, IA à direita */
 @media (min-width: 900px) {
   .slot-maquina {
