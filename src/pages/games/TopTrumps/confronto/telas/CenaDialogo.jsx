@@ -28,10 +28,11 @@ const complementos = {
 
 export const falasDoRival = (id, cena) => roteiroDe(id)?.cenas?.[cena] ?? []
 
-export default function CenaDialogo({ cena, falas, onFechar, tt, reduzirMovimento }) {
+export default function CenaDialogo({ cena, falas, onFechar, onPular = onFechar, tt, reduzirMovimento }) {
   const { locale } = useLanguage()
   const [indice, setIndice] = useState(0)
   const pular = useRef(null)
+  const [focoPular, setFocoPular] = useState(false)
   const base = roteiros[`../roteiros/${cena}.json`]
   const roteiro = falas ? { falas } : { ...base, falas: [...base.falas, ...(complementos[cena] ?? [])] }
   const fala = roteiro.falas[indice]
@@ -53,9 +54,10 @@ export default function CenaDialogo({ cena, falas, onFechar, tt, reduzirMoviment
 
   const { focoAtivo } = useControle({
     onAcao: acao => {
-      if (acao === 'voltar') onFechar()
+      if (acao === 'voltar') onPular()
+      if (['esquerda', 'direita', 'cima', 'baixo'].includes(acao)) setFocoPular(foco => !foco)
       if (acao === 'confirmar') {
-        if (document.activeElement === pular.current) onFechar()
+        if (focoPular || document.activeElement === pular.current) onPular()
         else avancar()
       }
     },
@@ -82,10 +84,10 @@ export default function CenaDialogo({ cena, falas, onFechar, tt, reduzirMoviment
             </span>
           </button>
           <div className="cf-acoes">
-            <button type="button" className={`cf-btn${focoAtivo ? ' is-foco' : ''}`} onClick={avancar}>
+            <button type="button" className={`cf-btn${focoAtivo && !focoPular ? ' is-foco' : ''}`} onClick={avancar}>
               {fim ? tt('cf.entendi') : tt('cf.proximo')}
             </button>
-            <button ref={pular} type="button" className="cf-btn cf-btn-sec" onClick={onFechar}>
+            <button ref={pular} type="button" className={`cf-btn cf-btn-sec${focoAtivo && focoPular ? ' is-foco' : ''}`} onClick={onPular}>
               {tt('cf.pular')}
             </button>
           </div>

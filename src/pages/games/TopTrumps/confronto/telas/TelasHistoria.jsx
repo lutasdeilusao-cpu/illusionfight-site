@@ -108,7 +108,7 @@ const ATALHOS_SERVICOS = [
   ['conquistas', 'cf.e4_conquistas'],
 ]
 
-export function TelaMapa({ save, mesaRapida, onJogarAgora, onDestino, onVoltar, onSair, tt, coleta, reduzir }) {
+export function TelaMapa({ save, destinoAnterior, mesaRapida, onJogarAgora, onDestino, onVoltar, onSair, tt, coleta, reduzir }) {
   return (
     <TelaBase
       titulo={tt('cf.hist_saguao')}
@@ -117,6 +117,7 @@ export function TelaMapa({ save, mesaRapida, onJogarAgora, onDestino, onVoltar, 
       largo
       tt={tt}
       className="st-cassino st-mapa"
+      focoInicial={destinoAnterior ? `[data-destino="${destinoAnterior}"]` : ".st-saguao-jogar"}
       topoDireita={save && (
         <button type="button" className="cf-btn cf-btn-sec st-saguao-saldo" onClick={() => onDestino('carteira')}>
           {tt('cf.slot_fichas', { n: save.fichas })}
@@ -160,7 +161,7 @@ export function TelaMapa({ save, mesaRapida, onJogarAgora, onDestino, onVoltar, 
 
           <div className="st-mapa-grade">
             {ATALHOS_PRINCIPAIS.map(([id, rotulo]) => (
-              <button key={id} type="button" className="cf-btn cf-btn-sec" onClick={() => onDestino(id)}>
+              <button key={id} type="button" data-destino={id} className="cf-btn cf-btn-sec" onClick={() => onDestino(id)}>
                 {tt(rotulo)}
               </button>
             ))}
@@ -168,7 +169,7 @@ export function TelaMapa({ save, mesaRapida, onJogarAgora, onDestino, onVoltar, 
 
           <div className="st-mapa-extras">
             {ATALHOS_SERVICOS.map(([id, rotulo]) => (
-              <button key={id} type="button" className="cf-btn cf-btn-sec st-mapa-extra-btn" onClick={() => onDestino(id)}>
+              <button key={id} type="button" data-destino={id} className="cf-btn cf-btn-sec st-mapa-extra-btn" onClick={() => onDestino(id)}>
                 {tt(rotulo)}
               </button>
             ))}
@@ -226,7 +227,7 @@ export function TelaCampanhas({ tela, torres, save, idioma, selecionada, element
 
   return (
     <TelaBase titulo={tt(`cf.e4_${tela}`)} onVoltar={onVoltar} lista largo tt={tt} className="st-cassino st-e4">
-      <nav className="st-e4-seletor" aria-label={tt(`cf.e4_${tela}`)}>
+      <nav className="st-e4-seletor st-e4-campanhas" aria-label={tt(`cf.e4_${tela}`)}>
         {Object.keys(itens).map(chave => (
           <button key={chave} type="button" className="cf-btn cf-btn-sec"
             aria-pressed={chave === id} onClick={() => { setId(chave); setRanking(null); setDif(false); setModReplay('padrao') }}>

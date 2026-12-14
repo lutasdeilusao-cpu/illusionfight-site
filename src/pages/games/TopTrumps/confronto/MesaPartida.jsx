@@ -1,9 +1,9 @@
 // Mesa de partida do Super Trunfo LDI (faixas + roleta + baralho + PPT, contra a IA).
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { POOL_POR_TIER, TODAS_CARTAS } from './catalogo'
 import { prepararDeckParaMesa } from './nivel'
 import { aumentarAposta, apostarTurno, fecharTurnoAposta, registrarResultadoPartida } from './carteira'
-import { marcarTutorialVisto } from './save'
+import { carregarSlot, marcarTutorialVisto, salvarSlot } from './save'
 import { TelaAposta, TelaBlefe } from './telas/TelasSecundarias'
 import { falasDoRival } from './telas/CenaDialogo'
 import DicaContextual from './telas/DicaContextual'
@@ -26,8 +26,9 @@ function resultadoJackpot({ d, r, vJ: [j], vIA: [ia] }) {
   return r === 1 && ((['alvo', 'estouro'].includes(d.tipo) && j === d.alvo) || Math.abs(j - ia) >= 30)
 }
 
-export default function MesaPartida({ onSairMesa, tt, mesa, deck, slot, save, onSave, onResultado, onRevanche, trofeu }) {
+export default function MesaPartida({ onSairMesa, tt, mesa, deck, slot, save, onSave, onResultado, onRevanche, trofeu, retomada, contexto }) {
   const [p, setP] = useState(() => {
+    if (retomada?.p) return retomada.p
     const pool = mesa.id === 'rua' ? POOL_POR_TIER.free
       : mesa.id === 'clube' ? [...POOL_POR_TIER.free, ...POOL_POR_TIER.elite] : TODAS_CARTAS
     const rivalDeck = mesa.deckRival ?? R.embaralhar(pool).slice(0, deck.length)
@@ -35,8 +36,8 @@ export default function MesaPartida({ onSairMesa, tt, mesa, deck, slot, save, on
       prepararDeckParaMesa(deck, mesa), prepararDeckParaMesa(rivalDeck, mesa),
     ])
   })
-  const [rival] = useState(() => mesa.rival ?? R.embaralhar(RIVAIS_POR_MESA[mesa.id] ?? RIVAIS_POR_MESA.treino)[0])
-  const [blefe, setBlefe] = useState(null)
+  const [rival] = useState(() => retomada?.rival ?? mesa.rival ?? R.embaralhar(RIVAIS_POR_MESA[mesa.id] ?? RIVAIS_POR_MESA.treino)[0])
+  const [blefe, setBlefe] = useState(retomada?.blefe ?? null)
   const falasBlefe = falasDoRival(rival, 'blefe')
   const [inicioFalaBlefe] = useState(() => Math.floor(Math.random() * 3))
   const falaBlefe = acao => {
@@ -50,23 +51,23 @@ export default function MesaPartida({ onSairMesa, tt, mesa, deck, slot, save, on
     return falasDoRival(rival, cenaInicial).find(f => f && f.quem !== 'jogador') ?? null
   }, [mesa, rival])
 
-  const aposta = useRef(null)
-  const apostaAlta = useRef(false)
-  const [saldoPartida, setSaldoPartida] = useState(0)
-  const [desafios, setDesafios] = useState(() => R.desafiosDaMesa(mesa))
-  const [fase, setFase] = useState('escolha')
+  const aposta = useRef(retomada?.aposta ?? null)
+  const apostaAlta = useRef(retomada?.apostaAlta ?? false)
+  const [saldoPartida, setSaldoPartida] = useState(retomada?.saldoPartida ?? 0)
+  const [desafios, setDesafios] = useState(() => retomada?.desafios ?? R.desafiosDaMesa(mesa))
+  const [fase, setFase] = useState(retomada?.fase ?? 'escolha')
   const [escolhida, setEscolhida] = useState(null)
   const [zoomIdx, setZoomIdx] = useState(null)
-  const [cartaJ, setCartaJ] = useState(null)
-  const [cartaIA, setCartaIA] = useState(null)
-  const [rodada, setRodada] = useState(0)
-  const [gJ, setGJ] = useState([])
-  const [gIA, setGIA] = useState([])
-  const [sel, setSel] = useState(null)
-  const [hist, setHist] = useState([])
-  const [girando, setGirando] = useState(null)
-  const [ppt, setPpt] = useState([])
-  const [fimTurno, setFimTurno] = useState(null)
+  const [cartaJ, setCartaJ] = useState(retomada?.cartaJ ?? null)
+  const [cartaIA, setCartaIA] = useState(retomada?.cartaIA ?? null)
+  const [rodada, setRodada] = useState(retomada?.rodada ?? 0)
+  const [gJ, setGJ] = useState(retomada?.gJ ?? [])
+  const [gIA, setGIA] = useState(retomada?.gIA ?? [])
+  const [sel, setSel] = useState(retomada?.sel ?? null)
+  const [hist, setHist] = useState(retomada?.hist ?? [])
+  const [girando, setGirando] = useState(retomada?.girando ?? null)
+  const [ppt, setPpt] = useState(retomada?.ppt ?? [])
+  const [fimTurno, setFimTurno] = useState(retomada?.fimTurno ?? null)
   const [estadoMao, setEstadoMao] = useState('monte')
   const [descartando, setDescartando] = useState(false)
   const [focoAtrib, setFocoAtrib] = useState(null)
@@ -78,6 +79,22 @@ export default function MesaPartida({ onSairMesa, tt, mesa, deck, slot, save, on
   const [falaInlineExtra, setFalaInlineExtra] = useState(null)
   const timersMao = useRef([])
 
+  function comPartida(atual, mudancas = {}) {
+    const estado = {
+      p, rival, blefe, saldoPartida, desafios, fase, cartaJ, cartaIA, rodada, gJ, gIA,
+      sel, hist, girando, ppt, fimTurno, aposta: aposta.current, apostaAlta: apostaAlta.current,
+      ...mudancas,
+    }
+    return { ...atual, partidaEmCurso: { ...contexto, estado, aposta: estado.aposta } }
+  }
+
+  useLayoutEffect(() => {
+    const atual = carregarSlot(slot)
+    if (!atual || fase === 'fim' || (fase === 'fim_turno' && p.turno === p.turnos)) return
+    if ((atual.carteira.apostaPendente?.id ?? null) !== aposta.current) return
+    salvarSlot(slot, comPartida(atual))
+  }, [slot, contexto, p, rival, blefe, saldoPartida, desafios, fase, cartaJ, cartaIA, rodada, gJ, gIA, sel, hist, girando, ppt, fimTurno])
+
   const nomeAtrib = useMemo(() => {
     const mapa = {}
     for (const k of ATRIBUTOS_ORDEM) mapa[k] = tt(`cf.atrib_${k}`)
@@ -87,8 +104,9 @@ export default function MesaPartida({ onSairMesa, tt, mesa, deck, slot, save, on
   const quem = r => (r === 1 ? tt('cf.voce') : r === -1 ? tt('cf.ia') : tt('cf.empate'))
 
   function marcarDica(chave) {
+    const atual = carregarSlot(slot) ?? save
     if (!chave || save?.tutoriaisVistos?.[chave]) return
-    onSave(marcarTutorialVisto(slot, save, chave))
+    onSave(marcarTutorialVisto(slot, atual, chave))
   }
 
   function limparTimersMao() {
@@ -231,7 +249,7 @@ export default function MesaPartida({ onSairMesa, tt, mesa, deck, slot, save, on
       } else if (acao === 'confirmar') {
         const alvo = focoAtrib || primeiroAtribLivre(gJ)
         if (!alvo) return
-        if (sel === alvo) jogar()
+        if (sel === alvo || save.opcoes.giroRapido) jogar(alvo)
         else selecionarAtributo(alvo)
       }
       return
@@ -259,15 +277,17 @@ export default function MesaPartida({ onSairMesa, tt, mesa, deck, slot, save, on
   function confirmarAposta(valor) {
     if (aposta.current) return
     marcarDica('dica_aposta')
-    const resultado = apostarTurno(slot, save, valor, mesa)
+    const resultado = apostarTurno(null, carregarSlot(slot) ?? save, valor, mesa)
     if (!resultado.ok) { onSave(resultado.save); return }
     aposta.current = resultado.id
     apostaAlta.current = valor > mesa.apostaMin && valor >= mesa.apostaMax * 0.8
-    onSave(resultado.save)
     const teto = Math.min(500, mesa.apostaMax)
     const extra = Math.min(valor, teto - valor, resultado.save.fichas)
     const acao = extra > 0 ? R.decidirBlefe(rival, cartaIA, desafios) : 'pagar'
-    setBlefe({ acao, valor, extra })
+    const oferta = { acao, valor, extra }
+    const proximo = comPartida(resultado.save, { fase: 'blefe', blefe: oferta })
+    onSave(salvarSlot(slot, proximo) ?? proximo)
+    setBlefe(oferta)
     setFase('blefe')
   }
 
@@ -275,14 +295,15 @@ export default function MesaPartida({ onSairMesa, tt, mesa, deck, slot, save, on
     if (escolha === 'correr') { fecharTurno(-1, false, 'correr'); return }
     if (escolha === 'aumentar' || blefe.acao === 'aumentar') {
       const valor = blefe.valor + blefe.extra
-      const resultado = aumentarAposta(slot, save, aposta.current, valor, mesa, escolha === 'aumentar')
+      const resultado = aumentarAposta(null, carregarSlot(slot) ?? save, aposta.current, valor, mesa, escolha === 'aumentar')
       if (!resultado.ok) return
-      onSave(resultado.save)
       if (escolha === 'aumentar' && R.decidirBlefe(rival, cartaIA, desafios, true) === 'correr') {
         fecharTurno(1, false, 'rival_corriu', resultado.save)
         setFalaInlineExtra({ texto: falaBlefe('correr'), pulso: Date.now() })
         return
       }
+      const proximo = comPartida(resultado.save, { fase: 'round' })
+      onSave(salvarSlot(slot, proximo) ?? proximo)
     }
     setFase('round')
   }
@@ -297,14 +318,14 @@ export default function MesaPartida({ onSairMesa, tt, mesa, deck, slot, save, on
     setFase('escolha')
   }
 
-  function jogar() {
+  function jogar(atributo = sel) {
     marcarDica('dica_atrib')
     const d = desafios[rodada]
     const kIA = R.iaEscolherAtributo(cartaIA, desafios, rodada, gIA)
-    const vJ = R.rolar(cartaJ.atributos[sel]), vIA = R.rolar(cartaIA.atributos[kIA])
+    const vJ = R.rolar(cartaJ.atributos[atributo]), vIA = R.rolar(cartaIA.atributos[kIA])
     setGirando({
-      d, kJ: [sel], kIA: [kIA],
-      fJ: cartaJ.atributos[sel], fIA: cartaIA.atributos[kIA],
+      d, kJ: [atributo], kIA: [kIA],
+      fJ: cartaJ.atributos[atributo], fIA: cartaIA.atributos[kIA],
       vJ: [vJ], vIA: [vIA], r: R.resolverDesafio(d, vJ, vIA),
     })
     setFase('roleta')
@@ -331,24 +352,31 @@ export default function MesaPartida({ onSairMesa, tt, mesa, deck, slot, save, on
     if (r !== 0) fecharTurno(r, true)
   }
 
-  function fecharTurno(w, porPPT = false, dobra = null, saveAtual = save) {
+  function fecharTurno(w, porPPT = false, dobra = null, saveAtual = carregarSlot(slot) ?? save) {
     if (mesa.apostaMin && !aposta.current) return
     const jackpot = hist.some(resultadoJackpot)
-    const liquidacao = fecharTurnoAposta(slot, saveAtual, {
+    const liquidacao = fecharTurnoAposta(null, saveAtual, {
       id: aposta.current, venceu: w === 1, limpo: hist.length === 3 && hist.every(h => h.r === 1), jackpot: !porPPT && jackpot,
       correu: dobra === 'correr', rivalCorreu: dobra === 'rival_corriu',
     })
+    if (!liquidacao.ok) return
     aposta.current = null
     setSaldoPartida(n => n + liquidacao.lucroLiquido)
     const placar = [...p.placar]
     placar[w === 1 ? 0 : 1] += 1
     const venceu = placar[0] > placar[1]
     if (p.turno === p.turnos) {
-      const salvo = registrarResultadoPartida(slot, liquidacao.save, venceu, mesa.id, placar)
+      const salvo = registrarResultadoPartida(null, { ...liquidacao.save, partidaEmCurso: null }, venceu, mesa.id, placar)
       const final = onResultado?.(salvo, venceu, placar) ?? salvo
       setSaldoPartida(n => n + final.fichas - liquidacao.save.fichas)
       onSave(final)
-    } else onSave(liquidacao.save)
+    } else {
+      const proximo = comPartida(liquidacao.save, {
+        p: { ...p, placar }, saldoPartida: saldoPartida + liquidacao.lucroLiquido,
+        fase: 'fim_turno', fimTurno: { w, porPPT }, apostaAlta: false,
+      })
+      onSave(salvarSlot(slot, proximo) ?? proximo)
+    }
     setFimTurno({ w, porPPT })
     setP({ ...p, placar })
     setFase('fim_turno')
@@ -361,7 +389,7 @@ export default function MesaPartida({ onSairMesa, tt, mesa, deck, slot, save, on
       return
     }
     const tira = (j, c) => {
-      const mao = j.mao.filter(x => x !== c)
+      const mao = j.mao.filter(x => x.id !== c?.id)
       return j.pilha.length ? { mao: [...mao, j.pilha[0]], pilha: j.pilha.slice(1) } : { ...j, mao }
     }
     setP({ ...p, turno: p.turno + 1, jogadores: [tira(p.jogadores[0], cartaJ), tira(p.jogadores[1], cartaIA)] })
@@ -447,7 +475,7 @@ export default function MesaPartida({ onSairMesa, tt, mesa, deck, slot, save, on
           type="button"
           className={`cf-btn${focoAtivo && !confirmarSair && sel && sel === focoAtrib ? ' is-foco' : ''}`}
           disabled={!sel}
-          onClick={jogar}
+          onClick={() => jogar()}
         >
           {tt('cf.jogar')}
         </button>
@@ -674,7 +702,7 @@ export default function MesaPartida({ onSairMesa, tt, mesa, deck, slot, save, on
             onFim={fimDaRoleta}
             pausado={confirmarSair}
             jackpot={Boolean(aposta.current) && resultadoJackpot(girando)}
-            reduzirMovimento={save.opcoes.reduzirMovimento}
+            reduzirMovimento={save.opcoes.reduzirMovimento || save.opcoes.giroRapido}
           />
         )}
         {fase === 'ppt' && (

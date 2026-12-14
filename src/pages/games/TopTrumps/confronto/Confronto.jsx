@@ -1,5 +1,5 @@
 // Super Trunfo LDI — fluxo por slot do Grande Cassino.
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { useNavigate } from 'react-router-dom'
 import { useLanguage } from '../../../../context/LanguageContext'
@@ -74,6 +74,8 @@ export default function Confronto() {
   const [save, setSave] = useState(null)
   const [voltarCarteira, setVoltarCarteira] = useState('mapa')
   const [voltarDeck, setVoltarDeck] = useState('mapa')
+  const [retomada, setRetomada] = useState(null)
+  const [destinoAnterior, setDestinoAnterior] = useState(null)
   const [mesa, setMesa] = useState(null)
   const [deck, setDeck] = useState([])
   const [opcoes, setOpcoes] = useState(() => criarSaveVazio().opcoes)
@@ -84,6 +86,7 @@ export default function Confronto() {
   const [coleta, setColeta] = useState(0)
   const [avisoAcervo, setAvisoAcervo] = useState(null)
   const saguao = () => setTela('mapa')
+  const contextoPartida = useMemo(() => ({ mesa, deck, campanha, voltarDeck }), [mesa, deck, campanha, voltarDeck])
 
   useEffect(() => {
     setReaderMode(true)
@@ -118,7 +121,7 @@ export default function Confronto() {
     return resultado.save
   }
 
-  function onEntrarSlot(numero, dados, destino = 'mapa') {
+  function onEntrarSlot(numero, dados) {
     const inicial = dados || criarSaveVazio()
     const atualizado = gravar(abrirCofre(numero, depositarDiario(numero, inicial).save), numero)
     salvarUltimoSlot(numero)
@@ -126,22 +129,28 @@ export default function Confronto() {
     setOpcoes(atualizado.opcoes)
     setReplay(false)
     setVoltarCarteira('mapa')
-    setTela(destino)
+    setDestinoAnterior(null)
+    setRetomada(null)
+    setCampanha(null)
+    setPremio(null)
+    const emCurso = atualizado.partidaEmCurso
+    if (emCurso?.mesa && emCurso?.estado && emCurso.aposta === (atualizado.carteira.apostaPendente?.id ?? null)) {
+      setMesa(emCurso.mesa)
+      setDeck(emCurso.deck)
+      setCampanha(emCurso.campanha)
+      setVoltarDeck(emCurso.voltarDeck)
+      setRetomada(emCurso.estado)
+      setTela('partida')
+      return
+    }
+    setTela(atualizado.partidasJogadas || atualizado.etapaAbertura === 'concluida' ? 'mapa' : atualizado.etapaAbertura)
   }
 
   function entrarDoTitulo() {
-    if (slot != null && save) {
-      const atual = carregarSlot(slot)
-      if (atual) {
-        setSave(depositarDiario(slot, atual).save)
-        setTela('mapa')
-        return
-      }
-    }
-    const numero = obterUltimoSlot() ?? 1
+    const numero = slot ?? obterUltimoSlot() ?? 1
     const existente = carregarSlot(numero)
     const inicial = existente || salvarSlot(numero, criarSaveVazio())
-    onEntrarSlot(numero, inicial, 'mapa')
+    onEntrarSlot(numero, inicial)
   }
 
   function escolherCampanha(tipo, id, dificil = false, reiniciar = false, modEscolha = null) {
@@ -194,6 +203,7 @@ export default function Confronto() {
   }
 
   function iniciarPartida(selecionadas) {
+    setRetomada(null)
     if (campanha) {
       const { tipo, id, fase, config, nova, registro, reiniciar, dificil } = campanha
       const atual = carregarSlot(slot) ?? save
@@ -217,17 +227,24 @@ export default function Confronto() {
           recorde: torre?.recorde ?? 0,
         })
       } else proximo = marcarProgresso(proximo, 'copas', id, { ...(nova ? registro : corrente), tentativa })
-      setCampanha({ ...campanha, tentativa })
-      gravar(proximo)
+      const novaCampanha = { ...campanha, tentativa }
+      setCampanha(novaCampanha)
+      gravar({
+        ...proximo,
+        partidaEmCurso: { mesa, deck: selecionadas, campanha: novaCampanha, voltarDeck, estado: {}, aposta: null },
+      })
       if (tipo === 'copas') {
         const falas = [...(nova ? falasCopa(id, 'abertura') : []),
           ...(fase === registro.chave.length - 1 ? falasCopa(id, 'final') : [])]
         mostrar('copa', falas, () => setTela('partida'))
       } else setTela('partida')
     } else {
-      if (mesa?.id && save?.ultimaMesa !== mesa.id) {
-        gravar({ ...save, ultimaMesa: mesa.id })
-      }
+      const atual = carregarSlot(slot) ?? save
+      gravar({
+        ...atual,
+        ultimaMesa: mesa.id,
+        partidaEmCurso: { mesa, deck: selecionadas, campanha: null, voltarDeck, estado: {}, aposta: null },
+      })
       setTela('partida')
     }
     setDeck(selecionadas)
@@ -284,6 +301,9 @@ export default function Confronto() {
   }
 
   function sairPartida() {
+    const atual = carregarSlot(slot) ?? save
+    setSave(salvarSlot(slot, { ...atual, partidaEmCurso: null }) ?? atual)
+    setRetomada(null)
     const destino = campanha?.tipo ?? voltarDeck ?? 'mesas'
     setTela(destino)
     if (premio?.copa) {
@@ -318,6 +338,7 @@ export default function Confronto() {
   }
 
   function irPeloMapa(id) {
+    setDestinoAnterior(id)
     setVoltarCarteira('mapa')
     if (id === 'cofre' && slot != null && save) {
       gravar(abrirCofre(slot, depositarDiario(slot, save).save, true))
@@ -404,6 +425,14 @@ export default function Confronto() {
           cena={tela}
           tt={tt}
           onFechar={avancarAbertura}
+          onPular={tela === 'abertura' ? () => {
+            if (!replay) {
+              const atual = carregarSlot(slot) ?? save
+              setSave(salvarSlot(slot, { ...atual, etapaAbertura: 'concluida' }) ?? atual)
+            }
+            setTela(replay ? 'opcoes' : 'mapa')
+            setReplay(false)
+          } : undefined}
           reduzirMovimento={opcoes.reduzirMovimento}
         />
       )
@@ -414,7 +443,7 @@ export default function Confronto() {
       return (
         <TelaSlots
           slotAtual={slot}
-          onEntrarSlot={(n, d) => onEntrarSlot(n, d, 'mapa')}
+          onEntrarSlot={(n, d) => onEntrarSlot(n, d)}
           onVoltar={() => {
             if (slot != null && !carregarSlot(slot)) {
               setSlot(null)
@@ -455,6 +484,7 @@ export default function Confronto() {
           {toastAcervo}
           <TelaMapa
             save={save}
+            destinoAnterior={destinoAnterior}
             mesaRapida={resolverMesaRapida(save)}
             onJogarAgora={jogarAgora}
             onDestino={irPeloMapa}
@@ -574,10 +604,13 @@ export default function Confronto() {
           slot={slot}
           save={save}
           onSave={setSave}
+          retomada={retomada}
+          contexto={contextoPartida}
           onResultado={resultadoCampanha}
           trofeu={premio?.trofeu}
           onSairMesa={sairPartida}
           onRevanche={campanha ? null : rival => {
+            setRetomada(null)
             setMesa({ ...mesa, rival, revanche: true, revancheId: (mesa.revancheId || 0) + 1 })
           }}
           tt={tt}
