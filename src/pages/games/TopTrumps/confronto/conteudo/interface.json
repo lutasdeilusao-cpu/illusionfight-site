@@ -1,4 +1,7 @@
 {
+  "op_giro_rapido": {"pt":"Giro rápido","en":"Quick spin","es":"Giro rápido"},
+  "inspecionar_controle": {"pt":"Inspecionar","en":"Inspect","es":"Inspeccionar"},
+  "blefe_confirmar_correr": {"pt":"Correr encerra o turno e você perde {n} fichas da aposta.","en":"Folding ends the turn and forfeits your {n} chips.","es":"Retirarte termina el turno y pierdes las {n} fichas apostadas."},
   "cass_entrada_sem_teto": {"pt": "Mínimo {min} fichas · sem teto de nível · {n} cartas", "en": "Minimum {min} chips · no level cap · {n} cards", "es": "Mínimo {min} fichas · sin límite de nivel · {n} cartas"},
   "resultado_rival_venceu": {"pt": "{rival} venceu a partida.", "en": "{rival} won the match.", "es": "{rival} ganó la partida."},
   "resultado_trofeu": {"pt": "Troféu conquistado", "en": "Trophy earned", "es": "Trofeo conseguido"},

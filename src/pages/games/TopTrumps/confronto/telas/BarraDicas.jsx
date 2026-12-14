@@ -1,8 +1,7 @@
 // Rodapé de dicas de botões conforme o modo de entrada detectado.
-// No modo Switch, exibe estritamente apenas A e B (nunca teclas de PC).
 import { isSwitch } from '../config'
 
-export default function BarraDicas({ modo, mostrarVoltar = true, tt }) {
+export default function BarraDicas({ modo, mostrarVoltar = true, inspecionar = false, tt }) {
   const modoReal = isSwitch() ? 'switch' : modo
 
   if (modoReal === 'toque' || modoReal === 'mouse') {
@@ -24,10 +23,14 @@ export default function BarraDicas({ modo, mostrarVoltar = true, tt }) {
           <span>{tt('cf.dica_voltar')}</span>
         </span>
       )}
-      {!ehSwitch && (
+      <span className="st-dica">
+        <kbd className="st-dica-tecla">{ehControle || ehSwitch ? '✚' : '↑↓←→'}</kbd>
+        <span>{tt('cf.dica_navegar')}</span>
+      </span>
+      {inspecionar && (
         <span className="st-dica">
-          <kbd className="st-dica-tecla">{ehControle ? 'D-Pad' : '↑↓←→'}</kbd>
-          <span>{tt('cf.dica_navegar')}</span>
+          <kbd className="st-dica-tecla">{ehControle || ehSwitch ? 'Y' : 'I'}</kbd>
+          <span>{tt('cf.inspecionar_controle')}</span>
         </span>
       )}
     </footer>

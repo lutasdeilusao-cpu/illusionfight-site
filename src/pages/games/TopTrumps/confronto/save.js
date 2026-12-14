@@ -59,6 +59,7 @@ export function criarSaveVazio() {
       sfx: true,
       musica: true,
       reduzirMovimento: false,
+      giroRapido: false,
     },
     atualizadoEm: new Date().toISOString(),
   }

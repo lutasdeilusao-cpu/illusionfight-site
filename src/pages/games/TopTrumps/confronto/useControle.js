@@ -44,8 +44,10 @@ function modoInicial() {
   return window.matchMedia?.('(hover: hover) and (pointer: fine)').matches ? 'teclado' : 'toque'
 }
 
+let ultimoModo
+
 export default function useControle({ onAcao, ignorarConfirmar = false, qualquerEntrada = false, ativo = true } = {}) {
-  const [modo, setModo] = useState(modoInicial)
+  const [modo, setModo] = useState(() => ultimoModo ?? modoInicial())
   const onAcaoRef = useRef(onAcao)
   const ignorarConfirmarRef = useRef(ignorarConfirmar)
   const qualquerEntradaRef = useRef(qualquerEntrada)
@@ -59,6 +61,7 @@ export default function useControle({ onAcao, ignorarConfirmar = false, qualquer
 
     function disparar(acao, origem) {
       if (acao === 'confirmar' && ignorarConfirmarRef.current) return
+      ultimoModo = origem
       setModo(origem)
       onAcaoRef.current?.(acao, origem)
     }
@@ -87,7 +90,8 @@ export default function useControle({ onAcao, ignorarConfirmar = false, qualquer
     function onPointerClick(e) {
       if (!e.isTrusted || !e.pointerType) return
       if (isSwitch()) return
-      setModo(e.pointerType === 'mouse' ? 'mouse' : 'toque')
+      ultimoModo = e.pointerType === 'mouse' ? 'mouse' : 'toque'
+      setModo(ultimoModo)
     }
 
     window.addEventListener('keydown', onKeyDown)

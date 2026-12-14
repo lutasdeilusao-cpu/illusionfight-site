@@ -4,6 +4,7 @@ import { MESAS_CASSINO, mesaDesbloqueada, prepararDeckParaMesa, selecionarMelhor
 import { isSwitch } from '../config'
 import useControle from '../useControle'
 import Carta, { AberturaPack } from '../Carta'
+import CartaZoom from '../CartaZoom'
 import { PilhaFichas, RetratoComFala } from '../MesaCartas'
 import ArteImg from './ArteImg'
 import TelaBase from './TelaBase'
@@ -108,6 +109,7 @@ export function TelaOpcoes({
     { chave: 'sfx', label: tt('cf.op_sfx') },
     { chave: 'musica', label: tt('cf.op_musica') },
     { chave: 'reduzirMovimento', label: tt('cf.op_reduzir_mov') },
+    { chave: 'giroRapido', label: tt('cf.op_giro_rapido') },
   ]
   const atalhos = [
     ...(onTrocarSlot ? [{ id: 'slots', label: tt('cf.op_trocar_slot'), acao: onTrocarSlot }] : []),
@@ -279,7 +281,7 @@ export function TelaCarteira({ save, onResgate, onVoltar, tt }) {
   const diario = proximoDepositoInfo(save)
   const resgate = infoResgate(save)
   return (
-    <TelaBase titulo={tt('cf.cass_carteira')} onVoltar={onVoltar} lista tt={tt} className="st-cassino">
+    <TelaBase titulo={tt('cf.cass_carteira')} onVoltar={onVoltar} lista largo tt={tt} className="st-cassino st-carteira" fundo="salao_saguao_h">
       <div className="st-moldura-painel st-carteira-resumo">
         <strong className="st-destaque">{tt('cf.slot_fichas', { n: save.fichas })}</strong>
         <p>{tt('cf.cass_diario', { dia: diario.sequenciaAtual })}</p>
@@ -386,6 +388,7 @@ export function TelaMesas({ save, onMesa, onCarteira, onVoltar, tt }) {
 }
 
 export function TelaDeck({ cartas, mesa, onJogar, onVoltar, tt }) {
+  const [zoom, setZoom] = useState(null)
   const [selecionadas, setSelecionadas] = useState(() => selecionarMelhorDeck(cartas, mesa))
   const tamanho = Math.min(mesa.tamDeck, cartas.length >= 5 ? 5 : 3)
 
@@ -396,6 +399,20 @@ export function TelaDeck({ cartas, mesa, onJogar, onVoltar, tt }) {
   const deck = prepararDeckParaMesa(selecionadas, selecionadas.length === tamanho ? mesa : { ...mesa, somaMax: null })
   const niveladas = deck.filter(c => c.nivelada)
   const pronto = deck.length === tamanho && deck.length >= 3
+
+  const controleZoom = useControle({
+    ativo: zoom !== null,
+    onAcao: acao => {
+      if (['voltar', 'inspecionar'].includes(acao)) setZoom(null)
+      else if (['esquerda', 'direita', 'anterior', 'proximo'].includes(acao)) {
+        const delta = ['esquerda', 'anterior'].includes(acao) ? -1 : 1
+        setZoom(i => (i + delta + cartas.length) % cartas.length)
+      } else if (acao === 'confirmar') {
+        alternar(cartas[zoom])
+        setZoom(null)
+      }
+    },
+  })
 
   function alternar(carta) {
     setSelecionadas(atuais => atuais.includes(carta)
@@ -410,6 +427,18 @@ export function TelaDeck({ cartas, mesa, onJogar, onVoltar, tt }) {
       onVoltar={onVoltar}
       tt={tt}
       className="st-deck"
+      focoInicial=".st-deck-jogar"
+      controleExterno={zoom !== null}
+      modo={controleZoom.modo}
+      onInspecionar={botao => {
+        const i = cartas.findIndex(carta => String(carta.id) === botao.dataset.carta)
+        if (i >= 0) setZoom(i)
+      }}
+      extras={zoom !== null && (
+        <CartaZoom cartas={cartas} indice={zoom} focoAtivo={controleZoom.focoAtivo}
+          onTrocar={setZoom} onFechar={() => setZoom(null)}
+          onEscolher={carta => { alternar(carta); setZoom(null) }} />
+      )}
       topo={(
         <div className="st-deck-topo">
           <button type="button" className="cf-btn cf-btn-sec st-deck-voltar" onClick={onVoltar}>
@@ -436,7 +465,7 @@ export function TelaDeck({ cartas, mesa, onJogar, onVoltar, tt }) {
         {cartas.map(carta => {
           const i = selecionadas.indexOf(carta)
           return (
-            <button type="button" key={carta.id} className="st-deck-item" aria-pressed={i >= 0}
+            <button type="button" key={carta.id} className="st-deck-item" data-carta={carta.id} aria-pressed={i >= 0}
               aria-label={`${carta.nome} · ${tt('cf.cass_nivel', { n: carta.nivel })}`}
               onClick={() => alternar(carta)}>
               <Carta carta={carta} tamanho="mini" selecionada={i >= 0} />
@@ -469,6 +498,7 @@ export function TelaAposta({ save, mesa, carta, desafios, onApostar, onVoltar, o
       onVoltar={limites.podeApostar ? onVoltar : onSemSaldo}
       tt={tt}
       className="st-cassino st-aposta"
+      fundo={mesa.id === 'treino' ? 'cenas/cena_varanda' : `mesa_${mesa.id}`}
       extras={dica}
       rodape={(
         <>
@@ -513,25 +543,32 @@ export function TelaAposta({ save, mesa, carta, desafios, onApostar, onVoltar, o
 }
 
 export function TelaBlefe({ acao, valor, extra, podeAumentar, podePagar, fala, rival, fundo, reduzirMovimento, onEscolher, tt }) {
+  const [confirmando, setConfirmando] = useState(false)
   return (
     <TelaBase
       titulo={tt('cf.e4_blefe')}
-      onVoltar={() => onEscolher('correr')}
+      onVoltar={() => setConfirmando(atual => !atual)}
+      focoInicial={confirmando ? '.st-blefe-cancelar' : '.st-blefe-pagar'}
       fundo={fundo}
       largo
       tt={tt}
       className="st-cassino st-blefe"
       rodape={(
         <div className="cf-acoes st-blefe-acoes">
-          <button type="button" className="cf-btn" disabled={!podePagar} onClick={() => onEscolher('pagar')}>
+          {confirmando ? <>
+            <button type="button" className="cf-btn st-blefe-cancelar" onClick={() => setConfirmando(false)}>{tt('cf.cancelar')}</button>
+            <button type="button" className="cf-btn cf-btn-sec" onClick={() => onEscolher('correr')}>{tt('cf.e4_correr')}</button>
+          </> : <>
+          <button type="button" className="cf-btn st-blefe-pagar" disabled={!podePagar} onClick={() => onEscolher('pagar')}>
             {tt('cf.e4_pagar')}
           </button>
           <button type="button" className="cf-btn" disabled={!podeAumentar} onClick={() => onEscolher('aumentar')}>
             {tt('cf.e4_aumentar', { extra })}
           </button>
-          <button type="button" className="cf-btn cf-btn-sec" onClick={() => onEscolher('correr')}>
+          <button type="button" className="cf-btn cf-btn-sec" onClick={() => setConfirmando(true)}>
             {tt('cf.e4_correr')}
           </button>
+          </>}
         </div>
       )}
     >
@@ -540,6 +577,7 @@ export function TelaBlefe({ acao, valor, extra, podeAumentar, podePagar, fala, r
         <section className="st-blefe-aposta">
           <PilhaFichas valor={valor} reduzida={reduzirMovimento} />
           <strong>{tt('cf.e4_blefe_mesa', { valor })}</strong>
+          {confirmando && <p role="status">{tt('cf.blefe_confirmar_correr', { n: valor })}</p>}
           {acao === 'aumentar' && <p>{tt('cf.e4_blefe_ia', { extra })}</p>}
         </section>
       </div>
