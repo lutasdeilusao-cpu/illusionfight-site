@@ -324,7 +324,9 @@ export function criarBatalhaDeBando(estado, rota, { anterior, nivel = anterior?.
       : anterior?.comando ?? (anterior?.especial ? { tipo: 'especial', id: 'jack' } : null),
   })
   const encontro = encontroAtual(batalha)
-  return anterior?.vidaRival > 0 && encontro ? iniciarEncontro(batalha, encontro, anterior.vidaRival) : batalha
+  if (!(anterior?.vidaRival > 0) || !encontro) return batalha
+  // Um encontro já ativo não deve repetir a aproximação ao reconstruir os inimigos do save.
+  return { ...iniciarEncontro(batalha, encontro, anterior.vidaRival), aproximando: anterior.aproximando ?? false }
 }
 
 function iniciarEncontro(batalha, encontro, vidaAnterior = encontro.vida) {
