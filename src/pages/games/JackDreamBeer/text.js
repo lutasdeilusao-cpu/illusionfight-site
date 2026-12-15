@@ -490,9 +490,9 @@ Object.assign(textos, {
     'Carga Pilsen. La cervecería transforma los lotes en Pura Malta incluso cuando no estás. Usa Pura Malta para ampliar la cola o acelerar la producción.',
   ],
   'tutorial-barrilCarvalho': [
-    'Deposite Puro Malte e Bock. Quanto mais tempo o barril descansar, mais Cerveja Envelhecida ele rende. Cada retirada esvazia o lote.',
-    'Deposit All-Malt and Bock. The longer the barrel rests, the more Aged Beer it yields. Collecting empties the batch.',
-    'Deposita Pura Malta y Bock. Cuanto más repose el barril, más Cerveza Añejada rinde. Al retirar, vacías el lote.',
+    'Deposite Puro Malte. Quanto mais tempo o barril descansar, mais Cerveja Envelhecida ele rende. Cada retirada esvazia o lote.',
+    'Deposit All-Malt. The longer the barrel rests, the more Aged Beer it yields. Collecting empties the batch.',
+    'Deposita Pura Malta. Cuanto más repose el barril, más Cerveza Añejada rinde. Al retirar, vacías el lote.',
   ],
   'tutorial-balcaoReceitas': [
     'Derrote chefes do Porto em diante para obter fragmentos. Resgate o Trigo nas missões de personagem no Diário. Prepare uma Cerveja do Sonho para entrar na Festa.',
