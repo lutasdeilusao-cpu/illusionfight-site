@@ -9,7 +9,7 @@ Fonte: `src/config/version.js` (HEAD) e git log dos últimos 4 dias.
 |---|---|
 | Site (SiteLDI) | 10.487.180 (no ar — Super Trunfo Confronto oficial em `/games/toptrumps`, carrossel da Home respeitando reduzir movimento) |
 | LDI Tama | 4.6.1 |
-| Jack Dream Beer | 0.14.12 (JACK_PREVIEW_VERSION; JACK_VERSION 5.4.1) |
+| Jack Dream Beer | 0.14.14 (JACK_PREVIEW_VERSION; JACK_VERSION 5.4.1) |
 | LDI Lendas | 3.67.3 |
 | Gangues | 3.130.0 |
 | Duelo | 2.8.1 |

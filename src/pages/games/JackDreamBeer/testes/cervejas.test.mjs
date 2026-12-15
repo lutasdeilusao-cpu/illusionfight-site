@@ -116,7 +116,7 @@ test('barril debita ingredientes, rende menos cedo e conserva o teto durante a a
   const cedo = avancar(cheio, BARRIL.intervalo)
   assert.equal(agir(cedo, 'retirarBarril').saldo.barril, 1)
   assert.equal(cheio.saldo.puroMalte, comprado.saldo.puroMalte - BARRIL.custo.puroMalte)
-  assert.equal(cheio.saldo.escura, comprado.saldo.escura - BARRIL.custo.escura)
+  assert.equal(cheio.saldo.escura, comprado.saldo.escura)
   const tarde = avancar(avancar(cheio, 12 * 3600), 12 * 3600)
   assert.equal(rendimentoBarril(tarde.barrilCarvalho, tarde.segundos), BARRIL.max)
   const retirado = agir(tarde, 'retirarBarril')
@@ -185,7 +185,7 @@ test('schema 5 preserva a pilsen, a cura, o XP e dá os prédios vazios pelo ní
   assert.equal(atualizado.saldo.fragmentosChefe, 0)
 })
 
-test('a campanha completa a cadeia e abre a Festa entre 320 e 360 horas simuladas', t => {
+test('a campanha completa a cadeia e abre a Festa entre 80 e 120 horas simuladas', t => {
   const { estado, entradaFesta } = simularCampanha()
   const horas = entradaFesta / 3600
   t.diagnostic(`Entrada da Festa em ${horas.toFixed(2)} h simuladas`)
@@ -194,5 +194,5 @@ test('a campanha completa a cadeia e abre a Festa entre 320 e 360 horas simulada
   assert.ok(estado.cervejaria)
   assert.ok(estado.barrilCarvalho)
   assert.equal(estado.saldo.sonho, 0)
-  assert.ok(horas >= 320 && horas <= 360)
+  assert.ok(horas >= 80 && horas <= 120)
 })

@@ -378,10 +378,10 @@ test('balcão cobra por unidade, aplica níveis e aumenta o limite de estoque', 
   estado = comprar(estado, 'cafe')
   assert.equal(estado.estoqueCura.cafe, 11)
   estado.bando.membros.jack.nivel = 25
-  estado.saldo.escura = 3 * ITENS_CURA.ressaca.preco
+  estado.saldo.notas = 3 * ITENS_CURA.ressaca.preco
   for (let i = 0; i < 3; i++) estado = comprar(estado, 'ressaca')
   assert.equal(estado.estoqueCura.ressaca, 3)
-  assert.equal(estado.saldo.escura, 0)
+  assert.equal(estado.saldo.notas, 0)
   assert.equal(comprar(estado, 'ressaca'), estado)
 })
 
