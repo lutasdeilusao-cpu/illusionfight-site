@@ -204,4 +204,19 @@
   /* tickets na coluna lateral: arte menor para o texto respirar */
   .jdb-interior-controles .jdb-ticket, .jdb-lateral .jdb-ticket { grid-template-columns: 52px minmax(0, 1fr); gap: .45rem; }
   .jdb-interior-controles .jdb-ticket-arte, .jdb-lateral .jdb-ticket-arte { width: 52px; height: 52px; }
+
+  /* Dentro de um local: espalha os painéis pelas duas laterais em vez de empilhar tudo à direita.
+     Esquerda: HUD + rotas do local. Direita: fala do personagem, ação, voltar e diário.
+     O palco fica no meio, centralizado na altura. */
+  .jdb-mundo[data-interior-distribuido="true"] .jdb-interior-controles { display: contents; }
+  .jdb-mundo[data-interior-distribuido="true"] .jdb-interior-palco { align-self: center; }
+  .jdb-mundo[data-interior-distribuido="true"] .jdb-interior-controles > .jdb-balao { grid-area: 3 / 3; }
+  .jdb-mundo[data-interior-distribuido="true"] .jdb-interior-controles > .jdb-acao-grande { grid-area: 4 / 3; }
+  .jdb-mundo[data-interior-distribuido="true"] .jdb-interior-controles > .jdb-voltar { grid-area: 5 / 3; }
+  .jdb-mundo[data-interior-distribuido="true"] .jdb-interior-controles > .jdb-tickets { grid-area: 4 / 1 / 7; display: grid; gap: .6rem; align-content: start; }
+  .jdb-mundo[data-interior-distribuido="true"] .jdb-interior-controles > .jdb-tickets + .jdb-tickets { grid-area: 7 / 1; }
+  .jdb-preview-pagina:has(.jdb-mundo[data-interior-distribuido="true"]) > .jdb-lateral { grid-area: 6 / 3; }
+
+  /* rua: mapa centralizado na altura disponível */
+  .jdb-mundo[data-dentro="false"] > .jdb-cena { align-self: center; }
 }
