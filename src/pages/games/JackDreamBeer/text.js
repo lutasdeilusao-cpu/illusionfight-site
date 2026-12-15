@@ -49,7 +49,7 @@ const textos = {
   pipOcupado: ['Abrindo a janela mini…', 'Opening the mini window…', 'Abriendo la ventana mini…'],
   pipErro: ['O navegador não abriu a janela mini. Tente pelo botão da página.', 'The browser could not open the mini window. Try the button on the page.', 'El navegador no pudo abrir la ventana mini. Prueba con el botón de la página.'],
   savePendente: ['Save pendente. A gravação será retomada automaticamente.', 'Save pending. Saving will resume automatically.', 'Partida pendiente de guardar. Se reanudará automáticamente.'],
-  perigoRequerNivel: ['Próximo perigo no Nv {nivel} do bando', 'Next danger level at crew Lv {nivel}', 'Próximo peligro en el Nv {nivel} del grupo'],
+  perigoRequerNivel: ['Versão mais difícil abre no nível {nivel} do bando', 'Harder version opens at crew level {nivel}', 'La versión más difícil se abre en el nivel {nivel} del grupo'],
   missoes: ['Missões secundárias', 'Side missions', 'Misiones secundarias'],
   missaoVitorias: ['Vença {total} vezes em {alvo}.', 'Win {total} times in {alvo}.', 'Gana {total} veces en {alvo}.'],
   missaoRival: ['Derrote {alvo}.', 'Defeat {alvo}.', 'Derrota a {alvo}.'],
@@ -94,6 +94,14 @@ const textos = {
   alertaChuva: ['a chuva atrasa as rotas (capa resolve)', 'rain slows routes (a raincoat fixes it)', 'la lluvia retrasa las rutas (el impermeable lo evita)'],
   'falaLoja-paje-2': ['O patuá dá fôlego. O soco-inglês abre caminho.', 'The charm keeps you going. The knuckles open the way.', 'El amuleto da aliento. El puño abre camino.'],
   enquantoFora: ['Enquanto você esteve fora', 'While you were away', 'Mientras estabas fuera'],
+  dicaPergunta: ['Quer uma dica?', 'Want a hint?', '¿Quieres una pista?'],
+  dicaConvite: ['Faz tempo que você está no mesmo ponto da história. Posso contar qual é o próximo passo.', 'You have been stuck at the same point of the story for a while. I can tell you the next step.', 'Hace tiempo que estás en el mismo punto de la historia. Puedo decirte el siguiente paso.'],
+  dicaSim: ['Quero uma dica', 'Show me the hint', 'Quiero una pista'],
+  dicaNao: ['Agora não', 'Not now', 'Ahora no'],
+  dicaTitulo: ['Próximo passo', 'Next step', 'Siguiente paso'],
+  dicaOnde: ['Onde: {local}', 'Where: {local}', 'Dónde: {local}'],
+  dicaEntendi: ['Entendi', 'Got it', 'Entendido'],
+  dicaTreinar: ['Para chegar ao nível {nivel}, lute de novo nas rotas que você já venceu. Toque em Automatizar e o Jack luta sozinho, até com o jogo fechado.', 'To reach level {nivel}, fight again on routes you already cleared. Tap Automate and Jack fights on his own, even with the game closed.', 'Para llegar al nivel {nivel}, lucha otra vez en las rutas que ya superaste. Toca Automatizar y Jack lucha solo, incluso con el juego cerrado.'],
   parouSemInsumo: ['Parou sem insumos', 'Stopped without supplies', 'Se detuvo sin suministros'],
   miniParado: ['Nada rodando. Volte e delegue uma rota.', 'Nothing running. Come back and delegate a route.', 'Nada en marcha. Vuelve y delega una ruta.'],
   voltarJogo: ['Abrir o jogo', 'Open the game', 'Abrir el juego'],
@@ -151,7 +159,7 @@ const textos = {
   vitoria: ['Vitória', 'Victory', 'Victoria'],
   derrota: ['Derrota', 'Defeat', 'Derrota'],
   retirada: ['Retirada', 'Retreat', 'Retirada'],
-  rotaDominada: ['Rota dominada. As próximas saídas já podem ser delegadas.', 'Route mastered. Future trips can be delegated.', 'Ruta dominada. Ya puedes delegar los próximos viajes.'],
+  rotaDominada: ['Rota vencida! Agora você pode tocar em Automatizar: o Jack repete esta rota sozinho, até com o jogo fechado.', 'Route cleared! Now you can tap Automate: Jack repeats this route on his own, even with the game closed.', '¡Ruta superada! Ahora puedes tocar Automatizar: Jack repite esta ruta solo, incluso con el juego cerrado.'],
   vitoriaIlha: ['Kronos caiu. O sonho está chegando ao fim.', 'Kronos fell. The dream is coming to an end.', 'Kronos cayó. El sueño está llegando a su fin.'],
   insumosDevolvidos: ['Você trouxe de volta os recursos reservados para a saída.', 'You brought back the supplies reserved for the expedition.', 'Recuperaste los suministros reservados para la expedición.'],
   vida: ['Vida', 'Health', 'Vida'],
@@ -349,7 +357,7 @@ const descricoes = {
 }
 
 const dicas = {
-  bengala: ['Fale com o Pajé antes de sair para a rua.', 'Talk to Pajé before heading out.', 'Habla con el Pajé antes de salir.'],
+  bengala: ['Entre na Barraca do Pajé e fale com ele.', 'Go into Pajé’s Stall and talk to him.', 'Entra en el Puesto del Pajé y habla con él.'],
   onibus: ['Encontre o Ônibus no mapa e prepare a primeira expedição.', 'Find the Bus on the map and prepare the first expedition.', 'Encuentra el Autobús y prepara la primera expedición.'],
   boteco: ['Prepare a expedição no Boteco. A saída acontece à noite.', 'Prepare the Jazz Bar expedition. It departs at night.', 'Prepara la expedición en el bar. Sale de noche.'],
   abrirCais: ['Volte ao Boteco depois da entrega para abrir a travessia.', 'Return to the Jazz Bar after the delivery to open the crossing.', 'Vuelve al bar tras la entrega para abrir la travesía.'],
@@ -635,9 +643,9 @@ Object.assign(textos, {
   treino: ['Treino', 'Training', 'Entrenamiento'],
 })
 Object.assign(dicas, {
-  treino: ['Suba o bando para o nível {nivel} (farme em {rota}).',
-    'Raise the crew to level {nivel} (farm in {rota}).',
-    'Sube el grupo al nivel {nivel} (farmea en {rota}).'],
+  treino: ['Fique mais forte: lute de novo em {rota} até o bando chegar ao nível {nivel}. Toque em Automatizar e o Jack luta sozinho, até com o jogo fechado.',
+    'Get stronger: fight {rota} again until the crew reaches level {nivel}. Tap Automate and Jack fights on his own, even with the game closed.',
+    'Hazte más fuerte: lucha otra vez en {rota} hasta que el grupo llegue al nivel {nivel}. Toca Automatizar y Jack lucha solo, incluso con el juego cerrado.'],
 })
 Object.assign(textos, {
   'falaLoja-penhores': [

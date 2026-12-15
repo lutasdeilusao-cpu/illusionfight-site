@@ -335,6 +335,11 @@ html:has(.jdb-preview[data-com-doca="true"]) {
 .jdb-ausencia-caixa > p { grid-column: 1 / -1; text-align: center; }
 .jdb-ausencia-caixa > button { grid-column: 1 / -1; justify-self: center; margin-top: .4rem; }
 .jdb-ausencia-parou { color: #ff9a9a !important; }
+/* Dica para quem está parado: mesma caixa da ausência, com fala maior e botões lado a lado */
+.jdb-dica .jdb-ausencia-caixa { grid-template-columns: 1fr; grid-template-areas: "titulo" "fala" "onde" "acoes"; }
+.jdb-dica .jdb-ausencia-caixa > p { grid-column: auto; text-align: left; }
+.jdb-dica .jdb-ausencia-caixa > .jdb-dica-onde { grid-area: onde; color: #59e6ff; }
+.jdb-dica-acoes { grid-area: acoes; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: .4rem; }
 
 /* ---------- Janela mini (Picture-in-Picture) ---------- */
 .jdb-pip-corpo { margin: 0; background: #070b16; color: #e8ecff; font-family: "Pixelify Sans", system-ui, sans-serif; }
