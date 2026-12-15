@@ -30,7 +30,9 @@
   .jdb-preview:not([data-tela="titulo"]):not([data-tela="intro"]) .jdb-preview-pagina[data-colunas="true"] {
     display: grid;
     width: min(100%, 118rem);
-    grid-template-columns: clamp(9.5rem, 14%, 14.5rem) minmax(0, 1fr) clamp(13rem, 20%, 20rem);
+    /* colunas laterais iguais: o palco do meio fica no centro exato da tela */
+    grid-template-columns: clamp(13rem, 22%, 22rem) minmax(0, 1fr) clamp(13rem, 22%, 22rem);
+    margin-inline: auto;
     grid-template-rows: repeat(5, auto) minmax(0, 1fr);
     gap: .5rem .85rem;
     align-items: start;
@@ -45,7 +47,7 @@
     position: sticky;
     inset: 0 auto auto;
     grid-area: 1 / 1 / 2 / -1;
-    justify-content: flex-start;
+    justify-content: center;
     align-items: center;
     gap: .25rem;
     padding: .2rem .3rem;
@@ -78,6 +80,9 @@
     grid-template-columns: minmax(0, 1fr) auto;
     text-align: left;
     padding: .45rem .4rem;
+    /* ocupa a coluna inteira, espelhando os cartões da direita */
+    width: 100%;
+    justify-self: stretch;
   }
 
   .jdb-hud-botoes:empty { display: none; }
@@ -109,7 +114,14 @@
     max-height: none;
     height: auto;
     aspect-ratio: 2 / 3;
+    justify-self: center;
   }
+
+  .jdb-mundo[data-interior-distribuido="true"] .jdb-interior-palco,
+  .jdb-automaticas-espera { justify-self: center; width: 100%; }
+
+  /* cartões das laterais: texto quebra dentro da moldura em vez de vazar */
+  .jdb-lateral > *, .jdb-interior-controles > *, .jdb-luta-controles > * { min-width: 0; max-width: 100%; }
 
   .jdb-mundo[data-dentro="false"] > .jdb-balao-rua,
   .jdb-interior-controles,
@@ -188,4 +200,8 @@
   .jdb-preview .jdb-ausencia { position: absolute; overscroll-behavior: none; }
   .jdb-preview:has(.jdb-ausencia) .jdb-preview-pagina { overflow: hidden; }
   .jdb-preview .jdb-avisos-nivel { position: absolute; inset-inline: 0; top: 4.7rem; }
+
+  /* tickets na coluna lateral: arte menor para o texto respirar */
+  .jdb-interior-controles .jdb-ticket, .jdb-lateral .jdb-ticket { grid-template-columns: 52px minmax(0, 1fr); gap: .45rem; }
+  .jdb-interior-controles .jdb-ticket-arte, .jdb-lateral .jdb-ticket-arte { width: 52px; height: 52px; }
 }
