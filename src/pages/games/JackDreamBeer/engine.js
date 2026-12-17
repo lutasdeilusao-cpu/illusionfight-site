@@ -679,6 +679,13 @@ export function treinoAtual(estado) {
   const id = TRILHA.find(t => !(FLAG_DA_TAREFA[t] ? estado.flags[FLAG_DA_TAREFA[t]] : estado.concluidas[t]))
   return ROTA_DE_TREINO[id] && !muroAberto(estado, id) ? { rota: ROTA_DE_TREINO[id], nivel: NIVEL_MURO[id], proxima: id } : null
 }
+// 48 h no mesmo objetivo (tempo de jogo, que corre também com o jogo fechado) e o jogo oferece uma dica
+export const ESPERA_DICA = 48 * 3600
+export function precisaDeDica(estado) {
+  const { dica, segundos } = estado
+  if (!dica || dica.alvo === 'final' || dica.alvo !== tarefaAtual(estado)) return false
+  return segundos - dica.desde >= ESPERA_DICA && segundos >= (dica.adiada ?? 0)
+}
 export function tarefaAtual(estado) {
   for (const id of TRILHA) {
     const feito = FLAG_DA_TAREFA[id] ? estado.flags[FLAG_DA_TAREFA[id]] : estado.concluidas[id]
@@ -767,6 +774,13 @@ function reduzirAcao(estado, acao) {
       return equiparMembro(base, acao.membro ?? acao.extra ?? 'jack', id)
     case 'curaAuto':
       return typeof id === 'boolean' ? { ...base, curaAuto: id } : estado
+    // Dica para quem está parado: 'marcar' guarda quando o objetivo atual começou; 'adiar' pede 48 h de silêncio.
+    case 'dica': {
+      const alvo = tarefaAtual(estado)
+      if (id === 'marcar') return estado.dica?.alvo === alvo ? estado : { ...estado, dica: { alvo, desde: estado.segundos, adiada: null } }
+      if (id === 'adiar' && estado.dica) return { ...estado, dica: { ...estado.dica, adiada: estado.segundos + ESPERA_DICA } }
+      return estado
+    }
     case 'tutorialCura':
       return base.flags.tutorialCura ? estado : { ...base, flags: { ...base.flags, tutorialCura: true } }
     case 'cura':

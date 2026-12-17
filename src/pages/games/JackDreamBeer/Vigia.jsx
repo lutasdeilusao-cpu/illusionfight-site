@@ -181,6 +181,48 @@ export function Ausencia({ relatorio, t, fechar }) {
   )
 }
 
+// Jogador parado 48 h no mesmo objetivo: pergunta se quer ajuda e, se sim, mostra o próximo passo.
+export function DicaParado({ aberta, t, texto, onde, aceitar, adiar }) {
+  const [vendo, setVendo] = useState(false)
+  useEffect(() => { if (!aberta) setVendo(false) }, [aberta])
+  useEffect(() => {
+    if (!aberta) return undefined
+    const tecla = evento => {
+      const caixa = document.querySelector('.jdb-dica')
+      if (evento.key === 'Escape') { evento.preventDefault(); adiar() }
+      else if (evento.key === 'Tab' && caixa) { evento.preventDefault(); caixa.querySelector('button')?.focus() }
+    }
+    document.addEventListener('keydown', tecla, true)
+    return () => document.removeEventListener('keydown', tecla, true)
+  }, [aberta, adiar])
+  if (!aberta) return null
+  return (
+    <div className="jdb-ausencia jdb-dica" role="dialog" aria-modal="true" aria-labelledby="jdb-dica-t">
+      <div className="jdb-balao jdb-ausencia-caixa">
+        <img className="jdb-balao-retrato" src={arteJack('retrato-paje')} alt="" />
+        <h2 id="jdb-dica-t">{vendo ? t('dicaTitulo') : t('dicaPergunta')}</h2>
+        {vendo ? (
+          <>
+            <p>{texto}</p>
+            {onde && <p className="jdb-dica-onde">{t('dicaOnde').replace('{local}', onde)}</p>}
+            <div className="jdb-dica-acoes">
+              <button type="button" className="jdb-preview-principal" autoFocus onClick={aceitar}>{t('dicaEntendi')}</button>
+            </div>
+          </>
+        ) : (
+          <>
+            <p>{t('dicaConvite')}</p>
+            <div className="jdb-dica-acoes">
+              <button type="button" className="jdb-preview-principal" autoFocus onClick={() => setVendo(true)}>{t('dicaSim')}</button>
+              <button type="button" onClick={adiar}>{t('dicaNao')}</button>
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  )
+}
+
 export function MiniJack({ janela, estado, t, objetivo, nomeObjetivo, duracao, fechar }) {
   if (!janela) return null
   const { saldo, rotas, segundos, batalha } = estado

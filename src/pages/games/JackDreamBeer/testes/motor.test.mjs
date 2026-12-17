@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { avancar, bloqueioLocal, limiteEstoqueCura, migrarEstadoJack, novaPartida, perigo, recrutarPorMarco, reduzir, simular,
-  VERSAO_SAVE } from '../engine.js'
+  VERSAO_SAVE, ESPERA_DICA, precisaDeDica, tarefaAtual } from '../engine.js'
 import { atributosMembro, donoDoItem, podeEquipar, recrutarMembro } from '../bando.js'
 import { ALBUM } from '../album.js'
 import { CONFRONTOS, criarBatalhaDeBando, filaDeTurnos, LIMITE_PASSOS, nivelAberto, passoCombate, resumirCombate, SEGUNDOS_POR_PASSO } from '../combate.js'
@@ -378,10 +378,10 @@ test('balcão cobra por unidade, aplica níveis e aumenta o limite de estoque', 
   estado = comprar(estado, 'cafe')
   assert.equal(estado.estoqueCura.cafe, 11)
   estado.bando.membros.jack.nivel = 25
-  estado.saldo.escura = 3 * ITENS_CURA.ressaca.preco
+  estado.saldo.notas = 3 * ITENS_CURA.ressaca.preco
   for (let i = 0; i < 3; i++) estado = comprar(estado, 'ressaca')
   assert.equal(estado.estoqueCura.ressaca, 3)
-  assert.equal(estado.saldo.escura, 0)
+  assert.equal(estado.saldo.notas, 0)
   assert.equal(comprar(estado, 'ressaca'), estado)
 })
 
@@ -608,4 +608,23 @@ test('8h de ausência com 3 rotas e 3 membros em menos de 1,5 s', t => {
     assert.ok(final.concluidas[rota] > 100, rota)
     assert.ok(final.rotas[rota].auto, rota)
   }
+})
+
+test('oferece dica depois de 48 h no mesmo objetivo e respeita o "agora não"', () => {
+  let estado = reduzir({ ...novaPartida(), tela: 'mapa' }, { tipo: 'dica', id: 'marcar' })
+  const alvo = tarefaAtual(estado)
+  assert.deepEqual(estado.dica, { alvo, desde: 0, adiada: null })
+  assert.strictEqual(reduzir(estado, { tipo: 'dica', id: 'marcar' }), estado)
+  estado = { ...estado, segundos: ESPERA_DICA - 1 }
+  assert.equal(precisaDeDica(estado), false)
+  estado = { ...estado, segundos: ESPERA_DICA }
+  assert.equal(precisaDeDica(estado), true)
+  estado = reduzir(estado, { tipo: 'dica', id: 'adiar' })
+  assert.equal(precisaDeDica(estado), false)
+  assert.equal(precisaDeDica({ ...estado, segundos: 2 * ESPERA_DICA }), true)
+  // objetivo novo zera a contagem
+  const outro = { ...estado, flags: { ...estado.flags, bengala: true } }
+  assert.notEqual(tarefaAtual(outro), alvo)
+  assert.equal(precisaDeDica(outro), false)
+  assert.equal(reduzir(outro, { tipo: 'dica', id: 'marcar' }).dica.desde, outro.segundos)
 })

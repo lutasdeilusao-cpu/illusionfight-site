@@ -335,6 +335,13 @@ html:has(.jdb-preview[data-com-doca="true"]) {
 .jdb-ausencia-caixa > p { grid-column: 1 / -1; text-align: center; }
 .jdb-ausencia-caixa > button { grid-column: 1 / -1; justify-self: center; margin-top: .4rem; }
 .jdb-ausencia-parou { color: #ff9a9a !important; }
+/* Dica para quem está parado: mesma caixa da ausência, com fala maior e botões lado a lado */
+.jdb-dica .jdb-ausencia-caixa { grid-template-columns: 1fr; grid-template-areas: "titulo" "fala" "onde" "acoes"; }
+.jdb-dica .jdb-ausencia-caixa > p { grid-column: auto; text-align: left; }
+.jdb-dica .jdb-ausencia-caixa > .jdb-dica-onde { grid-area: onde; color: #59e6ff; }
+.jdb-dica-acoes { grid-area: acoes; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .6rem; margin-top: .6rem; }
+.jdb-dica-acoes > button { flex: 0 1 auto; width: auto; min-width: 9rem; margin: 0; }
+.jdb-dica .jdb-ausencia-caixa { width: min(100%, 34rem); height: auto; max-height: none; overflow: visible; }
 
 /* ---------- Janela mini (Picture-in-Picture) ---------- */
 .jdb-pip-corpo { margin: 0; background: #070b16; color: #e8ecff; font-family: "Pixelify Sans", system-ui, sans-serif; }
@@ -364,7 +371,7 @@ html:has(.jdb-preview[data-com-doca="true"]) {
 .jdb-medalha:active, .jdb-lugar:active { background-image: url("./arte/ui-medalha-press.webp"); }
 .jdb-medalha:disabled { background-image: url("./arte/ui-medalha-bloq.webp"); }
 .jdb-preview .jdb-doca button:is(:hover, :focus-visible) img { background-image: url("./arte/ui-medalha-foco.webp"); }
-.jdb-ticket { border-image: url("./arte/ui-ticket.webp") 12% 26% 12% 5% fill / 12px 64px 12px 10px stretch; padding-right: .3rem; }
+.jdb-ticket { border-image: url("./arte/ui-ticket.webp") 12% 26% 12% 5% fill / 12px 64px 12px 10px stretch; padding-right: calc(64px - 14px + .3rem); } /* o canhoto com o carimbo vermelho fica livre do texto */
 .jdb-ticket-carimbo { right: 6px; top: 50%; translate: 0 -50%; border: 0; }
 
 /* ---------- Cena noir: luz, filme, vida ---------- */
