@@ -1,5 +1,59 @@
 [
  {
+  "data": "2026-12-17",
+  "area": null,
+  "texto": "Atualiza jogos, documentação e ferramentas locais do SiteLDI",
+  "versao": null
+ },
+ {
+  "data": "2026-12-16",
+  "area": "qa",
+  "texto": "script de prints dos minijogos do Lendas em Chrome real, desktop Full HD",
+  "versao": null
+ },
+ {
+  "data": "2026-12-16",
+  "area": "qa",
+  "texto": "script de prints dos minijogos do Lendas em Chrome real, desktop Full HD",
+  "versao": null
+ },
+ {
+  "data": "2026-12-15",
+  "area": "Jack",
+  "texto": "desktop distribui painéis nas duas laterais dentro dos locais e centraliza o palco na altura",
+  "versao": "10.487.194"
+ },
+ {
+  "data": "2026-12-15",
+  "area": "Jack",
+  "texto": "desktop centralizado — colunas simétricas, palco e abas no centro, dica mais larga, texto livre do carimbo",
+  "versao": "10.487.193"
+ },
+ {
+  "data": "2026-12-15",
+  "area": "Jack",
+  "texto": "dica do Pajé para quem fica 48 h no mesmo objetivo e textos mais claros para leigo",
+  "versao": "10.487.192"
+ },
+ {
+  "data": "2026-12-15",
+  "area": "Jack",
+  "texto": "campanha em ~1 mês para quem joga 2x por dia, começo rápido e fim do travamento da escura",
+  "versao": "10.487.191"
+ },
+ {
+  "data": "2026-12-15",
+  "area": "Jack",
+  "texto": "luta restaurada do save não repete a aproximação do inimigo",
+  "versao": "10.487.190"
+ },
+ {
+  "data": "2026-12-14",
+  "area": "Trunfo",
+  "texto": "ajustar controle, legibilidade e retomada de partidas",
+  "versao": null
+ },
+ {
   "data": "2026-12-12",
   "area": "Tama",
   "texto": "sprites PNG transparentes entregador-hit e entregador-turbo integrados",
@@ -844,59 +898,5 @@
   "area": "Jack Dream Beer",
   "texto": "jogo de upagem (XP e nível por personagem, itens exclusivos por nível, muros por nível), álbum com 92 inimigos oficiais, 21 missões, save no servidor",
   "versao": "10.487.64"
- },
- {
-  "data": "2026-12-05",
-  "area": "Lendas",
-  "texto": "\"Como jogar\" na 1ª vez de cada jogo e mecânica do duelo (pular / pular todas), pt/en/es",
-  "versao": null
- },
- {
-  "data": "2026-12-05",
-  "area": "Lendas",
-  "texto": "tutorial (1ª luta) também em melhor de 3; explicação nota a nota só no round 1",
-  "versao": null
- },
- {
-  "data": "2026-12-05",
-  "area": "Lendas",
-  "texto": "dificuldade da campanha (fácil/médio/difícil, escolhida antes da 1ª luta, grana maior no difícil) + aura de poder nos lutadores, retratos e notas",
-  "versao": null
- },
- {
-  "data": "2026-12-05",
-  "area": "Lendas",
-  "texto": "tecla a mais fora de acorde dá daninho e não trava mais a tecla",
-  "versao": null
- },
- {
-  "data": "2026-12-05",
-  "area": "Lendas",
-  "texto": "corrige teclas mortas no round 2 (música não ligava depois do FIGHT!, trava do poder presa), dano por tolerância de erros, rajada/afobado mais leves, acorde por chegada + robô jogador",
-  "versao": null
- },
- {
-  "data": "2026-12-05",
-  "area": "Lendas",
-  "texto": "rota /games/ldi/luta/admin (só admin) com todas as lutas liberadas",
-  "versao": null
- },
- {
-  "data": "2026-12-05",
-  "area": "Jack Dream Beer",
-  "texto": "campanha Marelia 1951 vira o jogo oficial em /games/jackcandy; JackCandy antigo descartado",
-  "versao": "10.487.61"
- },
- {
-  "data": "2026-12-05",
-  "area": "painel de novidades",
-  "texto": "as 3 entradas de 02/12 (v10.484.0–10.484.2) que ficaram de fora",
-  "versao": null
- },
- {
-  "data": "2026-12-05",
-  "area": "sitemap",
-  "texto": "datas de lastmod atualizadas pelo build",
-  "versao": null
  }
 ]
