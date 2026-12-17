@@ -13,6 +13,7 @@ Este arquivo é a **porta de entrada** pra qualquer IA (Claude, Gemini, Codex, Q
 
 | Vai mexer em… | Leia |
 |---|---|
+| Assumir o comando (IA anterior sem cota) | [docs/agentes/PASSAGEM.md](docs/agentes/PASSAGEM.md) |
 | Quem faz o quê entre as IAs, como delegar | [docs/agentes/IAS.md](docs/agentes/IAS.md) |
 | Qualquer mudança que vai pro ar (versão, build, commit, deploy) | [docs/agentes/DEPLOY.md](docs/agentes/DEPLOY.md) |
 | Código em geral: stack, arquitetura, hurdles técnicos, limites | [docs/agentes/CODIGO.md](docs/agentes/CODIGO.md) |
@@ -22,13 +23,15 @@ Este arquivo é a **porta de entrada** pra qualquer IA (Claude, Gemini, Codex, Q
 | LDI Gangues | [docs/agentes/JOGO_GANGUES.md](docs/agentes/JOGO_GANGUES.md) |
 | LDI Lendas | [docs/agentes/JOGO_LENDAS.md](docs/agentes/JOGO_LENDAS.md) |
 | Jack Dream Beer | [docs/agentes/JOGO_JACK.md](docs/agentes/JOGO_JACK.md) |
-| LDI Tama | [docs/agentes/JOGO_TAMA.md](docs/agentes/JOGO_TAMA.md) |
+| Onde fica cada pasta/arquivo da LDI (arte, docs, webtoon, vídeos) | [docs/agentes/ONDE_ESTA_TUDO.md](docs/agentes/ONDE_ESTA_TUDO.md) |
+| LDI Tama (+ unificação Unity/Web, sync de conteúdo) | [docs/agentes/JOGO_TAMA.md](docs/agentes/JOGO_TAMA.md), [docs/agentes/TAMA_UNIFICACAO.md](docs/agentes/TAMA_UNIFICACAO.md) |
 | LDI Controller (celular como controle) | [docs/agentes/CONTROLLER.md](docs/agentes/CONTROLLER.md) |
 | Outros jogos (Tatics, Arena, Duelo, Top Trumps, minigames) | [docs/agentes/JOGOS_OUTROS.md](docs/agentes/JOGOS_OUTROS.md) |
 | Quadrinhos / WEB SHARD / WEBTOON | [docs/agentes/WEBSHARD.md](docs/agentes/WEBSHARD.md) |
 | Shorts, dublagem, vozes, agenda | [docs/agentes/SHORTS_E_VOZ.md](docs/agentes/SHORTS_E_VOZ.md) |
 | Gerar imagem (ChatGPT via Chrome), Blender/3D | [docs/agentes/IMAGEM_E_CHROME.md](docs/agentes/IMAGEM_E_CHROME.md) |
 | SEO, IndexNow, redes sociais | [docs/agentes/MARKETING_SEO.md](docs/agentes/MARKETING_SEO.md) |
+| Vagas/contratação no LinkedIn (sempre Google Forms, limites da vaga grátis) | [docs/agentes/VAGAS_LINKEDIN.md](docs/agentes/VAGAS_LINKEDIN.md) |
 | Rotas, versões de cada página, inventário de componentes | [SITE_MAP.md](SITE_MAP.md) |
 
 ## Regras que valem sempre
@@ -37,7 +40,7 @@ Este arquivo é a **porta de entrada** pra qualquer IA (Claude, Gemini, Codex, Q
 - **Toda mudança sobe versão**: `SITE_VERSION` (patch) em `src/config/version.js` + a do jogo tocado + `SITE_MAP.md`. Fluxo completo em DEPLOY.
 - **Commit seletivo**: `git add` só dos arquivos da tarefa, nunca `git add -A` (no Linux a pasta do Windows mostra centenas de falsos "modificados").
 - **Commit leva a autoria da IA** no fim: `Feito-por: gemini-neon | codex | opencode | qwen-local | claude-sonnet | claude-opus`.
-- **[CRÍTICO] Hierarquia das IAs (Isaias, 10/12/2026)**: o **Claude Opus** comanda e revisa. Quem faz o trabalho é, nesta ordem: **IA local** (o PC fica livre o dia inteiro: todo trabalho pesado vai pra ela primeiro), **Gemini 4 Neon** (`agy`, Gemini Pro) e **Codex** (`codex`). OpenCode grátis ajuda no braçal de texto. **Subagente Sonnet ou Haiku é último recurso**: só quando nenhum dos outros serve, com o motivo escrito no relatório. Ver IAS.
+- **[CRÍTICO] Hierarquia das IAs (Isaias, 10/12/2026 noite)**: **Claude Opus** comanda e revisa. **Neon** (`agy`) é a primeira escolha pra tudo que for delegado. **Workers**: OpenCode (DeepSeek e Big Pickle) e a IA local (braçal, lotes, vigias). **Codex** só pra necessidade bem clara ou ajuda pontual. Subagente Sonnet/Haiku: último recurso, com motivo no relatório. Ver IAS.
 - **[CRÍTICO] Economia do Claude**: o limite de 5 h acabou em 41 min em 10/12/2026. Siga a seção "Economia de tokens" abaixo em toda sessão.
 - **Nada de texto fixo na tela**: toda string passa pelo i18n em **PT, EN e ES**.
 - **Sem `style={{}}`** pra propriedade visual: CSS em arquivo.
@@ -49,6 +52,8 @@ Este arquivo é a **porta de entrada** pra qualquer IA (Claude, Gemini, Codex, Q
 - **Verificar antes de afirmar**: confira estado (arquivo, processo, log) e no ar antes de dizer "pronto". Ajuste visual só é pronto com print de 360 a 1366 px.
 - **Sem versões de arquivo**: refazer é sobrescrever no mesmo lugar; apagar teste e reprovado.
 - **Todo processo pesado em baixa prioridade e com núcleos separados** (Unity, navegador/Playwright/vite, render/ffmpeg/Gradle, IA local): regras na seção "PC compartilhado" abaixo. Render e Gradle já travaram o PC.
+- **[CRÍTICO] Prioridade máxima — Esteira dedicada de QA e Testes no Redmi Note 8 (Isaias, 11/12/2026)**: sempre que a esteira dedicada (**Redmi Note 8** — Debian 12 ARM64, Node 22, `playwright-core`, Chrome Headless Shell 160, `ssh -p 2222 root@192.168.100.243`, usando túnel reverso `ssh -R PORTA:127.0.0.1:PORTA` para servidores em loopback) estiver disponível, **a prioridade é rodar lá ANTES de usar o PC principal**. Vale para **QA** (jogar o jogo e testar o produto com comportamento humano real, QA caos, fluxos completos, layouts e regressões — QA é diferente de teste técnico) **e também para testes de código** (unitários, integração, smoke, e2e). Só rode no PC principal (com `nice`/`ionice`/`taskset`) se a esteira estiver indisponível ou incompatível com a tarefa.
+- **[CRÍTICO] Passagem de bastão**: quem comanda mantém `docs/agentes/PASSAGEM.md` atualizado **durante** a tarefa, pra outra IA continuar se a cota acabar (`scripts/assumir.sh neon|codex|opencode`).
 - **Fale português** com o Isaias.
 
 ## Economia de tokens (Isaias, 10/12/2026)
@@ -62,6 +67,7 @@ Por quê: em 10/12/2026 o limite de 5 h do Claude acabou em 41 min e a semana fo
 - **Subagente do Claude (Sonnet/Haiku) é último recurso**: no máximo 1 por sessão por vez, e diga no relatório por que os outros não serviram.
 - **[CRÍTICO] Vigia é das IAs menores, nunca do Opus** (Isaias, 10/12/2026: "é só vigilância"). Robô de QA, fila, funil e qualquer acompanhamento de hora em hora rodam como script do Linux (`nohup`/`systemd --user`/`cron`) gravando um relatório em arquivo; se precisar de leitura ou análise automática, quem faz é a IA local (ou OpenCode grátis). Nada de `CronCreate`, `Monitor` ou subagente do Claude pra vigiar. O Opus só lê o relatório pronto quando o Isaias pedir ou quando o vigia avisar de um problema.
 - **Log e print com economia**: `grep`/`tail` no log, nunca o arquivo inteiro; prints juntados numa montagem só por verificação.
+- **Revisão de código com Open Code Review (`ocr`, Alibaba)**: antes de gastar contexto do Opus revisando diff grande, rode `ocr review --audience agent` (ou a skill `open-code-review` / `open-code-review-delegate`). Ele filtra arquivos e aplica regras determinísticas antes de acionar a IA (~14× menos tokens e ~5× mais precisão); como tem recall menor, use como **filtro inicial** antes da revisão final/humana. Detalhes em `docs/agentes/IAS.md`.
 - **Depois de um bloqueio de limite**, volte uma sessão por vez, não todas no mesmo minuto (cada uma regrava o contexto inteiro no cache).
 
 ## PC compartilhado: prioridade baixa e núcleos separados

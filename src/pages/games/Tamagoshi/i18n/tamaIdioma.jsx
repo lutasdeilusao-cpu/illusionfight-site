@@ -1,7 +1,8 @@
 /* Idioma do Tama (7 idiomas: pt, en, es, ja, ko, zh-Hans, zh-Hant).
  *
- * O portal web só fala pt/en/es; o APK pode fornecer um idioma asiático
- * detectado no Android. Uma escolha asiática no menu tem prioridade.
+ * O portal só fala pt/en/es; os asiáticos existem só dentro do Tama.
+ * Regra: o idioma do jogo = escolha do jogador no menu (override guardado
+ * no aparelho, só para os asiáticos) ou, sem override, o idioma do portal.
  * Os textos vêm de conteudo/i18n/<idioma>.json (gerado do Unity pelo
  * scripts/tama-sync.py) + i18n/web-<idioma>.json (chaves que só o web tem,
  * só para os 4 asiáticos; pt/en/es seguem com src/i18n/tama e games).
@@ -10,7 +11,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, useSyncExternalStore, useCallback } from 'react'
 import { LanguageContext, useLanguage } from '../../../../context/LanguageContext'
 import { tamaAsset } from '../engine/tamaAssets'
-import { resolverLocaleTama } from '../engine/tamaLocale'
 import fonteJa from '../fontes/tama-cjk-ja.woff2?url'
 import fonteKo from '../fontes/tama-cjk-ko.woff2?url'
 import fonteHans from '../fontes/tama-cjk-zh-Hans.woff2?url'
@@ -127,7 +127,7 @@ function mesclar(a, b) {
 export function TamaIdiomaProvider({ children }) {
   const portal = useLanguage()
   const override = useSyncExternalStore(assinar, lerSnap, () => null)
-  const idioma = resolverLocaleTama(portal.locale, override)
+  const idioma = override || (DO_PORTAL.includes(portal.locale) ? portal.locale : 'en')
   useEffect(() => {
     carregarRotulos()
     // botões do seletor = arte da Unity (UI/botao-normal, UI/botao-foco), 9-slice no CSS

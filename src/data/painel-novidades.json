@@ -1,5 +1,77 @@
 [
  {
+  "data": "2026-12-12",
+  "area": "Tama",
+  "texto": "sprites PNG transparentes entregador-hit e entregador-turbo integrados",
+  "versao": "10.487.188"
+ },
+ {
+  "data": "2026-12-11",
+  "area": "Tama",
+  "texto": "subir âncora das rodas da moto no Entregador para o centro exato da faixa",
+  "versao": "10.487.187"
+ },
+ {
+  "data": "2026-12-11",
+  "area": "Tama",
+  "texto": "QA visual e funcional completo nos 7 empregos (Neon + Codex + Copilot)",
+  "versao": "10.487.186"
+ },
+ {
+  "data": "2026-12-11",
+  "area": "Tama",
+  "texto": "Entregador alinhado ao centro das 3 faixas, swipe vertical e SFX por obstáculo",
+  "versao": "10.487.185"
+ },
+ {
+  "data": "2026-12-11",
+  "area": "Tama",
+  "texto": "envolver /tama/empregos com TamaIdiomaProvider e readerMode",
+  "versao": "10.487.184"
+ },
+ {
+  "data": "2026-12-11",
+  "area": "Tama",
+  "texto": "corrigir lista e abertura dos 7 empregos em /tama/empregos",
+  "versao": "10.487.183"
+ },
+ {
+  "data": "2026-12-11",
+  "area": "Tama",
+  "texto": "rota admin temporária /tama/empregos para QA mobile dos 7 empregos",
+  "versao": "10.487.182"
+ },
+ {
+  "data": "2026-12-11",
+  "area": null,
+  "texto": "Porta LDI Tama 4.7.0 para portal e Android",
+  "versao": "10.487.181"
+ },
+ {
+  "data": "2026-12-11",
+  "area": null,
+  "texto": "Super Trunfo Confronto oficial em /games/toptrumps",
+  "versao": "10.487.180"
+ },
+ {
+  "data": "2026-12-11",
+  "area": "Home",
+  "texto": "carrossel principal não dispara mais com \"reduzir movimento\"",
+  "versao": "10.487.177"
+ },
+ {
+  "data": "2026-12-10",
+  "area": "ESTADO",
+  "texto": "QA ponta a ponta do Lendas em andamento",
+  "versao": null
+ },
+ {
+  "data": "2026-12-11",
+  "area": "Site",
+  "texto": "páginas institucionais sem <main> aninhado (v10.487.176)",
+  "versao": null
+ },
+ {
   "data": "2026-12-11",
   "area": "Site",
   "texto": "correções do relatório de QA da Fernanda (v10.487.175)",
@@ -826,77 +898,5 @@
   "area": "sitemap",
   "texto": "datas de lastmod atualizadas pelo build",
   "versao": null
- },
- {
-  "data": "2026-12-05",
-  "area": null,
-  "texto": "Tira o graphify-out do git (gerado localmente, fica só no .gitignore)",
-  "versao": null
- },
- {
-  "data": "2026-12-05",
-  "area": "Jack Dream Beer 0.10.0",
-  "texto": "campanha Marelia 1951 com bando de 3, 28 lutas e farm de idle RPG",
-  "versao": "10.487.60"
- },
- {
-  "data": "2026-12-05",
-  "area": "Lendas",
-  "texto": "notas com espaçamento mínimo por luta (mais folga no celular, rajada inclusive) e artes de FIGHT/VITÓRIA/DERROTA/VS/logo sem corte nas bordas",
-  "versao": "10.487.59"
- },
- {
-  "data": "2026-12-05",
-  "area": "Lendas",
-  "texto": "Duelo em rounds de verdade (música recomeça, sequência própria e fixa por round), todo erro custa vida, punição de teclas juntas, acordes, apresentação VS e FIGHT!, relatório por round com 1-3 estrelas e recorde, lista de batalhas, logo oficial LDI LENDAS / LDI LEYENDAS / IF LEGENDS, alinhamento do HUD",
-  "versao": "10.487.58"
- },
- {
-  "data": "2026-12-05",
-  "area": "Jack Dream Beer",
-  "texto": "5 rotas de farm, níveis 1–5, espólio, melhorias +1 a +5, luta automática simulada, VFX e SFX de batalha e fim do deslize",
-  "versao": "10.487.57"
- },
- {
-  "data": "2026-12-05",
-  "area": null,
-  "texto": "Mantém o status da expedição fora do canhoto do bilhete",
-  "versao": "10.487.56"
- },
- {
-  "data": "2026-12-05",
-  "area": null,
-  "texto": "Centraliza o retrato do Jack no aviso de ausência",
-  "versao": "10.487.55"
- },
- {
-  "data": "2026-12-05",
-  "area": "Lendas",
-  "texto": "Duelo redesenhado (HJKL, rounds melhor de 3, poder no Espaço com U/I, barra de energia de arte, falas, penalidade de martelar) + robô de precisão + esconderijos no vestiário",
-  "versao": null
- },
- {
-  "data": "2026-12-04",
-  "area": "Gangues",
-  "texto": "painel do QR do controle confinado à coluna (auditoria de CSS)",
-  "versao": null
- },
- {
-  "data": "2026-12-04",
-  "area": "Cria o LDI Controller",
-  "texto": "celular vira controle do Gangues e do Lendas por QR Code",
-  "versao": null
- },
- {
-  "data": "2026-12-04",
-  "area": "Gangues",
-  "texto": "Laje rebalanceada (QA ~105 min), cutscene final + motor de cutscene em camadas e Intro",
-  "versao": "10.487.55"
- },
- {
-  "data": "2026-12-04",
-  "area": null,
-  "texto": "Redesenha o Jack Dream Beer em noir anos 50: cidade com luz por lugar, clima, cena viva, itens, maleta e modo de trabalho",
-  "versao": "10.487.54"
  }
 ]

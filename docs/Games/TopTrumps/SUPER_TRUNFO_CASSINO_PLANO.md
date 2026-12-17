@@ -36,6 +36,8 @@ Ideia: como os campeonatos com limite de nível dos jogos de monstrinho e as mes
 
 **Nível da carta (1–100):** calculado do orçamento (soma dos pontos médios das 9 faixas, normalizada entre a carta mais fraca e a mais forte do baralho inteiro). Aparece na carta e na coleção. Deck da mesa = 5 cartas escolhidas da coleção do slot.
 
+**Teto de nível / nivelamento (Isaias, 09/12):** se faltar carta pra montar o deck de uma mesa ou copa, a carta acima do limite NÃO é proibida: ela entra **capada** no nível máximo da mesa (faixas reescaladas pra caber no orçamento daquele nível, mantendo o "jeito" da carta: quem é forte em potência continua mais forte em potência). Também dá pra **realinhar** o número de cartas por deck da mesa (ex.: 3 em vez de 5) pra caber com coleção pequena. A carta mostra o selo "nivelada" com o nível original riscado. Desenho detalhado: Neon (prioridade) + Codex (script de balanço).
+
 **Mesas (partida avulsa, a qualquer hora):**
 | Mesa | Regra do deck | Entrada (aposta mín.–máx. por turno) | Libera |
 |---|---|---|---|
@@ -116,3 +118,44 @@ Vencer copas dá **troféus** (vitrine na Coleção) e libera mesas maiores; o c
 4. **Loja e packs** (3–4 dias): vitrine, abertura com animação, repetida→ficha. *Ciclo completo jogar → apostar → comprar.*
 5. **Migração + QA final** (1,5–2 dias): desligar o sistema antigo, +500 pra contas antigas, prints 360→1366 + texto 130% + toque/mouse/teclado/gamepad.
 - **Total:** 13–20 dias-dev (Neon estima 13, Codex 15–20; planejar pelo maior). Código pelo Gemini Neon, revisão e publicação pelo Opus, arte pela automação.
+
+## §8 Jogo final: conteúdo completo (pedido do Isaias, 10/12/2026)
+
+Tudo com arte própria (nada de tela só de texto). Cada área tem ambiente, mesa e desafiantes próprios.
+
+- **Entrada do cassino:** fachada + porta; a **NeoGuide** (de gala) recebe o jogador, guia pelo mapa e é o tutorial de cada mecânica (fala em balão, botão Pular).
+- **Mesas** (Rua, Clube, Salão Neon, Mesa Alta): ambiente, feltro e desafiantes diferentes; entrada mínima e teto de nível (§2b).
+- **Campeonatos (copas do §2b):** arena própria, troféu próprio, chave de desafiantes temática; troféu fica na Sala de Troféus da coleção.
+- **Torres de desafio (estilo MK), 3 torres:**
+  1. **Torre da Rua** — 6 andares, desafiantes do Beco/Garagem/Boate, teto Nv 45, deck 3.
+  2. **Torre de Gala** — 8 andares, desafiantes de gala dos salões, teto Nv 70, deck 5.
+  3. **Torre do Kronos** — 10 andares, último andar David Kronos; sem teto, deck 5, modificadores por andar (ex.: só desafios "menor vence", faixa dobrada).
+  Tela da torre: coluna vertical com os retratos dos desafiantes de baixo pra cima, o jogador sobe a cada vitória; derrota = recomeça o andar pagando a entrada de novo. Recompensa por andar (fichas) + prêmio do topo (pack especial + troféu da torre). Progresso salvo por torre.
+- **Ganho de fichas:** passivo = **mesada** (depósito diário §2 + rendimento do "Cofre" que acumula fichas por hora até um teto e é coletado ao entrar; aumenta com o nível do jogador); ativo = apostas, prêmio de mesa, andares de torre, copas, repetidas, conquistas. Nunca vender ficha por dinheiro real.
+
+## §9 Visão do Isaias (11/12/2026): apresentação, diálogos e dopamina
+
+**Plataformas e controles:** toque, teclado, mouse e gamepad em toda tela (`useControle.js`). Mobile first (vai pra app), **desktop de verdade** (layout próprio, não celular esticado) e depois port pra **Unity → Nintendo Switch**. Toda tela nasce pensando nos três.
+
+**Abertura (diálogo de videogame):** o **Pajé** aparece em pose e conversa com o jogador; a pose muda a cada fala (retrato grande + balão). Ele convida pra uma **partidinha de Super Trunfo clássico**: te dá 5 cartas, você joga no clássico (escolhe atributo, maior número vence), sem cassino. No fim ele provoca: "mas isso não é divertido… você não gostaria de conhecer o **Cassino do Kronos**? A evolução do Super Trunfo" → convite → **entrada do cassino**.
+
+**No cassino:** mapa com as áreas; a **NeoGuide** guia e é o tutorial.
+
+**Diálogos sempre:** todo desafio abre com cena de diálogo dos personagens (pose + falas) e cena de "próximo desafio"; na mesa, os jogadores comentam durante a partida (falas curtas de `falas-desafiantes.json`), com retratinho e expressão.
+
+**Reações exclusivas:** figurinhas/reações próprias do jogo que pipocam na tela no estilo **conversa de WhatsApp** (balão + figurinha), dos rivais e do jogador.
+
+**Dopamina (jogo matemático de probabilidade com energia de cassino):**
+- giro do slot com **expectativa**: desacelera devagarinho no fim, pausa, último dígito cai;
+- **explosão** quando os números saem; explosão de vitória (moedas, fichas, confete, tremor) e de derrota (diferente, dramática);
+- muito VFX e SFX em tudo (aposta, pack, nível, troféu).
+
+## §10 Coleção, conquistas, ranking, blefe e slot explosivo (Isaias, 11/12/2026)
+
+- **Troféus colecionáveis:** cada copa/torre/evento dá troféu com arte própria; ficam expostos na **Sala de Troféus** (estante art-déco, cada troféu com data e campanha).
+- **Álbum de cartas:** páginas por coleção (Banda, Gangues, Xakaxi 1450, Legends…), slot vazio em silhueta pra carta que falta, contador por página, brilho ao completar página (+ prêmio em fichas).
+- **Conquistas internas** (sem depender de plataforma; no Switch/Steam mapeiam depois): cada uma dá **fichas**. Tela de controle mostra **liberadas × faltando**, progresso (ex.: 7/10 vitórias), dica das ocultas, e **% de platina**. **Platina** = todas as conquistas → troféu de platina + moldura de perfil.
+- **Replay / pós-platina:** desafios de replay (torres com modificador, copas em modo difícil), tudo escolhido pelo usuário: ele controla o que quer rever/rejogar e o que reseta (por slot de save).
+- **Ranking de torneios:** ranking por copa e geral (pontos por colocação); local por slot primeiro, online (Supabase) depois.
+- **Blefe estilo pôquer:** antes de revelar, cada jogador pode **aumentar a aposta** (raise), **pagar** (call) ou **correr** (fold) usando as regras de probabilidade do Super Trunfo Evolution (faixa do atributo, desafio sorteado). A IA blefa conforme a personalidade do desafiante (Jack blefa muito, Nina quase nunca, Kronos pressiona). Correr perde só o que já apostou.
+- **Slot explosivo (padrão slots modernos):** rolos com símbolos grandes, antecipação (desacelera, treme, brilho no último rolo), multiplicadores, explosão de moedas/fichas, tela cheia de efeito na vitória grande, som crescente. Tudo com ficha do jogo — nunca dinheiro real, nunca venda de ficha, probabilidades visíveis (§1).

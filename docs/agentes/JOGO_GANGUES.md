@@ -55,7 +55,7 @@ Fonte integral das decisões (com histórico e causa raiz): [`.claude/rules/gang
 ## Lore (fonte manda)
 - Gangues é PREQUEL: acontece ~10 anos ANTES de o Alan nascer; o Alan não aparece nem é citado pelo nome em nenhum texto do jogo. O conto 02 "Alan, o Campeão" manda sobre o GDD (Alan no jogo, se aparecer em arte, é criança ~10 anos).
 - Chefe morto da Baixada = Velho do Valão (EN Old Man of the Ditch, ES Viejo del Zanjón), não o Sombra.
-- Personagem do Gangues em outro jogo parte do retrato/ficha oficial (`assets/enemies/<id|slug>/neutro.png`, `assets/personagens/<slug>/`, `Personagens/LDI_Gangues/`); nunca inventar rival genérico, usar os 92 do Álbum (GDD §5).
+- Personagem do Gangues em outro jogo parte do retrato/ficha oficial (`assets/enemies/<id|slug>/neutro.png`, `assets/personagens/<slug>/`, `Artes/Personagens/LDI_Gangues/`); nunca inventar rival genérico, usar os 92 do Álbum (GDD §5).
 
 ## QA / bot
 - Bot: `bot-gangues/bot.mjs`, doc [BOT_QA_PISTA.md](../Games/Gangues/BOT_QA_PISTA.md). Joga LOGADO numa conta fixa (credenciais em `.env.local`, `BOT_QA_*`), save persiste; escopo = jogador completo (grind, equipar, itens, recrutar, coleção) até o chefe Carvão, com gravação vertical 9:16 (`GRAVAR=1`).

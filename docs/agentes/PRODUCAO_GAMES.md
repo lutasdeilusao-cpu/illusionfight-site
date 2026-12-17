@@ -39,7 +39,7 @@ Se faltar uma das três, a peça está inacabada.
 
 ## Processo
 - Estudar as referências antes de gerar; fichas de personagem antes de cena.
-- Arte só pela automação do ChatGPT, transparente, salva na biblioteca `Personagens/Games/<Jogo>/` com prompt + inventário.
+- Arte só pela automação do ChatGPT, transparente, salva na biblioteca `Artes/Games/<Jogo>/` com prompt + inventário.
 - Cenário modular: gerar o cômodo vazio, depois cada móvel um a um, depois as variações.
 - Tutorial curto na 1ª vez de toda mecânica, com Pular.
 - Conferir em várias resoluções e com print antes de dizer pronto; mandar o print pro celular dele.

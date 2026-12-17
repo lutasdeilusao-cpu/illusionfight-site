@@ -3,13 +3,21 @@
 > Quando ler: antes de delegar qualquer tarefa ou se você for uma IA que recebeu uma tarefa delegada.
 > Atualizado: 2026-12-10 (Opus no comando; IA local primeiro no pesado; Sonnet/Haiku só em último recurso)
 
+## [CRÍTICO] Ordem atual (Isaias, 10/12/2026 noite) — vale sobre a tabela abaixo
+
+1. **Claude Opus**: comanda e revisa.
+2. **Gemini 4 Neon** (`agy -p`, conta paga nova): prioridade logo abaixo do Opus; primeira escolha pra delegar.
+3. **Workers de sempre**: OpenCode (`deepseek-v4.1-flash-free`, `big-pickle`) e IA local (Qwen, porta 8080).
+4. **Codex**: só pra necessidade muito clara ou contribuição pontual.
+5. Sonnet/Haiku: último recurso.
+
 ## [CRÍTICO] Hierarquia (decisão do Isaias, 10/12/2026)
 
 | Nível | Quem | Papel |
 |---|---|---|
 | 1 | **Claude Opus** | Comanda: decide, divide, delega, revisa o diff e publica. Não faz braçal. |
 | 2 (pesado, 1ª escolha) | **IA local** (Qwen4 no PolyStrata, porta 8080) | Todo trabalho pesado que couber nela: o PC fica livre o dia inteiro e não gasta cota de ninguém. Com o contexto certo (arquivos exatos + doc dedicado) ela trabalha bem. |
-| 3 (confiança) | **Gemini 4 Neon** (`agy`, Gemini Pro) e **Codex** (`codex`, ChatGPT) | Feature ou correção multi-arquivo, investigação longa, QA com navegador ou Unity, segunda opinião. Neon primeiro; Codex quando o Neon estiver sem cota ou pra comparar. |
+| 3 (confiança) | **Gemini 4 Neon** (`agy`, Gemini Pro) e **Codex** (`codex`, ChatGPT) | Feature ou correção multi-arquivo, investigação longa, QA com navegador ou Unity, segunda opinião. Neon sempre primeiro; Codex só pra necessidade bem clara ou ajuda pontual. |
 | 4 (braçal de texto) | **OpenCode** (modelos grátis) e APIs NVIDIA/Google | Lote de texto, resumo, rascunho, quando a IA local estiver ocupada. |
 | 5 (último recurso) | **Claude Sonnet / Haiku** (subagente) | Só quando nenhum dos outros serve. No máximo 1 por sessão por vez, com o motivo no relatório. Gasta o mesmo limite do Opus. |
 
@@ -19,17 +27,22 @@
 - Quem estiver no comando sem o Opus (Gemini ou Codex abrindo a sessão) segue a mesma régua: delega pra baixo, revisa o que volta.
 - Por quê (10/12/2026): o limite de 5 h do Claude acabou em 41 min com subagentes Sonnet fazendo o braçal em 4 sessões ao mesmo tempo. Neon, Codex e a IA local usam cota própria ou nenhuma.
 
+## Vigias vão pros braçais (Isaias, 10/12/2026)
+
+Vigia de rotina (conferir processo, log, arquivo novo, relançar o que travou) é trabalho braçal: dispare `opencode run -m opencode/big-pickle "..."`, `opencode run -m opencode/deepseek-v4.1-flash-free "..."` ou um modelo menor (Haiku, Qwen local) pedindo relatório curto. O Opus só lê o relatório e julga o que exige critério (arte certa, código bom, deploy). Conta free do Neon (agy) também entra como braçal enquanto a principal estiver sem cota.
+
 ## Escolha rápida
 
 | Tarefa | Vai pra |
 |---|---|
 | Ler/resumir muitos arquivos, achar onde está algo, resumir log | IA local (OpenCode se ela estiver ocupada) |
 | Script isolado, doc, ajuste pequeno conhecido, lote de texto (legenda, i18n, CSV, commit) | IA local, com validador |
-| Feature/correção num jogo, multi-arquivo | IA local se couber no contexto dela; senão **Gemini Neon** (Codex se o Neon falhar/sem cota) |
+| Feature/correção num jogo, multi-arquivo | **Gemini Neon** (Codex só se o Neon falhar e for necessidade clara) |
 | QA com navegador (Playwright) ou Unity | Gemini Neon ou Codex, com a faixa de núcleos do AGENTS.md |
 | Duas opiniões independentes num bug difícil | Codex **e** Gemini em paralelo, Opus compara |
 | Nenhum dos de cima serve (fora do ar, sem cota, precisa de ferramenta do Claude Code) | Subagente Sonnet ou Haiku, 1 por vez, motivo no relatório |
 | Vigia (fila de QA, funil, robô rodando, acompanhamento de hora em hora) | Script do Linux + IA local (OpenCode se ela estiver ocupada). **Nunca** Opus, nunca subagente do Claude |
+| Revisão de código (diff, commit, PR ou pasta) | **Open Code Review (`ocr`, Alibaba)** como filtro inicial (`ocr review` / `ocr scan` ou skill `open-code-review` / `open-code-review-delegate`); Opus faz a revisão final |
 | Deploy, versão, texto canônico de marca, decisão de design | Opus (nunca delega) |
 
 ## Paralelizar sem travar o PC
@@ -65,8 +78,8 @@ nice -n 19 agy -p "Leia ~/.claude/projects/<pasta>/<sessão>.jsonl e docs/agente
 
 ```bash
 # Gemini 4 Neon (Antigravity CLI)
-agy -p "tarefa" --mode accept-edits --output-format text     # --effort low|medium|high
-agy -c -p "continua"                                         # continua a última conversa
+agy -p "tarefa" --mode accept-edits --effort low --output-format text   # padrão low (mudar pra medium|high só se precisar)
+agy -c -p "continua" --effort low                                       # continua a última conversa
 
 # Codex GPT-6 (CLI da extensão do VS Code; atalho em ~/.local/bin/codex)
 codex exec "tarefa"                                          # -C <pasta> para mudar diretório
@@ -80,6 +93,12 @@ ANTHROPIC_BASE_URL=http://127.0.0.1:8080 ANTHROPIC_API_KEY=local claude -p "tare
 opencode run -m opencode/big-pickle "tarefa"                 # padrão: Big Pickle (custo zero, 200k de contexto; testado 08/12)
 opencode run -m opencode/deepseek-v4.1-flash-free "tarefa"   # reserva
 opencode models opencode | grep free                          # lista os grátis do dia (muda sem aviso)
+
+# Open Code Review (Alibaba, @alibaba-group/open-code-review; filtro de revisão com ~14x menos tokens)
+ocr review --audience agent --background "contexto curto"    # revisa mudanças do workspace (requer ocr config provider/model)
+ocr scan <pasta>                                              # varre pasta inteira
+# Sem provedor próprio configurado no ocr: use a skill `open-code-review-delegate` (usa o modelo do agente atual com o filtro determinístico do OCR).
+# Atenção: recall menor que revisão completa — use como filtro antes da revisão final/humana.
 ```
 
 **OpenCode**: só braçal (lote, resumo, script isolado, rascunho). Modelos `*-free` podem usar o que você manda pra treino: **nunca** mandar segredo, `.env`, chave, nem material Nintendo/NDA. Estourou a cota de um modelo grátis, troca pra outro `*-free`.

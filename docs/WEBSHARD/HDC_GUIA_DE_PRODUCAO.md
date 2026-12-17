@@ -58,7 +58,7 @@ Teste antes de gerar: lendo só os balões, alguém sente que o roteiro está "t
 | Mega Bandido | cinza-chumbo `#4A4A4A` |
 | Figurantes (ex.: tiozinho do bar) | marrom `#8B5A2B` |
 
-## 6. Personagens
+## 6. Artes/Personagens
 
 Fichas em `WEBSHARD/HEROIS DA CIDADE/Personagens/`. A ficha sempre manda na aparência; a pose da ficha é ignorada.
 

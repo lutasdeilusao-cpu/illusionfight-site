@@ -23,7 +23,7 @@
 - Toda mecânica/minigame/poder/tela nova ganha explicação curta na 1ª vez (1-3 passos, imagem/demonstração, ação embaixo, marcada como vista, "Pular" sempre visível), pensando em jogador que não sabe nada. Nada corre enquanto ele lê. "Já visto" escopado por save.
 
 ## Fichas e referências
-- Personagem novo (rival, figurante com fala, monstro) tem FICHA antes de entrar em painel: fundo cinza liso, corpo de frente/perfil/costas + 3 closes de rosto à direita (modelo `Personagens/Games/Lendas/Personagens/delegada.png`), em `Personagens/Games/<Jogo>/Personagens/`; entra de referência em toda imagem e o prompt descreve pele/cabelo.
+- Personagem novo (rival, figurante com fala, monstro) tem FICHA antes de entrar em painel: fundo cinza liso, corpo de frente/perfil/costas + 3 closes de rosto à direita (modelo `Artes/Games/Lendas/Personagens/delegada.png`), em `Artes/Games/<Jogo>/Personagens/`; entra de referência em toda imagem e o prompt descreve pele/cabelo.
 - Estudar referências ANTES de gerar. Personagem do Gangues em outro jogo parte da arte oficial. Lore do Alan: o conto 02 manda sobre o GDD.
 
 ## "Pronto" só depois de ver

@@ -1,4 +1,4 @@
-# RELATÓRIO COMPLETO — 20 Personagens + Árvore de Classes
+# RELATÓRIO COMPLETO — 20 Artes/Personagens + Árvore de Classes
 
 > **Propósito:** Guia definitivo para as artes oficiais — cada classe, ramo e sub-ramo
 > **Data:** 2026-06-07 | **Versão:** LDI Tatics v7.0.0
@@ -8,9 +8,9 @@
 ## SUMÁRIO
 
 1. [As 6 Classes Base e Equivalência Ragnarok](#1-as-6-classes-base)
-2. [Os 20 Personagens e Seus Caminhos](#2-os-20-personagens)
+2. [Os 20 Artes/Personagens e Seus Caminhos](#2-os-20-personagens)
 3. [Árvore Completa de Evolução (42 nós)](#3-árvore-completa)
-4. [Personagens Fora do Pool (11-20)](#4-fora-do-pool)
+4. [Artes/Personagens Fora do Pool (11-20)](#4-fora-do-pool)
 
 ---
 
@@ -202,9 +202,9 @@ NAMI (Gatuno → Arruaceiro)
 
 ---
 
-## 4. FORA DO POOL (Personagens 11-20)
+## 4. FORA DO POOL (Artes/Personagens 11-20)
 
-Personagens 11 a 20 são **exclusivos de tier ELITE/PRIMORDIAL** e **NÃO entram no pool das 10 cartas**:
+Artes/Personagens 11 a 20 são **exclusivos de tier ELITE/PRIMORDIAL** e **NÃO entram no pool das 10 cartas**:
 
 | # | Personagem | Classe | Caminho Final |
 |---|-----------|--------|--------------|
@@ -232,7 +232,7 @@ Personagens 11 a 20 são **exclusivos de tier ELITE/PRIMORDIAL** e **NÃO entram
 
 > **Sim, 42 está correto.** São 6 classes base + 12 ramos (Nv40) + 24 sub-ramos (Nv70) = **42 variações no total**. Mas cada personagem específico só pode seguir **1 ramo + 1 sub-ramo**, totalizando **4 caminhos possíveis por classe de origem**.
 
-| Personagens no pool (10) | Personagens fora do pool (10) |
+| Artes/Personagens no pool (10) | Artes/Personagens fora do pool (10) |
 |-------------------------|------------------------------|
 | Ferro Velho, Relâmpago Branco, Espiral, Dente de Sabre, Sombra de Gelo, Montanha Viva, Tocha Sagrada, Lobo de Wendor, Sete Cicatrizes, Língua de Cobra | Vidro Partido, Névoa da Manhã, Corvo de Draymoor, Cinza, Raiz de Ferro, Última Chama, Doutor Ferrugem, Mãos de Osso, Rugido, Espinho Negro |
 

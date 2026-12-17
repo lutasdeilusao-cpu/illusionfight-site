@@ -9,8 +9,8 @@ import { sfx } from '../sfx'
 import PasseioMapa from './PasseioMapa'
 import '../PasseioGuiado.css'
 
-export default function PasseioGuiado({ open, itemId, onClose, onSozinho }) {
-  const { t, tSite } = usePasseioTextos()
+export default function PasseioGuiado({ open, onClose, onSozinho }) {
+  const { t, tSite, pronto } = usePasseioTextos()
   const [modo, setModo] = useState('escolha') // escolha | mapa
   const pet = useTama2Store((s) => s.pets[s.activeIndex])
   const premiados = useTama2Store(passeiosPremiadosHoje)
@@ -40,7 +40,7 @@ export default function PasseioGuiado({ open, itemId, onClose, onSozinho }) {
   }
 
   const juntar = () => {
-    if (!pode || !iniciar(itemId)) { sfx.erro(); setErro(true); return }
+    if (!pode || !iniciar()) { sfx.erro(); setErro(true); return }
     sfx.confirmar()
     setModo('mapa')
   }
@@ -48,14 +48,16 @@ export default function PasseioGuiado({ open, itemId, onClose, onSozinho }) {
   return (
     <div className="tpg-tela" data-testid="passeio-escolha" style={{ '--tpg-painel': art ? `url(${art})` : 'none', '--tpg-botao': `url(${tamaAsset('UI/botao-normal')})`, '--tpg-botao-foco': `url(${tamaAsset('UI/botao-foco')})` }}>
       <div className="tpg-modal is-escolha" role="dialog" aria-modal="true" aria-labelledby="tpg-esc-t" onPointerDown={(e) => { if (e.target === e.currentTarget) onClose() }}>
-        <div className="tpg-folha">
-          <h2 id="tpg-esc-t">{t('escolhaTitulo')}</h2>
-          <button type="button" className="tpg-principal" onClick={juntar} disabled={!pode && erro} data-testid="passeio-junto">{t('modoJunto')}</button>
-          <button type="button" className="tpg-btn is-grande" onClick={() => { sfx.clique(); onClose(); onSozinho?.(itemId) }} data-testid="passeio-sozinho">{t('modoSozinho')}</button>
-          <p className="tpg-status">{tSite(premiados >= limite ? 'tama.economia.semPresentes' : 'tama.economia.presentesHoje', { n: premiados, max: limite })}</p>
-          {(!pode || erro) && <p className="tpg-erro">{t('semEnergia')}</p>}
-          <button type="button" className="tpg-btn" onClick={() => { sfx.fecharPainel(); onClose() }}>{t('cancelar')}</button>
-        </div>
+        {pronto && (
+          <div className="tpg-folha">
+            <h2 id="tpg-esc-t">{t('escolhaTitulo')}</h2>
+            <button type="button" className="tpg-principal" onClick={juntar} disabled={!pode && erro} data-testid="passeio-junto">{t('modoJunto')}</button>
+            <button type="button" className="tpg-btn is-grande" onClick={() => { sfx.clique(); onClose(); onSozinho?.() }} data-testid="passeio-sozinho">{t('modoSozinho')}</button>
+            <p className="tpg-status">{tSite(premiados >= limite ? 'tama.economia.semPresentes' : 'tama.economia.presentesHoje', { n: premiados, max: limite })}</p>
+            {(!pode || erro) && <p className="tpg-erro">{t('semEnergia')}</p>}
+            <button type="button" className="tpg-btn" onClick={() => { sfx.fecharPainel(); onClose() }}>{t('cancelar')}</button>
+          </div>
+        )}
       </div>
     </div>
   )

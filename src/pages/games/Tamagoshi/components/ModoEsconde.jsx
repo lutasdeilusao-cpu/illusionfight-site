@@ -144,7 +144,7 @@ function Exploracao({ pet, missao, periodo, te, t, onFim }) {
       return
     }
     setChecados((c) => new Set(c).add(`${comodo}:${ponto.id}`))
-    sfx.movelBalanca()
+    sfx.erro()
     setTremer(ponto.id)
     setTimeout(() => setTremer(''), 300)
     setFala(te('tama.esconde.erro')); setTipoFala('')
@@ -385,17 +385,6 @@ export default function EscondeEsconde({ periodo = 'dia' }) {
     const id = setInterval(checar, 3000)
     return () => clearInterval(id)
   }, [livre])
-
-  useEffect(() => {
-    if (fase !== 'nenhuma' || !santuarioLivre || qaOpen || creditosOpen) return undefined
-    const abrir = () => {
-      if (document.hidden || !useTama2Store.getState().verificarMissaoRetorno(false, true)) return
-      setAdiado(false)
-      setFase('convite')
-    }
-    window.addEventListener('tama:abrir-esconde', abrir)
-    return () => window.removeEventListener('tama:abrir-esconde', abrir)
-  }, [fase, santuarioLivre, qaOpen, creditosOpen])
 
   // Missão sumiu (concluída, pet saiu/dormiu, expirou): fecha tudo
   useEffect(() => {

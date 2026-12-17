@@ -37,7 +37,7 @@
 - VFX de golpe (aprovado 26/11): sprites ChatGPT estilo tinta de mangá/anime (NUNCA pixel art), fundo 100% transparente, pedir "STRICTLY NO smoke, NO haze, NO fog, NO soft glow halo", 8 quadros em grade 4×2 (gerador `~/webshard_refs/gera_chatgpt_cdp.py`).
 - No vídeo: ~400–500 px, 3 frames de vídeo por quadro, tremor, posicionado NO PONTO DO IMPACTO (pontos em `_gerador/vfx_pontos/<cap>_<pag>.json`), acompanhando a rolagem. Sons em `_gerador/sfx_novos/` (licenças em `LICENCAS.md`).
 - Todo VFX leva SFX + tranco de câmera; entra nos INTERVALOS entre falas, um por vez, em ordem de leitura (bloco "efeitos nos intervalos" do `make_short.py`). Sortear sem repetir seguido. Não refazer o short 01 (já postado).
-- **Final padrão (27/11, todos os shorts):** cenários OFICIAIS da arena (`Personagens/Cenarios`) recompostos 9:16, personagens PNG sem fundo em 4 poses, balões vazios do GPT + texto nosso, câmera (soco de zoom, tremor, chicote) + SFX, SEM sprites de VFX. Código `final/final_v3.py`; doc `PRODUCAO_CONTEUDO/docs/FINAL_PADRAO_SHORTS.md`; pergunta da Nina por short em `dublagem/final_perguntas.json`. Por quê: v1 ficou "tosco"; arena inventada pelo GPT foi recusada.
+- **Final padrão (27/11, todos os shorts):** cenários OFICIAIS da arena (`Artes/Personagens/Cenarios`) recompostos 9:16, personagens PNG sem fundo em 4 poses, balões vazios do GPT + texto nosso, câmera (soco de zoom, tremor, chicote) + SFX, SEM sprites de VFX. Código `final/final_v3.py`; doc `PRODUCAO_CONTEUDO/docs/FINAL_PADRAO_SHORTS.md`; pergunta da Nina por short em `dublagem/final_perguntas.json`. Por quê: v1 ficou "tosco"; arena inventada pelo GPT foi recusada.
 - Letreiro: ver `WEBSHARD.md` (nunca texto preto; Barlow Condensed).
 
 ## Agenda e postagem
@@ -45,7 +45,7 @@
 - **Versões com/sem fala do mesmo short NUNCA em dias seguidos**: 2ª versão só 2–3 dias depois. Padrão: blocos de 3 (A com, B sem, C com, A sem, B com, C sem…), 1 post/dia às 20:10. Por quê: 26/11 o plano repetiria o mesmo vídeo em sequência e o Isaias mandou parar e excluir.
 - Mostrar a agenda e esperar aprovação antes de agendar em lote. Um vídeo por vez; no YouTube a miniatura = primeiro quadro (conferir no fim).
 - Scripts: `scripts/youtube/agendar_short.py`, `scripts/tiktok/agendar_tiktok.py`, `scripts/postagem/agendar_dia.py`, `qa_agendamento.py`; passo a passo em `PRODUCAO_CONTEUDO/docs/FERRAMENTAS_AUTOMACAO.md` §3; agenda em Marketing-MAP §A6.0.
-- Comentador intercalado: `scripts/postagem/comentar_links_webtoon.py` (link Webtoon com UTM; 1 YT -> 10 min -> 1 TikTok).
+- Comentador idempotente/verificável: `scripts/postagem/comentar_links_webtoon.py` (inventaria YouTube, TikTok e LinkedIn Page+Pessoal; comenta + fixa + confere recarregando; estado `~/.cache/ldi_comentarios.json`; `--seco` gera `agenda/COMENTARIOS_INVENTARIO.md`; anti-spam 1/3 min global e 1/10 min por rede).
 
 ## Render em baixa prioridade
 - Todo make_short/ffmpeg/lote de vídeo: `nice -n 19 ionice -c3`, `-threads 4`, `OMP/OPENBLAS=2`; em scripts de lote, dentro do próprio script. Por quê: 02/12 um render levou a carga a 106 e travou o PC.

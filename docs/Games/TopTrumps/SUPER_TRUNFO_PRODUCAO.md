@@ -13,7 +13,7 @@
 - Carteado: mão visível, animação de baralho (comprar, embaralhar, jogar carta na mesa, devolver).
 - Celular **e** PC; toque, mouse, teclado e gamepad.
 - **Só offline (contra a IA) por enquanto.** Multiplayer fica pra depois.
-- Personagens: `Personagens/` primeiro; sem ficha → livro original `DOCS/Lutas de Ilusão - A ilusão (RETCON).txt`; reaproveitar o que o WEB SHARD já fez.
+- Personagens: `Artes/Personagens/` primeiro; sem ficha → livro original `DOCS/Lutas de Ilusão - A ilusão (RETCON).txt`; reaproveitar o que o WEB SHARD já fez.
 
 ## 1. Pesquisa dos nossos jogos (prints de 08/12)
 
@@ -29,7 +29,7 @@ Regra de identidade: **o Super Trunfo NÃO copia nenhum desses layouts.**
 ## 2. Identidade visual: "Mesa das Ilusões"
 
 - **Conceito:** mesa de jogo de um clube clandestino futurista do mundo LDI (não Las Vegas genérico: nada de moeda, cifrão nem caça-níquel de fruta). O jogador lê os desafios, guarda atributos e decide quanto risco aceita; os rolos dão o suspense. Feltro escuro, madeira laqueada preta, metal dourado gasto, neon ciano e magenta (cores da marca), fichas de aposta, letreiro de lâmpadas. É dark (regra), com brilho só nas peças que importam: carta, máquina e número.
-- **Estilo de desenho:** personagens no anime cel-shaded oficial das fichas (`Personagens/`); materiais da UI ricos (ouro, laca, vidro, neon) estilo card game premium. Não é pixel art (Jack) nem gibi (Lendas).
+- **Estilo de desenho:** personagens no anime cel-shaded oficial das fichas (`Artes/Personagens/`); materiais da UI ricos (ouro, laca, vidro, neon) estilo card game premium. Não é pixel art (Jack) nem gibi (Lendas).
 - **Frame de estilo 1** (08/12): `webshard_refs/supertrunfo/frame_mesa.png`, aguardando aprovação.
 - **Personagens nas cartas:** pose de ação, recorte que "sai" da moldura, fundo do elemento.
 - **Sensação de aposta sem dinheiro:** luzes, contagem, "quase" (o rolo passa raspando pelo número), jackpot visual quando vence com folga. Nada de moeda real nem compra.

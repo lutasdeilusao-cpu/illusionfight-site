@@ -76,7 +76,7 @@ Chance de Acerto
 
 30% (piso)
 
-Personagens com Agilidade muito alta nunca se tornam completamente inalcançáveis.
+Artes/Personagens com Agilidade muito alta nunca se tornam completamente inalcançáveis.
 
 Poder de Fogo (PDF)
 Determina capacidade de ataque à distância. Sem equipamentos, o ataque parte em linha reta.

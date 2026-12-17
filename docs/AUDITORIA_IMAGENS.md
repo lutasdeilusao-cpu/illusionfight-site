@@ -4,7 +4,7 @@ As imagens do portal são feitas no ChatGPT, pelo robô do navegador (`C:\websha
 
 - **Formato:** sempre retrato 2:3, como um card. Nada quadrado nem largo.
 - **Estilo:** anime/webtoon com acabamento de capa, cor saturada, luz ciano e âmbar, sem texto dentro da arte (o site é em 3 idiomas).
-- **Personagens:** fichas oficiais da raiz de `Personagens/<Nome>/`, copiadas para `C:\webshard_refs\site_imgs\refs\` (caminho sem acento). Carta, cena ou capa com personagem mostra só o elenco do LDI.
+- **Personagens:** fichas oficiais da raiz de `Artes/Personagens/<Nome>/`, copiadas para `C:\webshard_refs\site_imgs\refs\` (caminho sem acento). Carta, cena ou capa com personagem mostra só o elenco do LDI.
 
 ## Onde cada imagem mora
 
@@ -18,7 +18,7 @@ As imagens do portal são feitas no ChatGPT, pelo robô do navegador (`C:\websha
 | Card do Super Trunfo em /games | `assets/images/games/supertrunfo.webp` | Mesa com cartas do Kim, Jack e Nina |
 | Card do Super Trunfo na Home | `assets/images/games/supertrunfo.webp` | A mesma arte, de fundo do card |
 | Cabeçalho da Rádio Nina em /musicas | `assets/images/characters/nina-radio.webp` | Nina no estúdio |
-| Personagens (/personagens) | `public/assets/images/characters/<id>.png` (544×816) | Corpo inteiro, pela ficha oficial |
+| Artes/Personagens (/personagens) | `public/assets/images/characters/<id>.png` (544×816) | Corpo inteiro, pela ficha oficial |
 | Capa das Histórias do Autor | `assets/images/autor/capa.webp` | O autor entregando de bike na chuva |
 | Próximos jogos em /games | `assets/images/games/proximo-<id>.webp` (320×480) | Tama, Jack Dream Beer, Arena |
 

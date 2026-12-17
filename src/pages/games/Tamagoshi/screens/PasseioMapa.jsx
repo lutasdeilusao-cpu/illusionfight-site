@@ -31,7 +31,7 @@ function corPeriodo(p) {
 }
 
 export default function PasseioMapa({ lugarId = 'pracinha', onTerminar }) {
-  const { t, tSite } = usePasseioTextos()
+  const { t, tSite, pronto } = usePasseioTextos()
   const tSiteDiv = () => tSite('tama.stats.diversao')
   const mapa = useMemo(() => carregarMapa(lugarId), [lugarId])
   const store = useTama2Store
@@ -164,11 +164,11 @@ export default function PasseioMapa({ lugarId = 'pracinha', onTerminar }) {
       setFeitos((f) => ({ ...f, [ponto.id]: true }))
       const m = S.podePremiar && Math.random() < 0.55 ? rnd(3, 5) : 0
       aplicarGanho(-1, -1, 0, 4, m, 6, base.x, base.y, COR.cheirar, icone('fx-coracoes'))
-      sfx.cheirar(); SFX_VOZ_PET(criatura, 'feliz')
+      sfx.carinho(); SFX_VOZ_PET(criatura, 'feliz')
     } else if (ponto.tipo === 'cavar') {
       const n = (S.cavar[ponto.id] || 0) + 1
       S.cavar[ponto.id] = n
-      sfx.cavar()
+      sfx.drop()
       if (n < 3) {
         setCavando((c) => ({ ...c, [ponto.id]: n }))
         flutuar(t('cavando', { n }), base.x, base.y + 60, '#fff')
@@ -184,7 +184,7 @@ export default function PasseioMapa({ lugarId = 'pracinha', onTerminar }) {
       setFeitos((f) => ({ ...f, [ponto.id]: true }))
       const m = S.podePremiar && Math.random() < 0.45 ? 4 : 0
       aplicarGanho(-2, 0, -3, 10, m, 8, base.x, base.y, COR.poca, icone('fx-brilho'))
-      sfx.poca(); SFX_VOZ_PET(criatura, 'brincando')
+      sfx.banho(); SFX_VOZ_PET(criatura, 'brincando')
     } else if (ponto.tipo === 'foto') {
       S.concluidos.add(ponto.id)
       setFeitos((f) => ({ ...f, [ponto.id]: true }))
@@ -201,7 +201,7 @@ export default function PasseioMapa({ lugarId = 'pracinha', onTerminar }) {
     store.getState().registrarFotoPasseio(lugarId, S.fotos)
     setFlash(true)
     setTimeout(() => setFlash(false), 380)
-    sfx.foto(); SFX_VOZ_PET(criatura, 'feliz')
+    sfx.conclusao(); SFX_VOZ_PET(criatura, 'feliz')
     if (panoramica && !panoramicaFeita.current) {
       panoramicaFeita.current = true
       aplicarGanho(0, 0, 0, 8, 0, 10, S.x, S.y + 60, '#ffd166', icone('fx-brilho'))
@@ -466,6 +466,7 @@ export default function PasseioMapa({ lugarId = 'pracinha', onTerminar }) {
   const pet = petAtivo
   const xpPct = pet ? Math.min(100, Math.round((pet.vinculoXp / (pet.vinculoNivel * 100)) * 100)) : 0
   const periodoTint = corPeriodo(periodo)
+  if (!pronto) return <div className="tpg-root" ref={rootRef} style={estiloRaiz} />
 
   return (
     <div className="tpg-root" ref={rootRef} style={estiloRaiz} role="application" aria-label={t('lugar.pracinha')}>

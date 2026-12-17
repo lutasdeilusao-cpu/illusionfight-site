@@ -1,0 +1,116 @@
+[
+ {
+  "tela": "cel",
+  "nivel": 3,
+  "modo": "t0",
+  "resultado": "tempo",
+  "acertos": 51,
+  "erros": 0,
+  "notas": 51,
+  "toques": 51,
+  "perdidas": 0,
+  "falhas": [],
+  "errosSemToque": [],
+  "amostra": [],
+  "fisico": {
+   "pista": 90,
+   "curso": 336
+  },
+  "errosJs": []
+ },
+ {
+  "tela": "cel",
+  "nivel": 4,
+  "modo": "t0",
+  "resultado": "tempo",
+  "acertos": 45,
+  "erros": 0,
+  "notas": 45,
+  "toques": 45,
+  "perdidas": 0,
+  "falhas": [],
+  "errosSemToque": [],
+  "amostra": [],
+  "fisico": {
+   "pista": 90,
+   "curso": 336
+  },
+  "errosJs": []
+ },
+ {
+  "tela": "cel",
+  "nivel": 5,
+  "modo": "t0",
+  "resultado": "tempo",
+  "acertos": 65,
+  "erros": 0,
+  "notas": 65,
+  "toques": 65,
+  "perdidas": 0,
+  "falhas": [],
+  "errosSemToque": [],
+  "amostra": [],
+  "fisico": {
+   "pista": 90,
+   "curso": 336
+  },
+  "errosJs": []
+ },
+ {
+  "tela": "cel",
+  "nivel": 6,
+  "modo": "t0",
+  "resultado": "tempo",
+  "acertos": 78,
+  "erros": 0,
+  "notas": 78,
+  "toques": 78,
+  "perdidas": 0,
+  "falhas": [],
+  "errosSemToque": [],
+  "amostra": [],
+  "fisico": {
+   "pista": 89,
+   "curso": 336
+  },
+  "errosJs": []
+ },
+ {
+  "tela": "cel",
+  "nivel": 7,
+  "modo": "t0",
+  "resultado": "tempo",
+  "acertos": 72,
+  "erros": 0,
+  "notas": 72,
+  "toques": 72,
+  "perdidas": 0,
+  "falhas": [],
+  "errosSemToque": [],
+  "amostra": [],
+  "fisico": {
+   "pista": 89,
+   "curso": 336
+  },
+  "errosJs": []
+ },
+ {
+  "tela": "cel",
+  "nivel": 8,
+  "modo": "t0",
+  "resultado": "tempo",
+  "acertos": 77,
+  "erros": 0,
+  "notas": 77,
+  "toques": 77,
+  "perdidas": 0,
+  "falhas": [],
+  "errosSemToque": [],
+  "amostra": [],
+  "fisico": {
+   "pista": 89,
+   "curso": 336
+  },
+  "errosJs": []
+ }
+]

@@ -108,11 +108,11 @@ Ponto de conferência 3 do `PLANO_REDESIGN.md`. Nada disto está no jogo ainda: 
 
 ## 5. Produção (custo e arte)
 - **Por Veia:** ~5–7 cenas novas no Ato I (o lugar, o mentor e a habilidade), ~4–6 no Ato III (a cadeia) e 2–3 no final. Somando as 5 Veias: ~60–80 cenas novas, mais ~15 do tronco (entrega, invasão nova, prazo).
-- **Arte:** quadros das cenas novas (~1–2 por cena) e, para os jogos-assinatura, uma ilustração grande mais os objetos recortados (point & click), as tiras de telhado (Lona), o mapa de som (Estática) e a feira com barracas (Caô). Estimativa: 150–220 imagens no ChatGPT pelo Chrome 9222, sempre com a ficha do personagem anexada. Personagens novos (Seu Byte, Patch, Mestre Pé-de-Cabra, Delegada, Dona Celeste, Voz da Madrugada) ganham **folha de personagem primeiro**, que você aprova, e depois entram nos quadros.
+- **Arte:** quadros das cenas novas (~1–2 por cena) e, para os jogos-assinatura, uma ilustração grande mais os objetos recortados (point & click), as tiras de telhado (Lona), o mapa de som (Estática) e a feira com barracas (Caô). Estimativa: 150–220 imagens no ChatGPT pelo Chrome 9222, sempre com a ficha do personagem anexada. Artes/Personagens novos (Seu Byte, Patch, Mestre Pé-de-Cabra, Delegada, Dona Celeste, Voz da Madrugada) ganham **folha de personagem primeiro**, que você aprova, e depois entram nos quadros.
 - **Custo:** zero em dinheiro; tempo de máquina ~4–6 h, em lotes, em segundo plano.
 - **Ordem:** uma Veia inteira primeiro (sugiro o **Faro**, por causa do seu exemplo), jogável do começo ao fim, para você sentir. Depois as outras quatro no mesmo molde.
 
 ## 6. Perguntas para você
 1. Os jogos principais de cada Veia (Descosturar, Telhados, Investigar o cômodo, Rolo, Sintonizar) estão no caminho? Algum você troca? Os menores viram jogos completos também.
-2. Personagens novos (mentor e rival por Veia): pode criar, ou prefere usar só o elenco de hoje?
+2. Artes/Personagens novos (mentor e rival por Veia): pode criar, ou prefere usar só o elenco de hoje?
 3. Começo pelo Faro inteiro e te mostro jogável?

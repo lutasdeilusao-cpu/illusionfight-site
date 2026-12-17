@@ -12,7 +12,6 @@ import Titulo2 from './screens/Titulo2'
 import Selecao2 from './screens/Selecao2'
 import Santuario2 from './screens/Santuario2'
 import OpcoesModal from './components/OpcoesModal'
-import { TamaSavesRuntime } from './components/TamaSavesPanel'
 import CreditosModal from './components/CreditosModal'
 import './Tama2.css'
 import './Tama2Extras.css'
@@ -117,10 +116,9 @@ function TamagoshiJogo() {
   }, [t, locale, verificarNovoDia, focarPetPorUid])
 
   // Reagenda notificacoes ao alterar preferencia ou lista de pets
-  const petUids = pets.map(({ uid }) => uid).join(',')
   useEffect(() => {
     sincronizarNotificacoesTama(useTama2Store.getState(), t)
-  }, [notificationsEnabled, petUids, locale, t])
+  }, [notificationsEnabled, pets.length, locale, t])
 
   // Botao Voltar fisico/gesto do Android — no Santuario nao leva direto ao titulo
   useEffect(() => {
@@ -161,7 +159,6 @@ function TamagoshiJogo() {
           </button>
         </aside>
       )}
-      {import.meta.env.VITE_ENABLE_TAMA_CLOUD === 'true' && <TamaSavesRuntime />}
       {screen === 'titulo' && <Titulo2 />}
       {screen === 'selecao' && <Selecao2 />}
       {screen === 'santuario' && pets.length > 0 && <Santuario2 />}

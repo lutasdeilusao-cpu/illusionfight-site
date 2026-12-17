@@ -19,7 +19,7 @@ Todo lutador possui cinco atributos base. Eles determinam o que você pode fazer
 AtributoSiglaFunçãoPotênciaFDano corpo a corpoAgilidadeHIniciativa, esquiva, velocidadeResistênciaRPontos de Vida e Pontos de MagiaProteçãoAAbsorção de dano, defesa passivaPoder ElementalPdFDano e força dos ataques elementais
 Escala de referência:
 ValorReferência humana0Pessoa comum sem treinamento1Praticante razoável2Lutador experiente3Veterano de arena4Elite do ranking5Topo absoluto
-Personagens recém-criados nunca podem ter nenhum atributo acima de 5, independente de quantos pontos tenham para gastar.
+Artes/Personagens recém-criados nunca podem ter nenhum atributo acima de 5, independente de quantos pontos tenham para gastar.
 
 Recursos Derivados
 Pontos de Vida (PV): R × 5

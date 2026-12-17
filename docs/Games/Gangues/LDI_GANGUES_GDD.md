@@ -114,7 +114,7 @@ preso, **desaparece**.
    **boca de um túnel** que fura *por baixo* do muro e emerge do outro lado.
    O muro físico só abre depois que você derruba o chefe, como atalho.
 5. **Criança não é dono, mas também não é intocável.** É a brecha que o Alan
-   usou a vida inteira — bucha primeiro, cria de proteção depois. Personagens
+   usou a vida inteira — bucha primeiro, cria de proteção depois. Artes/Personagens
    jovens recrutados carregam essa dualidade: menos suspeita narrativa, menos R
    inicial.
 
@@ -1696,7 +1696,7 @@ pelo Campeão. Peso pesado, canônico.
 | 18 | A Coronhada | O **braço-direito** do Alan (o subcomandante de confiança) dá uma **coronhada na cabeça do Kim**. Os joelhos do Alan tocam o chão no mesmo instante; os dois moleques apagados. **Ninguém acordado viu.** Oficialmente o Campeão nunca perdeu — mas o Alan sabe que perdeu. |
 | 19 | Sob Minha Proteção | Alan deixa uma ordem em todo canto: **Kim e Jack sob proteção total do Campeão.** **8 anos** limpando confusão deles. Hoje eles têm **17** e começaram a quebrar a **segurança que a Banca aluga pra "uma turminha de elite de escola cara"** (dovetail com o Brock, linha principal cap. 3). A cúpula não gosta que o Campeão passa pano. *"Essa não é a história de como eu virei o Rei de Marélia. Essa fica pra outro dia."* |
 
-### Personagens do conto — resumo canônico
+### Artes/Personagens do conto — resumo canônico
 
 - **Alan / O Campeão / O Rei de Marélia** — `personagens-pt.json` id `alan`. Hoje
   24 anos. Viu a mãe morrer aos 3 → bucha da Banca aos ~4 → reformatório aos 7 →

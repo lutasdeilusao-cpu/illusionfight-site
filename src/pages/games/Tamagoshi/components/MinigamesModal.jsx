@@ -11,7 +11,6 @@ import {
 import {
   MINIGAME_DIFICULDADES,
   TAMA_MINIGAMES,
-  custoEnergiaMinigame,
 } from '../data/tama2Economy'
 import { getCriaturaById } from '../data/tama2Catalog'
 import { useTama2Store } from '../store/useTama2Store'
@@ -44,7 +43,7 @@ function formatTempo(ms) {
   return m > 0 ? `${m}m ${s % 60}s` : `${s}s`
 }
 
-export default function MinigamesModal({ open, inicial, onClose }) {
+export default function MinigamesModal({ open, onClose }) {
   const { t } = useLanguage()
   const [fase, setFase] = useState('hub') // 'hub' | 'dificuldade' | 'jogando' | 'resultado'
   const [jogo, setJogo] = useState(null)
@@ -63,12 +62,13 @@ export default function MinigamesModal({ open, inicial, onClose }) {
   } = useTama2Store()
 
   useEffect(() => {
-    const selecionado = open && inicial ? TAMA_MINIGAMES.find((g) => g.id === inicial) : null
-    setFase(selecionado ? 'dificuldade' : 'hub')
-    setJogo(selecionado || null)
-    setResultado(null)
-    setErroEnergia(false)
-  }, [open, inicial])
+    if (!open) {
+      setFase('hub')
+      setJogo(null)
+      setResultado(null)
+      setErroEnergia(false)
+    }
+  }, [open])
 
   useEffect(() => {
     if (!open) return
@@ -211,7 +211,7 @@ export default function MinigamesModal({ open, inicial, onClose }) {
                   <div className={`t2-mini-thumb ${arte ? 'has-art' : ''}`}>
                     {arte && <img src={arte} alt="" className="t2-thumb-img" decoding="sync" />}
                     <span className="t2-mini-emoji">{g.emoji}</span>
-                    <span className="t2-mini-cost">{t('tama.minigames.custoEnergia', { custo: custoEnergiaMinigame(activePet, g) })}</span>
+                    <span className="t2-mini-cost">{t('tama.minigames.custoEnergia', { custo: g.custoEnergia })}</span>
                   </div>
                   <div className="t2-mini-info">
                     <strong>{t(`tama.minigames.catalogo.${g.id}.nome`)}</strong>

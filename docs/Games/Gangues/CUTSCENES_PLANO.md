@@ -40,7 +40,7 @@ Referência viva: `screens/GanguesCutsceneFinal.jsx` + `.css`, rota de teste
   o prompt vai em **arquivo**, nunca uma geração por vez e sempre com uma
   referência anexada (painel anterior ou ficha) pra manter o estilo.
 - **Ficha de personagem antes de gerar cena:** frente, costas, perfil e 3
-  expressões, em fundo branco (ex.: `Personagens/LDI_Gangues/NPCS/NegoVeioSheet.png`).
+  expressões, em fundo branco (ex.: `Artes/Personagens/LDI_Gangues/NPCS/NegoVeioSheet.png`).
   O ChatGPT copia bem o rosto quando recebe a ficha.
 - Assets do jogo em `.webp`, carregados por `import.meta.glob` eager.
   **Imagem no JSX (`<img>`), não `background-image` no CSS:** o Vite em dev
@@ -341,7 +341,7 @@ O mais épico: prepara o final e **amarra todos os anteriores**.
 - **Gerar (~10):** ficha Damião/Retalho, pano-mapa (BG), agulha/linha (objetos),
   linhas arrebentando (VFX); o resto é reaproveitado.
 
-### C5 — Personagens importantes (curtas, 1–2 páginas)
+### C5 — Artes/Personagens importantes (curtas, 1–2 páginas)
 Cada uma com seu momento uau, pequeno mas marcante:
 - **Nego Véio / Seu Nato** (1º contato na birosca): ① ele servindo café, a
   fumaça da xícara virando a silhueta do Carvão (VFX fumaça). ② Close, olhar

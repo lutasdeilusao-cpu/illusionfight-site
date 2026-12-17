@@ -27,7 +27,8 @@ for M in ${MUNDOS:-pista feira baixada vila}; do
     ini=$(date +%s)
     CAOS=$CAOS SLOT="$SLOT" MUNDO=$M HEADLESS=1 ESPERA=500 FIM=1000 LIMITE=28800000 node bot-gangues/bot.mjs > $OUT/caos_$M.txt 2>&1
     min=$(( ($(date +%s)-ini)/60 ))
-    d=$(ls -td $OUT/*/ | head -1)
+    d=$(ls -td $OUT/*/ | head -1); cp $OUT/caos_$M.txt $OUT/caos_${M}_t$t.txt
+    rin=$(grep -o "saiu da rinha: .* em [0-9]* min" $OUT/caos_$M.txt | grep -o "[0-9]* min$" | grep -o "[0-9]*" | paste -sd+ | bc); rin=${rin:-0}; min="$min (sem rinha: $((min-rin)), rinha $rin)"
     nb=$(grep -m1 -o "## Bugs / problemas ([0-9]*)" $d/RELATORIO.md 2>/dev/null | grep -o "[0-9]*")
     if grep -q "CHEFE .* DERROTADO" $OUT/caos_$M.txt; then echo "- $M: chefe vencido em ${min} min · bugs: ${nb:-?} · $d" >> $R; node bot-gangues/snapshot-save.cjs salvar caos-pos-$M >/dev/null; break; fi
     echo "- $M: tentativa $t parou sem o chefe em ${min} min · bugs: ${nb:-?} · $d" >> $R

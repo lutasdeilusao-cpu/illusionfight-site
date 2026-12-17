@@ -7,7 +7,7 @@
 - Rota: `/games/jackcandy` (campanha Marelia 1951, jogo oficial; `JackPreview.jsx`). `/games/jackdreambeer/preview` redireciona. JackCandy antigo foi descartado. Só admin (fora do catálogo da T1; entra no 2º quadrimestre, 15/03/2027).
 - Código: `src/pages/games/JackDreamBeer/` (`engine.js`, `progressao.js`, `combate.js`, `cervejas.js`, `masmorras.js`, `missoes.js`, `album.js`, `palco.js`, `Batalha.jsx`, `Loja.jsx`, `Cura.jsx`, `Slots.jsx`, `JackNoir.css`, `JackDesktop.css`, `testes/*.test.mjs`, `testes/simularCampanha.mjs`). Save no servidor (`tempoServidor.js`, `recuperacaoSave.js`), 3 slots com apagar (confirmação no cartão).
 - Versões em [`src/config/version.js`](../../src/config/version.js): `JACK_PREVIEW_VERSION` 0.14.15 (a que vale pra `/games/jackcandy`); `JACK_VERSION` 5.4.1 é do Jack antigo.
-- Material de design fora do site: `../../../JOGOS/JackDreamBeer/` ([DIRECAO_NOIR](../../../JOGOS/JackDreamBeer/DIRECAO_NOIR.md), [ETAPA_A_ESPECIFICACAO](../../../JOGOS/JackDreamBeer/ETAPA_A_ESPECIFICACAO.md), [PLANO_IMPLEMENTACAO](../../../JOGOS/JackDreamBeer/PLANO_IMPLEMENTACAO.md), [PLANO_REDESIGN](../../../JOGOS/JackDreamBeer/PLANO_REDESIGN.md), [PROPOSTA_PARTY_MARELIA_1951](../../../JOGOS/JackDreamBeer/PROPOSTA_PARTY_MARELIA_1951.md)). Fichas: `Personagens/Games/Jack Dream Beer/`.
+- Material de design fora do site: `../../../JOGOS/JackDreamBeer/` ([DIRECAO_NOIR](../../../JOGOS/JackDreamBeer/DIRECAO_NOIR.md), [ETAPA_A_ESPECIFICACAO](../../../JOGOS/JackDreamBeer/ETAPA_A_ESPECIFICACAO.md), [PLANO_IMPLEMENTACAO](../../../JOGOS/JackDreamBeer/PLANO_IMPLEMENTACAO.md), [PLANO_REDESIGN](../../../JOGOS/JackDreamBeer/PLANO_REDESIGN.md), [PROPOSTA_PARTY_MARELIA_1951](../../../JOGOS/JackDreamBeer/PROPOSTA_PARTY_MARELIA_1951.md)). Fichas: `Artes/Games/Jack Dream Beer/`.
 
 ## Regras de design / decisões
 - É jogo de UPAGEM/grind/farm (idle RPG noir 8-bit): loop farmar -> upar -> equipar -> avançar.
@@ -22,7 +22,7 @@
 - Luta beat'em up: um inimigo por membro do bando, com vida e golpes individuais; mundo para na luta, Jack anda até o inimigo chegar (sem deslizar); travessias encenadas entre setores.
 - Automático mostra a travessia/luta REAL rodando no palco (nada de barrinha de progresso) e emenda uma na outra; "acelerada" escolhida por save (admin).
 - Direção noir: ~70% sombra azul-noite, luz dura em bolsões, cor só nas luzes (neon magenta/ciano, janelas âmbar), neblina, persiana, voz do Jack em 1ª pessoa. NADA de dourado/latão/art déco (recusado: "não lembra noir"). Atenção: commits 0.14.9-0.14.11 chamam a HUD de "Art-Déco 1951"; conferir contra DIRECAO_NOIR antes de mexer na moldura. Cena viva (carros, pedestres, fumaça); clima é sistema (dia/noite, chuva, neve, limpo), não chuva o tempo todo. Repensar a experiência, não remendar.
-- Álbum com 92 inimigos oficiais, 21 missões. Personagens vindos do Gangues usam a arte oficial (um personagem por folha em chefe; comparar com o retrato). VFX: RGBA transparente sem fundo preto.
+- Álbum com 92 inimigos oficiais, 21 missões. Artes/Personagens vindos do Gangues usam a arte oficial (um personagem por folha em chefe; comparar com o retrato). VFX: RGBA transparente sem fundo preto.
 - Desktop REAL (exceção à regra "mobile only", só pro Jack): >= 900 px o fundo ocupa a tela toda, painéis em colunas, palco/arte maiores; celular igual. Toda tela nova do Jack tem layout desktop E celular.
 - Retrato acompanha a moldura em qualquer tela; ação embaixo do texto no balão; diálogo de ausência é modal. Save não regride ao sair/voltar (fila de gravação única); recupera save após recarga.
 

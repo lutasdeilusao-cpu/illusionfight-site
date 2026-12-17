@@ -1,7 +1,13 @@
-// O provider do Tama já carrega o dicionário da Unity. As adaptações de
-// toque, teclado e retrato ficam aqui para não modificar outros jogos.
-import { useCallback } from 'react'
+// Textos do passeio guiado. Base = árvore tama.passeio da Unity (conteudo/i18n/<idioma>.json,
+// carregada sob demanda) + chaves que só existem no web (retrato/toque), em pt/en/es.
+import { useCallback, useEffect, useState } from 'react'
 import { useLanguage } from '../../../../context/LanguageContext'
+
+const CARREGADORES = {
+  pt: () => import('../conteudo/i18n/pt.json'),
+  en: () => import('../conteudo/i18n/en.json'),
+  es: () => import('../conteudo/i18n/es.json'),
+}
 
 const EXTRAS = {
   pt: {
@@ -85,123 +91,29 @@ const EXTRAS = {
     energiaBaixa: 'Energía',
     fomeBaixa: 'Hambre',
   },
-  ja: {
-    escolhaTitulo: 'どうお散歩する？',
-    cancelar: 'キャンセル',
-    toqueAndar: '地図をタップして移動',
-    teclas: 'WASD・矢印キーで移動 · Spaceで行動 · Fで撮影 · Cでなでる · Escで終了',
-    carinho: 'なでる',
-    foto: '写真',
-    sair: '帰る',
-    continuar: '続ける',
-    sim: '今すぐ帰る',
-    xp: 'XP',
-    nivel: 'レベル{nivel}！',
-    nivelCurto: 'Lv.{nivel}',
-    nivelMoedas: 'レベル{nivel}！ コイン +{n}',
-    cavando: '掘っています {n}/3',
-    aproveitouWeb: 'ペットはたっぷり楽しみました！ 散歩を続けることも、帰ることもできます。',
-    cotaCheia: '今日のプレゼントは上限に達しました。この散歩でも楽しさとXPは増えます。',
-    fotosGuardadas: '写真はアルバムのシールになります。',
-    tutTitulo: '付き添い散歩',
-    tutToque: '地図をタップするとペットが移動します。花や土の山、水たまり、撮影場所に近づいてみましょう。',
-    tutTeclado: 'WASDか矢印キーで移動し、Spaceで行動できます。',
-    tutDicas: '下のボタンで写真を撮ったり、なでたり、散歩を終えたりできます。',
-    entendi: 'わかった',
-    pular: 'スキップ',
-    energiaBaixa: '元気',
-    fomeBaixa: '空腹',
-  },
-  ko: {
-    escolhaTitulo: '어떻게 산책할까요?',
-    cancelar: '취소',
-    toqueAndar: '지도를 눌러 이동',
-    teclas: 'WASD·방향키로 이동 · Space로 행동 · F로 사진 · C로 쓰다듬기 · Esc로 나가기',
-    carinho: '쓰다듬기',
-    foto: '사진',
-    sair: '나가기',
-    continuar: '계속하기',
-    sim: '지금 돌아가기',
-    xp: 'XP',
-    nivel: '레벨 {nivel}!',
-    nivelCurto: 'Lv.{nivel}',
-    nivelMoedas: '레벨 {nivel}! 코인 +{n}',
-    cavando: '파는 중 {n}/3',
-    aproveitouWeb: '반려동물이 즐거운 시간을 보냈어요! 더 산책하거나 돌아갈 수 있어요.',
-    cotaCheia: '오늘 받을 수 있는 선물을 모두 받았어요. 이번 산책에서도 즐거움과 XP는 얻을 수 있어요.',
-    fotosGuardadas: '사진은 앨범의 스티커가 돼요.',
-    tutTitulo: '함께 산책',
-    tutToque: '지도를 누르면 반려동물이 이동해요. 꽃, 흙더미, 물웅덩이, 사진 표지판에 다가가 보세요.',
-    tutTeclado: 'WASD나 방향키로 이동하고 Space로 행동해요.',
-    tutDicas: '아래 버튼으로 사진을 찍거나 쓰다듬거나 산책을 끝낼 수 있어요.',
-    entendi: '알겠어요',
-    pular: '건너뛰기',
-    energiaBaixa: '기운',
-    fomeBaixa: '배고픔',
-  },
-  'zh-Hans': {
-    escolhaTitulo: '怎么散步？',
-    cancelar: '取消',
-    toqueAndar: '点击地图移动',
-    teclas: 'WASD 或方向键移动 · 空格互动 · F 拍照 · C 抚摸 · Esc 退出',
-    carinho: '抚摸',
-    foto: '拍照',
-    sair: '离开',
-    continuar: '继续散步',
-    sim: '现在返回',
-    xp: '经验',
-    nivel: '等级 {nivel}！',
-    nivelCurto: '等级 {nivel}',
-    nivelMoedas: '等级 {nivel}！ 金币 +{n}',
-    cavando: '挖掘中 {n}/3',
-    aproveitouWeb: '宠物玩得很开心！可以继续散步，也可以随时返回。',
-    cotaCheia: '今天的礼物已领完。这次散步仍能获得快乐和经验。',
-    fotosGuardadas: '照片会变成相册里的贴纸。',
-    tutTitulo: '一起散步',
-    tutToque: '点击地图，宠物就会走过去。靠近花朵、土堆、水坑和拍照牌即可互动。',
-    tutTeclado: '按 WASD 或方向键移动，按空格互动。',
-    tutDicas: '用下方按钮拍照、抚摸宠物或结束散步。',
-    entendi: '知道了',
-    pular: '跳过',
-    energiaBaixa: '体力',
-    fomeBaixa: '饥饿',
-  },
-  'zh-Hant': {
-    escolhaTitulo: '怎麼散步？',
-    cancelar: '取消',
-    toqueAndar: '點按地圖移動',
-    teclas: 'WASD 或方向鍵移動 · 空白鍵互動 · F 拍照 · C 撫摸 · Esc 離開',
-    carinho: '撫摸',
-    foto: '拍照',
-    sair: '離開',
-    continuar: '繼續散步',
-    sim: '現在返回',
-    xp: '經驗',
-    nivel: '等級 {nivel}！',
-    nivelCurto: '等級 {nivel}',
-    nivelMoedas: '等級 {nivel}！ 金幣 +{n}',
-    cavando: '挖掘中 {n}/3',
-    aproveitouWeb: '寵物玩得很開心！可以繼續散步，也可以隨時返回。',
-    cotaCheia: '今天的禮物已領完。這次散步仍能獲得快樂和經驗。',
-    fotosGuardadas: '照片會變成相簿裡的貼紙。',
-    tutTitulo: '一起散步',
-    tutToque: '點按地圖，寵物就會走過去。靠近花朵、土堆、水窪和拍照牌即可互動。',
-    tutTeclado: '按 WASD 或方向鍵移動，按空白鍵互動。',
-    tutDicas: '用下方按鈕拍照、撫摸寵物或結束散步。',
-    entendi: '知道了',
-    pular: '跳過',
-    energiaBaixa: '體力',
-    fomeBaixa: '飢餓',
-  },
 }
 
+/** Retorna { t, pronto }: t('passeio.x', vars) -> string (Unity + extras); pronto=false enquanto carrega. */
 export function usePasseioTextos() {
-  const { locale, t: tSite } = useLanguage()
-  const extras = EXTRAS[locale] || EXTRAS.en
-  const t = useCallback((chave, vars) => {
-    const texto = extras[chave]
-    if (texto === undefined) return tSite(`tama.passeio.${chave}`, vars)
-    return texto.replace(/\{(\w+)\}/g, (marcador, nome) => vars?.[nome] ?? marcador)
-  }, [extras, tSite])
-  return { t, tSite }
+  const { locale, registerLocaleData, t: tSite } = useLanguage()
+  const idioma = CARREGADORES[locale] ? locale : 'pt'
+  const [pronto, setPronto] = useState(false)
+  useEffect(() => {
+    let ativo = true
+    CARREGADORES[idioma]().then((m) => {
+      if (!ativo) return
+      const dados = m.default?.tama || {}
+      registerLocaleData(locale, {
+        tama: {
+          passeio: { ...(dados.passeio || {}), ...(EXTRAS[idioma] || EXTRAS.pt) },
+          stats: dados.stats || {},
+          economia: dados.economia || {},
+        },
+      })
+      setPronto(true)
+    })
+    return () => { ativo = false }
+  }, [idioma, locale, registerLocaleData])
+  const t = useCallback((chave, vars) => tSite(`tama.passeio.${chave}`, vars), [tSite])
+  return { t, tSite, pronto }
 }

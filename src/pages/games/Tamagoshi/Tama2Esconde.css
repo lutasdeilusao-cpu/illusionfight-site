@@ -367,12 +367,9 @@
 
 @media (min-width: 700px) {
   .t2-esc-placa { display: block; }
+  .t2-esc-teclas { display: block; }
   .t2-esc-aba { font-size: 0.9rem; }
   .t2-esc-estrela { width: 44px; }
-}
-
-@media (min-width: 700px) and (pointer: fine) {
-  .t2-esc-teclas { display: block; }
 }
 
 @media (prefers-reduced-motion: reduce) {
