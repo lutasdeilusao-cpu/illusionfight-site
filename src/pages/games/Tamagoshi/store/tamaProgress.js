@@ -1,4 +1,3 @@
-import { MERCADO_ITENS } from '../data/tama2Economy'
 import { dataLocalHoje } from '../data/tama2Economy'
 import { trackTama } from '../engine/tamaAnalytics'
 import { creditarTrabalho, criarSlicesV5, gastarTrabalho, migrarV4ParaV5 } from './tamaSaveV5'
@@ -52,14 +51,11 @@ export function sortearDuracaoPasseioMs() {
   return minutos * MINUTO_MS
 }
 
-export function sortearPresentePasseio(tier = 0, rng = Math.random) {
-  const sorte = Math.floor(rng() * 100)
-  const totalMoedas = [15, 20, 30, 42, 30][tier]
-  if (sorte < [15, 30, 45, 50, 0][tier]) return { itemId: '', moedas: totalMoedas }
-  if (sorte >= [30, 60, 85, 100, 100][tier]) return { itemId: '', moedas: 0 }
-  const tierAlvo = [1, 1, 2, 2 + Math.floor(rng() * 2), sorte < 85 ? 3 : 4][tier]
-  const itens = MERCADO_ITENS.filter((i) => !i.permanente && i.tier === tierAlvo && i.categoria !== 'passeio')
-  return { itemId: itens[Math.floor(rng() * itens.length)].id, moedas: tier === 4 ? totalMoedas : 0 }
+export function sortearPresentePasseio() {
+  const sorte = Math.floor(Math.random() * 4)
+  if (sorte === 0) return 'moedas'
+  if (sorte === 1) return 'fruta_doce'
+  return ''
 }
 
 /**

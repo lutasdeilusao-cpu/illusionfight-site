@@ -1,7 +1,6 @@
 // Ações do store: Álbum, Rolês e Férias (Lote 5). Plugadas em useTama2Store com UMA linha.
 // Cada ação é um único set(): saldo + pet + figurinha + prêmio gravados juntos.
 import { A, hojeStr, saidaLonga } from '../engine/tamaAlbum'
-import { marcarAusencia } from '../engine/tamaHotel'
 import { criarMissaoRetorno } from '../engine/tamaRetorno'
 import { sortearProximoPasseio } from './tamaProgress'
 
@@ -58,9 +57,7 @@ export function tamaAlbumActions(set, get, { evoluirVinculo }) {
     /** -> { ok, motivo }. Gasta Trabalho e parte numa única gravação. */
     iniciarSaida: (petUid, entradaId) => {
       const r = A.iniciarSaida(recorte(get()), petUid, entradaId, Date.now(), mesAlbum())
-      if (r.ok) {
-        set({ ...aplicar(r.est), progressoTrabalho: marcarAusencia(r.est.progressoTrabalho, petUid, hojeStr()) })
-      }
+      if (r.ok) set(aplicar(r.est))
       return { ok: r.ok, motivo: r.motivo }
     },
 
@@ -73,11 +70,7 @@ export function tamaAlbumActions(set, get, { evoluirVinculo }) {
       let n = 0
       for (const p of s.pets) {
         const r = A.atualizarSaidaLonga(est, p.uid, agora, { evoluirVinculo, sortearProximoPasseio })
-        if (r.mudou) est = r.est
-        if (r.retorno) {
-          est = { ...est, progressoTrabalho: marcarAusencia(est.progressoTrabalho, p.uid, hojeStr(new Date(agora))) }
-          n += 1
-        }
+        if (r.mudou) { est = r.est; if (r.retorno) n += 1 }
       }
       if (est !== undefined && (n > 0 || est.pets !== s.pets)) set(aplicar(est))
       return n

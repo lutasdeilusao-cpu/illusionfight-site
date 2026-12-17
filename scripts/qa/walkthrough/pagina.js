@@ -140,7 +140,9 @@
       const p = P[i], r0 = p.rot || 0
       if (i === fim) { if (lados(p.tipo, r0).includes(entrada)) melhor = { custo, giros: new Map(giros) }; return }
       const vistos = new Set()
-      for (let r = 0; r < 4; r++) {
+      // do giro mais barato pro mais caro: a dedup por lados (reto/curva repetem) tem que guardar o mais barato
+      for (let k = 0; k < 4; k++) {
+        const r = (r0 + k) % 4
         if (p.fixa && r !== r0) continue
         const ls = lados(p.tipo, r); const chave = ls.slice().sort().join(); if (!ls.includes(entrada) || vistos.has(chave)) continue; vistos.add(chave)
         const c = (r - r0 + 4) % 4; giros.set(i, c); segue(i, ls, entrada, custo + c); giros.delete(i)

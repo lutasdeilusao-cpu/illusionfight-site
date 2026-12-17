@@ -21,7 +21,6 @@ const UI_CLIPS = {
   erro: 3,
   swipe: 2,
   notificacao: 2,
-  mensagem: 4,
 }
 
 const JOGO_CLIPS = {
@@ -44,26 +43,6 @@ const JOGO_CLIPS = {
   minigameVitoria: 2,
   minigameDerrota: 2,
   contagem: 1,
-  bauAbrir: 4,
-  cavar: 4,
-  cheirar: 4,
-  coracaoPop: 4,
-  estouroBrilho: 4,
-  foto: 4,
-  movelBalanca: 4,
-  poca: 4,
-}
-
-const FALLBACK_SFX = {
-  mensagem: 'notificacao',
-  bauAbrir: 'moeda',
-  cavar: 'drop',
-  cheirar: 'carinho',
-  coracaoPop: 'carinho',
-  estouroBrilho: 'sucesso',
-  foto: 'conclusao',
-  movelBalanca: 'erro',
-  poca: 'banho',
 }
 
 const ALIAS_SFX = {
@@ -265,9 +244,7 @@ export function tocarSfx(nomeBruto) {
   loadBuffer(url).then((buf) => {
     if (getSfxGain() <= 0) return
     if (!playBuffer(buf, GAIN_SFX * getSfxGain())) {
-      const fallback = FALLBACK_SFX[nome]
-      if (fallback) tocarSfx(fallback)
-      else tocarSynthFallback(nome)
+      tocarSynthFallback(nome)
     }
   })
 }

@@ -1,9 +1,7 @@
 // Passeio guiado (Lote 4): ações do store, plugadas em useTama2Store com UMA linha
 // (`...passeioGuiadoActions(set, get, { evoluirVinculo })`). Regras = TamaJogo.cs da Unity
 // (PodePassearGuiado / IniciarPasseioGuiado / AplicarDeltaPasseioGuiado / FinalizarPasseioGuiado).
-import { calcularMultiplicadores, dataLocalHoje, getItemMercado } from '../data/tama2Economy'
-import { sortearPresentePasseio } from './tamaProgress'
-import { marcarAusencia } from '../engine/tamaHotel'
+import { calcularMultiplicadores, dataLocalHoje } from '../data/tama2Economy'
 import { trackTama } from '../engine/tamaAnalytics'
 import { ENERGIA_MIN_INICIAR, FOME_MIN_INICIAR, INTERACOES_MIN_VALIDAR } from '../engine/mapaPasseio'
 
@@ -46,29 +44,24 @@ export function assinarFotosPasseio(cb) {
   return () => window.removeEventListener(EVENTO_FOTO_PASSEIO, h)
 }
 
+function sortearPresente(rng = Math.random) {
+  // passeio_livre = tier 0: 15% moedas, +15% item (fruta); 70% nada (Unity SortearPresente)
+  const sorte = Math.floor(rng() * 100)
+  if (sorte < 15) return { moedas: MOEDAS_PRESENTE_PASSEIO, itemId: '' }
+  if (sorte < 30) return { moedas: 0, itemId: 'fruta_doce' }
+  return { moedas: 0, itemId: '' }
+}
+
 export function passeioGuiadoActions(set, get, { evoluirVinculo }) {
   const patchPet = (s, fn) => ({ pets: s.pets.map((p, i) => (i === s.activeIndex ? fn(p) : p)) })
 
   return {
     /** Valida e marca o início. Retorna false (sem efeitos) se o pet não pode. */
-    iniciarPasseioGuiado: (itemId = 'passeio_livre') => {
+    iniciarPasseioGuiado: () => {
       const s = get()
       const pet = s.pets[s.activeIndex]
-      const item = getItemMercado(itemId)
-      if (!podePassearGuiado(pet) || item?.categoria !== 'passeio') return false
-      const inventario = { ...s.inventario }
-      if (item.preco > 0) {
-        if (!(inventario[itemId] > 0)) return false
-        if (inventario[itemId] === 1) delete inventario[itemId]
-        else inventario[itemId] -= 1
-      }
-      const hoje = dataLocalHoje()
-      set({
-        ultimoPasseioGuiadoData: hoje,
-        inventario,
-        ...patchPet(s, (p) => ({ ...p, itemPasseioAtivo: itemId })),
-        progressoTrabalho: marcarAusencia(s.progressoTrabalho, pet.uid, hoje),
-      })
+      if (!podePassearGuiado(pet)) return false
+      set({ ultimoPasseioGuiadoData: dataLocalHoje() })
       trackTama('passeio_guiado_inicio', { pet: pet.criaturaId })
       return true
     },
@@ -134,7 +127,7 @@ export function passeioGuiadoActions(set, get, { evoluirVinculo }) {
       if (premiados >= limitePasseios(s.upgrades)) {
         res.cotaCheia = true
       } else {
-        const pr = sortearPresentePasseio(getItemMercado(pet.itemPasseioAtivo)?.tier || 0)
+        const pr = sortearPresente()
         res.consumiuCota = true
         res.moedasPresente = pr.moedas
         res.itemPresenteId = pr.itemId

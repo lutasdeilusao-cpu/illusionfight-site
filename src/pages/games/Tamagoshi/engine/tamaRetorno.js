@@ -64,7 +64,7 @@ export function tamaRetornoActions(set, get, { evoluirVinculo, atualizarMissoes,
     registrarSaida: () => set({ ultimaSaidaMs: Date.now() }),
 
     /** Cria o convite se: ≥30 min fora, 1/dia, pet livre. Mantém a missão ativa (12 h de validade). */
-    verificarMissaoRetorno: (forcar = false, somenteExistente = false) => {
+    verificarMissaoRetorno: (forcar = false) => {
       const s = get()
       const agora = Date.now()
       if (ativa(s)) {
@@ -73,7 +73,6 @@ export function tamaRetornoActions(set, get, { evoluirVinculo, atualizarMissoes,
         if (pet && !petEstaFora(pet) && !pet.dormindo && !expirou) return true
         set({ missaoRetorno: null })
       }
-      if (somenteExistente) return false
       if (!forcar) {
         if (s.missoesRetornoData === dataLocalHoje() && s.missoesRetornoHoje >= ESCONDE_REGRAS.porDia) return false
         const desdeSaida = s.ultimaSaidaMs > 0 ? Math.max(0, agora - s.ultimaSaidaMs) : 0

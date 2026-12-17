@@ -8,8 +8,7 @@ Fonte: JOGOS/Unity/LDI-Tama/Assets/LDI/Tama/Resources (só leitura; o C# também
      de botão do Switch) para src/pages/games/Tamagoshi/conteudo/;
   5. extrai do C# (regex, só leitura) empregos, contas, tetos, loja premium, conquistas
      e regras do assistente para conteudo/compartilhado/*.json;
-  6. gera a lista "a subir" ao R2 (arte e novos efeitos sonoros do Tama).
-     --subir chama o R2 de verdade.
+  6. gera a lista "a subir" ao R2 (site/tama/art/...). --subir chama o R2 de verdade.
 
 Uso (baixa prioridade):  nice -n 19 python3 scripts/tama-sync.py [--aplicar] [--subir] [--fonte DIR]
   sem flags     dry-run: só relata o que mudaria, não grava nada
@@ -31,11 +30,6 @@ FONTE_PADRAO = '/mnt/windows/Users/isaia/Downloads/BRANDS/Lutas de Ilusão/JOGOS
 DESTINO = os.path.join(RAIZ, 'src', 'pages', 'games', 'Tamagoshi', 'conteudo')
 STAGING = os.path.join(os.path.expanduser('~'), '.cache', 'tama-sync', 'art')
 PREFIXO_R2 = 'site/tama/art/'
-PREFIXO_AUDIO_R2 = 'site/audio/tama/'
-EFEITOS_WEB = {
-    'UI': ('mensagem',),
-    'Jogo': ('bauAbrir', 'cavar', 'cheirar', 'coracaoPop', 'estouroBrilho', 'foto', 'movelBalanca', 'poca'),
-}
 EXCLUIR_ART = {'Glifos'}  # botões do Switch: nunca vão pro web
 PROIBIDO = re.compile(r'consoles?|nintendo|\bsdk\b', re.I)
 GLIFO = re.compile(r'(?:^|[\s|])(?:LS|RS|L|R|ZL|ZR|A|B|X|Y|D-?pad|DPad|\+|-):\S', re.I)
@@ -290,15 +284,6 @@ def main():
     except OSError:
         pass
     print(f'[tama-sync] modo: {"APLICAR" if aplicar else "dry-run"}; fonte: {fonte}')
-    audio = {}
-    for pasta, efeitos in EFEITOS_WEB.items():
-        for efeito in efeitos:
-            for variante in range(1, 5):
-                chave = f'{pasta}/{efeito}_{variante}.ogg'
-                origem = os.path.join(fonte, 'Audio', chave)
-                if not os.path.isfile(origem):
-                    raise SystemExit(f'[tama-sync] ERRO: efeito sonoro ausente: {origem}')
-                audio[chave] = origem
     mudancas = 0
 
     # 1) validação de pastas proibidas
@@ -396,16 +381,13 @@ def main():
     a_subir = [k for k, v in arquivos.items() if not antigo.get(k) or antigo[k].get('md5') != v['md5'] or not antigo[k].get('subido')]
     # "subido" é marcado no manifesto só depois de --subir com sucesso
     print(f'  a subir ao R2: {len(a_subir)} arquivo(s) (prefixo {PREFIXO_R2})')
-    print(f'  áudio Unity a conferir no R2: {len(audio)} efeito(s) (prefixo {PREFIXO_AUDIO_R2})')
     if aplicar:
         os.makedirs(os.path.dirname(STAGING), exist_ok=True)
         with open(os.path.join(os.path.dirname(STAGING), 'a-subir.txt'), 'w') as f:
-            chaves = [PREFIXO_R2 + chave for chave in a_subir]
-            chaves.extend(PREFIXO_AUDIO_R2 + chave for chave in audio)
-            f.write('\n'.join(chaves) + '\n')
+            f.write('\n'.join(a_subir) + '\n')
 
     if a.subir:
-        subir(arquivos, pm, manifesto, audio)
+        subir(arquivos, pm, manifesto)
     elif not aplicar:
         print('[tama-sync] dry-run: nada gravado. Use --aplicar para gravar e --subir para enviar ao R2.')
     if aplicar:
@@ -413,20 +395,16 @@ def main():
     print(f'[tama-sync] {mudancas} item(ns) com mudança.')
 
 
-def subir(arquivos, pm, manifesto, audio):
+def subir(arquivos, pm, manifesto):
     """Envia ao R2 só o que mudou. Reaproveita cliente()/credenciais de webshard-r2.py (a mesma do site-r2.py)."""
     spec = importlib.util.spec_from_file_location('wr2', os.path.join(RAIZ, 'scripts', 'webshard-r2.py'))
     wr2 = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(wr2)
     s3, bucket = wr2.cliente()
-    def listar_etags(prefixo):
-        return {
-            obj['Key']: obj['ETag'].strip('"')
-            for pagina in s3.get_paginator('list_objects_v2').paginate(Bucket=bucket, Prefix=prefixo)
-            for obj in pagina.get('Contents', [])
-        }
-
-    no_r2 = listar_etags(PREFIXO_R2)
+    no_r2 = {}
+    for pg in s3.get_paginator('list_objects_v2').paginate(Bucket=bucket, Prefix=PREFIXO_R2):
+        for o in pg.get('Contents', []):
+            no_r2[o['Key']] = o['ETag'].strip('"')
     enviados = 0
     for chave, info in arquivos.items():
         alvo = PREFIXO_R2 + chave
@@ -438,15 +416,6 @@ def subir(arquivos, pm, manifesto, audio):
     with open(pm, 'w', encoding='utf-8', newline='\n') as f:
         f.write(json.dumps(manifesto, ensure_ascii=False, indent=1) + '\n')
     print(f'[tama-sync] {enviados} arquivo(s) enviado(s) ao R2 ({len(arquivos) - enviados} já estavam).')
-    audio_no_r2 = listar_etags(PREFIXO_AUDIO_R2)
-    enviados_audio = 0
-    for chave, origem in audio.items():
-        alvo = PREFIXO_AUDIO_R2 + chave
-        if audio_no_r2.get(alvo) != md5(origem):
-            s3.upload_file(origem, bucket, alvo,
-                           ExtraArgs={'ContentType': 'audio/ogg', 'CacheControl': 'public, max-age=86400'})
-            enviados_audio += 1
-    print(f'[tama-sync] {enviados_audio} efeito(s) enviado(s) ao R2 ({len(audio) - enviados_audio} já estavam).')
 
 
 if __name__ == '__main__':
