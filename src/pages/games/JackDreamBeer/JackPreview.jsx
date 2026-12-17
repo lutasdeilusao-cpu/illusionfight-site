@@ -8,7 +8,7 @@ import { useLanguage } from '../../../context/LanguageContext'
 import { useReader } from '../../../context/ReaderContext'
 import {
   bloqueioDestino, bloqueioLocal, bloqueioRota, clima, destinoLiberado, eNoite, interacaoLocal, limiteAuto, PRIMEIRA_CERVEJA,
-  obstaculoParaIniciar, perigo, proximoHorario, rotaLiberada, rotasAssistiveis, tarefaAtual, treinoAtual, VELOCIDADES,
+  obstaculoParaIniciar, perigo, precisaDeDica, proximoHorario, rotaLiberada, rotasAssistiveis, tarefaAtual, treinoAtual, VELOCIDADES,
 } from './engine'
 import { CIDADES, ESPOLIO_DO_RIVAL, IDS_CIDADES, LOCAL_DA_TAREFA, LOJAS, LOJA_CURA, LOCAIS_DAS_ROTAS, ROTAS, SERVICOS } from './world'
 import { linguagem, textoBloqueio } from './text'
@@ -28,7 +28,7 @@ import Cena, { fundoCidade } from './Cena'
 import { pontoDoLocal } from './caminhada'
 import Chuva from './Chuva'
 import Datilo from './Datilo'
-import { Ausencia, MiniJack, useAusencia, useAvisos, usePip } from './Vigia'
+import { Ausencia, DicaParado, MiniJack, useAusencia, useAvisos, usePip } from './Vigia'
 import { arteJack } from './arte'
 import useEntradaPreview from './useEntradaPreview'
 import useJornada, { SLOT_ACELERADO } from './useJornada'
@@ -197,6 +197,15 @@ export default function JackPreview() {
   const pip = usePip()
   const avisos = useAvisos(estado, t, ativo)
   const [ausencia, fecharAusencia] = useAusencia(estado, ativo)
+  // Marca quando o objetivo atual começou (para oferecer dica a quem fica parado 48 h)
+  useEffect(() => {
+    if (ativo && estado.dica?.alvo !== objetivo) agir('dica', 'marcar')
+  }, [ativo, objetivo]) // eslint-disable-line react-hooks/exhaustive-deps
+  const mostrarDica = ativo && tela !== 'batalha' && !ausencia && precisaDeDica(estado)
+  // Se o objetivo está travado por nível, a dica diz o motivo e como treinar
+  const travaDoObjetivo = mostrarDica && ROTAS[objetivo] ? bloqueioRota(estado, objetivo) : null
+  const textoDaDica = [objetivo === 'final' ? t('final') : dica(objetivo), textoBloqueio(travaDoObjetivo, t),
+    travaDoObjetivo?.nivel ? t('dicaTreinar').replace('{nivel}', travaDoObjetivo.nivel) : null].filter(Boolean).join(' ')
   const interior = arteJack(`local-${local}`)
   const retrato = arteJack({ paje: 'retrato-paje', delegacia: 'retrato-nina', escritorio: 'retrato-duarte', clube: 'retrato-rei', ilha: 'retrato-kronos', radio: 'retrato-freddy', pensao: 'retrato-lenna', alfaiataria: 'retrato-shuntaro' }[local] ?? 'retrato-jack')
   const viajar = id => {
@@ -732,6 +741,9 @@ export default function JackPreview() {
       </div>
       <AvisosNivel avisos={estado.avisosNivel} slot={slot} t={t} />
       <Ausencia relatorio={ativo && tela !== 'batalha' ? ausencia : null} t={t} fechar={fecharAusencia} />
+      <DicaParado aberta={mostrarDica} t={t} texto={textoDaDica}
+        onde={localObjetivo ? `${nomeLocal(localObjetivo)} · ${t(Object.entries(CIDADES).find(([, c]) => c.locais.includes(localObjetivo))?.[0])}` : null}
+        aceitar={() => agir('dica', 'adiar')} adiar={() => agir('dica', 'adiar')} />
       {ativo && <MiniJack janela={pip.janela} estado={estado} t={t} objetivo={objetivo} nomeObjetivo={nomeObjetivo}
         duracao={duracao} fechar={pip.fechar} />}
     </main>

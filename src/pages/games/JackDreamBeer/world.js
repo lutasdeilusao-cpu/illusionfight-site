@@ -72,7 +72,7 @@ export const LOJA_CURA = 'ultimoGole'
 export const ITENS_CURA = {
   cafe: { moeda: 'cerveja', preco: 3, nivelMin: 1, limite: 10, cura: .25 },
   caldo: { moeda: 'cerveja', preco: 9, nivelMin: 10, limite: 6, cura: .5 },
-  ressaca: { moeda: 'escura', preco: 2, nivelMin: 25, limite: 3, cura: 1, reanima: .5 },
+  ressaca: { moeda: 'notas', preco: 40, nivelMin: 25, limite: 3, cura: 1, reanima: .5 },
 }
 
 export const LOJAS = {

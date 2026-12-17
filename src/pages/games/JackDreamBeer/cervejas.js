@@ -24,7 +24,7 @@ export const CERVEJARIA = {
 }
 export const novaCervejaria = () => ({ pilsen: 0, progresso: 0, capacidade: 0, velocidade: 0 })
 
-export const BARRIL = { custo: { puroMalte: 24, escura: 24 }, intervalo: 2 * 3600, max: 8 }
+export const BARRIL = { custo: { puroMalte: 48 }, intervalo: 2 * 3600, max: 8 }
 export const novoBarril = () => ({ inicio: null })
 export const RECEITA_SONHO = { cerveja: 2400, puroMalte: 120, escura: 60, trigo: 4, barril: 12, fragmentosChefe: 60 }
 export const BOCK = { nivel: 13, degrauMin: 3.5, chance: 3 }
