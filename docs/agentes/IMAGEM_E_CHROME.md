@@ -1,6 +1,6 @@
-# Geração de arte pela automação (ChatGPT/Chrome CDP), Dreamina, Meta AI e 3D
+# Geração de arte pela automação (ChatGPT/Chrome CDP), Dreamina e Meta AI
 
-> Quando ler: antes de gerar qualquer imagem/arte, mexer no Chrome da automação (porta 9222) ou no pipeline 3D/Blender.
+> Quando ler: antes de gerar qualquer imagem/arte, mexer no Chrome da automação (porta 9222).
 > Atualizado: 2026-12-08
 
 ## Regra geral
@@ -13,7 +13,8 @@
 ## Chrome da automação
 - Ubuntu 24.04 desde 22/11/2026. Chrome `/usr/bin/google-chrome` com `--remote-debugging-port=9222 --user-data-dir=$HOME/webshard_refs/perfil_cdp`, logado no ChatGPT. Abrir antes de rodar scripts.
 - **Onde ficam as refs (desde 08/12/2026):** as pastas de imagem (`lendas_*`, `jack_noir`, `feira_rua`, `kaggle_wan22`) moraram em `~/webshard_refs` e foram movidas para `/mnt/windows/Users/isaia/Downloads/BRANDS/Lutas de Ilusão/webshard_refs/` (falta de espaço no Linux). Em `~/webshard_refs` ficou um link simbólico com o mesmo nome, então os caminhos `~/webshard_refs/<pasta>` continuam valendo. Pasta nova de refs: criar no destino do Windows e linkar. Scripts, `venv`, `abas` e `perfil_cdp` continuam no Linux (Chrome em NTFS fica lento e pode corromper o login).
-- Gerador: `~/webshard_refs/gera_chatgpt_cdp.py <saida.png> <prompt.txt> <anexos...>` (Python + websockets em `~/webshard_refs/venv`, sem Node).
+- **Lote de imagens (mais de 1): sempre pelo robô único `~/webshard_refs/robo_imagens/` (`novo.sh`, `rodar.sh`, `painel.sh`; manual em `LEIAME.md`).** Tenta de novo, deixa `PENDENCIAS.md`, nunca para e troca de conta sozinho. Não crie `gera.sh`/`fila.sh` avulso (os antigos foram apagados em 16/12/2026).
+- Gerador de uma imagem (o motor que o robô usa): `~/webshard_refs/gera_chatgpt_cdp.py <saida.png> <prompt.txt> <anexos...>` (Python + websockets em `~/webshard_refs/venv`, sem Node).
 - Não tentar de novo Firefox/WebDriver BiDi (login do Google recusado, snap não fecha por comando).
 - **Nunca trazer o Chrome pra frente:** proibido `/json/activate` e janela visível nova; `Aba.nova()` (`lib/cdp.py`) minimiza ao conectar. Por quê: 28/11 a janela pulava na frente do Isaias trabalhando. Mostrar algo = mandar o link/arquivo. Trocar de site na mesma aba trazia o Chrome pra frente (medido com xprop) -> hoje há uma aba fixa POR SITE (`~/.cache/ldi_aba_<site>`) e só navega dentro do site. Antes de culpar o GNOME, medir com xprop.
 - Ver o Chrome na mão: VNC (x11vnc no :99, porta 5999; `vncviewer localhost:5999`).
@@ -48,8 +49,6 @@
 - `/reset-ai` antes de cada tarefa nova (sessão contaminada mistura tudo).
 - Tradução de página aprovada ("a tradução ficou hein"): mantém desenho e balões, erra 1 letra às vezes -> conferir; saída 1200×2032, redimensionar. Sem fundo transparente (xadrez falso). Nunca Esc no WhatsApp Web.
 
-## Pipeline 3D / Blender (Kim)
-- Todo modelo de personagem no Blender é feito para **shader de anime/cel**: formas limpas e de baixa frequência, nariz/boca discretos, normais do rosto copiadas de uma esfera/elipsoide (sombra em blocos), olhos estilizados, malha fechada para contorno, cabelo em mechas grandes afiadas.
-- Pipeline do Kim (aprovado 23/11/2026; pasta `ANIMACAO/01/KIM_ROSTO` e `BLENDER`): corpo = boneco Sketchfab (ALexzart, CC BY) com cabeça INTACTA; cabelo Hunter Hair ajustado à mão; rosto = peças PNG transparentes do ChatGPT (olhos x5, nariz, bocas x6) só com escala uniforme + deslocamento, projetadas por vazios OLHOS/NARIZ/BOCA; troca de expressão por props `olhos`/`boca` em `kim_cabeca`.
-- Rig: Mixamo (`mixamo_baixa.py`), pesos copiados para a nossa malha; cabeça rígida (100% osso Head do queixo pra cima) senão os desenhos escorregam. Cena: `BLENDER/kim_novo_na_cena.py`; câmeras de close presas a um vazio no osso da cabeça.
-- Skill `blender-character-workflow` para personagens a partir de ficha. Direção noir do Jack: `JOGOS/JackDreamBeer/DIRECAO_NOIR.md`.
+## 3D: descartado (10/12/2026)
+- O Isaías desistiu do 3D. Não criar modelo, cena Blender, rig nem pipeline 3D. Arquivos 3D foram apagados.
+
