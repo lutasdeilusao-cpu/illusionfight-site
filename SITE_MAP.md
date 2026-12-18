@@ -1,8 +1,8 @@
 # ILLUSIONFIGHT.COM — MAPA DO SITE E DO PROJETO
 
 > Referência do estado atual do projeto para navegação humana e contexto de IA.
-> `SITE_VERSION` **10.487.195**.
-> Última atualização: 11/12/2026.
+> `SITE_VERSION` **10.488.0**.
+> Última atualização: 18/12/2026.
 > Este documento descreve só o que existe hoje. Histórico de mudanças não pertence aqui.
 > Regras de trabalho, arquivos proibidos e decisões arquiteturais: `AGENTS.md`.
 
@@ -128,7 +128,10 @@ Componentes montados globalmente por `App.jsx`: `AnalyticsPageView`, `AfinidadeT
 
 | Rota | Jogo/função | Arquivo principal | Acesso |
 |---|---|---|---|
-| `/games` | Vitrine dos 3 jogos da Temporada 1 (Gangues, Lendas, Super Trunfo); admin vê a lista dos fora do catálogo | `src/pages/games/Games.jsx` | Público |
+| `/games` | Entrada da área de games: escolha entre jogos web (grátis, jogue agora) e jogos de console | `src/pages/games/Games.jsx` | Público |
+| `/games/web` | Vitrine dos jogos web grátis, os 3 da Temporada 1 (Gangues, Lendas, Super Trunfo); admin vê a lista dos fora do catálogo | `src/pages/games/GamesWeb.jsx` | Público |
+| `/games/consoles` | Vitrine dos jogos de console (linha 2027: Switch, PS5, Xbox, Steam, Android, iOS), lida de `consoles/catalogo.js` | `src/pages/games/consoles/Consoles.jsx` | Público |
+| `/games/consoles/:slug` | Página de cada jogo de console (história, trailer do YouTube, bicos, pets, plataformas). Hoje: `ldi-tama` | `src/pages/games/consoles/JogoConsole.jsx` | Público |
 | `/games/toptrumps` | Super Trunfo oficial (Confronto 6.7.16: foco espacial, inspeção do deck, retomada de partida, abertura clássica, cassino, torres com modificadores de replay, copas com ranking local, blefe, cofre, reações na mesa, toast de conquistas e controle de reset por slot) | `src/pages/games/TopTrumps/confronto/Confronto.jsx` | Público |
 | `/games/toptrumps/v2` | Redirect legado para `/games/toptrumps` | `Navigate` em `src/App.jsx` | Redirect |
 | `/games/toptrumps/lobby` | Redirect legado para o lobby compartilhado | `Navigate` em `src/App.jsx` | Redirect |
@@ -302,6 +305,7 @@ Carregamento **por idioma e por área**: o visitante baixa só o núcleo do idio
 | `src/i18n/core/<lang>.json` | Navegação, home, histórias, conta, loja, quiz, calendário | Sempre, só o idioma ativo |
 | `src/i18n/games/<lang>.json` | Strings de dentro dos jogos (inclui `pp` e `games.toptrumps`), `tatics`, `multiplayer_lobby` | Ao entrar em `/games/<jogo>` |
 | `src/i18n/prototype/<lang>.json` | Laboratório | Ao entrar em `/lab` |
+| `src/i18n/consoles/<lang>.json` | Jogos de console (vitrine e página de cada jogo, `consoles.*`) | Ao entrar em `/games/consoles` |
 | `src/i18n/gangues-<lang>.json` | LDI Gangues (grande) | `useGanguesI18n()`, ao abrir o jogo |
 
 `src/i18n/locales.js` expõe `carregarCore(locale)`, `carregarArea(area, locale)`, `areaDaRota(pathname)` e `LOCALE_LABELS`. O `LanguageProvider` segura a renderização até o núcleo chegar — é o que evita a página piscar com as chaves cruas; a vinheta de abertura cobre essa espera. Ao trocar de idioma o dicionário antigo continua valendo até o novo chegar, então não há tela em branco.
@@ -430,7 +434,7 @@ Fonte única: `src/config/version.js`. Versão atual de cada módulo.
 
 | Constante | Módulo | Versão |
 |---|---|---:|
-| `SITE_VERSION` | Site global | **10.487.195** |
+| `SITE_VERSION` | Site global | **10.488.0** |
 | `PP_VERSION` | Pesadelo Particular | 2.3.2 |
 | `LDI_VERSION` | Lendas do LDI | **3.67.3** |
 | `JACK_PREVIEW_VERSION` | Jack Dream Beer (campanha Marelia 1951) | 0.14.17 |

@@ -456,8 +456,10 @@
     },
     "games": {
       "titulo": "GAMES",
-      "meta_title": "Free Online Games — RPG & Card Games | Illusion Fight",
-      "meta_desc": "Play the Illusion Fight games for free in your browser: LDI Gangs (gang RPG), LDI Legends (narrative RPG with rhythm fights) and LDI Trumps (online card game).",
+      "meta_title": "Games | Illusion Fight: free browser games and console games",
+      "meta_desc": "Choose how to play Illusion Fight: free web games right in your browser, nothing to download and no ads, or the console games coming in 2027 to Switch, PS5, Xbox, Steam, Android and iOS.",
+      "web_meta_title": "Free Online Games — RPG & Card Games | Illusion Fight",
+      "web_meta_desc": "Play the Illusion Fight games for free in your browser: LDI Gangs (gang RPG), LDI Legends (narrative RPG with rhythm fights) and LDI Trumps (online card game).",
       "subtitulo": "Season 1 · three complete games",
       "seo_intro": "Three complete games in the Illusion Fight universe, right in your browser with nothing to download: build a gang and take Marélia, live your own story in LDI Legends or play Top Trumps online with the fighters.",
       "secao_conteudo": "CONTENT",
@@ -519,6 +521,32 @@
         "ver_calendario": "See the calendar",
         "admin_eyebrow": "In progress · not official",
         "admin_texto": "Games still in development, open only to creators and admins. They are not part of the launch and may change or be removed. The official ones are above."
+      },
+      "entrada": {
+        "eyebrow": "Games area",
+        "titulo": "Choose how to play",
+        "sub": "Free in your browser now or on consoles in 2027",
+        "voltar": "← Games area",
+        "web": {
+          "badge": "Free",
+          "titulo": "Play now",
+          "sub": "Free web games",
+          "texto": "Opens right in your browser, on mobile or PC. Nothing to download, no ads and nothing to pay.",
+          "itens": [
+            "No download",
+            "No ads",
+            "Mobile and PC"
+          ],
+          "cta": "Play free now"
+        },
+        "consoles": {
+          "badge": "2027",
+          "titulo": "Consoles",
+          "sub": "Switch · PS5 · Xbox · Steam · Mobile",
+          "texto": "Illusion Fight games are coming to every platform. The first one is already on its way.",
+          "destaque": "New trailer: LDI Tama",
+          "cta": "See console games"
+        }
       }
     },
     "leaderboard": {
