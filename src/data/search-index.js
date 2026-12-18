@@ -96,6 +96,14 @@ index.push({
 })
 
 index.push({
+  tipo: 'Games',
+  titulo: 'LDI Tama — jogo de console',
+  descricao: 'Bichinho virtual para Switch, PS5, Xbox, PC e celular: você rala nos bicos e o seu pet vive como rei.',
+  url: '/games/consoles/ldi-tama',
+  premium: false,
+})
+
+index.push({
   tipo: 'Página',
   titulo: 'Como esse projeto existe',
   descricao: 'Transparência financeira: infraestrutura, custos e como o projeto se mantém.',

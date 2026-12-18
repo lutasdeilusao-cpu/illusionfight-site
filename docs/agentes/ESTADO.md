@@ -1,6 +1,6 @@
 # Estado atual
 > Quando ler: no início de toda sessão. Atualizar ao fim de cada tarefa (substituir, não acumular).
-> Atualizado: 2026-12-11
+> Atualizado: 2026-12-18
 
 ## Versões no ar (tabela jogo | versão)
 Fonte: `src/config/version.js` (HEAD) e git log dos últimos 4 dias.
@@ -27,6 +27,7 @@ Fonte: `src/config/version.js` (HEAD) e git log dos últimos 4 dias.
 | Outros (PP, TM, KP) | 2.3.2, 6.0.4, 1.4.2 |
 
 ## Em andamento (com comando para retomar, se houver)
+- **Área Games com Consoles + página do LDI Tama (18/12, PR aberto, NÃO mergear sem o Isaias).** `/games` virou a entrada (Jogos web grátis × Consoles); a vitrine antiga foi para `/games/web`; `/games/consoles` lista os jogos de console de `src/pages/games/consoles/catalogo.js` e `/games/consoles/ldi-tama` é a página do Tama (trailer PT `V9zH2WJ6Tfo`; o vídeo em inglês entra em `trailer.en` quando sair). Site 10.488.0 no branch do PR. Exceção à regra da main: o Isaias pediu PR para revisar e quer ver prints antes de publicar.
 - **QA ponta a ponta do Lendas (sessão LDI Lendas, 10–11/12).** Fila de 25 partidas (5 Veias × celular+toque, PC+mouse/teclado/controle, tablet+toque), um robô por vez: `scratchpad/qa_lendas/fila.sh` (vite 4796, `--entrada/--tela`), estado em `fila_estado.txt`, vigia por script `vigia_loop.sh` (Big Pickle/DeepSeek, relatório `vigia_relatorio.txt`; trava >15 min encerra a partida e anota em `refazer.txt`). Faro passou em celular/teclado/controle; refazer: faro mouse (porta do Abrigo, corrigida em 3.67.1), faro tablet (derrotas por PC carregado, não é bug), fio celular (bug do robô na Rede, corrigido). Ao fim da fila: refazer essas, corrigir no jogo o que for do jogo, deploy. Pendente conhecido: tela do nome não digita no controle (usa nome padrão). **Onde parou (11/12):** fio mouse/teclado passaram (7 lutas, 0 derrotas); fila rodando fio_desktop_controle em diante. Próximo passo: ao fim, apagar `feito_faro_tablet_toque` e refazer faro mouse/tablet + fio celular + `refazer.txt`.
 - **Relatório de QA da Fernanda (11/12, v10.487.175–176).** Corrigidos busca, rodapé, /assinar (100% grátis), datas "em 2027", 404 sem redirecionar, vinheta pulável e 1x por sessão, títulos atrás da navbar, pausa do Lendas. Pendentes: QA-04 (comentários), QA-13 (layout desktop dos jogos), QA-15 (acessibilidade dos canvas), Gangues sem "voltar aos games", arte das cartas do Trunfo. QA-14 (música): não pôr trilha; a Rádio Nina cobre isso.
 - **Super Trunfo Confronto (11/12, no ar em `/games/toptrumps`).** Etapas 1–10 publicadas (`TS_VERSION 6.7.13` / `SITE_VERSION 10.487.180`) como jogo oficial público em `/games/toptrumps` (`/confronto` e `/v2` redirecionam; `TopTrumpsSP` antigo removido; SEO/sitemap atualizados). Retratos 101–105 + slot_simbolo_carta importados. Fila de arte continua: 78 poses + 41 conquistas + balões/reações. Passo a passo e pendências: docs/Games/TopTrumps/SUPER_TRUNFO_PASSAGEM.md; quem comanda: docs/agentes/PASSAGEM.md. Nome do logo ainda pendente (marca Grow).
