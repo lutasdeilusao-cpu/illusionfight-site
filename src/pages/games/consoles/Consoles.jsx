@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useLanguage } from '../../../context/LanguageContext'
 import { trackEvent } from '../../../lib/analytics'
 import { JOGOS_CONSOLE, PLATAFORMAS } from './catalogo'
+import '../Games.css'
 import '../GamesEntrada.css'
 import './Consoles.css'
 

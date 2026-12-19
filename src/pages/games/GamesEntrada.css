@@ -66,6 +66,8 @@
 
 @media (min-width: 900px) {
   html.is-wide .games-entrada { padding-inline: 1.5rem; }
+  /* A navbar fixa do desktop cobria o topo (link de volta e título): desce o conteúdo. */
+  html.is-wide .games-entrada, html.is-wide .games-vitrine, html.is-wide .consoles-pagina, html.is-wide .consoles-jogo { padding-top: 48px; }
   html.is-wide .games-entrada__portas { grid-template-columns: 1fr 1fr; gap: 24px; }
   html.is-wide .games-porta { min-height: 640px; }
   html.is-wide .games-porta__titulo { font-size: 3rem; }
