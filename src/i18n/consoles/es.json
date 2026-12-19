@@ -6,7 +6,7 @@
     "lista": {
       "eyebrow": "Consolas · PC · Móvil",
       "titulo": "Juegos de consola",
-      "sub": "Luchas de Ilusión en Switch, PS5, Xbox, Steam y móvil",
+      "sub": "Switch, PS5, Xbox, Steam y móvil",
       "intro": "En 2027 el universo de Luchas de Ilusión sale del navegador y llega a todas las plataformas. Elige un juego para ver su historia, el tráiler y dónde va a salir.",
       "conhecer": "Conocer el juego",
       "em_breve_titulo": "Más juegos en camino",
@@ -16,7 +16,7 @@
       "web_cta": "Jugar gratis ahora"
     },
     "status": {
-      "aprovacao": "En revisión",
+      "fevereiro": "Febrero de 2027",
       "em_breve": "En 2027",
       "disponivel": "Disponible"
     },
@@ -36,9 +36,9 @@
     "jogos": {
       "ldi_tama": {
         "meta_title": "LDI Tama | Mascota virtual para Switch, PS5, Xbox, PC y móvil",
-        "meta_desc": "Tú trabajas en changas y tu mascota vive como reina. LDI Tama llega en 2027 a Nintendo Switch, PlayStation 5, Xbox, Steam, Android e iOS. Mira el tráiler.",
+        "meta_desc": "Tú trabajas en changas y tu mascota vive como reina. LDI Tama llega a Nintendo Switch en febrero de 2027 y también sale para PlayStation 5, Xbox, Steam, Android e iOS. Mira el tráiler.",
         "tagline": "Tú trabajas en changas. Tu mascota vive como reina.",
-        "status_card": "En revisión para Nintendo Switch",
+        "status_card": "Lanzamiento en Nintendo Switch: 1.ª semana de febrero de 2027",
         "lead": "Eclosiona un huevo, adopta a uno de los diez traviesos del Santuario y enfrenta la vida adulta por él. Repartos en pleno tráfico, bandejas en el restaurante, limpieza, obra, autolavado, caja del súper y hasta bailar disfrazado de mascota. Cada moneda sudada se vuelve un mimo: casa decorada, buena comida y vacaciones en París.",
         "historia_titulo": "La historia",
         "historia": [

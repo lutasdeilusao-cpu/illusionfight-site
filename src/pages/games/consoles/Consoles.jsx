@@ -42,10 +42,11 @@ export default function Consoles() {
                   className="consoles-card"
                   onClick={() => trackEvent('console_game_click', { game_id: jogo.slug })}
                 >
-                  <img className="consoles-card__capa" src={jogo.arte.capa} alt={jogo.nome} decoding="async" width="720" height="720" />
+                  <img className="consoles-card__capa" src={jogo.arte.capa} alt="" decoding="async" width="720" height="720" />
                   <div className="consoles-card__info">
                     <span className="consoles-card__status">{k('status_card')}</span>
-                    <h2 className="consoles-card__nome">{jogo.nome}</h2>
+                    {/* o logo já está na capa: o nome fica só para leitor de tela e busca */}
+                    <h2 className="consoles-sr">{jogo.nome}</h2>
                     <p className="consoles-card__tagline">{k('tagline')}</p>
                     <ul className="consoles-chips">
                       {jogo.plataformas.map(p => <li key={p.id}>{PLATAFORMAS[p.id]}</li>)}
