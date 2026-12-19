@@ -258,7 +258,9 @@ function rotasDoIdioma(L) {
       { name: U.personagens, path: '/personagens/' },
     ],
     '/historias/contos': contos.map(c => ({ name: titulo(c, L), path: `/historias/contos/${c.id}/` })),
-    '/games': ['/games/ldi-gangues', '/games/toptrumps', '/games/ldi'].map(p => ({ name: FIXAS[p][L][2], path: `${p}/` })),
+    '/games': ['/games/web', '/games/consoles', '/games/ldi-gangues', '/games/toptrumps', '/games/ldi'].map(p => ({ name: FIXAS[p][L][2], path: `${p}/` })),
+    '/games/web': ['/games/ldi-gangues', '/games/toptrumps', '/games/ldi'].map(p => ({ name: FIXAS[p][L][2], path: `${p}/` })),
+    '/games/consoles': ['/games/consoles/ldi-tama'].map(p => ({ name: FIXAS[p][L][2], path: `${p}/` })),
     '/universos': ['/universos/lutas-de-ilusao', '/universos/mundo-das-sombras', '/universos/mar-de-cinzas'].map(p => ({ name: FIXAS[p][L][2], path: `${p}/` })),
     '/webtoon': [
       { name: U.todosEps, path: '/webtoon/lutas-de-ilusao/' },
@@ -305,6 +307,10 @@ function schemaFor(route, url) {
   if (route.schemaType === 'chapter') return { '@type': 'Chapter', ...common, datePublished: route.datePublished, isAccessibleForFree: true, isPartOf: { '@type': 'Book', name: livro.name, author: autor, url: `${SITE_URL}${px(route.lang, livro.path)}` } }
   if (route.schemaType === 'book') return { '@type': 'Book', ...common, author: autor, genre: ['Fiction', 'Short story'] }
   if (route.schemaType === 'webtoon') return { '@type': 'ComicStory', ...common, datePublished: route.datePublished, isPartOf: { '@type': 'ComicSeries', name: 'Illusion Fight', author: autor, url: urlDe(route.lang, '/webtoon') } }
+  // Vitrines dentro de /games (web e consoles) são listas, não um jogo.
+  if (route.base === '/games/web' || route.base === '/games/consoles') return { '@type': 'CollectionPage', ...common }
+  // Jogo de console: pago e multiplataforma, nada de "Web Browser" nem "grátis".
+  if (route.base.startsWith('/games/consoles/')) return { '@type': 'VideoGame', ...common, gamePlatform: ['Nintendo Switch', 'PlayStation 5', 'Xbox', 'PC', 'Android', 'iOS'], playMode: 'SinglePlayer', genre: ['Virtual pet', 'Simulation', 'Casual'], author: { '@type': 'Organization', name: 'Illusion Fight', url: SITE_URL } }
   if (route.schemaType === 'game' || route.base.startsWith('/games/')) return { '@type': 'VideoGame', ...common, gamePlatform: 'Web Browser', playMode: 'SinglePlayer', genre: ['Indie game', 'Action', 'Strategy'], isAccessibleForFree: true }
   if (route.base === '/historias/lutas-de-ilusao') return { '@type': 'Book', ...common, author: autor, genre: ['Action fiction', 'Science fiction', 'Web novel'] }
   if (route.base === '/historias/mundo-das-sombras' || route.base === '/historias/mar-de-cinzas') return { '@type': 'Book', ...common, author: autor, genre: ['Dark fantasy', 'Fiction'] }
