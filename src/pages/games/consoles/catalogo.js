@@ -50,8 +50,8 @@ export const JOGOS_CONSOLE = [
       { id: 'repositor', arte: empregoRepositor },
       { id: 'panfleteiro', arte: empregoPanfleteiro },
     ],
-    // O Switch já está na fila de aprovação da Nintendo; o resto chega em 2027.
-    plataformas: TODAS.map(id => ({ id, status: id === 'switch' ? 'aprovacao' : 'em_breve' })),
+    // O Switch sai em fevereiro de 2027; o resto chega ao longo de 2027.
+    plataformas: TODAS.map(id => ({ id, status: id === 'switch' ? 'fevereiro' : 'em_breve' })),
   },
 ]
 
