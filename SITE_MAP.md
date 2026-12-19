@@ -1,7 +1,7 @@
 # ILLUSIONFIGHT.COM — MAPA DO SITE E DO PROJETO
 
 > Referência do estado atual do projeto para navegação humana e contexto de IA.
-> `SITE_VERSION` **10.488.5**.
+> `SITE_VERSION` **10.488.6**.
 > Última atualização: 19/12/2026.
 > Este documento descreve só o que existe hoje. Histórico de mudanças não pertence aqui.
 > Regras de trabalho, arquivos proibidos e decisões arquiteturais: `AGENTS.md`.
@@ -357,7 +357,7 @@ As Edge Functions ficam em `supabase/functions/`; o frontend de assinatura está
 ## 9. GitHub Pages, SEO e deploy
 
 - `public/404.html` e o script de restauração em `index.html` sustentam deep links da SPA no GitHub Pages.
-- `scripts/prerender-routes.js` roda após o build e gera um HTML estático por rota indexável, em três idiomas (raiz em inglês, `/pt/`, `/es/`), com `canonical`, `hreflang`, JSON-LD (`WebSite`, `Organization`, `WebPage`, `ProfilePage`, `Book`, `Chapter`, `ComicSeries`, `ComicStory`, `VideoGame`) e, nos capítulos liberados, o mesmo trecho que o visitante sem conta lê. Textos SEO das páginas fixas em `scripts/seo-textos.js`; `ogImage` por rota (miniaturas dos contos em `public/og/contos/`, geradas por `scripts/gerar-og-contos.cjs`).
+- `scripts/prerender-routes.js` roda após o build e gera um HTML estático por rota indexável, em três idiomas (raiz em inglês, `/pt/`, `/es/`), com `canonical`, `hreflang`, JSON-LD (`WebSite`, `Organization`, `WebPage`, `ProfilePage`, `Book`, `Chapter`, `ComicSeries`, `ComicStory`, `VideoGame`) e, nos capítulos liberados, o mesmo trecho que o visitante sem conta lê. A FAQ e a lore do universo (`/universos/lutas-de-ilusao`) também vão no HTML estático (`CORPO_FIXA`). Textos SEO das páginas fixas em `scripts/seo-textos.js`; `ogImage` por rota (miniaturas dos contos em `public/og/contos/`, geradas por `scripts/gerar-og-contos.cjs`).
 - `/login/` e `/cadastro/` saem com `noindex` e fora do sitemap; rotas privadas, de admin e de laboratório não entram.
 - Redirects estáticos: `/livro*` → `/historias*`, `/mundo*` → `/universos*`, `/games/toptrumps/lobby`, `/games/toptrumps/confronto` → `/games/toptrumps`, `/games/toptrumps/v2` → `/games/toptrumps`. Links internos da Navbar/Footer usam barra final para evitar o 301 do GitHub Pages.
 - Divisão de código por rota com `lazyWithReload`; na Home, seções abaixo da dobra carregam por proximidade.
@@ -434,7 +434,7 @@ Fonte única: `src/config/version.js`. Versão atual de cada módulo.
 
 | Constante | Módulo | Versão |
 |---|---|---:|
-| `SITE_VERSION` | Site global | **10.488.5** |
+| `SITE_VERSION` | Site global | **10.488.6** |
 | `PP_VERSION` | Pesadelo Particular | 2.3.2 |
 | `LDI_VERSION` | Lendas do LDI | **3.67.3** |
 | `JACK_PREVIEW_VERSION` | Jack Dream Beer (campanha Marelia 1951) | 0.14.17 |
@@ -476,6 +476,7 @@ Fonte única: `src/config/version.js`. Versão atual de cada módulo.
 | Assinaturas | `src/lib/stripe.js` e `supabase/functions/` |
 | Shell Windows / Steam Demo | `src-tauri/`, `src/lib/runtimePlatform.js` e `steam/README.md` |
 | SEO indexável | `public/sitemap.xml` e `scripts/prerender-routes.js` |
+| Leitura por IAs e bots | `public/robots.txt` (todos liberados, inclusive crawlers de IA pelo nome), `public/llms.txt` (resumo, à mão) e `scripts/gerar-llms.mjs` (gera `/llms-full.txt`, `/pt/llms-full.txt` e `/es/llms-full.txt` no build, a partir dos dados do site) |
 | Documentação do LDI Arena (GDD único) | `docs/Games/LDIArena/LDI_ARENA_GDD.md` |
 | LDI Gangues — bíblia única (lore E mecânica: mundo, facções, combate, progressão) | `docs/Games/Gangues/LDI_GANGUES_GDD.md` |
 | Lendas do LDI — GDD (estado atual e direção da próxima versão) | `docs/Games/LDILendas/LDI_LENDAS_GDD.md` |

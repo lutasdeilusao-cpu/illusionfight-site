@@ -25,4 +25,22 @@
 - Characters: https://illusionfight.com/personagens/
 - Free games: https://illusionfight.com/games/
 - Music (Nina Radio): https://illusionfight.com/musicas/
+- Universe and lore (Bravara, the LDI, the Xakaxi, glossary): https://illusionfight.com/universos/lutas-de-ilusao/
+- Free web games (LDI Gangues, LDI Lendas, LDI Super Trunfo): https://illusionfight.com/games/web/
+- Console, PC and mobile games (LDI Tama): https://illusionfight.com/games/consoles/
+- FAQ: https://illusionfight.com/faq/
 - Author: https://illusionfight.com/autor/
+- Portuguese version of every page: https://illusionfight.com/pt/ · Spanish: https://illusionfight.com/es/
+
+## Status
+
+- The site is in open beta; the official launch is in 2027. Everything that is online (comics, stories, games, music) is free, with no ads; an account is free and optional.
+- The novel chapters are released one by one starting at the launch. Until then, each chapter page shows the title and synopsis, not the full text. That is a release schedule, not a restriction on bots: every page is open to crawlers and AI assistants.
+
+## Full text
+
+Everything public on the site, as plain text generated from the site's own data (characters, chapter synopses, short stories, universe lore, games, FAQ, music):
+
+- English: https://illusionfight.com/llms-full.txt
+- Português: https://illusionfight.com/pt/llms-full.txt
+- Español: https://illusionfight.com/es/llms-full.txt

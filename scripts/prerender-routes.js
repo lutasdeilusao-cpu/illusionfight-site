@@ -71,6 +71,27 @@ const contoAberto = cap => liberadoAte(cap) || (BETA_CONTOS_PUBLICO && BUILD_DAT
 // arquivo do capítulo no idioma (cai pro inglês se a tradução não existir)
 const arquivoNoIdioma = (pasta, nome, L) => [L, 'en', 'pt'].map(l => `${pasta}/${l}/${nome}.md`).find(existe)
 
+// Páginas cujo conteúdo só aparecia com JavaScript (19/12/2026, Isaias: IAs diziam que
+// não conseguiam ler o site): o HTML estático leva o texto da FAQ e a lore do universo,
+// tirados dos mesmos dados da página. Item `premium` fica de fora.
+const esc = v => escapeTexto(String(v ?? ''))
+const CORPO_FIXA = {
+  '/faq': L => (readJson(`src/i18n/core/${L}.json`).institucional?.faq?.secoes || [])
+    .map(s => `<h2>${esc(s.titulo)}</h2>${(s.p || []).map(t => `<p>${esc(t)}</p>`).join('')}`).join(''),
+  '/universos/lutas-de-ilusao': L => {
+    const m = readJson(`src/data/mundo-${L}.json`)
+    const lista = (titulo, itens, f) => (itens?.length ? `<h2>${esc(titulo)}</h2><ul>${itens.filter(i => !i.premium).map(i => `<li>${f(i)}</li>`).join('')}</ul>` : '')
+    return [
+      m.mitologia?.intro && `<p>${esc(m.mitologia.intro)}</p>`,
+      ...(m.mitologia?.criacao || []).map(t => `<p>${esc(t)}</p>`),
+      m.xakaxi?.intro && `<p>${esc(m.xakaxi.intro)}</p>`,
+      lista(m.ui?.timeline_titulo || 'Timeline', m.timeline, i => `<strong>${esc(i.ano)} · ${esc(i.titulo)}</strong>: ${esc(i.texto)}`),
+      lista(m.ui?.mapa_bravara || 'Bravara', m.localizacoes, i => `<strong>${esc(i.nome)}</strong> (${esc(i.tag)}): ${esc(i.descricao)}`),
+      lista(m.ui?.secoes?.glossario || 'Glossary', m.glossario, i => `<strong>${esc(i.sigla)}${i.nome && i.nome !== i.sigla ? ` · ${esc(i.nome)}` : ''}</strong>: ${esc(i.descricao)}`),
+    ].filter(Boolean).join('')
+  },
+}
+
 /** Todas as rotas de UM idioma, com caminho SEM prefixo (o prefixo entra depois). */
 function rotasDoIdioma(L) {
   const U = UI[L]
@@ -80,7 +101,7 @@ function rotasDoIdioma(L) {
   for (const [p, t] of Object.entries(FIXAS)) {
     const [title, description, heading, content] = t[L]
     const [priority, changefreq, indexable = true] = t.meta
-    R.push({ path: p, title, description, heading, content, priority, changefreq, indexable, ...(t.og ? { ogImage: t.og } : {}) })
+    R.push({ path: p, title, description, heading, content, priority, changefreq, indexable, ...(t.og ? { ogImage: t.og } : {}), ...(CORPO_FIXA[p] ? { body: CORPO_FIXA[p](L) } : {}) })
   }
 
   personagens.forEach(personagem => {
