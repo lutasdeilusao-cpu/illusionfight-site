@@ -456,8 +456,10 @@
     },
     "games": {
       "titulo": "GAMES",
-      "meta_title": "Jogos — Illusion Fight",
-      "meta_desc": "Jogue grátis no navegador os jogos de Lutas de Ilusão: LDI Gangues (RPG de gangue), LDI Lendas (RPG narrativo com luta no ritmo) e LDI Super Trunfo (cartas online).",
+      "meta_title": "Games | Lutas de Ilusão: jogos grátis no navegador e nos consoles",
+      "meta_desc": "Escolha como jogar Lutas de Ilusão: jogos web grátis direto no navegador, sem baixar e sem anúncios, ou os jogos de console que chegam em 2027 ao Switch, PS5, Xbox, Steam, Android e iOS.",
+      "web_meta_title": "Jogos — Illusion Fight",
+      "web_meta_desc": "Jogue grátis no navegador os jogos de Lutas de Ilusão: LDI Gangues (RPG de gangue), LDI Lendas (RPG narrativo com luta no ritmo) e LDI Super Trunfo (cartas online).",
       "subtitulo": "Temporada 1 · três jogos completos",
       "seo_intro": "Três jogos completos no universo de Lutas de Ilusão, direto no navegador e sem baixar nada: monte uma gangue e tome Marélia, viva sua própria história no LDI Lendas ou jogue Super Trunfo online com os lutadores.",
       "secao_conteudo": "CONTEÚDO",
@@ -519,6 +521,32 @@
         "ver_calendario": "Ver o calendário",
         "admin_eyebrow": "Em andamento · não oficiais",
         "admin_texto": "Jogos ainda em desenvolvimento, abertos só pra creators e admins. Não fazem parte do lançamento e podem mudar ou sair. Os oficiais são os de cima."
+      },
+      "entrada": {
+        "eyebrow": "Área de games",
+        "titulo": "Escolha como jogar",
+        "sub": "Grátis no navegador agora ou nos consoles em 2027",
+        "voltar": "← Área de games",
+        "web": {
+          "badge": "Grátis",
+          "titulo": "Jogue agora",
+          "sub": "Jogos web grátis",
+          "texto": "Abre direto no navegador, no celular ou no PC. Sem baixar, sem anúncios e sem pagar nada.",
+          "itens": [
+            "Sem download",
+            "Sem anúncios",
+            "Celular e PC"
+          ],
+          "cta": "Jogar grátis agora"
+        },
+        "consoles": {
+          "badge": "2027",
+          "titulo": "Consoles",
+          "sub": "Switch · PS5 · Xbox · Steam · Celular",
+          "texto": "Os jogos de Lutas de Ilusão chegam a todas as plataformas. O primeiro já está a caminho.",
+          "destaque": "Trailer novo: LDI Tama",
+          "cta": "Ver jogos de console"
+        }
       }
     },
     "leaderboard": {

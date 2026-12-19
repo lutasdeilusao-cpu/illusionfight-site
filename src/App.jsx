@@ -43,6 +43,9 @@ const UniversosHub = lazyWithReload(() => import('./pages/content/UniversosHub/U
 const Universo = lazyWithReload(() => import('./pages/content/Universo'))
 const Quiz = lazyWithReload(() => import('./pages/site/Quiz'))
 const Games = lazyWithReload(() => import('./pages/games/Games'))
+const GamesWeb = lazyWithReload(() => import('./pages/games/GamesWeb'))
+const Consoles = lazyWithReload(() => import('./pages/games/consoles/Consoles'))
+const JogoConsole = lazyWithReload(() => import('./pages/games/consoles/JogoConsole'))
 const MiniGames = lazyWithReload(() => import('./pages/games/MiniGames/MiniGames'))
 const TopTrumpsMP = lazyWithReload(() => import('./pages/games/TopTrumps/TopTrumpsMP'))
 const Confronto = lazyWithReload(() => import('./pages/games/TopTrumps/confronto/Confronto'))
@@ -155,16 +158,20 @@ function AnalyticsPageView() {
   return null
 }
 
+// Vitrines dentro de /games que são portal, não jogo: alargam no desktop.
+const VITRINE_GAMES = /^\/games\/(web|consoles)(\/|$)/
+
 // Portal e painel alargam no desktop; jogos e laboratório ficam na coluna de celular.
 function ModoTela({ leitura }) {
   const { pathname } = useLocation()
   useEffect(() => {
-    const coluna = /^\/(games\/.|prototype|preview-privado)/.test(pathname)
+    const vitrine = VITRINE_GAMES.test(pathname)
+    const coluna = !vitrine && /^\/(games\/.|prototype|preview-privado)/.test(pathname)
     const texto = leitura && pathname.startsWith('/historias')
     const raiz = document.documentElement
     raiz.classList.toggle('is-wide', !coluna && !leitura)
     raiz.classList.toggle('is-leitura', Boolean(texto))
-    raiz.classList.toggle('ldi-jogo', pathname.startsWith('/games/') && pathname.length > 7)
+    raiz.classList.toggle('ldi-jogo', !vitrine && pathname.startsWith('/games/') && pathname.length > 7)
   }, [pathname, leitura])
   return null
 }
@@ -289,6 +296,9 @@ export default function App() {
         <Route path="/games/stabilizer-rafael" element={<SoAdmin><GameSessionRoute gameId="stabilizer_rafael" gameName="Stabilizer Rafael"><StabilizerRafael /></GameSessionRoute></SoAdmin>} />
         <Route path="/loja" element={<Loja />} />
         <Route path="/games" element={<Games />} />
+        <Route path="/games/web" element={<GamesWeb />} />
+        <Route path="/games/consoles" element={<Consoles />} />
+        <Route path="/games/consoles/:slug" element={<JogoConsole />} />
         <Route path="/leaderboard" element={<Leaderboard />} />
         <Route path="/quiz" element={<Quiz />} />
         <Route path="/login" element={<Login />} />
