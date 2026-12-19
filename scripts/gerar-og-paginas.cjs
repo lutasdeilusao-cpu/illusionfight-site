@@ -19,9 +19,9 @@ const G = 'src/pages/games/Gangues/assets/personagens/'
 // em leque; 'lutadores': corpos inteiros lado a lado; 'cartas': cartas em leque.
 const PAGINAS = [
   { nome: 'home', layout: 'arte', arte: 'src/assets/images/banners/banner-02.webp', fundo: 'src/assets/images/banners/banner-02.webp',
-    eye: 'WEBTOON · STORIES · GAMES', titulo: 'Illusion Fight', texto: 'A Brazilian universe where the pain is 100% real. Read and play for free.', cor: '#18dafb' },
+    eye: 'WEBTOON · STORIES · GAMES', titulo: 'Illusion Fight', texto: 'A fighting universe where the pain is 100% real. Read and play for free.', cor: '#18dafb' },
   { nome: 'webshard', layout: 'pagina', paginas: ['public/webtoon/01/en/05.webp', 'public/webtoon/01/en/12.webp', 'public/webtoon/01/en/20.webp'], fundo: 'src/assets/images/banners/banner-05.webp',
-    eye: 'WEB SHARD · FREE WEBTOON', titulo: 'Read Illusion Fight', texto: 'A Brazilian action webtoon in vertical chapters. Start with chapter 1.', cor: '#ff2a3d' },
+    eye: 'WEB SHARD · FREE WEBTOON', titulo: 'Read Illusion Fight', texto: 'A brutal fighting webtoon in vertical chapters. Start with chapter 1.', cor: '#ff2a3d' },
   { nome: 'historias', layout: 'arte', arte: 'src/assets/images/contos/capa-illusion-tales.webp', fundo: 'src/assets/images/contos/capa-illusion-tales.webp',
     eye: 'STORIES · READ FREE', titulo: 'Illusion Tales', texto: 'The novel and the short stories of the Illusion Fight universe.', cor: '#ffae32' },
   { nome: 'games', layout: 'arte', arte: 'src/assets/images/banners/banner-03.webp', fundo: 'src/assets/images/banners/banner-03.webp',
@@ -33,7 +33,7 @@ const PAGINAS = [
   { nome: 'musicas', layout: 'arte', arte: 'src/assets/images/banners/banner-04.webp', fundo: 'src/assets/images/banners/banner-04.webp',
     eye: 'RADIO NINA · MUSIC', titulo: 'The Band of Illusion Fight', texto: 'Original songs from the story, played by Kim, Jack and Nina.', cor: '#ff5fa2' },
   { nome: 'autor', layout: 'arte', arte: 'src/assets/images/banners/banner-01.webp', fundo: 'src/assets/images/banners/banner-01.webp',
-    eye: 'BEHIND THE STORIES', titulo: 'Isaias Leal', texto: 'The Brazilian creator of Illusion Fight: webtoon, novel and games.', cor: '#18dafb' },
+    eye: 'BEHIND THE STORIES', titulo: 'Isaias Leal', texto: 'Writer, game producer and sound engineer. Creator of Illusion Fight.', cor: '#18dafb' },
 ]
 
 function miolo(p) {
