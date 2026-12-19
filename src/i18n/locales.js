@@ -8,7 +8,8 @@
    • core      → navegação, home, histórias, conta, loja. Sempre.
    • games     → strings de dentro dos jogos (inclui pp e toptrumps).
    • lendas    → Lendas do LDI (/games/ldi), JSON só dele: lendas/<lang>.json.
-   • consoles  → jogos de console (/games/consoles e a página de cada jogo).
+   • consoles  → jogos de console (/games/consoles e a página de cada jogo)
+                 e a versão web deles (/jogar/:jogo).
    • creators  → área Creator (/creators).
    • prototype → laboratório.
 
@@ -98,6 +99,8 @@ export function areaDaRota(pathname) {
   if (/^\/games\/web\/?$/.test(pathname)) return null
   // Jogos de console (lista e página de cada jogo): JSON leve só deles.
   if (/^\/games\/consoles(\/|$)/.test(pathname)) return 'consoles'
+  // Versão web (Unity WebGL) dos jogos: os textos da página moram junto dos de console.
+  if (/^\/jogar(\/|$)/.test(pathname)) return 'consoles'
   if (/^\/games\/./.test(pathname)) return 'games'
   if (pathname.startsWith('/lab') || pathname.startsWith('/prototype')) return 'prototype'
   if (pathname.startsWith('/creators')) return 'creators'

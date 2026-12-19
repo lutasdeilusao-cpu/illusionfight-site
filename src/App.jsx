@@ -46,6 +46,7 @@ const Games = lazyWithReload(() => import('./pages/games/Games'))
 const GamesWeb = lazyWithReload(() => import('./pages/games/GamesWeb'))
 const Consoles = lazyWithReload(() => import('./pages/games/consoles/Consoles'))
 const JogoConsole = lazyWithReload(() => import('./pages/games/consoles/JogoConsole'))
+const Jogar = lazyWithReload(() => import('./pages/games/jogar/Jogar'))
 const MiniGames = lazyWithReload(() => import('./pages/games/MiniGames/MiniGames'))
 const TopTrumpsMP = lazyWithReload(() => import('./pages/games/TopTrumps/TopTrumpsMP'))
 const Confronto = lazyWithReload(() => import('./pages/games/TopTrumps/confronto/Confronto'))
@@ -143,7 +144,7 @@ function AnalyticsPageView() {
   useEffect(() => {
     const atual = location.pathname
     try {
-      if (/^\/(pt\/|es\/)?(games|historias|webshard|watch|contos)\b/.test(atual)) sessionStorage.setItem('ldi-ultimo-conteudo', atual)
+      if (/^\/(pt\/|es\/)?(games|jogar|historias|webshard|watch|contos)\b/.test(atual)) sessionStorage.setItem('ldi-ultimo-conteudo', atual)
       else if (/^\/(pt\/|es\/)?(cadastro|login)\/?$/.test(atual)) guardarVoltaPosLogin(sessionStorage.getItem('ldi-ultimo-conteudo'))
     } catch { /* sem storage */ }
   }, [location.pathname])
@@ -299,6 +300,8 @@ export default function App() {
         <Route path="/games/web" element={<GamesWeb />} />
         <Route path="/games/consoles" element={<Consoles />} />
         <Route path="/games/consoles/:slug" element={<JogoConsole />} />
+        {/* versão web (Unity WebGL) dos jogos: exige login (docs/agentes/JOGOS_WEB.md) */}
+        <Route path="/jogar/:jogo" element={<Jogar />} />
         <Route path="/leaderboard" element={<Leaderboard />} />
         <Route path="/quiz" element={<Quiz />} />
         <Route path="/login" element={<Login />} />

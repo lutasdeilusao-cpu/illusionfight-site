@@ -37,6 +37,35 @@ async function registrar(eventId, linha) {
   }
 }
 
+// Compra dentro da versão web de um jogo LDI (jogo-checkout, metadata.tipo
+// === 'jogo'): vira linha pendente em jogo_compras, que o jogo entrega pelo
+// window.LDIPortal. Idempotente pela Checkout Session (referencia unique).
+// Devolve false se a gravação falhar por erro passageiro: aí o webhook responde
+// 500 e o Stripe reenvia, pra compra paga nunca se perder.
+async function gravarCompraJogo(sessao) {
+  const m = sessao.metadata || {}
+  if (m.tipo !== 'jogo' || sessao.payment_status !== 'paid') return true
+  const quantidade = Number.parseInt(m.quantidade, 10)
+  const { error } = await supabase.from('jogo_compras').upsert({
+    user_id: m.supabase_user_id,
+    jogo: m.jogo,
+    variante: m.variante === 'premium' ? 'premium' : 'gratis',
+    produto: m.produto,
+    quantidade: Number.isFinite(quantidade) && quantidade > 0 ? quantidade : 1,
+    origem: 'stripe',
+    referencia: sessao.id,
+    valor_centavos: sessao.amount_total ?? null,
+    moeda: sessao.currency || null,
+  }, { onConflict: 'referencia', ignoreDuplicates: true })
+  if (error) {
+    console.error('[jogo_compras]', error.code, error.message)
+    // Erro de dado (classe 23: conta apagada, valor fora da regra) não melhora
+    // reenviando; 500 para sempre faria o Stripe desligar o webhook inteiro.
+    return String(error.code || '').startsWith('23')
+  }
+  return true
+}
+
 Deno.serve(async (req) => {
   const body = await req.text()
   const sig = req.headers.get('stripe-signature')
@@ -53,6 +82,7 @@ Deno.serve(async (req) => {
   switch (event.type) {
 
     case 'checkout.session.completed': {
+      if (!(await gravarCompraJogo(obj))) return new Response('jogo_compras falhou', { status: 500 })
       const userId = getUserId(obj)
       const tier = obj.metadata?.tier
       if (userId && tier) {
@@ -62,10 +92,22 @@ Deno.serve(async (req) => {
       }
       if (obj.mode === 'payment') {
         // compra avulsa da loja: o valor entra aqui (assinatura entra pela fatura)
-        await registrar(event.id, { user_id: userId, tipo: 'pagamento', origem: 'loja', valor_centavos: obj.amount_total || 0, moeda: obj.currency, descricao: obj.metadata?.produto_id || null })
+        // pagamento assíncrono (ainda não pago) entra pelo async_payment_succeeded
+        if (obj.payment_status === 'paid' || obj.metadata?.tipo !== 'jogo') {
+          const descricao = obj.metadata?.produto_id || (obj.metadata?.tipo === 'jogo' ? `jogo ${obj.metadata.jogo}: ${obj.metadata.produto}` : null)
+          await registrar(event.id, { user_id: userId, tipo: 'pagamento', origem: 'loja', valor_centavos: obj.amount_total || 0, moeda: obj.currency, descricao })
+        }
       } else {
         await registrar(event.id, { user_id: userId, tipo: 'assinou', origem: 'assinatura', tier: tier || null, moeda: obj.currency })
       }
+      break
+    }
+
+    // Meio de pagamento que confirma depois (boleto, etc.): só aí a compra do jogo é paga.
+    case 'checkout.session.async_payment_succeeded': {
+      if (obj.metadata?.tipo !== 'jogo') break
+      if (!(await gravarCompraJogo(obj))) return new Response('jogo_compras falhou', { status: 500 })
+      await registrar(event.id, { user_id: getUserId(obj), tipo: 'pagamento', origem: 'loja', valor_centavos: obj.amount_total || 0, moeda: obj.currency, descricao: `jogo ${obj.metadata.jogo}: ${obj.metadata.produto}` })
       break
     }
 

@@ -1,0 +1,82 @@
+/* ══════════════════════════════════════════════════════════════
+   /jogar/:jogo — versão web (Unity WebGL) dos jogos LDI.
+   O palco ocupa a altura da tela (menos navbar e barra); em tela
+   cheia, a tela inteira. O canvas acompanha o palco e a Unity ajusta
+   a resolução (devicePixelRatio até 2).
+   ══════════════════════════════════════════════════════════════ */
+
+.jogar-pagina { display: grid; gap: 14px; align-content: start; }
+.jogar-aviso { margin: 40px 0; text-align: center; color: var(--text-secondary); }
+
+/* ── Barra de cima ── */
+.jogar-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.jogar-barra .games-voltar-area { margin: 0 auto 0 0; }
+.jogar-barra__variante {
+  padding: 4px 8px; font: 800 .6rem var(--font-mono); letter-spacing: .1em; text-transform: uppercase;
+  color: var(--if-amber); border: 1px solid var(--if-amber-72);
+}
+.jogar-barra__salvo { min-width: 0; font: 600 .7rem var(--font-mono); color: var(--text-secondary); }
+.jogar-barra__salvo--erro { color: var(--if-amber); }
+.jogar-barra__botao { min-height: 36px; padding: 6px 12px; font-size: .75rem; }
+
+/* ── Cartões (escolha, login, volta do checkout, erro) ── */
+.jogar-cartao {
+  display: grid; gap: 12px; padding: 22px 18px; text-align: center;
+  border: 1px solid var(--if-hair-strong); background: var(--if-panel);
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
+.jogar-cartao p { margin: 0; line-height: 1.5; color: var(--text-secondary); }
+.jogar-cartao__titulo { margin: 0; font: 900 1.4rem/1.2 var(--font-display); text-transform: uppercase; color: var(--text-primary); }
+.jogar-cartao__acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.jogar-cartao__nota { font-size: .82rem; }
+
+.jogar-versoes { display: grid; gap: 10px; }
+.jogar-versao {
+  display: grid; gap: 4px; padding: 14px 16px; text-align: left; cursor: pointer;
+  color: var(--text-primary); font: inherit;
+  border: 1px solid var(--if-hair-strong); background: rgb(0 0 0 / .3);
+  transition: border-color .2s ease, transform .2s ease;
+}
+.jogar-versao strong { font: 800 1rem var(--font-display); text-transform: uppercase; }
+.jogar-versao span { font-size: .85rem; color: var(--text-secondary); }
+.jogar-versao:hover, .jogar-versao:focus-visible { border-color: var(--if-cyan-72); transform: translateY(-2px); }
+.jogar-versao--premium { border-color: var(--if-amber-72); box-shadow: inset 3px 0 var(--if-amber); }
+.jogar-versao--premium strong { color: var(--if-amber); }
+
+.jogar-iphone {
+  margin: 0; padding: 10px 12px; font-size: .82rem; line-height: 1.45; text-align: left;
+  color: var(--text-primary); border-left: 2px solid var(--if-cyan); background: var(--if-cyan-08);
+}
+
+/* ── Palco do jogo ── */
+.jogar-palco {
+  position: relative; width: 100%;
+  height: calc(100vh - 150px); height: calc(100dvh - 150px); min-height: 320px;
+  overflow: hidden; background: #000; border: 1px solid var(--if-hair-strong);
+}
+.jogar-palco--cheia, .jogar-palco:fullscreen { height: 100%; min-height: 0; border: 0; }
+.jogar-canvas {
+  display: block; width: 100%; height: 100%; outline: none;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.jogar-canvas:focus-visible { box-shadow: inset 0 0 0 2px var(--if-cyan-45); }
+
+.jogar-carregando {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 20px;
+  background: rgb(0 0 0 / .85); color: var(--text-primary); font: 700 .85rem var(--font-mono); text-align: center;
+}
+.jogar-carregando p { margin: 0; }
+.jogar-carregando__barra {
+  width: min(320px, 70vw); height: 8px; appearance: none; -webkit-appearance: none;
+  border: 1px solid var(--if-cyan-45); background: rgb(255 255 255 / .06);
+}
+.jogar-carregando__barra::-webkit-progress-bar { background: rgb(255 255 255 / .06); }
+.jogar-carregando__barra::-webkit-progress-value { background: var(--if-cyan); }
+.jogar-carregando__barra::-moz-progress-bar { background: var(--if-cyan); }
+
+/* ── Aba do pagamento bloqueada pelo navegador ── */
+.jogar-popup {
+  position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; padding: 16px;
+  background: rgb(0 0 0 / .7);
+}
+.jogar-popup .jogar-cartao { width: min(420px, 100%); }

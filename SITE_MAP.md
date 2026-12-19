@@ -1,7 +1,7 @@
 # ILLUSIONFIGHT.COM — MAPA DO SITE E DO PROJETO
 
 > Referência do estado atual do projeto para navegação humana e contexto de IA.
-> `SITE_VERSION` **10.488.5**.
+> `SITE_VERSION` **10.488.6**.
 > Última atualização: 19/12/2026.
 > Este documento descreve só o que existe hoje. Histórico de mudanças não pertence aqui.
 > Regras de trabalho, arquivos proibidos e decisões arquiteturais: `AGENTS.md`.
@@ -132,6 +132,7 @@ Componentes montados globalmente por `App.jsx`: `AnalyticsPageView`, `AfinidadeT
 | `/games/web` | Vitrine dos jogos web grátis, os 3 da Temporada 1 (Gangues, Lendas, Super Trunfo); admin vê a lista dos fora do catálogo | `src/pages/games/GamesWeb.jsx` | Público |
 | `/games/consoles` | Vitrine dos jogos de console (linha 2027: Switch, PS5, Xbox, Steam, Android, iOS), lida de `consoles/catalogo.js` | `src/pages/games/consoles/Consoles.jsx` | Público |
 | `/games/consoles/:slug` | Página de cada jogo de console (história, trailer do YouTube, bicos, pets, plataformas). Hoje: `ldi-tama` | `src/pages/games/consoles/JogoConsole.jsx` | Público |
+| `/jogar/:jogo` | Versão web (Unity WebGL) dos jogos de console (`tama`, `lendas`): escolha de versão (assinante: completa ou grátis; conta: grátis), loader da Unity servido pelo Worker `ldi-jogos` (R2), `window.LDIPortal` (saves em `jogo_saves`, loja pelo Stripe, entregas), tela cheia e aviso do iPhone. Ver `docs/agentes/JOGOS_WEB.md` | `src/pages/games/jogar/Jogar.jsx` | Conta (login obrigatório), `noindex` |
 | `/games/toptrumps` | Super Trunfo oficial (Confronto 6.7.16: foco espacial, inspeção do deck, retomada de partida, abertura clássica, cassino, torres com modificadores de replay, copas com ranking local, blefe, cofre, reações na mesa, toast de conquistas e controle de reset por slot) | `src/pages/games/TopTrumps/confronto/Confronto.jsx` | Público |
 | `/games/toptrumps/v2` | Redirect legado para `/games/toptrumps` | `Navigate` em `src/App.jsx` | Redirect |
 | `/games/toptrumps/lobby` | Redirect legado para o lobby compartilhado | `Navigate` em `src/App.jsx` | Redirect |
@@ -241,6 +242,7 @@ Cada jogo mantém componentes, dados, hooks/engine e store próprios dentro de s
 | `src/lib/painelColeta.js` | Coleta própria de visitas do painel (`painel_registrar`) |
 | `src/lib/debugLog.js` | Log de depuração das contas admin (`debug_logs`) |
 | `src/lib/lazyWithReload.js` | `lazy()` que recarrega 1x se o chunk sumiu após deploy |
+| `src/lib/ldiPortal.js` | Ponte `window.LDIPortal` da versão web dos jogos Unity: saves na nuvem (`jogo_saves`), catálogo, checkout (`jogo-checkout`), entregas (RPCs `jogo_entregas`/`jogo_confirmar_entrega`) |
 | `src/lib/releaseAccess.js` | Nível de acesso do visitante (elite = Ancestral, conta, público) e a data de liberação de cada item para esse nível |
 | `src/lib/creator.js` / `src/lib/creatorConvite.js` | Tag de creator ativa e resgate do convite guardado no navegador (RPC `creator_resgatar_convite`) |
 | `src/lib/sessionAnalytics.js` | Tempo real de leitura e de jogo (só conta com a aba visível): `chapter_*`, `webtoon_*`, `game_*` |
@@ -293,6 +295,7 @@ Cada jogo mantém componentes, dados, hooks/engine e store próprios dentro de s
 | Notificações/home | `src/data/notificacoes.json` e `src/data/nowlive.json` |
 | Conquistas | `src/data/achievements-*.json` e `achievements-strings-*.json` |
 | Cartas Top Trumps | `src/data/supertrunfo-{pt,en,es}.json` |
+| Jogos Unity na web | `src/data/jogosWebCatalogo.js` (jogos de `/jogar/:jogo` e cópia de exibição da loja; quem cobra é `supabase/functions/_shared/jogosCatalogo.ts`) |
 
 Arquivos do livro são carregados por `import.meta.glob`; ao mover leitores, os caminhos relativos precisam ser conferidos. A publicação é controlada por `historias/lutas-de-ilusao.json`. Páginas do webtoon ficam em `public/` porque exigem URL direta. Demais assets devem ficar em `src/assets/` e ser importados pelo código.
 
@@ -305,7 +308,7 @@ Carregamento **por idioma e por área**: o visitante baixa só o núcleo do idio
 | `src/i18n/core/<lang>.json` | Navegação, home, histórias, conta, loja, quiz, calendário | Sempre, só o idioma ativo |
 | `src/i18n/games/<lang>.json` | Strings de dentro dos jogos (inclui `pp` e `games.toptrumps`), `tatics`, `multiplayer_lobby` | Ao entrar em `/games/<jogo>` |
 | `src/i18n/prototype/<lang>.json` | Laboratório | Ao entrar em `/lab` |
-| `src/i18n/consoles/<lang>.json` | Jogos de console (vitrine e página de cada jogo, `consoles.*`) | Ao entrar em `/games/consoles` |
+| `src/i18n/consoles/<lang>.json` | Jogos de console (vitrine e página de cada jogo, `consoles.*`) e a versão web deles (`consoles.jogar.*`) | Ao entrar em `/games/consoles` ou `/jogar` |
 | `src/i18n/gangues-<lang>.json` | LDI Gangues (grande) | `useGanguesI18n()`, ao abrir o jogo |
 
 `src/i18n/locales.js` expõe `carregarCore(locale)`, `carregarArea(area, locale)`, `areaDaRota(pathname)` e `LOCALE_LABELS`. O `LanguageProvider` segura a renderização até o núcleo chegar — é o que evita a página piscar com as chaves cruas; a vinheta de abertura cobre essa espera. Ao trocar de idioma o dicionário antigo continua valendo até o novo chegar, então não há tela em branco.
@@ -342,8 +345,8 @@ Namespaces de conteúdo relevantes: `nav.links`, `pages.livro`, `pages.contos` (
 
 - Projeto Supabase: `dvxfrzixtetdzmdrzkpx`.
 - Cliente: `src/lib/supabase.js`.
-- Migrações locais: `supabase/migrations/004_*.sql` até `055_creator_convite_multiplo.sql`; alguns números se repetem.
-- Principais domínios persistidos: perfis, fichas, DIX, conquistas, saves de jogos, Tamagoshi, Arena, decks/ranking/partidas Top Trumps, submissões compartilhadas, playlist da Rádio Nina (`radio_nina_playlists`, 1 por usuário) e o LDI Gangues (`gangues_saves` = a gangue/save, N por usuário — teto por tier em `GANGUES_SAVE_SLOT_LIMITS`; `gangues_fichas` = os lutadores recrutados, cascade no save). Esquema do Gangues em `038_gangues_church_unified.sql`. Também: reações do WEB SHARD e dos leitores (`webshard_reacoes`, 042), painel (`painel_eventos`, `painel_pagamentos`, `painel_custos`, `painel_ips_excluidos`), `debug_logs` (046), `perfil_afinidade` (047), saves e habilidades do Lendas do LDI (050, 051) e a área Creator (052 tag `is_creator`/`creator_ate`, 053 e 055 convites, 054 envios de conteúdo). Progresso de jogo só existe na conta — não há save local.
+- Migrações locais: `supabase/migrations/004_*.sql` até `071_jogos_web.sql`; alguns números se repetem.
+- Principais domínios persistidos: perfis, fichas, DIX, conquistas, saves de jogos, Tamagoshi, Arena, decks/ranking/partidas Top Trumps, submissões compartilhadas, playlist da Rádio Nina (`radio_nina_playlists`, 1 por usuário) e o LDI Gangues (`gangues_saves` = a gangue/save, N por usuário — teto por tier em `GANGUES_SAVE_SLOT_LIMITS`; `gangues_fichas` = os lutadores recrutados, cascade no save). Esquema do Gangues em `038_gangues_church_unified.sql`. Também: compras e saves dos jogos Unity na web (`jogo_compras`, `jogo_saves`, 071; o `stripe-webhook` grava as compras com `metadata.tipo = 'jogo'`), reações do WEB SHARD e dos leitores (`webshard_reacoes`, 042), painel (`painel_eventos`, `painel_pagamentos`, `painel_custos`, `painel_ips_excluidos`), `debug_logs` (046), `perfil_afinidade` (047), saves e habilidades do Lendas do LDI (050, 051) e a área Creator (052 tag `is_creator`/`creator_ate`, 053 e 055 convites, 054 envios de conteúdo). Progresso de jogo só existe na conta — não há save local.
 - RLS usa o usuário autenticado como autoridade nos dados pessoais.
 
 | Edge Function | Função | JWT |
@@ -351,6 +354,9 @@ Namespaces de conteúdo relevantes: `nav.links`, `pages.livro`, `pages.contos` (
 | `create-checkout-session` | Cria sessão Stripe Checkout | Sim |
 | `stripe-webhook` | Recebe eventos Stripe | Não |
 | `cancel-subscription` | Agenda cancelamento da assinatura | Sim |
+| `jogo-build` | URL assinada (HMAC) da build WebGL de um jogo no Worker `ldi-jogos`, conferindo o nível (premium = assinante) | Sim |
+| `jogo-checkout` | Stripe Checkout (mode payment, preço inline em BRL) de uma compra dentro da versão web grátis | Sim |
+| `jogo-play-verificar` | Fase 2, ainda não usada: confere compra da Google Play e grava em `jogo_compras` | Sim |
 
 As Edge Functions ficam em `supabase/functions/`; o frontend de assinatura está em `src/lib/stripe.js` e `src/pages/platform/Assinar.jsx`.
 
@@ -434,7 +440,7 @@ Fonte única: `src/config/version.js`. Versão atual de cada módulo.
 
 | Constante | Módulo | Versão |
 |---|---|---:|
-| `SITE_VERSION` | Site global | **10.488.5** |
+| `SITE_VERSION` | Site global | **10.488.6** |
 | `PP_VERSION` | Pesadelo Particular | 2.3.2 |
 | `LDI_VERSION` | Lendas do LDI | **3.67.3** |
 | `JACK_PREVIEW_VERSION` | Jack Dream Beer (campanha Marelia 1951) | 0.14.17 |
@@ -474,6 +480,7 @@ Fonte única: `src/config/version.js`. Versão atual de cada módulo.
 | Estado de um jogo | `src/pages/games/<Jogo>/store/` ou hooks do próprio módulo |
 | Esquema/evolução do backend | `supabase/migrations/` |
 | Assinaturas | `src/lib/stripe.js` e `supabase/functions/` |
+| Jogos Unity na web (WebGL, R2, compras) | `docs/agentes/JOGOS_WEB.md`, `workers/ldi-jogos/`, `src/lib/ldiPortal.js` |
 | Shell Windows / Steam Demo | `src-tauri/`, `src/lib/runtimePlatform.js` e `steam/README.md` |
 | SEO indexável | `public/sitemap.xml` e `scripts/prerender-routes.js` |
 | Documentação do LDI Arena (GDD único) | `docs/Games/LDIArena/LDI_ARENA_GDD.md` |

@@ -1,0 +1,28 @@
+# Deploy (só com aprovação do Isaias): cd workers/ldi-jogos && npx wrangler deploy
+# (ou colar worker.js no editor do dashboard e configurar os bindings abaixo em Settings; ver README.md)
+#
+# Segredo do HMAC (mesmo valor do secret JOGOS_HMAC_SEGREDO no Supabase), nunca neste arquivo:
+#   npx wrangler secret put JOGOS_HMAC_SEGREDO
+
+name = "ldi-jogos"
+main = "worker.js"
+compatibility_date = "2024-09-23"
+
+[vars]
+# "1" libera o CORS de http://localhost:5173 (vite dev). Em produção fica "0".
+PERMITIR_LOCALHOST = "0"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "ldi-jogos"
+
+# Ambiente de teste: npx wrangler deploy --env dev  (Worker "ldi-jogos-dev", mesmo bucket)
+[env.dev]
+name = "ldi-jogos-dev"
+
+[env.dev.vars]
+PERMITIR_LOCALHOST = "1"
+
+[[env.dev.r2_buckets]]
+binding = "BUCKET"
+bucket_name = "ldi-jogos"
