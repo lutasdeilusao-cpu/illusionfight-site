@@ -7,6 +7,7 @@ import arteTrunfo from '../../assets/images/games/supertrunfo.webp'
 import trinca from './Gangues/assets/personagens/trinca/corpo-frente.webp'
 import navalha from './Gangues/assets/personagens/navalha/corpo-frente.webp'
 import marreta from './Gangues/assets/personagens/marreta/corpo-frente.webp'
+import './Games.css'
 import './GamesEntrada.css'
 
 // Entrada da área de games: a pessoa escolhe entre os jogos web (grátis, jogue

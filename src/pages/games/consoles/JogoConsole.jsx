@@ -2,6 +2,7 @@ import { Helmet } from 'react-helmet-async'
 import { Link, useParams } from 'react-router-dom'
 import { useLanguage } from '../../../context/LanguageContext'
 import { PLATAFORMAS, jogoConsolePorSlug, trailerDoJogo } from './catalogo'
+import '../Games.css'
 import '../GamesEntrada.css'
 import './Consoles.css'
 
@@ -45,7 +46,7 @@ export default function JogoConsole() {
         <header className="consoles-jogo__hero">
           <picture className="consoles-jogo__hero-arte">
             <source media="(min-width: 900px)" srcSet={jogo.arte.hero} />
-            <img src={jogo.arte.heroVertical} alt="" decoding="async" fetchPriority="high" width="720" height="1280" />
+            <img src={jogo.arte.heroPagina} alt="" decoding="async" fetchPriority="high" width="900" height="900" />
           </picture>
           <div className="consoles-jogo__hero-info">
             <p className="if-eyebrow">{t('consoles.jogo.eyebrow', { ano: jogo.ano })}</p>

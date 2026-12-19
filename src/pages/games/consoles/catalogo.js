@@ -5,6 +5,7 @@
 import tamaCapa from '../../../assets/images/games/consoles/ldi-tama/capa.webp'
 import tamaHero from '../../../assets/images/games/consoles/ldi-tama/hero.webp'
 import tamaHeroVertical from '../../../assets/images/games/consoles/ldi-tama/hero-vertical.webp'
+import tamaHeroSemTitulo from '../../../assets/images/games/consoles/ldi-tama/hero-sem-titulo.webp'
 import tamaLogo from '../../../assets/images/games/consoles/ldi-tama/logo.webp'
 import tamaPets from '../../../assets/images/games/consoles/ldi-tama/pets.webp'
 import empregoEntregador from '../../../assets/images/games/consoles/ldi-tama/emprego-entregador.webp'
@@ -37,7 +38,9 @@ export const JOGOS_CONSOLE = [
     ano: 2027,
     // Vídeo do canal oficial no YouTube por idioma; sem vídeo no idioma, cai no pt.
     trailer: { pt: 'V9zH2WJ6Tfo' },
-    arte: { capa: tamaCapa, hero: tamaHero, heroVertical: tamaHeroVertical, logo: tamaLogo, pets: tamaPets },
+    // heroVertical já traz o logo (porta da entrada); heroPagina é a arte sem título,
+    // pra página do jogo no celular, onde o logo entra por cima.
+    arte: { capa: tamaCapa, hero: tamaHero, heroVertical: tamaHeroVertical, heroPagina: tamaHeroSemTitulo, logo: tamaLogo, pets: tamaPets },
     empregos: [
       { id: 'entregador', arte: empregoEntregador },
       { id: 'garcom', arte: empregoGarcom },
