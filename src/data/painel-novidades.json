@@ -1,5 +1,23 @@
 [
  {
+  "data": "2026-12-19",
+  "area": "Textos para IA e busca",
+  "texto": "Isaias pelo que faz, Kim fiel à história + v10.488.1 (#2)",
+  "versao": null
+ },
+ {
+  "data": "2026-12-19",
+  "area": "Área Games",
+  "texto": "entrada Web × Consoles e página do LDI Tama + v10.488.0 (#1)",
+  "versao": null
+ },
+ {
+  "data": "2026-12-17",
+  "area": null,
+  "texto": "Prepara publicação do SiteLDI",
+  "versao": "10.487.195"
+ },
+ {
   "data": "2026-12-17",
   "area": null,
   "texto": "Atualiza jogos, documentação e ferramentas locais do SiteLDI",
@@ -880,23 +898,5 @@
   "area": "Lendas",
   "texto": "dificuldade em 4 níveis (muito fácil / fácil / médio / difícil); saves antigos mantêm o ajuste",
   "versao": null
- },
- {
-  "data": "2026-12-05",
-  "area": "Lendas",
-  "texto": "aura de poder mais alta (labareda esticada), aviso do ringue na frente",
-  "versao": null
- },
- {
-  "data": "2026-12-05",
-  "area": "Lendas",
-  "texto": "aura de poder cheia estilo super-saiyajin atrás do lutador, brilho colado no corpo/retrato, nota com energia colada pulsando em cores",
-  "versao": null
- },
- {
-  "data": "2026-12-05",
-  "area": "Jack Dream Beer",
-  "texto": "jogo de upagem (XP e nível por personagem, itens exclusivos por nível, muros por nível), álbum com 92 inimigos oficiais, 21 missões, save no servidor",
-  "versao": "10.487.64"
  }
 ]
