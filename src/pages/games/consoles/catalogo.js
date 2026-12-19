@@ -5,8 +5,6 @@
 import tamaCapa from '../../../assets/images/games/consoles/ldi-tama/capa.webp'
 import tamaHero from '../../../assets/images/games/consoles/ldi-tama/hero.webp'
 import tamaHeroVertical from '../../../assets/images/games/consoles/ldi-tama/hero-vertical.webp'
-import tamaHeroSemTitulo from '../../../assets/images/games/consoles/ldi-tama/hero-sem-titulo.webp'
-import tamaLogo from '../../../assets/images/games/consoles/ldi-tama/logo.webp'
 import tamaPets from '../../../assets/images/games/consoles/ldi-tama/pets.webp'
 import empregoEntregador from '../../../assets/images/games/consoles/ldi-tama/emprego-entregador.webp'
 import empregoGarcom from '../../../assets/images/games/consoles/ldi-tama/emprego-garcom.webp'
@@ -38,9 +36,8 @@ export const JOGOS_CONSOLE = [
     ano: 2027,
     // Vídeo do canal oficial no YouTube por idioma; sem vídeo no idioma, cai no pt.
     trailer: { pt: 'V9zH2WJ6Tfo' },
-    // heroVertical já traz o logo (porta da entrada); heroPagina é a arte sem título,
-    // pra página do jogo no celular, onde o logo entra por cima.
-    arte: { capa: tamaCapa, hero: tamaHero, heroVertical: tamaHeroVertical, heroPagina: tamaHeroSemTitulo, logo: tamaLogo, pets: tamaPets },
+    // Capa, hero e heroVertical já trazem o logo do jogo: nenhuma tela põe outro logo por cima.
+    arte: { capa: tamaCapa, hero: tamaHero, heroVertical: tamaHeroVertical, pets: tamaPets },
     empregos: [
       { id: 'entregador', arte: empregoEntregador },
       { id: 'garcom', arte: empregoGarcom },
@@ -50,7 +47,7 @@ export const JOGOS_CONSOLE = [
       { id: 'repositor', arte: empregoRepositor },
       { id: 'panfleteiro', arte: empregoPanfleteiro },
     ],
-    // O Switch sai em fevereiro de 2027; o resto chega ao longo de 2027.
+    // Switch sai primeiro (fevereiro de 2027); o resto chega ao longo de 2027.
     plataformas: TODAS.map(id => ({ id, status: id === 'switch' ? 'fevereiro' : 'em_breve' })),
   },
 ]

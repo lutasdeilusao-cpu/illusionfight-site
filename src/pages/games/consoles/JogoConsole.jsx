@@ -43,18 +43,19 @@ export default function JogoConsole() {
       <article className={`extras-page consoles-jogo consoles-jogo--${jogo.slug}`}>
         <Link to="/games/consoles/" className="games-voltar-area">{t('consoles.jogo.voltar_lista')}</Link>
 
+        {/* A arte já traz o logo do jogo: ela é o título (uma vez só), e o texto vem embaixo, sem nada por cima da arte. */}
         <header className="consoles-jogo__hero">
+          <h1 className="consoles-sr">{jogo.nome}</h1>
           <picture className="consoles-jogo__hero-arte">
             <source media="(min-width: 900px)" srcSet={jogo.arte.hero} />
-            <img src={jogo.arte.heroPagina} alt="" decoding="async" fetchPriority="high" width="900" height="900" />
+            <img src={jogo.arte.capa} alt={jogo.nome} decoding="async" fetchPriority="high" width="720" height="720" />
           </picture>
           <div className="consoles-jogo__hero-info">
-            <p className="if-eyebrow">{t('consoles.jogo.eyebrow', { ano: jogo.ano })}</p>
-            <h1 className="consoles-jogo__titulo">
-              <img src={jogo.arte.logo} alt={jogo.nome} width="800" height="422" />
-            </h1>
-            <p className="consoles-jogo__tagline">{k('tagline')}</p>
-            <span className="consoles-card__status">{k('status_card')}</span>
+            <div className="consoles-jogo__hero-texto">
+              <p className="if-eyebrow">{t('consoles.jogo.eyebrow', { ano: jogo.ano })}</p>
+              <p className="consoles-jogo__tagline">{k('tagline')}</p>
+              <span className="consoles-card__status">{k('status_card')}</span>
+            </div>
             <div className="consoles-jogo__acoes">
               <a href="#trailer" className="if-btn if-btn--primary">▶ {t('consoles.jogo.ver_trailer')}</a>
               <a href="#plataformas" className="if-btn if-btn--ghost">{t('consoles.jogo.ver_plataformas')}</a>
