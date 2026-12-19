@@ -8,6 +8,7 @@
    • core      → navegação, home, histórias, conta, loja. Sempre.
    • games     → strings de dentro dos jogos (inclui pp e toptrumps).
    • lendas    → Lendas do LDI (/games/ldi), JSON só dele: lendas/<lang>.json.
+   • consoles  → jogos de console (/games/consoles e a página de cada jogo).
    • creators  → área Creator (/creators).
    • prototype → laboratório.
 
@@ -31,6 +32,11 @@ const AREAS = {
     pt: () => import('./lendas/pt.json'),
     es: () => import('./lendas/es.json'),
     en: () => import('./lendas/en.json'),
+  },
+  consoles: {
+    pt: () => import('./consoles/pt.json'),
+    es: () => import('./consoles/es.json'),
+    en: () => import('./consoles/en.json'),
   },
   tama: {
     pt: () => import('./tama/pt.json'),
@@ -88,6 +94,10 @@ export function areaDaRota(pathname) {
   if (pathname.startsWith('/games/ldi-arena')) return 'prototype'
   if (/^\/games\/ldi(\/|$)/.test(pathname)) return 'lendas'
   if (/^\/games\/tamagoshi(\/|$)/.test(pathname)) return 'tama'
+  // Vitrine dos jogos web: só usa site.games.* do núcleo.
+  if (/^\/games\/web\/?$/.test(pathname)) return null
+  // Jogos de console (lista e página de cada jogo): JSON leve só deles.
+  if (/^\/games\/consoles(\/|$)/.test(pathname)) return 'consoles'
   if (/^\/games\/./.test(pathname)) return 'games'
   if (pathname.startsWith('/lab') || pathname.startsWith('/prototype')) return 'prototype'
   if (pathname.startsWith('/creators')) return 'creators'

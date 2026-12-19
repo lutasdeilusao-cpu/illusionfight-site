@@ -456,8 +456,10 @@
     },
     "games": {
       "titulo": "JUEGOS",
-      "meta_title": "Juegos — Illusion Fight",
-      "meta_desc": "Juega gratis en el navegador los juegos de Luchas de Ilusión: LDI Pandillas (RPG de pandillas), LDI Leyendas (RPG narrativo con peleas al ritmo) y LDI Trumps (cartas en línea).",
+      "meta_title": "Juegos | Luchas de Ilusión: juegos gratis en el navegador y en consolas",
+      "meta_desc": "Elige cómo jugar Luchas de Ilusión: juegos web gratis directo en el navegador, sin descargar y sin anuncios, o los juegos de consola que llegan en 2027 a Switch, PS5, Xbox, Steam, Android e iOS.",
+      "web_meta_title": "Juegos — Illusion Fight",
+      "web_meta_desc": "Juega gratis en el navegador los juegos de Luchas de Ilusión: LDI Pandillas (RPG de pandillas), LDI Leyendas (RPG narrativo con peleas al ritmo) y LDI Trumps (cartas en línea).",
       "subtitulo": "Temporada 1 · tres juegos completos",
       "seo_intro": "Tres juegos completos en el universo de Luchas de Ilusión, directo en el navegador y sin descargar nada: arma una pandilla y toma Marélia, vive tu propia historia en LDI Leyendas o juega Top Trumps en línea con los luchadores.",
       "secao_conteudo": "CONTENIDO",
@@ -519,6 +521,32 @@
         "ver_calendario": "Ver el calendario",
         "admin_eyebrow": "En desarrollo · no oficiales",
         "admin_texto": "Juegos todavía en desarrollo, abiertos solo para creators y admins. No forman parte del lanzamiento y pueden cambiar o salir. Los oficiales son los de arriba."
+      },
+      "entrada": {
+        "eyebrow": "Zona de juegos",
+        "titulo": "Elige cómo jugar",
+        "sub": "Gratis en el navegador ahora o en consolas en 2027",
+        "voltar": "← Zona de juegos",
+        "web": {
+          "badge": "Gratis",
+          "titulo": "Juega ahora",
+          "sub": "Juegos web gratis",
+          "texto": "Se abre directo en el navegador, en el móvil o en el PC. Sin descargar, sin anuncios y sin pagar nada.",
+          "itens": [
+            "Sin descarga",
+            "Sin anuncios",
+            "Móvil y PC"
+          ],
+          "cta": "Jugar gratis ahora"
+        },
+        "consoles": {
+          "badge": "2027",
+          "titulo": "Consolas",
+          "sub": "Switch · PS5 · Xbox · Steam · Móvil",
+          "texto": "Los juegos de Luchas de Ilusión llegan a todas las plataformas. El primero ya está en camino.",
+          "destaque": "Tráiler nuevo: LDI Tama",
+          "cta": "Ver juegos de consola"
+        }
       }
     },
     "leaderboard": {
