@@ -91,8 +91,8 @@
 .consoles-plataforma { display: grid; gap: 4px; padding: 14px 10px; text-align: center; border: 1px solid var(--if-hair-strong); background: rgb(255 255 255 / .02); }
 .consoles-plataforma b { font: 800 .82rem var(--font-display); text-transform: uppercase; color: var(--text-primary); }
 .consoles-plataforma span { font: 700 .58rem var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); }
-.consoles-plataforma--aprovacao { border-color: var(--if-amber-72); box-shadow: inset 0 0 18px color-mix(in srgb, var(--if-amber) 14%, transparent); }
-.consoles-plataforma--aprovacao span { color: var(--if-amber); }
+.consoles-plataforma--fevereiro { border-color: var(--if-amber-72); box-shadow: inset 0 0 18px color-mix(in srgb, var(--if-amber) 14%, transparent); }
+.consoles-plataforma--fevereiro span { color: var(--if-amber); }
 .consoles-plataforma--disponivel span { color: var(--if-ok); }
 
 .consoles-jogo__rodape { display: grid; justify-items: center; gap: 12px; padding: 12px 0 8px; }
