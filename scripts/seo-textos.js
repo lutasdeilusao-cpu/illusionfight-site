@@ -172,9 +172,9 @@ export const FIXAS = {
   '/games': {
     meta: ['0.8', 'weekly'],
     og: '/og/games.jpg',
-    en: ['Free Browser Games (No Download, No Ads) — RPG & Fighting | LDI Games', 'Play free browser games with zero ads and nothing to download: interactive graphic novel, gang RPG, card game and minigames on mobile or PC.', 'Illusion Fight games', 'Play for free in the Illusion Fight universe: tactical RPG, card game, browser minigames, a virtual pet and more — right in your browser, nothing to download.'],
-    pt: ['Jogos Grátis no Navegador (Sem Baixar e Sem Anúncios) | LDI Games', 'Jogue grátis direto no navegador, sem baixar e sem anúncios: graphic novel interativa, RPG de gangue, Super Trunfo e minigames no celular ou PC.', 'Jogos de Lutas de Ilusão', 'Jogue grátis no universo de Lutas de Ilusão: RPG tático, Super Trunfo, minigames, bichinho virtual e mais — direto no navegador, sem baixar nada.'],
-    es: ['Juegos Gratis en el Navegador (Sin Descargar y Sin Anuncios) | LDI Games', 'Juega gratis en tu navegador, sin descargar y sin anuncios: novela gráfica interactiva, RPG de pandillas, cartas Top Trumps y minijuegos en móvil o PC.', 'Juegos de Luchas de Ilusión', 'Juega gratis en el universo de Luchas de Ilusión: RPG táctico, juego de cartas, minijuegos, mascota virtual y más — directo en el navegador, sin descargar nada.'],
+    en: ['Free Browser Games (No Download, No Ads) — RPG & Fighting | LDI Games', 'Play free browser games with zero ads and nothing to download: interactive graphic novel, gang RPG, card game and minigames on mobile or PC.', 'Illusion Fight games', 'Play for free right now in the Illusion Fight universe, right in your browser with nothing to download, or meet the console games coming in 2027 to Switch, PS5, Xbox, Steam, Android and iOS.'],
+    pt: ['Jogos Grátis no Navegador (Sem Baixar e Sem Anúncios) | LDI Games', 'Jogue grátis direto no navegador, sem baixar e sem anúncios: graphic novel interativa, RPG de gangue, Super Trunfo e minigames no celular ou PC.', 'Jogos de Lutas de Ilusão', 'Jogue grátis agora no universo de Lutas de Ilusão, direto no navegador e sem baixar nada, ou conheça os jogos de console que chegam em 2027 ao Switch, PS5, Xbox, Steam, Android e iOS.'],
+    es: ['Juegos Gratis en el Navegador (Sin Descargar y Sin Anuncios) | LDI Games', 'Juega gratis en tu navegador, sin descargar y sin anuncios: novela gráfica interactiva, RPG de pandillas, cartas Top Trumps y minijuegos en móvil o PC.', 'Juegos de Luchas de Ilusión', 'Juega gratis ahora en el universo de Luchas de Ilusión, directo en el navegador y sin descargar nada, o conoce los juegos de consola que llegan en 2027 a Switch, PS5, Xbox, Steam, Android e iOS.'],
   },
   '/loja': {
     meta: ['0.7', 'monthly'],
@@ -218,6 +218,25 @@ export const FIXAS = {
     en: ['Leaderboard — Illusion Fight', 'Follow the player rankings of the Illusion Fight universe.', 'Illusion Fight leaderboard', 'See the arena player standings.'],
     pt: ['Ranking — Lutas de Ilusão', 'Acompanhe o ranking dos jogadores do universo de Lutas de Ilusão.', 'Ranking de Lutas de Ilusão', 'Veja a classificação dos jogadores da arena.'],
     es: ['Ranking — Luchas de Ilusión', 'Sigue el ranking de jugadores del universo de Luchas de Ilusión.', 'Ranking de Luchas de Ilusión', 'Mira la clasificación de los jugadores de la arena.'],
+  },
+  '/games/web': {
+    meta: ['0.8', 'weekly'],
+    og: '/og/games.jpg',
+    en: ['Free Web Games — Play Now in Your Browser | Illusion Fight', 'Play the Illusion Fight web games for free right now: LDI Gangs, LDI Legends and LDI Trumps, in your browser on mobile or PC, with nothing to download and no ads.', 'Free web games', 'Free games you play right now in your browser: a gang RPG, a narrative RPG with rhythm fights and an online card game, all from the Illusion Fight universe.'],
+    pt: ['Jogos Web Grátis — Jogue Agora no Navegador | Lutas de Ilusão', 'Jogue agora, de graça, os jogos web de Lutas de Ilusão: LDI Gangues, LDI Lendas e LDI Super Trunfo, no navegador do celular ou do PC, sem baixar e sem anúncios.', 'Jogos web grátis', 'Jogos grátis para jogar agora mesmo no navegador: RPG de gangue, RPG narrativo com luta no ritmo e Super Trunfo online, tudo no universo de Lutas de Ilusão.'],
+    es: ['Juegos Web Gratis — Juega Ya en el Navegador | Luchas de Ilusión', 'Juega gratis ahora los juegos web de Luchas de Ilusión: LDI Gangues, Leyendas LDI y LDI Trumps, en el navegador del móvil o del PC, sin descargar y sin anuncios.', 'Juegos web gratis', 'Juegos gratis para jugar ya en el navegador: RPG de pandillas, RPG narrativo con peleas al ritmo y cartas online, todo en el universo de Luchas de Ilusión.'],
+  },
+  '/games/consoles': {
+    meta: ['0.7', 'weekly'],
+    en: ['Console Games — Switch, PS5, Xbox, Steam & Mobile | Illusion Fight', 'Illusion Fight games are coming to Nintendo Switch, PlayStation 5, Xbox, Steam, Android and iOS in 2027. Meet LDI Tama, first in line.', 'Console games', 'In 2027 the Illusion Fight universe leaves the browser and lands on every platform: Nintendo Switch, PlayStation 5, Xbox, Steam, Android and iOS.'],
+    pt: ['Jogos de Console — Switch, PS5, Xbox, Steam e Celular | Lutas de Ilusão', 'Os jogos de Lutas de Ilusão chegam ao Nintendo Switch, PlayStation 5, Xbox, Steam, Android e iOS em 2027. Conheça o LDI Tama, o primeiro da fila.', 'Jogos de console', 'Em 2027 o universo de Lutas de Ilusão sai do navegador e chega a todas as plataformas: Nintendo Switch, PlayStation 5, Xbox, Steam, Android e iOS.'],
+    es: ['Juegos de Consola — Switch, PS5, Xbox, Steam y Móvil | Luchas de Ilusión', 'Los juegos de Luchas de Ilusión llegan a Nintendo Switch, PlayStation 5, Xbox, Steam, Android e iOS en 2027. Conoce LDI Tama, el primero de la fila.', 'Juegos de consola', 'En 2027 el universo de Luchas de Ilusión sale del navegador y llega a todas las plataformas: Nintendo Switch, PlayStation 5, Xbox, Steam, Android e iOS.'],
+  },
+  '/games/consoles/ldi-tama': {
+    meta: ['0.7', 'weekly'],
+    en: ['LDI Tama — Virtual Pet for Switch, PS5, Xbox, PC & Mobile | Illusion Fight', 'You work odd jobs so your pet can live like royalty. LDI Tama comes to Nintendo Switch, PlayStation 5, Xbox, Steam, Android and iOS in 2027. Watch the trailer.', 'LDI Tama', 'Hatch an egg, adopt one of ten troublemakers and work seven odd jobs, from delivery to mascot dancing, to give your pet a life of luxury: a decorated home, good food and trips to Paris, Tokyo and the Pantanal.'],
+    pt: ['LDI Tama — Bichinho Virtual para Switch, PS5, Xbox, PC e Celular | Lutas de Ilusão', 'Você rala nos bicos e o seu pet vive como rei. LDI Tama chega em 2027 ao Nintendo Switch, PlayStation 5, Xbox, Steam, Android e iOS. Assista ao trailer.', 'LDI Tama', 'Choque um ovo, adote um dos dez encrenqueiros e encare sete bicos, da entrega no trânsito à dancinha de mascote, para dar vida de luxo ao seu pet: casa decorada, comida boa e viagens para Paris, Tóquio e o Pantanal.'],
+    es: ['LDI Tama — Mascota Virtual para Switch, PS5, Xbox, PC y Móvil | Luchas de Ilusión', 'Tú trabajas en changas y tu mascota vive como reina. LDI Tama llega en 2027 a Nintendo Switch, PlayStation 5, Xbox, Steam, Android e iOS. Mira el tráiler.', 'LDI Tama', 'Eclosiona un huevo, adopta a uno de los diez traviesos y haz siete changas, del reparto a bailar disfrazado de mascota, para darle a tu mascota una vida de lujo: casa decorada, buena comida y viajes a París, Tokio y el Pantanal.'],
   },
   '/games/ldi': {
     meta: ['0.6', 'monthly'],
