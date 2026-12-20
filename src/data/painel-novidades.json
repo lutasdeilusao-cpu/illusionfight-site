@@ -2,6 +2,12 @@
  {
   "data": "2026-12-20",
   "area": "Ldi-store",
+  "texto": "padronizar dimensões e alinhamento de todos os cards da vitrine",
+  "versao": "10.488.20"
+ },
+ {
+  "data": "2026-12-20",
+  "area": "Ldi-store",
   "texto": "compra interna de Machick 2 e checkout Creem simulado para o catálogo",
   "versao": "10.488.19"
  },
@@ -892,11 +898,5 @@
   "area": "Jack Dream Beer",
   "texto": "chão preso ao cenário, inimigos entram andando, faixas em diagonal estilo beat'em up",
   "versao": "10.487.71"
- },
- {
-  "data": "2026-12-05",
-  "area": "LDI Lendas",
-  "texto": "cômodos novos (banheiro do cubo 47, chuveiros, arquivo do cartório) e salas altas com rolagem vertical (arquivo, poço do abrigo, pilhas do depósito)",
-  "versao": null
  }
 ]

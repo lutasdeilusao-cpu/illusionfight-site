@@ -273,8 +273,128 @@
 .ls-fileira__lista { display: grid; grid-auto-flow: column; grid-auto-columns: 76%; gap: 12px; margin: 0 calc(var(--ls-gap) * -1); padding: 2px var(--ls-gap) 8px; overflow-x: auto; list-style: none; scroll-snap-type: x mandatory; scroll-padding: 0 var(--ls-gap); scrollbar-width: none; }
 .ls-fileira__lista::-webkit-scrollbar { display: none; }
 .ls-fileira__lista > li { min-width: 0; scroll-snap-align: start; }
-.ls-fileira--ofertas { padding: 18px var(--ls-gap) 10px; margin: 0 calc(var(--ls-gap) * -1); background: linear-gradient(180deg, rgb(70 224 138 / .07), transparent 70%); border-top: 1px solid rgb(70 224 138 / .2); }
-.ls-fileira--ofertas .ls-rotulo { color: var(--ls-verde); }
+
+/* Ofertas da semana */
+.ls-fileira--ofertas {
+  scroll-margin-top: 74px;
+  --oferta: #8bff93;
+  position: relative;
+  isolation: isolate;
+  gap: 18px;
+  padding-bottom: 24px;
+}
+.ls-fileira--ofertas::before {
+  content: '';
+  position: absolute;
+  inset: 0 -14px;
+  z-index: -1;
+  background: linear-gradient(180deg, #0b292d, #061820 60%, #06131e);
+  border: 1px solid rgb(100 255 172 / .22);
+  border-radius: 16px;
+}
+.ls-ofertas {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 10px;
+  padding: 26px 12px;
+  margin-inline: -14px;
+  overflow: hidden;
+  border-radius: 16px 16px 0 0;
+  background: #051520;
+  text-align: center;
+  border-block: 1px solid rgb(120 255 172 / .5);
+}
+.ls-ofertas__artes { position: absolute; inset: 0; z-index: -1; display: flex; justify-content: space-between; }
+.ls-ofertas__artes img { width: 50%; height: 100%; object-fit: cover; }
+.ls-ofertas__artes::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, rgb(5 23 30 / .88), transparent 45%),
+    radial-gradient(ellipse at 50% 120%, rgb(14 220 132 / .23), transparent 55%),
+    linear-gradient(90deg, #05202933, #051520 36% 64%, #05202933);
+}
+.ls-ofertas h2 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-inline: 4px;
+  margin: 0;
+  color: #fff;
+  font: 700 clamp(1.1rem, 2.1vw, 1.75rem)/1.1 var(--font-display);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.ls-ofertas h2::before, .ls-ofertas h2::after {
+  content: '';
+  width: 36px;
+  height: 14px;
+  background: repeating-linear-gradient(90deg, var(--oferta) 0 6px, transparent 6px 12px);
+  transform: skewX(-24deg);
+}
+.ls-ofertas__max {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  width: 100%;
+  gap: .35em;
+  align-items: center;
+  color: var(--oferta);
+  font: italic 700 clamp(1.35rem, 3vw, 2.4rem)/.95 var(--font-display);
+  text-transform: uppercase;
+  text-shadow: 0 0 26px rgb(54 255 126 / .28);
+}
+.ls-ofertas__max span:first-child { text-align: right; }
+.ls-ofertas__max span:last-child { text-align: left; }
+.ls-ofertas__max b { font-size: 2.55em; letter-spacing: -.055em; }
+.ls-ofertas .ls-relogio { font-size: .9rem; color: #ffe0a0; }
+.ls .ls-ofertas__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 0 26px;
+  margin-top: 6px;
+  clip-path: var(--ls-chanfra);
+  background: linear-gradient(110deg, var(--oferta), #49f5bc);
+  font: 700 .95rem var(--font-display);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #042022;
+}
+.ls .ls-ofertas__link:is(:hover, :focus-visible) { background: #fff; color: #042022; }
+.ls-ofertas__link .ls-ico { width: 16px; height: 16px; }
+.ls-fileira--ofertas .ls-card { border-color: rgb(100 255 172 / .38); }
+.ls-fileira--ofertas .ls-card:hover { border-color: var(--oferta); }
+.ls-fileira--ofertas .ls-preco__desconto { font-size: 1rem; padding: 0 8px; min-height: 30px; background: var(--oferta); }
+.ls-ofertas__nav { display: none; }
+@media (max-width: 899px) {
+  .ls-fileira--ofertas { gap: 10px; padding-bottom: 12px; }
+  .ls-fileira--ofertas .ls-fileira__lista {
+    --largura: 76%;
+    width: var(--largura);
+    min-width: 0;
+    margin: 0 auto;
+    padding: 4px 0;
+    scroll-padding: 0;
+    grid-auto-columns: 100%;
+  }
+  .ls-ofertas__nav { display: flex; align-items: center; justify-content: center; gap: 22px; font: 700 .86rem var(--font-mono); }
+  .ls-ofertas__nav button { display: grid; place-items: center; width: 44px; height: 44px; color: var(--oferta); border: 1px solid #386257; border-radius: 50%; background: #102d33; cursor: pointer; }
+  .ls-ofertas__artes::after { background: radial-gradient(ellipse at center, #051520 18%, #051520e6 52%, #05152055); }
+  .ls-ofertas h2 { gap: 8px; letter-spacing: .04em; font-size: clamp(.96rem, 4.7vw, 1.1rem); }
+  .ls-ofertas h2::before, .ls-ofertas h2::after { width: 18px; height: 10px; }
+  .ls-ofertas .ls-relogio { font-size: .78rem; }
+  .ls .ls-ofertas__link { padding-inline: 14px; font-size: .87rem; gap: 8px; }
+}
+@media (min-width: 600px) and (max-width: 899px) {
+  .ls-fileira--ofertas .ls-fileira__lista { --largura: max(250px, 44%); }
+}
 
 .ls-fileira--ldi .ls-card { border-color: rgb(255 174 50 / .3); }
 .ls-fileira--ldi .ls-card:hover { border-color: var(--if-amber-72); }
@@ -739,12 +859,9 @@ html.ls-travado, html.ls-travado body { overflow: hidden; }
     padding: 0;
     overflow: visible;
   }
-  html.is-wide .ls-fileira--ofertas {
-    margin: 0;
-    padding: 20px 0 0;
-    border-top: 1px solid rgb(70 224 138 / .22);
-    background: linear-gradient(180deg, rgb(70 224 138 / .06), transparent 160px);
-  }
+  html.is-wide .ls-fileira--ofertas .ls-fileira__lista { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  html.is-wide .ls-fileira--ofertas .ls-fileira__lista > li { grid-column: span 2; }
+  html.is-wide .ls-fileira--ofertas .ls-fileira__lista > li:last-child:nth-child(odd) { grid-column: 2 / span 2; }
   html.is-wide .ls-generos-grade ul { display: flex; flex-wrap: wrap; }
   html.is-wide .ls-generos-grade li { flex: 1 1 19%; min-width: 0; }
   html.is-wide .ls-generos-grade li:nth-last-child(-n+8) { flex-basis: 23%; }

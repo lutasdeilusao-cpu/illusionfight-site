@@ -175,7 +175,7 @@ export function Preco({ jogo, grande = false, economiaVisivel = false, moeda: es
 }
 
 // ── Relógio da oferta (só quando há prazo de verdade) ───────────
-export function Relogio({ ate, compacto = false }) {
+export function Relogio({ ate, compacto = false, proxima = false }) {
   const { t } = useLanguage()
   const [agora, setAgora] = useState(() => Date.now())
   useEffect(() => { const id = setInterval(() => setAgora(Date.now()), 30000); return () => clearInterval(id) }, [])
@@ -185,7 +185,7 @@ export function Relogio({ ate, compacto = false }) {
   return (
     <span className={`ls-relogio${compacto ? ' ls-relogio--compacto' : ''}`}>
       <Ico nome="relogio" />
-      {compacto ? texto : t('store.oferta.termina', { tempo: texto })}
+      {compacto ? texto : t(proxima ? 'store.vitrine.ofertas_prazo' : 'store.oferta.termina', { tempo: texto })}
     </span>
   )
 }

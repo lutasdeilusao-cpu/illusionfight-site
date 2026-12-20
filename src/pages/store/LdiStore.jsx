@@ -12,7 +12,7 @@ import { useAuth } from '../../context/AuthContext'
 import { BANNERS, GENEROS, MODOS, PLATAFORMAS } from './catalogo'
 import { BotaoDesejo, CardJogo, Capa, Fileira, Garantias, Ico, MolduraLoja, Preco, Relogio } from './componentes'
 import {
-  DURACAO_CLIPE, FAIXAS_PRECO, FILTROS_VAZIOS, ORDENS, ROTA_LOJA, clipeDoJogo, descontoAtivo, embedDoClipe, filtrar, filtrosAtivos, logoDoJogo,
+  DURACAO_CLIPE, FAIXAS_PRECO, FILTROS_VAZIOS, ORDENS, ROTA_LOJA, capaDoJogo, clipeDoJogo, descontoAtivo, embedDoClipe, filtrar, filtrosAtivos, logoDoJogo,
   nomeDoJogo, precoFinal, registrarEvento, textoDoJogo, useCarrinho, useCatalogo, useDesejos, vendavel,
 } from './loja'
 import { MissoesHoje } from './efeitos'
@@ -49,6 +49,57 @@ function AvisoExemplo() {
 // ── Vitrine ─────────────────────────────────────────────────────
 // Ordem pensada pra vender: banner de divulgação, garantias, ofertas com prazo,
 // os da casa, recomendados pelo gosto da pessoa, novidades, faixas de preço.
+function Ofertas({ jogos, prazo }) {
+  const { t } = useLanguage()
+  const trilho = useRef(null)
+  const [indice, selecionar] = useState(0)
+  const atual = Math.min(indice, jogos.length - 1)
+  const esquerda = jogos[0]
+  const direita = jogos.find(j => j !== esquerda && !j.exemplo) || jogos[1]
+  const fim = Number.isFinite(prazo) ? new Date(prazo).toISOString() : null
+  function acompanhar() {
+    const lista = trilho.current
+    if (lista.children.length < 2 || lista.scrollWidth <= lista.clientWidth) return
+    const passo = lista.children[1].offsetLeft - lista.children[0].offsetLeft
+    selecionar(Math.max(0, Math.round(lista.scrollLeft / passo)))
+  }
+  function avancar(delta) {
+    const lista = trilho.current
+    const passo = lista.children[1].offsetLeft - lista.children[0].offsetLeft
+    const i = (atual + delta + jogos.length) % jogos.length
+    lista.scrollTo({ left: i * passo, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+  }
+  return (
+    <section className="ls-fileira ls-fileira--ofertas" aria-labelledby="ofertas-titulo">
+      <header className="ls-ofertas">
+        <div className="ls-ofertas__artes" aria-hidden="true">
+          {[esquerda, direita].map((j, i) => j && <img key={i} alt="" loading="lazy" src={j.galeria?.[0] || capaDoJogo(j)} />)}
+        </div>
+        <h2 id="ofertas-titulo">{t('store.vitrine.ofertas')}</h2>
+        <strong className="ls-ofertas__max">
+          <span>{t('store.vitrine.ofertas_ate')}</span>
+          <b>{descontoAtivo(esquerda)}%</b>
+          <span>{t('store.vitrine.ofertas_off')}</span>
+        </strong>
+        {fim && <Relogio ate={fim} proxima />}
+        <Link className="ls-ofertas__link" to={`${ROTA_LOJA}/buscar?preco=promocao`}>
+          {t('store.vitrine.ofertas_todas')} <Ico nome="setaDir" />
+        </Link>
+      </header>
+      <ul className="ls-fileira__lista" ref={trilho} onScroll={acompanhar}>
+        {jogos.map(j => <li key={j.slug}><CardJogo jogo={j} origem="fileira_ofertas" /></li>)}
+      </ul>
+      {jogos.length > 1 && (
+        <div className="ls-ofertas__nav">
+          <button type="button" aria-label={t('store.vitrine.anterior')} onClick={() => avancar(-1)}><Ico nome="seta" /></button>
+          <span aria-live="polite">{atual + 1} / {jogos.length}</span>
+          <button type="button" aria-label={t('store.vitrine.proximo')} onClick={() => avancar(1)}><Ico nome="setaDir" /></button>
+        </div>
+      )}
+    </section>
+  )
+}
+
 function Vitrine({ jogos, temExemplo }) {
   const { t } = useLanguage()
   const { user } = useAuth()
@@ -58,7 +109,14 @@ function Vitrine({ jogos, temExemplo }) {
   const ldi = jogos.filter(j => j.origem === 'ldi')
   const ofertas = jogos.filter(j => descontoAtivo(j) > 0).sort((a, b) => descontoAtivo(b) - descontoAtivo(a))
   const salvosEmOferta = ofertas.filter(j => desejos.includes(j.slug))
-  const fimOfertas = ofertas.map(j => j.promoAte).filter(Boolean).sort()[0]
+  // Atualiza a vitrine quando uma oferta expira com a aba aberta.
+  const [revisao, atualizar] = useState(0)
+  const prazo = Math.min(...ofertas.filter(j => j.promoAte).map(j => Date.parse(j.promoAte)))
+  useEffect(() => {
+    if (!Number.isFinite(prazo)) return
+    const id = setTimeout(() => atualizar(n => n + 1), Math.min(2147483647, prazo - Date.now() + 50))
+    return () => clearTimeout(id)
+  }, [prazo, revisao])
   const novidades = [...jogos].filter(j => j.origem !== 'ldi').sort((a, b) => String(b.lancamento).localeCompare(String(a.lancamento))).slice(0, 8)
   const ate30 = jogos.filter(j => { const p = precoFinal(j); return p > 0 && p <= 3000 })
   const gratis = jogos.filter(j => precoFinal(j) === 0)
@@ -85,16 +143,7 @@ function Vitrine({ jogos, temExemplo }) {
           acao={<Link className="ls-link" to={`${ROTA_LOJA}/desejos`}>{t('store.desejos.titulo')}</Link>} />
       )}
 
-      <Fileira
-        classe="ls-fileira--ofertas"
-        rotulo={t('store.vitrine.ofertas_rotulo')}
-        titulo={t('store.vitrine.ofertas')}
-        sub={t('store.vitrine.ofertas_sub')}
-        jogos={ofertas}
-        origem="fileira_ofertas"
-        extra={fimOfertas && <Relogio ate={fimOfertas} />}
-        acao={<Link className="ls-link" to={`${ROTA_LOJA}/buscar?preco=promocao`}>{t('store.vitrine.ver_tudo')}</Link>}
-      />
+      {ofertas.length > 0 && <Ofertas jogos={ofertas} prazo={prazo} />}
 
       <MissoesHoje compacto />
       <Fileira classe="ls-fileira--ldi" rotulo={t('store.vitrine.ldi_rotulo')}
