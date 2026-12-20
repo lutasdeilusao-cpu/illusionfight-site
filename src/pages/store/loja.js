@@ -34,6 +34,19 @@ export const embedDoYoutube = (id, autoplay = true) =>
   `https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1&playsinline=1${autoplay ? '&autoplay=1' : ''}`
 
 // ── Preço ───────────────────────────────────────────────────────
+export const MOEDA_LOCAL = { pt: 'BRL', en: 'USD', es: 'EUR' }
+// Referências externas e de lançamento nunca entram no cálculo do carrinho.
+export function precoExibido(jogo, locale, moeda = MOEDA_LOCAL[locale], agora = Date.now()) {
+  const ref = jogo.referencia
+  if (!ref || jogo.preco != null) {
+    return { moeda: jogo.moeda, cheio: jogo.preco, final: precoFinal(jogo), desconto: descontoAtivo(jogo) }
+  }
+  const codigo = ref.precos[moeda] ? moeda : 'USD'
+  const { cheio, oferta } = ref.precos[codigo]
+  const desconto = descontoAtivo(ref, agora)
+  return { moeda: codigo, cheio, final: desconto ? oferta : cheio, desconto, tipo: ref.tipo }
+}
+
 const LOCALE_NUM = { pt: 'pt-BR', en: 'en-US', es: 'es-ES' }
 export function formatarPreco(centavos, locale = 'pt', moeda = 'BRL') {
   return new Intl.NumberFormat(LOCALE_NUM[locale] || 'pt-BR', { style: 'currency', currency: moeda }).format((centavos || 0) / 100)

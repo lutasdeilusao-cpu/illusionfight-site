@@ -232,6 +232,9 @@
       "es": "Spanish"
     },
     "preco": {
+      "moeda": "Price currency",
+      "steam": "On Steam",
+      "lancamento": "At launch",
       "gratis": "Free",
       "sem_preco": "Price coming soon",
       "de": "Was",

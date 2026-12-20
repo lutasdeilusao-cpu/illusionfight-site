@@ -63,7 +63,16 @@ export const JOGOS_LDI = [
     plataformas: ['web', 'switch', 'windows', 'android', 'ios'],
     modos: ['solo'],
     idiomas: ['pt', 'en', 'es'],
-    preco: null,
+    preco: null, // sem venda antecipada
+    // Conversão independente de US$ 9,99 e US$ 4,99 (Frankfurter, 18/12/2026).
+    referencia: {
+      tipo: 'lancamento', desconto: 50,
+      precos: {
+        BRL: { cheio: 5670, oferta: 2832 },
+        USD: { cheio: 999, oferta: 499 },
+        EUR: { cheio: 933, oferta: 466 },
+      },
+    },
     situacao: 'em_breve',
     lancamento: '2027-02',
     classificacao: 'L',
@@ -244,7 +253,16 @@ export const JOGOS_PARCEIROS = [
     idiomas: ['pt', 'en', 'es'],
     idiomasTotal: 30,
     controle: 'total',
-    preco: null,
+    preco: null, // preço da Steam, sem venda na LDI
+    // Steam appdetails 3449040 (BR/US/ES), pacote 1218865, 20/12/2026.
+    referencia: {
+      tipo: 'steam', desconto: 30, promoAte: '2027-01-04T18:00:00Z',
+      precos: {
+        BRL: { cheio: 1999, oferta: 1399 },
+        USD: { cheio: 699, oferta: 489 },
+        EUR: { cheio: 699, oferta: 489 },
+      },
+    },
     situacao: 'em_breve',
     lancamento: '2025-09-10',
     lancadoEm: '2025-09-10', // já lançado no PC; aqui na loja ainda "em breve"

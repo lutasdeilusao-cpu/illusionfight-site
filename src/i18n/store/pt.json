@@ -232,6 +232,9 @@
       "es": "Espanhol"
     },
     "preco": {
+      "moeda": "Moeda do preço",
+      "steam": "Na Steam",
+      "lancamento": "No lançamento",
       "gratis": "Grátis",
       "sem_preco": "Preço em breve",
       "de": "De",

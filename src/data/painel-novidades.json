@@ -2,6 +2,12 @@
  {
   "data": "2026-12-20",
   "area": "Ldi-store",
+  "texto": "alinhar fileiras, filtros e cartões da vitrine inteira no desktop",
+  "versao": "10.488.17"
+ },
+ {
+  "data": "2026-12-20",
+  "area": "Ldi-store",
   "texto": "cupons por conquista e horário, vitrine desktop alinhada",
   "versao": "10.488.16"
  },
@@ -891,12 +897,6 @@
   "data": "2026-12-05",
   "area": "LDI Lendas",
   "texto": "tira painéis com Delegada fora da ficha (voltam refeitos); fichas em Personagens/Games/Lendas/Personagens",
-  "versao": null
- },
- {
-  "data": "2026-12-05",
-  "area": "LDI Lendas",
-  "texto": "painéis de graphic novel do Faro (lote 1, 17 painéis)",
   "versao": null
  }
 ]

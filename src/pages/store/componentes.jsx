@@ -7,8 +7,8 @@ import { useLanguage } from '../../context/LanguageContext'
 import { CamadaJogo, SeloNivel, useEstouro } from './efeitos'
 import { useAuth } from '../../context/AuthContext'
 import {
-  LOJA_BETA, ROTA_LOJA, capaDoJogo, descontoAtivo, economia, embedDoYoutube, formatarPreco, idDoYoutube, logoDoJogo, miniDaArte,
-  nomeDoJogo, precoFinal, registrarEvento, tempoAte, textoDoJogo, useCarrinho, useDesejos, definirUsuarioDaLoja, vendavel,
+  LOJA_BETA, ROTA_LOJA, capaDoJogo, descontoAtivo, precoExibido, embedDoYoutube, formatarPreco, idDoYoutube, logoDoJogo, miniDaArte,
+  nomeDoJogo, registrarEvento, tempoAte, textoDoJogo, useCarrinho, useDesejos, definirUsuarioDaLoja, vendavel,
 } from './loja'
 
 // ── Ícones (traço simples, herdam a cor do texto) ───────────────
@@ -147,10 +147,17 @@ export function MolduraLoja({ children, aba, busca, onBusca, semBusca = false, c
 // ── Preço ───────────────────────────────────────────────────────
 // Pesquisa da Baymard: preço grande, desconto colado nele, mostrando a % e o
 // quanto economiza. Aqui: selo -X%, preço cheio riscado e o preço de agora.
-export function Preco({ jogo, grande = false, economiaVisivel = false }) {
+export function Preco({ jogo, grande = false, economiaVisivel = false, moeda: escolhida }) {
   const { t, locale } = useLanguage()
-  const final = precoFinal(jogo)
-  const d = descontoAtivo(jogo)
+  const [revisao, atualizar] = useState(0)
+  const fim = jogo.referencia?.promoAte
+  useEffect(() => {
+    const ms = Date.parse(fim) - Date.now()
+    if (!(ms > 0)) return
+    const timer = setTimeout(() => atualizar(Date.now()), Math.min(ms + 50, 2_147_483_647))
+    return () => clearTimeout(timer)
+  }, [fim, revisao])
+  const { final, cheio, desconto: d, moeda, tipo } = precoExibido(jogo, locale, escolhida)
   const classe = `ls-preco${grande ? ' ls-preco--grande' : ''}`
   if (final == null) return <span className={`${classe} ls-preco--sem`}>{jogo.situacao === 'em_breve' ? t('store.selo.em_breve') : t('store.preco.sem_preco')}</span>
   if (final === 0) return <span className={`${classe} ls-preco--gratis`}>{t('store.preco.gratis')}</span>
@@ -158,9 +165,10 @@ export function Preco({ jogo, grande = false, economiaVisivel = false }) {
     <span className={classe}>
       {d > 0 && <b className="ls-preco__desconto">-{d}%</b>}
       <span className="ls-preco__valores">
-        {d > 0 && <s className="ls-preco__de">{formatarPreco(jogo.preco, locale, jogo.moeda)}</s>}
-        <span className="ls-preco__por">{formatarPreco(final, locale, jogo.moeda)}</span>
-        {economiaVisivel && d > 0 && <span className="ls-preco__economia">{t('store.preco.economize', { valor: formatarPreco(economia(jogo), locale, jogo.moeda) })}</span>}
+        {tipo && <small className="ls-preco__origem">{t(`store.preco.${tipo}`)}</small>}
+        {d > 0 && <s className="ls-preco__de">{formatarPreco(cheio, locale, moeda)}</s>}
+        <span className="ls-preco__por">{formatarPreco(final, locale, moeda)}</span>
+        {economiaVisivel && d > 0 && <span className="ls-preco__economia">{t('store.preco.economize', { valor: formatarPreco(cheio - final, locale, moeda) })}</span>}
       </span>
     </span>
   )

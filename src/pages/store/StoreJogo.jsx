@@ -10,7 +10,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
 import { BotaoCarrinho, BotaoDesejo, Capa, CardJogo, Ico, MolduraLoja, ParteDoDev, PlayerMidia, Preco, Relogio, Selos, useAviso } from './componentes'
 import {
-  ROTA_LOJA, compraSimulada, miniDaArte, capaDoJogo, descontoAtivo, formatarPreco, idDoYoutube, jogoPorSlug, nomeDoJogo, pacoteDe, precoDoPacote,
+  MOEDA_LOCAL, ROTA_LOJA, compraSimulada, miniDaArte, capaDoJogo, descontoAtivo, formatarPreco, idDoYoutube, jogoPorSlug, nomeDoJogo, pacoteDe, precoDoPacote,
   precoFinal, registrarEvento, textoDoJogo, urlDaDemo, useCarrinho, useCatalogo, vendavel,
 } from './loja'
 import './LdiStore.css'
@@ -24,6 +24,8 @@ export default function StoreJogo() {
   const { por, tem } = useCarrinho()
   const navigate = useNavigate()
   const [Aviso, avisar] = useAviso()
+  const [preferida, escolherMoeda] = useState()
+  const moeda = preferida || MOEDA_LOCAL[locale]
 
   useEffect(() => {
     if (jogo) registrarEvento('visita', { jogo: jogo.slug, idioma: locale, origem: document.referrer ? new URL(document.referrer).hostname : null })
@@ -161,7 +163,16 @@ export default function StoreJogo() {
           <aside className="ls-compra">
             <div className="ls-compra__caixa">
               <div className="ls-compra__preco">
-                {machick ? <strong className="ls-rotulo">{t('store.jogo.em_breve_aqui')}</strong> : <Preco jogo={jogo} grande economiaVisivel />}
+                {jogo.referencia && jogo.preco == null && (
+                  <div className="ls-moedas" role="group" aria-label={t('store.preco.moeda')}>
+                    {Object.keys(jogo.referencia.precos).map(codigo => (
+                      <button key={codigo} type="button" aria-pressed={codigo === moeda} onClick={() => escolherMoeda(codigo)}>{codigo}</button>
+                    ))}
+                  </div>
+                )}
+                <Preco jogo={jogo} grande economiaVisivel moeda={moeda} />
+                {jogo.referencia?.promoAte && jogo.preco == null && <Relogio ate={jogo.referencia.promoAte} />}
+                {machick && <span className="ls-compra__nota">{t('store.jogo.em_breve_aqui')}</span>}
                 {d > 0 && jogo.promoAte && <Relogio ate={jogo.promoAte} />}
                 {jogo.exemplo && final > 0 && <span className="ls-compra__nota">{t('store.preco.ilustrativo')}</span>}
                 {jogo.precoNoJogo > 0 && <span className="ls-compra__nota">{t('store.preco.no_jogo', { preco: formatarPreco(jogo.precoNoJogo, locale) })}</span>}
@@ -325,7 +336,7 @@ export default function StoreJogo() {
       <div className="ls-barra-compra">
         <div className="ls-barra-compra__preco">
           <span className="ls-barra-compra__nome">{nome}</span>
-          <Preco jogo={jogo} />
+          <Preco jogo={jogo} moeda={moeda} />
         </div>
         <BotaoDesejo jogo={jogo} origem="barra" />
         {machick
