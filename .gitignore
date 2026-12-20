@@ -71,3 +71,5 @@ gameplay-lendas/
 
 # Áudio do Tama servido via R2 (pacotes comerciais/SFX não redistribuíveis avulsos em repo público)
 src/pages/games/Tamagoshi/audio/
+
+dist-store/

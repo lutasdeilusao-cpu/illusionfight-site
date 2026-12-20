@@ -119,7 +119,7 @@ export async function handle(req: Request) {
           await mail(
             user.email,
             "LDI Store · Teste / Test / Prueba",
-            order.jogo_slug + "\nhttps://illusionfight.com/ldi-store/conta",
+            order.jogo_slug + "\nhttps://store.illusionfight.com/conta",
             "order-" + ev.object.order.id,
           );
         }
@@ -176,7 +176,7 @@ export async function handle(req: Request) {
       ).then((r) => r.json());
       if (
         !result.success ||
-        !["illusionfight.com", "www.illusionfight.com"].includes(
+        !["illusionfight.com", "www.illusionfight.com", "store.illusionfight.com"].includes(
           result.hostname,
         )
       ) return reply({}, 403);
@@ -273,7 +273,7 @@ export async function handle(req: Request) {
       product_id: j.creem_product_id,
       request_id: trace,
       customer: { email: user.email },
-      success_url: "https://illusionfight.com/ldi-store/conta?compra=" + b.slug,
+      success_url: "https://store.illusionfight.com/conta?compra=" + b.slug,
       metadata: { user_id: user.id, slug: b.slug },
     });
     const url = new URL(session.checkout_url);

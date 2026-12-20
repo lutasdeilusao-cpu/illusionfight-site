@@ -17,6 +17,13 @@
   <!-- Meta refresh fallback para crawlers (Googlebot) que não executam JS -->
   <meta http-equiv="refresh" content="0;url=https://illusionfight.com/">
   <script>
+    if (/^(www\.)?illusionfight\.com$/.test(location.hostname) && /^\/(?:pt\/|es\/)?(?:ldi-store|store)(?:\/|$)/.test(location.pathname)) {
+      const destino = new URL('https://store.illusionfight.com')
+      destino.pathname = location.pathname.replace(/^(\/(?:pt|es))?\/(?:ldi-store|store)(?=\/|$)/, '$1')
+      destino.search = location.search
+      destino.hash = location.hash
+      location.replace(destino.href)
+    } else {
     // Salva a URL original para o index.html restaurar
     sessionStorage.redirect = location.href;
 
@@ -28,6 +35,7 @@
       path + (l.search ? '&' + l.search.slice(1) : '') +
       l.hash
     );
+    }
   </script>
 </head>
 </html>

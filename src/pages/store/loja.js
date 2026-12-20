@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { supabase } from '../../lib/supabase'
 import { CATALOGO_LOCAL, PACOTES } from './catalogo'
 
-export const ROTA_LOJA = '/ldi-store'
+export { BASE_LOJA as ROTA_LOJA } from '../../lib/storeHost'
 
 // ── YouTube ─────────────────────────────────────────────────────
 // O parceiro cola o link que quiser (watch, youtu.be, shorts, embed, live, com

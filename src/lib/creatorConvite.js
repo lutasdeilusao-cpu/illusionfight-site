@@ -1,3 +1,4 @@
+import { NA_LOJA } from './storeHost'
 import { supabase } from './supabase'
 
 /** Convite de creator: o link /creators?convite=CODIGO guarda o código no
@@ -41,4 +42,4 @@ export function guardarVoltaPosLogin(caminho) {
 function tirarVolta() {
   try { const v = localStorage.getItem(CHAVE_VOLTA); localStorage.removeItem(CHAVE_VOLTA); return v } catch { return null }
 }
-export const destinoPosLogin = () => (conviteGuardado() ? '/creators' : (tirarVolta() || '/perfil'))
+export const destinoPosLogin = () => (conviteGuardado() ? '/creators' : (tirarVolta() || (NA_LOJA ? '/conta' : '/perfil')))

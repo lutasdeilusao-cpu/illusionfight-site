@@ -1,3 +1,4 @@
+import { NA_LOJA, ORIGEM_PORTAL } from '../lib/storeHost'
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useScrollPosition } from '../hooks/useScrollPosition'
@@ -98,7 +99,7 @@ export default function Navbar({ hidden, onSearchOpen }) {
     <>
       <nav className={classList}>
         <div className="navbar__inner container">
-          <Link to="/" className="navbar__logo">
+          <Link to={NA_LOJA ? ORIGEM_PORTAL + (locale === 'en' ? '/' : '/' + locale + '/') : '/'} className="navbar__logo">
             <img src={LOGO_MARK[locale] || LOGO_MARK.pt} alt="Illusion Fight" className="navbar__logo-img" />
           </Link>
 

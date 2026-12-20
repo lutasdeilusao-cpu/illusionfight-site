@@ -296,7 +296,12 @@ const REDIRECTS = [
 ]
 
 const escapeHtml = value => String(value ?? '').replace(/[&<>'"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[char])
-const urlDe = (L, base) => `${SITE_URL}${px(L, base === '' ? '/' : `${base}/`)}`
+const ehLoja = base => /^\/ldi-store(?:\/|$)/.test(base)
+const urlDe = (L, base) => {
+  if (ehLoja(base)) return 'https://store.illusionfight.com' + px(L, base.slice('/ldi-store'.length) + '/')
+  return SITE_URL + px(L, base === '' ? '/' : base + '/')
+}
+
 const replace = (html, pattern, value) => html.replace(pattern, value)
 
 function schemaFor(route, url) {
@@ -438,7 +443,8 @@ for (const L of IDIOMAS) {
   for (const red of REDIRECTS) writeRoute(px(L, red.path), redirectHtml(px(L, red.target)))
   todas.push(...rotas)
 }
-const sitemap = sitemapXml(todas)
+const sitemap = sitemapXml(todas.filter(r => !ehLoja(r.base)))
+fs.writeFileSync(path.join(DIST_DIR, 'ldi-store', 'sitemap.xml'), sitemapXml(todas.filter(r => ehLoja(r.base))))
 fs.writeFileSync(PUBLIC_SITEMAP_PATH, sitemap)
 fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemap)
 console.log(`[prerender] ${todas.length} páginas SEO (${IDIOMAS.join('/')}) e ${REDIRECTS.length * IDIOMAS.length} redirects estáticos gerados.`)

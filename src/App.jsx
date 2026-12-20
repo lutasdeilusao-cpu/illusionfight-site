@@ -1,3 +1,4 @@
+import { NA_LOJA, NO_PORTAL, BASE_LOJA, ORIGEM_PORTAL, enderecoLoja } from './lib/storeHost'
 import { Suspense, useState, useEffect, useRef, useCallback } from 'react'
 import { Navigate, Routes, Route, useLocation, useMatch, useParams } from 'react-router-dom'
 import lazyWithReload from './lib/lazyWithReload'
@@ -137,6 +138,14 @@ function LegacyLivroRedirect({ to }) {
   return <Navigate to={target} replace />
 }
 
+function TrocarDominio({ loja = false }) {
+  const rota = useLocation()
+  useEffect(() => {
+    window.location.replace(loja ? enderecoLoja(window.location) : ORIGEM_PORTAL + window.location.pathname + rota.search + rota.hash)
+  }, [loja, rota])
+  return null
+}
+
 function AnalyticsPageView() {
   const location = useLocation()
 
@@ -147,6 +156,10 @@ function AnalyticsPageView() {
   // vídeo): depois de entrar, volta pra lá — ver destinoPosLogin.
   useEffect(() => {
     const atual = location.pathname
+    if (NA_LOJA) {
+      if (!/^\/(login|cadastro|perfil)(\/|$)/.test(atual)) guardarVoltaPosLogin(atual + location.search)
+      return
+    }
     try {
       if (/^\/(pt\/|es\/)?(games|historias|webshard|watch|contos)\b/.test(atual)) sessionStorage.setItem('ldi-ultimo-conteudo', atual)
       else if (/^\/(pt\/|es\/)?(cadastro|login)\/?$/.test(atual)) guardarVoltaPosLogin(sessionStorage.getItem('ldi-ultimo-conteudo'))
@@ -183,7 +196,7 @@ function ModoTela({ leitura }) {
 
 export default function App() {
   const { readerMode } = useReader()
-  const naLoja = useMatch('/ldi-store/*') !== null
+  const naLoja = useMatch('/ldi-store/*') !== null || NA_LOJA
   const [searchOpen, setSearchOpen] = useState(false)
   const fecharBusca = useCallback(() => setSearchOpen(false), [])
   const [deferredUiReady, setDeferredUiReady] = useState(false)
@@ -235,6 +248,33 @@ export default function App() {
       <Suspense fallback={<div className="route-loading" aria-hidden="true" />}>
       <div role="main" id="main-content">
       <Routes>
+        {NO_PORTAL || NA_LOJA ? <>
+          <Route path="/ldi-store/*" element={<TrocarDominio loja />} />
+          <Route path="/store/*" element={<TrocarDominio loja />} />
+        </> : <Route path="/store/*" element={<Navigate to="/ldi-store" replace />} />}
+        {!NO_PORTAL && <>
+        <Route path={BASE_LOJA || '/'} element={<LdiStore />} />
+        <Route path={BASE_LOJA + "/buscar"} element={<LdiStore modo="buscar" />} />
+        <Route path={BASE_LOJA + "/desejos"} element={<LdiStore modo="desejos" />} />
+        <Route path={BASE_LOJA + "/criador"} element={<StoreCriador />} />
+        <Route path={BASE_LOJA + "/central"} element={<StoreCentral />} />
+        <Route path={BASE_LOJA + "/carrinho"} element={<Navigate to={BASE_LOJA || '/'} replace />} />
+        <Route path={BASE_LOJA + "/envie-seu-jogo"} element={<StoreEnvie />} />
+        <Route path={BASE_LOJA + "/como-voce-recebe"} element={<StoreComoRecebe />} />
+        <Route path={BASE_LOJA + "/launcher"} element={<Navigate to={BASE_LOJA || '/'} replace />} />
+        <Route path={BASE_LOJA + "/conta"} element={<LdiStore modo="conta" />} />
+        <Route path={BASE_LOJA + "/painel-demo"} element={<Navigate to={BASE_LOJA || '/'} replace />} />
+        <Route path={BASE_LOJA + "/:slug/demo"} element={<Navigate to={BASE_LOJA || '/'} replace />} />
+        <Route path={BASE_LOJA + "/:slug"} element={<LdiStore />} />
+        </>}
+        {NA_LOJA ? <>
+          <Route path="/login" element={<Login />} />
+          <Route path="/cadastro" element={<Cadastro />} />
+          <Route path="/perfil" element={<Perfil />} />
+          {['games','personagens','historias','livro','assinar','autor','musicas','watch','universos','mundo','webtoon','loja','leaderboard','quiz','creators','creator','prototype','custos','termos','privacidade','faq','contato','web-shard','calendario'].map(path =>
+            <Route key={path} path={'/' + path + '/*'} element={<TrocarDominio />} />)}
+          <Route path="*" element={<TrocarDominio />} />
+        </> : <>
         <Route path="/" element={<Home />} />
         <Route path="/personagens" element={<Personagens />} />
         <Route path="/personagens/:id" element={<PersonagemDetalhe />} />
@@ -301,22 +341,6 @@ export default function App() {
         <Route path="/games/bullet-hell-rafael" element={<SoAdmin><GameSessionRoute gameId="bullet_hell_rafael" gameName="Bullet Hell Rafael"><BulletHellRafael /></GameSessionRoute></SoAdmin>} />
         <Route path="/games/stabilizer-rafael" element={<SoAdmin><GameSessionRoute gameId="stabilizer_rafael" gameName="Stabilizer Rafael"><StabilizerRafael /></GameSessionRoute></SoAdmin>} />
         <Route path="/loja" element={<Loja />} />
-        {/* LDI Store (docs/agentes/LOJA_LDI.md). /store é atalho antigo do plano. A central não tem link em lugar nenhum. */}
-        <Route path="/ldi-store" element={<LdiStore />} />
-        <Route path="/ldi-store/buscar" element={<LdiStore modo="buscar" />} />
-        <Route path="/ldi-store/desejos" element={<LdiStore modo="desejos" />} />
-        <Route path="/ldi-store/criador" element={<StoreCriador />} />
-        <Route path="/ldi-store/central" element={<StoreCentral />} />
-        <Route path="/ldi-store/carrinho" element={<Navigate to="/ldi-store" replace />} />
-        <Route path="/ldi-store/envie-seu-jogo" element={<StoreEnvie />} />
-        <Route path="/ldi-store/como-voce-recebe" element={<StoreComoRecebe />} />
-        <Route path="/ldi-store/launcher" element={<Navigate to="/ldi-store" replace />} />
-        <Route path="/ldi-store/conta" element={<LdiStore modo="conta" />} />
-        <Route path="/ldi-store/painel-demo" element={<Navigate to="/ldi-store" replace />} />
-        <Route path="/ldi-store/:slug/demo" element={<Navigate to="/ldi-store" replace />} />
-        <Route path="/ldi-store/:slug" element={<LdiStore />} />
-        <Route path="/store" element={<Navigate to="/ldi-store" replace />} />
-        <Route path="/store/*" element={<Navigate to="/ldi-store" replace />} />
         <Route path="/games" element={<Games />} />
         <Route path="/games/web" element={<GamesWeb />} />
         <Route path="/games/consoles" element={<Consoles />} />
@@ -344,6 +368,7 @@ export default function App() {
         <Route path="/web-shard" element={<WebShard />} />
         <Route path="/calendario" element={<Calendario />} />
         <Route path="*" element={<NotFound />} />
+        </>}
       </Routes>
       </div>
       <Footer hidden={readerMode || naLoja} />

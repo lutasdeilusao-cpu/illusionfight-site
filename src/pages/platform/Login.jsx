@@ -1,3 +1,4 @@
+import { NA_LOJA, ORIGEM_LOJA, ORIGEM_PORTAL } from '../../lib/storeHost'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
@@ -12,7 +13,7 @@ import { destinoPosLogin } from '../../lib/creatorConvite'
 // mesma página: entrar · pedir o link · definir a senha nova (quem volta pelo
 // link do e-mail cai aqui com #type=recovery e o Supabase abre a sessão).
 // O link volta pra /login de propósito: é a URL que já está liberada no Auth.
-const URL_VOLTA = 'https://illusionfight.com/login'
+const URL_VOLTA = (NA_LOJA ? ORIGEM_LOJA : ORIGEM_PORTAL) + '/login'
 
 export default function Login() {
   const { t } = useLanguage()

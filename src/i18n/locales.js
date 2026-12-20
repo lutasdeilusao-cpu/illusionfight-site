@@ -1,3 +1,4 @@
+import { NA_LOJA } from '../lib/storeHost'
 /* ══════════════════════════════════════════════════════════════
    i18n — carregamento por idioma e por área
 
@@ -96,6 +97,7 @@ export async function carregarArea(area, locale) {
  *  O catálogo /games usa site.games.*, que mora no núcleo; só as
  *  telas de dentro (/games/algum-jogo) precisam do pedaço pesado. */
 export function areaDaRota(pathname) {
+  if (NA_LOJA) return 'store'
   if (/^\/games\/toptrumps(\/(confronto|v2))?\/?$/.test(pathname)) return 'confronto'
   if (pathname.startsWith('/games/ldi-arena')) return 'prototype'
   if (/^\/games\/ldi(\/|$)/.test(pathname)) return 'lendas'

@@ -66,12 +66,12 @@ export function MolduraLoja({ children, aba, busca, onBusca, semBusca = false, c
       )}
       <header className="ls-barra">
         <div className="ls-barra__dentro">
-          <Link to={ROTA_LOJA} className="ls-marca" aria-label={t('store.marca')}>
+          <Link to={ROTA_LOJA || '/'} className="ls-marca" aria-label={t('store.marca')}>
             <span className="ls-marca__ldi">LDI</span>
             <span className="ls-marca__store">STORE</span>
           </Link>
           <nav className="ls-barra__secoes" aria-label={t('store.marca')}>
-            <NavLink end to={ROTA_LOJA} className="ls-barra__link">{t('store.nav.inicio')}</NavLink>
+            <NavLink end to={ROTA_LOJA || '/'} className="ls-barra__link">{t('store.nav.inicio')}</NavLink>
             <NavLink to={`${ROTA_LOJA}/buscar`} className="ls-barra__link">{t('store.vitrine.explorar')}</NavLink>
             <NavLink to={`${ROTA_LOJA}/envie-seu-jogo`} className="ls-barra__link ls-barra__link--dev">{t('store.nav.envie')}</NavLink>
           </nav>
@@ -119,7 +119,7 @@ export function MolduraLoja({ children, aba, busca, onBusca, semBusca = false, c
       </footer>
 
       <nav className="ls-abas" aria-label={t('store.marca')}>
-        <NavLink end to={ROTA_LOJA} className={`ls-aba${aba === 'inicio' ? ' is-on' : ''}`}><Ico nome="casa" /><span>{t('store.nav.inicio')}</span></NavLink>
+        <NavLink end to={ROTA_LOJA || '/'} className={`ls-aba${aba === 'inicio' ? ' is-on' : ''}`}><Ico nome="casa" /><span>{t('store.nav.inicio')}</span></NavLink>
         <NavLink to={`${ROTA_LOJA}/buscar`} className={`ls-aba${aba === 'buscar' ? ' is-on' : ''}`}><Ico nome="lupa" /><span>{t('store.nav.buscar')}</span></NavLink>
         <NavLink to={`${ROTA_LOJA}/desejos`} className={`ls-aba${aba === 'desejos' ? ' is-on' : ''}`}>
           <Ico nome="coracao" cheio={aba === 'desejos'} /><span>{t('store.nav.desejos')}</span>

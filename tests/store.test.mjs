@@ -18,3 +18,16 @@ test('checkout, divisão, reembolso, idempotência, limites e RLS',async()=>{
   await db.query(fs.readFileSync('tests/store.sql','utf8'))
  }finally{await db.query('rollback');await db.end()}
 })
+
+test('links antigos da loja preservam idioma, busca, compra e fragmento',async()=>{
+ const {enderecoLoja}=await import('../src/lib/storeHost.js')
+ for(const [antes,depois] of [
+  ['/ldi-store','/'], ['/pt/ldi-store/criador','/pt/criador'],
+  ['/es/store/conta?compra=ldi-tama','/es/conta?compra=ldi-tama'],
+  ['/ldi-store/buscar?q=LDI%20Tama#lista','/buscar?q=LDI%20Tama#lista'],
+  ['/pt/ldi-store/machick-2/','/pt/machick-2/'],
+ ]){
+  assert.equal(enderecoLoja(new URL(antes,'https://illusionfight.com')), 'https://store.illusionfight.com'+depois)
+ }
+ assert.equal(new URL(enderecoLoja(new URL('https://illusionfight.com/ldi-store//outro.example'))).hostname,'store.illusionfight.com')
+})
