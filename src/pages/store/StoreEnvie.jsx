@@ -90,6 +90,7 @@ export default function StoreEnvie() {
         <p className="ls-envie__sub">{t('store.envie.sub')}</p>
         <div className="ls-envie__heroi-botoes">
           <a href="#enviar" className="if-btn if-btn--primary">{t('store.envie.cta')}</a>
+          <Link to={`${ROTA_LOJA}/como-voce-recebe`} className="if-btn if-btn--ghost">{t('store.como_recebe.botao')}</Link>
         </div>
         <p className="ls-envie__parceiro">{t('store.envie.ja_parceiro')} <Link to={`${ROTA_LOJA}/criador`} className="ls-link">{t('store.envie.entrar')}</Link></p>
       </section>

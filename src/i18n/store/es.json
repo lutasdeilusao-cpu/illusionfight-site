@@ -199,7 +199,7 @@
       "tudo": "Todo",
       "dev_rotulo": "Para estudios",
       "dev_titulo": "Tu juego merece esta vitrina",
-      "dev_texto": "Curaduría de verdad, el 90% de cada venta para ti, publicar es gratis. Aunque no entre ahora, recibes una respuesta completa.",
+      "dev_texto": "Curaduría de verdad, el 90% del neto de cada venta para ti (después de impuestos y comisiones de pago), publicar es gratis. Aunque no entre ahora, recibes una respuesta completa.",
       "dev_painel": "Ver el panel del dev por dentro",
       "som_on": "Sonido activado",
       "som_off": "Activar sonido",
@@ -390,7 +390,7 @@
         "trailer": "Vieron el tráiler",
         "por_jogo": "Por juego",
         "por_dia": "Visitas por día",
-        "regra": "Te quedas con el {pct}% después del impuesto y la comisión de pago. Creem paga directo a tu cuenta los días 1 y 15."
+        "regra": "Te quedas con el {pct}% del neto final, después de impuestos y de todas las comisiones de pago. En Creem, tú solicitas el retiro y se paga los días 1 y 15, desde US$ 50 liberados (retención de 7 a 12 días por análisis de riesgo)."
       },
       "jogos": {
         "novo": "Nuevo juego",
@@ -446,7 +446,7 @@
       },
       "repasse": {
         "titulo": "Cómo cobras",
-        "texto": "Las ventas pasan por Creem, que cobra al jugador, recauda el impuesto de cada país y divide el valor: el {pct}% va directo a tu tienda de Creem y el resto queda con LDI. Reembolsos y contracargos se dividen en la misma proporción.",
+        "texto": "Las ventas internacionales pasan por Creem (merchant of record): cobra al jugador, recauda y remite el impuesto de cada país (VAT/GST/sales tax) y divide el neto final — después de impuestos y de todas las comisiones de Creem — en {pct}% para tu tienda de Creem y el resto para LDI. Reembolsos y contracargos se dividen en la misma proporción. Las compras en Brasil (Pix y tarjeta nacional) se procesarán vía Stripe Connect, con la misma división sobre el neto. Mira todos los números en “Cómo recibes”.",
         "store_id": "Tu store ID en Creem",
         "store_id_ajuda": "Creem, Settings, Store ID.",
         "salvar": "Guardar",
@@ -741,7 +741,7 @@
       "termos": [
         "LDI usa el material enviado solo para evaluar el juego para LDI Store. Video, build, textos e imágenes no se publican, no se comparten ni se muestran a nadie fuera de la curaduría sin tu autorización por escrito.",
         "El juego y todo lo que viene con él siguen siendo tuyos. Enviar no crea ninguna obligación para ti: puedes desistir en cualquier momento y pedir que borremos todo lo que enviaste.",
-        "Si el juego se aprueba, las condiciones de venta (precio, pago del 90% después de tasas e impuestos, reembolso y retiro de la tienda cuando quieras) quedan en un contrato propio, que lees y firmas antes de cualquier publicación.",
+        "Si el juego se aprueba, las condiciones de venta (precio, pago del 90% del neto final, después de impuestos y de todas las comisiones de pago (Creem en ventas internacionales; Stripe Connect en compras en Brasil/Pix), con plazos, mínimos y comisiones de retiro según la página “Cómo recibes”, reembolso y retiro de la tienda cuando quieras) quedan en un contrato propio, que lees y firmas antes de cualquier publicación.",
         "Si pides evaluación para port y el juego es elegido, el port a consolas (Nintendo Switch 1 y 2, Xbox, PlayStation) con LDI como publisher tiene contrato propio, con el reparto de ganancias acordado entre las partes. En ese caso LDI se responsabiliza solo del port, no del marketing del juego.",
         "Tus datos de contacto sirven solo para que la curaduría hable contigo sobre este envío."
       ],
@@ -821,7 +821,7 @@
     },
     "parte": {
       "titulo": "Comprando aquí, ayudas más a {estudio}",
-      "rotulo": "90% para el estudio, 10% para LDI",
+      "rotulo": "90% del neto para el estudio, 10% para LDI",
       "dev": "90% estudio",
       "ldi": "10% LDI",
       "nota": "Después de impuestos y tasas de pago. En Steam y en la Nintendo eShop, la parte estándar de la tienda es del 30%.",
@@ -1009,7 +1009,7 @@
       "sem_gastar": "Las misiones y casi todos los logros salen sin gastar nada.",
       "dev_rotulo": "¿Haces juegos indie?",
       "dev_titulo": "Mira el panel del desarrollador",
-      "dev_texto": "Una demostración con ventas llegando en vivo, tu parte del 90% y el retiro.",
+      "dev_texto": "Una demostración con ventas llegando en vivo, tu parte del 90% del neto y el retiro.",
       "dev_cta": "Abrir el panel de demostración",
       "dev_criador": "Panel del socio invitado (demo)",
       "central": "Central de LDI (admin, demo)"
@@ -1018,7 +1018,7 @@
       "titulo": "Panel del desarrollador",
       "rotulo": "Demostración",
       "simulacao": "Simulación: estudio, juegos, ventas y valores de ejemplo. Nada aquí es real.",
-      "sub": "Así sigues tus juegos en LDI Store, sean 2 o 30: ventas llegando en vivo, tu parte del 90%, el retiro y lo que hacen los jugadores en la demo. La simulación empieza de cero.",
+      "sub": "Así sigues tus juegos en LDI Store, sean 2 o 30: ventas llegando en vivo, tu parte del 90% del neto, el retiro y lo que hacen los jugadores en la demo. La simulación empieza de cero.",
       "caminho": {
         "enviar": "Envía tu juego",
         "curadoria": "La curaduría responde",
@@ -1032,7 +1032,7 @@
         "vendas_hoje": "Ventas en la sesión",
         "bruto_hoje": "Facturado",
         "parte_hoje": "Tu parte",
-        "parte_det": "90% después de tasas e impuestos (estimación)",
+        "parte_det": "90% del neto, después de impuestos y comisiones (estimación)",
         "visitas": "Visitas a la página",
         "hoje": "hoy",
         "desejos": "En listas de deseos",
@@ -1053,7 +1053,7 @@
         "taxa_gateway": "Tasa de la pasarela de pago (1%)",
         "recebe": "Llega a tu cuenta",
         "regra_15": "Cada venta queda disponible 15 días después.",
-        "regra_50": "El retiro se abre desde US$ 50, y ahí retiras todo.",
+        "regra_50": "El retiro se abre desde US$ 50 liberados, previa solicitud, y ahí retiras todo.",
         "regra_taxa": "Al retirar, la pasarela de pago cobra 1% para liberar el dinero. Esa tasa es de ella, no de LDI.",
         "sacar_tudo": "Retirar todo",
         "avancar": "Avanzar 15 días (simulación)",
@@ -1093,7 +1093,7 @@
       },
       "fim_rotulo": "Tu turno",
       "fim_titulo": "Imagina esto con tu juego",
-      "fim_texto": "Publicar es gratis, el 90% de cada venta es tuyo, tus datos de afuera son solo tuyos y la curaduría siempre responde, con una respuesta completa.",
+      "fim_texto": "Publicar es gratis, el 90% del neto de cada venta es tuyo, tus datos de afuera son solo tuyos y la curaduría siempre responde, con una respuesta completa.",
       "pausado": "Simulación en pausa",
       "pausar": "Pausar la simulación",
       "retomar": "Reanudar",
@@ -1196,7 +1196,7 @@
         "ldi10": "Comisión de LDI Store (10% del neto)",
         "comparativo_steam": "Referencia Steam (70%): ~{valor} con pago mensual"
       },
-      "nota": "Valores estimados por transparencia. En Creem, el pago va directo a la cuenta del estudio (retención de 7 a 12 días, retiros los días 1 y 15 desde US$ 50; comisión de retiro de la pasarela de US$ 7 o 1%, lo que sea mayor, a cargo del estudio).",
+      "nota": "Valores estimados por transparencia. Internacional (Creem, merchant of record): 3,9% + US$ 0,40 por venta, split +2% y afiliado +2% cuando aplique; retención de 7 a 12 días; retiro solicitado por el estudio, pagado los días 1 y 15 desde US$ 50 liberados, con comisión de retiro de US$ 7 o 1% (lo que sea mayor) a cargo del estudio; contracargo de US$ 25 por ocurrencia. Brasil (Stripe Connect, en integración): Pix 1,19% y tarjeta nacional 3,99% + R$ 0,39 según la tabla de Stripe, más tarifas de Connect según el modelo de cuenta. La división 90/10 es siempre sobre el neto final, después de impuestos y de todas esas comisiones.",
       "sim": {
         "rotulo": "Simulador real validado en sandbox",
         "titulo": "Prueba una venta o reembolso proporcional 90/10 ahora",
@@ -1221,6 +1221,43 @@
         "abrir_creem": "Crear o abrir cuenta en Creem",
         "sacar_creem": "Retirar en el panel de Creem"
       }
+    },
+    "como_recebe": {
+      "botao": "Cómo recibes",
+      "rotulo": "Para desarrolladores",
+      "titulo": "Cómo recibes en LDI Store",
+      "sub": "Sin letra pequeña: quién procesa cada venta, cuánto cuesta, cuándo se libera el dinero y cómo se calcula la división. La tienda está en beta; esta página describe las condiciones vigentes de los medios de pago y se actualiza cuando cambian.",
+      "divisao_titulo": "La división: 90% del neto para ti, 10% para LDI",
+      "divisao": "Publicar es gratis: no hay tasa de entrada. En cada venta, primero se descuentan los impuestos y todas las comisiones del medio de pago. Lo que queda es el neto final — y la división se hace sobre ese neto: 90% para tu estudio y 10% para LDI. No es el 90% del precio de lista. Ejemplo real de nuestra prueba en el sandbox de Creem: venta de US$ 4,99 → US$ 0,70 de comisiones → US$ 4,29 de neto → US$ 3,86 para el estudio y US$ 0,43 para LDI.",
+      "creem_titulo": "Ventas internacionales: Creem (merchant of record)",
+      "creem": [
+        "Creem es el vendedor legal frente al jugador (merchant of record). Cobra el pago, emite el recibo y calcula, recauda y remite los impuestos de cada país (VAT/GST/sales tax). No necesitas registrarte para impuestos en el exterior.",
+        "Para recibir, creas tu tienda en Creem, completas la verificación de identidad allí e informas tu Store ID en el panel del creador. El split es automático: cada venta cae ya dividida en tu saldo de Creem.",
+        "Comisiones de Creem por venta: 3,9% + US$ 0,40. El split automático suma 2% y, cuando la venta viene por enlace de afiliado, la plataforma de afiliados suma otro 2%. Todas esas comisiones salen antes de la división 90/10.",
+        "Plazos: cada venta queda retenida de 7 a 12 días por análisis de riesgo antes de liberarse. Tú solicitas el retiro en el panel de Creem, desde US$ 50 (o €50) liberados, y se paga dos veces al mes, los días 1 y 15.",
+        "Comisión de retiro: la transferencia bancaria cuesta US$ 7 o 1% del importe retirado (lo que sea mayor); el retiro en USDC cuesta 2%. Esa comisión es de Creem y sale de tu retiro.",
+        "Los reembolsos y contracargos los trata Creem y se dividen en la misma proporción de la venta. Cada contracargo cuesta US$ 25 de comisión de Creem. Creem puede retener saldo para investigar fraude o disputas, según sus propios términos."
+      ],
+      "stripe_titulo": "Compras en Brasil: Stripe Connect (Pix y tarjeta nacional)",
+      "stripe": [
+        "Las compras hechas en Brasil se procesarán vía Stripe Connect, con split automático entre tu estudio y LDI. Este riel aún está en integración: mientras no entra, el checkout internacional es por Creem y puede no ofrecer Pix.",
+        "Según la tabla vigente de Stripe en Brasil: Pix cuesta 1,19% por Pix pagado y la tarjeta nacional cuesta 3,99% + R$ 0,39 por transacción aprobada (la tarjeta internacional tiene un adicional de 2%). Connect puede tener tarifas propias según el modelo de cuenta (por cuenta activa y por pago), y la disputa (contracargo) tiene tarifa propia en la tabla de Stripe.",
+        "La división es la misma: 90% para ti y 10% para LDI sobre el neto final, después de los impuestos aplicables y de todas las comisiones de Stripe.",
+        "Los plazos de pago en Brasil siguen las reglas de Stripe para cuentas brasileñas (pagos automáticos, con plazo de liquidación según el medio de pago; el primer pago puede tardar más). Confirmaremos los plazos exactos aquí cuando la integración entre en producción — sin promesas que el riel no cumpla."
+      ],
+      "sem_promessa_titulo": "Lo que LDI Store no promete",
+      "sem_promessa": "LDI Store es una vitrina curada y exclusiva para indies: ganas más por venta, tienes control total y ves la cuenta de cada compra. No promete visibilidad ni descubrimiento y no compite con Steam o Epic en público. El tráfico viene de ti y de quien promociona tu juego — incluso por enlace de afiliado, donde el creador gana un porcentaje de las ventas hechas por su enlace, con seguimiento transparente en el panel.",
+      "aceite_titulo": "Términos de aceptación del desarrollador",
+      "aceite": [
+        "Al publicar en LDI Store, aceptas la división de 90% para tu estudio y 10% para LDI, calculada sobre el neto final de cada venta, después de impuestos y de todas las comisiones del medio de pago (Creem en ventas internacionales; Stripe Connect en compras en Brasil).",
+        "Eres responsable de tu cuenta en Creem (y, cuando el riel brasileño entre, de tu cuenta conectada en Stripe), de la verificación de identidad que exijan y de solicitar tus retiros en sus paneles, respetados los mínimos, retenciones y comisiones de retiro descritos en esta página.",
+        "Los reembolsos y contracargos se dividen en la misma proporción de la venta, y las comisiones cobradas por el medio de pago en esos casos (por ejemplo, US$ 25 por contracargo en Creem) se descuentan según las reglas del procesador.",
+        "Las comisiones y plazos de los medios de pago pueden cambiar. Cuando cambien, esta página se actualiza y la división 90/10 sigue valiendo sobre el neto resultante.",
+        "El juego y todos los derechos sobre él siguen siendo tuyos. Puedes retirar tu juego de la tienda cuando quieras, sin multa; las ventas ya hechas siguen las reglas anteriores hasta el retiro final.",
+        "Estos términos resumen las condiciones financieras de la tienda en beta y no sustituyen el contrato de publicación, que lees y firmas antes de que cualquier juego entre en producción."
+      ],
+      "voltar_envie": "Enviar mi juego",
+      "voltar_criador": "Panel del creador"
     },
     "descoberta": {
       "rotulo": "Radar gamificado · gana XP sin gastar",

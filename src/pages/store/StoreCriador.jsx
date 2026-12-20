@@ -328,6 +328,7 @@ function Repasse({ parceiro, demo, onParceiro }) {
       <div className="ls-sim__acoes">
         <a href="https://www.creem.io/dashboard" target="_blank" rel="noopener noreferrer" className="if-btn if-btn--ghost">{t('store.financeiro.onboarding.abrir_creem')}</a>
         {id.trim() && <a href="https://www.creem.io/dashboard/finance/balance" target="_blank" rel="noopener noreferrer" className="if-btn if-btn--ghost">{t('store.financeiro.onboarding.sacar_creem')}</a>}
+        <Link to={`${ROTA_LOJA}/como-voce-recebe`} className="if-btn if-btn--ghost">{t('store.como_recebe.botao')}</Link>
       </div>
       <form className="lp-form" onSubmit={salvar}>
         <Campo rotulo={t('store.criador.repasse.store_id')} ajuda={t('store.criador.repasse.store_id_ajuda')}>

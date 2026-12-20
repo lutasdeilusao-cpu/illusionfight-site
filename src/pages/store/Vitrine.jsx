@@ -100,7 +100,7 @@ export default function Vitrine({ modo = 'inicio' }) {
           )}</dl>
         </div>}
       </section>)}
-      <p><Link to={ROTA_LOJA+'/envie-seu-jogo'}>{t('store.nav.envie')}</Link></p>
+      <p><Link to={ROTA_LOJA+'/envie-seu-jogo'}>{t('store.nav.envie')}</Link> · <Link to={ROTA_LOJA+'/como-voce-recebe'}>{t('store.como_recebe.botao')}</Link></p>
       <aside>{t('store.segura.privacidade')} <Link to="/contato">{t('store.segura.ajuda')}</Link></aside>
     </div>
   </MolduraLoja>
