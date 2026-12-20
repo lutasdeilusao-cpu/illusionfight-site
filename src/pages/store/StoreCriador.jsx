@@ -1,6 +1,5 @@
-// Painel do criador (/ldi-store/criador): só para estúdios convidados (VIPs).
-// Quem decide é o banco: a conta precisa de linha ativa em store_parceiros,
-// que só o admin cria (RLS + store_eh_parceiro). A tela só reflete isso.
+// O parceiro abre o próprio estúdio. Admin sem estúdio abre a LDI Company.
+// A RLS de store_parceiros e store_resumo valida o acesso com auth.uid().
 import { useEffect, useMemo, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
@@ -22,7 +21,8 @@ const slugDe = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/
 
 export default function StoreCriador() {
   const { t } = useLanguage()
-  const { user, carregando } = useAuth()
+  const { user, perfil, carregando } = useAuth()
+  const admin = perfil?.is_admin === true && perfil.id === user?.id
   const demo = emModoDemo()
   const [estado, setEstado] = useState({ fase: 'carregando' })
 
@@ -30,20 +30,25 @@ export default function StoreCriador() {
     if (demo) { setEstado({ fase: 'ok', parceiro: DEMO_PARCEIRO, jogos: jogosDemo(DEMO_JOGOS_PARCEIRO, t), resumo: demoResumo(true) }); return }
     if (carregando) return
     if (!user) { setEstado({ fase: 'sem_login' }); return }
+    setEstado({ fase: 'carregando' })
     let ativo = true
     ;(async () => {
-      const { data: parceiro } = await supabase.from('store_parceiros').select('*').eq('user_id', user.id).maybeSingle()
+      const buscar = (coluna, valor) => supabase.from('store_parceiros').select('*').eq(coluna, valor).maybeSingle().throwOnError()
+      const { data: proprio } = await buscar('user_id', user.id)
+      const parceiro = !proprio && admin ? (await buscar('estudio', 'LDI Company')).data : proprio
       if (!ativo) return
       if (!parceiro) { setEstado({ fase: 'sem_convite' }); return }
       if (parceiro.status !== 'ativo') { setEstado({ fase: 'suspenso' }); return }
       const [{ data: jogos }, { data: resumo }] = await Promise.all([
-        supabase.from('store_jogos').select('*').eq('parceiro_id', user.id).order('atualizado_em', { ascending: false }),
-        supabase.rpc('store_resumo', { p_parceiro: user.id, p_dias: 30 }),
+        supabase.from('store_jogos').select('*').eq('parceiro_id', parceiro.user_id).order('atualizado_em', { ascending: false }).throwOnError(),
+        supabase.rpc('store_resumo', { p_parceiro: parceiro.user_id, p_dias: 30 }).throwOnError(),
       ])
       if (ativo) setEstado({ fase: 'ok', parceiro, jogos: jogos || [], resumo: resumo || { por_jogo: [], por_dia: [], vendas: {} } })
-    })()
+    })().catch(() => {
+      if (ativo) setEstado({ fase: 'erro' })
+    })
     return () => { ativo = false }
-  }, [user, carregando, demo])
+  }, [user, carregando, demo, admin])
 
   return (
     <MolduraLoja semBusca classe="ls--painel">
@@ -65,6 +70,7 @@ export default function StoreCriador() {
         </header>
         {demo && <p className="ls-aviso">{t('store.criador.demo')}</p>}
         {estado.fase === 'carregando' && <p className="lp-vazio">{t('store.criador.carregando')}</p>}
+        {estado.fase === 'erro' && <p className="lp-vazio" role="alert">{t('store.segura.erro')}</p>}
         {estado.fase === 'sem_login' && (
           <div className="lp-portao">
             <p>{t('store.criador.so_convidados')}</p>
@@ -74,7 +80,7 @@ export default function StoreCriador() {
         )}
         {estado.fase === 'sem_convite' && <div className="lp-portao"><p>{t('store.criador.sem_convite')}</p><Link to={`${ROTA_LOJA}/envie-seu-jogo`} className="if-btn if-btn--primary">{t('store.nav.envie')}</Link></div>}
         {estado.fase === 'suspenso' && <div className="lp-portao"><p>{t('store.criador.suspenso')}</p></div>}
-        {estado.fase === 'ok' && <PainelParceiro {...estado} demo={demo} userId={user?.id} onJogos={(jogos) => setEstado(e => ({ ...e, jogos }))} onParceiro={(parceiro) => setEstado(e => ({ ...e, parceiro }))} />}
+        {estado.fase === 'ok' && <PainelParceiro {...estado} demo={demo} userId={estado.parceiro.user_id} onJogos={(jogos) => setEstado(e => ({ ...e, jogos }))} onParceiro={(parceiro) => setEstado(e => ({ ...e, parceiro }))} />}
       </section>
     </MolduraLoja>
   )
