@@ -46,22 +46,38 @@ export function usePosse(userId, esperar = null) {
 }
 
 /** Pedidos do parceiro, atualizados ao vivo pelo Realtime (o RLS filtra). */
-export function usePedidosAoVivo(userId, aoMudar) {
-  const [pedidos, setPedidos] = useState([])
+export function usePedidosAoVivo(userId, inicio) {
+  const [estado, setEstado] = useState({ pedidos: [], carregando: true })
+  const [revisao, atualizar] = useState(0)
   useEffect(() => {
     if (!userId) return
-    let ativo = true
-    const carregar = () => supabase.from('store_pedidos').select('*').eq('parceiro_id', userId)
-      .order('criado_em', { ascending: false }).limit(50)
-      .then(({ data }) => { if (ativo) setPedidos(data || []) })
+    let ativo = true, versao = 0
+    const carregar = async () => {
+      const atual = ++versao
+      const pedidos = []
+      // Ordenação estável quando duas compras chegam no mesmo instante.
+      for (let de = 0; ativo && atual === versao; de += 500) {
+        const { data, error } = await supabase.from('store_pedidos')
+          .select('id,criado_em,jogo_slug,modo,moeda,status,bruto_centavos,taxa_centavos,parceiro_centavos')
+          .eq('parceiro_id', userId).gte('criado_em', inicio)
+          .order('criado_em', { ascending: false }).order('id').range(de, de + 499)
+        if (!ativo || atual !== versao) return
+        if (error) { setEstado({ pedidos: [], erro: true }); return }
+        pedidos.push(...data)
+        if (data.length < 500) break
+      }
+      if (ativo && atual === versao) setEstado({ pedidos })
+    }
     carregar()
-    const canal = supabase.channel(`store-pedidos-${userId}`)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'store_pedidos', filter: `parceiro_id=eq.${userId}` }, () => {
-        carregar()
-        aoMudar?.()
-      })
-      .subscribe()
-    return () => { ativo = false; supabase.removeChannel(canal) }
-  }, [userId]) // eslint-disable-line react-hooks/exhaustive-deps
-  return pedidos
+    const canal = supabase.channel('store-pedidos-' + userId)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'store_pedidos', filter: 'parceiro_id=eq.' + userId }, carregar)
+      .subscribe(status => { if (status === 'SUBSCRIBED') carregar() })
+    window.addEventListener('focus', carregar)
+    return () => {
+      ativo = false
+      window.removeEventListener('focus', carregar)
+      supabase.removeChannel(canal)
+    }
+  }, [userId, inicio, revisao])
+  return { ...estado, carregando: Boolean(userId && estado.carregando), tentar: () => atualizar(n => n + 1) }
 }

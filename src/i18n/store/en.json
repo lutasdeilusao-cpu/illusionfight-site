@@ -1,5 +1,26 @@
 {
   "store": {
+    "vp": {
+      "todos": "All games",
+      "dias": "{n} days",
+      "periodo": "Period",
+      "vendas": "Paid sales",
+      "dia": "Daily sales",
+      "bruto": "Gross revenue",
+      "media": "Average order",
+      "jogos": "Performance by game",
+      "trafego": "Studio visits and interactions · last 30 days",
+      "vazio": "No orders in this period.",
+      "ambiente": "Environment",
+      "teste": "Test",
+      "real": "Live",
+      "moeda": "Currency",
+      "erro": "Could not load orders.",
+      "tentar": "Try again",
+      "mais": "Show more orders",
+      "aviso": "Test amounts cannot be withdrawn.",
+      "hoje": "Today"
+    },
     "segura": {
       "indisponivel": "Download and checkout in preparation",
       "teste": "International USD test environment. No real charges or Pix. Taxes calculated at checkout.",
@@ -364,8 +385,8 @@
       "com_conta": "Your list is saved to your account."
     },
     "criador": {
-      "meta_title": "Creator dashboard · LDI Store",
-      "titulo": "Creator dashboard",
+      "meta_title": "Studio dashboard · LDI Store",
+      "titulo": "Studio dashboard",
       "sub": "Your page on LDI Store, your games and your live sales.",
       "so_convidados": "The dashboard is only for studios invited by LDI.",
       "entrar": "Sign in with your LDI account",
@@ -375,7 +396,7 @@
       "demo": "Demo mode: fake data to review the screen.",
       "abas": {
         "resumo": "Overview",
-        "jogos": "My games",
+        "jogos": "Studio games",
         "editor": "Edit page",
         "repasse": "Payouts"
       },

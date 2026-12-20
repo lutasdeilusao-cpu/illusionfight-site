@@ -9,10 +9,10 @@ import { useAuth } from '../../context/AuthContext'
 import { supabase } from '../../lib/supabase'
 import { GENEROS, PLATAFORMAS } from './catalogo'
 import { CardJogo, MolduraLoja } from './componentes'
-import { Abas, GraficoDias, Kpi, TabelaPorJogo, dinheiro, pct } from './painel'
-import { usePedidosAoVivo } from './creem'
+import { Abas, TabelaPorJogo } from './painel'
+import VendasParceiro, { Miniatura } from './VendasParceiro'
 import { DEMO_JOGOS_PARCEIRO, DEMO_PARCEIRO, demoResumo } from './demo'
-import { ROTA_LOJA, embedDoYoutube, capaDoYoutube, emModoDemo, formatarPreco, idDoYoutube } from './loja'
+import { ROTA_LOJA, embedDoYoutube, emModoDemo, formatarPreco, idDoYoutube } from './loja'
 import './LdiStore.css'
 import './SimuladorFinanceiro.css'
 
@@ -53,8 +53,15 @@ export default function StoreCriador() {
       </Helmet>
       <section className="lp">
         <header className="lp-topo">
-          <h1 className="ls-pagina__nome">{t('store.criador.titulo')}</h1>
-          <p className="ls-sub">{estado.parceiro ? estado.parceiro.estudio : t('store.criador.sub')}</p>
+          {estado.parceiro ? <div className="vp-studio">
+            <span aria-hidden="true">{estado.parceiro.estudio.split(/\s+/).slice(0,2).map(s => s[0]).join('')}</span>
+            <div><small>{t('store.criador.titulo')}</small><h1>{estado.parceiro.estudio}</h1></div>
+            <div className="vp-collection">
+              {estado.jogos.slice(0, 4).map(j => <span key={j.id} title={j.dados?.nome || j.slug}><Miniatura jogo={j} /></span>)}
+              {estado.jogos.length > 4 && <b>+{estado.jogos.length - 4}</b>}
+            </div>
+          </div> : <><h1 className="ls-pagina__nome">{t('store.criador.titulo')}</h1>
+            <p className="ls-sub">{t('store.criador.sub')}</p></>}
         </header>
         {demo && <p className="ls-aviso">{t('store.criador.demo')}</p>}
         {estado.fase === 'carregando' && <p className="lp-vazio">{t('store.criador.carregando')}</p>}
@@ -74,65 +81,27 @@ export default function StoreCriador() {
 }
 
 function PainelParceiro({ parceiro, jogos, resumo, demo, userId, onJogos, onParceiro }) {
-  const { t, locale } = useLanguage()
+  const { t } = useLanguage()
   const [aba, setAba] = useState('resumo')
   const [editando, setEditando] = useState(null)
   const parte = 100 - parceiro.comissao_ldi
   const nomeDe = (slug) => jogos.find(j => j.slug === slug)?.dados?.nome || slug
-  const visitas = resumo.por_jogo.reduce((s, l) => s + l.visitas, 0)
-  // Vendas ao vivo: cada pedido novo do webhook do Creem chega pelo Realtime.
-  const [vendasVivas, setVendasVivas] = useState(null)
-  const pedidos = usePedidosAoVivo(demo ? null : userId, () => supabase.rpc('store_resumo', { p_parceiro: userId, p_dias: 30 })
-    .then(({ data }) => { if (data?.vendas) setVendasVivas(data.vendas) }))
-  const v = vendasVivas || resumo.vendas || {}
-  const moedaVendas = pedidos[0]?.moeda || 'BRL' // Creem cobra em USD no teste
-
   const abrirEditor = (jogo) => { setEditando(jogo || null); setAba('editor') }
 
   return (
     <>
       <Abas rotulo={t('store.criador.titulo')} atual={aba} onTrocar={(a) => { if (a === 'editor' && aba !== 'editor') setEditando(null); setAba(a) }} abas={[
-        ['resumo', t('store.criador.abas.resumo')], ['jogos', t('store.criador.abas.jogos')],
+        ['resumo', t('store.criador.abas.resumo')], ['jogos', t('store.criador.abas.jogos') + ' (' + jogos.length + ')'],
         ['editor', t('store.criador.abas.editor')], ['repasse', t('store.criador.abas.repasse')],
       ]} />
 
       {aba === 'resumo' && (
         <div className="lp-secao">
-          <p className="lp-periodo">{t('store.criador.resumo.periodo')}</p>
-          <div className="lp-kpis">
-            <Kpi rotulo={t('store.criador.resumo.sua_parte')} valor={dinheiro(v.parceiro, locale, moedaVendas)} tom="ok" detalhe={t('store.criador.resumo.vendas') + `: ${v.pedidos || 0}`} />
-            <Kpi rotulo={t('store.criador.resumo.bruto')} valor={dinheiro(v.bruto, locale, moedaVendas)} />
-            <Kpi rotulo={t('store.criador.resumo.visitas')} valor={visitas.toLocaleString(locale)} />
-            <Kpi rotulo={t('store.criador.resumo.conversao')} valor={pct(v.pedidos || 0, visitas)} />
-          </div>
-          <GraficoDias dados={resumo.por_dia} titulo={t('store.criador.resumo.por_dia')} />
-          <h2 className="ls-titulo">{t('store.criador.resumo.por_jogo')}</h2>
-          <TabelaPorJogo linhas={resumo.por_jogo} nomeDe={nomeDe} extra={{ titulo: t('store.central.tabela.status'), valor: (l) => t(`store.criador.status.${jogos.find(j => j.slug === l.jogo_slug)?.status || 'rascunho'}`) }} />
-          <p className="lp-nota">{t('store.criador.resumo.regra', { pct: parte })}</p>
-          {!demo && (
-            <>
-              <h2 className="ls-titulo">{t('store.criador.ao_vivo.titulo')}</h2>
-              {pedidos.length ? (
-                <div className="lp-tabela-rola"><table className="lp-tabela">
-                  <thead><tr>
-                    <th>{t('store.criador.ao_vivo.quando')}</th><th>{t('store.criador.ao_vivo.jogo')}</th>
-                    <th>{t('store.criador.ao_vivo.bruto')}</th><th>{t('store.criador.ao_vivo.taxa')}</th>
-                    <th>{t('store.criador.ao_vivo.sua_parte')}</th><th>{t('store.criador.ao_vivo.status')}</th>
-                  </tr></thead>
-                  <tbody>{pedidos.map(pd => (
-                    <tr key={pd.id}>
-                      <td>{new Date(pd.criado_em).toLocaleString(locale === 'en' ? 'en-US' : locale === 'es' ? 'es-ES' : 'pt-BR')}</td>
-                      <td>{nomeDe(pd.jogo_slug)}{pd.modo === 'teste' ? ` · ${t('store.criador.ao_vivo.teste')}` : ''}</td>
-                      <td>{formatarPreco(pd.bruto_centavos, locale, pd.moeda)}</td>
-                      <td>-{formatarPreco(pd.taxa_centavos, locale, pd.moeda)}</td>
-                      <td>{formatarPreco(pd.parceiro_centavos, locale, pd.moeda)}</td>
-                      <td>{t(`store.criador.ao_vivo.st_${pd.status}`)}</td>
-                    </tr>))}
-                  </tbody>
-                </table></div>
-              ) : <p className="lp-vazio">{t('store.criador.ao_vivo.vazio')}</p>}
-            </>
-          )}
+          <VendasParceiro key={userId} userId={demo ? null : userId} jogos={jogos} parte={parte} />
+          <details className="vp-trafego">
+            <summary>{t('store.vp.trafego')}</summary>
+            <TabelaPorJogo linhas={resumo.por_jogo} nomeDe={nomeDe} extra={{ titulo: t('store.central.tabela.status'), valor: (l) => t(`store.criador.status.${jogos.find(j => j.slug === l.jogo_slug)?.status || 'rascunho'}`) }} />
+          </details>
         </div>
       )}
 
@@ -143,7 +112,7 @@ function PainelParceiro({ parceiro, jogos, resumo, demo, userId, onJogos, onParc
             <ul className="lp-jogos">
               {jogos.map(j => (
                 <li key={j.id} className="lp-jogo">
-                  <span className="lp-jogo__capa">{j.dados?.capa || idDoYoutube(j.dados?.youtube) ? <img src={j.dados?.capa || capaDoYoutube(idDoYoutube(j.dados.youtube))} alt="" loading="lazy" /> : <span className="ls-capa__reserva">{j.dados?.nome}</span>}</span>
+                  <span className="lp-jogo__capa"><Miniatura jogo={j} /></span>
                   <span className="lp-jogo__info">
                     <b>{j.dados?.nome || j.slug}</b>
                     <span className={`lp-status lp-status--${j.status}`}>{t(`store.criador.status.${j.status}`)}</span>
@@ -163,7 +132,11 @@ function PainelParceiro({ parceiro, jogos, resumo, demo, userId, onJogos, onParc
 
       {aba === 'editor' && (
         <Editor key={editando?.id || 'novo'} jogo={editando} parceiro={parceiro} demo={demo} userId={userId}
-          onSalvo={(linha) => onJogos([linha, ...jogos.filter(j => j.id !== linha.id)])} />
+          onSalvo={(linha) => {
+            setEditando(linha)
+            onJogos([linha, ...jogos.filter(j => j.id !== linha.id)])
+            if (linha.status === 'em_revisao') setAba('jogos')
+          }} />
       )}
 
       {aba === 'repasse' && <Repasse parceiro={parceiro} demo={demo} onParceiro={onParceiro} />}

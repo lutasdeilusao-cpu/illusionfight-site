@@ -1,7 +1,7 @@
 # ILLUSIONFIGHT.COM — MAPA DO SITE E DO PROJETO
 
 > Referência do estado atual do projeto para navegação humana e contexto de IA.
-> `SITE_VERSION` **10.488.29**.
+> `SITE_VERSION` **10.488.30**.
 > Última atualização: 19/12/2026.
 > Este documento descreve só o que existe hoje. Histórico de mudanças não pertence aqui.
 > Regras de trabalho, arquivos proibidos e decisões arquiteturais: `AGENTS.md`.
@@ -136,7 +136,7 @@ Componentes montados globalmente por `App.jsx`: `AnalyticsPageView`, `AfinidadeT
 | `/ldi-store/conta`, `/ldi-store/desejos` | Biblioteca com download privado e lista de desejos | `src/pages/store/Vitrine.jsx` | 10.488.29 |
 | `/ldi-store/envie-seu-jogo` | Submissões protegidas por Turnstile | `src/pages/store/StoreEnvie.jsx` | 10.488.29 |
 | `/ldi-store/carrinho`, `/ldi-store/painel-demo`, `/ldi-store/launcher`, `/ldi-store/:slug/demo` | Redirecionamento à vitrine | `src/App.jsx` | 10.488.29 |
-| `/ldi-store/criador` | Painel do criador: só estúdio convidado (linha ativa em `store_parceiros`) | `src/pages/store/StoreCriador.jsx` | Parceiro |
+| `/ldi-store/criador` | Vendas diárias e por jogo do estúdio convidado, filtros de período, modo e moeda (10.488.30) | `src/pages/store/StoreCriador.jsx` | Parceiro |
 | `/ldi-store/central` | Central da loja (sem link em lugar nenhum): submissões, todas as lojas, jogos, pedidos e eventos. Quem não é admin vê a página 404 | `src/pages/store/StoreCentral.jsx` | Só admin |
 | `/games/toptrumps` | Super Trunfo oficial (Confronto 6.7.16: foco espacial, inspeção do deck, retomada de partida, abertura clássica, cassino, torres com modificadores de replay, copas com ranking local, blefe, cofre, reações na mesa, toast de conquistas e controle de reset por slot) | `src/pages/games/TopTrumps/confronto/Confronto.jsx` | Público |
 | `/games/toptrumps/v2` | Redirect legado para `/games/toptrumps` | `Navigate` em `src/App.jsx` | Redirect |
@@ -441,7 +441,7 @@ Fonte única: `src/config/version.js`. Versão atual de cada módulo.
 
 | Constante | Módulo | Versão |
 |---|---|---:|
-| `SITE_VERSION` | Site global | **10.488.29** |
+| `SITE_VERSION` | Site global | **10.488.30** |
 | `PP_VERSION` | Pesadelo Particular | 2.3.2 |
 | `LDI_VERSION` | Lendas do LDI | **3.67.3** |
 | `JACK_PREVIEW_VERSION` | Jack Dream Beer (campanha Marelia 1951) | 0.14.17 |

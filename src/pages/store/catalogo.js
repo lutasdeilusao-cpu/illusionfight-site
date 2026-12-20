@@ -50,7 +50,7 @@ export const JOGOS_LDI = [
   {
     slug: 'ldi-tama',
     nome: 'LDI Tama',
-    estudio: 'LDI',
+    estudio: 'LDI Company',
     pais: 'BR',
     origem: 'ldi',
     youtube: 'V9zH2WJ6Tfo',

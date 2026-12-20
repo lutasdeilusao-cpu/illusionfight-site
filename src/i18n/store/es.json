@@ -1,5 +1,26 @@
 {
   "store": {
+    "vp": {
+      "todos": "Todos los juegos",
+      "dias": "{n} días",
+      "periodo": "Período",
+      "vendas": "Ventas pagadas",
+      "dia": "Ventas por día",
+      "bruto": "Ingresos brutos",
+      "media": "Ticket medio",
+      "jogos": "Resultados por juego",
+      "trafego": "Visitas e interacciones del estudio · últimos 30 días",
+      "vazio": "No hay pedidos en este período.",
+      "ambiente": "Entorno",
+      "teste": "Prueba",
+      "real": "Producción",
+      "moeda": "Moneda",
+      "erro": "No se pudieron cargar los pedidos.",
+      "tentar": "Reintentar",
+      "mais": "Ver más pedidos",
+      "aviso": "Importes de prueba, sin saldo para retirar.",
+      "hoje": "Hoy"
+    },
     "segura": {
       "indisponivel": "Descarga y pago en preparación",
       "teste": "Entorno de prueba internacional en USD. Sin cobros reales ni Pix. Impuestos calculados al pagar.",
@@ -364,8 +385,8 @@
       "com_conta": "Tu lista está guardada en tu cuenta."
     },
     "criador": {
-      "meta_title": "Panel del creador · LDI Store",
-      "titulo": "Panel del creador",
+      "meta_title": "Panel del estudio · LDI Store",
+      "titulo": "Panel del estudio",
       "sub": "Tu página en LDI Store, tus juegos y tus ventas en vivo.",
       "so_convidados": "El panel es solo para estudios invitados por LDI.",
       "entrar": "Entrar con la cuenta LDI",
@@ -375,7 +396,7 @@
       "demo": "Modo demostración: datos falsos para revisar la pantalla.",
       "abas": {
         "resumo": "Resumen",
-        "jogos": "Mis juegos",
+        "jogos": "Juegos del estudio",
         "editor": "Editar página",
         "repasse": "Pagos"
       },
