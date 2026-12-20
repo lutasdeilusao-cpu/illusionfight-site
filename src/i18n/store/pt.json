@@ -40,12 +40,12 @@
     "cupons": {
       "titulo": "Meus cupons",
       "abertos": "Disponíveis agora · {n}",
-      "chamada": "Complete missões e ganhe descontos",
+      "chamada": "Complete missões e acumule até 10%",
       "abrir": "Ver cupons",
       "trocar": "Alterar",
       "beta": "LDI STORE · SIMULAÇÃO",
       "fechar": "Fechar carteira",
-      "regra": "Um cupom por pedido, após ofertas e pacotes, só em jogos que o desenvolvedor autorizou a aceitar cupons. O desconto é dividido proporcionalmente: 90% dev, 10% loja — a divisão 90/10 vale sobre o valor já com desconto. Missões e conquistas nunca pedem dinheiro: elas geram cupons.",
+      "regra": "Um cupom por pedido, após ofertas e pacotes, só em jogos que o desenvolvedor autorizou a aceitar cupons. O desconto é dividido proporcionalmente: 90% dev, 10% loja. Missões e conquistas nunca pedem dinheiro: cada uma soma 0,5% de cupom (máx. 1% por dia), uso a partir de 5% e teto de 10%.",
       "brasilia": "Brasília",
       "simulada": "Hora simulada",
       "relogio": "Testar horários",
@@ -88,7 +88,7 @@
       "indisponivel": "Cupom indisponível para este pedido",
       "linha": "Cupom · {nome}",
       "revisar": "O desconto mudou. Confira o novo total.",
-      "ganhou": "Cupom desbloqueado · {nome}",
+      "ganhou": "{nome}",
       "recibo": "Total simulado · {valor}",
       "explorador": "Explorador",
       "explorador_regra": "Conquista de explorar 3 gêneros. Uso único, válido por 30 dias.",
@@ -100,7 +100,13 @@
       "missoes_regra": "Conquista de completar 3 missões. Uso único, válido por 30 dias.",
       "missoes_meta": "Complete 3 missões da loja.",
       "sem_jogo_autorizado": "Nenhum jogo deste pedido aceita cupons",
-      "autorizado": "Este jogo aceita cupons de clientes"
+      "autorizado": "Este jogo aceita cupons de clientes",
+      "acumulo": "Cupom da casa",
+      "acumulo_regra": "Cada missão e conquista soma 0,5% (máx. 1% por dia). Use a partir de 5%, até 10%, só em jogos que o dev autorizou. Um cupom por compra; ao usar, o acúmulo zera.",
+      "acumulo_progresso": "Você tem {pct} acumulado. Faltam {faltam}% para poder usar.",
+      "acumulando": "Acumulando — volte amanhã e avance mais",
+      "avancou": "Cupom avançou: agora {pct}% acumulado",
+      "trava_dia": "Cupom: teto de hoje atingido, volte amanhã"
     },
     "creem": {
       "continuar": "Continuar com Creem · Simulação",

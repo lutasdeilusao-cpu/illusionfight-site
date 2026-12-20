@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { supabase } from '../../lib/supabase'
 import { CATALOGO_LOCAL, PACOTES } from './catalogo'
+import { ganharXp } from './jogador'
 
 export { BASE_LOJA as ROTA_LOJA } from '../../lib/storeHost'
 
@@ -145,8 +146,10 @@ export const compraSimulada = emModoDemo
 
 // Telemetria desativada. Sem identificador persistente nem escrita pública.
 export function definirUsuarioDaLoja() {}
-export function registrarEvento(evento) {
+export function registrarEvento(evento, dados = {}) {
   if (import.meta.env.DEV) console.log('[LDI Store] evento', evento)
+  // Ações da loja alimentam XP/missões/cupom acumulável (jogador.js).
+  ganharXp(evento, dados)
 }
 
 // ── Lista de desejos ────────────────────────────────────────────

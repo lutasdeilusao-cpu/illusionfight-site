@@ -40,12 +40,12 @@
     "cupons": {
       "titulo": "My coupons",
       "abertos": "Available now · {n}",
-      "chamada": "Complete missions to earn discounts",
+      "chamada": "Complete missions and save up to 10%",
       "abrir": "View coupons",
       "trocar": "Change",
       "beta": "LDI STORE · SIMULATION",
       "fechar": "Close wallet",
-      "regra": "One coupon per order, after offers and bundles, only on games whose developer enabled customer coupons. The discount is split proportionally: 90% developer, 10% store — the 90/10 split applies to the already-discounted amount. Missions and achievements never ask for money: they earn coupons.",
+      "regra": "One coupon per order, after offers and bundles, only on games whose developer enabled customer coupons. The discount is split proportionally: 90% developer, 10% store. Missions and achievements never ask for money: each adds 0.5% coupon (max 1% per day), usable from 5% up to 10%.",
       "brasilia": "Brasília time",
       "simulada": "Simulated time",
       "relogio": "Try other times",
@@ -88,7 +88,7 @@
       "indisponivel": "Coupon unavailable for this order",
       "linha": "Coupon · {nome}",
       "revisar": "Your discount changed. Review the new total.",
-      "ganhou": "Coupon unlocked · {nome}",
+      "ganhou": "{nome}",
       "recibo": "Simulated total · {valor}",
       "explorador": "Explorer",
       "explorador_regra": "Achievement for exploring 3 genres. Single use, valid for 30 days.",
@@ -100,7 +100,13 @@
       "missoes_regra": "Achievement for completing 3 missions. Single use, valid for 30 days.",
       "missoes_meta": "Complete 3 store missions.",
       "sem_jogo_autorizado": "No game in this order accepts coupons",
-      "autorizado": "This game accepts customer coupons"
+      "autorizado": "This game accepts customer coupons",
+      "acumulo": "House coupon",
+      "acumulo_regra": "Each mission and achievement adds 0.5% (max 1% per day). Use from 5%, up to 10%, only on games the developer enabled. One coupon per order; using it resets the balance.",
+      "acumulo_progresso": "You have {pct} saved up. {faltam}% to go before you can use it.",
+      "acumulando": "Saving up — come back tomorrow to add more",
+      "avancou": "Coupon grew: now {pct}% saved up",
+      "trava_dia": "Coupon: daily cap reached, come back tomorrow"
     },
     "creem": {
       "continuar": "Continue with Creem · Demo",

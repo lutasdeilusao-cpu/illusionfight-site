@@ -40,12 +40,12 @@
     "cupons": {
       "titulo": "Mis cupones",
       "abertos": "Disponibles ahora · {n}",
-      "chamada": "Completa misiones y gana descuentos",
+      "chamada": "Completa misiones y acumula hasta 10%",
       "abrir": "Ver cupones",
       "trocar": "Cambiar",
       "beta": "LDI STORE · SIMULACIÓN",
       "fechar": "Cerrar cartera",
-      "regra": "Un cupón por pedido, tras ofertas y paquetes, solo en juegos cuyo desarrollador habilitó cupones de clientes. El descuento se divide proporcionalmente: 90% desarrollador, 10% tienda — la división 90/10 vale sobre el valor ya con descuento. Las misiones y logros nunca piden dinero: generan cupones.",
+      "regra": "Un cupón por pedido, tras ofertas y paquetes, solo en juegos cuyo desarrollador habilitó cupones de clientes. El descuento se divide proporcionalmente: 90% desarrollador, 10% tienda. Las misiones y logros nunca piden dinero: cada uno suma 0,5% de cupón (máx. 1% por día), uso desde 5% y tope de 10%.",
       "brasilia": "Hora de Brasilia",
       "simulada": "Hora simulada",
       "relogio": "Probar horarios",
@@ -88,7 +88,7 @@
       "indisponivel": "Cupón no disponible para este pedido",
       "linha": "Cupón · {nome}",
       "revisar": "El descuento cambió. Revisa el nuevo total.",
-      "ganhou": "Cupón desbloqueado · {nome}",
+      "ganhou": "{nome}",
       "recibo": "Total simulado · {valor}",
       "explorador": "Explorador",
       "explorador_regra": "Logro por explorar 3 géneros. Uso único, válido por 30 días.",
@@ -100,7 +100,13 @@
       "missoes_regra": "Logro por completar 3 misiones. Uso único, válido por 30 días.",
       "missoes_meta": "Completa 3 misiones de la tienda.",
       "sem_jogo_autorizado": "Ningún juego de este pedido acepta cupones",
-      "autorizado": "Este juego acepta cupones de clientes"
+      "autorizado": "Este juego acepta cupones de clientes",
+      "acumulo": "Cupón de la casa",
+      "acumulo_regra": "Cada misión y logro suma 0,5% (máx. 1% por día). Úsalo desde 5%, hasta 10%, solo en juegos que el desarrollador habilitó. Un cupón por pedido; al usarlo, el saldo vuelve a cero.",
+      "acumulo_progresso": "Tienes {pct} acumulado. Te faltan {faltam}% para poder usarlo.",
+      "acumulando": "Acumulando — vuelve mañana y suma más",
+      "avancou": "El cupón avanzó: ahora {pct}% acumulado",
+      "trava_dia": "Cupón: tope de hoy alcanzado, vuelve mañana"
     },
     "creem": {
       "continuar": "Continuar con Creem · Demo",
