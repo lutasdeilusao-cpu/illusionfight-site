@@ -1,0 +1,24 @@
+.ls-creem {
+  box-sizing: border-box; width: min(450px, calc(100% - 24px)); max-height: 92dvh;
+  margin: auto; padding: clamp(16px, 4vw, 26px); overflow-y: auto; overscroll-behavior: contain;
+  color: var(--ls-texto); background: linear-gradient(145deg, #102848, #08132a 45%);
+  border: 1px solid var(--ls-borda-forte); border-radius: 18px; box-shadow: var(--ls-sombra);
+}
+.ls-creem::backdrop { background: rgb(1 6 18 / .82); backdrop-filter: blur(6px); }
+.ls-creem header, .ls-creem dl div, .ls-creem__cartao { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ls-creem header { color: var(--ls-ciano); font: 700 .88rem var(--font-display); letter-spacing: .1em; text-transform: uppercase; }
+.ls-creem header span { background: #322754; color: #e0cfff; padding: 6px 10px; border-radius: 6px; letter-spacing: .04em; }
+.ls-creem h2 { font: 700 1.65rem var(--font-display); margin: 20px 0 14px; }
+.ls-creem ul { margin: 0; padding: 0; display: grid; gap: 10px; }
+.ls-creem li { display: grid; align-items: center; grid-template-columns: 22% minmax(0, 1fr) auto; gap: 10px; font-size: .94rem; overflow-wrap: anywhere; }
+.ls-creem small, .ls-recibos small { display: block; margin-top: 3px; color: var(--ls-texto-2); }
+.ls-creem dl { display: grid; gap: 8px; margin: 16px 0; color: var(--ls-verde); font-size: .9rem; }
+.ls-creem dd { margin: 0; font-variant-numeric: tabular-nums; }
+.ls-creem dl div:last-child { padding-top: 12px; border-top: 1px solid var(--ls-borda); font-size: 1.2rem; font-weight: 700; color: white; }
+.ls-creem__cartao, .ls-recibos { padding: 14px; border: 1px solid var(--ls-borda); border-radius: 10px; background: #101f3d; font-size: .9rem; }
+.ls-creem__cartao b { color: var(--ls-ciano); font-family: var(--font-mono); }
+.ls-creem p { margin: 14px 0; color: var(--ls-texto-2); font-size: .84rem; line-height: 1.45; }
+.ls-creem .if-btn { width: 100%; min-height: 46px; padding: 10px; white-space: normal; text-align: center; }
+.ls-creem .if-btn + .if-btn { margin-top: 10px; }
+.ls-recibos summary { cursor: pointer; color: var(--ls-ciano); font-weight: 700; }
+.ls-recibos article { display: grid; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--ls-borda); overflow-wrap: anywhere; }

@@ -150,7 +150,7 @@ export function MolduraLoja({ children, aba, busca, onBusca, semBusca = false, c
 export function Preco({ jogo, grande = false, economiaVisivel = false, moeda: escolhida }) {
   const { t, locale } = useLanguage()
   const [revisao, atualizar] = useState(0)
-  const fim = jogo.referencia?.promoAte
+  const fim = jogo.promoAte
   useEffect(() => {
     const ms = Date.parse(fim) - Date.now()
     if (!(ms > 0)) return
@@ -345,7 +345,7 @@ export function useAviso() {
 // O iframe do YouTube só nasce quando a pessoa toca: a página abre leve.
 // O Safari toca HLS nativamente. Nos demais navegadores, baixar o player
 // somente após o clique e liberar a transmissão ao trocar de mídia.
-function TrailerHls({ item, pagina }) {
+function TrailerHls({ item }) {
   const { t } = useLanguage()
   const ref = useRef(null)
   const [falhou, falhar] = useState(false)
@@ -370,10 +370,10 @@ function TrailerHls({ item, pagina }) {
     return () => { ativo = false; hls?.destroy() }
   }, [item.src, falhou])
   if (falhou) return (
-    <a className="ls-player__poster" href={pagina} target="_blank" rel="noopener noreferrer">
+    <button type="button" className="ls-player__poster" onClick={() => falhar(false)}>
       <img className="ls-player__img" src={item.thumb} alt="" />
-      <span className="ls-player__rotulo">{t('store.jogo.trailer_oficial')} ↗</span>
-    </a>
+      <span className="ls-player__rotulo">{t('store.machick.repetir')}</span>
+    </button>
   )
   return <video ref={ref} className="ls-player__img" poster={item.thumb} autoPlay playsInline controls aria-label={item.nome} onError={() => falhar(true)} />
 }
@@ -417,7 +417,7 @@ export function PlayerMidia({ jogo }) {
         )}
         {item.tipo === 'imagem' && <img className="ls-player__img" src={item.src} alt={t('store.jogo.midia', { n: atual + 1 })} decoding="async" />}
         {item.tipo === 'hls' && (tocando
-          ? <TrailerHls key={item.src} item={item} pagina={jogo.paginaOficial} />
+          ? <TrailerHls key={item.src} item={item} />
           : <button type="button" className="ls-player__poster" onClick={tocar} aria-label={`${t('store.jogo.tocar')}: ${item.nome}`}>
               <img className="ls-player__img" src={item.thumb} alt="" decoding="async" />
               <span className="ls-player__play"><Ico nome="play" cheio /></span>

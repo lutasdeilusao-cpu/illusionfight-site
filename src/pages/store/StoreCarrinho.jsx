@@ -1,7 +1,8 @@
 // Carrinho (/ldi-store/carrinho): conta clara (preço cheio, ofertas, pacotes,
 // total), sugestão de "leve também" e o botão de pagar. O pagamento entra
 // pelo Creem (docs/agentes/LOJA_LDI.md); até lá o botão só registra a intenção.
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
+import { CheckoutCreemDemo } from './CreemDemo'
 import { Carteira, useCupons } from './Cupons'
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
@@ -9,7 +10,7 @@ import { Confete } from './efeitos'
 import { registrarCompra } from './jogador'
 import { useLanguage } from '../../context/LanguageContext'
 import { Capa, CardJogo, Ico, MolduraLoja, Preco, Selos, useAviso } from './componentes'
-import { ROTA_LOJA, compraSimulada, contaDoCarrinho, formatarPreco, nomeDoJogo, registrarEvento, textoDoJogo, useCarrinho, useCatalogo, vendavel } from './loja'
+import { ROTA_LOJA, moedaDaLoja, compraSimulada, contaDoCarrinho, formatarPreco, nomeDoJogo, registrarEvento, textoDoJogo, useCarrinho, useCatalogo, vendavel } from './loja'
 import './LdiStore.css'
 
 export default function StoreCarrinho() {
@@ -18,12 +19,18 @@ export default function StoreCarrinho() {
   const { lista, tirar, limpar } = useCarrinho()
   const [compra, setCompra] = useState(null) // { fase: 'pagando' | 'festa', jogos, feitos, total }
   const [Aviso, avisar] = useAviso()
-  const conta = contaDoCarrinho(lista, jogos)
-  const carteira = useCupons(conta)
+  const [revisao, revisar] = useState(null)
+  const processando = useRef(false)
+  const preferida = moedaDaLoja(locale)
+  const conta = contaDoCarrinho(lista, jogos, preferida)
+  const { moeda } = conta
+  const regional = conta.itens.some(j => j.precosRegionais)
+  const cupons = useCupons(conta)
+  const carteira = moeda === 'BRL' ? cupons : null
   const cupom = carteira?.ativo
   const total = carteira?.total ?? conta.total
   const temExemplo = conta.itens.some(j => j.exemplo)
-  const dinheiro = (c) => formatarPreco(c, locale)
+  const dinheiro = (c) => formatarPreco(c, locale, moeda)
 
   // Leve também: jogos vendáveis fora do carrinho, que dividem gênero com o que está nele.
   const leveTambem = useMemo(() => {
@@ -36,23 +43,37 @@ export default function StoreCarrinho() {
   // No site: o Creem entra na próxima etapa. Na prévia (modo demonstração):
   // compra simulada, com comemoração, XP e os jogos indo para a biblioteca.
   const pagar = () => {
-    if (compra) return
-    if (carteira) {
-      const atual = carteira.calcular(Date.now(), contaDoCarrinho(lista, jogos))
-      if (atual.total !== total || atual.ativo?.id !== cupom?.id) {
-        carteira.revalidar()
-        avisar({ texto: t('store.cupons.revisar') })
-        return
-      }
+    if (compra || processando.current) return
+    const pedido = contaDoCarrinho(lista, jogos, preferida)
+    const atual = carteira?.calcular(Date.now(), pedido) ?? pedido
+    if (atual.total !== total || atual.ativo?.id !== cupom?.id || pedido.moeda !== moeda ||
+        (revisao && (revisao.total !== total || revisao.cupom?.id !== cupom?.id || revisao.moeda !== moeda ||
+          revisao.itens.map(j => j.slug).join(',') !== pedido.itens.map(j => j.slug).join(',')))) {
+      revisar(null)
+      cupons?.revalidar()
+      avisar({ texto: t('store.cupons.revisar') })
+      return
     }
-    registrarEvento('checkout', { params: { itens: conta.itens.length, total, simulada: compraSimulada(), cupom: cupom?.id } })
+    if (!revisao) registrarEvento('checkout', { params: { itens: conta.itens.length, total, moeda, simulada: compraSimulada(), cupom: cupom?.id } })
     if (!compraSimulada()) { avisar({ texto: t('store.carrinho.pagar_em_breve') }); return }
-    const itens = conta.itens
+    if (!revisao) {
+      revisar({ ...pedido, total, cupom })
+      return
+    }
+    processando.current = true
+    revisar(null)
+    const itens = pedido.itens
+    const recibo = {
+      id: 'DEMO-' + Date.now().toString(36).toUpperCase(), em: new Date().toISOString(),
+      produtos: itens.map(j => ({ id: j.produtoDemo, slug: j.slug, nome: nomeDoJogo(j, locale) })),
+      moeda, total, cheio: pedido.cheio, cupom: cupom?.id,
+    }
     setCompra({ fase: 'pagando' })
     setTimeout(() => {
-      const feitos = registrarCompra(itens, cupom)
+      const feitos = registrarCompra(itens, cupom, recibo)
       limpar()
-      setCompra({ fase: 'festa', jogos: itens, feitos, total, cupom })
+      processando.current = false
+      setCompra({ fase: 'festa', recibo, jogos: itens, feitos, total, moeda, cupom })
     }, 1400)
   }
 
@@ -65,7 +86,7 @@ export default function StoreCarrinho() {
       <section className="ls-carrinho">
         <header className="ls-desejos__topo">
           <h1 className="ls-pagina__nome">{t('store.carrinho.titulo')}</h1>
-          <p className="ls-sub">{conta.itens.length ? t('store.carrinho.n_itens', { n: conta.itens.length }) : t('store.carrinho.vazio_sub')}</p>
+          <p className="ls-sub">{conta.itens.length ? t(conta.itens.length === 1 ? 'store.carrinho.um_item' : 'store.carrinho.n_itens', { n: conta.itens.length }) : t('store.carrinho.vazio_sub')}</p>
         </header>
 
         {conta.itens.length ? (
@@ -80,7 +101,7 @@ export default function StoreCarrinho() {
                       <span className="ls-card__nome">{nomeDoJogo(j, locale)}</span>
                       <span className="ls-card__tagline">{textoDoJogo(j, locale).tagline}</span>
                     </span>
-                    <span className="ls-desejo-item__preco"><Preco jogo={j} /></span>
+                    <span className="ls-desejo-item__preco"><Preco jogo={j} moeda={moeda} /></span>
                   </Link>
                   <button type="button" className="ls-icone-botao" onClick={() => tirar(j.slug)} aria-label={`${t('store.carrinho.tirar')}: ${nomeDoJogo(j, locale)}`}><Ico nome="fechar" /></button>
                 </li>
@@ -90,6 +111,8 @@ export default function StoreCarrinho() {
             <aside className="ls-resumo">
               <h2 className="ls-resumo__titulo">{t('store.carrinho.resumo')}</h2>
               {carteira && <Carteira carteira={carteira} carrinho />}
+              {moeda !== 'BRL' && <p className="ls-resumo__aviso">{t('store.carrinho.cupons_brl')}</p>}
+              {regional && moeda !== preferida && <p className="ls-resumo__aviso">{t('store.carrinho.misto_brl')}</p>}
               <dl>
                 <div><dt>{t('store.carrinho.preco_cheio')}</dt><dd>{dinheiro(conta.cheio)}</dd></div>
                 {conta.ofertas > 0 && <div className="is-desconto"><dt>{t('store.carrinho.ofertas')}</dt><dd>-{dinheiro(conta.ofertas)}</dd></div>}
@@ -100,11 +123,11 @@ export default function StoreCarrinho() {
               {conta.cheio - total > 0 && <p className="ls-resumo__economia">{t('store.carrinho.economizou', { valor: dinheiro(conta.cheio - total) })}</p>}
               <p className="ls-resumo__dev"><Ico nome="coracao" cheio /> {t('store.carrinho.dev')}</p>
               {temExemplo && <p className="ls-resumo__aviso">{t('store.carrinho.aviso_exemplo')}</p>}
-              <button type="button" className="if-btn if-btn--primary ls-cta" onClick={pagar}>{t(compraSimulada() ? 'store.escolha.simular' : 'store.carrinho.pagar')}</button>
-              <ul className="ls-compra__garantias">
+              <button type="button" className="if-btn if-btn--primary ls-cta" onClick={pagar}>{t(compraSimulada() ? 'store.creem.continuar' : 'store.carrinho.pagar')}</button>
+              {!regional && <ul className="ls-compra__garantias">
                 <li><Ico nome="relogio" />{t('store.jogo.reembolso')}</li>
                 <li><Ico nome="baixar" />{t('store.jogo.sem_drm')}</li>
-              </ul>
+              </ul>}
             </aside>
           </div>
         ) : (
@@ -123,6 +146,7 @@ export default function StoreCarrinho() {
         )}
       </section>
       <Aviso />
+      {revisao && <CheckoutCreemDemo pedido={revisao} confirmar={pagar} cancelar={() => revisar(null)} />}
       {compra && <Comemoracao compra={compra} onFechar={() => setCompra(null)} />}
     </MolduraLoja>
   )
@@ -144,11 +168,11 @@ function Comemoracao({ compra, onFechar }) {
         <>
           <Confete ativo />
           <div className="ls-festa__caixa">
-            <span className="ls-festa__selo">{t('store.carrinho.festa.selo')}</span>
+            <span className="ls-festa__selo">{t('store.carrinho.festa.selo')} · Creem · {compra.recibo.id}</span>
             <h2 className="ls-festa__titulo">{t('store.carrinho.festa.titulo')}</h2>
             <p className="ls-festa__sub">{t('store.carrinho.festa.sub', { n: compra.jogos.length })}</p>
-            <p className="ls-festa__sub">{t('store.cupons.recibo', { valor: formatarPreco(compra.total, locale) })}</p>
-            {compra.cupom && <p className="ls-resumo__economia">{t('store.cupons.aplicado', { nome: t(`store.cupons.${compra.cupom.id}`), valor: formatarPreco(compra.cupom.desconto, locale) })}</p>}
+            <p className="ls-festa__sub">{t('store.cupons.recibo', { valor: formatarPreco(compra.total, locale, compra.moeda) })}</p>
+            {compra.cupom && <p className="ls-resumo__economia">{t('store.cupons.aplicado', { nome: t(`store.cupons.${compra.cupom.id}`), valor: formatarPreco(compra.cupom.desconto, locale, compra.moeda) })}</p>}
             <ul className="ls-festa__jogos">
               {compra.jogos.map(j => <li key={j.slug}><Capa jogo={j} /><span>{nomeDoJogo(j, locale)}</span></li>)}
             </ul>

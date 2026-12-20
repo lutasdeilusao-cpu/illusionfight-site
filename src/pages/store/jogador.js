@@ -178,13 +178,14 @@ export function registrarComparacao() {
   if (!ler().cont.comparar) aplicar(s => { s.cont.comparar = 1 })
 }
 
-export function registrarCompra(jogos, cupom = null) {
+export function registrarCompra(jogos, cupom = null, recibo = null) {
   return aplicar((s, feitos) => {
+    if (recibo) s.recibosDemo = [recibo, ...(s.recibosDemo || [])].slice(0, 30)
     if (cupom?.desconto && !cupom.permanente) {
       s.cuponsUsados = { ...s.cuponsUsados, [cupom.id]: cupom.dia }
     }
     const novos = jogos.filter(j => !s.biblioteca.some(b => b.slug === j.slug))
-    novos.forEach(j => s.biblioteca.push({ slug: j.slug, em: new Date().toISOString(), indie: !j.ldi }))
+    novos.forEach(j => s.biblioteca.push({ slug: j.slug, em: new Date().toISOString(), indie: j.origem !== 'ldi' }))
     if (novos.length) {
       s.xp += novos.length * XP_POR_COMPRA
       feitos.push({ tipo: 'xp', xp: novos.length * XP_POR_COMPRA, evento: 'compra' })

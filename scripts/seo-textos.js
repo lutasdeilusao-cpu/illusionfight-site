@@ -24,9 +24,9 @@ export const FIXAS = {
   '/ldi-store/machick-2': {
     meta: ['0.8', 'weekly'],
     og: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3449040/db9fb740f0c8fe4eb7e5e6932d4782615131eca6/capsule_616x353.jpg',
-    pt: ['Machick 2 · DeadPixel | LDI Store', 'Monte sua varinha, combine magias e enfrente hordas de sapos. Confira os trailers, a galeria e os requisitos para PC.', 'Machick 2', 'Conheça o roguelike de sobrevivência da DeadPixel para Windows. Já disponível na Steam e em breve na LDI Store.'],
-    en: ['Machick 2 · DeadPixel | LDI Store', 'Craft a wand, combine spells and fight hordes of frogs. Watch the trailers and check screenshots and PC requirements.', 'Machick 2', 'Explore the survival roguelike by DeadPixel for Windows. Available on Steam and coming to LDI Store.'],
-    es: ['Machick 2 · DeadPixel | LDI Store', 'Crea tu varita, combina hechizos y enfréntate a hordas de ranas. Mira los tráileres, las capturas y los requisitos para PC.', 'Machick 2', 'Descubre el roguelike de supervivencia de DeadPixel para Windows. Disponible en Steam y próximamente en LDI Store.'],
+    pt: ['Machick 2 · DeadPixel | LDI Store', 'Monte sua varinha, combine magias e enfrente hordas de sapos. Confira os trailers, a galeria e os requisitos para PC.', 'Machick 2', 'Conheça o roguelike de sobrevivência da DeadPixel para Windows. Veja o preço e adicione ao carrinho da LDI Store.'],
+    en: ['Machick 2 · DeadPixel | LDI Store', 'Craft a wand, combine spells and fight hordes of frogs. Watch the trailers and check screenshots and PC requirements.', 'Machick 2', 'Explore the survival roguelike by DeadPixel for Windows. Check the price and add it to your LDI Store cart.'],
+    es: ['Machick 2 · DeadPixel | LDI Store', 'Crea tu varita, combina hechizos y enfréntate a hordas de ranas. Mira los tráileres, las capturas y los requisitos para PC.', 'Machick 2', 'Descubre el roguelike de supervivencia de DeadPixel para Windows. Consulta el precio y añádelo al carrito de LDI Store.'],
   },
   '/login': {
     meta: ['0.0', 'yearly', false],

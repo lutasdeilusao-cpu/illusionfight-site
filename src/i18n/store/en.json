@@ -54,8 +54,17 @@
       "ganhou": "Coupon unlocked · {nome}",
       "recibo": "Simulated total · {valor}"
     },
+    "creem": {
+      "continuar": "Continue with Creem · Demo",
+      "titulo": "Review your order",
+      "teste": "Local simulation. You will not be charged.",
+      "cartao": "Test card",
+      "confirmar": "Simulate payment of {valor}",
+      "cancelar": "Back to cart",
+      "recibos": "Test receipts"
+    },
     "machick": {
-      "steam": "View on Steam",
+      "repetir": "Retry trailer",
       "positivas": "{n}% positive reviews",
       "resumo": "Steam · {n} reviews as of Dec 20, 2026",
       "gameplay": "See how it plays",
@@ -68,11 +77,11 @@
       "conquistas": "{n} achievements",
       "funcoes": "Trading cards, Steam Cloud, leaderboards and family sharing. Full controller support.",
       "idiomas": "Interface and subtitles in 30 languages",
-      "extras": "More Machick 2 on Steam",
+      "extras": "Machick 2 add-ons",
       "journey": "Follow Wuchick across four maps inspired by Chinese mythology.",
       "trilha": "Listen to the official soundtrack from the adventures and battles.",
       "todas": "View all achievements",
-      "separado": "Additional content is sold separately on Steam.",
+      "separado": "These extras are not included in the base game.",
       "linguas": "English, Portuguese - Brazil, French, German, Simplified Chinese, Traditional Chinese, Italian, Spanish - Spain, Arabic, Bulgarian, Czech, Danish, Dutch, Finnish, Greek, Hungarian, Indonesian, Japanese, Korean, Norwegian, Polish, Portuguese - Portugal, Romanian, Russian, Spanish - Latin America, Swedish, Thai, Turkish, Ukrainian, Vietnamese"
     },
     "escolha": {
@@ -233,7 +242,6 @@
     },
     "preco": {
       "moeda": "Price currency",
-      "steam": "On Steam",
       "lancamento": "At launch",
       "gratis": "Free",
       "sem_preco": "Price coming soon",
@@ -564,6 +572,7 @@
       "no_carrinho": "In cart",
       "ver": "View cart",
       "tirar": "Remove from cart",
+      "um_item": "1 game in your cart",
       "n_itens": "{n} games in your cart",
       "vazio": "Your cart is empty.",
       "vazio_sub": "Games you pick show up here.",
@@ -575,18 +584,20 @@
       "total": "Total",
       "economizou": "You save {valor} on this order.",
       "pagar": "Go to checkout",
+      "cupons_brl": "Beta coupons apply to orders in BRL.",
+      "misto_brl": "Some games in this order are priced only in Brazilian reais. All amounts are shown in BRL.",
       "pagar_em_breve": "Checkout with Creem comes in the next step. Nothing was charged.",
       "aviso_exemplo": "Beta: example games are fictional and checkout is simulated. Nothing will be charged.",
       "leve_rotulo": "Add these too",
       "leve": "Goes well with your cart",
-      "dev": "90% of this order goes to the studios.",
+      "dev": "Studios receive 90% of net sales.",
       "festa": {
-        "titulo": "Congrats, they're yours!",
-        "selo": "Purchase complete",
-        "sub": "{n} games went to your library, DRM-free, forever.",
-        "pagando": "Confirming payment…",
+        "titulo": "Simulation complete",
+        "selo": "LDI Store · Beta",
+        "sub": "Your demo library was updated. No payment was taken and no license was issued.",
+        "pagando": "Preparing your simulation…",
         "simulada": "Simulated preview purchase. Nothing was charged.",
-        "dev": "90% of this purchase goes to the people who made the games.",
+        "dev": "Studios receive 90% of net sales.",
         "biblioteca": "See my library",
         "continuar": "Keep browsing"
       }

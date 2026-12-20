@@ -63,16 +63,12 @@ export const JOGOS_LDI = [
     plataformas: ['web', 'switch', 'windows', 'android', 'ios'],
     modos: ['solo'],
     idiomas: ['pt', 'en', 'es'],
-    preco: null, // sem venda antecipada
-    // Conversão independente de US$ 9,99 e US$ 4,99 (Frankfurter, 18/12/2026).
-    referencia: {
-      tipo: 'lancamento', desconto: 50,
-      precos: {
-        BRL: { cheio: 5670, oferta: 2832 },
-        USD: { cheio: 999, oferta: 499 },
-        EUR: { cheio: 933, oferta: 466 },
-      },
-    },
+    // Lançamento apenas na simulação. US$ 9,99 e 4,99 convertidos separadamente em 18/12/2026.
+    preco: 5670,
+    desconto: 50,
+    precosRegionais: { BRL: 5670, USD: 999, EUR: 933 },
+    ofertasRegionais: { BRL: 2832, USD: 499, EUR: 466 },
+    simularLancamento: true,
     situacao: 'em_breve',
     lancamento: '2027-02',
     classificacao: 'L',
@@ -176,8 +172,7 @@ export const JOGOS_LDI = [
 // Machick 2 (DeadPixel, estúdio brasileiro): o Isaias liberou mostrar na rota
 // pública (20/12/2026) e o estúdio autorizou trazer a página da Steam inteira:
 // capturas, trailers, descrição e ficha técnica (app 3449040). Tudo servido
-// direto da Steam, nada pesado no repositório. Ainda não está à venda aqui:
-// aparece como "em breve". Textos reescritos com as nossas palavras a partir
+// direto da Steam, nada pesado no repositório. Textos reescritos com as nossas palavras a partir
 // da página oficial e do material de imprensa do estúdio.
 const STEAM_MACHICK = 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3449040'
 const STEAM_VIDEO = 'https://video.fastly.steamstatic.com/store_trailers/3449040'
@@ -194,7 +189,6 @@ export const JOGOS_PARCEIROS = [
     destaque: true,
     fixoNoBanner: true,
     autorizado: true,
-    paginaOficial: 'https://store.steampowered.com/app/3449040/',
     capa: `${STEAM_MACHICK}/db9fb740f0c8fe4eb7e5e6932d4782615131eca6/capsule_616x353.jpg`,
     capaTemLogo: true,
     galeria: [
@@ -253,19 +247,13 @@ export const JOGOS_PARCEIROS = [
     idiomas: ['pt', 'en', 'es'],
     idiomasTotal: 30,
     controle: 'total',
-    preco: null, // preço da Steam, sem venda na LDI
-    // Steam appdetails 3449040 (BR/US/ES), pacote 1218865, 20/12/2026.
-    referencia: {
-      tipo: 'steam', desconto: 30, promoAte: '2027-01-04T18:00:00Z',
-      precos: {
-        BRL: { cheio: 1999, oferta: 1399 },
-        USD: { cheio: 699, oferta: 489 },
-        EUR: { cheio: 699, oferta: 489 },
-      },
-    },
-    situacao: 'em_breve',
+    // Preços da LDI em centavos. O desconto termina em 04/01/2027 às 15h de Brasília.
+    preco: 1999,
+    precosRegionais: { BRL: 1999, USD: 699, EUR: 699 },
+    desconto: 30,
+    promoAte: '2027-01-04T18:00:00Z',
+    situacao: 'disponivel',
     lancamento: '2025-09-10',
-    lancadoEm: '2025-09-10', // já lançado no PC; aqui na loja ainda "em breve"
     classificacao: '6',
     requisitos: { so: 'Windows 10 64-bit', cpu: '2,5 GHz', ram: '4 GB', video: 'DX11 / DX12 · DirectX 11', espaco: '1 GB' },
     textos: {

@@ -3,6 +3,7 @@
 // biblioteca. Na prévia (modo demonstração) é a conta de teste, com compra
 // simulada; no site, sem login, o progresso fica neste aparelho.
 import { useMemo, useState } from 'react'
+import { RecibosCreemDemo } from './CreemDemo'
 import { VitrineCupons } from './Cupons'
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
@@ -177,6 +178,7 @@ export default function StoreConta() {
             {demo && <p className="ls-sub">{t('store.conta.biblioteca_simulada')}</p>}
           </div>
         </header>
+        <RecibosCreemDemo recibos={s.recibosDemo} />
         {biblioteca.length ? (
           <ul className="ls-desejos__lista">
             {biblioteca.map(({ jogo, em }) => (

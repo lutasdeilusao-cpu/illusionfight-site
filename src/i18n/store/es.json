@@ -54,8 +54,17 @@
       "ganhou": "Cupón desbloqueado · {nome}",
       "recibo": "Total simulado · {valor}"
     },
+    "creem": {
+      "continuar": "Continuar con Creem · Demo",
+      "titulo": "Revisa tu pedido",
+      "teste": "Simulación local. No se realizará ningún cobro.",
+      "cartao": "Tarjeta de prueba",
+      "confirmar": "Simular pago de {valor}",
+      "cancelar": "Volver al carrito",
+      "recibos": "Recibos de prueba"
+    },
     "machick": {
-      "steam": "Ver en Steam",
+      "repetir": "Volver a reproducir",
       "positivas": "{n}% de reseñas positivas",
       "resumo": "Steam · {n} reseñas al 20/12/2026",
       "gameplay": "Descubre cómo se juega",
@@ -68,11 +77,11 @@
       "conquistas": "{n} logros",
       "funcoes": "Cromos, Steam Cloud, marcadores y préstamo familiar. Compatibilidad total con mando.",
       "idiomas": "Interfaz y subtítulos en 30 idiomas",
-      "extras": "Más de Machick 2 en Steam",
+      "extras": "Contenido adicional de Machick 2",
       "journey": "Acompaña a Wuchick en cuatro mapas inspirados en la mitología china.",
       "trilha": "Escucha la banda sonora oficial de las aventuras y batallas.",
       "todas": "Ver todos los logros",
-      "separado": "El contenido adicional se vende por separado en Steam.",
+      "separado": "Estos extras no están incluidos en el juego base.",
       "linguas": "Inglés, Portugués de Brasil, Francés, Alemán, Chino simplificado, Chino tradicional, Italiano, Español de España, Árabe, Búlgaro, Checo, Danés, Holandés, Finés, Griego, Húngaro, Indonesio, Japonés, Coreano, Noruego, Polaco, Portugués de Portugal, Rumano, Ruso, Español de Hispanoamérica, Sueco, Tailandés, Turco, Ucraniano, Vietnamita"
     },
     "escolha": {
@@ -233,7 +242,6 @@
     },
     "preco": {
       "moeda": "Moneda del precio",
-      "steam": "En Steam",
       "lancamento": "En el lanzamiento",
       "gratis": "Gratis",
       "sem_preco": "Precio próximamente",
@@ -564,6 +572,7 @@
       "no_carrinho": "En el carrito",
       "ver": "Ver carrito",
       "tirar": "Quitar del carrito",
+      "um_item": "1 juego en el carrito",
       "n_itens": "{n} juegos en el carrito",
       "vazio": "Tu carrito está vacío.",
       "vazio_sub": "Los juegos que elijas aparecen aquí.",
@@ -575,18 +584,20 @@
       "total": "Total",
       "economizou": "Ahorras {valor} en esta compra.",
       "pagar": "Ir al pago",
+      "cupons_brl": "Los cupones de la beta se aplican a pedidos en reales.",
+      "misto_brl": "Este pedido incluye juegos con precio solo en reales. Todos los importes se muestran en BRL.",
       "pagar_em_breve": "El pago con Creem llega en la próxima etapa. No se cobró nada.",
       "aviso_exemplo": "Beta: los juegos de ejemplo son ficticios y la compra es simulada. No se cobrará nada.",
       "leve_rotulo": "Llévate también",
       "leve": "Combina con tu carrito",
-      "dev": "De esta compra, el 90% va para los estudios.",
+      "dev": "El estudio recibe el 90% del importe neto de cada venta.",
       "festa": {
-        "titulo": "¡Felicidades, son tuyos!",
-        "selo": "Compra completada",
-        "sub": "{n} juegos fueron a tu biblioteca, sin DRM, para siempre.",
-        "pagando": "Confirmando el pago…",
+        "titulo": "Simulación completada",
+        "selo": "LDI Store · Beta",
+        "sub": "La biblioteca de demostración se ha actualizado. No se realizó ningún cobro ni se emitió una licencia.",
+        "pagando": "Preparando la simulación…",
         "simulada": "Compra simulada de la vista previa. No se cobró nada.",
-        "dev": "El 90% de esta compra va para quien hizo los juegos.",
+        "dev": "El estudio recibe el 90% del importe neto de cada venta.",
         "biblioteca": "Ver mi biblioteca",
         "continuar": "Seguir en la tienda"
       }

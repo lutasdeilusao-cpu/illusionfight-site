@@ -10,7 +10,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
 import { BotaoCarrinho, BotaoDesejo, Capa, CardJogo, Ico, MolduraLoja, ParteDoDev, PlayerMidia, Preco, Relogio, Selos, useAviso } from './componentes'
 import {
-  MOEDA_LOCAL, ROTA_LOJA, compraSimulada, miniDaArte, capaDoJogo, descontoAtivo, formatarPreco, idDoYoutube, jogoPorSlug, nomeDoJogo, pacoteDe, precoDoPacote,
+  moedaDaLoja, salvarMoeda, ROTA_LOJA, compraSimulada, miniDaArte, capaDoJogo, descontoAtivo, formatarPreco, idDoYoutube, jogoPorSlug, nomeDoJogo, pacoteDe, precoDoPacote,
   precoFinal, registrarEvento, textoDoJogo, urlDaDemo, useCarrinho, useCatalogo, vendavel,
 } from './loja'
 import './LdiStore.css'
@@ -24,8 +24,12 @@ export default function StoreJogo() {
   const { por, tem } = useCarrinho()
   const navigate = useNavigate()
   const [Aviso, avisar] = useAviso()
-  const [preferida, escolherMoeda] = useState()
-  const moeda = preferida || MOEDA_LOCAL[locale]
+  const [preferida, selecionar] = useState()
+  const moeda = preferida?.locale === locale ? preferida.codigo : moedaDaLoja(locale)
+  const escolherMoeda = codigo => {
+    selecionar({ locale, codigo })
+    salvarMoeda(locale, codigo)
+  }
 
   useEffect(() => {
     if (jogo) registrarEvento('visita', { jogo: jogo.slug, idioma: locale, origem: document.referrer ? new URL(document.referrer).hostname : null })
@@ -60,6 +64,7 @@ export default function StoreJogo() {
   // Capturas de tela de verdade (as artes largas do jogo), para a galeria.
   const capturas = (jogo.galeria || []).filter(src => /\/ss_|1920x1080|unsplash/.test(src))
   const arte = (i) => (artes.length ? artes[i % artes.length] : null)
+  const precos = jogo.precosRegionais
   const final = precoFinal(jogo)
   const d = descontoAtivo(jogo)
   const url = `https://illusionfight.com${ROTA_LOJA}/${jogo.slug}`
@@ -163,26 +168,23 @@ export default function StoreJogo() {
           <aside className="ls-compra">
             <div className="ls-compra__caixa">
               <div className="ls-compra__preco">
-                {jogo.referencia && jogo.preco == null && (
+                {precos && (
                   <div className="ls-moedas" role="group" aria-label={t('store.preco.moeda')}>
-                    {Object.keys(jogo.referencia.precos).map(codigo => (
+                    {Object.keys(precos).map(codigo => (
                       <button key={codigo} type="button" aria-pressed={codigo === moeda} onClick={() => escolherMoeda(codigo)}>{codigo}</button>
                     ))}
                   </div>
                 )}
                 <Preco jogo={jogo} grande economiaVisivel moeda={moeda} />
-                {jogo.referencia?.promoAte && jogo.preco == null && <Relogio ate={jogo.referencia.promoAte} />}
-                {machick && <span className="ls-compra__nota">{t('store.jogo.em_breve_aqui')}</span>}
                 {d > 0 && jogo.promoAte && <Relogio ate={jogo.promoAte} />}
                 {jogo.exemplo && final > 0 && <span className="ls-compra__nota">{t('store.preco.ilustrativo')}</span>}
                 {jogo.precoNoJogo > 0 && <span className="ls-compra__nota">{t('store.preco.no_jogo', { preco: formatarPreco(jogo.precoNoJogo, locale) })}</span>}
               </div>
-              {vendavel(jogo) && <VitrineCupons jogo={jogo} />}
-              {machick && <AvaliacoesSteam jogo={jogo} />}
+              {machick && <AvaliacoesSteam />}
               <div className="ls-compra__botoes">
-                {machick && <a className="if-btn if-btn--primary" href={jogo.paginaOficial} target="_blank" rel="noopener noreferrer">{t('store.machick.steam')} ↗</a>}
                 {principal}
                 <BotaoCarrinho jogo={jogo} origem="pagina" />
+                {vendavel(jogo) && (!precos || moeda === 'BRL') && <VitrineCupons jogo={jogo} />}
                 {botaoDemo()}
                 {temPc && !machick && <Link to={`${ROTA_LOJA}/launcher`} className="if-btn ls-btn-launcher"><Ico nome="baixar" /><span>{t('store.jogo.baixar_launcher')}</span></Link>}
                 <div className="ls-compra__menores">
@@ -205,7 +207,7 @@ export default function StoreJogo() {
 
         {/* Compre junto: dois jogos com desconto extra (pacote do estúdio ou da LDI). */}
         {!machick && <RaioXDecisao jogo={jogo} temDemo={Boolean(demo)} />}
-        {jogo.origem !== 'ldi' && vendavel(jogo) && <ExtratoTransparente jogo={jogo} />}
+        {!machick && jogo.origem !== 'ldi' && vendavel(jogo) && <ExtratoTransparente jogo={jogo} />}
         {pac && pac.itens.length > 1 && (
           <section className="ls-junto">
             <header>
@@ -339,9 +341,7 @@ export default function StoreJogo() {
           <Preco jogo={jogo} moeda={moeda} />
         </div>
         <BotaoDesejo jogo={jogo} origem="barra" />
-        {machick
-          ? <a className="if-btn if-btn--primary ls-cta" href={jogo.paginaOficial} target="_blank" rel="noopener noreferrer">{t('store.machick.steam')} ↗</a>
-          : emBreve && destinoDemo ? botaoDemo('ls-cta') : principal}
+        {emBreve && destinoDemo ? botaoDemo('ls-cta') : principal}
       </div>
 
       <Aviso />

@@ -23,13 +23,13 @@ const icones = [
 ]
 
 // Recorte da página da Steam em 20/12/2026. Não são avaliações da LDI.
-export function AvaliacoesSteam({ jogo }) {
+export function AvaliacoesSteam() {
   const { t } = useLanguage()
   return (
-    <a className="ls-machick-nota" href={jogo.paginaOficial + '#app_reviews_hash'} target="_blank" rel="noopener noreferrer">
+    <div className="ls-machick-nota">
       <strong>{t('store.machick.positivas', { n: 88 })}</strong>
-      <small>{t('store.machick.resumo', { n: 617 })} ↗</small>
-    </a>
+      <small>{t('store.machick.resumo', { n: 617 })}</small>
+    </div>
   )
 }
 
@@ -87,11 +87,11 @@ export function ExtrasMachick() {
       <h2 className="ls-titulo">{t('store.machick.extras')}</h2>
       <div className="ls-machick__extras">
         {extras.map(([id, hash, nome, texto]) => (
-          <a key={id} href={`https://store.steampowered.com/app/${id}/`} target="_blank" rel="noopener noreferrer">
+          <article key={id}>
             <img loading="lazy" src={`${imagens}/${id}/${hash}/header.jpg`} alt="" />
-            <strong>{nome} ↗</strong>
+            <strong>{nome}</strong>
             <p>{t(`store.machick.${texto}`)}</p>
-          </a>
+          </article>
         ))}
       </div>
       <small>{t('store.machick.separado')}</small>

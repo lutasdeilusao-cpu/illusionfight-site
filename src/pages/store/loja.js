@@ -35,16 +35,26 @@ export const embedDoYoutube = (id, autoplay = true) =>
 
 // ── Preço ───────────────────────────────────────────────────────
 export const MOEDA_LOCAL = { pt: 'BRL', en: 'USD', es: 'EUR' }
-// Referências externas e de lançamento nunca entram no cálculo do carrinho.
-export function precoExibido(jogo, locale, moeda = MOEDA_LOCAL[locale], agora = Date.now()) {
-  const ref = jogo.referencia
-  if (!ref || jogo.preco != null) {
-    return { moeda: jogo.moeda, cheio: jogo.preco, final: precoFinal(jogo), desconto: descontoAtivo(jogo) }
-  }
-  const codigo = ref.precos[moeda] ? moeda : 'USD'
-  const { cheio, oferta } = ref.precos[codigo]
-  const desconto = descontoAtivo(ref, agora)
-  return { moeda: codigo, cheio, final: desconto ? oferta : cheio, desconto, tipo: ref.tipo }
+// A escolha acompanha o pedido durante a sessão, inclusive após recarregar.
+const chaveMoeda = locale => 'ldi-store-moeda-' + locale
+export function moedaDaLoja(locale) {
+  try {
+    const salva = sessionStorage.getItem(chaveMoeda(locale))
+    if (Object.values(MOEDA_LOCAL).includes(salva)) return salva
+  } catch { /* sessão privada */ }
+  return MOEDA_LOCAL[locale] || 'BRL'
+}
+export function salvarMoeda(locale, moeda) {
+  try { sessionStorage.setItem(chaveMoeda(locale), moeda) } catch { /* sessão privada */ }
+}
+
+export function precoExibido(jogo, locale, moeda = moedaDaLoja(locale), agora = Date.now()) {
+  const regional = jogo.precosRegionais?.[moeda] != null
+  const cheio = regional ? jogo.precosRegionais[moeda] : jogo.preco
+  const codigo = regional ? moeda : jogo.moeda
+  const desconto = descontoAtivo(jogo, agora)
+  const final = precoFinal({ ...jogo, preco: cheio, moeda: codigo }, agora)
+  return { moeda: codigo, cheio, final, desconto, tipo: jogo.simularLancamento ? 'lancamento' : null }
 }
 
 const LOCALE_NUM = { pt: 'pt-BR', en: 'en-US', es: 'es-ES' }
@@ -59,14 +69,17 @@ export function descontoAtivo(jogo, agora = Date.now()) {
   return d
 }
 /** Preço que o jogador paga (com desconto). null = sem preço ainda; 0 = grátis. */
-export function precoFinal(jogo) {
+export function precoFinal(jogo, agora = Date.now()) {
   if (jogo.preco == null) return null
-  return Math.round(jogo.preco * (100 - descontoAtivo(jogo)) / 100)
+  const desconto = descontoAtivo(jogo, agora)
+  const fixo = jogo.ofertasRegionais?.[jogo.moeda || 'BRL']
+  if (desconto && fixo != null) return fixo
+  return Math.round(jogo.preco * (100 - desconto) / 100)
 }
 /** Quanto economiza (centavos) com o desconto de agora. */
 export const economia = (jogo) => (jogo.preco > 0 ? jogo.preco - precoFinal(jogo) : 0)
 /** Pode ir pro carrinho: tem preço acima de zero e não está só "em breve". */
-export const vendavel = (jogo) => jogo.preco > 0 && jogo.situacao !== 'em_breve'
+export const vendavel = (jogo) => jogo.preco > 0 && (jogo.situacao !== 'em_breve' || (jogo.simularLancamento && compraSimulada()))
 
 /** Tempo até o fim da oferta, para o relógio da página ({ d, h, m } ou null). */
 export function tempoAte(iso, agora = Date.now()) {
@@ -255,8 +268,11 @@ export function useCarrinho() {
 }
 
 /** Conta do carrinho: itens, subtotal, descontos de oferta e de pacote, total. */
-export function contaDoCarrinho(slugs, jogos) {
-  const itens = [...new Set(slugs)].map(s => jogos.find(j => j.slug === s)).filter(j => j && vendavel(j))
+export function contaDoCarrinho(slugs, jogos, preferida = 'BRL') {
+  const produtos = [...new Set(slugs)].map(s => jogos.find(j => j.slug === s)).filter(j => j && vendavel(j))
+  // Um único total por pedido. Jogos de exemplo só têm tabela em reais.
+  const moeda = produtos.length && produtos.every(j => j.precosRegionais?.[preferida] != null) ? preferida : 'BRL'
+  const itens = produtos.map(j => j.precosRegionais ? { ...j, preco: j.precosRegionais[moeda], moeda } : j)
   const cheio = itens.reduce((t, j) => t + (j.preco || 0), 0)
   const comOferta = itens.reduce((t, j) => t + (precoFinal(j) || 0), 0)
   const pacotes = PACOTES.filter(p => p.jogos.every(s => itens.some(j => j.slug === s)))
@@ -264,7 +280,7 @@ export function contaDoCarrinho(slugs, jogos) {
     const { soma, total } = precoDoPacote(p, itens)
     return t + soma - total
   }, 0)
-  return { itens, cheio, ofertas: cheio - comOferta, pacotes, descPacotes, total: comOferta - descPacotes }
+  return { itens, moeda, cheio, ofertas: cheio - comOferta, pacotes, descPacotes, total: comOferta - descPacotes }
 }
 
 // ── Catálogo ────────────────────────────────────────────────────
@@ -299,7 +315,9 @@ export function useCatalogo() {
   }, [])
   return useMemo(() => {
     const locais = new Set(CATALOGO_LOCAL.map(j => j.slug))
-    return [...CATALOGO_LOCAL, ...remotos.filter(j => !locais.has(j.slug))]
+    const jogos = [...CATALOGO_LOCAL, ...remotos.filter(j => !locais.has(j.slug))]
+    // Identificadores exclusivos da simulação. Nunca enviados ao Creem.
+    return jogos.map(j => ({ ...j, produtoDemo: 'demo_prod_' + j.slug }))
   }, [remotos])
 }
 export const jogoPorSlug = (jogos, slug) => jogos.find(j => j.slug === slug) || null

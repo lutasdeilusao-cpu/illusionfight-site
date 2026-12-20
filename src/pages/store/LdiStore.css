@@ -1298,7 +1298,7 @@ a.ls-player__poster { color: inherit; text-decoration: none; }
 .ls-machick__etapas { display: flex; gap: 8px; flex-wrap: wrap; }
 .ls-machick__etapas button { min-height: 44px; padding: 8px 13px; background: #0e2240; color: #c7dbf5; border: 1px solid #24456a; border-radius: 12px; font: 650 .9rem var(--font-body); cursor: pointer; }
 .ls-machick__etapas button[aria-pressed=true] { color: #031429; background: #66e9ff; }
-.ls-machick__cena, .ls-machick__extras a { display: grid; overflow: hidden; background: var(--ls-painel); border: 1px solid var(--ls-borda); border-radius: 16px; }
+.ls-machick__cena, .ls-machick__extras article { display: grid; overflow: hidden; background: var(--ls-painel); border: 1px solid var(--ls-borda); border-radius: 16px; }
 .ls-machick__cena video { aspect-ratio: 16 / 9; width: 100%; background: #04091b; }
 .ls-machick__cena > div { align-self: center; padding: clamp(16px, 3vw, 36px); }
 .ls-machick__cena img { width: 100%; margin-bottom: 12px; }
@@ -1307,8 +1307,7 @@ a.ls-player__poster { color: inherit; text-decoration: none; }
 .ls-machick__icones img { width: 100%; border-radius: 10px; }
 .ls-machick summary { padding-block: 12px; cursor: pointer; color: var(--ls-ciano); }
 .ls-machick__extras { display: grid; gap: 16px; }
-.ls-machick__extras a { text-decoration: none; align-content: start; }
-.ls-machick__extras a:hover { border-color: var(--ls-ciano); }
+.ls-machick__extras article { align-content: start; }
 .ls-machick__extras img { width: 100%; aspect-ratio: 460 / 215; }
 .ls-machick__extras strong { margin: 16px 16px 6px; }
 .ls-machick__extras p { margin: 0 16px 16px; font-size: .9rem; }
