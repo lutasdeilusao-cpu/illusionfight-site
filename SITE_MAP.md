@@ -1,7 +1,7 @@
 # ILLUSIONFIGHT.COM — MAPA DO SITE E DO PROJETO
 
 > Referência do estado atual do projeto para navegação humana e contexto de IA.
-> `SITE_VERSION` **10.488.9**.
+> `SITE_VERSION` **10.488.10**.
 > Última atualização: 19/12/2026.
 > Este documento descreve só o que existe hoje. Histórico de mudanças não pertence aqui.
 > Regras de trabalho, arquivos proibidos e decisões arquiteturais: `AGENTS.md`.
@@ -132,6 +132,12 @@ Componentes montados globalmente por `App.jsx`: `AnalyticsPageView`, `AfinidadeT
 | `/games/web` | Vitrine dos jogos web grátis, os 3 da Temporada 1 (Gangues, Lendas, Super Trunfo); admin vê a lista dos fora do catálogo | `src/pages/games/GamesWeb.jsx` | Público |
 | `/games/consoles` | Vitrine dos jogos de console (linha 2027: Switch, PS5, Xbox, Steam, Android, iOS), lida de `consoles/catalogo.js` | `src/pages/games/consoles/Consoles.jsx` | Público |
 | `/games/consoles/:slug` | Página de cada jogo de console (história, trailer do YouTube, bicos, pets, plataformas). Hoje: `ldi-tama` | `src/pages/games/consoles/JogoConsole.jsx` | Público |
+| `/ldi-store` | LDI Store: vitrine de boutique de jogos indie (destaques, Feito pela LDI, coleção, preço especial). `/store` e `/store/*` redirecionam pra cá | `src/pages/store/LdiStore.jsx` | Público |
+| `/ldi-store/buscar` | Busca com filtros (gênero, preço, plataforma, modo, PT), ordem e filtros na URL | `src/pages/store/LdiStore.jsx` (`modo="buscar"`) | Público |
+| `/ldi-store/:slug` | Página de venda do jogo: trailer do YouTube, imagens, compra, desejos, detalhes, parecidos | `src/pages/store/StoreJogo.jsx` | Público |
+| `/ldi-store/desejos` | Lista de desejos (no aparelho; com conta, em `store_desejos`) | `src/pages/store/StoreDesejos.jsx` | Público |
+| `/ldi-store/criador` | Painel do criador: só estúdio convidado (linha ativa em `store_parceiros`) | `src/pages/store/StoreCriador.jsx` | Parceiro |
+| `/ldi-store/central` | Central da loja (sem link em lugar nenhum): todas as lojas, jogos, pedidos e eventos. Quem não é admin vê a página 404 | `src/pages/store/StoreCentral.jsx` | Só admin |
 | `/games/toptrumps` | Super Trunfo oficial (Confronto 6.7.16: foco espacial, inspeção do deck, retomada de partida, abertura clássica, cassino, torres com modificadores de replay, copas com ranking local, blefe, cofre, reações na mesa, toast de conquistas e controle de reset por slot) | `src/pages/games/TopTrumps/confronto/Confronto.jsx` | Público |
 | `/games/toptrumps/v2` | Redirect legado para `/games/toptrumps` | `Navigate` em `src/App.jsx` | Redirect |
 | `/games/toptrumps/lobby` | Redirect legado para o lobby compartilhado | `Navigate` em `src/App.jsx` | Redirect |
@@ -306,6 +312,7 @@ Carregamento **por idioma e por área**: o visitante baixa só o núcleo do idio
 | `src/i18n/games/<lang>.json` | Strings de dentro dos jogos (inclui `pp` e `games.toptrumps`), `tatics`, `multiplayer_lobby` | Ao entrar em `/games/<jogo>` |
 | `src/i18n/prototype/<lang>.json` | Laboratório | Ao entrar em `/lab` |
 | `src/i18n/consoles/<lang>.json` | Jogos de console (vitrine e página de cada jogo, `consoles.*`) | Ao entrar em `/games/consoles` |
+| `src/i18n/store/<lang>.json` | LDI Store (vitrine, jogo, desejos, painéis, `store.*`) | Ao entrar em `/ldi-store` |
 | `src/i18n/gangues-<lang>.json` | LDI Gangues (grande) | `useGanguesI18n()`, ao abrir o jogo |
 
 `src/i18n/locales.js` expõe `carregarCore(locale)`, `carregarArea(area, locale)`, `areaDaRota(pathname)` e `LOCALE_LABELS`. O `LanguageProvider` segura a renderização até o núcleo chegar — é o que evita a página piscar com as chaves cruas; a vinheta de abertura cobre essa espera. Ao trocar de idioma o dicionário antigo continua valendo até o novo chegar, então não há tela em branco.
@@ -434,7 +441,7 @@ Fonte única: `src/config/version.js`. Versão atual de cada módulo.
 
 | Constante | Módulo | Versão |
 |---|---|---:|
-| `SITE_VERSION` | Site global | **10.488.9** |
+| `SITE_VERSION` | Site global | **10.488.10** |
 | `PP_VERSION` | Pesadelo Particular | 2.3.2 |
 | `LDI_VERSION` | Lendas do LDI | **3.67.3** |
 | `JACK_PREVIEW_VERSION` | Jack Dream Beer (campanha Marelia 1951) | 0.14.17 |

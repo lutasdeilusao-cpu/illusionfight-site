@@ -1,0 +1,221 @@
+// Peças comuns da LDI Store: YouTube, preço, textos por idioma, lista de desejos,
+// eventos (visitas e cliques) e o catálogo (local + jogos publicados no Supabase).
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
+import { supabase } from '../../lib/supabase'
+import { CATALOGO_LOCAL } from './catalogo'
+
+export const ROTA_LOJA = '/ldi-store'
+
+// ── YouTube ─────────────────────────────────────────────────────
+// O parceiro cola o link que quiser (watch, youtu.be, shorts, embed, live, com
+// tempo ou playlist); a loja guarda só o id de 11 caracteres.
+const ID_YT = /^[A-Za-z0-9_-]{11}$/
+export function idDoYoutube(entrada) {
+  const texto = String(entrada || '').trim()
+  if (!texto) return null
+  if (ID_YT.test(texto)) return texto
+  let url
+  try { url = new URL(texto.startsWith('http') ? texto : `https://${texto}`) } catch { return null }
+  const host = url.hostname.replace(/^(www\.|m\.|music\.)/, '')
+  let id = null
+  if (host === 'youtu.be') id = url.pathname.slice(1).split('/')[0]
+  else if (host === 'youtube.com' || host === 'youtube-nocookie.com') {
+    id = url.searchParams.get('v')
+    if (!id) {
+      const [, tipo, valor] = url.pathname.split('/')
+      if (['embed', 'shorts', 'live', 'v'].includes(tipo)) id = valor
+    }
+  }
+  return id && ID_YT.test(id) ? id : null
+}
+export const capaDoYoutube = (id) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`
+export const embedDoYoutube = (id, autoplay = true) =>
+  `https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1&playsinline=1${autoplay ? '&autoplay=1' : ''}`
+
+// ── Preço ───────────────────────────────────────────────────────
+const LOCALE_NUM = { pt: 'pt-BR', en: 'en-US', es: 'es-ES' }
+export function formatarPreco(centavos, locale = 'pt', moeda = 'BRL') {
+  return new Intl.NumberFormat(LOCALE_NUM[locale] || 'pt-BR', { style: 'currency', currency: moeda }).format((centavos || 0) / 100)
+}
+/** Preço que o jogador paga (com desconto). null = sem preço ainda; 0 = grátis. */
+export function precoFinal(jogo) {
+  if (jogo.preco == null) return null
+  const d = Math.max(0, Math.min(90, jogo.desconto || 0))
+  return Math.round(jogo.preco * (100 - d) / 100)
+}
+
+// ── Textos do jogo ──────────────────────────────────────────────
+export const textoDoJogo = (jogo, locale) => jogo.textos?.[locale] || jogo.textos?.pt || jogo.textos?.en || {}
+export const nomeDoJogo = (jogo, locale) => jogo.nomes?.[locale] || jogo.nome
+export const logoDoJogo = (jogo, locale) => (jogo.logo ? jogo.logo[locale] || jogo.logo.pt : null)
+export const capaDoJogo = (jogo) => jogo.capa || (jogo.youtube ? capaDoYoutube(idDoYoutube(jogo.youtube)) : null)
+
+// ── Modo demonstração (só no dev) ───────────────────────────────
+// Os painéis de criador e da central abrem com dados de mentira em
+// `?demo` só no `npm run dev`, para revisar a tela sem conta nem banco.
+export function emModoDemo() {
+  if (!import.meta.env.DEV || typeof window === 'undefined') return false
+  return new URLSearchParams(window.location.search).has('demo')
+}
+
+// ── Eventos (visitas e cliques) ─────────────────────────────────
+function idVisitante() {
+  try {
+    let id = localStorage.getItem('ldi-store-visitante')
+    if (!id) { id = crypto.randomUUID(); localStorage.setItem('ldi-store-visitante', id) }
+    return id
+  } catch { return crypto.randomUUID() }
+}
+function dispositivo() {
+  const w = window.innerWidth
+  return w < 700 ? 'celular' : w < 1100 ? 'tablet' : 'desktop'
+}
+let userIdAtual = null
+export function definirUsuarioDaLoja(id) { userIdAtual = id || null }
+
+/** Grava visita ou clique. Nunca trava a tela: erro vira só um aviso no console. */
+export function registrarEvento(evento, { jogo = null, origem = null, params = {}, idioma = null } = {}) {
+  const linha = {
+    visitante: idVisitante(),
+    user_id: userIdAtual,
+    jogo_slug: jogo,
+    evento,
+    origem: origem ? String(origem).slice(0, 60) : null,
+    idioma,
+    dispositivo: dispositivo(),
+    params,
+  }
+  if (import.meta.env.DEV) { console.log('[LDI Store] evento', linha); return }
+  supabase.from('store_eventos').insert(linha).then(({ error }) => {
+    if (error) console.warn('[LDI Store] evento não gravado', error.message)
+  })
+}
+
+// ── Lista de desejos ────────────────────────────────────────────
+// Fica no aparelho na hora (rápido, funciona sem conta). Com conta, espelha
+// em store_desejos para aparecer em qualquer aparelho e no painel.
+const CHAVE_DESEJOS = 'ldi-store-desejos'
+const ouvintes = new Set()
+let desejosCache = null
+function lerDesejos() {
+  if (desejosCache) return desejosCache
+  try { desejosCache = JSON.parse(localStorage.getItem(CHAVE_DESEJOS) || '[]').filter(s => typeof s === 'string') }
+  catch { desejosCache = [] }
+  return desejosCache
+}
+function gravarDesejos(lista) {
+  desejosCache = [...new Set(lista)]
+  try { localStorage.setItem(CHAVE_DESEJOS, JSON.stringify(desejosCache)) } catch { /* sem storage */ }
+  ouvintes.forEach(fn => fn())
+}
+const assinar = (fn) => { ouvintes.add(fn); return () => ouvintes.delete(fn) }
+
+export function useDesejos(userId) {
+  const lista = useSyncExternalStore(assinar, lerDesejos, () => [])
+  useEffect(() => {
+    if (!userId || import.meta.env.DEV) return
+    let ativo = true
+    supabase.from('store_desejos').select('jogo_slug').eq('user_id', userId).then(({ data, error }) => {
+      if (!ativo || error || !data) return
+      const daConta = data.map(r => r.jogo_slug)
+      const soAqui = lerDesejos().filter(s => !daConta.includes(s))
+      if (soAqui.length) supabase.from('store_desejos').upsert(soAqui.map(jogo_slug => ({ user_id: userId, jogo_slug })))
+      gravarDesejos([...daConta, ...lerDesejos()])
+    })
+    return () => { ativo = false }
+  }, [userId])
+
+  return useMemo(() => ({
+    lista,
+    tem: (slug) => lista.includes(slug),
+    alternar: (slug, origem) => {
+      const tinha = lerDesejos().includes(slug)
+      gravarDesejos(tinha ? lerDesejos().filter(s => s !== slug) : [slug, ...lerDesejos()])
+      registrarEvento(tinha ? 'desejo_remove' : 'desejo_add', { jogo: slug, origem })
+      if (userId && !import.meta.env.DEV) {
+        const q = supabase.from('store_desejos')
+        ;(tinha ? q.delete().eq('user_id', userId).eq('jogo_slug', slug) : q.upsert({ user_id: userId, jogo_slug: slug }))
+          .then(({ error }) => { if (error) console.warn('[LDI Store] lista de desejos', error.message) })
+      }
+      return !tinha
+    },
+  }), [lista, userId])
+}
+
+// ── Catálogo ────────────────────────────────────────────────────
+// Local na hora; os jogos publicados dos parceiros chegam do banco em seguida.
+let remotoCache = null
+function deLinha(linha) {
+  const d = linha.dados || {}
+  return {
+    ...d,
+    slug: linha.slug,
+    origem: 'parceiro',
+    preco: linha.preco_centavos,
+    desconto: linha.desconto_pct,
+    moeda: linha.moeda,
+    destaque: linha.destaque,
+    youtube: idDoYoutube(d.youtube),
+  }
+}
+export function useCatalogo() {
+  const [remotos, setRemotos] = useState(remotoCache || [])
+  useEffect(() => {
+    if (remotoCache || import.meta.env.DEV) return
+    let ativo = true
+    supabase.from('store_jogos').select('slug, preco_centavos, desconto_pct, moeda, destaque, dados')
+      .eq('status', 'publicado').order('publicado_em', { ascending: false }).limit(200)
+      .then(({ data, error }) => {
+        if (error) { console.warn('[LDI Store] catálogo do banco', error.message); return }
+        remotoCache = (data || []).map(deLinha)
+        if (ativo) setRemotos(remotoCache)
+      })
+    return () => { ativo = false }
+  }, [])
+  return useMemo(() => {
+    const locais = new Set(CATALOGO_LOCAL.map(j => j.slug))
+    return [...CATALOGO_LOCAL, ...remotos.filter(j => !locais.has(j.slug))]
+  }, [remotos])
+}
+export const jogoPorSlug = (jogos, slug) => jogos.find(j => j.slug === slug) || null
+
+// ── Filtros e ordem ─────────────────────────────────────────────
+export const FILTROS_VAZIOS = { busca: '', generos: [], preco: '', plataformas: [], modos: [], ptbr: false, ordem: 'relevancia' }
+export const FAIXAS_PRECO = ['gratis', 'ate20', 'ate40', 'promocao']
+export const ORDENS = ['relevancia', 'lancamento', 'menor_preco', 'maior_preco', 'nome', 'desconto']
+
+const semAcento = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+
+export function filtrar(jogos, f, locale) {
+  const termo = semAcento(f.busca).trim()
+  const lista = jogos.filter(j => {
+    if (termo) {
+      const tx = textoDoJogo(j, locale)
+      const alvo = semAcento([nomeDoJogo(j, locale), j.nome, j.estudio, tx.tagline, ...(j.generos || [])].join(' '))
+      if (!termo.split(/\s+/).every(p => alvo.includes(p))) return false
+    }
+    if (f.generos.length && !f.generos.some(g => j.generos?.includes(g))) return false
+    if (f.plataformas.length && !f.plataformas.some(p => j.plataformas?.includes(p))) return false
+    if (f.modos.length && !f.modos.some(m => j.modos?.includes(m))) return false
+    if (f.ptbr && !j.idiomas?.includes('pt')) return false
+    const p = precoFinal(j)
+    if (f.preco === 'gratis' && p !== 0) return false
+    if (f.preco === 'ate20' && (p == null || p > 2000)) return false
+    if (f.preco === 'ate40' && (p == null || p > 4000)) return false
+    if (f.preco === 'promocao' && !(j.desconto > 0)) return false
+    return true
+  })
+  const preco = (j) => precoFinal(j) ?? Number.MAX_SAFE_INTEGER
+  const ordens = {
+    relevancia: (a, b) => (b.origem === 'ldi') - (a.origem === 'ldi') || (b.destaque === true) - (a.destaque === true),
+    lancamento: (a, b) => String(b.lancamento || '').localeCompare(String(a.lancamento || '')),
+    menor_preco: (a, b) => preco(a) - preco(b),
+    maior_preco: (a, b) => preco(b) - preco(a),
+    nome: (a, b) => nomeDoJogo(a, locale).localeCompare(nomeDoJogo(b, locale)),
+    desconto: (a, b) => (b.desconto || 0) - (a.desconto || 0),
+  }
+  return [...lista].sort(ordens[f.ordem] || ordens.relevancia)
+}
+
+export const filtrosAtivos = (f) =>
+  f.generos.length + f.plataformas.length + f.modos.length + (f.preco ? 1 : 0) + (f.ptbr ? 1 : 0)
