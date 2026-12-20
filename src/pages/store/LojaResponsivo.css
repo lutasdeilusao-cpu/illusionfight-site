@@ -120,7 +120,6 @@
   html.is-wide .lp-abas { margin: 0; padding: 0; }
   html.is-wide .lp-kpis--8 { grid-template-columns: repeat(4, 1fr); }
   html.is-wide .lp-tabela-rola { margin: 0; padding: 0; }
-  html.is-wide .lp-grafico__barras { height: 160px; }
   html.is-wide .lp-editor { grid-template-columns: minmax(0, 1fr) 340px; gap: 36px; align-items: start; }
   html.is-wide .lp-previa { position: sticky; top: 132px; }
   html.is-wide .lp-form__acoes { grid-template-columns: auto auto; justify-content: start; }

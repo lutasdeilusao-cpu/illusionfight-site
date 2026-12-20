@@ -152,7 +152,7 @@ function Central({ demo = false }) {
               <Kpi rotulo={t('store.central.kpi.cliques')} valor={cliques.toLocaleString(locale)} />
               <Kpi rotulo={t('store.central.kpi.conversao')} valor={pct(v.pedidos || 0, visitas)} />
             </div>
-            <GraficoDias dados={r.por_dia} titulo={t('store.criador.resumo.por_dia')} />
+            <GraficoDias key={dias} periodo={dias} dados={r.por_dia} titulo={t('store.criador.resumo.por_dia')} />
             <TabelaPorJogo linhas={r.por_jogo} nomeDe={nomeDe} extra={{ titulo: t('store.central.tabela.vendas'), valor: (l) => vendasPorJogo[l.jogo_slug] || 0 }} />
             <p className="lp-nota">{t('store.central.aviso_dados')}</p>
           </div>
