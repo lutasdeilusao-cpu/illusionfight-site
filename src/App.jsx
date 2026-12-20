@@ -1,5 +1,5 @@
 import { Suspense, useState, useEffect, useRef, useCallback } from 'react'
-import { Navigate, Routes, Route, useLocation, useParams } from 'react-router-dom'
+import { Navigate, Routes, Route, useLocation, useMatch, useParams } from 'react-router-dom'
 import lazyWithReload from './lib/lazyWithReload'
 import { ROTA_PAINEL } from './lib/painelColeta'
 import { useReader } from './context/ReaderContext'
@@ -189,6 +189,7 @@ function ModoTela({ leitura }) {
 
 export default function App() {
   const { readerMode } = useReader()
+  const naLoja = useMatch('/ldi-store/*') !== null
   const [searchOpen, setSearchOpen] = useState(false)
   const fecharBusca = useCallback(() => setSearchOpen(false), [])
   const [deferredUiReady, setDeferredUiReady] = useState(false)
@@ -350,7 +351,7 @@ export default function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
       </div>
-      <Footer hidden={readerMode} />
+      <Footer hidden={readerMode || naLoja} />
       <TrialBanner hidden={readerMode} />
       </Suspense>
       {/* lendo um capítulo: nada por cima do texto (aviso, rádio, conquista, cookies) */}

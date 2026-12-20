@@ -2,6 +2,12 @@
  {
   "data": "2026-12-20",
   "area": "Ldi-store",
+  "texto": "centralizar ofertas e destacar o maior desconto ativo",
+  "versao": "10.488.21"
+ },
+ {
+  "data": "2026-12-20",
+  "area": "Ldi-store",
   "texto": "padronizar dimensões e alinhamento de todos os cards da vitrine",
   "versao": "10.488.20"
  },
@@ -892,11 +898,5 @@
   "area": "Jack Dream Beer",
   "texto": "avisos bloqueados explicados, jogo apagado em conflito de save; bot de caos com jogador novo, multitoque, saída da luta, cura e cervejas",
   "versao": "10.487.72"
- },
- {
-  "data": "2026-12-05",
-  "area": "Jack Dream Beer",
-  "texto": "chão preso ao cenário, inimigos entram andando, faixas em diagonal estilo beat'em up",
-  "versao": "10.487.71"
  }
 ]
