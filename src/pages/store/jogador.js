@@ -70,10 +70,10 @@ export function missoesDeHoje() {
   const n = MISSOES_DIARIAS.length
   return [0, 1, 2].map(k => MISSOES_DIARIAS[(d + k * 2) % n])
 }
-const HOJE_VAZIO = () => ({ dia: hojeStr(), cont: {}, vistos: {}, demoSeg: 0, feitas: [] })
+const HOJE_VAZIO = () => ({ dia: hojeStr(), cont: {}, vistos: {}, demoSeg: 0, feitas: [], cupomPontosHoje: 0 })
 export const hojeDe = (s) => (s.hoje?.dia === hojeStr() ? s.hoje : HOJE_VAZIO())
 
-const VAZIO = () => ({ xp: 0, cont: {}, vistos: {}, generos: [], conquistas: [], missoes: [], biblioteca: [], demoSeg: {}, favoritos: [], hoje: null })
+const VAZIO = () => ({ xp: 0, cont: {}, vistos: {}, generos: [], conquistas: [], missoes: [], biblioteca: [], demoSeg: {}, favoritos: [], hoje: null, cupomPontos: 0 })
 let estado = null
 const ouvintesEstado = new Set()
 const ouvintesFeito = new Set()
@@ -101,28 +101,57 @@ export function nivelDe(xp) {
   return { nivel: n + 1, base, prox, falta: prox - xp, pct: Math.min(100, Math.round(((xp - base) / (prox - base)) * 100)), titulo: TITULOS[Math.min(n, TITULOS.length - 1)] }
 }
 
+// Cupom acumulável (modelo do Isaias, 20/12): cada missão/conquista soma
+// 0,5% de cupom; só pode usar a partir de 5% e o teto é 10%. Trava diária
+// de 2 pontos (1%/dia): ninguém fecha o cupom num dia só — 5% pede no
+// mínimo 5 dias de visita e 10% pede 10 dias. É o gancho de retorno:
+// "jogo novo, assista ao trailer, avance seu cupom".
+export const CUPOM_PONTO_PCT = 0.5
+export const CUPOM_MIN_PONTOS = 10 // 5%
+export const CUPOM_MAX_PONTOS = 20 // 10%
+export const CUPOM_TETO_DIA = 2 // pontos por dia = 1%/dia
+export const cupomPctDe = (pontos) => Math.min(CUPOM_MAX_PONTOS, Math.max(0, pontos || 0)) * CUPOM_PONTO_PCT
+// Retorna false quando a trava do dia segura o ponto: nesse caso o feito
+// NÃO é consumido e volta a valer amanhã (nada de queimar conquista única).
+function avancarCupom(s, feito) {
+  s.cupomPontos = Math.min(CUPOM_MAX_PONTOS, s.cupomPontos || 0)
+  if (s.cupomPontos >= CUPOM_MAX_PONTOS) return true
+  if ((s.hoje?.cupomPontosHoje || 0) >= CUPOM_TETO_DIA) { feito.cupomTravaDia = true; return false }
+  s.cupomPontos += 1
+  if (s.hoje) s.hoje.cupomPontosHoje = (s.hoje.cupomPontosHoje || 0) + 1
+  feito.cupomAvanco = CUPOM_PONTO_PCT
+  feito.cupomPct = cupomPctDe(s.cupomPontos)
+  return true
+}
+
 // Confere conquistas novas depois de cada mudança e soma o XP delas.
 function conferirConquistas(s, feitos) {
   const h = s.hoje
   if (h) {
     for (const m of missoesDeHoje()) {
       if (h.feitas.includes(m.id) || m.progresso(h) < m.meta) continue
+      const f = { tipo: 'missao', id: m.id, xp: m.xp, ico: m.ico }
+      if (!avancarCupom(s, f)) continue
       h.feitas = [...h.feitas, m.id]
       s.xp += m.xp
-      feitos.push({ tipo: 'missao', id: m.id, xp: m.xp, ico: m.ico })
+      feitos.push(f)
     }
   }
   for (const m of MISSOES) {
     if (s.missoes.some(x => x.id === m.id) || m.progresso(s) < m.meta) continue
+    const f = { tipo: 'missao', id: m.id, xp: m.xp, ico: m.ico }
+    if (!avancarCupom(s, f)) continue
     s.missoes = [...s.missoes, { id: m.id, em: new Date().toISOString() }]
     s.xp += m.xp
-    feitos.push({ tipo: 'missao', id: m.id, xp: m.xp, ico: m.ico })
+    feitos.push(f)
   }
   for (const c of CONQUISTAS) {
     if (s.conquistas.some(x => x.id === c.id) || !c.teste(s)) continue
+    const f = { tipo: 'conquista', id: c.id, xp: c.xp, ico: c.ico }
+    if (!avancarCupom(s, f)) continue
     s.conquistas = [...s.conquistas, { id: c.id, em: new Date().toISOString() }]
     s.xp += c.xp
-    feitos.push({ tipo: 'conquista', id: c.id, xp: c.xp, ico: c.ico })
+    feitos.push(f)
   }
 }
 
@@ -181,7 +210,8 @@ export function registrarComparacao() {
 export function registrarCompra(jogos, cupom = null, recibo = null) {
   return aplicar((s, feitos) => {
     if (recibo) s.recibosDemo = [recibo, ...(s.recibosDemo || [])].slice(0, 30)
-    if (cupom?.desconto && !cupom.permanente) {
+    if (cupom?.desconto && cupom.id === 'acumulo') s.cupomPontos = 0
+    else if (cupom?.desconto && !cupom.permanente) {
       s.cuponsUsados = { ...s.cuponsUsados, [cupom.id]: cupom.dia }
     }
     const novos = jogos.filter(j => !s.biblioteca.some(b => b.slug === j.slug))
@@ -229,14 +259,7 @@ const HORA = 3600000
 // 90% e loja com 10%, ou seja, a divisão 90/10 do líquido vale sobre o
 // valor já com desconto. Um cupom por compra, teto por cupom.
 export const CUPONS = [
-  { id: 'boas', valor: 300, minimo: 1400 },
-  { id: 'favorito', pct: 10, teto: 800, conquista: 'primeiro_desejo', permanente: true },
-  { id: 'explorador', pct: 5, teto: 500, conquista: 'explorador', dias: 30 },
-  { id: 'demo5', pct: 10, teto: 1000, conquista: 'demo_5min', dias: 30 },
-  { id: 'missoes', pct: 10, teto: 1000, conquista: 'missoes3', dias: 30 },
-  { id: 'almoco', valor: 600, minimo: 2000, inicio: 11, fim: 15 },
-  { id: 'cinema', pct: 25, teto: 1200, conquista: 'cinefilo', inicio: 18, fim: 23 },
-  { id: 'dupla', valor: 800, minimo: 2500, missao: 'comparar', horas: 24, quantidade: 2 },
+  { id: 'acumulo', teto: 1000 },
 ]
 const fuso = new Intl.DateTimeFormat('sv-SE', {
   timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit',
@@ -250,30 +273,20 @@ export function horaLoja(instante) {
 }
 
 export function calcularCupons(jogador, conta, agora, escolha = 'auto') {
-  const { dia, hora, minutos } = horaLoja(agora)
+  const { dia, hora } = horaLoja(agora)
   const total = conta?.total || 0
   const base = conta ? (conta.totalElegivelCupons ?? total) : 0
+  const pontos = Math.min(CUPOM_MAX_PONTOS, Math.max(0, jogador.cupomPontos || 0))
+  const pct = cupomPctDe(pontos)
   const cupons = CUPONS.map(c => {
-    const feito = c.missao
-      ? jogador.missoes.find(m => m.id === c.missao)
-      : jogador.conquistas.find(a => a.id === c.conquista)
-    const trava = (c.conquista || c.missao) && !feito
-    const uso = jogador.cuponsUsados?.[c.id]
-    const usado = !c.permanente && (c.inicio ? uso === dia : Boolean(uso))
-    const ate = feito && (c.horas || c.dias) ? Date.parse(feito.em) + (c.horas || c.dias * 24) * HORA : null
-    const fechado = c.inicio && (minutos < c.inicio * 60 || minutos >= c.fim * 60)
-    const faltam = Math.max(0, (c.minimo || 0) - total)
-    const estado = trava ? 'bloqueado' : usado ? 'usado'
-      : ate && agora >= ate ? 'expirado' : fechado ? 'fechado'
-      : !conta ? 'livre' : base <= 0 ? 'sem_jogo_autorizado'
-      : (conta.itens.length < (c.quantidade || 1)) ? 'itens'
-      : faltam ? 'minimo' : 'livre'
-    const valor = c.valor || Math.min(c.teto, Math.round(base * c.pct / 100))
+    const estado = pontos < CUPOM_MIN_PONTOS ? 'acumulando'
+      : !conta ? 'livre' : base <= 0 ? 'sem_jogo_autorizado' : 'livre'
+    const valor = Math.min(c.teto, Math.round(base * pct / 100))
     const desconto = estado === 'livre' ? Math.min(base, valor) : 0
-    return { ...c, estado, desconto, faltam, dia, ate }
+    return { ...c, pct, pontos, estado, desconto, faltam: 0, dia, ate: null }
   })
-  const disponiveis = cupons.filter(c => c.estado === 'livre').sort((a, b) => b.desconto - a.desconto)
+  const disponiveis = cupons.filter(c => c.estado === 'livre')
   const melhor = disponiveis[0]
   const ativo = escolha === 'auto' ? melhor : disponiveis.find(c => c.id === escolha)
-  return { cupons, disponiveis, melhor, ativo, hora, agora, total: total - (ativo?.desconto || 0) }
+  return { cupons, disponiveis, melhor, ativo, hora, agora, total: total - (ativo?.desconto || 0), cupomPontos: pontos, cupomPct: pct }
 }

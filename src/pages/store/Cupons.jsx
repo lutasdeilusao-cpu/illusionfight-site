@@ -58,7 +58,7 @@ export function Carteira({ carteira, carrinho = false, compacta = false }) {
   const { ativo, melhor, escolha, escolher, disponiveis, cupons, hora, desvio, simular, agora, jogador } = carteira
   const dinheiro = n => formatarPreco(n, locale)
   const txt = (k, dados) => t('store.cupons.' + k, dados)
-  const valor = c => c.pct ? c.pct + '%' : dinheiro(c.valor)
+  const valor = c => (c.pct || 0).toLocaleString(locale === 'en' ? 'en-US' : 'pt-BR') + '%'
   const fechar = () => ref.current?.close()
   const aplicar = id => { escolher(id); fechar() }
   const abertos = carrinho ? disponiveis : cupons.filter(c => c.estado === 'livre')
@@ -111,11 +111,9 @@ export function Carteira({ carteira, carrinho = false, compacta = false }) {
             )}
             {[...abertos, ...outros].map(c => {
               const livre = c.estado === 'livre'
-              const bloqueado = c.estado === 'bloqueado'
+              const bloqueado = c.estado === 'acumulando'
               const aplicado = carrinho && ativo?.id === c.id
-              const tempo = Math.max(0, Math.ceil((c.ate - agora) / 60000))
-              const progresso = c.id === 'cinema' ? Math.min(3, jogador.cont.trailer || 0) : 0
-              const destino = c.missao ? '/desejos' : c.id === 'cinema' ? '/machick-2' : '/buscar?ordem=menor_preco'
+              const destino = '/buscar?ordem=menor_preco'
               return (
                 <article key={c.id} data-cupom={c.id} className={`lc-ticket${livre ? ' livre' : ''}${aplicado ? ' escolhido' : ''}`}>
                   <div className="lc-valor">
@@ -125,9 +123,8 @@ export function Carteira({ carteira, carrinho = false, compacta = false }) {
                   </div>
                   <div className="lc-dados">
                     <h3>{txt(c.id)}</h3>
-                    <p>{txt(c.id + '_regra', { minimo: dinheiro(c.minimo), inicio: c.inicio, fim: c.fim })}</p>
-                    {bloqueado && <p className="lc-avanco">{txt(c.id + '_meta', { n: progresso })}</p>}
-                    {livre && c.ate && <p>{txt('restante', { h: Math.floor(tempo / 60), m: tempo % 60 })}</p>}
+                    <p>{txt(c.id + '_regra')}</p>
+                    <p className="lc-avanco">{txt('acumulo_progresso', { pct: valor(c), faltam: Math.max(0, 5 - (c.pct || 0)).toLocaleString(locale === 'en' ? 'en-US' : 'pt-BR') })}</p>
                     <b>{aplicado ? txt('selecionado') : txt(c.estado, { valor: dinheiro(c.faltam) })}</b>
                     {carrinho && livre && (
                       <button type="button" className="lc-usar" onClick={() => aplicar(aplicado ? 'nenhum' : c.id)}>
