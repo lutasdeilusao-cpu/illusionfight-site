@@ -406,6 +406,7 @@
       "sub": "The games you want to play. Tap the heart on any game to save it here.",
       "vazio": "Your wishlist is empty.",
       "vazio_cta": "Browse the store",
+      "um_item": "1 game on your list",
       "total": "{n} games on your list",
       "remover": "Remove from list",
       "em_promocao": "{n}% off now",

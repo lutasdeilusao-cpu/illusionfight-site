@@ -406,6 +406,7 @@
       "sub": "Los juegos que quieres jugar. Toca el corazón en cualquier juego para guardarlo aquí.",
       "vazio": "Tu lista está vacía.",
       "vazio_cta": "Explorar la tienda",
+      "um_item": "1 juego en la lista",
       "total": "{n} juegos en la lista",
       "remover": "Quitar de la lista",
       "em_promocao": "{n}% off ahora",

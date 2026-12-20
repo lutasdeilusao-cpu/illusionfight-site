@@ -32,3 +32,28 @@ for (const prefixo of ['', '/pt', '/es']) {
     writeFileSync(arquivo, html)
   }
 }
+
+// Só no portal, após copiar a SPA. Evita passar pelo 404 do GitHub Pages
+// nos links antigos e preserva os parâmetros e o fragmento de retorno.
+const rotasAntigas = [
+  '', 'buscar', 'desejos', 'carrinho', 'conta', 'login', 'cadastro', 'criador', 'central',
+  'envie-seu-jogo', 'como-voce-recebe', 'launcher', 'painel-demo', 'creators', 'creators/destaques',
+  'termos', 'privacidade', 'contato',
+]
+const catalogo = readFileSync(resolve('src/pages/store/catalogo.js'), 'utf8')
+for (const [, slug] of catalogo.matchAll(/\bslug:\s*['"]([a-z0-9-]+)['"]/g)) {
+  rotasAntigas.push(slug, slug + '/demo')
+}
+for (const prefixo of ['', '/pt', '/es']) {
+  for (const base of ['ldi-store', 'store']) {
+    for (const rota of rotasAntigas) {
+      const pasta = resolve(dist + prefixo, base, rota)
+      const url = origem + prefixo + '/' + rota
+      mkdirSync(pasta, { recursive: true })
+      writeFileSync(pasta + '/index.html', `<!doctype html><meta charset="utf-8">
+<link rel="canonical" href="${url}">
+<script>location.replace("${url}" + location.search + location.hash)</script>
+<noscript><meta http-equiv="refresh" content="0;url=${url}"></noscript>`)
+    }
+  }
+}

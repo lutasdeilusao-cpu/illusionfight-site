@@ -26,7 +26,7 @@ export default function StoreDesejos() {
       <section className="ls-desejos">
         <header className="ls-desejos__topo">
           <h1 className="ls-pagina__nome">{t('store.desejos.titulo')}</h1>
-          <p className="ls-sub">{itens.length ? t('store.desejos.total', { n: itens.length }) : t('store.desejos.sub')}</p>
+          <p className="ls-sub">{itens.length ? t(itens.length === 1 ? 'store.desejos.um_item' : 'store.desejos.total', { n: itens.length }) : t('store.desejos.sub')}</p>
         </header>
 
         <p className={`ls-desejos__conta${user ? ' is-on' : ''}`}>

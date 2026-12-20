@@ -55,3 +55,12 @@ test('acesso no subdomínio preserva área e retorno sem o prefixo do portal', a
     else globalThis.window = anterior
   }
 })
+
+test('lista de desejos tem singular e plural nos três idiomas', () => {
+  for (const idioma of ['pt', 'en', 'es']) {
+    const { desejos } = JSON.parse(fs.readFileSync('src/i18n/store/' + idioma + '.json')).store
+    assert.match(desejos.um_item, /^1 /)
+    assert.match(desejos.total, /\{n\}/)
+    assert.notEqual(desejos.um_item, desejos.total.replace('{n}', '1'))
+  }
+})
