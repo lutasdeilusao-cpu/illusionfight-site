@@ -1,101 +1,101 @@
 {
   "store": {
     "acesso": {
-      "escolher": "Choisissez votre espace",
-      "area": "Type de compte",
+      "escolher": "Choisir un espace",
+      "area": "Se connecter en tant que",
       "cliente": "Client",
       "dev": "Développeur",
       "creator": "Créateur",
       "cliente_sub": "Votre compte et votre bibliothèque de jeux.",
       "dev_sub": "Vos jeux et ventes dans le tableau de bord du studio.",
       "creator_sub": "Vos liens de promotion et vos gains par vente.",
-      "carrinho_sub": "Retournez à votre panier pour procéder au paiement.",
-      "desejos_sub": "Revenez à votre liste de souhaits.",
+      "carrinho_sub": "Retourner au panier pour finaliser l’achat",
+      "desejos_sub": "Revenir à la liste de souhaits",
       "continuar": "Continuer"
     },
     "vp": {
       "todos": "Tous les jeux",
-      "dias": "Jours {n}",
+      "dias": "{n} jours",
       "periodo": "Période",
-      "vendas": "Ventes payantes",
-      "dia": "Ventes quotidiennes",
+      "vendas": "Ventes réglées",
+      "dia": "Ventes par jour",
       "bruto": "Revenu brut",
-      "media": "Commande moyenne",
-      "jogos": "Performances par jeu",
-      "trafego": "Visites et interactions en studio · 30 derniers jours",
+      "media": "Panier moyen",
+      "jogos": "Résultats par jeu",
+      "trafego": "Visites et interactions en ligne · 30 derniers jours",
       "vazio": "Aucune commande pendant cette période.",
       "ambiente": "Environnement",
-      "teste": "Tester",
-      "real": "En direct",
+      "teste": "Test",
+      "real": "Production",
       "moeda": "Devise",
       "erro": "Impossible de charger les commandes.",
-      "tentar": "Réessayez",
+      "tentar": "Réessayer",
       "mais": "Afficher plus de commandes",
-      "aviso": "Les montants des tests ne peuvent pas être retirés.",
-      "hoje": "Aujourd'hui"
+      "aviso": "Montants fictifs, aucun retrait possible.",
+      "hoje": "Aujourd’hui"
     },
     "segura": {
       "indisponivel": "Téléchargement et paiement en préparation",
-      "teste": "Environnement de test international en USD. Pas de frais réels ni Pix. Taxes calculées à la caisse.",
-      "login": "Connectez-vous",
-      "espera": "En attente de confirmation. Contactez le support si le jeu n'apparaît pas.",
-      "vazia": "Pas de jeux ici pour l'instant.",
-      "build": "Test de livraison · Puzzle Tama hors ligne (ZIP). Extrayez et ouvrez index.html.",
+      "teste": "Environnement de test international en USD. Aucun débit réel. Pix indisponible. Taxes calculées au paiement.",
+      "login": "Se connecter",
+      "espera": "En attente de confirmation. Contactez le support si le jeu n’apparaît pas.",
+      "vazia": "Pas de jeux ici pour l’instant.",
+      "build": "Test de distribution · Puzzle Tama hors ligne (ZIP). Décompressez l’archive et ouvrez index.html.",
       "comprar": "Tester le paiement",
-      "baixar": "Télécharger l'essai",
+      "baixar": "Télécharger la version de test",
       "jogar": "Jouer",
       "erro": "Indisponible. Actualisez la page ou contactez le support.",
       "ajuda": "Assistance, remboursements et suppression des données",
-      "privacidade": "Nous utilisons votre compte pour livrer des jeux et des contacts de studio pour évaluer les soumissions. Les soumissions rejetées sont supprimées après 180 jours.",
-      "pausa": "Les soumissions sont temporairement suspendues.",
-      "email": "Décision enregistrée. Envoi du courrier électronique non confirmé."
+      "privacidade": "Votre compte sert à vous fournir vos jeux et les coordonnées du studio à évaluer les propositions. Les propositions refusées sont supprimées après 180 jours.",
+      "pausa": "Les candidatures sont temporairement suspendues.",
+      "email": "Décision enregistrée. Envoi de l’e-mail non confirmé."
     },
     "cupons": {
-      "titulo": "Mes bons de réduction",
-      "abertos": "Disponible maintenant · {n}",
-      "chamada": "Terminez des missions et économisez jusqu'à 10%",
+      "titulo": "Mes coupons",
+      "abertos": "Coupons disponibles · {n}",
+      "chamada": "Accomplissez des missions pour cumuler jusqu’à 10 % de remise",
       "abrir": "Voir les coupons",
-      "trocar": "Changement",
-      "beta": "MAGASIN LDI · SIMULATION",
+      "trocar": "Modifier",
+      "beta": "LDI STORE · SIMULATION",
       "fechar": "Fermer le portefeuille",
-      "regra": "Un coupon par commande, après offres et bundles, uniquement sur les jeux dont le développeur a activé les coupons clients. La remise est répartie proportionnellement : développeur 90%, magasin 10%. Les missions et les succès ne demandent jamais d'argent : chacun ajoute un coupon de 0,5% (max 1% par jour), utilisable du 5% au 10%.",
+      "regra": "Un coupon par commande, après les promotions et les offres groupées, sur les jeux dont le développeur autorise les coupons. Le développeur prend en charge 90 % de la remise et la boutique 10 %. Les missions et les succès sont gratuits. Chacun ajoute 0,5 % de remise (1 % par jour maximum). Le coupon est utilisable dès 5 %, dans la limite de 10 %.",
       "brasilia": "Heure de Brasilia",
-      "simulada": "Temps simulé",
-      "relogio": "Essayez d'autres fois",
-      "escopo": "N'affecte que les coupons dans cet onglet. Les temps sont à l’heure de Brasilia. +24h montre cette heure demain.",
-      "real": "Temps réel",
-      "desconto": "éteint",
-      "teto": "jusqu'à {valor}",
+      "simulada": "Heure simulée",
+      "relogio": "Simuler un autre horaire",
+      "escopo": "Seuls les coupons de cet onglet sont concernés. Les horaires suivent l’heure de Brasilia. « +24 h » affiche demain à l’heure actuelle.",
+      "real": "Heure actuelle",
+      "desconto": "de remise",
+      "teto": "jusqu’à {valor}",
       "boas": "Bienvenue",
-      "boas_regra": "Dépensez {minimo} ou plus. À usage unique, sans péremption.",
-      "favorito": "Coeur indépendant",
-      "favorito_regra": "Permanente. Valable sur chaque commande, sans minimum.",
+      "boas_regra": "Dès {minimo} d’achat. Une seule utilisation, sans date d’expiration.",
+      "favorito": "Cœur indé",
+      "favorito_regra": "Valable sans limite de durée sur toutes les commandes, sans minimum d’achat.",
       "favorito_meta": "Enregistrez votre premier jeu dans votre liste de souhaits.",
       "almoco": "Pause déjeuner",
-      "almoco_regra": "{inicio} : 00–{fim} : 00, une fois par jour. {minimo} minimum.",
-      "cinema": "Soirée cinéma",
-      "cinema_regra": "{inicio} : 00–{fim} : 00, une fois par jour. Pas de minimum.",
+      "almoco_regra": "{inicio}:00–{fim}:00, une fois par jour. Minimum d’achat de {minimo}.",
+      "cinema": "Soirée jeux",
+      "cinema_regra": "{inicio}:00–{fim}:00, une fois par jour. Sans minimum d’achat.",
       "cinema_meta": "Regardez les bandes-annonces de 3 jeux différents · {n}/3",
-      "dupla": "Duo d'or",
-      "dupla_regra": "2 jeux ou plus totalisant {minimo} ou plus. Utiliser une fois dans les 24 heures suivant la comparaison.",
+      "dupla": "Duo d’or",
+      "dupla_regra": "Au moins 2 jeux pour un total de {minimo} ou plus. Une seule utilisation dans les 24 h suivant la comparaison.",
       "dupla_meta": "Comparez deux jeux sur votre liste de souhaits.",
       "livre": "Disponible",
       "bloqueado": "Verrouillé",
-      "fechado": "En dehors des heures d'activité",
+      "fechado": "Hors créneau",
       "expirado": "Expiré",
       "usado": "Déjà utilisé",
       "itens": "Choisissez au moins deux jeux",
-      "minimo": "{valor} en deçà du minimum",
+      "minimo": "Encore {valor} pour atteindre le minimum",
       "restante": "Expire dans {h} h {m} min",
       "selecionado": "Appliqué",
-      "retirar": "Supprimer le coupon",
-      "usar": "Enregistrer le {valor}",
+      "retirar": "Retirer le coupon",
+      "usar": "Économiser {valor}",
       "voltar": "Voir la commande · {valor}",
       "explorar": "Parcourir les jeux",
       "missao": "Commencer la mission",
       "auto": "Meilleure remise",
       "nenhum": "Pas de coupon",
-      "melhor": "Utilisez la meilleure remise · {valor}",
+      "melhor": "Utiliser la meilleure remise · {valor}",
       "aplicado": "{nome} · −{valor}",
       "sem": "Aucun coupon appliqué",
       "indisponivel": "Coupon indisponible pour cette commande",
@@ -104,79 +104,79 @@
       "ganhou": "{nome}",
       "recibo": "Total simulé · {valor}",
       "explorador": "Explorateur",
-      "explorador_regra": "Succès pour explorer 3 genres. A usage unique, valable 30 jours.",
+      "explorador_regra": "Succès pour avoir exploré 3 genres. Usage unique, valable 30 jours.",
       "explorador_meta": "Explorez 3 genres différents.",
-      "demo5": "Démo jouée",
-      "demo5_regra": "Succès pour avoir joué 5 minutes à une démo. A usage unique, valable 30 jours.",
+      "demo5": "Démo essayée",
+      "demo5_regra": "Succès pour avoir joué 5 minutes à une démo. Usage unique, valable 30 jours.",
       "demo5_meta": "Jouez 5 minutes à une démo.",
       "missoes": "Missions accomplies",
-      "missoes_regra": "Succès pour avoir accompli 3 missions. A usage unique, valable 30 jours.",
-      "missoes_meta": "Terminez 3 missions de magasin.",
-      "sem_jogo_autorizado": "Aucun jeu dans cette commande n'accepte les coupons",
+      "missoes_regra": "Succès pour avoir accompli 3 missions. Usage unique, valable 30 jours.",
+      "missoes_meta": "Terminez 3 missions de la boutique.",
+      "sem_jogo_autorizado": "Aucun jeu dans cette commande n’accepte les coupons",
       "autorizado": "Ce jeu accepte les coupons clients",
-      "acumulo": "Coupon maison",
-      "acumulo_regra": "Chaque mission et réalisation ajoute 0.5% (max 1% par jour). À utiliser de 5% à 10%, uniquement sur les jeux activés par le développeur. Un coupon par commande ; son utilisation réinitialise la balance.",
-      "acumulo_progresso": "Vous avez sauvegardé le {pct}. {faltam}% à emporter avant de pouvoir l'utiliser.",
-      "acumulando": "Économisez – revenez demain pour en ajouter davantage",
-      "avancou": "Le coupon a augmenté : maintenant {pct} % économisé",
+      "acumulo": "Coupon de la boutique",
+      "acumulo_regra": "Chaque mission ou succès ajoute 0,5 % de remise (1 % par jour maximum). Le coupon est utilisable dès 5 % et plafonné à 10 %, sur les jeux autorisés par leur développeur. Un coupon par commande. Le cumul repart à zéro après utilisation.",
+      "acumulo_progresso": "Remise cumulée de {pct}. Encore {faltam} % avant de pouvoir l’utiliser.",
+      "acumulando": "Remise en cours · Revenez demain pour la compléter",
+      "avancou": "Votre remise atteint maintenant {pct} %",
       "trava_dia": "Coupon : plafond journalier atteint, revenez demain"
     },
     "creem": {
-      "continuar": "Continuer avec Creem · Démo",
-      "titulo": "Vérifiez votre commande",
+      "continuar": "Continuer avec Creem · Simulation",
+      "titulo": "Vérifier la commande",
       "teste": "Simulation locale. Vous ne serez pas facturé.",
       "cartao": "Carte de test",
       "confirmar": "Simuler le paiement de {valor}",
-      "cancelar": "Retour au panier",
+      "cancelar": "Retourner au panier",
       "recibos": "Reçus de test",
       "real": {
-        "pagar": "Payez avec Creem · mode test",
-        "indo": "Ouverture du Creem…",
-        "login": "Connectez-vous pour acheter : le jeu est enregistré sur votre compte.",
-        "um_por_vez": "Ce jeu propose un véritable paiement : achetez un jeu à la fois.",
+        "pagar": "Payer avec Creem · Mode test",
+        "indo": "Ouverture de Creem…",
+        "login": "Connectez-vous pour acheter : le jeu est enregistré sur votre compte.",
+        "um_por_vez": "Avec Creem, vous ne pouvez acheter qu’un jeu à la fois.",
         "ja_tem": "Ce jeu est déjà dans votre bibliothèque.",
-        "erro": "Impossible d'ouvrir la caisse pour le moment. Réessayez sous peu.",
+        "erro": "Impossible d’ouvrir la page de paiement. Réessayez dans quelques instants.",
         "confirmando": "Paiement reçu. Confirmation avec Creem…",
-        "chegou": "C'est fait ! Le jeu est dans votre bibliothèque.",
+        "chegou": "C’est fait ! Le jeu est dans votre bibliothèque.",
         "selo": "Acheté avec Creem"
       }
     },
     "machick": {
-      "repetir": "Réessayer la bande-annonce",
-      "positivas": "{n}% d'avis positifs",
+      "repetir": "Relancer la bande-annonce",
+      "positivas": "{n} % d’avis positifs",
       "resumo": "Steam · {n} avis au 20 décembre 2026",
-      "gameplay": "Voyez comment ça joue",
+      "gameplay": "Découvrir le gameplay",
       "varinhas": "Baguettes",
       "magias": "Sorts",
       "acessorios": "Accessoires",
       "reliquias": "Reliques",
-      "chefes": "Patrons",
-      "recursos": "Caractéristiques du Steam",
-      "conquistas": "Réalisations {n}",
-      "funcoes": "Cartes à collectionner, Steam Cloud, classements et partage familial. Prise en charge complète du contrôleur.",
+      "chefes": "Boss",
+      "recursos": "Fonctionnalités de la version Steam",
+      "conquistas": "{n} succès",
+      "funcoes": "Cartes à collectionner, Steam Cloud, classements et partage familial. Prise en charge complète des manettes.",
       "idiomas": "Interface et sous-titres en 30 langues",
-      "extras": "Modules complémentaires Machick 2",
+      "extras": "Contenu additionnel de Machick 2",
       "journey": "Suivez Wuchick sur quatre cartes inspirées de la mythologie chinoise.",
       "trilha": "Écoutez la bande originale officielle des aventures et des batailles.",
-      "todas": "Voir toutes les réalisations",
+      "todas": "Voir tous les succès",
       "separado": "Ces extras ne sont pas inclus dans le jeu de base.",
       "linguas": "Anglais, Portugais du Brésil, Français, Allemand, Chinois simplifié, Chinois traditionnel, Italien, Espagnol - Espagne, Arabe, Bulgare, Tchèque, Danois, Néerlandais, Finnois, Grec, Hongrois, Indonésien, Japonais, Coréen, Norvégien, Polonais, Portugais du Portugal, Roumain, Russe, Espagnol - Amérique latine, Suédois, Thaï, Turc, Ukrainien, Vietnamien"
     },
     "escolha": {
       "ofertas": "Offres sur votre liste de souhaits",
-      "testar": "Essayez avant de choisir",
+      "testar": "Essayer avant de choisir",
       "demo": "Démo disponible",
-      "simular": "Simulez un achat sans frais",
-      "feita": "Terminé",
+      "simular": "Simuler un achat sans débit",
+      "feita": "Terminée",
       "missao": "{xp} XP",
-      "salvar": "Enregistrez un jeu supplémentaire pour comparer",
+      "salvar": "Ajoutez un autre jeu pour comparer",
       "jogo": "Jeu {n}",
       "fechar": "Masquer la comparaison",
-      "comparar": "Comparez côte à côte"
+      "comparar": "Comparer côte à côte"
     },
     "marca": "LDI Store",
-    "meta_title": "LDI Store · Jeux indépendants",
-    "meta_desc": "Découvrez LDI Tama, LDI Lendas et les jeux des studios indépendants chez LDI Store.",
+    "meta_title": "LDI Store · Boutique de jeux indépendants",
+    "meta_desc": "Découvrez LDI Tama, LDI Lendas et les jeux de studios indépendants sur LDI Store.",
     "nav": {
       "inicio": "Accueil",
       "buscar": "Rechercher",
@@ -190,14 +190,14 @@
       "carrinho": "Panier"
     },
     "busca": {
-      "placeholder": "Rechercher des jeux, des studios, des genres",
+      "placeholder": "Jeux, studios, genres",
       "limpar": "Effacer la recherche",
-      "rotulo": "Rechercher dans le magasin"
+      "rotulo": "Rechercher dans la boutique"
     },
-    "aviso_exemplo": "Bêta : les jeux marqués comme exemples sont fictifs, juste pour montrer le magasin. Photos d’Unsplash et vidéos de Pixabay.",
+    "aviso_exemplo": "Bêta : les jeux signalés comme exemples sont fictifs et servent à présenter la boutique. Photos d’Unsplash et vidéos de Pixabay.",
     "selo": {
       "exemplo": "Exemple",
-      "ldi": "Fabriqué par LDI",
+      "ldi": "Création LDI",
       "parceiro": "Partenaire",
       "gratis": "Gratuit",
       "em_breve": "Bientôt disponible",
@@ -206,14 +206,14 @@
       "demo": "Démo gratuite"
     },
     "vitrine": {
-      "destaque": "En exposition",
-      "ldi": "Fabriqué par LDI",
+      "destaque": "À la une",
+      "ldi": "Création LDI",
       "ldi_sub": "Les jeux nés ici.",
       "indies": "La collection",
-      "indies_sub": "Des petits studios, choisis un à un.",
+      "indies_sub": "De petits studios triés sur le volet.",
       "promocao": "Prix spécial",
       "gratis": "Jouer gratuitement",
-      "explorar": "Parcourir tout",
+      "explorar": "Tout parcourir",
       "ver_tudo": "Voir tout",
       "resultados": "{n} jeux",
       "resultado_um": "1 jeu",
@@ -222,13 +222,13 @@
       "anterior": "Précédent",
       "proximo": "Suivant",
       "slide": "Aller à {nome}",
-      "manifesto_titulo": "Pas de blockbusters ici. Juste des jeux qui vous méritent.",
-      "manifesto": "Explorez les jeux de LDI et des studios partenaires. Parcourez par genre, regardez des extraits de gameplay et enregistrez vos favoris dans votre liste de souhaits.",
-      "criador_titulo": "Votre jeu mérite-t-il une vitrine ?",
-      "criador_texto": "LDI Store s'ouvre à quelques studios invités. Votre propre page, une bande-annonce YouTube, un tableau de bord des ventes en direct et des paiements directement pour vous.",
-      "criador_cta": "Voir le tableau de bord du créateur",
-      "ldi_rotulo": "Maison",
-      "indies_rotulo": "Organisé",
+      "manifesto_titulo": "Ici, pas de grosses productions. Des jeux qui méritent votre attention.",
+      "manifesto": "Découvrez les jeux de LDI et des studios partenaires. Explorez les genres, regardez des extraits et ajoutez vos favoris à votre liste de souhaits.",
+      "criador_titulo": "Vous développez un jeu indépendant ?",
+      "criador_texto": "Envoyez une vidéo de votre jeu. Notre équipe l’examinera avec soin et vous répondra. Votre projet reste confidentiel et la décision vous appartient.",
+      "criador_cta": "Proposer un jeu",
+      "ldi_rotulo": "Créations LDI",
+      "indies_rotulo": "Notre sélection",
       "promocao_rotulo": "Pour une durée limitée",
       "manifesto_rotulo": "À propos de la boutique",
       "ofertas_rotulo": "Durée limitée",
@@ -236,34 +236,34 @@
       "ofertas_ate": "Jusqu’à",
       "ofertas_off": "de remise",
       "ofertas_todas": "Voir toutes les offres",
-      "ofertas_prazo": "Prochaine offre terminée dans {tempo}",
-      "recomendados_rotulo": "Pour toi",
-      "recomendados": "Recommandé",
-      "recomendados_sub": "Sélectionné par nos conservateurs pour vous aider à démarrer.",
-      "recomendados_sub_gosto": "En fonction de vos intérêts.",
-      "novidades_rotulo": "Je viens d'arriver",
-      "novidades": "Nouvelles versions",
+      "ofertas_prazo": "La prochaine offre se termine dans {tempo}",
+      "recomendados_rotulo": "Pour vous",
+      "recomendados": "Jeux recommandés",
+      "recomendados_sub": "Notre sélection pour bien commencer.",
+      "recomendados_sub_gosto": "Selon vos centres d’intérêt.",
+      "novidades_rotulo": "Tout juste sortis",
+      "novidades": "Nouveautés",
       "por_genero": "Parcourir par genre",
-      "ate30_rotulo": "Doux pour le portefeuille",
-      "ate30": "Sous R$ 30",
+      "ate30_rotulo": "Petits prix",
+      "ate30": "Jusqu’à 30 R$",
       "so_quero": "Afficher uniquement",
       "tudo": "Tous",
       "dev_rotulo": "Pour les studios",
-      "dev_titulo": "Votre jeu mérite cette étagère",
-      "dev_texto": "Publiez gratuitement et recevez 90 % du montant net de chaque vente après déduction des taxes et des frais de paiement. Notre équipe vous fait un retour détaillé, même si votre jeu n’est pas retenu.",
-      "dev_painel": "Voir le tableau de bord de développement à l'intérieur",
+      "dev_titulo": "Votre jeu mérite sa place ici",
+      "dev_texto": "Publiez gratuitement et recevez 90 % du montant net de chaque vente après déduction des taxes et des frais de paiement. Notre équipe vous fait un retour détaillé, même si votre jeu n’est pas retenu.",
+      "dev_painel": "Découvrir le tableau de bord",
       "som_on": "Son activé",
       "som_off": "Activer le son",
-      "pausar": "Pause",
-      "continuar": "CV",
-      "gameplay_previa": "Sur le site, les 15 s de gameplay de chaque jeu se jouent ici."
+      "pausar": "Mettre en pause",
+      "continuar": "Reprendre",
+      "gameplay_previa": "Chaque jeu est présenté ici dans une vidéo de 15 s."
     },
     "filtros": {
       "titulo": "Filtres",
       "abrir": "Filtres",
       "fechar": "Fermer les filtres",
       "limpar": "Effacer",
-      "aplicar": "Afficher les jeux {n}",
+      "aplicar": "Afficher {n} jeux",
       "ordem": "Trier par",
       "genero": "Genre",
       "preco": "Prix",
@@ -273,18 +273,18 @@
       "ptbr": "En portugais",
       "faixas": {
         "gratis": "Gratuit",
-        "ate20": "Jusqu'à R$ 20",
-        "ate30": "Jusqu'à R$ 30",
-        "ate40": "Jusqu'à R$ 40",
-        "promocao": "En vente"
+        "ate20": "Jusqu’à R$ 20",
+        "ate30": "Jusqu’à R$ 30",
+        "ate40": "Jusqu’à R$ 40",
+        "promocao": "En promotion"
       },
       "ordens": {
         "relevancia": "Pertinence",
-        "lancamento": "Le plus récent",
-        "menor_preco": "Prix le plus bas",
-        "maior_preco": "Prix le plus élevé",
+        "lancamento": "Nouveautés",
+        "menor_preco": "Prix croissant",
+        "maior_preco": "Prix décroissant",
         "nome": "Nom",
-        "desconto": "La plus grande réduction"
+        "desconto": "Meilleures remises"
       }
     },
     "generos": {
@@ -308,12 +308,12 @@
       "mac": "macOS",
       "linux": "Linux",
       "android": "Android",
-      "ios": "IOS",
-      "switch": "Changer"
+      "ios": "iOS",
+      "switch": "Switch"
     },
     "modos": {
-      "solo": "Joueur unique",
-      "coop": "Coopérative",
+      "solo": "Solo",
+      "coop": "Coopération",
       "online": "En ligne"
     },
     "idiomas": {
@@ -327,48 +327,48 @@
       "zh-Hant": "Chinois traditionnel"
     },
     "preco": {
-      "moeda": "Devise du prix",
+      "moeda": "Devise",
       "lancamento": "Au lancement",
       "gratis": "Gratuit",
       "sem_preco": "Prix à venir",
-      "de": "Était",
-      "por": "Maintenant",
-      "no_jogo": "Jeu complet pour {preco} dans le jeu",
+      "de": "Prix initial",
+      "por": "Prix réduit",
+      "no_jogo": "Jeu complet disponible en jeu pour {preco}",
       "ilustrativo": "prix indicatif",
       "economize": "Économisez {valor}"
     },
     "jogo": {
       "voltar": "Boutique",
-      "nao_encontrado": "Ce jeu n'est pas dans le magasin.",
+      "nao_encontrado": "Ce jeu n’est pas disponible sur la boutique.",
       "por": "par {estudio}",
       "trailer": "Bande-annonce",
-      "tocar": "Regardez la bande-annonce",
+      "tocar": "Regarder la bande-annonce",
       "midia": "Image {n}",
       "sem_trailer": "Bande-annonce à venir",
       "comprar": "Acheter",
-      "comprar_em_breve": "L'achat via LDI Store sera bientôt ouvert",
-      "jogar_gratis": "Jouez gratuitement dans le navigateur",
-      "jogar": "Jouez maintenant",
+      "comprar_em_breve": "Bientôt en vente sur LDI Store",
+      "jogar_gratis": "Jouer gratuitement",
+      "jogar": "Jouer maintenant",
       "desejo_add": "Liste de souhaits",
-      "desejo_tem": "Sur votre liste de souhaits",
+      "desejo_tem": "Dans votre liste",
       "compartilhar": "Partager",
       "copiado": "Lien copié",
       "exemplo_titulo": "Exemple de jeu fictif",
-      "exemplo_texto": "{nome} a été créé pour montrer à quoi ressemble une page sur LDI Store. Photos d’Unsplash et vidéos de Pixabay, gratuites à utiliser.",
-      "exemplo_botao": "Exemple, pas à vendre",
+      "exemplo_texto": "{nome} est un jeu fictif qui illustre une fiche de jeu sur LDI Store. Photos d’Unsplash et vidéo de Pixabay disponibles gratuitement.",
+      "exemplo_botao": "Exemple hors vente",
       "sobre": "À propos du jeu",
       "recursos": "Points forts",
       "detalhes": "Détails",
-      "lancamento": "Libération",
-      "estudio": "Atelier",
-      "generos": "Genre",
+      "lancamento": "Date de sortie",
+      "estudio": "Studio",
+      "generos": "Genres",
       "plataformas": "Plateformes",
       "modos": "Modes",
       "idiomas": "Langues",
-      "classificacao": "Classe d'âge",
-      "classificacao_l": "Tous les âges",
+      "classificacao": "Classification par âge",
+      "classificacao_l": "Tous publics",
       "classificacao_n": "{n}+",
-      "sem_drm": "Pas de DRM : le jeu vous appartient et fonctionne sans le magasin.",
+      "sem_drm": "Sans DRM. Le jeu vous appartient et fonctionne sans la boutique.",
       "parecidos": "Vous aimerez peut-être aussi",
       "situacao": {
         "disponivel": "Disponible",
@@ -376,188 +376,188 @@
         "acesso_antecipado": "Accès anticipé"
       },
       "comprar_agora": "Acheter maintenant",
-      "demo_cta": "Jouez à la démo maintenant",
+      "demo_cta": "Essayer la démo",
       "baixar_launcher": "Télécharger avec le lanceur",
-      "reembolso": "Remboursement sous 14 jours, avec moins de 2 heures de jeu",
-      "do_estudio": "Plus de ce studio",
-      "parecidos_rotulo": "Les personnes qui ont vu ceci ont également vu",
-      "no_youtube": "Ouvert sur YouTube",
+      "reembolso": "Remboursement sous 14 jours pour moins de 2 h de jeu",
+      "do_estudio": "Autres jeux du studio",
+      "parecidos_rotulo": "Les visiteurs ont aussi consulté",
+      "no_youtube": "Ouvrir sur YouTube",
       "mais": "Plus de jeux",
-      "sobre_rotulo": "L'histoire",
-      "curadoria": "Pourquoi c'est dans la boutique",
-      "recursos_rotulo": "Qu'y a-t-il à l'intérieur",
+      "sobre_rotulo": "L’histoire",
+      "curadoria": "Pourquoi nous avons choisi ce jeu",
+      "recursos_rotulo": "Contenu du jeu",
       "detalhes_rotulo": "Spécifications",
       "publicadoras": "Éditeur",
       "em_breve_aqui": "Bientôt disponible sur LDI Store",
       "lancado_pc": "Sorti sur PC",
-      "idiomas_mais": "et {n} plus de langues",
-      "controle": "Contrôleur",
-      "controle_total": "Prise en charge complète du contrôleur (DualShock et DualSense)",
+      "idiomas_mais": "et {n} autres langues",
+      "controle": "Manette",
+      "controle_total": "Prise en charge complète des manettes (DualShock et DualSense)",
       "galeria": "Galerie",
-      "galeria_rotulo": "Captures d'écran du {n}",
+      "galeria_rotulo": "{n} captures d’écran",
       "anterior": "Précédent",
       "proxima": "Suivant",
       "fechar": "Fermer",
-      "requisitos": "Exigences minimales",
-      "req_so": "Système d'exploitation",
+      "requisitos": "Configuration minimale",
+      "req_so": "Système d’exploitation",
       "req_cpu": "Processeur",
       "req_ram": "Mémoire",
-      "req_video": "Graphiques",
-      "req_espaco": "Stockage",
-      "credito_parceiro": "Art officiel, bandes-annonces et texte de {estudio}, utilisés avec la permission du studio.",
-      "trailer_oficial": "A regarder sur la page officielle"
+      "req_video": "Carte graphique",
+      "req_espaco": "Espace disque",
+      "credito_parceiro": "Illustrations, bandes-annonces et textes officiels de {estudio}, utilisés avec l’autorisation du studio.",
+      "trailer_oficial": "Regarder sur la page officielle"
     },
     "desejos": {
       "titulo": "Liste de souhaits",
-      "sub": "Les jeux auxquels vous voulez jouer. Appuyez sur le cœur de n'importe quel jeu pour le sauvegarder ici.",
+      "sub": "Touchez le cœur sur la fiche d’un jeu pour l’ajouter à votre liste.",
       "vazio": "Votre liste de souhaits est vide.",
-      "vazio_cta": "Parcourez la boutique",
+      "vazio_cta": "Parcourir la boutique",
       "um_item": "1 jeu sur votre liste",
-      "total": "Jeux {n} sur votre liste",
+      "total": "{n} jeux sur votre liste",
       "remover": "Supprimer de la liste",
-      "em_promocao": "{n} % de réduction maintenant",
-      "sem_conta": "Votre liste reste sur cet appareil. Connectez-vous pour l'emporter partout.",
-      "entrar": "Connectez-vous",
+      "em_promocao": "{n} % de réduction maintenant",
+      "sem_conta": "Votre liste est sur cet appareil. Connectez-vous pour la retrouver sur vos autres appareils.",
+      "entrar": "Se connecter",
       "com_conta": "Votre liste est enregistrée sur votre compte."
     },
     "criador": {
-      "meta_title": "Tableau de bord Studio · LDI Store",
+      "meta_title": "Tableau de bord du studio · LDI Store",
       "titulo": "Tableau de bord du studio",
-      "sub": "Votre page sur LDI Store, vos jeux et vos ventes en direct.",
-      "so_convidados": "Le tableau de bord est réservé aux studios invités par LDI.",
-      "entrar": "Connectez-vous avec votre compte LDI",
-      "sem_convite": "Ce compte n'est pas encore partenaire LDI Store. Parlez à LDI pour obtenir une invitation.",
-      "suspenso": "Votre compte partenaire est en pause. Parlez à LDI.",
+      "sub": "Votre page LDI Store, vos jeux et vos ventes en temps réel.",
+      "so_convidados": "Ce tableau de bord est réservé aux studios agréés par LDI.",
+      "entrar": "Se connecter avec LDI",
+      "sem_convite": "Ce compte n’est pas encore partenaire de LDI Store. Proposez votre jeu à notre équipe pour commencer.",
+      "suspenso": "Votre compte partenaire est suspendu. Contactez LDI.",
       "carregando": "Chargement du tableau de bord…",
-      "demo": "Mode démo : fausses données pour revoir l’écran.",
+      "demo": "Mode démo · Données fictives pour découvrir le tableau de bord.",
       "abas": {
         "resumo": "Aperçu",
-        "jogos": "Jeux d'atelier",
+        "jogos": "Jeux du studio",
         "editor": "Modifier la page",
-        "repasse": "Paiements",
+        "repasse": "Versements",
         "creators": "Créateurs"
       },
       "resumo": {
         "periodo": "30 derniers jours",
         "vendas": "Ventes",
-        "bruto": "Vendu",
+        "bruto": "Ventes brutes",
         "sua_parte": "Votre part",
         "visitas": "Visites",
-        "conversao": "Conversion",
-        "desejos": "Sur les listes de souhaits",
-        "trailer": "J'ai regardé la bande-annonce",
+        "conversao": "Taux de conversion",
+        "desejos": "Ajouts aux listes de souhaits",
+        "trailer": "Vues de la bande-annonce",
         "por_jogo": "Par jeu",
         "por_dia": "Visites par jour",
-        "regra": "Vous conservez {pct}% du montant final net, après taxes et tous frais de règlement. Sur Creem, vous demandez le retrait et il est payé le 1er et le 15, à partir de 50 US$ débloqués (prise de risque de 7 à 12 jours)."
+        "regra": "Vous recevez {pct} % du montant net après déduction des taxes et frais de paiement. Dès que 50 USD sont disponibles, vous pouvez demander un retrait sur Creem. Les versements ont lieu les 1er et 15 du mois, après une période de contrôle des risques de 7 à 12 jours."
       },
       "jogos": {
         "novo": "Nouveau jeu",
         "editar": "Modifier",
-        "ver": "Voir en magasin",
-        "vazio": "Pas de jeux pour l'instant. Commencez par la page de votre premier jeu."
+        "ver": "Voir sur la boutique",
+        "vazio": "Pas de jeux pour l’instant. Commencez par la page de votre premier jeu."
       },
       "status": {
         "rascunho": "Brouillon",
-        "em_revisao": "En revue",
+        "em_revisao": "En cours d’examen",
         "publicado": "Publié",
         "pausado": "En pause",
-        "recusado": "Besoin de changements"
+        "recusado": "Modifications requises"
       },
       "editor": {
         "titulo_novo": "Nouvelle page de jeu",
-        "titulo_editar": "Modification du {nome}",
+        "titulo_editar": "Modification de {nome}",
         "nome": "Nom du jeu",
-        "slug": "Adresse du magasin",
+        "slug": "URL du jeu sur la boutique",
         "slug_ajuda": "store.illusionfight.com/{slug}",
-        "youtube": "Lien de remorque YouTube",
-        "youtube_ajuda": "Collez le lien vidéo comme vous le souhaitez. Le magasin diffuse la bande-annonce ici.",
+        "youtube": "Lien YouTube de la bande-annonce",
+        "youtube_ajuda": "Collez le lien de la vidéo pour lire la bande-annonce ici.",
         "youtube_ok": "Bande-annonce trouvée",
         "youtube_erro": "Aucune vidéo trouvée dans ce lien.",
-        "tagline": "Ligne courte",
-        "tagline_ajuda": "Indiqué sur la carte du magasin. Jusqu'à 90 caractères.",
+        "tagline": "Accroche",
+        "tagline_ajuda": "Cette accroche figure sur la fiche du jeu dans la boutique. 90 caractères maximum.",
         "sobre": "À propos du jeu",
         "sobre_ajuda": "Un paragraphe par ligne.",
         "recursos": "Points forts",
-        "recursos_ajuda": "Un par ligne, jusqu'à 6.",
+        "recursos_ajuda": "Un par ligne, jusqu’à 6.",
         "capa": "Lien de couverture (16:9)",
-        "capa_ajuda": "Sans couverture, le magasin utilise la vignette de la bande-annonce.",
-        "galeria": "Liens d'images",
-        "galeria_ajuda": "Un par ligne, jusqu'à 8.",
-        "generos": "Genre",
+        "capa_ajuda": "Sans couverture, la boutique utilise la vignette de la bande-annonce.",
+        "galeria": "Liens d’images",
+        "galeria_ajuda": "Un par ligne, jusqu’à 8.",
+        "generos": "Genres",
         "plataformas": "Plateformes",
         "idiomas": "Langues",
         "preco": "Prix (R$)",
-        "preco_ajuda": "0 gratuitement.",
-        "classificacao": "Classe d'âge",
+        "preco_ajuda": "Saisissez 0 pour un jeu gratuit.",
+        "classificacao": "Classe d’âge",
         "idioma_texto": "Langue du texte",
         "previa": "Aperçu de la carte",
         "salvar": "Enregistrer le brouillon",
-        "enviar": "Envoyer pour examen",
+        "enviar": "Soumettre à l’équipe de sélection",
         "salvo": "Brouillon enregistré.",
         "enviado": "Envoyé. LDI vous informera lorsque la page sera approuvée.",
-        "erro": "Impossible d'enregistrer : {erro}",
-        "nota": "Note de révision",
-        "travado": "Ce jeu est publié. Pour le changer, parlez à LDI.",
+        "erro": "Impossible d’enregistrer : {erro}",
+        "nota": "Avis de l’équipe de sélection",
+        "travado": "Ce jeu est publié. Contactez LDI pour toute modification.",
         "demo": "Démo jouable sur navigateur (WebGL, .zip)",
-        "demo_ajuda": "Facultatif. Les visiteurs jouent à la démo sans rien télécharger. Il est stocké sur le R2 du LDI.",
+        "demo_ajuda": "Facultatif. La démo est hébergée sur le stockage R2 de LDI et se joue sans téléchargement.",
         "demo_escolhida": "{nome} sélectionné. Le téléchargement vers R2 intervient à l’étape suivante.",
-        "cupons": "Acceptez les coupons clients sur ce jeu",
-        "cupons_ajuda": "Je souhaite activer les coupons pour mon jeu – cela facilite les ventes. La réduction du coupon est divisée proportionnellement : vous couvrez 90% et le magasin 10%, de sorte que la répartition nette de 90/10 s'applique toujours au montant déjà réduit. S'il est désactivé, aucun coupon ne fonctionne sur ce jeu."
+        "cupons": "Autoriser les coupons sur ce jeu",
+        "cupons_ajuda": "Les coupons peuvent stimuler les ventes. Vous prenez en charge 90 % de la remise et la boutique 10 %. Le montant net après remise reste donc réparti à 90/10. Désactivez cette option pour refuser tous les coupons sur ce jeu."
       },
       "repasse": {
-        "titulo": "Comment êtes-vous payé",
-        "texto": "Les ventes internationales passent par Creem (marchand officiel) : il facture le joueur, collecte et verse la taxe de chaque pays (TVA/TPS/taxe de vente) et divise le montant net final - après taxes et tous les frais Creem - {pct} % à votre magasin Creem et le reste à LDI. Les remboursements et les rétrofacturations sont répartis de la même manière. Les achats au Brésil (cartes Pix et nationales) seront traités via Stripe Connect, avec la même répartition sur le net. Voir chaque numéro sous « Comment vous êtes payé ».",
-        "store_id": "Votre identifiant de magasin Creem",
-        "store_id_ajuda": "Creem, Paramètres, ID du magasin.",
+        "titulo": "Versement des revenus",
+        "texto": "Pour les ventes internationales, Creem (Merchant of Record) facture les joueurs, collecte et reverse les taxes locales (TVA, TPS ou taxe de vente). Après déduction des taxes et de tous les frais Creem, votre boutique Creem reçoit {pct} % du net et LDI le reste. Les remboursements et rétrofacturations suivent la même répartition. Au Brésil, les achats par Pix et carte nationale passeront par Stripe Connect, avec le même partage du net. Consultez les chiffres dans « Versement des revenus ».",
+        "store_id": "Identifiant de votre boutique Creem",
+        "store_id_ajuda": "Creem → Settings → Store ID",
         "salvar": "Enregistrer",
-        "salvo": "Identifiant du magasin enregistré.",
-        "calendario": "Retraits à partir de 50 US$, payés le 1er et le 15 de chaque mois, après un examen de 7 à 12 jours."
+        "salvo": "Identifiant de la boutique enregistré.",
+        "calendario": "Demandez un retrait dès 50 USD ou 50 EUR disponibles. Versements les 1er et 15 du mois après 7 à 12 jours de contrôle des risques. Frais Creem par virement bancaire : le plus élevé entre 7 USD et 1 % du retrait. En USDC : 2 %."
       },
-      "ainda_nao": "Pas encore partenaire ? Soumettez votre jeu",
+      "ainda_nao": "Pas encore partenaire ? Proposer un jeu",
       "ao_vivo": {
-        "titulo": "Ventes en direct",
-        "quando": "Quand",
+        "titulo": "Ventes en temps réel",
+        "quando": "Date et heure",
         "jogo": "Jeu",
-        "bruto": "Payé",
+        "bruto": "Montant payé",
         "taxa": "Frais",
         "sua_parte": "Votre part",
         "status": "Statut",
-        "teste": "tester",
-        "vazio": "Pas encore de ventes. Quand quelqu’un achète, il apparaît ici instantanément.",
+        "teste": "test",
+        "vazio": "Aucune vente pour le moment. Chaque nouvelle vente s’affichera ici immédiatement.",
         "st_pago": "Payé",
         "st_reembolsado": "Remboursé",
-        "st_estornado": "Refacturé"
+        "st_estornado": "Rétrofacturation"
       }
     },
     "central": {
-      "meta_title": "Salle de contrôle · LDI Store",
-      "titulo": "Salle de contrôle LDI Store",
-      "sub": "Chaque magasin, chaque jeu, ventes et trafic.",
+      "meta_title": "Administration · LDI Store",
+      "titulo": "Administration de LDI Store",
+      "sub": "Boutiques, jeux, ventes et trafic.",
       "sem_acesso": "Page introuvable.",
-      "demo": "Mode démo : fausses données pour revoir l’écran.",
+      "demo": "Mode démo · Données fictives pour découvrir le tableau de bord.",
       "abas": {
         "resumo": "Aperçu",
         "jogos": "Jeux",
-        "lojas": "Magasins",
+        "lojas": "Boutiques",
         "pedidos": "Commandes",
-        "eventos": "En direct",
-        "submissoes": "Soumissions"
+        "eventos": "Temps réel",
+        "submissoes": "Candidatures"
       },
       "periodo": "Période",
-      "dias": "Jours {n}",
+      "dias": "{n} jours",
       "kpi": {
-        "bruto": "Vendu",
-        "ldi": "Partage LDI",
-        "parceiros": "Part du partenaire",
+        "bruto": "Ventes brutes",
+        "ldi": "Part de LDI",
+        "parceiros": "Part des partenaires",
         "pedidos": "Commandes",
         "visitas": "Visites",
         "visitantes": "Visiteurs",
-        "cliques": "Acheter des clics",
-        "conversao": "Conversion"
+        "cliques": "Clics sur « Acheter »",
+        "conversao": "Taux de conversion"
       },
       "tabela": {
         "jogo": "Jeu",
-        "loja": "Magasin",
+        "loja": "Boutique",
         "visitas": "Visites",
         "trailer": "Bande-annonce",
         "desejos": "Liste de souhaits",
@@ -569,7 +569,7 @@
         "comissao": "LDI",
         "creem": "Creem",
         "jogos": "Jeux",
-        "quando": "Quand",
+        "quando": "Date et heure",
         "evento": "Événement",
         "origem": "Source",
         "disp": "Appareil",
@@ -578,52 +578,52 @@
       },
       "acoes": {
         "aprovar": "Publier",
-        "pausar": "Pause",
-        "recusar": "Demander des changements",
-        "destacar": "Caractéristique",
-        "tirar_destaque": "Inutilité",
+        "pausar": "Mettre en pause",
+        "recusar": "Demander des modifications",
+        "destacar": "Mettre en avant",
+        "tirar_destaque": "Retirer de la sélection",
         "suspender": "Suspendre",
         "reativar": "Réactiver",
-        "nota": "Qu’est-ce qui doit changer ?"
+        "nota": "Qu’est-ce qui doit changer ?"
       },
       "convite": {
         "titulo": "Inviter un studio",
-        "texto": "La personne a besoin d'un compte sur le site. L'invitation relie ce compte au tableau de bord du créateur.",
+        "texto": "La personne invitée doit avoir un compte sur le site. L’invitation associe ce compte au tableau de bord du studio.",
         "email": "Adresse e-mail du compte",
         "estudio": "Nom du studio",
-        "slug": "Adresse du studio",
-        "comissao": "LDI %",
+        "slug": "Adresse web du studio",
+        "comissao": "Part de LDI (%)",
         "enviar": "Inviter",
-        "ok": "Atelier invité.",
-        "erro": "Impossible d'inviter : {erro}"
+        "ok": "Studio invité.",
+        "erro": "Impossible d’inviter : {erro}"
       },
-      "sem_dados": "Rien pendant cette période.",
+      "sem_dados": "Aucune donnée sur cette période.",
       "origem_ldi": "LDI",
-      "aviso_dados": "Les ventes arrivent via le webhook Creem ; les visites et les clics sont enregistrés par la boutique elle-même, sans service payant.",
+      "aviso_dados": "Les ventes sont transmises par le webhook de Creem. La boutique enregistre elle-même les visites et les clics sans service payant.",
       "submissoes": {
         "titulo": "Jeux soumis",
         "vazio": "Aucune soumission pendant cette période.",
         "video": "Vidéo",
         "build": "Démo",
-        "sem_build": "pas de construction",
+        "sem_build": "Version de jeu non fournie",
         "status": {
-          "nova": "Nouveau",
-          "em_analise": "En cours de révision",
-          "aceita": "Accepté",
-          "recusada": "Refusé"
+          "nova": "Nouvelle",
+          "em_analise": "En cours d’examen",
+          "aceita": "Acceptée",
+          "recusada": "Refusée"
         },
-        "analisar": "Examen",
+        "analisar": "Examiner",
         "aceitar": "Accepter",
         "recusar": "Refuser",
         "convidar": "Inviter au tableau de bord",
-        "porte": "Veut une revue de portage : {consoles}",
-        "retorno": "Retour d'information au studio",
-        "retorno_ajuda": "Expliquez ce qui manque ou pourquoi le genre est complet (au moins 20 caractères).",
+        "porte": "Demande d’évaluation du portage sur {consoles}",
+        "retorno": "Réponse au studio",
+        "retorno_ajuda": "Précisez les éléments manquants ou pourquoi vous n’acceptez plus de jeux de ce genre (20 caractères minimum).",
         "modelos": {
-          "faltou_rotulo": "Modèle : il manque quelque chose",
-          "faltou": "Merci d'avoir soumis. Pour le moment, le jeu n'est pas encore disponible dans la boutique car : … Une fois ce problème réglé, nous aimerions le revoir.",
-          "genero_rotulo": "Modèle : genre complet",
-          "genero": "Merci d'avoir soumis. Nous avons aimé le jeu, mais nous avons déjà suffisamment de jeux dans ce genre et n'ouvrons pas de nouvelles places pour l'instant. Nous vous le ferons savoir lorsque nous le ferons."
+          "faltou_rotulo": "Modèle · Éléments manquants",
+          "faltou": "Merci de nous avoir proposé votre jeu. Voici ce qui empêche sa mise en ligne pour le moment… Nous serons ravis de le réexaminer après ces modifications.",
+          "genero_rotulo": "Modèle · Plus de place dans ce genre",
+          "genero": "Merci de nous avoir proposé votre jeu. Il nous a plu, mais notre catalogue est complet pour ce genre. Nous vous préviendrons dès qu’une place se libérera."
         },
         "recusar_enviar": "Refuser et envoyer des commentaires",
         "cancelar": "Annuler"
@@ -636,7 +636,7 @@
       "parceiro": "Espace partenaire",
       "termos": "Conditions",
       "privacidade": "Confidentialité",
-      "painel_demo": "Tableau de bord de développement (démo)",
+      "painel_demo": "Tableau de bord développeur (démo)",
       "creator": "Espace créateur"
     },
     "oferta": {
@@ -654,20 +654,20 @@
       "gameplay": "Gameplay · 15 s"
     },
     "garantias": {
-      "sem_drm": "Pas de DRM",
-      "sem_drm_sub": "Le jeu est à vous. Cela fonctionne sans magasin, pour toujours.",
+      "sem_drm": "Sans DRM",
+      "sem_drm_sub": "Le jeu vous appartient. Vous pouvez toujours y jouer sans ouvrir la boutique.",
       "reembolso": "Remboursements faciles",
       "reembolso_sub": "Dans les 14 jours, avec moins de 2 heures de jeu.",
-      "demo": "Démo dans votre navigateur",
-      "demo_sub": "Essayez-le d'abord, aucun téléchargement n'est nécessaire.",
-      "dev90": "90% aux créateurs",
-      "dev90_sub": "En achetant ici, le studio garde presque tout."
+      "demo": "Démo sur navigateur",
+      "demo_sub": "Essayez le jeu sans rien télécharger.",
+      "dev90": "90 % pour les développeurs",
+      "dev90_sub": "Le studio reçoit 90 % du montant net de chaque vente."
     },
     "junto": {
-      "rotulo": "Fréquemment achetés ensemble",
-      "titulo": "Obtenez les deux et payez moins",
-      "extra": "{pct} % de réduction supplémentaire ensemble",
-      "levar": "Ajouter tous les {n} au panier",
+      "rotulo": "Offre groupée",
+      "titulo": "Deux jeux à prix réduit",
+      "extra": "{pct} % de remise supplémentaire sur le lot",
+      "levar": "Ajouter les {n} jeux au panier",
       "ja": "Les deux sont déjà dans votre panier",
       "adicionado": "Pack ajouté au panier."
     },
@@ -678,171 +678,171 @@
       "ver": "Voir le panier",
       "tirar": "Supprimer du panier",
       "um_item": "1 jeu dans votre panier",
-      "n_itens": "Jeux {n} dans votre panier",
+      "n_itens": "{n} jeux dans votre panier",
       "vazio": "Votre panier est vide.",
       "vazio_sub": "Les jeux que vous choisissez apparaissent ici.",
       "ver_ofertas": "Voir les offres",
-      "resumo": "Résumé",
+      "resumo": "Récapitulatif",
       "preco_cheio": "Plein tarif",
-      "ofertas": "Offres",
-      "pacotes": "Forfait",
+      "ofertas": "Remises",
+      "pacotes": "Remise groupée",
       "total": "Total",
       "economizou": "Vous économisez {valor} sur cette commande.",
-      "pagar": "Passer à la caisse",
-      "cupons_brl": "Les coupons bêta s'appliquent aux commandes en BRL.",
-      "misto_brl": "Certains jeux de cet ordre sont facturés uniquement en reais brésiliens. Tous les montants sont indiqués en BRL.",
-      "pagar_em_breve": "Le paiement avec Creem arrive à l’étape suivante. Rien n'a été facturé.",
+      "pagar": "Passer au paiement",
+      "cupons_brl": "Les coupons bêta s’appliquent aux commandes en BRL.",
+      "misto_brl": "Certains jeux de cette commande sont proposés uniquement en réaux brésiliens. Tous les montants sont affichés en BRL.",
+      "pagar_em_breve": "Le paiement avec Creem arrive à l’étape suivante. Rien n’a été facturé.",
       "aviso_exemplo": "Bêta : les exemples de jeux sont fictifs et le paiement est simulé. Rien ne sera facturé.",
-      "leve_rotulo": "Ajoutez-les aussi",
-      "leve": "Va bien avec votre panier",
-      "dev": "Les studios reçoivent 90% de ventes nettes.",
+      "leve_rotulo": "À ajouter au panier",
+      "leve": "Pour compléter votre sélection",
+      "dev": "Le studio reçoit 90 % du montant net de chaque vente.",
       "festa": {
         "titulo": "Simulation terminée",
         "selo": "LDI Store · Bêta",
-        "sub": "Votre bibliothèque de démonstration a été mise à jour. Aucun paiement n'a été effectué et aucune licence n'a été délivrée.",
-        "pagando": "Préparez votre simulation…",
-        "simulada": "Achat en avant-première simulé. Rien n'a été facturé.",
-        "dev": "Les studios reçoivent 90% de ventes nettes.",
+        "sub": "Votre bibliothèque de démonstration a été mise à jour. Aucun paiement n’a été effectué et aucune licence n’a été délivrée.",
+        "pagando": "Préparation de la simulation…",
+        "simulada": "Achat simulé dans l’aperçu. Aucun montant débité.",
+        "dev": "Le studio reçoit 90 % du montant net de chaque vente.",
         "biblioteca": "Voir ma bibliothèque",
-        "continuar": "Continuez à naviguer"
+        "continuar": "Continuer mes achats"
       }
     },
     "launcher": {
       "rotulo": "LDI Store Launcher",
       "titulo": "Tous vos jeux au même endroit",
-      "sub": "Téléchargez, mettez à jour et lisez toute votre bibliothèque LDI Store. Pas de DRM : le launcher aide, mais les jeux s'ouvrent sans lui.",
-      "nota": "Le lanceur est toujours en construction. Les jeux du magasin sont également téléchargés directement depuis votre navigateur.",
+      "sub": "Téléchargez, mettez à jour et lancez vos jeux LDI Store. Sans DRM, vous pouvez aussi jouer sans le lanceur.",
+      "nota": "Le lanceur est en développement. Vous pouvez aussi télécharger vos jeux depuis votre navigateur.",
       "menu": {
         "biblioteca": "Bibliothèque",
-        "loja": "Magasin",
+        "loja": "Boutique",
         "downloads": "Téléchargements",
         "amigos": "Amis"
       },
       "recursos": {
         "biblioteca": "Bibliothèque",
         "biblioteca_sub": "Tout ce que vous avez acheté, prêt à être téléchargé.",
-        "atualiza": "Se met à jour",
+        "atualiza": "Mises à jour automatiques",
         "atualiza_sub": "De nouveaux correctifs arrivent sans que vous les recherchiez.",
-        "offline": "Joue hors ligne",
-        "offline_sub": "Pas d'internet, pas de problème.",
-        "sem_drm": "Pas de DRM",
+        "offline": "Jouer hors ligne",
+        "offline_sub": "Pas d’internet, pas de problème.",
+        "sem_drm": "Sans DRM",
         "sem_drm_sub": "Le jeu est à vous, avec ou sans le lanceur."
       }
     },
     "demo": {
-      "missao": "Mission : jouer 5 minutes",
+      "missao": "Mission : jouer 5 minutes",
       "missao_ok": "Mission terminée",
-      "tempo": "{min} ou {meta} min.",
+      "tempo": "{min} / {meta} min",
       "simulada": "Démo simulée (aperçu)",
-      "simulada_sub": "Sur le site, la démo WebGL du studio s'exécute ici. Le temps passé sur cet écran compte pour la mission.",
+      "simulada_sub": "Sur le site, la démo WebGL du studio s’exécute ici. Le temps passé sur cet écran compte pour la mission.",
       "mais_um_minuto": "Simuler +1 minute",
       "titulo": "Démo du jeu",
-      "sem_demo": "Ce jeu n'a pas de démo sur navigateur."
+      "sem_demo": "Ce jeu n’a pas de démo sur navigateur."
     },
     "envie": {
       "rotulo": "Pour les studios indépendants",
-      "titulo": "Proposez votre jeu indépendant",
-      "sub": "LDI Store est une vitrine réservée aux jeux indépendants. Envoyez la vidéo et la démo de votre jeu, nos conservateurs y jouent de près et répondent toujours avec des commentaires complets. Pas d'inscription, pas de formalités administratives.",
+      "titulo": "Proposer un jeu indé",
+      "sub": "LDI Store se consacre aux jeux indépendants. Envoyez une vidéo et une démo jouable. Notre équipe essaie chaque jeu et vous adresse toujours un avis détaillé. Aucune inscription nécessaire.",
       "cta": "Soumettre mon jeu",
-      "ja_parceiro": "Déjà partenaire ?",
+      "ja_parceiro": "Déjà partenaire ?",
       "entrar": "Ouvrir le tableau de bord",
       "passos_titulo": "Comment ça marche",
       "passos": {
-        "envio": "Vous soumettez",
-        "envio_sub": "Vidéo et démo jouable. Ce sont les deux choses dont les conservateurs ont besoin.",
-        "curadoria": "Les conservateurs jouent et regardent",
-        "curadoria_sub": "Chaque soumission est vue par des personnes et non par un algorithme.",
-        "conversa": "Nous parlons",
-        "conversa_sub": "Nous répondons par email avec l'étape suivante, oui ou non.",
-        "loja": "Votre jeu sur étagère",
-        "loja_sub": "Une fois approuvé, vous avez accès au tableau de bord du créateur et créez votre page."
+        "envio": "Envoi du jeu",
+        "envio_sub": "Notre équipe a besoin d’une vidéo et d’une démo jouable.",
+        "curadoria": "Notre équipe teste votre jeu et regarde la vidéo",
+        "curadoria_sub": "Notre équipe examine chaque proposition elle-même, sans algorithme.",
+        "conversa": "Notre réponse",
+        "conversa_sub": "Quelle que soit la décision, nous vous indiquons la suite par e-mail.",
+        "loja": "Votre jeu en boutique",
+        "loja_sub": "Si votre jeu est retenu, vous pouvez créer sa page depuis le tableau de bord du studio."
       },
       "promessas_titulo": "Votre jeu reste le vôtre",
       "promessas": {
         "sigilo": "Confidentialité totale",
-        "sigilo_sub": "Rien de ce que vous envoyez n’est divulgué ou partagé. La construction et la vidéo restent uniquement chez les conservateurs.",
-        "decisao": "Votre appel",
-        "decisao_sub": "Prix, date et quoi montrer : tout passe par vous.",
-        "retirar": "Partez à tout moment",
-        "retirar_sub": "Vous avez changé d'avis ? Votre jeu quitte le magasin, aucune pénalité.",
-        "parte": "La 90% est à vous",
-        "parte_sub": "LDI conserve le 10% de chaque vente, après frais et taxes."
+        "sigilo_sub": "Seule l’équipe de sélection a accès à la version du jeu et à la vidéo. Aucun élément envoyé n’est publié ni partagé.",
+        "decisao": "Vous décidez",
+        "decisao_sub": "Vous choisissez le prix, la date et les éléments à présenter.",
+        "retirar": "Retrait à tout moment",
+        "retirar_sub": "Vous avez changé d’avis ? Nous retirons votre jeu sans pénalité.",
+        "parte": "90 % pour vous",
+        "parte_sub": "Vous recevez 90 % du montant net de chaque vente et LDI 10 %, après déduction des taxes et de tous les frais de paiement (Creem à l’international, Stripe Connect au Brésil pour Pix)."
       },
-      "rascunho_juridico": "Projet : ce texte sera encore révisé par un avocat.",
+      "rascunho_juridico": "Version provisoire en attente de relecture par un avocat.",
       "form_titulo": "Parlez-nous de votre jeu",
-      "form_sub": "Juste l'essentiel. Une vidéo et une démo sont requises.",
+      "form_sub": "Une vidéo, un extrait de 15 secondes et une démo sont obligatoires.",
       "campos": {
         "jogo": "Titre du jeu",
-        "estudio": "Studio ou votre nom",
+        "estudio": "Nom du studio ou votre nom",
         "contato_nome": "Votre nom",
-        "email": "Email pour notre réponse",
+        "email": "Adresse e-mail de contact",
         "video": "Lien vers la vidéo de votre jeu",
         "video_ajuda": "YouTube, Vimeo ou tout autre lien public. C’est ce qui compte le plus.",
         "video_ok": "Vidéo trouvée",
         "video_erro": "Ce lien ne ressemble pas à une vidéo publique.",
-        "build": "Lien de démonstration jouable",
-        "build_ajuda": "Obligatoire : chaque page contient \"Jouer à la démo maintenant\". Il peut s'agir d'une page itch.io protégée par mot de passe ou d'un dossier partagé.",
+        "build": "Lien vers la démo jouable",
+        "build_ajuda": "Obligatoire. Chaque fiche propose « Essayer la démo ». Vous pouvez fournir un lien itch.io protégé par mot de passe ou un dossier partagé.",
         "site": "Site Web ou page de jeu (facultatif)",
-        "generos": "Genre",
+        "generos": "Genres",
         "plataformas": "Plateformes",
         "estagio": "Stade actuel",
-        "mensagem": "Y a-t-il autre chose que nous devrions savoir ? (facultatif)",
+        "mensagem": "Informations complémentaires (facultatif)",
         "build_erro": "Collez un lien commençant par https://",
-        "clipe": "Vidéo de 15 secondes pour la vitrine",
-        "clipe_ajuda": "Obligatoire : il joue dans la banderole à l'entrée du magasin. Organisez les moments qui vendent le mieux votre jeu."
+        "clipe": "Vidéo de 15 secondes pour l’accueil",
+        "clipe_ajuda": "Obligatoire. Cette vidéo sera diffusée dans la bannière d’accueil. Choisissez les moments qui mettent votre jeu en valeur."
       },
       "estagios": {
         "ideia": "Idée",
-        "producao": "En production",
-        "demo": "A une démo",
-        "pronto": "Prêt à lancer",
-        "lancado": "Déjà publié"
+        "producao": "En développement",
+        "demo": "Démo disponible",
+        "pronto": "Prêt à sortir",
+        "lancado": "Déjà sorti"
       },
       "termos_titulo": "Confidentialité et droits (à lire avant de soumettre)",
       "termos": [
-        "LDI utilise le matériel que vous envoyez uniquement pour évaluer le jeu pour LDI Store. Les vidéos, constructions, textes et images ne sont pas publiés, partagés ou montrés à quiconque en dehors de l'équipe de curation sans votre autorisation écrite.",
-        "Le jeu et tout ce qui l'accompagne restent à vous. La soumission ne crée aucune obligation pour vous : vous pouvez vous rétracter à tout moment et nous demander de supprimer tout ce que vous avez envoyé.",
-        "Si le jeu est approuvé, les conditions de vente (prix, 90% du net final après taxes et tous les frais de paiement (Creem pour les ventes internationales ; Stripe Connect pour les achats au Brésil/Pix), avec le délai de paiement, les minimums et les frais de retrait décrits sur la page « Comment être payé », les remboursements et le retrait du magasin quand vous le souhaitez) font l'objet d'un contrat séparé, que vous lisez et signez avant que quoi que ce soit ne soit publié.",
-        "Si vous demandez une révision de portage et que le jeu est choisi, le portage sur consoles (Nintendo Switch 1 et 2, Xbox, PlayStation) avec LDI comme éditeur a son propre contrat, avec un partage des bénéfices convenu entre les parties. Dans ce cas, LDI est uniquement responsable du portage, pas de la commercialisation du jeu.",
-        "Vos coordonnées sont utilisées uniquement pour que les conservateurs puissent vous parler de cette soumission."
+        "LDI utilise le matériel que vous envoyez uniquement pour évaluer le jeu pour LDI Store. Les vidéos, versions jouables, textes et images ne sont pas publiés, partagés ou montrés à quiconque en dehors de l’équipe de curation sans votre autorisation écrite.",
+        "Le jeu et tout ce qui l’accompagne restent à vous. La soumission ne crée aucune obligation pour vous : vous pouvez vous rétracter à tout moment et nous demander de supprimer tout ce que vous avez envoyé.",
+        "Si le jeu est retenu, vous lisez et signez un contrat distinct avant publication. Il fixe le prix, les remboursements, le retrait de la boutique à votre demande et votre part de 90 % du montant net après taxes et frais de paiement (Creem à l’international, Stripe Connect au Brésil/Pix). Les délais, seuils et frais de retrait figurent sur la page « Versement des revenus ».",
+        "Si vous demandez une évaluation de portage et que le jeu est choisi, le portage sur consoles (Nintendo Switch 1 et 2, Xbox, PlayStation) avec LDI comme éditeur a son propre contrat, avec un partage des bénéfices convenu entre les parties. Dans ce cas, LDI est uniquement responsable du portage, pas de la commercialisation du jeu.",
+        "Vos coordonnées sont utilisées uniquement pour que les membres de notre équipe puissent vous parler de cette soumission."
       ],
-      "aceite": "J'ai lu et j'accepte la confidentialité et les droits ci-dessus.",
-      "enviar": "Envoyer aux conservateurs",
+      "aceite": "J’ai lu et j’accepte les dispositions ci-dessus sur la confidentialité et les droits.",
+      "enviar": "Soumettre à l’équipe de sélection",
       "enviando": "Envoi…",
-      "erro": "Impossible d'envoyer : {erro}",
-      "ok_titulo": "Nous avons votre jeu",
-      "ok_texto": "Merci de faire confiance à LDI. Les conservateurs répondront à {email}.",
+      "erro": "Impossible d’envoyer : {erro}",
+      "ok_titulo": "Nous avons reçu votre proposition",
+      "ok_texto": "Merci de votre confiance. Notre équipe vous répondra à l’adresse {email}.",
       "outro": "Soumettre un autre jeu",
-      "faq_titulo": "Questions courantes",
+      "faq_titulo": "Questions fréquentes",
       "faq": {
-        "quanto": "Combien coûte la soumission ?",
-        "quanto_r": "Rien. La soumission et l’examen sont gratuits.",
-        "exclusivo": "Dois-je vendre uniquement ici ?",
+        "quanto": "Combien coûte la soumission ?",
+        "quanto_r": "L’envoi et l’évaluation sont gratuits.",
+        "exclusivo": "Dois-je vendre uniquement ici ?",
         "exclusivo_r": "Non. Votre jeu peut rester sur Steam, itch.io et partout où vous le souhaitez.",
-        "build": "La démo est-elle obligatoire ?",
-        "build_r": "Oui. Chaque page de boutique propose \"Jouer à la démo maintenant\" dans le navigateur, et publier d'abord une démo est déjà standard sur Steam. Nos conservateurs jouent votre démo avant de répondre.",
-        "prazo": "Quand répondez-vous ?",
-        "prazo_r": "Les commissaires répondent à chaque soumission par email, oui ou non.",
-        "retirar": "Que faire si je souhaite supprimer le jeu plus tard ?",
-        "retirar_r": "Dites-le-nous et le jeu quitte le magasin. Les gens qui l'ont acheté le gardent, car il n'a pas de DRM.",
-        "porte": "Comment fonctionne le portage de console ?",
-        "porte_r": "Si vous cochez la revue de portage et que le jeu est choisi, LDI le porte sur Nintendo Switch 1 et 2, Xbox ou PlayStation et le publie en tant qu'éditeur. Le partage des bénéfices est convenu avec vous dans un contrat. LDI gère uniquement le port ; le marketing reste avec vous.",
-        "recusa": "Que se passe-t-il si mon jeu n'entre pas ?",
-        "recusa_r": "Vous obtenez un retour complet : ce qui manque actuellement au jeu ou, si tel est le cas, que nous avons déjà suffisamment de jeux dans ce genre. Vous pouvez soumettre à nouveau quand vous le souhaitez."
+        "build": "La démo est-elle obligatoire ?",
+        "build_r": "Oui. Chaque fiche propose « Essayer la démo » dans le navigateur. Les démos en amont sont déjà courantes sur Steam. Notre équipe teste la vôtre avant de vous répondre.",
+        "prazo": "Quand répondez-vous ?",
+        "prazo_r": "Notre équipe répond par e-mail à chaque candidature, quelle que soit la décision.",
+        "retirar": "Et si je souhaite retirer mon jeu plus tard ?",
+        "retirar_r": "Prévenez-nous et nous retirerons le jeu de la boutique. Les joueurs qui l’ont acheté le conservent grâce à l’absence de DRM.",
+        "porte": "Comment se passe le portage sur consoles ?",
+        "porte_r": "Si vous demandez une évaluation et que votre jeu est retenu, LDI le porte sur Nintendo Switch 1 et 2, Xbox ou PlayStation et en assure l’édition. Le partage des bénéfices est convenu par contrat. LDI prend en charge le portage et vous restez responsable du marketing.",
+        "recusa": "Et si mon jeu n’est pas retenu ?",
+        "recusa_r": "Notre équipe vous expliquera en détail les points à améliorer ou le manque de places dans ce genre. Vous pourrez proposer à nouveau votre jeu à tout moment."
       },
       "porte": {
-        "rotulo": "Portage de consoles",
-        "titulo": "Votre jeu peut également atteindre les consoles",
-        "texto": "Outre LDI Store, LDI porte les jeux sur Nintendo Switch 1 et 2, Xbox et PlayStation. Les jeux de boutique peuvent être choisis pour le portage, avec LDI comme éditeur. Si vous souhaitez être examiné pour cela, cochez la case dans le formulaire.",
+        "rotulo": "Portage sur consoles",
+        "titulo": "Votre jeu peut aussi sortir sur consoles",
+        "texto": "LDI peut porter certains jeux de la boutique sur Nintendo Switch 1 et 2, Xbox et PlayStation et en assurer l’édition. Pour demander une évaluation, cochez la case du formulaire.",
         "itens": {
           "consoles": "Nintendo Switch 1 et 2, Xbox et PlayStation.",
           "lucro": "Le portage comprend un partage des bénéfices, convenu avec vous dans un contrat avant le début des travaux.",
-          "so_porte": "LDI gère uniquement le port. La commercialisation du jeu reste avec vous.",
-          "opcional": "C'est facultatif : le jeu rejoint la boutique avec ou sans port."
+          "so_porte": "LDI se charge uniquement du portage. Vous restez responsable du marketing du jeu.",
+          "opcional": "Le portage est facultatif. Votre jeu peut intégrer la boutique sans portage."
         },
-        "caixa": "J'aimerais une revue de portage avec LDI comme éditeur",
-        "caixa_sub": "Facultatif. Le portage comprend un partage des bénéfices, à convenir. LDI s'occupe uniquement du port, pas du marketing.",
-        "quais": "Quelles consoles ?",
+        "caixa": "Demander une évaluation du portage avec LDI comme éditeur",
+        "caixa_sub": "Facultatif. Le partage des bénéfices est à négocier. LDI assure uniquement le portage. Le marketing reste à votre charge.",
+        "quais": "Quelles consoles ?",
         "consoles": {
           "switch": "Nintendo Switch",
           "switch2": "Nintendo Switch 2",
@@ -850,21 +850,21 @@
           "playstation": "PlayStation"
         }
       },
-      "ver_painel": "Voir le tableau de bord de développement à l'intérieur",
+      "ver_painel": "Découvrir le tableau de bord",
       "vagas": {
-        "rotulo": "Véritable curation",
-        "titulo": "Quelques spots par genre",
-        "texto": "La boutique sélectionne : au maximum les jeux {n} par genre. De cette façon, les acheteurs trouvent toujours le meilleur de chaque style. Voyez où il y a encore de la place.",
-        "livres": "Spots {n}",
-        "cheio": "Complet pour l'instant"
+        "rotulo": "Une sélection soignée",
+        "titulo": "Places limitées par genre",
+        "texto": "Nous retenons au maximum {n} jeux par genre pour faire découvrir aux joueurs le meilleur de chaque style. Consultez les places disponibles.",
+        "livres": "{n} places",
+        "cheio": "Complet pour l’instant"
       },
       "retorno": {
-        "rotulo": "Toujours une réponse",
-        "titulo": "Même un non te montre le chemin",
-        "texto": "Si le jeu n'est pas disponible maintenant, les conservateurs expliquent pourquoi.",
+        "rotulo": "Une réponse garantie",
+        "titulo": "Même en cas de refus, vous saurez comment avancer",
+        "texto": "Si votre jeu n’est pas retenu, notre équipe vous explique pourquoi.",
         "itens": {
-          "faltou": "Ce qui manque au jeu en ce moment pour rejoindre la boutique.",
-          "genero": "Ou que le genre est complet, et quand une place s'ouvre.",
+          "faltou": "Les points à améliorer pour intégrer la boutique.",
+          "genero": "Si le genre est complet, quand une place se libérera.",
           "de_novo": "Vous pouvez soumettre à nouveau quand vous le souhaitez."
         }
       },
@@ -872,70 +872,70 @@
         "titulo": "Règles vidéo de 15 secondes",
         "regras": {
           "duracao": "Exactement 15 secondes.",
-          "gameplay": "Un vrai gameplay dès la première seconde (pas d'intro du logo du studio).",
-          "mudo": "Il doit fonctionner sans son : il joue en sourdine sur la devanture.",
+          "gameplay": "Montrez le jeu dès la première seconde, sans logo du studio en introduction.",
+          "mudo": "La vidéo est muette sur la page d’accueil. Elle doit se comprendre sans le son.",
           "formato": "MP4, 16:9, 1080p.",
-          "texto": "Petit texte à l'écran, suffisamment grand pour être lu sur un téléphone.",
-          "direitos": "Seules la musique et les images que vous avez le droit d'utiliser."
+          "texto": "Limitez le texte et choisissez une taille lisible sur mobile.",
+          "direitos": "Utilisez uniquement des images et des musiques dont vous détenez les droits d’utilisation."
         }
       }
     },
     "parte": {
-      "titulo": "En achetant ici, vous aidez davantage le {estudio}",
-      "rotulo": "90% du net au studio, 10% à LDI",
-      "dev": "Studio 90%",
-      "ldi": "10% LDI",
-      "nota": "Après taxes et frais de paiement. Sur Steam et le Nintendo eShop, la part standard du magasin est 30%.",
-      "comparar": "Combien les créateurs du jeu gardent",
-      "fica": "{pct}% au studio",
+      "titulo": "En achetant ici, vous soutenez davantage {estudio}",
+      "rotulo": "90 % du net pour le studio, 10 % pour LDI",
+      "dev": "Studio · 90 %",
+      "ldi": "10 % LDI",
+      "nota": "Le partage s’applique au montant net après déduction des taxes et frais de paiement. Sur Steam et Nintendo eShop, la commission standard est de 30 % du montant brut.",
+      "comparar": "Part qui revient aux développeurs",
+      "fica": "{pct} % au studio",
       "lojas": {
         "ldi": "LDI Store",
         "steam": "Steam",
         "nintendo": "Nintendo eShop"
       },
       "taxa": {
-        "gratis": "libre de publier",
+        "gratis": "publication gratuite",
         "us100": "100 $ US pour publier",
         "contrato": "par contrat"
       }
     },
     "jogador": {
-      "selo": "Niveau {nivel}, {xp} XP. Ouvrir mon compte",
+      "selo": "Niveau {nivel}, {xp} XP. Accéder à mon compte",
       "nivel_n": "Niveau {nivel}",
       "titulos": {
         "novato": "Recrue",
         "curioso": "Curieux",
         "explorador": "Explorateur",
-        "cacador": "Chasseur indépendant",
+        "cacador": "Chasseur de jeux indés",
         "colecionador": "Collectionneur",
-        "curador": "Conservateur",
-        "mecenas": "Mécène indépendant",
+        "curador": "Spécialiste de la sélection",
+        "mecenas": "Mécène du jeu indé",
         "lenda": "Légende de la boutique"
       },
       "feito": {
         "missao": "Mission terminée",
         "conquista": "Succès débloqué",
-        "nivel": "Monter de niveau"
+        "nivel": "Niveau supérieur atteint"
       },
       "missoes": {
         "comparar": {
-          "nome": "L’oeil du conservateur",
+          "nome": "L’œil du spécialiste",
           "como": "Comparez deux jeux sur votre liste de souhaits."
         },
         "lista": {
-          "nome": "Construisez votre liste",
+          "nome": "Créez votre liste",
           "como": "Enregistrez 3 jeux dans votre liste de souhaits."
         },
         "demo5": {
           "nome": "Cinq minutes de démo",
-          "como": "Jouez 5 minutes à une démo du navigateur."
+          "como": "Jouez 5 minutes à une démo dans votre navigateur."
         },
         "trailers": {
           "nome": "Soirée cinéma",
           "como": "Regardez 3 bandes-annonces."
         },
         "generos": {
-          "nome": "Sentier des genres",
+          "nome": "Tour des genres",
           "como": "Explorez 3 genres différents."
         },
         "visitas": {
@@ -944,81 +944,81 @@
         },
         "compartilhe": {
           "nome": "Faites passer le mot",
-          "como": "Partagez un jeu avec quelqu'un."
+          "como": "Partagez un jeu avec quelqu’un."
         },
         "favoritos": {
           "nome": "À votre façon",
           "como": "Choisissez 3 genres préférés dans votre compte."
         },
         "d_visitas": {
-          "nome": "Retour à l'étagère",
-          "como": "Visitez 3 jeux aujourd'hui."
+          "nome": "Tour de la boutique",
+          "como": "Consultez 3 fiches de jeu aujourd’hui."
         },
         "d_trailer": {
           "nome": "Bande-annonce du jour",
-          "como": "Regardez 1 bande-annonce aujourd'hui."
+          "como": "Regardez 1 bande-annonce aujourd’hui."
         },
         "d_desejo": {
           "nome": "Un nouveau souhait",
-          "como": "Enregistrez 1 jeu dans votre liste aujourd'hui."
+          "como": "Enregistrez 1 jeu dans votre liste aujourd’hui."
         },
         "d_demo": {
-          "nome": "Séance rapide",
-          "como": "Jouez 2 minutes d'une démo aujourd'hui."
+          "nome": "Partie express",
+          "como": "Jouez 2 minutes à une démo aujourd’hui."
         },
         "d_genero": {
           "nome": "Genre du jour",
-          "como": "Explorez 1 genre aujourd'hui."
+          "como": "Explorez 1 genre aujourd’hui."
         }
       },
       "conquistas": {
         "primeiro_desejo": {
           "nome": "Premier souhait",
-          "como": "Vous avez sauvegardé votre première partie."
+          "como": "Vous avez ajouté votre premier jeu à la liste."
         },
         "cinefilo": {
           "nome": "Cinéphile",
-          "como": "J'ai regardé 3 bandes-annonces."
+          "como": "Vous avez regardé 3 bandes-annonces."
         },
         "explorador": {
           "nome": "Explorateur",
-          "como": "Exploré 3 genres."
+          "como": "Vous avez exploré 3 genres."
         },
         "demo": {
-          "nome": "Mains en main",
-          "como": "J'ai ouvert une démo."
+          "nome": "Manette en main",
+          "como": "Vous avez lancé une démo."
         },
         "demo_5min": {
           "nome": "Accro",
-          "como": "J'ai joué 5 minutes d'une démo."
+          "como": "Vous avez joué 5 minutes à une démo."
         },
         "missoes3": {
           "nome": "Chasseur de missions",
           "como": "Vous avez terminé 3 missions."
         },
         "curador": {
-          "nome": "Conservateur",
-          "como": "J'ai sauvegardé 5 jeux."
+          "nome": "Spécialiste de la sélection",
+          "como": "Vous avez ajouté 5 jeux à votre liste."
         },
         "primeira_compra": {
-          "nome": "Première pièce",
+          "nome": "Premier jeu de la collection",
           "como": "Vous avez acheté votre premier jeu."
         },
         "apoiador": {
-          "nome": "Partisan indépendant",
-          "como": "Acheté auprès d'un studio indépendant."
+          "nome": "Soutien aux jeux indés",
+          "como": "Vous avez acheté le jeu d’un studio indépendant."
         },
         "colecionador": {
           "nome": "Collectionneur",
-          "como": "A 3 jeux dans la bibliothèque."
+          "como": "Votre bibliothèque contient 3 jeux."
         },
         "divulgador": {
           "nome": "Ambassadeur",
-          "como": "J'ai partagé un jeu."
+          "como": "Vous avez partagé un jeu."
         },
         "viajante": {
           "nome": "Voyageur",
-          "como": "J'ai visité 5 jeux."
+          "como": "Vous avez consulté 5 fiches de jeu."
         }
       },
       "hoje": {
@@ -1033,134 +1033,134 @@
       "rotulo": "Votre parcours en boutique",
       "teste_nome": "Joueur test",
       "visitante": "Visiteur",
-      "teste_aviso": "Bêta : achats simulés, rien n'est facturé. Votre progression reste sur cet appareil.",
+      "teste_aviso": "Bêta : achats simulés, rien n’est facturé. Votre progression reste sur cet appareil.",
       "zerar": "Réinitialiser le compte test",
-      "falta": "{xp} XP au niveau {nivel}",
+      "falta": "Encore {xp} XP pour atteindre le niveau {nivel}",
       "jogos": "Jeux",
-      "conquistas": "Réalisations",
-      "conquistas_rotulo": "Collecte",
-      "sem_login": "Votre progression reste sur cet appareil. Connectez-vous pour l'emporter partout.",
-      "entrar": "Connectez-vous",
+      "conquistas": "Succès",
+      "conquistas_rotulo": "Collection",
+      "sem_login": "Votre progression est enregistrée sur cet appareil. Connectez-vous pour la retrouver ailleurs.",
+      "entrar": "Se connecter",
       "missoes_rotulo": "Missions",
-      "missoes": "Choses à faire dans le magasin",
-      "missoes_sub": "Aucune mission ne vous demande de dépenser. Profitez simplement de la boutique.",
-      "feita": "Terminé",
-      "para_voce_rotulo": "Nouveau pour vous",
-      "para_voce": "Je viens de sortir, comme tu l'aimes",
-      "favoritos_sub": "Choisissez vos genres préférés et nous vous informerons lorsqu'un nouveau jeu arrivera, avec une démo à essayer.",
-      "saiu": "Nouveau dans la {genero}",
-      "testar_demo": "Essayez la démo",
+      "missoes": "Activités de la boutique",
+      "missoes_sub": "Toutes les missions sont gratuites. Profitez de la boutique !",
+      "feita": "Terminée",
+      "para_voce_rotulo": "Vos nouveautés",
+      "para_voce": "Des nouveautés à votre goût",
+      "favoritos_sub": "Choisissez vos genres préférés et nous vous informerons lorsqu’un nouveau jeu arrivera, avec une démo à essayer.",
+      "saiu": "Nouveauté · {genero}",
+      "testar_demo": "Essayer la démo",
       "ver_jogo": "Voir le jeu",
       "sem_novidades": "Choisissez un genre ci-dessus pour voir les nouveautés.",
       "biblioteca_rotulo": "Vos jeux",
       "biblioteca": "Bibliothèque",
-      "biblioteca_simulada": "Achats en avant-première simulés.",
+      "biblioteca_simulada": "Achats simulés dans l’aperçu.",
       "biblioteca_vazia": "Les jeux que vous achetez apparaissent ici, sans DRM, pour être téléchargés quand vous le souhaitez.",
-      "comprado_em": "Acheté sur {data}",
+      "comprado_em": "Acheté le {data}",
       "baixar_em_breve": "Télécharger (à venir)",
-      "como_ganhar": "Comment gagner de l'XP",
+      "como_ganhar": "Comment gagner de l’XP",
       "ganhos": {
-        "desejo_add": "Enregistrez un jeu dans votre liste",
+        "desejo_add": "Ajouter un jeu à sa liste",
         "trailer": "Regarder une bande-annonce",
-        "jogar": "Ouvrir une démo",
-        "filtro": "Explorez un nouveau genre",
+        "jogar": "Lancer une démo",
+        "filtro": "Explorer un nouveau genre",
         "compartilhar": "Partager un jeu",
         "compra": "Acheter un jeu"
       },
-      "sem_gastar": "Les missions et presque toutes les réalisations sont gratuites.",
-      "dev_rotulo": "Faire des jeux indépendants ?",
+      "sem_gastar": "Les missions et presque tous les succès sont accessibles sans achat.",
+      "dev_rotulo": "Vous développez des jeux indépendants ?",
       "dev_titulo": "Voir le tableau de bord du développeur",
-      "dev_texto": "Une démo avec des ventes en direct, votre part 90% du net et des paiements.",
-      "dev_cta": "Ouvrez le tableau de bord de démonstration",
+      "dev_texto": "Découvrez les ventes en temps réel, votre part de 90 % du net et les retraits dans cette démo.",
+      "dev_cta": "Ouvrir la démo du tableau de bord",
       "dev_criador": "Tableau de bord des partenaires invités (démo)",
-      "central": "Centrale LDI (administrateur, démo)"
+      "central": "Administration LDI (démo)"
     },
     "painel_demo": {
       "titulo": "Tableau de bord du développeur",
       "rotulo": "Démo",
-      "simulacao": "Simulation : exemple studio, jeux, ventes et montants. Rien ici n'est réel.",
-      "sub": "C'est ainsi que vous suivez vos parties sur LDI Store, qu'elles soient 2 ou 30 : les ventes en direct, votre part du net 90%, les paiements et ce que font les joueurs dans la démo. La simulation repart de zéro.",
+      "simulacao": "Simulation avec un studio, des jeux, des ventes et des montants fictifs.",
+      "sub": "Que vous ayez 2 ou 30 jeux sur LDI Store, suivez vos ventes en temps réel, votre part de 90 % du net, vos retraits et la progression des joueurs dans la démo. La simulation démarre à zéro.",
       "caminho": {
-        "enviar": "Soumettez votre jeu",
-        "curadoria": "Réponse des conservateurs",
+        "enviar": "Proposer un jeu",
+        "curadoria": "Réponse de l’équipe",
         "pagina": "Votre page est mise en ligne",
         "venda": "Première vente"
       },
       "cta": "Soumettre mon jeu",
-      "proxima": "Prochaine vente simulée de {s}",
-      "vender_agora": "Simulez une vente maintenant",
+      "proxima": "Prochaine vente simulée dans {s} s",
+      "vender_agora": "Simuler une vente",
       "kpi": {
-        "vendas_hoje": "Ventes cette session",
-        "bruto_hoje": "Brut",
+        "vendas_hoje": "Ventes de la session",
+        "bruto_hoje": "Chiffre d’affaires",
         "parte_hoje": "Votre part",
-        "parte_det": "90% du net, après taxes et frais (estimation)",
+        "parte_det": "90 % du net, après taxes et frais (estimation)",
         "visitas": "Visites de pages",
-        "hoje": "aujourd'hui",
+        "hoje": "aujourd’hui",
         "desejos": "Sur les listes de souhaits",
-        "conversao": "Conversion",
-        "demos": "Démos jouées",
+        "conversao": "Taux de conversion",
+        "demos": "Essais de la démo",
         "tempo": "Temps de jeu moyen",
-        "tempo_det": "dans la démo, via SDK",
-        "ticket": "Commande moyenne"
+        "tempo_det": "dans la démo, via le SDK",
+        "ticket": "Panier moyen"
       },
-      "ao_vivo": "Ventes en direct",
+      "ao_vivo": "Ventes en temps réel",
       "saque": {
-        "titulo": "Votre argent",
-        "disponivel": "Disponible pour retirer",
-        "a_liberar": "En attente",
-        "liberado": "Retraits débloqués : vous pouvez tout retirer",
-        "faltam": "{valor} pour débloquer les retraits",
-        "tudo": "Tu retires tout",
-        "taxa_gateway": "Frais de passerelle de paiement (1%)",
-        "recebe": "Arrive dans votre compte",
-        "regra_15": "Chaque vente devient disponible 15 jours plus tard.",
-        "regra_50": "Les retraits ouvrent à partir de 50 US$ débloqués, sur demande, et ensuite vous retirez le tout.",
-        "regra_taxa": "Lors d'un retrait bancaire, Creem facture 7 $ US ou 1% du montant (selon le montant le plus élevé) ; via USDC, 2%. Ces frais leur appartiennent, pas ceux des LDI.",
-        "sacar_tudo": "Retirez tout",
-        "avancar": "Passer 15 jours (simulation)",
+        "titulo": "Vos revenus",
+        "disponivel": "Solde disponible",
+        "a_liberar": "En attente de déblocage",
+        "liberado": "Vous pouvez retirer la totalité du solde",
+        "faltam": "Encore {valor} avant de pouvoir retirer vos fonds",
+        "tudo": "Retrait intégral",
+        "taxa_gateway": "Frais de retrait Creem (7 USD ou 1 %, le plus élevé)",
+        "recebe": "Montant versé",
+        "regra_15": "Creem bloque chaque vente pendant 7 à 12 jours pour évaluer le risque. Les versements ont lieu les 1er et 15 du mois.",
+        "regra_50": "Dès que votre solde disponible atteint 50 USD, vous pouvez demander à le retirer en totalité.",
+        "regra_taxa": "Creem prélève 7 USD ou 1 % du retrait bancaire, selon le montant le plus élevé, ou 2 % en USDC. Ces frais reviennent à Creem.",
+        "sacar_tudo": "Tout retirer",
+        "avancar": "Avancer de 15 jours (simulation)",
         "dias": "Simulation : +{d} jours",
-        "feito": "Retrait simulé de {valor} en route vers votre compte ({taxa} est allé vers la passerelle)."
+        "feito": "Simulation de virement de {valor} sur votre compte. Frais de paiement retenus : {taxa}."
       },
-      "grafico": "Visites et clics d'achat, 30 jours",
+      "grafico": "Visites et clics d’achat, 30 jours",
       "sdk": {
-        "titulo": "Que se passe-t-il dans la démo (SDK)",
-        "sub": "Jusqu'où les joueurs arrivent dans {jogo}.",
+        "titulo": "Activité dans la démo (SDK)",
+        "sub": "Jusqu’où les joueurs arrivent dans {jogo}.",
         "fases": {
           "f1": "Niveau 1",
           "f2": "Niveau 2",
           "f3": "Niveau 3",
-          "chefe": "Patron",
+          "chefe": "Boss",
           "fim": "Fin de la démo"
         }
       },
       "ia": {
         "selo": "LDI AI · exemple",
-        "titulo": "Aperçu de la semaine",
-        "texto": "38% de joueurs s'arrêtent au niveau 1, vers les 3 minutes, juste après le pont. Un poste de contrôle avant le pont pourrait permettre à davantage de personnes de continuer jusqu'au patron.",
-        "nota": "Phase future et facultative : l'IA fonctionne sur un ordinateur LDI, ne lit que les résumés et vous pouvez vous désinscrire."
+        "titulo": "Analyse de la semaine",
+        "texto": "38 % des joueurs s’arrêtent au niveau 1 juste après le pont, vers la troisième minute. Un point de contrôle avant le pont pourrait aider plus de joueurs à atteindre le boss.",
+        "nota": "Fonction facultative à venir. L’IA fonctionne sur un ordinateur de LDI et lit uniquement des synthèses. Vous pouvez refuser."
       },
       "lojas": {
-        "titulo": "Tous vos magasins en un seul endroit",
-        "sub": "Phase future : intégrer les ventes d'autres magasins pour tout voir ensemble.",
+        "titulo": "Toutes vos boutiques au même endroit",
+        "sub": "À venir : importez les ventes de vos autres boutiques pour les consulter ensemble.",
         "steam": "Steam",
         "steam_como": "API Steam ou CSV, chiffré",
         "nintendo": "Nintendo eShop",
-        "nintendo_como": "CSV, crypté",
-        "epic": "Boutique de jeux épiques",
-        "epic_como": "CSV, crypté",
-        "csv": "Autres magasins",
-        "csv_como": "CSV, crypté",
+        "nintendo_como": "CSV chiffré",
+        "epic": "Epic Games Store",
+        "epic_como": "CSV chiffré",
+        "csv": "Autres boutiques",
+        "csv_como": "CSV chiffré",
         "em_breve": "Bientôt disponible"
       },
-      "fim_rotulo": "A ton tour",
-      "fim_titulo": "Imaginez ceci avec votre jeu",
-      "fim_texto": "La publication est gratuite, 90% du net de chaque vente vous appartient, vos données extérieures vous appartiennent uniquement et les conservateurs répondent toujours, avec un retour complet.",
+      "fim_rotulo": "À vous de jouer",
+      "fim_titulo": "Imaginez ce tableau de bord pour votre jeu",
+      "fim_texto": "Publiez gratuitement et recevez 90 % du net de chaque vente. Vos données externes restent privées. Notre équipe vous répond toujours en détail.",
       "pausado": "Simulation interrompue",
       "pausar": "Suspendre la simulation",
-      "retomar": "CV",
+      "retomar": "Reprendre",
       "ver": "Afficher",
-      "todos": "Tous les jeux {n}",
-      "esperando": "En attendant la première vente…",
+      "todos": "Les {n} jeux",
+      "esperando": "En attente de la première vente…",
       "jogos": {
         "titulo": "Vos jeux ({n})",
         "buscar": "Rechercher des jeux",
@@ -1168,81 +1168,81 @@
         "receita": "Votre part",
         "vendas": "Ventes",
         "visitas": "Visites",
-        "conversao": "Conversion",
+        "conversao": "Taux de conversion",
         "desejos": "Listes de souhaits",
         "focar": "Afficher seulement ceci",
         "todos": "Afficher tout"
       },
       "mentor": {
         "selo": "Mentor IA LDI · exemple",
-        "titulo": "Demandez au mentor en IA",
-        "sub": "Exclusif aux studios de la plateforme. Guide le développement et le portage de console avec l’expérience de LDI. Il n'écrit pas votre code.",
+        "titulo": "Interroger le mentor IA",
+        "sub": "Réservé aux studios de la plateforme. Le mentor s’appuie sur l’expérience de LDI pour vous conseiller en développement et en portage sur consoles. Il n’écrit pas de code.",
         "nome": "Mentor en IA",
-        "regras": "Simulation avec des exemples de réponses. Le Mentor ne fait que guider : il ne distribue pas de code et ne partage rien dans le cadre des accords de confidentialité des détenteurs de la plateforme.",
+        "regras": "Simulation avec des réponses types. Le mentor donne des conseils sans fournir de code ni divulguer d’informations couvertes par les accords de confidentialité des fabricants.",
         "q": {
-          "gamepad": "Mon jeu doit-il être entièrement jouable sur une manette ?",
-          "switch_mouse": "Puis-je utiliser une souris sur Switch ?",
-          "destroy": "Est-ce mauvais de détruire et de reconstruire l’écran de menu à chaque fois ?",
-          "textos": "Comment préparer un texte à traduire ?",
-          "certificacao": "Qu'est-ce qui échoue généralement à la certification des consoles ?"
+          "gamepad": "Mon jeu doit-il être entièrement jouable sur une manette ?",
+          "switch_mouse": "Puis-je utiliser une souris sur Switch ?",
+          "destroy": "Est-ce une mauvaise idée de recréer le menu à chaque ouverture ?",
+          "textos": "Comment préparer un texte à traduire ?",
+          "certificacao": "Quelles sont les causes fréquentes d’échec à la certification sur console ?"
         },
         "r": {
-          "gamepad": "Oui. Sur console, tout doit fonctionner avec la manette seule : menus, options, boutique en jeu. Assurez-vous que quelque chose est toujours sélectionné à l'écran et que le bouton de retour fonctionne partout.",
-          "switch_mouse": "Ne comptez pas sur une souris. Design pour le contrôleur, avec le tactile en mode portable en bonus. Si votre jeu est né avec la souris, pensez très tôt à viser et à naviguer avec un stick.",
-          "destroy": "La plupart du temps, oui. Créer et détruire des écrans à tout moment provoque des problèmes et des déchets de mémoire, ce qui fait encore plus mal sur console et mobile. Le chemin habituel consiste à créer l'écran une fois et à l'afficher ou à le masquer.",
-          "textos": "Déplacez dès le début tout le texte du code vers les tables de langues. Laissez de la place : l’allemand et le portugais sont souvent beaucoup plus longs que l’anglais. Et évitez le texte intégré aux images.",
-          "certificacao": "Problèmes courants : interruption du jeu lors de la suspension et de la reprise, sauvegarde des messages qui ne respectent pas les standards de la plateforme, aucune gestion des déconnexions du contrôleur et texte coupé dans certaines langues. Testez-les avant de les soumettre."
+          "gamepad": "Oui. Sur console, tout doit fonctionner avec la manette seule : menus, options, boutique en jeu. Assurez-vous que quelque chose est toujours sélectionné à l’écran et que le bouton de retour fonctionne partout.",
+          "switch_mouse": "Concevez le jeu pour la manette, sans dépendre de la souris. En mode portable, le tactile peut servir en complément. Si le jeu a été pensé pour la souris, prévoyez tôt la visée et la navigation au stick.",
+          "destroy": "En général, oui. Recréer sans cesse le menu alourdit le travail du ramasse-miettes et peut provoquer des saccades, surtout sur console et mobile. Créez-le une seule fois, puis affichez-le ou masquez-le.",
+          "textos": "Déplacez dès le début tout le texte du code vers les tables de langues. Laissez de la place : l’allemand et le portugais sont souvent beaucoup plus longs que l’anglais. Et évitez le texte intégré aux images.",
+          "certificacao": "Vérifiez avant l’envoi les blocages à la reprise, les messages de sauvegarde non conformes, la gestion des déconnexions de manette et les textes tronqués dans chaque langue."
         }
       },
       "cofre": {
         "selo": "Chiffré de bout en bout",
-        "titulo": "Vos ventes dans d’autres magasins n’appartiennent qu’à vous",
-        "sub": "Apportez vos Steam, Nintendo et autres ventes pour tout voir ensemble. Les données sont cryptées sur votre appareil avec une clé que vous seul conservez, comme le fait Mega. LDI ne peut pas le lire.",
+        "titulo": "Vos données de vente externes restent privées",
+        "sub": "Regroupez vos ventes Steam, Nintendo et autres. Comme sur Mega, les données sont chiffrées sur votre appareil avec une clé que vous seul détenez. LDI ne peut pas les lire.",
         "passos": {
-          "importa": "Vous importez",
+          "importa": "Importer les données",
           "importa_sub": "Avec votre clé API Steam ou un CSV.",
-          "cifra": "Votre navigateur crypte",
-          "cifra_sub": "Avant qu'il ne quitte votre appareil.",
-          "chave": "Tu gardes la clé",
+          "cifra": "Votre navigateur chiffre les données",
+          "cifra_sub": "Avant tout envoi hors de votre appareil.",
+          "chave": "Vous conservez la clé",
           "chave_sub": "Téléchargez le fichier clé et conservez-le vous-même.",
           "ldi": "LDI ne voit que le texte chiffré",
-          "ldi_sub": "On ne sait jamais combien vous avez vendu ailleurs."
+          "ldi_sub": "LDI ignore le montant de vos ventes ailleurs."
         },
-        "excecao": "LDI ne voit que les ventes réalisées sur LDI Store lui-même. L'exception est un jeu sorti avec LDI comme éditeur (portage), et uniquement ce jeu, comme le dit le contrat.",
-        "perdeu": "Si vous perdez la clé, même le LDI ne pourra pas ouvrir ces données. Importez-le à nouveau."
+        "excecao": "LDI voit uniquement les ventes sur LDI Store. Si LDI édite un portage, l’accès prévu au contrat se limite au jeu concerné.",
+        "perdeu": "Si vous perdez la clé, même LDI ne pourra pas lire ces données. Il vous suffira de les importer à nouveau."
       },
       "cupons": {
         "titulo": "Coupons clients",
-        "texto": "Vous choisissez, par jeu, d'accepter ou non les coupons que les joueurs gagnent grâce aux missions et aux succès. La remise est répartie proportionnellement : 90% vous, 10% le magasin — la répartition 90/10 s'applique au montant déjà réduit.",
+        "texto": "Vous décidez pour chaque jeu si les joueurs peuvent utiliser les coupons gagnés grâce aux missions et aux succès. Vous prenez en charge 90 % de la remise et la boutique 10 %. La répartition 90/10 s’applique au montant après remise.",
         "ligado": "Coupons activés sur ce jeu",
-        "desligado": "Coupons de réduction sur ce jeu"
+        "desligado": "Coupons désactivés pour ce jeu"
       }
     },
     "beta": {
-      "selo": "Bêta · en construction",
-      "texto": "Les achats et les tableaux de bord sont simulés : rien n'est facturé."
+      "selo": "Bêta · En développement",
+      "texto": "Les achats et les tableaux de bord sont simulés : rien n’est facturé."
     },
     "decisao": {
       "rotulo": "Décision rapide",
-      "titulo": "Tout ce dont vous avez besoin pour décider en 10 secondes",
-      "duracao": "Longueur estimée",
-      "duracao_padrao": "Ouvert",
-      "controle": "Contrôleur et clavier",
+      "titulo": "L’essentiel en 10 secondes",
+      "duracao": "Durée de jeu estimée",
+      "duracao_padrao": "Durée libre",
+      "controle": "Manette et clavier",
       "controle_ok": "Prise en charge complète",
-      "posse": "Propriété et hors ligne",
+      "posse": "Accès et connexion",
       "posse_ok": "Sans DRM · jeu hors ligne",
-      "teste": "Avant d'acheter",
-      "teste_demo": "Démo gratuite du navigateur",
-      "teste_reembolso": "Fenêtre de remboursement de 14j/2h",
+      "teste": "Avant d’acheter",
+      "teste_demo": "Démo gratuite sur navigateur",
+      "teste_reembolso": "Remboursement sous 14 j si moins de 2 h de jeu",
       "check_btn": "Vérifier le navigateur",
-      "check_sub": "Vérifie le WebGL 2 et affiche la mémoire estimée lorsqu'elle est disponible. Les données restent sur cet appareil.",
+      "check_sub": "Vérifie le WebGL 2 et affiche la mémoire estimée lorsqu’elle est disponible. Les données restent sur cet appareil.",
       "check_ok": "WebGL 2 est disponible. Essayez la démo pour vérifier les performances.",
-      "check_aviso": "WebGL 2 n'est pas disponible. Vérifiez les exigences du jeu.",
+      "check_aviso": "WebGL 2 indisponible. Consultez la configuration requise.",
       "check_det": "Détecté localement : {det} (estimation du navigateur)"
     },
     "financeiro": {
-      "rotulo": "Une transparence cent par cent",
-      "titulo": "Où va chaque centime de cet achat (estimation)",
+      "rotulo": "Chaque centime expliqué",
+      "titulo": "Répartition du prix d’achat (estimation)",
       "sub": "Frais simulés et revenus du studio. Les montants varient selon le mode de paiement et la région.",
       "canais": {
         "br_pix": "Brésil · Pix",
@@ -1251,88 +1251,88 @@
         "eu_creem": "Europe · EUR (Creem)"
       },
       "linhas": {
-        "pago": "Payé par l'acheteur",
-        "imposto_mor": "TVA UE collectée par le MoR (~21%, estimation)",
+        "pago": "Payé par l’acheteur",
+        "imposto_mor": "TVA UE collectée par le MoR (~21 %, estimation)",
         "imposto_fora": "Taxe de vente locale (ajoutée lors du paiement par le MoR, le cas échéant)",
-        "taxa_pix": "Frais de traitement Pix (~1.2%, estimation)",
-        "taxa_cartao_br": "Frais de carte nationale (~ 3,99% + R$ 0,39, estimation)",
-        "taxa_creem": "Frais MoR Creem (3.9% + {fixo})",
-        "taxa_split": "Frais fractionnés automatiques Creem (2% sur le montant brut)",
-        "liquido": "Montant net disponible pour le fractionnement (net fractionné)",
-        "dev90": "Directement sur le compte de {estudio} (90% de net)",
-        "ldi10": "Commission LDI Store (10% du net)",
-        "comparativo_steam": "Référence Steam (70%) : ~{valor} payé mensuellement"
+        "taxa_pix": "Frais Stripe au Brésil (1,19 % par paiement Pix reçu)",
+        "taxa_cartao_br": "Frais Stripe par carte brésilienne (3,99 % + 0,39 R$)",
+        "taxa_creem": "Frais MoR Creem (3,9 % + {fixo})",
+        "taxa_split": "Frais de répartition automatique Creem (2 % du brut)",
+        "liquido": "Montant net à répartir",
+        "dev90": "Sur le compte de {estudio} (90 % du net)",
+        "ldi10": "Commission LDI Store (10 % du net)",
+        "comparativo_steam": "Référence Steam (70 %) · Environ {valor}, versés mensuellement"
       },
-      "nota": "Chiffres estimés pour la transparence. International (Creem, marchand officiel) : 3.9% + 0,40 $ US par vente, fractionné +2% et affilié +2% le cas échéant ; Maintien du risque pendant 7 à 12 jours ; retrait demandé par le studio, payé les 1er et 15 à partir de 50 US$ libérés, avec des frais de paiement de 7 US$ ou 1% (selon le montant le plus élevé) payés par le studio ; Frais de rétrofacturation de 25 $ US par événement. Brésil (Stripe Connect, en cours d'intégration) : Pix 1.19% et cartes nationales 3.99% + R$ 0,39 par tarif Stripe, plus frais Connect en fonction du modèle de compte. La répartition 90/10 est toujours sur le net final, après taxes et tous ces frais.",
+      "nota": "Montants estimés. À l’international, Creem (Merchant of Record) prélève 3,9 % + 0,40 USD par vente, plus 2 % pour la répartition et 2 % en cas d’affiliation. Après 7 à 12 jours de retenue, le studio peut demander un retrait dès 50 USD disponibles. Versements les 1er et 15 du mois. Le studio paie 7 USD ou 1 % par retrait, selon le montant le plus élevé. Chaque rétrofacturation coûte 25 USD. Au Brésil, Stripe Connect est en cours d’intégration. Stripe facture 1,19 % pour Pix et 3,99 % + 0,39 R$ par carte nationale, auxquels s’ajoutent les frais Connect selon le type de compte. La répartition 90/10 porte sur le net après taxes et frais.",
       "sim": {
-        "rotulo": "Simulateur en direct validé par Sandbox",
-        "titulo": "Testez dès maintenant une vente en direct ou un remboursement proportionnel 90/10",
-        "sub": "Utilise les calculs exacts validés dans notre test sandbox Creem (4,99 $ US → 0,70 $ de frais → 4,29 $ US net → 3,86 $ US directement au développement et 0,43 $ US à LDI) plus les estimations Stripe Connect pour le Brésil.",
+        "rotulo": "Simulateur validé en environnement de test",
+        "titulo": "Simuler une vente ou un remboursement à 90/10",
+        "sub": "Calcul testé dans le bac à sable Creem (4,99 USD − 0,70 USD de frais = 4,29 USD nets, dont 3,86 USD pour le développeur et 0,43 USD pour LDI). Pour le Brésil, nous utilisons les estimations de Stripe Connect.",
         "prova": "Test sandbox Creem validé : 4,99 US$ de produit → 4,29 US$ net → 3,86 US$ de solde partenaire immédiatement + 0,43 US$ pour LDI Store.",
-        "escolher_preco": "Prix d'essai",
-        "escolher_canal": "Canal de paiement",
-        "disparar_venda": "Déclencher une vente simulée",
+        "escolher_preco": "Prix d’essai",
+        "escolher_canal": "Mode de paiement",
+        "disparar_venda": "Simuler une vente",
         "disparar_reembolso": "Simuler un remboursement 90/10",
-        "reembolso_msg": "Remboursement proportionnel (remboursements fractionnés) : −{dev} du solde de développement et −{ldi} de LDI. Les frais de traitement ({taxa}) ne sont pas remboursables.",
-        "saque_taxa_creem": "Frais de retrait Creem (7 US$ min ou 1%, payés par le développeur)",
-        "regra_creem_7": "Garantie de sécurité de 7 à 12 jours avant que les fonds ne soient débloqués pour le retrait (1er et 15).",
-        "regra_creem_taxa": "Frais de paiement Creem : 7 US$ ou 1% (selon le montant le plus élevé), déduits lorsque le développeur se retire."
+        "reembolso_msg": "Remboursement au prorata · Solde du développeur −{dev}, solde de LDI −{ldi}. Les frais de traitement ({taxa}) ne sont pas remboursés.",
+        "saque_taxa_creem": "Frais de retrait Creem (1 %, minimum 7 USD, à la charge du développeur)",
+        "regra_creem_7": "Fonds bloqués par sécurité pendant 7 à 12 jours. Versements les 1er et 15 du mois.",
+        "regra_creem_taxa": "Creem déduit du retrait du développeur le plus élevé des deux montants : 7 USD ou 1 % du retrait."
       },
       "onboarding": {
-        "passo1": "1. Créez votre boutique Creem",
-        "passo1_sub": "Ouvrez votre compte Creem et effectuez-y la vérification de votre identité.",
-        "passo2": "2. Collez votre identifiant de magasin (sto_…)",
-        "passo2_sub": "Dans les paramètres Creem, copiez votre identifiant de magasin et enregistrez-le ci-dessous pour activer le partage automatique du 90%.",
-        "passo3": "3. Recevez instantanément et retirez le 1er et le 15",
-        "passo3_sub": "Chaque vente est pré-divisée dans votre solde Creem. Une fois 50 $ US débloqués, retirez via le bouton Retrait de Creem.",
-        "abrir_creem": "Créer ou ouvrir un compte Creem",
-        "sacar_creem": "Retirer dans le tableau de bord Creem"
+        "passo1": "1. Créer une boutique Creem",
+        "passo1_sub": "Créez un compte Creem et faites vérifier votre identité.",
+        "passo2": "2. Coller votre Store ID (sto_…)",
+        "passo2_sub": "Copiez le Store ID dans Settings sur Creem et enregistrez-le ci-dessous pour activer le versement automatique de votre part de 90 %.",
+        "passo3": "3. Répartition à la vente, versements les 1er et 15 du mois",
+        "passo3_sub": "Votre part de 90 % du net est créditée sur Creem et bloquée 7 à 12 jours pour contrôle. Dès 50 USD disponibles, demandez un retrait via Withdraw. Le versement intervient le 1er ou le 15 suivant, après déduction de 7 USD ou de 1 %, selon le montant le plus élevé.",
+        "abrir_creem": "Créer un compte Creem ou se connecter",
+        "sacar_creem": "Demander un retrait sur Creem"
       }
     },
     "como_recebe": {
-      "botao": "Comment êtes-vous payé",
+      "botao": "Versement des revenus",
       "rotulo": "Pour les développeurs",
       "titulo": "Comment LDI Store vous verse vos revenus",
-      "sub": "Pas de petits caractères : qui traite chaque vente, combien cela coûte, quand l'argent est débloqué et comment la répartition est calculée. Le magasin est en version bêta ; cette page décrit les conditions actuelles des prestataires de paiement et est mise à jour lorsqu'elles changent.",
-      "divisao_titulo": "Le split : 90% du net à vous, 10% à LDI",
-      "divisao": "La publication est gratuite : il n’y a pas de frais d’entrée. Sur chaque vente, les taxes et tous les frais de paiement sortent en premier. Ce qui reste, c'est le réseau final – et la répartition se produit sur ce réseau : 90% vers votre studio et 10% vers LDI. Ce n'est pas un 90% du prix de la vignette. Exemple réel issu de notre test sandbox Creem : 4,99 US$ de vente → 0,70 US$ de frais → 4,29 US$ net → 3,86 US$ au studio et 0,43 US$ au LDI.",
-      "creem_titulo": "Ventes internationales : Creem (marchand officiel)",
+      "sub": "La boutique est en bêta. Cette page présente les prestataires de paiement, les frais, les délais et le calcul de votre part. Elle est actualisée à chaque changement de leurs conditions.",
+      "divisao_titulo": "Répartition du net · 90 % pour vous, 10 % pour LDI",
+      "divisao": "Publier est gratuit. Nous déduisons les taxes et tous les frais de paiement de chaque vente. Votre studio reçoit 90 % du montant net ainsi obtenu et LDI 10 %. Ce calcul part du net et non du prix affiché. Exemple testé dans le bac à sable Creem : sur 4,99 USD, après 0,70 USD de frais, il reste 4,29 USD, dont 3,86 USD pour le studio et 0,43 USD pour LDI.",
+      "creem_titulo": "Ventes internationales · Creem (Merchant of Record)",
       "creem": [
-        "Creem est le vendeur légal du joueur (marchand officiel). Il facture le paiement, émet le reçu et calcule, collecte et remet les taxes de chaque pays (TVA/TPS/taxe de vente). Vous n'avez pas besoin de vous inscrire aux impôts à l'étranger.",
-        "Pour être payé, vous créez votre boutique sur Creem, y effectuez une vérification d'identité et entrez votre identifiant de boutique dans le tableau de bord du créateur. Le partage est automatique : chaque vente atterrit déjà divisée sur votre solde Creem.",
-        "Frais Creem par vente : 3.9% + 0,40 US$. Le fractionnement automatique ajoute 2% et, lorsque la vente se fait via un lien d'affiliation, la plateforme d'affiliation ajoute un autre 2%. Tous ces frais sont payés avant le partage 90/10.",
-        "Calendrier : chaque vente a lieu pendant 7 à 12 jours pour l'examen des risques avant sa publication. Vous demandez le retrait dans le tableau de bord Creem, à partir de 50 US$ (ou 50 €) débloqués, et il est payé deux fois par mois, le 1er et le 15.",
-        "Frais de retrait : le virement bancaire coûte 7 $ US ou 1 % du montant retiré (le montant le plus élevé étant retenu) ; Le retrait de l'USDC coûte 2 %. Ces frais correspondent à ceux de Creem et proviennent de votre retrait.",
-        "Les remboursements et rétrofacturations sont gérés par Creem et répartis dans la même proportion que la vente. Chaque rétrofacturation entraîne des frais Creem de 25 USD. Creem peut détenir des soldes pour enquêter sur des fraudes ou des litiges, selon ses propres conditions."
+        "Creem est le vendeur légal auprès des joueurs (Merchant of Record). Creem encaisse le paiement, délivre le reçu et calcule, collecte et reverse les taxes locales (TVA, TPS ou taxe de vente). Vous n’avez pas à vous enregistrer auprès du fisc à l’étranger.",
+        "Créez votre boutique Creem, faites vérifier votre identité puis saisissez votre Store ID dans le tableau de bord du studio. Votre part est créditée automatiquement sur votre solde Creem à chaque vente.",
+        "Frais Creem par vente : 3,9 % + 0,40 US$. Le fractionnement automatique ajoute 2 % et, lorsque la vente se fait via un lien d’affiliation, la plateforme d’affiliation ajoute un autre 2 %. Tous ces frais sont payés avant le partage 90/10.",
+        "Chaque vente est bloquée 7 à 12 jours pour contrôle des risques. Vous pouvez demander un retrait depuis le tableau de bord Creem à partir de 50 USD ou 50 EUR disponibles. Les versements ont lieu les 1er et 15 du mois.",
+        "Creem déduit les frais de votre retrait. Par virement bancaire, ils s’élèvent à 7 USD ou à 1 % du montant retiré, selon le montant le plus élevé. En USDC, ils sont de 2 %.",
+        "Creem gère les remboursements et rétrofacturations, répartis selon les proportions de la vente. Chaque rétrofacturation coûte 25 USD. Creem peut bloquer des fonds pour enquêter sur un litige ou une fraude selon ses conditions."
       ],
-      "stripe_titulo": "Achats au Brésil : Stripe Connect (Pix et cartes nationales)",
+      "stripe_titulo": "Achats au Brésil : Stripe Connect (Pix et cartes nationales)",
       "stripe": [
-        "Les achats effectués au Brésil seront traités via Stripe Connect, avec une répartition automatique entre votre studio et LDI. Ce rail est encore en cours d'intégration : en attendant sa mise en service, les caisses internationales fonctionnent sur Creem et pourraient ne pas proposer Pix.",
-        "Tarif actuel de Stripe au Brésil : Pix coûte 1,19% par Pix payé et les cartes nationales coûtent 3,99% + R$ 0,39 par transaction réussie (les cartes internationales comportent un 2% supplémentaire). Connect peut avoir ses propres frais en fonction du modèle de compte (par compte actif et par paiement), et les litiges (rétrofacturations) ont leurs propres frais dans la tarification de Stripe.",
-        "La répartition est la même : 90% pour vous et 10% pour LDI sur le filet final, après les taxes applicables et tous les frais Stripe.",
-        "Le délai de paiement au Brésil suit les règles de Stripe pour les comptes brésiliens (paiements automatiques, avec un délai de règlement dépendant du mode de paiement ; le premier paiement peut prendre plus de temps). Nous confirmerons ici le moment exact de la mise en service de l’intégration – aucune promesse que le rail ne pourra pas tenir."
+        "Au Brésil, Stripe Connect traitera les paiements et répartira automatiquement les revenus entre votre studio et LDI. Pendant l’intégration, le paiement international passe par Creem et Pix peut être indisponible.",
+        "Au Brésil, Stripe facture 1,19 % par règlement Pix et 3,99 % + 0,39 R$ par paiement accepté avec une carte nationale. Une carte internationale entraîne un supplément de 2 %. Selon le type de compte, Connect peut ajouter des frais par compte actif et par versement. Stripe applique un tarif distinct aux litiges (rétrofacturations).",
+        "La répartition reste de 90 % pour vous et 10 % pour LDI sur le net après taxes et frais Stripe.",
+        "Stripe applique ses règles brésiliennes de virement automatique. Le délai dépend du moyen de paiement et le premier virement peut prendre plus de temps. Nous confirmerons les délais ici à la mise en service."
       ],
-      "sem_promessa_titulo": "Ce que le LDI Store ne promet pas",
-      "sem_promessa": "LDI Store est une vitrine conçue exclusivement pour les indépendants : vous gagnez plus par vente, gardez le contrôle total et consultez les calculs sur chaque achat. Il ne promet ni visibilité ni découverte et ne rivalise pas avec Steam ou Epic en termes d'audience. Le trafic provient de vous et de celui qui fait la promotion de votre jeu, y compris les liens d'affiliation, où le créateur gagne un pourcentage des ventes réalisées via son lien, suivi de manière transparente dans le tableau de bord.",
-      "aceite_titulo": "Conditions d'acceptation du développeur",
+      "sem_promessa_titulo": "Ce que LDI Store ne garantit pas",
+      "sem_promessa": "LDI Store sélectionne exclusivement des jeux indépendants. Vous gagnez davantage par vente, gardez le contrôle et voyez le détail de chaque achat. La boutique ne garantit aucune visibilité et n’a pas l’audience de Steam ou d’Epic. Les visites dépendent de vos efforts et de ceux de vos partenaires. Les créateurs touchent un pourcentage des ventes via leur lien d’affiliation. Le tableau de bord détaille ces ventes.",
+      "aceite_titulo": "Conditions à accepter par le développeur",
       "aceite": [
-        "En publiant sur LDI Store, vous acceptez le partage de 90% vers votre studio et de 10% vers LDI, calculé sur le montant final net de chaque vente, après taxes et tous frais de paiement (Creem pour les ventes internationales ; Stripe Connect pour les achats au Brésil).",
-        "Vous êtes responsable de votre compte Creem (et, une fois le chemin de fer brésilien mis en service, de votre compte connecté Stripe), de la vérification d'identité dont ils ont besoin et de la demande de vos retraits dans leurs tableaux de bord, sous réserve des minimums, retenues et frais de retrait décrits sur cette page.",
+        "En publiant sur LDI Store, vous acceptez le partage de 90 % vers votre studio et de 10 % vers LDI, calculé sur le montant final net de chaque vente, après taxes et tous frais de paiement (Creem pour les ventes internationales ; Stripe Connect pour les achats au Brésil).",
+        "Vous gérez votre compte Creem et, dès la mise en service des paiements au Brésil, votre compte connecté Stripe. Vous êtes responsable de la vérification d’identité et des demandes de retrait sur leurs tableaux de bord, dans le respect des seuils, retenues et frais indiqués ici.",
         "Les remboursements et les rétrofacturations sont répartis dans la même proportion que la vente, et les frais facturés par le fournisseur de paiement dans ces cas (par exemple, 25 USD par rétrofacturation sur Creem) sont déduits conformément aux règles du processeur.",
-        "Les frais et les délais des prestataires de paiement peuvent changer. Lorsqu'ils le font, cette page est mise à jour et la répartition 90/10 continue de s'appliquer au réseau résultant.",
-        "Le jeu et tous les droits y afférents restent les vôtres. Vous pouvez supprimer votre jeu de la boutique quand vous le souhaitez, sans pénalité ; les ventes déjà réalisées suivent les règles ci-dessus jusqu'au retrait final.",
-        "Ces conditions résument les conditions financières du magasin en version bêta et ne remplacent pas le contrat d'édition, que vous lisez et signez avant la mise en ligne d'un jeu."
+        "Les frais et délais peuvent évoluer. Nous actualiserons cette page et la répartition 90/10 continuera de s’appliquer au montant net.",
+        "Le jeu et tous les droits y afférents restent les vôtres. Vous pouvez supprimer votre jeu de la boutique quand vous le souhaitez, sans pénalité ; les ventes déjà réalisées suivent les règles ci-dessus jusqu’au retrait final.",
+        "Ces conditions résument les conditions financières de la boutique en version bêta et ne remplacent pas le contrat d’édition, que vous lisez et signez avant la mise en ligne d’un jeu."
       ],
       "voltar_envie": "Soumettre mon jeu",
       "voltar_criador": "Tableau de bord du créateur"
     },
     "descoberta": {
-      "rotulo": "Radar gamifié · gagnez de l'XP gratuitement",
-      "titulo": "File d'attente découverte de la boutique",
-      "sub": "Parcourez les jeux sélectionnés, ouvrez leur page, essayez la démo du navigateur ou la liste de souhaits : chaque nouvelle interaction vous rapporte de l'XP pour votre prochain rang.",
-      "proximo": "Suivant dans la file d'attente ({atual}/{total})",
-      "passaporte_jogados": "Démos jouées",
-      "passaporte_tempo": "Temps dans les démos",
+      "rotulo": "Radar de jeux · Gagnez de l’XP gratuitement",
+      "titulo": "Liste de découvertes",
+      "sub": "Découvrez notre sélection, consultez une fiche, essayez la démo en ligne ou ajoutez le jeu à votre liste de souhaits. Chaque nouvelle action vous rapporte de l’XP pour le rang suivant.",
+      "proximo": "Jeu suivant ({atual}/{total})",
+      "passaporte_jogados": "Démos essayées",
+      "passaporte_tempo": "Temps de jeu en démo",
       "passaporte_generos": "Genres explorés",
       "passaporte_desejos": "Liste de souhaits"
     },
@@ -1340,126 +1340,126 @@
       "ldi-tama": {
         "tagline": "Vous faites des petits boulots. Votre animal vit comme un roi.",
         "sobre": [
-          "Faites éclore un œuf, adoptez l'un des dix fauteurs de troubles du Sanctuaire et affrontez la vie adulte en leur nom. Livraisons dans la circulation, plateaux au restaurant, nettoyage, chantier, lavage de voiture, caisse et même danse en costume de mascotte.",
-          "Chaque pièce durement gagnée devient un cadeau : une maison décorée, de la bonne nourriture et des vacances à Paris. Chaque animal a une personnalité, ses propres lignées et toute une vie à venir, de l'œuf à la vieillesse, jusqu'à ce qu'une nouvelle génération commence."
+          "Faites éclore un œuf et adoptez l’un des dix petits monstres du Sanctuaire. À vous les responsabilités ! Livrez des colis en plein trafic, servez à table, faites le ménage, travaillez sur un chantier, lavez des voitures, tenez la caisse ou dansez en costume de mascotte.",
+          "Chaque pièce gagnée sert à gâter votre compagnon : une maison décorée, de bons petits plats et des vacances à Paris. Chaque animal a son caractère et ses répliques. Accompagnez-le de l’œuf à la vieillesse avant de passer à la génération suivante."
         ],
-        "curadoria": "Un animal de compagnie virtuel au cœur brésilien : chaque petit boulot est un véritable mini-jeu et chaque pièce a une histoire.",
+        "curadoria": "Un animal de compagnie virtuel au cœur brésilien : chaque petit boulot est un véritable mini-jeu et chaque pièce a une histoire.",
         "recursos": [
           "30 mini-jeux avec trois difficultés",
           "10 endroits à explorer",
           "5 pièces à décorer",
-          "121 réalisations",
+          "121 succès",
           "26 chansons originales sur Radio Nina"
         ]
       },
       "ldi-lendas": {
-        "tagline": "Un roman graphique interactif où chaque choix devient un panneau.",
+        "tagline": "Un roman graphique interactif où chaque choix devient une case.",
         "sobre": [
-          "Vous vous réveillez dans une ville néon et découvrez que vous avez une Veine : votre propre façon de lire le monde. Loose Wire pirate les systèmes, Canvas prend les coups, Nose enquête, Hustle parle aux gens et Static entend ce que personne d'autre ne peut.",
-          "Chaque Vein est presque un jeu complet, avec ses propres scènes, rivaux, jeux et fins. L'histoire tourne les pages comme une bande dessinée, les enquêtes se font en pointer et cliquer et les combats sont des duels rythmés."
+          "Dans une ville baignée de néons, vous découvrez votre Veia, une façon unique de lire le monde. Fio Solto pirate les systèmes, Lona encaisse les coups, Faro enquête, Caô sait convaincre et Estática entend ce qui échappe aux autres.",
+          "Chaque Veia offre presque un jeu à part, avec ses scènes, ses adversaires, ses épreuves et ses fins. Tournez les pages de la BD, menez l’enquête en point-and-click et battez-vous en rythme."
         ],
-        "curadoria": "Bande dessinée, enquête et combats rythmés dans un seul livre : cinq jeux qui n'en font qu'un.",
+        "curadoria": "Bande dessinée, enquête et combats rythmés dans un seul livre : cinq jeux qui n’en font qu’un.",
         "recursos": [
-          "5 veines, chacune avec ses propres terminaisons",
+          "5 Veia avec des fins distinctes",
           "Duels rythmés contre plus de 30 rivaux",
           "Enquêtes pointer-cliquer",
-          "Gratuit pour commencer ; jeu complet dans le jeu"
+          "Début gratuit, version complète achetable en jeu"
         ]
       },
       "machick-2": {
         "tagline": "Des poulets sorciers, des grenouilles en furie et une baguette à fabriquer à votre façon.",
         "sobre": [
-          "La suite du chaotique Machick, réalisée par le studio brésilien DeadPixel. Un survivant roguelike dans lequel vous fabriquez votre propre baguette et votre propre construction pour devenir le poulet le plus chaotique du champ de bataille.",
-          "Empilez des combinaisons pour balayer des hordes de grenouilles affamées, faites évoluer chaque compétence vers sa forme la plus destructrice et fusionnez des sorts dans des mélanges que personne n'a vu venir.",
-          "Ouvrez les coffres disséminés sur la carte pour trouver des équipements bizarres provenant d'univers parallèles : chaque pièce change votre façon de jouer et ajoute des bonus à la course.",
+          "Le studio brésilien DeadPixel signe la suite de Machick. Dans ce roguelike de survie, fabriquez votre baguette et combinez vos pouvoirs pour semer la pagaille sur le champ de bataille.",
+          "Empilez des combinaisons pour balayer des hordes de grenouilles affamées, faites évoluer chaque compétence vers sa forme la plus destructrice et fusionnez des sorts dans des mélanges que personne n’a vu venir.",
+          "Ouvrez les coffres de la carte pour trouver des accessoires venus d’univers parallèles. Chacun change votre façon de jouer et vous donne un bonus pour la partie.",
           "Rassemblez les fragments des reliques sacrées du panthéon du poulet et libérez leur pouvoir au bon moment.",
-          "Affrontez ensuite des boss et des monstres géants et abattez les piliers qui soutiennent la réalité corrompue des grenouilles. Il n’y a pas deux courses identiques."
+          "Affrontez des boss et des monstres géants, puis abattez les piliers qui soutiennent le monde corrompu des grenouilles. Chaque partie est différente."
         ],
         "recursos": [
-          "Construisez votre baguette : plus d'un milliard de combinaisons",
+          "Construisez votre baguette : plus d’un milliard de combinaisons",
           "24 compétences avec 3 évolutions chacune et 12 fusions",
-          "Des équipements d'univers parallèles qui changent la course",
+          "Des accessoires d’univers parallèles qui changent la partie",
           "Reliques du panthéon du poulet aux pouvoirs uniques",
           "20 poussins jouables et 12 skins",
-          "11 étapes, plus de 60 ennemis et boss géants"
+          "11 niveaux, plus de 60 ennemis et boss géants"
         ],
-        "curadoria": "L'un des films indépendants brésiliens les plus appréciés de ces dernières années : juste ce qu'il faut de chaos, des constructions addictives et beaucoup d'humour."
+        "curadoria": "L’un des jeux indépendants brésiliens les plus appréciés de ces dernières années, avec juste ce qu’il faut de chaos, des combinaisons addictives et beaucoup d’humour."
       },
       "exemplo-mare-baixa": {
-        "tagline": "Un bateau, un lac sans fin et une lettre qui n'est jamais arrivée.",
+        "tagline": "Un bateau, un lac sans fin et une lettre qui n’est jamais arrivée.",
         "sobre": [
-          "Vous traversez un lac brumeux à la recherche d'un père disparu lors d'un voyage de pêche. Chaque île garde un souvenir, et chaque souvenir change le chemin du retour."
+          "Vous ramez sur un lac brumeux à la recherche de votre père disparu à la pêche. Chaque île cache un souvenir qui change le chemin du retour."
         ],
         "recursos": [
-          "Ouvrir la carte en barque",
+          "Une carte ouverte à explorer en barque",
           "Bande sonore enregistrée en direct",
-          "Environ 4 heures d'histoire"
+          "Environ 4 heures d’histoire"
         ]
       },
       "exemplo-vira-lata-neon": {
         "tagline": "Sautez de toit en toit dans une ville qui n’éteint jamais les lumières.",
         "sobre": [
-          "Un chien des rues équipé d'un jetpack fait maison court à travers la métropole néon pour sauver le quartier de l'expulsion. Mouvement rapide, combos aériens et pas une seconde d’arrêt."
+          "Un chien des rues équipé d’un jetpack fait maison court à travers la métropole néon pour sauver le quartier de l’expulsion. Mouvement rapide, combos aériens et pas une seconde d’arrêt."
         ],
         "recursos": [
           "40 niveaux de plateforme à grande vitesse",
-          "Mode attaque contre la montre",
-          "Contrôleur et clavier"
+          "Mode contre-la-montre",
+          "Manette et clavier"
         ]
       },
       "exemplo-punho-de-aco": {
-        "tagline": "Du ring de quartier à la ceinture de titre. Chaque coup de poing a du poids.",
+        "tagline": "Du ring du quartier à la ceinture de champion. Chaque coup compte.",
         "sobre": [
-          "Boxe construite sur la lecture de votre adversaire : glisser, contrer et retourner le combat dans le dernier round. Carrière solo avec 12 combattants et matchs en ligne."
+          "Anticipez les mouvements de votre adversaire, esquivez et contre-attaquez pour renverser le combat au dernier round. Mode carrière solo avec 12 boxeurs et matchs en ligne."
         ],
         "recursos": [
           "12 combattants avec leurs propres styles",
           "Carrière et en ligne",
-          "Restaurer le netcode"
+          "Code réseau avec rollback"
         ]
       },
       "exemplo-floresta-de-vidro": {
         "tagline": "Tournez la lumière du soleil et toute la forêt change de forme.",
         "sobre": [
-          "Un jeu de puzzle calme de lumière et d'ombre : chaque rayon de soleil que vous redirigez fait pousser un pont, ouvre une fleur ou révèle un chemin."
+          "Un jeu de puzzle calme de lumière et d’ombre : chaque rayon de soleil que vous redirigez fait pousser un pont, ouvre une fleur ou révèle un chemin."
         ],
         "recursos": [
           "60 puzzles fabriqués à la main",
-          "Pas de précipitation et pas de game over",
+          "À votre rythme, sans risque de perdre",
           "Jouable à une main"
         ]
       },
       "exemplo-castelo-na-nevoa": {
         "tagline": "Défendez le château une nuit de plus. Le brouillard revient toujours.",
         "sobre": [
-          "Stratégie de cartes au tour par tour : construisez votre défense le jour, survivez au brouillard la nuit et repartez plus fort après chaque défaite."
+          "Stratégie de cartes au tour par tour : construisez votre défense le jour, survivez au brouillard la nuit et repartez plus fort après chaque défaite."
         ],
         "recursos": [
           "Plus de 200 cartes",
           "Coopération à deux joueurs",
-          "Chaque course est différente"
+          "Chaque partie est différente"
         ]
       },
       "exemplo-corredor-zero": {
-        "tagline": "Un couloir, mille sorties. Tirez d'abord, demandez la boucle suivante.",
+        "tagline": "Un couloir, mille sorties. Tirez d’abord, posez les questions à la prochaine boucle.",
         "sobre": [
           "Tir à la première personne dans un complexe qui se reconstruit à chaque mort. Des armes qui se combinent, des ennemis qui apprennent et un boss qui change de phase."
         ],
         "recursos": [
           "Des armes qui fusionnent",
-          "Niveaux générés à chaque exécution",
+          "Des niveaux générés à chaque partie",
           "Bande sonore Synthwave"
         ]
       },
       "exemplo-lanterna": {
         "tagline": "Illuminez la ville au rythme, une lanterne par note.",
         "sobre": [
-          "Un jeu de rythme pour les soirées de festival : chaque bonne note allume une lanterne et la rue s'anime de couleurs. Il existe un mode détendu pour tous ceux qui veulent juste vibrer."
+          "Un jeu de rythme pour les soirées de festival : chaque bonne note allume une lanterne et la rue s’anime de couleurs. Il existe un mode détendu pour tous ceux qui veulent juste vibrer."
         ],
         "recursos": [
           "30 chansons originales",
           "Mode détendu sans échec",
-          "Tactile, contrôleur ou clavier"
+          "Tactile, manette ou clavier"
         ]
       },
       "exemplo-trilha-verde": {
@@ -1477,13 +1477,13 @@
     "seo": {
       "home": [
         "LDI Store · La boutique des jeux indés",
-        "Des jeux indés sélectionnés, sans DRM, avec démo dans le navigateur. 90 % du net de chaque vente revient aux créateurs du jeu. Bêta ouverte.",
+        "Des jeux indés sélectionnés, sans DRM, avec démo dans le navigateur. 90 % du net de chaque vente reviennent aux créateurs du jeu. Bêta ouverte.",
         "LDI Store",
-        "La boutique des jeux indés : vraie sélection, sans DRM, démo dans le navigateur et 90 % de chaque vente pour le studio."
+        "La boutique des jeux indés : vraie sélection, sans DRM, démo dans le navigateur et 90 % du net de chaque vente pour le studio."
       ],
       "machick": [
         "Machick 2 · DeadPixel | LDI Store",
-        "Fabriquez une baguette, combinez des sorts et combattez des hordes de grenouilles. Regardez les bandes-annonces et vérifiez les captures d'écran et la configuration requise du PC.",
+        "Fabriquez votre baguette, combinez des sorts et affrontez des hordes de grenouilles. Découvrez les bandes-annonces, les captures d’écran et la configuration requise sur PC.",
         "Machick 2",
         "Découvrez le roguelike de survie de DeadPixel pour Windows."
       ],
@@ -1506,20 +1506,20 @@
         "Filtrez par genre, prix et plateforme et trouvez votre prochain jeu indé."
       ],
       "envie": [
-        "Proposez votre jeu indé | LDI Store",
-        "Publiez votre jeu sur LDI Store : sélection avec retour complet, publication gratuite et 90 % du net de chaque vente pour le studio.",
-        "Proposez votre jeu",
-        "Vraie sélection, retour complet et 90 % du net de chaque vente pour le studio."
+        "Proposer un jeu indé | LDI Store",
+        "Publiez votre jeu sur LDI Store : sélection avec retour complet, publication gratuite et 90 % du net de chaque vente pour le studio.",
+        "Proposer un jeu",
+        "Vraie sélection, retour complet et 90 % du net de chaque vente pour le studio."
       ],
       "creator": [
-        "Espace créateur : gagnez en promouvant des jeux indés | LDI Store",
-        "Obtenez votre lien de promotion de jeux indés et gagnez une part de chaque vente qui vient de vous. Suivez copies vendues et gains.",
+        "Espace créateur : gagnez en promouvant des jeux indés | LDI Store",
+        "Obtenez votre lien de promotion de jeux indés et gagnez une part de chaque vente générée par votre lien. Suivez vos ventes et vos gains.",
         "Espace créateur",
         "Faites connaître des jeux indés avec votre lien et gagnez à chaque vente."
       ],
       "como_recebe": [
         "Comment le studio est payé | LDI Store",
-        "Les versements de LDI Store : 90 % du net de chaque vente reviennent au studio, après taxes et frais de paiement.",
+        "Les versements de LDI Store : 90 % du net de chaque vente reviennent au studio, après taxes et frais de paiement.",
         "Comment vous êtes payé",
         "Le trajet de l'argent de chaque vente jusqu'au studio."
       ]
@@ -1573,13 +1573,13 @@
       "meta_title": "Espace créateur · LDI Store",
       "rotulo": "Pour les créateurs",
       "titulo": "Espace créateur",
-      "sub": "Faites connaître des jeux indés avec votre propre lien et gagnez une part de chaque vente qui vient de vous.",
-      "passo1": "Créez votre profil",
+      "sub": "Faites connaître des jeux indés et gagnez une commission sur chaque vente réalisée via votre lien.",
+      "passo1": "Créer votre profil",
       "passo1_texto": "Un compte LDI gratuit, au nom de votre chaîne.",
-      "passo2": "Obtenez le lien du jeu",
+      "passo2": "Obtenir le lien du jeu",
       "passo2_texto": "Chaque jeu ouvert aux créateurs a un lien rien qu'à vous. L'invitation d'un studio fonctionne aussi.",
-      "passo3": "Gagnez à chaque vente",
-      "passo3_texto": "Tout achat fait via votre lien dans les 30 jours compte pour vous. Ici, vous voyez les copies vendues et ce que vous avez gagné sur chacune.",
+      "passo3": "Gagner une commission par vente",
+      "passo3_texto": "Les achats effectués dans les 30 jours suivant le clic sur votre lien vous sont attribués. Consultez ici les exemplaires vendus et vos gains par exemplaire.",
       "entrar_texto": "Connectez-vous ou créez votre compte pour obtenir vos liens.",
       "convite_entrar": "Un studio vous a invité à promouvoir un jeu. Connectez-vous ou créez votre compte pour accepter.",
       "criar_conta": "Créer un compte créateur",
@@ -1593,25 +1593,25 @@
       "perfil_salvar": "Enregistrer le profil",
       "canal_erro": "Le lien de la chaîne doit commencer par https://",
       "convite_aceitar_titulo": "Accepter l'invitation du studio",
-      "convite_aceitar_texto": "Confirmez comment vous voulez apparaître auprès du studio. Ensuite, votre lien du jeu est prêt.",
+      "convite_aceitar_texto": "Confirmez le nom affiché au studio. Votre lien sera disponible dès que vous accepterez l’invitation.",
       "convite_aceitar": "Accepter l'invitation",
       "erro_aceitar": "Impossible d'accepter cette invitation. Elle a peut-être déjà été utilisée ou fermée par le studio.",
-      "erro_proprio": "Un studio ne peut pas être créateur de son propre jeu.",
+      "erro_proprio": "Un studio ne peut pas toucher de commission d’affiliation sur son propre jeu.",
       "erro_carregar": "Chargement impossible pour le moment. Réessayez dans un instant.",
       "erro_salvar": "Enregistrement impossible. Réessayez.",
       "erro_gerar": "Impossible de créer le lien de ce jeu pour le moment.",
       "kpi_jogos": "Jeux promus",
-      "kpi_vendas": "Copies vendues",
+      "kpi_vendas": "Exemplaires vendus",
       "kpi_ganhos": "Gains",
-      "kpi_por_copia": "Gain par copie",
+      "kpi_por_copia": "Gain par exemplaire",
       "meus_links": "Vos liens",
       "sem_links": "Vous ne promouvez encore aucun jeu. Choisissez-en un ci-dessous ou acceptez l'invitation d'un studio.",
-      "voce_ganha": "Vous gagnez {pct} % du montant net de chaque vente faite via votre lien.",
+      "voce_ganha": "Vous gagnez {pct} % du montant net de chaque vente faite via votre lien.",
       "reembolsos": "{n} vente(s) remboursée(s) ne comptent pas dans les gains.",
       "disponiveis": "Jeux ouverts aux créateurs",
       "disponiveis_texto": "Obtenez le lien et commencez la promotion. Le pourcentage est celui que le studio a fixé pour le jeu.",
       "gerar_link": "Obtenir mon lien",
-      "regras": "Seuls les achats payés comptent. Les remboursements et rétrofacturations sont déduits des gains, et personne ne gagne en achetant via son propre lien. La boutique est en phase de test : les versements aux créateurs commencent avec les vraies ventes.",
+      "regras": "Seuls les achats payés comptent. Les remboursements et rétrofacturations sont déduits des gains, et personne ne gagne en achetant via son propre lien. La boutique est en phase de test : les versements aux créateurs commencent avec les vraies ventes.",
       "copiar": "Copier",
       "copiado": "Copié",
       "copiar_link": "Copier le lien",
@@ -1619,14 +1619,14 @@
       "status_ativo": "Actif",
       "status_convidado": "Invitation envoyée",
       "status_encerrado": "Terminé",
-      "titulo_dev": "Les créateurs de vos jeux",
+      "titulo_dev": "Créateurs qui font connaître vos jeux",
       "intro_dev": "Les créateurs font connaître vos jeux avec leur propre lien et gagnent un pourcentage de chaque vente qu'ils apportent. Vous choisissez le pourcentage. Il est pris sur votre part et sur celle de LDI dans la même proportion.",
       "kpi_ativos": "Créateurs actifs",
       "kpi_comissao": "Versé aux créateurs",
-      "regra_titulo": "Règle du jeu",
+      "regra_titulo": "Commission par jeu",
       "jogo": "Jeu",
-      "percentual": "Pourcentage du créateur",
-      "percentual_ajuda": "De 0 à {max} %. S'applique aux prochaines ventes.",
+      "percentual": "Commission du créateur (%)",
+      "percentual_ajuda": "De 0 à {max} %. S'applique aux prochaines ventes.",
       "aberto": "Ouvert aux créateurs",
       "aberto_ajuda": "Tout créateur LDI peut obtenir un lien pour ce jeu avec ce pourcentage. Désactivé, seuls les créateurs que vous invitez peuvent participer.",
       "exemplo": "Exemple sur une vente de {valor} nets",
@@ -1640,13 +1640,13 @@
       "email": "E-mail du créateur",
       "nome": "Nom ou chaîne (facultatif)",
       "percentual_proprio": "Pourcentage personnalisé (facultatif)",
-      "percentual_proprio_ajuda": "Vide, il suit la règle du jeu ({pct} %).",
+      "percentual_proprio_ajuda": "Laissez ce champ vide pour appliquer le taux du jeu ({pct} %).",
       "gerar_convite": "Créer l'invitation",
-      "convite_pronto": "Invitation créée pour {email}. Envoyez ce lien avec la clé :",
+      "convite_pronto": "Invitation créée pour {email}. Envoyez ce lien avec la clé :",
       "erro_convite": "Impossible de créer l'invitation. Vérifiez l'e-mail et réessayez.",
       "lista": "Créateurs associés",
       "lista_vazia": "Aucun créateur pour l'instant. Invitez quelqu'un ou laissez le jeu ouvert aux créateurs.",
-      "sem_jogos": "Ajoutez un jeu pour activer les créateurs.",
+      "sem_jogos": "Ajoutez un jeu pour activer le programme d’affiliation.",
       "sem_nome": "Créateur",
       "origem_convite": "invitation",
       "origem_link": "lien ouvert",
@@ -1666,15 +1666,15 @@
     },
     "porta": {
       "eyebrow": "CRÉATEURS",
-      "titulo": "Bienvenue chez vous !",
+      "titulo": "Bienvenue chez vous !",
       "sub": "Découvrez l’univers d’Illusion Fight en avant-première et choisissez les ressources qui vous inspirent.",
-      "fala": "Salut. Je suis NeoGuide. Cette porte ne s'ouvre qu'aux créateurs de contenu. À l’intérieur, je sers des livres, des webtoons, des jeux et de l’art avant tout le monde. Montre-moi ton invitation et entre.",
-      "fala_convite": "Salut. Je suis NeoGuide. Votre invitation est arrivée avant vous. Connectez-vous ou créez un compte maintenant : la porte vous est déjà ouverte.",
-      "convite_sem_conta": "Vous n'avez pas encore de compte ?",
-      "criar_conta": "Créez un compte avec l'invitation",
+      "fala": "Salut. Je suis NeoGuide. Cette porte ne s'ouvre qu'aux créateurs de contenu. À l’intérieur, je sers des livres, des webtoons, des jeux et de l’art avant tout le monde. Montrez-moi votre invitation et entrez.",
+      "fala_convite": "Salut. Je suis NeoGuide. Votre invitation est arrivée avant vous. Connectez-vous ou créez un compte maintenant : la porte vous est déjà ouverte.",
+      "convite_sem_conta": "Vous n'avez pas encore de compte ?",
+      "criar_conta": "Créer un compte avec l’invitation",
       "fala_sem_convite": "Je vous reconnais, mais votre nom n'est pas encore sur la liste des créateurs. Envoyez-nous un message et j'ouvrirai la porte.",
       "itens": {
-        "livros": "12 chapitres de Illusion Fight, 3 de The Shadow World et l'inédit Sea of Ashes",
+        "livros": "12 chapitres d’Illusion Fight, 3 de The Shadow World et l'inédit Sea of Ashes",
         "webtoon": "Chaque chapitre WEB SHARD que nous terminons avant le lancement",
         "games": "LDI Gangues, Lendas do LDI et Top Trumps en ligne, débloqués",
         "artes": "Art officiel à télécharger et à utiliser dans votre contenu",
@@ -1687,13 +1687,13 @@
       "entrando": "Ouvrir la porte…",
       "erro_credenciais": "L'e-mail ou le mot de passe ne correspondent pas. Vérifiez et réessayez.",
       "erro_generico": "Je ne pouvais pas l'ouvrir pour le moment. Réessayez dans un instant.",
-      "sem_conta": "Pas encore d'invitation ? Écrivez à",
+      "sem_conta": "Pas encore d'invitation ? Écrivez à",
       "sem_convite_titulo": "INVITATION EN ATTENTE",
       "sem_convite": "Vous êtes connecté en tant que {email}, mais ce compte n'est pas encore un compte de créateur. Demandez une invitation et je la débloquerai tout de suite.",
       "expirado_titulo": "ACCÈS TERMINÉ",
       "expirado": "Votre période de créateur est terminée. Si vous souhaitez continuer, parlez-nous et nous le renouvellerons.",
       "pedir_convite": "Demander une invitation",
-      "trocar_conta": "Connectez-vous avec un autre compte"
+      "trocar_conta": "Se connecter avec un autre compte"
     },
     "termos": {
       "fala": "Bienvenue, {nome}. Avant de servir quoi que ce soit, un accord rapide. C'est court, je le promets, et presque tout est liberté.",
@@ -1702,7 +1702,7 @@
       "regras": {
         "liberdade": {
           "titulo": "Liberté totale",
-          "texto": "Parlez, montrez, critiquez, diffusez, révisez et gâchez tout ce que vous obtenez. Pas de script, pas d'approbation, pas de vues minimum, pas de date limite."
+          "texto": "Vous pouvez parler des œuvres, les présenter, les critiquer, les diffuser en direct et même en révéler la fin. Aucun script, aucune validation, aucun minimum de vues ni délai imposé."
         },
         "trechos": {
           "titulo": "Les extraits sont bien",
@@ -1727,7 +1727,7 @@
       }
     },
     "interesses": {
-      "fala": "Pour mieux vous servir : qu’est-ce que vous aimez le plus ? Choisissez-en autant que vous le souhaitez.",
+      "fala": "Pour mieux vous servir : qu’est-ce que vous aimez le plus ? Choisissez-en autant que vous le souhaitez.",
       "continuar": "C'est ça, montre-moi",
       "itens": {
         "livros": {
@@ -1757,15 +1757,15 @@
       "titulo": "Le tableau du {nome}",
       "sem_prazo": "Pas de date de fin",
       "dias": "Jours d'accès au {n}",
-      "fala": "Content de te voir, {nome}. De quoi veux-tu parler de l’univers Illusion Fight aujourd’hui ?",
-      "pra_voce": "Pour toi",
+      "fala": "Bonjour {nome} ! Quel aspect de l’univers Illusion Fight souhaitez-vous aborder aujourd’hui ?",
+      "pra_voce": "Pour vous",
       "voltar": "Retour à table"
     },
     "falas": {
-      "livros": "Excellent choix. Il existe trois univers : la ligne principale Illusion Fight, The Shadow World et Sea of Ashes, que personne à l'extérieur n'a encore vu. Tout est débloqué sur votre compte.",
+      "livros": "Excellent choix. Il existe trois univers : la ligne principale Illusion Fight, The Shadow World et Sea of Ashes, que personne à l'extérieur n'a encore vu. Tout est débloqué sur votre compte.",
       "webtoon": "WEB SHARD est notre webtoon. Tout ce que nous terminons avant le lancement s'ouvre pour vous, devant le public.",
       "games": "Trois jeux par navigateur complets, gratuits, plus la démo Steam pour Next Fest. Jouez autant que vous le souhaitez et sauvez des vies dans le cloud de votre compte.",
-      "universo": "Pour les fans de lore : des cartes de chaque univers, des profils de personnages, la bande originale de Radio Nina et la personne qui écrit tout cela.",
+      "universo": "Pour les fans de lore : des cartes de chaque univers, des profils de personnages, la bande originale de Radio Nina et la personne qui écrit tout cela.",
       "artes": "Voici l'art officiel. Téléchargez tout ce dont vous avez besoin pour votre contenu. Le pack VIP ne cesse de s'étoffer.",
       "ficha": "Une fiche d'information prête à copier. Fonctionne pour une description vidéo, un article ou un script.",
       "duvidas": "Demandez-moi n'importe quoi. Si la réponse n'est pas ici, écrivez-nous et je la transmettrai immédiatement.",
@@ -1810,11 +1810,11 @@
       "pautas": {
         "1": {
           "titulo": "Trois univers, un auteur",
-          "texto": "Comparez le ton de Illusion Fight (action), The Shadow World (horreur) et Sea of Ashes (dark fantasy) en lisant le premier chapitre de chacun."
+          "texto": "Comparez le ton d’Illusion Fight (action), The Shadow World (horreur) et Sea of Ashes (dark fantasy) en lisant le premier chapitre de chacun."
         },
         "2": {
           "titulo": "Lecture du chapitre 1",
-          "texto": "Lisez des extraits du premier chapitre de Illusion Fight en direct et réagissez. Jusqu'à 3 pages par article."
+          "texto": "Lisez des extraits du premier chapitre d’Illusion Fight en direct et réagissez. Jusqu'à 3 pages par article."
         },
         "3": {
           "titulo": "Le mariage qui se transforme en contrat",
@@ -1908,7 +1908,7 @@
         },
         "autor": {
           "nome": "L'auteur",
-          "desc": "Isaias Leal : près de 10 ans dans l'industrie du jeu vidéo et un univers qu'il construit depuis l'âge de 17 ans."
+          "desc": "Isaias Leal : près de 10 ans dans l'industrie du jeu vidéo et un univers qu'il construit depuis l'âge de 17 ans."
         }
       },
       "pautas": {
@@ -1927,7 +1927,7 @@
       }
     },
     "servicos": {
-      "temas": "De quoi puis-je parler ?",
+      "temas": "De quoi puis-je parler ?",
       "artes": "Dossier artistique et de presse",
       "ficha": "Fiche d'information prête à l'emploi",
       "duvidas": "Posez une question à NeoGuide"
@@ -1953,9 +1953,9 @@
     },
     "ficha": {
       "eyebrow": "FICHE D'INFORMATION",
-      "copiar_tudo": "Copiez la feuille complète",
+      "copiar_tudo": "Copier la fiche complète",
       "descricao_titulo": "BRÈVE DESCRIPTION",
-      "descricao": "Illusion Fight est un univers d'action gratuit créé par Isaias Leal : des livres, une webtoon, des jeux et une bande originale, le tout connecté sur illusionfight.com, en anglais, portugais et espagnol. La démo est sur Steam et l'univers fait partie du Steam Next Fest, du 19 au 26 octobre. La saison 1 sera lancée en 2027.",
+      "descricao": "Illusion Fight est un univers d'action gratuit créé par Isaias Leal : des livres, une webtoon, des jeux et une bande originale, le tout connecté sur illusionfight.com, en anglais, portugais et espagnol. La démo est sur Steam et l'univers fait partie du Steam Next Fest, du 19 au 26 octobre. La saison 1 sera lancée en 2027.",
       "itens": {
         "nome": {
           "rotulo": "Nom",
@@ -2004,38 +2004,38 @@
       "itens": {
         "o_que_e": {
           "p": "Qu’est-ce que le Illusion Fight ?",
-          "r": "Un univers d'action créé par Isaias Leal. Cela a commencé comme un livre et s'est transformé en un webtoon, des jeux et une bande originale, le tout connecté sur le site. Il existe trois univers : Illusion Fight, The Shadow World et Sea of Ashes."
+          "r": "Un univers d'action créé par Isaias Leal. Cela a commencé comme un livre et s'est transformé en un webtoon, des jeux et une bande originale, le tout connecté sur le site. Il existe trois univers : Illusion Fight, The Shadow World et Sea of Ashes."
         },
         "ano_todo": {
-          "p": "Combien de temps la zone est-elle disponible ?",
+          "p": "Combien de temps la zone est-elle disponible ?",
           "r": "Toute l'année. Toute la saison 1 reste déverrouillée pour vous et la zone continue de recevoir de nouveaux chapitres, idées artistiques et de contenu. Revenez quand vous voulez."
         },
         "hiato": {
-          "p": "Y aura-t-il des pauses entre les sorties ?",
+          "p": "Y aura-t-il des pauses entre les sorties ?",
           "r": "Oui. Tous les trois mois de sorties, il y a un mois de repos. Ce mois-là apporte The Shadow World et Sea of Ashes, des histoires supplémentaires du même auteur. Il n'y a donc jamais de lacune dans le contenu."
         },
         "gratis": {
-          "p": "Est-ce gratuit pour mon public ?",
+          "p": "Est-ce gratuit pour mon public ?",
           "r": "Oui. Les jeux et la plupart des histoires sont gratuits. Il existe un abonnement optionnel qui déverrouille les chapitres plus tôt. Vous bénéficiez de cet accès anticipé sans frais."
         },
         "posso_falar": {
-          "p": "Puis-je en dire du mal ?",
+          "p": "Puis-je en dire du mal ?",
           "r": "Oui. La critique est un contenu. Personne n'approuve rien au préalable et il n'y a pas de scénario."
         },
         "republicar": {
-          "p": "Qu'est-ce que je ne peux pas faire ?",
+          "p": "Qu'est-ce que je ne peux pas faire ?",
           "r": "Republiez le contenu complet : un chapitre entier, un épisode Webtoon entier ou les fichiers originaux. Des extraits, des captures d'écran et jusqu'à 3 pages par article conviennent."
         },
         "prazo": {
-          "p": "Combien de temps ai-je accès ?",
+          "p": "Combien de temps ai-je accès ?",
           "r": "L'heure s'affiche en haut de votre tableau. Cela dépend de la taille de votre chaîne, de 1 à 6 mois. Il peut être renouvelé."
         },
         "idiomas": {
-          "p": "Dans quelles langues est-il ?",
+          "p": "Dans quelles langues est-il ?",
           "r": "Anglais, portugais et espagnol. Changez la langue dans le menu du site et tout le contenu suit."
         },
         "lancamento": {
-          "p": "Quand est-ce qu'il se lance ?",
+          "p": "Quand est-ce qu'il se lance ?",
           "r": "La saison 1 sera lancée en 2027 ; la date reste encore à confirmer."
         },
         "steam": {
@@ -2043,8 +2043,8 @@
           "r": "La page Saison 1 (application 1876210) et la démo gratuite (application 5188520). L’ajouter à votre liste de souhaits aide beaucoup le projet."
         },
         "contato": {
-          "p": "Comment joindre l'auteur ?",
-          "r": "Écrivez à lutasdeilusao@gmail.com. Interviews, questions, demande d'art spécifique : il suffit de demander."
+          "p": "Comment joindre l'auteur ?",
+          "r": "Écrivez à lutasdeilusao@gmail.com. Interviews, questions, demande d'art spécifique : il suffit de demander."
         }
       }
     },
@@ -2054,15 +2054,15 @@
     },
     "temas": {
       "acesse": "OUVREZ CECI",
-      "ano_todo": "Cette zone reste active toute l'année, avec toute la saison 1 débloquée pour vous, et elle est constamment mise à jour. Si ce n'est pas le moment d'enregistrer, revenez plus tard : il y aura quelque chose de nouveau qui vous attendra.",
+      "ano_todo": "Cette zone reste active toute l'année, avec toute la saison 1 débloquée pour vous, et elle est constamment mise à jour. Si ce n'est pas le moment d'enregistrer, revenez plus tard : il y aura quelque chose de nouveau qui vous attendra.",
       "itens": {
         "autor": {
           "nome": "L'histoire du créateur",
-          "fala": "Isaias Leal a passé près de 10 ans dans l'industrie du jeu vidéo, a travaillé sur FNAF : Into the Pit et God of War : Sons of Sparta, et a expédié plus de 50 titres. Il est parti construire seul un univers qu'il écrit depuis l'âge de 17 ans. Idéal pour les chaînes de coulisses, de carrière et de développement indépendant, et pour tous ceux qui aiment les histoires de gens qui parient tout sur un seul projet."
+          "fala": "Isaias Leal a passé près de 10 ans dans l'industrie du jeu vidéo, a travaillé sur FNAF : Into the Pit et God of War : Sons of Sparta, et a expédié plus de 50 titres. Il est parti construire seul un univers qu'il écrit depuis l'âge de 17 ans. Idéal pour les chaînes de coulisses, de carrière et de développement indépendant, et pour tous ceux qui aiment les histoires de gens qui parient tout sur un seul projet."
         },
         "personagens": {
           "nome": "La vie des personnages",
-          "fala": "Chaque personnage principal a un passé raconté séparément : Nina, adoptée à 3 ans ; Jack, seul depuis son plus jeune âge, fait des livraisons à vélo pour subvenir à ses besoins. Idéal pour les analyses, les théories et les vidéos « who's who » avant de lire."
+          "fala": "Chaque personnage principal a un passé raconté séparément : Nina, adoptée à 3 ans ; Jack, seul depuis son plus jeune âge, fait des livraisons à vélo pour subvenir à ses besoins. Idéal pour les analyses, les théories et les vidéos « who's who » avant de lire."
         },
         "contos": {
           "nome": "Un conte pour commencer",
@@ -2074,11 +2074,11 @@
         },
         "temporada": {
           "nome": "Saison 1 et planning",
-          "fala": "La saison 1 commence en 2027, avec des chapitres publiés dans l'ordre. Tous les trois mois de sorties, il y a une pause d'un mois, le mois restant. Ce mois-ci apporte du contenu supplémentaire du même auteur : The Shadow World et Sea of Ashes. C'est pourquoi ils vivent à côté de la ligne principale : il y a toujours une nouvelle histoire et vous avez quelque chose à raconter toute l'année."
+          "fala": "La saison 1 commence en 2027, avec des chapitres publiés dans l'ordre. Tous les trois mois de sorties, il y a une pause d'un mois, le mois restant. Ce mois-ci apporte du contenu supplémentaire du même auteur : The Shadow World et Sea of Ashes. C'est pourquoi ils vivent à côté de la ligne principale : il y a toujours une nouvelle histoire et vous avez quelque chose à raconter toute l'année."
         },
         "games": {
           "nome": "Jeux",
-          "fala": "Trois jeux par navigateur complets et gratuits : LDI Gangues (bagarres de gangs à travers la ville), Lendas do LDI (votre Vein change l'histoire) et Top Trumps avec un mode en ligne. Idéal pour le gameplay, les défis du public et la couverture du Steam Next Fest."
+          "fala": "Trois jeux par navigateur complets et gratuits : LDI Gangues (bagarres de gangs à travers la ville), Lendas do LDI (votre Veia change l'histoire) et Top Trumps avec un mode en ligne. Idéal pour le gameplay, les défis du public et la couverture du Steam Next Fest."
         },
         "musica": {
           "nome": "Musique",
@@ -2086,7 +2086,7 @@
         },
         "universo": {
           "nome": "L'univers entier",
-          "fala": "Trois univers du même auteur : Illusion Fight (action), The Shadow World (horreur) et Sea of Ashes (dark fantasy). Idéal pour les vidéos d'histoire, de comparaison et de construction du monde."
+          "fala": "Trois univers du même auteur : Illusion Fight (action), The Shadow World (horreur) et Sea of Ashes (dark fantasy). Idéal pour les vidéos d'histoire, de comparaison et de construction du monde."
         }
       },
       "links": {
@@ -2146,11 +2146,11 @@
     "boasvindas": {
       "eyebrow": "Bienvenue",
       "titulo": "Cet espace est le vôtre",
-      "texto": "Bienvenue ! Cet espace est réservé aux personnes qui créent du contenu. Il est constamment amélioré, donc vos commentaires comptent beaucoup : ce qui fonctionne, ce qui manque, ce que vous aimeriez voir ici.",
-      "aviso": "Le public n’a encore accès à rien de cette liste. Tu fais. N'hésitez pas à lire, jouer et créer du contenu avec.",
+      "texto": "Bienvenue ! Cet espace est réservé aux personnes qui créent du contenu. Il est constamment amélioré, donc vos commentaires comptent beaucoup : ce qui fonctionne, ce qui manque, ce que vous aimeriez voir ici.",
+      "aviso": "Vous avez accès à ces contenus avant leur sortie publique. N’hésitez pas à les lire, à y jouer et à en parler dans vos créations.",
       "itens": {
         "webshard": {
-          "titulo": "WEB SHARD : chapitres 2, 3 et 4",
+          "titulo": "WEB SHARD : chapitres 2, 3 et 4",
           "texto": "La webtoon Lutas de Ilusão. Le public ne lit que le chapitre 1."
         },
         "herois": {
@@ -2163,21 +2163,21 @@
         },
         "contos": {
           "titulo": "Contes d'illusion : tous",
-          "texto": "Les 7 nouvelles. Ils ferment au public le 1er novembre ; pour vous, ils restent ouverts."
+          "texto": "Les 7 nouvelles restent accessibles pour vous après leur retrait du catalogue public le 1er novembre."
         },
         "games": {
           "titulo": "Jeux en cours",
           "texto": "Outre les 3 jeux de lancement, tous les jeux sont encore en développement."
         }
       },
-      "feedback": "Si vous avez déjà quelque chose à dire, allez-y. Et si vous créez du contenu sur le projet, envoyez le lien : il sera présenté sur le portail.",
+      "feedback": "Si vous avez déjà quelque chose à dire, allez-y. Et si vous créez du contenu sur le projet, envoyez le lien : il sera présenté sur le portail.",
       "mandar_feedback": "Envoyer des commentaires",
       "enviar_conteudo": "Soumettre mon contenu"
     },
     "presskit": {
       "eyebrow": "DOSSIER DE PRESSE",
-      "titulo": "Téléchargez le dossier de presse complet",
-      "texto": "Un fichier avec les logos, les bannières, les couvertures de chaque œuvre et nouvelle, les fiches de personnages, les illustrations prêtes à poster pour chaque jeu et WEB SHARD (16:9, 4:5 et 9:16, en 3 langues), les combattants LDI Gangues, les cartes Top Trumps, les pages WEB SHARD et les textes prêts à l'emploi : résumés de l'univers, des œuvres, des jeux, des personnages et de l'auteur, une fiche d'information et des règles d'utilisation, en anglais, portugais et espagnol.",
+      "titulo": "Télécharger le dossier de presse complet",
+      "texto": "Un fichier avec les logos, les bannières, les couvertures de chaque œuvre et nouvelle, les fiches de personnages, les illustrations prêtes à poster pour chaque jeu et WEB SHARD (16:9, 4:5 et 9:16, en 3 langues), les combattants LDI Gangues, les cartes Top Trumps, les pages WEB SHARD et les textes prêts à l'emploi : résumés de l'univers, des œuvres, des jeux, des personnages et de l'auteur, une fiche d'information et des règles d'utilisation, en anglais, portugais et espagnol.",
       "baixar": "Télécharger le dossier de presse (.zip, 30 Mo)",
       "drive": "Kit haute résolution complet sur Google Drive"
     }
@@ -2189,25 +2189,25 @@
       "subtitulo": "Accédez à votre compte SDR",
       "email": "Courriel",
       "senha": "Mot de passe",
-      "entrar": "CONNEXION",
+      "entrar": "Se connecter",
       "entrando": "CONNEXION...",
-      "sem_conta": "Vous n'avez pas de compte ?",
-      "cadastrar_link": "Inscrivez-vous",
+      "sem_conta": "Vous n'avez pas de compte ?",
+      "cadastrar_link": "S’inscrire",
       "erro": "Erreur de connexion",
       "credenciais_invalidas": "Mauvais email ou mot de passe.",
       "erro_generico": "Impossible de se connecter pour le moment. Réessayez dans un instant.",
       "esqueci": "J'ai oublié mon mot de passe",
-      "esqueci_erro": "Vous avez oublié votre mot de passe ? Obtenez un lien pour en créer un nouveau.",
+      "esqueci_erro": "Mot de passe oublié ? Demandez un lien de réinitialisation.",
       "recuperar_titulo": "NOUVEAU MOT DE PASSE",
       "recuperar_sub": "Tapez l'e-mail de votre compte. Nous vous enverrons un lien pour créer un nouveau mot de passe.",
       "enviar_link": "ENVOYER LE LIEN",
       "enviando": "ENVOI...",
       "link_enviado": "C'est fait ! Si un compte existe avec cette adresse e-mail, le lien est en route. Vérifiez également vos spams.",
-      "voltar_entrar": "Retour pour me connecter",
+      "voltar_entrar": "Revenir à la connexion",
       "nova_senha_titulo": "CRÉEZ VOTRE MOT DE PASSE",
       "nova_senha_sub": "Choisissez un nouveau mot de passe pour votre compte.",
       "nova_senha": "Nouveau mot de passe",
-      "salvar_senha": "ENREGISTRER ET CONNEXION",
+      "salvar_senha": "Enregistrer et se connecter",
       "senha_curta": "Votre mot de passe doit comporter au moins 6 caractères."
     },
     "cadastro": {
@@ -2238,27 +2238,27 @@
         "mais_titulo": "Votre compte conserve également",
         "mais": [
           "Des nouveautés 1 mois avant le public",
-          "Vos réalisations et statistiques sur votre profil",
+          "Vos succès et statistiques sur votre profil",
           "Vos playlists Radio Nina",
-          "Où tu t'es arrêté dans chaque histoire",
+          "Votre progression dans chaque histoire",
           "Un e-mail lorsqu'un nouveau chapitre sort"
         ],
         "selo": "Gratuit pour toujours · pas de publicité · pas de vente de données"
       },
-      "subtitulo": "Enregistrez vos progrès, vos cartes et vos réalisations sur n'importe quel appareil.",
+      "subtitulo": "Enregistrez vos progrès, vos cartes et vos succès sur n'importe quel appareil.",
       "nome": "Comment devrions-nous vous appeler (facultatif)",
-      "ctx_gangue": "Votre gang {nome} arrive : même niveau, même cash, sur n'importe quel appareil.",
-      "ctx_gangue_sem_nome": "Votre progression dans Gangues se déroule sur n’importe quel appareil.",
+      "ctx_gangue": "Retrouvez votre gang {nome}, son niveau et son argent sur tous vos appareils.",
+      "ctx_gangue_sem_nome": "Retrouvez votre progression dans Gangues sur tous vos appareils.",
       "ctx_leitura": "Nous sauvegardons votre place et vous informons lorsqu'un nouveau chapitre sort.",
       "ctx_titulo": "Gratuit, 20 secondes",
       "email": "Courriel",
       "telefone": "Téléphone",
       "senha": "Mot de passe",
       "confirmar_senha": "Confirmer le mot de passe",
-      "cadastrar": "INSCRIVEZ-VOUS",
+      "cadastrar": "S’inscrire",
       "cadastrando": "INSCRIPTION...",
-      "ja_tem_conta": "Vous avez déjà un compte ?",
-      "entrar_link": "Connectez-vous",
+      "ja_tem_conta": "Vous avez déjà un compte ?",
+      "entrar_link": "Se connecter",
       "email_invalido": "E-mail invalide",
       "telefone_invalido": "Le téléphone doit comporter au moins 10 chiffres",
       "senha_curta": "Le mot de passe doit comporter au moins 6 caractères",
@@ -2290,15 +2290,15 @@
       "cartas": "cartes",
       "pontos": "points",
       "sem_rank": "Vous n'êtes pas encore classé.",
-      "sem_cuidadores": "Aucun gardien n'est encore inscrit. Adoptez un Tamagoshi !",
-      "sem_cuidador_voce": "Vous n'êtes pas encore classé. Adoptez et prenez soin d'un Tamagoshi !",
+      "sem_cuidadores": "Aucun gardien n'est encore inscrit. Adoptez un Tamagoshi !",
+      "sem_cuidador_voce": "Vous n'êtes pas encore classé. Adoptez et prenez soin d'un Tamagoshi !",
       "carregando": "CHARGEMENT..."
     },
     "perfil": {
       "abas": [
-        "Réalisations",
+        "Succès",
         "Arène",
-        "Collecte",
+        "Collection",
         "Compte",
         "Récompenses",
         "Tamagoshi"
@@ -2336,7 +2336,7 @@
       "billing_cancelando": "Annulation...",
       "billing_renovar_btn": "Renouveler l'abonnement",
       "billing_renovando": "Redirection...",
-      "billing_confirm_cancel": "Confirmer l'annulation ? Votre accès continue jusqu'à la fin de la période payante.",
+      "billing_confirm_cancel": "Confirmer l'annulation ? Votre accès continue jusqu'à la fin de la période payante.",
       "billing_cancel_success": "Annulation prévue. Accès maintenu jusqu'à la fin de la période.",
       "billing_error": "Erreur",
       "billing_status_active": "Actif",
@@ -2346,21 +2346,21 @@
       "billing_status_none": "Pas d'abonnement",
       "share_titulo": "RÉALISATION MENSUEL",
       "share_desc": "Vous avez partagé LDI sur X, YouTube, TikTok ou n’importe quel réseau ce mois-ci ? Collez le lien pour l'audit et obtenez le succès 🔥",
-      "share_aprovado": "✓ Partage approuvé ce mois-ci. Revenez le mois prochain !",
+      "share_aprovado": "✓ Partage approuvé ce mois-ci. Revenez le mois prochain !",
       "share_pendente": "⏳ Lien envoyé — en cours de révision.",
       "share_rejeitado": "✗ Lien rejeté.",
       "share_ja_enviou": "Vous avez déjà envoyé un lien ce mois-ci.",
       "share_placeholder": "https://x.com/yourprofile/status/...",
       "share_enviar": "SOUMETTRE POUR EXAMEN",
       "progresso_titulo": "VOTRE PROGRÈS",
-      "progresso_100_parabens": "Félicitations ! Vous avez terminé tous les progrès !",
+      "progresso_100_parabens": "Félicitations ! Vous avez terminé tous les progrès !",
       "progresso_resgatando": "RÉCLAMATION...",
       "progresso_resgatar": "RÉCLAMER UNE RÉCOMPENSE (500 DIX)",
       "progresso_ja_resgatou": "Récompense déjà réclamée ! +500 DIX",
       "tama_carregando": "CHARGEMENT...",
       "tama_meu_tamagoshi": "🥚 Mon Tamagoshi",
-      "tama_sem_tamagoshi": "tu n'as pas encore de tamagoshi.",
-      "tama_ir_pegar": "🥚 Va chercher ton Tamagoshi",
+      "tama_sem_tamagoshi": "Vous n’avez pas encore de Tamagoshi.",
+      "tama_ir_pegar": "🥚 Obtenir votre Tamagoshi",
       "tama_limite_trocas": "limite commerciale :",
       "tama_free_troca": "1 tous les 3 mois",
       "tama_elite_troca": "2 par mois (à 15 jours d'intervalle)",
@@ -2369,16 +2369,16 @@
       "tama_input_key": "collez la clé de 8 caractères...",
       "tama_confirmar_troca": "[ CONFIRMER LE COMMERCE ]",
       "tama_confirmando": "CONFIRMATION...",
-      "tama_sua_key": "votre clé (valable 24h) :",
+      "tama_sua_key": "votre clé (valable 24h) :",
       "tama_clique_copiar": "cliquez pour copier",
       "tama_badges_titulo": "🏅 badges gagnés",
       "tama_fama_titulo": "🏛️ Temple de la renommée",
       "tama_sem_nome": "pas de nom",
-      "tama_jogar": "🎮 Jouez à Tamagoshi",
+      "tama_jogar": "🎮 Jouer à Tamagoshi",
       "troca_erro_vivo": "je ne peux échanger que des tamagoshi vivants",
       "troca_key_gerada": "clé générée ! partager avec un autre joueur",
       "troca_cole_key": "colle d'abord la clé",
-      "troca_confirmada": "échange confirmé ! {emoji} {nome} est arrivé : {fala}",
+      "troca_confirmada": "échange confirmé ! {emoji} {nome} est arrivé : {fala}",
       "troca_nova_criatura": "nouvelle créature",
       "troca_key_copiada": "clé copiée!",
       "fama_badges": "Insignes {n}",
@@ -2387,7 +2387,7 @@
       "troca_notif_ver": "voir tamagoshi",
       "gangues_titulo": "🥊GANGS LDI",
       "gangues_inimigos": "Ennemis débloqués",
-      "gangues_sem_fichas": "Pas encore de feuilles de personnage : créez votre combattant !",
+      "gangues_sem_fichas": "Pas encore de feuilles de personnage : créez votre combattant !",
       "gangues_ir_para": "ALLER AUX GANGS LDI →",
       "gangues_atributos": "Attributs",
       "colecao_season_1": "SAISON 1",
@@ -2411,20 +2411,20 @@
     "email_rotulo": "Courriel",
     "termos": {
       "metaTitulo": "Conditions d'utilisation | Illusion Fight",
-      "metaDescricao": "Conditions d'utilisation de illusionfight.com : contenu gratuit, compte optionnel, règles communautaires et droits sur les œuvres Illusion Fight.",
+      "metaDescricao": "Conditions d'utilisation de illusionfight.com : contenu gratuit, compte optionnel, règles communautaires et droits sur les œuvres Illusion Fight.",
       "titulo": "Conditions d'utilisation",
       "vigencia": "En vigueur le 11 décembre 2026",
       "intro": "Ces conditions s'appliquent à toute personne utilisant illusionfight.com (Illusion Fight / Lutas de Ilusão). En utilisant le site, vous les acceptez. Si vous n’êtes pas d’accord, ne l’utilisez tout simplement pas.",
       "secoes": [
         {
-          "id": "bêta",
+          "id": "beta",
           "titulo": "Le site est en version bêta",
           "p": [
             "Le site est en version bêta ouverte jusqu'au lancement officiel en 2027. Les choses peuvent changer, se déconnecter pendant un certain temps ou afficher des erreurs. Si vous rencontrez un problème, dites-le-nous à l'e-mail sur la page Contact."
           ]
         },
         {
-          "id": "gratuit",
+          "id": "gratis",
           "titulo": "Contenu gratuit",
           "p": [
             "Les bandes dessinées, histoires, jeux et musiques diffusés en direct sont gratuits. Nous ne facturons rien pour lire, jouer ou écouter. Un abonnement optionnel pourrait intervenir dans le futur ; si tel est le cas, il aura ses propres règles, annoncées à l’avance."
@@ -2438,7 +2438,7 @@
           ]
         },
         {
-          "id": "conduite",
+          "id": "conduta",
           "titulo": "Règles communautaires",
           "li": [
             "N'essayez pas de pirater, supprimer ou exploiter les failles du site et des jeux.",
@@ -2469,10 +2469,10 @@
           ]
         },
         {
-          "id": "contact",
+          "id": "contato",
           "titulo": "Contacter",
           "p": [
-            "Questions sur ces termes : lutasdeilusao@gmail.com."
+            "Questions sur ces termes : lutasdeilusao@gmail.com."
           ]
         }
       ]
@@ -2485,27 +2485,27 @@
       "intro": "Cette page explique quelles données illusionfight.com utilise et pourquoi. L'application LDI Tama a sa propre politique sur /tama/privacidade.",
       "secoes": [
         {
-          "id": "CV",
+          "id": "resumo",
           "titulo": "Résumé",
           "li": [
             "Le site ne diffuse aucune publicité et ne vend aucune donnée.",
-            "Le compte est facultatif : vous pouvez lire, jouer et écouter sans en avoir un.",
+            "Le compte est facultatif : vous pouvez lire, jouer et écouter sans en avoir un.",
             "Si vous créez un compte, nous stockons votre email et votre progression dans le jeu.",
             "Google Analytics ne s'active que si vous acceptez les cookies.",
             "Vous pouvez nous demander de supprimer votre compte et vos données à tout moment."
           ]
         },
         {
-          "id": "papas",
+          "id": "dados",
           "titulo": "Quelles données nous utilisons",
           "p": [
-            "Sans compte : la progression dans certains jeux et vos préférences (langue, son) sont enregistrées dans votre propre navigateur.",
-            "Avec un compte : votre email, votre mot de passe (stocké de manière sécurisée par le service de connexion) et votre progression et vos succès de jeu, pour pouvoir continuer sur n'importe quel appareil.",
+            "Sans compte : la progression dans certains jeux et vos préférences (langue, son) sont enregistrées dans votre propre navigateur.",
+            "Avec un compte : votre email, votre mot de passe (stocké de manière sécurisée par le service de connexion) et votre progression et vos succès de jeu, pour pouvoir continuer sur n'importe quel appareil.",
             "Les réactions et les votes que vous laissez sur les pages sont enregistrés pour montrer ce que les gens pensent."
           ]
         },
         {
-          "id": "biscuits",
+          "id": "cookies",
           "titulo": "Cookies et statistiques",
           "p": [
             "Nous utilisons Google Analytics pour comprendre quelles pages et quels jeux sont les plus utilisés. Il ne s'exécute qu'après avoir accepté la notification relative aux cookies. Si vous refusez, le site continue de fonctionner normalement."
@@ -2519,7 +2519,7 @@
           ]
         },
         {
-          "id": "exclusivité",
+          "id": "exclusao",
           "titulo": "Comment supprimer vos données",
           "p": [
             "Pour supprimer votre compte et les données qui y sont liées, écrivez à lutasdeilusao@gmail.com avec l'e-mail du compte. Nous répondons et supprimons dans les 30 jours. Les données enregistrées uniquement dans votre navigateur sont supprimées lorsque vous effacez les données du site dans votre navigateur."
@@ -2540,7 +2540,7 @@
           ]
         },
         {
-          "id": "contact",
+          "id": "contato",
           "titulo": "Contacter",
           "p": [
             "Toute question de confidentialité : lutasdeilusao@gmail.com."
@@ -2556,66 +2556,66 @@
       "intro": "Les questions les plus fréquentes sur le site et l'univers Illusion Fight.",
       "secoes": [
         {
-          "id": "gratuit",
-          "titulo": "Est-ce gratuit ?",
+          "id": "gratis",
+          "titulo": "Est-ce gratuit ?",
           "p": [
-            "Oui, 100%. Les bandes dessinées, histoires, jeux et musiques diffusés en direct sont gratuits, sans publicité ni carte."
+            "Oui, 100 %. Les bandes dessinées, histoires, jeux et musiques diffusés en direct sont gratuits, sans publicité ni carte."
           ]
         },
         {
           "id": "conta",
-          "titulo": "Ai-je besoin d'un compte ?",
+          "titulo": "Ai-je besoin d'un compte ?",
           "p": [
-            "Non. Le compte est gratuit et facultatif ; il enregistre votre progression afin que vous puissiez continuer sur n'importe quel appareil."
+            "Non. Le compte est gratuit et facultatif ; il enregistre votre progression afin que vous puissiez continuer sur n'importe quel appareil."
           ]
         },
         {
-          "id": "lancement",
-          "titulo": "Quand a lieu le lancement officiel ?",
+          "id": "lancamento",
+          "titulo": "Quand a lieu le lancement officiel ?",
           "p": [
-            "En 2027. D’ici là, le site est en version bêta ouverte : vous pouvez lire et jouer dès maintenant, et le contenu ne cesse de croître."
+            "En 2027. D’ici là, le site est en version bêta ouverte : vous pouvez lire et jouer dès maintenant, et le contenu ne cesse de croître."
           ]
         },
         {
-          "id": "jouer",
-          "titulo": "Où est-ce que je joue ?",
+          "id": "jogar",
+          "titulo": "Où est-ce que je joue ?",
           "p": [
             "Dans votre navigateur, sur illusionfight.com/games, sans rien à télécharger. Cela fonctionne sur les ordinateurs et les téléphones."
           ]
         },
         {
-          "id": "expressions idiomatiques",
-          "titulo": "Quelles langues ?",
+          "id": "idiomas",
+          "titulo": "Quelles langues ?",
           "p": [
             "Portugais, anglais et espagnol. Changez la langue en haut de la page."
           ]
         },
         {
-          "id": "assinature",
-          "titulo": "Y aura-t-il un abonnement ?",
+          "id": "assinatura",
+          "titulo": "Y aura-t-il un abonnement ?",
           "p": [
             "Un abonnement optionnel est encore à venir, pour toute personne souhaitant soutenir le projet. Pour l'instant, il n'est pas en vente et rien n'est facturé."
           ]
         },
         {
           "id": "quem",
-          "titulo": "Qui fabrique le Illusion Fight ?",
+          "titulo": "Qui fabrique le Illusion Fight ?",
           "p": [
             "Isaias Leal, qui crée cet univers depuis 23 ans. L'histoire complète est sur la page Auteur."
           ]
         },
         {
           "id": "ajudar",
-          "titulo": "Comment puis-je aider ?",
+          "titulo": "Comment puis-je aider ?",
           "p": [
-            "En lisant, en jouant, en partageant avec vos amis et en vous abonnant à la newsletter gratuite. Vous avez trouvé un bug ? Dites-le-nous à l'e-mail sur la page Contact."
+            "En lisant, en jouant, en partageant avec vos amis et en vous abonnant à la newsletter gratuite. Vous avez trouvé un bug ? Dites-le-nous à l'e-mail sur la page Contact."
           ]
         }
       ]
     },
     "contato": {
       "metaTitulo": "Contacter | Illusion Fight",
-      "metaDescricao": "Parlez à Illusion Fight : questions, bugs du site, partenariats, presse et demandes concernant vos données.",
+      "metaDescricao": "Parlez à Illusion Fight : questions, bugs du site, partenariats, presse et demandes concernant vos données.",
       "titulo": "Contacter",
       "vigencia": "",
       "intro": "Voulez-vous nous parler? Le courrier électronique est le moyen le plus rapide.",
@@ -2629,7 +2629,7 @@
         },
         {
           "id": "bug",
-          "titulo": "Vous avez trouvé un bug ?",
+          "titulo": "Vous avez trouvé un bug ?",
           "p": [
             "Dites-nous ce qui s'est passé, sur quelle page et sur quel appareil. Une capture d'écran aide beaucoup."
           ]
@@ -2665,13 +2665,13 @@
       "historias": "Histoires",
       "musicas": "Musique",
       "games": "Jeux",
-      "loja": "BOUTIQUE",
+      "loja": "Boutique",
       "mundo": "Univers",
       "autor": "AUTEUR",
       "creators": "CRÉATEURS",
       "calendario": "CALENDRIER",
-      "assinar": "100% GRATUIT",
-      "agradecimentos": "Merci"
+      "assinar": "100 % GRATUIT",
+      "agradecimentos": "Remerciements"
     },
     "cta": "COMPTE GRATUIT",
     "aria": {
@@ -2708,11 +2708,11 @@
           },
           {
             "label": "Histoires",
-            "to": "/histoires/"
+            "to": "/historias/"
           },
           {
             "label": "Musique",
-            "to": "/musiques/"
+            "to": "/musicas/"
           },
           {
             "label": "Univers",
@@ -2725,23 +2725,23 @@
         "links": [
           {
             "label": "Personnages",
-            "to": "/personnages/"
+            "to": "/personagens/"
           },
           {
             "label": "Jeux",
-            "to": "/jeux/"
+            "to": "/games/"
           },
           {
             "label": "Regarder",
-            "to": "/regarder/"
+            "to": "/watch/"
           },
           {
             "label": "Classements",
-            "to": "/classement/"
+            "to": "/leaderboard/"
           },
           {
             "label": "Calendrier",
-            "to": "/calendrier/"
+            "to": "/calendario/"
           }
         ]
       },
@@ -2749,36 +2749,36 @@
         "title": "À propos",
         "links": [
           {
-            "label": "100% gratuit",
+            "label": "100 % gratuit",
             "to": "/assinar/"
           },
           {
             "label": "À propos de l'auteur",
-            "to": "/auteur/"
+            "to": "/autor/"
           },
           {
             "label": "Bulletin",
-            "href": "bulletin d'information"
+            "href": "newsletter"
           },
           {
             "label": "Contacter",
-            "to": "/contact/"
+            "to": "/contato/"
           },
           {
             "label": "FAQ",
-            "to": "/FAQ/"
+            "to": "/faq/"
           },
           {
             "label": "Conditions d'utilisation",
-            "to": "/termes/"
+            "to": "/termos/"
           },
           {
             "label": "Confidentialité",
-            "to": "/privacité/"
+            "to": "/privacidade/"
           },
           {
             "label": "Comment le projet existe",
-            "to": "/clients/"
+            "to": "/custos/"
           }
         ]
       }
@@ -2787,21 +2787,21 @@
   },
   "pages": {
     "helmet": {
-      "home": "Illusion Fight — La douleur est réelle dans 100%",
+      "home": "Illusion Fight — La douleur est réelle dans 100 %",
       "musicas": "Musique — Illusion Fight",
       "livro": "Livre — Illusion Fight",
       "webtoon": "WEB SHARD — Illusion Fight",
       "mundo": "Monde — Illusion Fight",
       "autor": "Auteur — Illusion Fight",
       "personagens": "Personnages — Illusion Fight",
-      "assinar": "100% gratuit — Illusion Fight",
+      "assinar": "100 % gratuit — Illusion Fight",
       "personagem_nao_encontrado": "Caractère introuvable — Illusion Fight",
       "capitulo_nao_encontrado": "Chapitre introuvable — Illusion Fight"
     },
     "notFound": {
       "titulo": "Page introuvable — Illusion Fight",
       "mensagem": "Cette page n'existe pas.",
-      "escolha": "Où veux-tu aller ?",
+      "escolha": "Où souhaitez-vous aller ?",
       "ir_home": "Page d'accueil",
       "ir_quadrinhos": "Bandes dessinées",
       "ir_games": "Jeux",

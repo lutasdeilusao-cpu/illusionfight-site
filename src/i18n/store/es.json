@@ -2,7 +2,7 @@
   "store": {
     "acesso": {
       "escolher": "Elige tu área",
-      "area": "Acceder como",
+      "area": "Iniciar sesión como",
       "cliente": "Cliente",
       "dev": "Desarrollador",
       "creator": "Creator",
@@ -17,12 +17,12 @@
       "todos": "Todos los juegos",
       "dias": "{n} días",
       "periodo": "Período",
-      "vendas": "Ventas pagadas",
+      "vendas": "Pedidos pagados",
       "dia": "Ventas por día",
       "bruto": "Ingresos brutos",
-      "media": "Ticket medio",
+      "media": "Importe medio por pedido",
       "jogos": "Resultados por juego",
-      "trafego": "Visitas e interacciones del estudio · últimos 30 días",
+      "trafego": "Visitas e interacciones en las páginas del estudio · últimos 30 días",
       "vazio": "No hay pedidos en este período.",
       "ambiente": "Entorno",
       "teste": "Prueba",
@@ -31,56 +31,56 @@
       "erro": "No se pudieron cargar los pedidos.",
       "tentar": "Reintentar",
       "mais": "Ver más pedidos",
-      "aviso": "Importes de prueba, sin saldo para retirar.",
+      "aviso": "Importes de prueba. No hay saldo disponible para retirar.",
       "hoje": "Hoy"
     },
     "segura": {
       "indisponivel": "Descarga y pago en preparación",
-      "teste": "Entorno de prueba internacional en USD. Sin cobros reales ni Pix. Impuestos calculados al pagar.",
+      "teste": "Entorno internacional de prueba en USD. No se realizan cargos reales. Pix no está disponible. Los impuestos se calculan al pagar.",
       "login": "Iniciar sesión",
       "espera": "Esperando confirmación. Si el juego no aparece, contacta con soporte.",
       "vazia": "Todavía no hay juegos aquí.",
-      "build": "Prueba de entrega · Rompecabezas de Tama sin conexión (ZIP). Extrae y abre index.html.",
-      "comprar": "Probar pago",
-      "baixar": "Descargar prueba",
+      "build": "Prueba de entrega · Rompecabezas de Tama sin conexión (ZIP). Descomprime el archivo y abre index.html.",
+      "comprar": "Probar el pago",
+      "baixar": "Descargar versión de prueba",
       "jogar": "Jugar",
       "erro": "Operación no disponible. Actualiza la página o contacta con soporte.",
       "ajuda": "Soporte, reembolsos y eliminación de datos",
-      "privacidade": "Usamos tu cuenta para entregar juegos y los datos del estudio para evaluar propuestas. Las rechazadas se eliminan tras 180 días.",
+      "privacidade": "Usamos tu cuenta para entregarte los juegos y los datos de contacto del estudio para evaluar propuestas. Eliminamos las rechazadas después de 180 días.",
       "pausa": "Envío de propuestas en pausa.",
-      "email": "Decisión guardada. Correo sin confirmar."
+      "email": "Decisión guardada. No se pudo confirmar el envío del correo."
     },
     "cupons": {
       "titulo": "Mis cupones",
       "abertos": "Disponibles ahora · {n}",
-      "chamada": "Completa misiones y acumula hasta 10%",
+      "chamada": "Completa misiones y acumula hasta un 10 % de descuento",
       "abrir": "Ver cupones",
       "trocar": "Cambiar",
       "beta": "LDI STORE · SIMULACIÓN",
       "fechar": "Cerrar cartera",
-      "regra": "Un cupón por pedido, tras ofertas y paquetes, solo en juegos cuyo desarrollador habilitó cupones de clientes. El descuento se divide proporcionalmente: 90% desarrollador, 10% tienda. Las misiones y logros nunca piden dinero: cada uno suma 0,5% de cupón (máx. 1% por día), uso desde 5% y tope de 10%.",
+      "regra": "Un cupón por pedido, tras ofertas y paquetes, solo en juegos cuyo desarrollador habilitó cupones de clientes. El descuento se divide proporcionalmente: 90 % desarrollador, 10 % tienda. Las misiones y logros nunca piden dinero: cada uno suma 0,5 % de cupón (máx. 1 % por día), uso desde 5 % y tope de 10 %.",
       "brasilia": "Hora de Brasilia",
       "simulada": "Hora simulada",
       "relogio": "Probar horarios",
-      "escopo": "Solo afecta a los cupones de esta pestaña. Horarios de Brasilia. +24 h muestra mañana a la hora actual.",
+      "escopo": "La simulación solo afecta a los cupones de esta pestaña y usa la hora de Brasilia. Con +24 h verás los cupones de mañana a esta misma hora.",
       "real": "Hora real",
       "desconto": "de descuento",
       "teto": "hasta {valor}",
       "boas": "Bienvenida",
-      "boas_regra": "Desde {minimo}. Un solo uso, sin caducidad.",
+      "boas_regra": "Compra mínima de {minimo}. Un solo uso, sin fecha de vencimiento.",
       "favorito": "Corazón indie",
       "favorito_regra": "Permanente. Válido en todos los pedidos, sin mínimo.",
       "favorito_meta": "Guarda tu primer juego en la lista de deseos.",
       "almoco": "Pausa para jugar",
-      "almoco_regra": "De {inicio}:00 a {fim}:00, una vez al día. Desde {minimo}.",
+      "almoco_regra": "De {inicio}:00 a {fim}:00, una vez al día. Compra mínima de {minimo}.",
       "cinema": "Sesión nocturna",
-      "cinema_regra": "De {inicio}:00 a {fim}:00, una vez al día. Sin mínimo.",
+      "cinema_regra": "De {inicio}:00 a {fim}:00, una vez al día. Sin importe mínimo de compra.",
       "cinema_meta": "Mira tráileres de 3 juegos distintos · {n}/3",
       "dupla": "Dúo de oro",
-      "dupla_regra": "2 juegos o más desde {minimo} en total. Un uso durante las 24 h posteriores a la comparación.",
+      "dupla_regra": "Compra al menos 2 juegos por un total de {minimo} o más. Úsalo una vez en las 24 h posteriores a la comparación.",
       "dupla_meta": "Compara dos juegos de tu lista de deseos.",
       "livre": "Disponible",
-      "bloqueado": "Por desbloquear",
+      "bloqueado": "Bloqueado",
       "fechado": "Fuera de horario",
       "expirado": "Caducado",
       "usado": "Ya utilizado",
@@ -95,7 +95,7 @@
       "missao": "Ir a la misión",
       "auto": "Mejor descuento",
       "nenhum": "Sin cupón",
-      "melhor": "Usar mejor descuento · {valor}",
+      "melhor": "Usar el mejor descuento · {valor}",
       "aplicado": "{nome} · −{valor}",
       "sem": "Ningún cupón aplicado",
       "indisponivel": "Cupón no disponible para este pedido",
@@ -106,7 +106,7 @@
       "explorador": "Explorador",
       "explorador_regra": "Logro por explorar 3 géneros. Uso único, válido por 30 días.",
       "explorador_meta": "Explora 3 géneros diferentes.",
-      "demo5": "Demo jugada",
+      "demo5": "Demo probada",
       "demo5_regra": "Logro por jugar 5 minutos de demo. Uso único, válido por 30 días.",
       "demo5_meta": "Juega 5 minutos de una demo.",
       "missoes": "Misiones cumplidas",
@@ -115,14 +115,14 @@
       "sem_jogo_autorizado": "Ningún juego de este pedido acepta cupones",
       "autorizado": "Este juego acepta cupones de clientes",
       "acumulo": "Cupón de la casa",
-      "acumulo_regra": "Cada misión y logro suma 0,5% (máx. 1% por día). Úsalo desde 5%, hasta 10%, solo en juegos que el desarrollador habilitó. Un cupón por pedido; al usarlo, el saldo vuelve a cero.",
-      "acumulo_progresso": "Tienes {pct} acumulado. Te faltan {faltam}% para poder usarlo.",
-      "acumulando": "Acumulando — vuelve mañana y suma más",
-      "avancou": "El cupón avanzó: ahora {pct}% acumulado",
-      "trava_dia": "Cupón: tope de hoy alcanzado, vuelve mañana"
+      "acumulo_regra": "Cada misión y logro suma 0,5 % (máx. 1 % por día). Úsalo desde 5 %, hasta 10 %, solo en juegos que el desarrollador habilitó. Un cupón por pedido; al usarlo, el saldo vuelve a cero.",
+      "acumulo_progresso": "Ya acumulaste {pct}. Te faltan {faltam} % para usar el cupón.",
+      "acumulando": "Vuelve mañana para acumular más descuento",
+      "avancou": "Ya acumulaste un {pct} % de descuento",
+      "trava_dia": "Alcanzaste el límite diario del cupón. Vuelve mañana."
     },
     "creem": {
-      "continuar": "Continuar con Creem · Demo",
+      "continuar": "Continuar con Creem · Simulación",
       "titulo": "Revisa tu pedido",
       "teste": "Simulación local. No se realizará ningún cobro.",
       "cartao": "Tarjeta de prueba",
@@ -132,8 +132,8 @@
       "real": {
         "pagar": "Pagar con Creem · modo de prueba",
         "indo": "Abriendo Creem…",
-        "login": "Inicia sesión para comprar: el juego queda en tu cuenta.",
-        "um_por_vez": "Este juego tiene pago real: compra un juego a la vez.",
+        "login": "Inicia sesión para comprar. El juego se añadirá a tu biblioteca.",
+        "um_por_vez": "Con Creem solo puedes comprar un juego a la vez.",
         "ja_tem": "Este juego ya está en tu biblioteca.",
         "erro": "No se pudo abrir el pago ahora. Inténtalo de nuevo en un momento.",
         "confirmando": "Pago recibido. Confirmando con Creem…",
@@ -143,7 +143,7 @@
     },
     "machick": {
       "repetir": "Volver a reproducir",
-      "positivas": "{n}% de reseñas positivas",
+      "positivas": "{n} % de reseñas positivas",
       "resumo": "Steam · {n} reseñas al 20/12/2026",
       "gameplay": "Descubre cómo se juega",
       "varinhas": "Varitas",
@@ -175,7 +175,7 @@
       "comparar": "Comparar lado a lado"
     },
     "marca": "LDI Store",
-    "meta_title": "LDI Store · Boutique de juegos indie",
+    "meta_title": "LDI Store · Tienda de juegos indie",
     "meta_desc": "Descubre LDI Tama, LDI Lendas y juegos de estudios independientes en LDI Store.",
     "nav": {
       "inicio": "Inicio",
@@ -206,7 +206,7 @@
       "demo": "Demo gratis"
     },
     "vitrine": {
-      "destaque": "En vitrina",
+      "destaque": "Destacados",
       "ldi": "Hecho por LDI",
       "ldi_sub": "Los juegos que nacen aquí.",
       "indies": "La colección",
@@ -222,15 +222,15 @@
       "anterior": "Anterior",
       "proximo": "Siguiente",
       "slide": "Ir a {nome}",
-      "manifesto_titulo": "Aquí no hay blockbusters. Hay juegos que te merecen.",
-      "manifesto": "Explora juegos de LDI y estudios asociados. Busca por género, mira vídeos y guarda tus favoritos en tu lista de deseos.",
-      "criador_titulo": "¿Tu juego merece vitrina?",
-      "criador_texto": "LDI Store abre para pocos estudios invitados. Página propia, tráiler de YouTube, panel de ventas en vivo y pago directo para ti.",
-      "criador_cta": "Conocer el panel del creador",
+      "manifesto_titulo": "Aquí no hay superproducciones. Hay juegos que merecen tu tiempo.",
+      "manifesto": "Explora juegos de LDI y estudios asociados. Busca por género, mira videos y guarda tus favoritos en tu lista de deseos.",
+      "criador_titulo": "¿Desarrollas juegos indie?",
+      "criador_texto": "Envíanos un video de tu juego. Nuestro equipo lo revisará con cuidado y te responderá. Tu proyecto es confidencial y tú tienes la última palabra.",
+      "criador_cta": "Envía tu juego",
       "ldi_rotulo": "De la casa",
       "indies_rotulo": "Curaduría",
       "promocao_rotulo": "Por tiempo limitado",
-      "manifesto_rotulo": "Sobre la boutique",
+      "manifesto_rotulo": "Sobre la tienda",
       "ofertas_rotulo": "Por tiempo limitado",
       "ofertas": "Ofertas de la semana",
       "ofertas_ate": "Hasta",
@@ -239,7 +239,7 @@
       "ofertas_prazo": "La próxima oferta termina en {tempo}",
       "recomendados_rotulo": "Para ti",
       "recomendados": "Recomendados",
-      "recomendados_sub": "Elegidos por la curaduría para empezar.",
+      "recomendados_sub": "Una selección de nuestro equipo para empezar.",
       "recomendados_sub_gosto": "Según tus intereses.",
       "novidades_rotulo": "Recién llegado",
       "novidades": "Novedades",
@@ -250,13 +250,13 @@
       "tudo": "Todo",
       "dev_rotulo": "Para estudios",
       "dev_titulo": "Tu juego merece esta vitrina",
-      "dev_texto": "Curaduría de verdad, el 90% del neto de cada venta para ti (después de impuestos y comisiones de pago), publicar es gratis. Aunque no entre ahora, recibes una respuesta completa.",
-      "dev_painel": "Ver el panel del dev por dentro",
+      "dev_texto": "Nuestro equipo evalúa cada juego. Publicar es gratis y recibes el 90 % del importe neto de cada venta, tras descontar impuestos y comisiones de pago. Aunque tu juego no sea seleccionado, recibirás una evaluación detallada.",
+      "dev_painel": "Explorar el panel del desarrollador",
       "som_on": "Sonido activado",
       "som_off": "Activar sonido",
       "pausar": "Pausar",
-      "continuar": "Continuar",
-      "gameplay_previa": "En el sitio, aquí corre el gameplay de 15 s de cada juego."
+      "continuar": "Reanudar video",
+      "gameplay_previa": "Aquí verás 15 segundos de cada juego en acción."
     },
     "filtros": {
       "titulo": "Filtros",
@@ -327,13 +327,13 @@
       "zh-Hant": "Chino tradicional"
     },
     "preco": {
-      "moeda": "Moneda del precio",
+      "moeda": "Moneda de visualización",
       "lancamento": "En el lanzamiento",
       "gratis": "Gratis",
       "sem_preco": "Precio próximamente",
       "de": "Antes",
       "por": "Ahora",
-      "no_jogo": "Juego completo por {preco} dentro del juego",
+      "no_jogo": "Desbloquea la versión completa por {preco} dentro del juego",
       "ilustrativo": "precio ilustrativo",
       "economize": "Ahorra {valor}"
     },
@@ -346,8 +346,8 @@
       "midia": "Imagen {n}",
       "sem_trailer": "Tráiler próximamente",
       "comprar": "Comprar",
-      "comprar_em_breve": "La compra por LDI Store abre pronto",
-      "jogar_gratis": "Jugar gratis en el navegador",
+      "comprar_em_breve": "Próximamente a la venta",
+      "jogar_gratis": "Jugar gratis",
       "jogar": "Jugar ahora",
       "desejo_add": "Lista de deseos",
       "desejo_tem": "En tu lista",
@@ -378,16 +378,16 @@
       "comprar_agora": "Comprar ahora",
       "demo_cta": "Juega la demo ahora",
       "baixar_launcher": "Descargar con el launcher",
-      "reembolso": "Reembolso en hasta 14 días, con menos de 2 h de juego",
+      "reembolso": "Reembolso en un plazo de 14 días si jugaste menos de 2 h",
       "do_estudio": "Más de este estudio",
       "parecidos_rotulo": "Quien vio este también vio",
       "no_youtube": "Abrir en YouTube",
       "mais": "Más juegos",
       "sobre_rotulo": "La historia",
-      "curadoria": "Por qué está en la boutique",
+      "curadoria": "Por qué elegimos este juego",
       "recursos_rotulo": "Qué trae",
       "detalhes_rotulo": "Ficha técnica",
-      "publicadoras": "Publicación",
+      "publicadoras": "Distribuidora",
       "em_breve_aqui": "Próximamente en LDI Store",
       "lancado_pc": "Lanzado en PC",
       "idiomas_mais": "y {n} idiomas más",
@@ -402,9 +402,9 @@
       "req_so": "Sistema",
       "req_cpu": "Procesador",
       "req_ram": "Memoria",
-      "req_video": "Gráficos",
-      "req_espaco": "Espacio",
-      "credito_parceiro": "Arte, tráilers y textos oficiales de {estudio}, usados con permiso del estudio.",
+      "req_video": "Tarjeta gráfica",
+      "req_espaco": "Espacio en disco",
+      "credito_parceiro": "Ilustraciones, tráileres y textos oficiales de {estudio}, con autorización del estudio.",
       "trailer_oficial": "Ver en la página oficial"
     },
     "desejos": {
@@ -415,21 +415,21 @@
       "um_item": "1 juego en la lista",
       "total": "{n} juegos en la lista",
       "remover": "Quitar de la lista",
-      "em_promocao": "{n}% off ahora",
-      "sem_conta": "Tu lista queda en este dispositivo. Inicia sesión para llevarla a cualquier lugar.",
+      "em_promocao": "{n} % de descuento ahora",
+      "sem_conta": "Tu lista se guarda en este dispositivo. Inicia sesión para verla en otros dispositivos.",
       "entrar": "Iniciar sesión",
       "com_conta": "Tu lista está guardada en tu cuenta."
     },
     "criador": {
       "meta_title": "Panel del estudio · LDI Store",
       "titulo": "Panel del estudio",
-      "sub": "Tu página en LDI Store, tus juegos y tus ventas en vivo.",
-      "so_convidados": "El panel es solo para estudios invitados por LDI.",
+      "sub": "Tu página en LDI Store, tus juegos y tus ventas en tiempo real.",
+      "so_convidados": "Solo los estudios aprobados por LDI pueden acceder al panel.",
       "entrar": "Entrar con la cuenta LDI",
-      "sem_convite": "Esta cuenta todavía no es socia de LDI Store. Habla con LDI para recibir la invitación.",
+      "sem_convite": "Esta cuenta aún no forma parte del programa de socios de LDI Store. Envía tu juego para que lo evaluemos.",
       "suspenso": "Tu cuenta de socio está en pausa. Habla con LDI.",
       "carregando": "Cargando el panel…",
-      "demo": "Modo demostración: datos falsos para revisar la pantalla.",
+      "demo": "Demostración con datos ficticios para explorar el panel.",
       "abas": {
         "resumo": "Resumen",
         "jogos": "Juegos del estudio",
@@ -440,7 +440,7 @@
       "resumo": {
         "periodo": "Últimos 30 días",
         "vendas": "Ventas",
-        "bruto": "Vendido",
+        "bruto": "Importe bruto",
         "sua_parte": "Tu parte",
         "visitas": "Visitas",
         "conversao": "Conversión",
@@ -448,7 +448,7 @@
         "trailer": "Vieron el tráiler",
         "por_jogo": "Por juego",
         "por_dia": "Visitas por día",
-        "regra": "Te quedas con el {pct}% del neto final, después de impuestos y de todas las comisiones de pago. En Creem, tú solicitas el retiro y se paga los días 1 y 15, desde US$ 50 liberados (retención de 7 a 12 días por análisis de riesgo)."
+        "regra": "Te quedas con el {pct} % del neto final, después de impuestos y de todas las comisiones de pago. En Creem, tú solicitas el retiro y se paga los días 1 y 15, desde US$ 50 liberados (retención de 7 a 12 días por análisis de riesgo)."
       },
       "jogos": {
         "novo": "Nuevo juego",
@@ -467,14 +467,14 @@
         "titulo_novo": "Nueva página de juego",
         "titulo_editar": "Editando {nome}",
         "nome": "Nombre del juego",
-        "slug": "Dirección en la tienda",
+        "slug": "URL del juego en la tienda",
         "slug_ajuda": "store.illusionfight.com/{slug}",
         "youtube": "Enlace del tráiler en YouTube",
-        "youtube_ajuda": "Pega el enlace del video como quieras. La tienda reproduce el tráiler aquí mismo.",
+        "youtube_ajuda": "Pega el enlace del video para ver el tráiler aquí.",
         "youtube_ok": "Tráiler encontrado",
         "youtube_erro": "No encontré un video en ese enlace.",
         "tagline": "Frase corta",
-        "tagline_ajuda": "Aparece en la tarjeta de la vitrina. Hasta 90 letras.",
+        "tagline_ajuda": "Aparece en la tarjeta del juego en la tienda. Máximo 90 caracteres.",
         "sobre": "Sobre el juego",
         "sobre_ajuda": "Un párrafo por línea.",
         "recursos": "Destacados",
@@ -487,38 +487,38 @@
         "plataformas": "Plataformas",
         "idiomas": "Idiomas",
         "preco": "Precio (R$)",
-        "preco_ajuda": "0 para gratis.",
+        "preco_ajuda": "Escribe 0 si el juego es gratis.",
         "classificacao": "Clasificación por edad",
         "idioma_texto": "Textos en",
         "previa": "Vista previa de la tarjeta",
         "salvar": "Guardar borrador",
-        "enviar": "Enviar a curaduría",
+        "enviar": "Enviar para evaluación",
         "salvo": "Borrador guardado.",
         "enviado": "Enviado. LDI te avisa cuando la página sea aprobada.",
         "erro": "No se pudo guardar: {erro}",
-        "nota": "Nota de curaduría",
+        "nota": "Nota del equipo de selección",
         "travado": "Este juego está publicado. Para cambiarlo, habla con LDI.",
         "demo": "Demo jugable en el navegador (WebGL, .zip)",
         "demo_ajuda": "Opcional. Quien visite la página juega la demo sin descargar nada. Se guarda en el R2 de LDI.",
         "demo_escolhida": "{nome} elegido. La subida al R2 llega en la próxima etapa.",
         "cupons": "Aceptar cupones de clientes en este juego",
-        "cupons_ajuda": "Quiero habilitar cupones para mi juego — ayuda a vender. El descuento del cupón se divide proporcionalmente: tú cubres el 90% y la tienda el 10%, así la división 90/10 del neto sigue valiendo sobre el valor ya con descuento. Si está apagado, ningún cupón vale en este juego."
+        "cupons_ajuda": "Quiero habilitar cupones para mi juego — ayuda a vender. El descuento del cupón se divide proporcionalmente: tú cubres el 90 % y la tienda el 10 %, así la división 90/10 del neto sigue valiendo sobre el valor ya con descuento. Si está apagado, ningún cupón vale en este juego."
       },
       "repasse": {
         "titulo": "Cómo cobras",
-        "texto": "Las ventas internacionales pasan por Creem (merchant of record): cobra al jugador, recauda y remite el impuesto de cada país (VAT/GST/sales tax) y divide el neto final — después de impuestos y de todas las comisiones de Creem — en {pct}% para tu tienda de Creem y el resto para LDI. Reembolsos y contracargos se dividen en la misma proporción. Las compras en Brasil (Pix y tarjeta nacional) se procesarán vía Stripe Connect, con la misma división sobre el neto. Mira todos los números en “Cómo recibes”.",
-        "store_id": "Tu store ID en Creem",
+        "texto": "Las ventas internacionales pasan por Creem (merchant of record): cobra al jugador, recauda y remite el impuesto de cada país (VAT/GST/sales tax) y divide el neto final — después de impuestos y de todas las comisiones de Creem — en {pct} % para tu tienda de Creem y el resto para LDI. Reembolsos y contracargos se dividen en la misma proporción. Las compras en Brasil (Pix y tarjeta nacional) se procesarán vía Stripe Connect, con la misma división sobre el neto. Mira todos los números en “Cómo cobras”.",
+        "store_id": "Tu Store ID en Creem",
         "store_id_ajuda": "Creem, Settings, Store ID.",
         "salvar": "Guardar",
         "salvo": "Store ID guardado.",
-        "calendario": "Retiro desde US$ 50, pagado los días 1 y 15 de cada mes, después de 7 a 12 días de análisis."
+        "calendario": "Puedes solicitar un retiro cuando tengas US$ 50 o 50 € disponibles. Los pagos se realizan los días 1 y 15 de cada mes. Cada venta se retiene entre 7 y 12 días para evaluar el riesgo. Creem cobra US$ 7 o el 1 % del retiro bancario, lo que sea mayor. En USDC cobra el 2 %."
       },
       "ainda_nao": "¿Aún no eres socio? Envía tu juego",
       "ao_vivo": {
-        "titulo": "Ventas en vivo",
+        "titulo": "Ventas en tiempo real",
         "quando": "Cuándo",
         "jogo": "Juego",
-        "bruto": "Pagado",
+        "bruto": "Importe pagado",
         "taxa": "Comisiones",
         "sua_parte": "Tu parte",
         "status": "Estado",
@@ -534,7 +534,7 @@
       "titulo": "Central de LDI Store",
       "sub": "Todas las tiendas, todos los juegos, ventas y tráfico.",
       "sem_acesso": "Página no encontrada.",
-      "demo": "Modo demostración: datos falsos para revisar la pantalla.",
+      "demo": "Demostración con datos ficticios para explorar el panel.",
       "abas": {
         "resumo": "Resumen",
         "jogos": "Juegos",
@@ -546,13 +546,13 @@
       "periodo": "Período",
       "dias": "{n} días",
       "kpi": {
-        "bruto": "Vendido",
+        "bruto": "Importe bruto",
         "ldi": "Parte de LDI",
         "parceiros": "Parte de los socios",
         "pedidos": "Pedidos",
         "visitas": "Visitas",
         "visitantes": "Visitantes",
-        "cliques": "Clics en comprar",
+        "cliques": "Clics en «Comprar»",
         "conversao": "Conversión"
       },
       "tabela": {
@@ -581,23 +581,23 @@
         "pausar": "Pausar",
         "recusar": "Pedir ajustes",
         "destacar": "Destacar",
-        "tirar_destaque": "Quitar destaque",
+        "tirar_destaque": "Dejar de destacar",
         "suspender": "Suspender",
         "reativar": "Reactivar",
         "nota": "¿Qué hay que cambiar?"
       },
       "convite": {
-        "titulo": "Invitar estudio",
+        "titulo": "Invitar a un estudio",
         "texto": "La persona necesita una cuenta en el sitio. La invitación vincula esa cuenta al panel del creador.",
         "email": "Correo de la cuenta",
         "estudio": "Nombre del estudio",
-        "slug": "Dirección del estudio",
+        "slug": "URL del estudio",
         "comissao": "% de LDI",
         "enviar": "Invitar",
         "ok": "Estudio invitado.",
-        "erro": "No se pudo: {erro}"
+        "erro": "No se pudo enviar la invitación. {erro}"
       },
-      "sem_dados": "Nada en el período.",
+      "sem_dados": "No hay datos en este período.",
       "origem_ldi": "LDI",
       "aviso_dados": "Las ventas llegan por el webhook de Creem; las visitas y clics los registra la propia tienda, sin servicio pago.",
       "submissoes": {
@@ -616,27 +616,27 @@
         "aceitar": "Aceptar",
         "recusar": "Rechazar",
         "convidar": "Invitar al panel",
-        "porte": "Quiere evaluación para port: {consoles}",
+        "porte": "Solicita una evaluación para adaptar el juego a {consoles}",
         "retorno": "Respuesta al estudio",
         "retorno_ajuda": "Explica lo que faltó o por qué el género está lleno (mínimo 20 caracteres).",
         "modelos": {
           "faltou_rotulo": "Plantilla: faltó algo",
-          "faltou": "Gracias por enviarlo. En este momento el juego todavía no entra en la boutique porque: … Con eso ajustado, nos encantaría verlo de nuevo.",
-          "genero_rotulo": "Plantilla: género lleno",
-          "genero": "Gracias por enviarlo. Nos gustó el juego, pero ya tenemos suficientes juegos de este género y por ahora no abrimos nuevos lugares. Te avisamos cuando abramos."
+          "faltou": "Gracias por enviarnos tu juego. Por ahora no podemos incluirlo en la tienda por el siguiente motivo… Nos encantará volver a evaluarlo cuando hagas los ajustes.",
+          "genero_rotulo": "Plantilla para géneros sin plazas",
+          "genero": "Gracias por enviarnos tu juego. Nos gustó, pero por ahora ya tenemos suficientes títulos de este género. Te avisaremos cuando haya una plaza disponible."
         },
         "recusar_enviar": "Rechazar y enviar respuesta",
         "cancelar": "Cancelar"
       }
     },
-    "selo_marca": "Boutique de juegos indie",
+    "selo_marca": "Tienda de juegos indie",
     "rodape": {
       "titulo": "LDI Store",
       "frase": "Una boutique de juegos indie: curaduría de verdad, sin DRM, y la mayor parte de cada venta para quien creó el juego.",
       "parceiro": "Área de socios",
       "termos": "Términos",
       "privacidade": "Privacidad",
-      "painel_demo": "Panel del dev (demostración)",
+      "painel_demo": "Panel del desarrollador (demo)",
       "creator": "Área del creator"
     },
     "oferta": {
@@ -657,17 +657,17 @@
       "sem_drm": "Sin DRM",
       "sem_drm_sub": "El juego es tuyo. Funciona sin la tienda, para siempre.",
       "reembolso": "Reembolso fácil",
-      "reembolso_sub": "En hasta 14 días, con menos de 2 h de juego.",
+      "reembolso_sub": "Dentro de los 14 días si jugaste menos de 2 h.",
       "demo": "Demo en el navegador",
       "demo_sub": "Pruébalo antes, sin descargar nada.",
-      "dev90": "90% para quien lo hizo",
-      "dev90_sub": "Comprando aquí, el estudio se queda con casi todo."
+      "dev90": "90 % para quien lo hizo",
+      "dev90_sub": "El estudio recibe el 90 % del importe neto de cada venta."
     },
     "junto": {
       "rotulo": "Compra junto",
       "titulo": "Llévate los dos y paga menos",
-      "extra": "{pct}% más de descuento juntos",
-      "levar": "Llevar los {n} al carrito",
+      "extra": "Un {pct} % de descuento adicional al comprarlos juntos",
+      "levar": "Añadir los {n} juegos al carrito",
       "ja": "Los dos ya están en el carrito",
       "adicionado": "Paquete en el carrito."
     },
@@ -695,14 +695,14 @@
       "aviso_exemplo": "Beta: los juegos de ejemplo son ficticios y la compra es simulada. No se cobrará nada.",
       "leve_rotulo": "Llévate también",
       "leve": "Combina con tu carrito",
-      "dev": "El estudio recibe el 90% del importe neto de cada venta.",
+      "dev": "El estudio recibe el 90 % del importe neto de cada venta.",
       "festa": {
         "titulo": "Simulación completada",
         "selo": "LDI Store · Beta",
         "sub": "La biblioteca de demostración se ha actualizado. No se realizó ningún cobro ni se emitió una licencia.",
         "pagando": "Preparando la simulación…",
         "simulada": "Compra simulada de la vista previa. No se cobró nada.",
-        "dev": "El estudio recibe el 90% del importe neto de cada venta.",
+        "dev": "El estudio recibe el 90 % del importe neto de cada venta.",
         "biblioteca": "Ver mi biblioteca",
         "continuar": "Seguir en la tienda"
       }
@@ -710,8 +710,8 @@
     "launcher": {
       "rotulo": "LDI Store Launcher",
       "titulo": "Tus juegos en un solo lugar",
-      "sub": "Descarga, actualiza y juega toda tu biblioteca de LDI Store. Sin DRM: el launcher ayuda, pero el juego abre sin él.",
-      "nota": "El launcher aún está en construcción. Los juegos de la tienda también se descargan directo desde el navegador.",
+      "sub": "Descarga, actualiza y juega los títulos de tu biblioteca de LDI Store. Como no tienen DRM, puedes abrirlos sin el launcher.",
+      "nota": "El launcher está en desarrollo. También puedes descargar los juegos desde el navegador.",
       "menu": {
         "biblioteca": "Biblioteca",
         "loja": "Tienda",
@@ -723,7 +723,7 @@
         "biblioteca_sub": "Todo lo que compraste, listo para descargar.",
         "atualiza": "Se actualiza solo",
         "atualiza_sub": "Los parches nuevos llegan sin que los busques.",
-        "offline": "Juega sin conexión",
+        "offline": "Jugar sin conexión",
         "offline_sub": "Sin internet, sin problema.",
         "sem_drm": "Sin DRM",
         "sem_drm_sub": "El juego es tuyo, con o sin el launcher."
@@ -734,7 +734,7 @@
       "missao_ok": "Misión cumplida",
       "tempo": "{min} de {meta} min",
       "simulada": "Demo simulada (vista previa)",
-      "simulada_sub": "En el sitio, aquí corre la demo WebGL del estudio. El tiempo en esta pantalla cuenta para la misión.",
+      "simulada_sub": "Aquí podrás jugar la demo WebGL del estudio. El tiempo en esta pantalla cuenta para la misión.",
       "mais_um_minuto": "Simular +1 minuto",
       "titulo": "Demo del juego",
       "sem_demo": "Este juego no tiene demo en el navegador."
@@ -742,35 +742,35 @@
     "envie": {
       "rotulo": "Para estudios indie",
       "titulo": "Envía tu juego indie",
-      "sub": "LDI Store es una vitrina solo para juegos independientes. Envía el video y la demo de tu juego, la curaduría lo juega con atención y siempre responde, con una respuesta completa. Sin registro, sin burocracia.",
+      "sub": "LDI Store se dedica a los juegos independientes. Envía el video y la demo de tu juego. Nuestro equipo lo prueba y siempre te responde con una evaluación detallada. Sin registro ni trámites complicados.",
       "cta": "Enviar mi juego",
       "ja_parceiro": "¿Ya eres socio?",
       "entrar": "Entrar al panel",
       "passos_titulo": "Cómo funciona",
       "passos": {
         "envio": "Tú envías",
-        "envio_sub": "Video y demo jugable. Son las dos cosas que necesita la curaduría.",
-        "curadoria": "La curaduría juega y mira",
+        "envio_sub": "Envía el video y una demo jugable para que podamos evaluar tu juego.",
+        "curadoria": "El equipo ve el video y prueba la demo",
         "curadoria_sub": "Cada envío lo ven personas, no un algoritmo.",
         "conversa": "Conversamos",
-        "conversa_sub": "Respondemos por correo con el próximo paso, sea sí o no.",
+        "conversa_sub": "Te enviamos un correo con la decisión y los siguientes pasos, incluso si el juego no es seleccionado.",
         "loja": "Tu juego en la vitrina",
         "loja_sub": "Si se aprueba, recibes acceso al panel del creador y armas tu página."
       },
       "promessas_titulo": "Tu juego sigue siendo tuyo",
       "promessas": {
         "sigilo": "Confidencialidad total",
-        "sigilo_sub": "Nada de lo que envíes se divulga ni se comparte. La build y el video quedan solo con la curaduría.",
+        "sigilo_sub": "No publicamos ni compartimos el material que envías. Solo el equipo de selección tiene acceso al video y a la versión de prueba.",
         "decisao": "La decisión es tuya",
         "decisao_sub": "Precio, fecha y qué mostrar: todo pasa por ti.",
         "retirar": "Sal cuando quieras",
         "retirar_sub": "¿Cambiaste de idea? Tu juego sale de la tienda, sin multa.",
-        "parte": "El 90% es tuyo",
-        "parte_sub": "LDI se queda con el 10% de cada venta, después de tasas e impuestos."
+        "parte": "Recibes el 90 % del neto",
+        "parte_sub": "De cada venta, recibes el 90 % y LDI el 10 % del importe neto, tras descontar impuestos y comisiones de pago (Creem para ventas internacionales y Stripe Connect para Brasil/Pix)."
       },
       "rascunho_juridico": "Borrador: este texto todavía pasará por la revisión de un abogado.",
       "form_titulo": "Cuéntanos de tu juego",
-      "form_sub": "Solo lo esencial. El video y la demo son obligatorios.",
+      "form_sub": "Incluye los datos básicos y los enlaces obligatorios al video, al clip de 15 segundos y a la demo.",
       "campos": {
         "jogo": "Nombre del juego",
         "estudio": "Estudio o tu nombre",
@@ -785,11 +785,11 @@
         "site": "Sitio o página del juego (opcional)",
         "generos": "Géneros",
         "plataformas": "Plataformas",
-        "estagio": "En qué etapa está",
+        "estagio": "Fase de desarrollo",
         "mensagem": "¿Algo más que debamos saber? (opcional)",
         "build_erro": "Pega un enlace que empiece con https://",
         "clipe": "Video de 15 segundos para la vitrina",
-        "clipe_ajuda": "Obligatorio: es el que corre en el banner de la entrada de la tienda. Arma los momentos que mejor venden tu juego."
+        "clipe_ajuda": "Obligatorio. El clip se reproduce en el banner de inicio. Elige las escenas que mejor muestren tu juego."
       },
       "estagios": {
         "ideia": "Idea",
@@ -802,16 +802,16 @@
       "termos": [
         "LDI usa el material enviado solo para evaluar el juego para LDI Store. Video, build, textos e imágenes no se publican, no se comparten ni se muestran a nadie fuera de la curaduría sin tu autorización por escrito.",
         "El juego y todo lo que viene con él siguen siendo tuyos. Enviar no crea ninguna obligación para ti: puedes desistir en cualquier momento y pedir que borremos todo lo que enviaste.",
-        "Si el juego se aprueba, las condiciones de venta (precio, pago del 90% del neto final, después de impuestos y de todas las comisiones de pago (Creem en ventas internacionales; Stripe Connect en compras en Brasil/Pix), con plazos, mínimos y comisiones de retiro según la página “Cómo recibes”, reembolso y retiro de la tienda cuando quieras) quedan en un contrato propio, que lees y firmas antes de cualquier publicación.",
-        "Si pides evaluación para port y el juego es elegido, el port a consolas (Nintendo Switch 1 y 2, Xbox, PlayStation) con LDI como publisher tiene contrato propio, con el reparto de ganancias acordado entre las partes. En ese caso LDI se responsabiliza solo del port, no del marketing del juego.",
+        "Si el juego se aprueba, las condiciones de venta (precio, pago del 90 % del neto final, después de impuestos y de todas las comisiones de pago (Creem en ventas internacionales; Stripe Connect en compras en Brasil/Pix), con plazos, mínimos y comisiones de retiro según la página “Cómo cobras”, reembolso y retiro de la tienda cuando quieras) quedan en un contrato propio, que lees y firmas antes de cualquier publicación.",
+        "Si pides evaluación para adaptar el juego a consolas y el juego es elegido, la adaptación a consolas (Nintendo Switch 1 y 2, Xbox, PlayStation) con LDI como publisher tiene contrato propio, con el reparto de ganancias acordado entre las partes. En ese caso LDI se responsabiliza solo de la adaptación, no del marketing del juego.",
         "Tus datos de contacto sirven solo para que la curaduría hable contigo sobre este envío."
       ],
       "aceite": "Leí y acepto la confidencialidad y los derechos de arriba.",
-      "enviar": "Enviar a la curaduría",
+      "enviar": "Enviar para evaluación",
       "enviando": "Enviando…",
       "erro": "No se pudo enviar: {erro}",
       "ok_titulo": "Recibimos tu juego",
-      "ok_texto": "Gracias por confiar en LDI. La curaduría responderá a {email}.",
+      "ok_texto": "Gracias por confiar en LDI. Te enviaremos la respuesta a {email}.",
       "outro": "Enviar otro juego",
       "faq_titulo": "Preguntas frecuentes",
       "faq": {
@@ -820,28 +820,28 @@
         "exclusivo": "¿Tengo que vender solo aquí?",
         "exclusivo_r": "No. Tu juego puede seguir en Steam, itch.io y donde quieras.",
         "build": "¿La demo es obligatoria?",
-        "build_r": "Sí. Cada página de la boutique tiene \"Juega la demo ahora\" en el navegador, y lanzar una demo antes ya es estándar en Steam. La curaduría juega tu demo antes de responder.",
+        "build_r": "Sí. Cada página incluye la opción «Juega la demo ahora» en el navegador. En Steam también es habitual publicar una demo antes del lanzamiento. Nuestro equipo la prueba antes de responderte.",
         "prazo": "¿Cuándo responden?",
         "prazo_r": "La curaduría responde cada envío por correo, sea sí o no.",
         "retirar": "¿Y si quiero quitar el juego después?",
         "retirar_r": "Nos avisas y el juego sale de la tienda. Quien ya lo compró lo conserva, porque es sin DRM.",
-        "porte": "¿Cómo funciona el port a consolas?",
-        "porte_r": "Si marcas la evaluación para port y el juego es elegido, LDI hace el port a Nintendo Switch 1 y 2, Xbox o PlayStation y lo publica como publisher. El reparto de ganancias se acuerda contigo en contrato. LDI se encarga solo del port; el marketing sigue contigo.",
+        "porte": "¿Cómo funciona la adaptación a consolas?",
+        "porte_r": "Si solicitas una evaluación y tu juego resulta elegido, LDI lo adapta a Nintendo Switch 1 y 2, Xbox o PlayStation y se encarga de publicarlo. El reparto de ganancias se acuerda contigo por contrato. LDI se ocupa de la adaptación y tú sigues a cargo del marketing.",
         "recusa": "¿Y si mi juego no entra?",
         "recusa_r": "Recibes una respuesta completa: lo que le falta al juego en este momento o, si es el caso, que ya tenemos suficientes juegos de ese género. Puedes enviarlo de nuevo cuando quieras."
       },
       "porte": {
-        "rotulo": "Port a consolas",
+        "rotulo": "Adaptación a consolas",
         "titulo": "Tu juego también puede llegar a las consolas",
-        "texto": "Además de LDI Store, LDI hace port a Nintendo Switch 1 y 2, Xbox y PlayStation. Los juegos de la boutique pueden ser elegidos para port, con LDI como publisher. Si quieres ser evaluado para eso, márcalo en el formulario.",
+        "texto": "LDI selecciona juegos de la tienda para adaptarlos a Nintendo Switch 1 y 2, Xbox y PlayStation y publicarlos. Si te interesa, marca la opción en el formulario.",
         "itens": {
           "consoles": "Nintendo Switch 1 y 2, Xbox y PlayStation.",
-          "lucro": "En el port hay reparto de ganancias, acordado contigo en contrato antes de cualquier trabajo.",
-          "so_porte": "LDI se encarga solo del port. El marketing del juego sigue contigo.",
-          "opcional": "Es opcional: el juego entra en la boutique con o sin port."
+          "lucro": "Antes de empezar la adaptación, acordamos contigo por contrato cómo repartir las ganancias.",
+          "so_porte": "LDI se encarga solo de la adaptación. El marketing sigue a tu cargo.",
+          "opcional": "Es opcional. Tu juego puede entrar en la tienda sin adaptarse a consolas."
         },
-        "caixa": "Quiero evaluación para port con LDI como publisher",
-        "caixa_sub": "Opcional. En el port hay reparto de ganancias, a acordar. LDI se encarga solo del port, no del marketing.",
+        "caixa": "Quiero que LDI evalúe la adaptación de mi juego y lo publique en consolas",
+        "caixa_sub": "Opcional. El reparto de ganancias se acuerda entre ambas partes. LDI se ocupa de la adaptación y tú del marketing.",
         "quais": "¿Para qué consolas?",
         "consoles": {
           "switch": "Nintendo Switch",
@@ -850,21 +850,21 @@
           "playstation": "PlayStation"
         }
       },
-      "ver_painel": "Ver el panel del dev por dentro",
+      "ver_painel": "Explorar el panel del desarrollador",
       "vagas": {
         "rotulo": "Curaduría de verdad",
-        "titulo": "Pocos lugares por género",
-        "texto": "La boutique elige a mano: como máximo {n} juegos por género. Así quien compra siempre encuentra lo mejor de cada estilo. Mira dónde todavía hay espacio.",
-        "livres": "{n} lugares",
+        "titulo": "Plazas limitadas por género",
+        "texto": "Seleccionamos hasta {n} juegos por género para que el público encuentre lo mejor de cada estilo. Consulta dónde quedan plazas.",
+        "livres": "{n} plazas",
         "cheio": "Lleno por ahora"
       },
       "retorno": {
         "rotulo": "Siempre respondemos",
-        "titulo": "Incluso con un no, sales sabiendo el camino",
+        "titulo": "Si tu juego no es seleccionado, sabrás cómo seguir",
         "texto": "Si el juego no entra ahora, la curaduría explica por qué.",
         "itens": {
-          "faltou": "Lo que le falta al juego en este momento para entrar en la boutique.",
-          "genero": "O que el género está lleno, y cuándo se abre lugar.",
+          "faltou": "Lo que le falta al juego en este momento para entrar en la tienda.",
+          "genero": "Si el género está completo, te indicaremos cuándo habrá plazas.",
           "de_novo": "Puedes enviarlo de nuevo cuando quieras."
         }
       },
@@ -873,7 +873,7 @@
         "regras": {
           "duracao": "Exactamente 15 segundos.",
           "gameplay": "Gameplay de verdad desde el primer segundo (sin logo del estudio al inicio).",
-          "mudo": "Tiene que funcionar sin sonido: corre en silencio en la vitrina.",
+          "mudo": "El video se reproduce sin sonido en la tienda. Elige escenas que se entiendan sin audio.",
           "formato": "MP4, 16:9, en 1080p.",
           "texto": "Poco texto en pantalla, y grande para leer en el celular.",
           "direitos": "Solo música e imágenes que tengas derecho a usar."
@@ -882,12 +882,12 @@
     },
     "parte": {
       "titulo": "Comprando aquí, ayudas más a {estudio}",
-      "rotulo": "90% del neto para el estudio, 10% para LDI",
-      "dev": "90% estudio",
-      "ldi": "10% LDI",
-      "nota": "Después de impuestos y tasas de pago. En Steam y en la Nintendo eShop, la parte estándar de la tienda es del 30%.",
+      "rotulo": "90 % del neto para el estudio, 10 % para LDI",
+      "dev": "90 % estudio",
+      "ldi": "10 % LDI",
+      "nota": "El reparto se calcula sobre el importe neto tras descontar impuestos y comisiones de pago. En Steam y Nintendo eShop, la comisión habitual de la tienda es del 30 % del importe bruto.",
       "comparar": "Cuánto queda para quien hizo el juego",
-      "fica": "{pct}% para el estudio",
+      "fica": "{pct} % para el estudio",
       "lojas": {
         "ldi": "LDI Store",
         "steam": "Steam",
@@ -910,7 +910,7 @@
         "colecionador": "Coleccionista",
         "curador": "Curador",
         "mecenas": "Mecenas indie",
-        "lenda": "Leyenda de la boutique"
+        "lenda": "Leyenda de la tienda"
       },
       "feito": {
         "missao": "Misión cumplida",
@@ -939,7 +939,7 @@
           "como": "Explora 3 géneros distintos."
         },
         "visitas": {
-          "nome": "Paseo por la boutique",
+          "nome": "Paseo por la tienda",
           "como": "Visita la página de 5 juegos."
         },
         "compartilhe": {
@@ -951,8 +951,8 @@
           "como": "Marca 3 géneros favoritos en tu cuenta."
         },
         "d_visitas": {
-          "nome": "Vuelta por la vitrina",
-          "como": "Visita 3 juegos hoy."
+          "nome": "Recorrido por la tienda",
+          "como": "Visita hoy las páginas de 3 juegos."
         },
         "d_trailer": {
           "nome": "Tráiler del día",
@@ -1018,7 +1018,7 @@
         },
         "viajante": {
           "nome": "Viajero",
-          "como": "Visitaste 5 juegos."
+          "como": "Visitaste las páginas de 5 juegos."
         }
       },
       "hoje": {
@@ -1030,7 +1030,7 @@
     },
     "conta": {
       "titulo": "Mi cuenta",
-      "rotulo": "Tu recorrido en la boutique",
+      "rotulo": "Tu recorrido en la tienda",
       "teste_nome": "Jugador de prueba",
       "visitante": "Visitante",
       "teste_aviso": "Beta: compras simuladas, no se cobra nada. Tu progreso queda en este dispositivo.",
@@ -1039,14 +1039,14 @@
       "jogos": "Juegos",
       "conquistas": "Logros",
       "conquistas_rotulo": "Colección",
-      "sem_login": "Tu progreso queda en este dispositivo. Entra para llevarlo a cualquier lugar.",
-      "entrar": "Entrar",
+      "sem_login": "Tu progreso se guarda en este dispositivo. Inicia sesión para acceder desde otros dispositivos.",
+      "entrar": "Iniciar sesión",
       "missoes_rotulo": "Misiones",
       "missoes": "Cosas para hacer en la tienda",
-      "missoes_sub": "Ninguna misión te pide gastar. Solo disfruta la boutique.",
-      "feita": "Hecha",
+      "missoes_sub": "Ninguna misión te pide gastar. Solo disfruta la tienda.",
+      "feita": "Completada",
       "para_voce_rotulo": "Novedades para ti",
-      "para_voce": "Recién salido, como te gusta",
+      "para_voce": "Estrenos a tu gusto",
       "favoritos_sub": "Marca tus géneros favoritos y te avisamos cuando llegue un juego nuevo, con demo para probar.",
       "saiu": "Nuevo en {genero}",
       "testar_demo": "Probar la demo",
@@ -1067,10 +1067,10 @@
         "compartilhar": "Compartir un juego",
         "compra": "Comprar un juego"
       },
-      "sem_gastar": "Las misiones y casi todos los logros salen sin gastar nada.",
+      "sem_gastar": "Puedes completar todas las misiones y desbloquear casi todos los logros sin gastar.",
       "dev_rotulo": "¿Haces juegos indie?",
       "dev_titulo": "Mira el panel del desarrollador",
-      "dev_texto": "Una demostración con ventas llegando en vivo, tu parte del 90% del neto y el retiro.",
+      "dev_texto": "Descubre cómo consultar las ventas en tiempo real, tu parte del 90 % del importe neto y los retiros.",
       "dev_cta": "Abrir el panel de demostración",
       "dev_criador": "Panel del socio invitado (demo)",
       "central": "Central de LDI (admin, demo)"
@@ -1079,7 +1079,7 @@
       "titulo": "Panel del desarrollador",
       "rotulo": "Demostración",
       "simulacao": "Simulación: estudio, juegos, ventas y valores de ejemplo. Nada aquí es real.",
-      "sub": "Así sigues tus juegos en LDI Store, sean 2 o 30: ventas llegando en vivo, tu parte del 90% del neto, el retiro y lo que hacen los jugadores en la demo. La simulación empieza de cero.",
+      "sub": "Tengas 2 o 30 juegos en LDI Store, puedes consultar las ventas en tiempo real, tu parte del 90 % del importe neto, los retiros y el progreso de los jugadores en la demo. La simulación empieza desde cero.",
       "caminho": {
         "enviar": "Envía tu juego",
         "curadoria": "La curaduría responde",
@@ -1093,7 +1093,7 @@
         "vendas_hoje": "Ventas en la sesión",
         "bruto_hoje": "Facturado",
         "parte_hoje": "Tu parte",
-        "parte_det": "90% del neto, después de impuestos y comisiones (estimación)",
+        "parte_det": "90 % del neto, después de impuestos y comisiones (estimación)",
         "visitas": "Visitas a la página",
         "hoje": "hoy",
         "desejos": "En listas de deseos",
@@ -1101,9 +1101,9 @@
         "demos": "Demos jugadas",
         "tempo": "Tiempo medio de juego",
         "tempo_det": "en la demo, por el SDK",
-        "ticket": "Ticket medio"
+        "ticket": "Importe medio por pedido"
       },
-      "ao_vivo": "Ventas en vivo",
+      "ao_vivo": "Ventas en tiempo real",
       "saque": {
         "titulo": "Tu dinero",
         "disponivel": "Disponible para retirar",
@@ -1111,15 +1111,15 @@
         "liberado": "Retiro liberado: puedes retirar todo",
         "faltam": "Faltan {valor} para liberar el retiro",
         "tudo": "Retiras todo",
-        "taxa_gateway": "Tasa de la pasarela de pago (1%)",
+        "taxa_gateway": "Comisión de retiro de Creem (US$ 7 o el 1 %, lo que sea mayor)",
         "recebe": "Llega a tu cuenta",
-        "regra_15": "Cada venta queda disponible 15 días después.",
-        "regra_50": "El retiro se abre desde US$ 50 liberados, previa solicitud, y ahí retiras todo.",
-        "regra_taxa": "Al retirar, la pasarela de pago cobra 1% para liberar el dinero. Esa tasa es de ella, no de LDI.",
+        "regra_15": "Creem retiene cada venta entre 7 y 12 días para evaluar el riesgo. Los retiros se pagan los días 1 y 15.",
+        "regra_50": "Cuando tengas US$ 50 disponibles, puedes solicitar el retiro de todo el saldo disponible.",
+        "regra_taxa": "Creem cobra US$ 7 o el 1 % del retiro bancario, lo que sea mayor. En USDC cobra el 2 %. La comisión corresponde a Creem.",
         "sacar_tudo": "Retirar todo",
         "avancar": "Avanzar 15 días (simulación)",
         "dias": "Simulación: +{d} días",
-        "feito": "Retiro simulado de {valor} en camino a tu cuenta ({taxa} quedaron con la pasarela)."
+        "feito": "Retiro simulado de {valor} en camino a tu cuenta. Comisión del procesador de pagos de {taxa}."
       },
       "grafico": "Visitas y clics en comprar, 30 días",
       "sdk": {
@@ -1136,7 +1136,7 @@
       "ia": {
         "selo": "IA LDI · ejemplo",
         "titulo": "Insight de la semana",
-        "texto": "El 38% de los jugadores se detiene en la fase 1, cerca de los 3 minutos, justo después del puente. Un punto de control antes del puente podría llevar a más gente hasta el jefe.",
+        "texto": "El 38 % de los jugadores se detiene en la fase 1, cerca de los 3 minutos, justo después del puente. Un punto de control antes del puente podría llevar a más gente hasta el jefe.",
         "nota": "Fase futura y opcional: la IA corre en una computadora de LDI, lee solo resúmenes y puedes rechazarla."
       },
       "lojas": {
@@ -1154,7 +1154,7 @@
       },
       "fim_rotulo": "Tu turno",
       "fim_titulo": "Imagina esto con tu juego",
-      "fim_texto": "Publicar es gratis, el 90% del neto de cada venta es tuyo, tus datos de afuera son solo tuyos y la curaduría siempre responde, con una respuesta completa.",
+      "fim_texto": "Publicar es gratis y recibes el 90 % del importe neto de cada venta. Solo tú puedes ver los datos de otras tiendas. Nuestro equipo siempre te dará una respuesta detallada.",
       "pausado": "Simulación en pausa",
       "pausar": "Pausar la simulación",
       "retomar": "Reanudar",
@@ -1176,7 +1176,7 @@
       "mentor": {
         "selo": "Mentor IA de LDI · ejemplo",
         "titulo": "Resuelve dudas con el Mentor IA",
-        "sub": "Exclusivo para estudios de la plataforma. Orienta desarrollo y port a consolas con la experiencia de LDI. No escribe tu código.",
+        "sub": "Exclusivo para estudios de la plataforma. Te orienta sobre desarrollo y adaptación a consolas con la experiencia de LDI. No escribe código por ti.",
         "nome": "Mentor IA",
         "regras": "Simulación con respuestas de ejemplo. El Mentor solo orienta: no entrega código y no habla de nada bajo acuerdo de confidencialidad de los fabricantes.",
         "q": {
@@ -1189,7 +1189,7 @@
         "r": {
           "gamepad": "Sí. En consola, todo tiene que funcionar solo con el control: menús, opciones, tienda dentro del juego. Asegúrate de que siempre haya un elemento seleccionado en pantalla y de que el botón de volver funcione en todas partes.",
           "switch_mouse": "No cuentes con mouse. Diseña para el control y, en modo portátil, el táctil como extra. Si tu juego nació con mouse, piensa temprano cómo apuntar y navegar con el stick.",
-          "destroy": "La mayoría de las veces, sí. Crear y destruir pantallas todo el tiempo causa tirones y basura de memoria, y eso pesa más en consola y celular. Lo común es armar la pantalla una vez y solo mostrarla u ocultarla.",
+          "destroy": "En general, sí. Crear y destruir pantallas constantemente puede provocar pausas y aumentar la carga del recolector de basura, sobre todo en consolas y celulares. Lo habitual es crear la pantalla una vez y luego mostrarla u ocultarla.",
           "textos": "Saca todo el texto del código a tablas de idioma desde el principio. Deja espacio: alemán y portugués suelen ser bastante más largos que el inglés. Y evita texto dentro de imágenes.",
           "certificacao": "Errores comunes: el juego falla al suspender y volver, mensajes de guardado fuera del estándar de la plataforma, no manejar la desconexión del control y textos cortados en algún idioma. Pruébalo antes de enviar."
         }
@@ -1199,7 +1199,7 @@
         "titulo": "Tus ventas de otras tiendas son solo tuyas",
         "sub": "Trae tus ventas de Steam, Nintendo y otras para verlo todo junto. Los datos se cifran en tu dispositivo, con una clave que solo tú guardas, como hace Mega. LDI no puede leerlos.",
         "passos": {
-          "importa": "Tú importas",
+          "importa": "Importas tus datos",
           "importa_sub": "Con la clave de API de Steam o un CSV.",
           "cifra": "Tu navegador cifra",
           "cifra_sub": "Antes de salir de tu dispositivo.",
@@ -1213,9 +1213,9 @@
       },
       "cupons": {
         "titulo": "Cupones de clientes",
-        "texto": "Tú eliges, por juego, si aceptas cupones que los jugadores ganan en misiones y logros. El descuento se divide proporcionalmente: 90% tú, 10% la tienda — la división 90/10 vale sobre el valor ya con descuento.",
+        "texto": "Tú eliges, por juego, si aceptas cupones que los jugadores ganan en misiones y logros. El descuento se divide proporcionalmente: 90 % tú, 10 % la tienda — la división 90/10 vale sobre el valor ya con descuento.",
         "ligado": "Cupones habilitados en este juego",
-        "desligado": "Cupones apagados en este juego"
+        "desligado": "Cupones desactivados en este juego"
       }
     },
     "beta": {
@@ -1229,11 +1229,11 @@
       "duracao_padrao": "Abierto",
       "controle": "Control y teclado",
       "controle_ok": "Soporte completo",
-      "posse": "Propiedad y red",
+      "posse": "Acceso y conexión",
       "posse_ok": "Sin DRM · juega offline",
       "teste": "Antes de comprar",
       "teste_demo": "Demo gratis en el navegador",
-      "teste_reembolso": "Reembolso hasta 14d / 2h",
+      "teste_reembolso": "Reembolso en 14 días con menos de 2 h de juego",
       "check_btn": "Verificar navegador",
       "check_sub": "Comprueba WebGL 2 y muestra la memoria estimada cuando está disponible. Los datos se quedan en tu dispositivo.",
       "check_ok": "WebGL 2 disponible. Prueba la demo para evaluar el rendimiento.",
@@ -1252,72 +1252,72 @@
       },
       "linhas": {
         "pago": "Pagado por el comprador",
-        "imposto_mor": "IVA europeo recaudado por el MoR (~21%, estimación)",
+        "imposto_mor": "IVA europeo recaudado por el MoR (~21 %, estimación)",
         "imposto_fora": "Impuesto local (calculado aparte por el MoR cuando aplica)",
-        "taxa_pix": "Comisión de procesamiento Pix (~1,2%, estimación)",
-        "taxa_cartao_br": "Comisión de tarjeta nacional (~3,99% + R$ 0,39, estimación)",
-        "taxa_creem": "Comisión Creem MoR (3,9% + {fixo})",
-        "taxa_split": "Comisión de split automático Creem (2% sobre bruto)",
-        "liquido": "Neto disponible para división (split net)",
-        "dev90": "Directo a la cuenta de {estudio} (90% del neto)",
-        "ldi10": "Comisión de LDI Store (10% del neto)",
-        "comparativo_steam": "Referencia Steam (70%): ~{valor} con pago mensual"
+        "taxa_pix": "Comisión de Stripe en Brasil (1,19 % por pago Pix completado)",
+        "taxa_cartao_br": "Comisión de Stripe para tarjetas brasileñas (3,99 % + R$ 0,39)",
+        "taxa_creem": "Comisión Creem MoR (3,9 % + {fixo})",
+        "taxa_split": "Comisión de split automático Creem (2 % sobre bruto)",
+        "liquido": "Importe neto para repartir",
+        "dev90": "Directo a la cuenta de {estudio} (90 % del neto)",
+        "ldi10": "Comisión de LDI Store (10 % del neto)",
+        "comparativo_steam": "Referencia Steam (70 %): ~{valor} con pago mensual"
       },
-      "nota": "Valores estimados por transparencia. Internacional (Creem, merchant of record): 3,9% + US$ 0,40 por venta, split +2% y afiliado +2% cuando aplique; retención de 7 a 12 días; retiro solicitado por el estudio, pagado los días 1 y 15 desde US$ 50 liberados, con comisión de retiro de US$ 7 o 1% (lo que sea mayor) a cargo del estudio; contracargo de US$ 25 por ocurrencia. Brasil (Stripe Connect, en integración): Pix 1,19% y tarjeta nacional 3,99% + R$ 0,39 según la tabla de Stripe, más tarifas de Connect según el modelo de cuenta. La división 90/10 es siempre sobre el neto final, después de impuestos y de todas esas comisiones.",
+      "nota": "Valores estimados por transparencia. Internacional (Creem, merchant of record): 3,9 % + US$ 0,40 por venta, split +2 % y afiliado +2 % cuando aplique; retención de 7 a 12 días; retiro solicitado por el estudio, pagado los días 1 y 15 desde US$ 50 liberados, con comisión de retiro de US$ 7 o 1 % (lo que sea mayor) a cargo del estudio; contracargo de US$ 25 por ocurrencia. Brasil (Stripe Connect, en integración): Pix 1,19 % y tarjeta nacional 3,99 % + R$ 0,39 según la tabla de Stripe, más tarifas de Connect según el modelo de cuenta. La división 90/10 es siempre sobre el neto final, después de impuestos y de todas esas comisiones.",
       "sim": {
-        "rotulo": "Simulador real validado en sandbox",
+        "rotulo": "Simulador validado en el entorno de pruebas",
         "titulo": "Prueba una venta o reembolso proporcional 90/10 ahora",
-        "sub": "Usa la misma matemática validada en la prueba de Creem (US$ 4,99 → US$ 0,70 comisiones → US$ 4,29 neto → US$ 3,86 directo al dev y US$ 0,43 a LDI) y la estimación de Stripe Connect para Brasil.",
+        "sub": "Usa la misma matemática validada en la prueba de Creem (US$ 4,99 → US$ 0,70 comisiones → US$ 4,29 neto → US$ 3,86 directo al desarrollador y US$ 0,43 a LDI) y la estimación de Stripe Connect para Brasil.",
         "prova": "Prueba validada en sandbox de Creem: producto US$ 4,99 → neto US$ 4,29 → US$ 3,86 en el saldo del socio al instante + US$ 0,43 en LDI Store.",
         "escolher_preco": "Precio de prueba",
         "escolher_canal": "Canal de pago",
-        "disparar_venda": "Disparar venta simulada",
+        "disparar_venda": "Simular venta",
         "disparar_reembolso": "Simular reembolso 90/10",
-        "reembolso_msg": "Reembolso proporcional (Split refunds): −{dev} del saldo del dev y −{ldi} de LDI. Las comisiones de procesamiento ({taxa}) no se devuelven.",
-        "saque_taxa_creem": "Comisión de retiro Creem (US$ 7 mín. o 1%, a cargo del dev)",
+        "reembolso_msg": "Reembolso proporcional (Split refunds): −{dev} del saldo del desarrollador y −{ldi} de LDI. Las comisiones de procesamiento ({taxa}) no se devuelven.",
+        "saque_taxa_creem": "Comisión de retiro de Creem (1 %, mínimo de US$ 7, a cargo del desarrollador)",
         "regra_creem_7": "Retención de seguridad de 7 a 12 días antes de liberar para retiro (días 1 y 15).",
-        "regra_creem_taxa": "Comisión de retiro de Creem: US$ 7 o 1% (lo que sea mayor), descontada al retirar el dev."
+        "regra_creem_taxa": "Creem descuenta US$ 7 o el 1 % del retiro del desarrollador, lo que sea mayor."
       },
       "onboarding": {
         "passo1": "1. Crea tu tienda en Creem",
         "passo1_sub": "Abre tu cuenta en Creem y completa la verificación de identidad allá.",
         "passo2": "2. Pega tu Store ID (sto_…)",
-        "passo2_sub": "En Settings de Creem, copia tu Store ID y guárdalo abajo para activar el split automático del 90%.",
-        "passo3": "3. Recibe al instante y retira los días 1 y 15",
-        "passo3_sub": "Cada venta cae ya dividida en tu saldo Creem. Desde US$ 50 liberados, retira con el botón Withdraw en Creem.",
-        "abrir_creem": "Crear o abrir cuenta en Creem",
+        "passo2_sub": "En Settings de Creem, copia tu Store ID y guárdalo abajo para activar el reparto automático del 90 %.",
+        "passo3": "3. Reparto al vender y pagos los días 1 y 15",
+        "passo3_sub": "El 90 % del importe neto de cada venta se abona en tu saldo de Creem y se retiene de 7 a 12 días para evaluar el riesgo. Cuando tengas US$ 50 disponibles, solicita el retiro con el botón Withdraw. Recibirás el dinero el próximo día 1 o 15, con una comisión de US$ 7 o el 1 %, lo que sea mayor.",
+        "abrir_creem": "Crear una cuenta de Creem o iniciar sesión",
         "sacar_creem": "Retirar en el panel de Creem"
       }
     },
     "como_recebe": {
-      "botao": "Cómo recibes",
+      "botao": "Cómo cobras",
       "rotulo": "Para desarrolladores",
-      "titulo": "Cómo recibes en LDI Store",
+      "titulo": "Cómo cobras en LDI Store",
       "sub": "Sin letra pequeña: quién procesa cada venta, cuánto cuesta, cuándo se libera el dinero y cómo se calcula la división. La tienda está en beta; esta página describe las condiciones vigentes de los medios de pago y se actualiza cuando cambian.",
-      "divisao_titulo": "La división: 90% del neto para ti, 10% para LDI",
-      "divisao": "Publicar es gratis: no hay tasa de entrada. En cada venta, primero se descuentan los impuestos y todas las comisiones del medio de pago. Lo que queda es el neto final — y la división se hace sobre ese neto: 90% para tu estudio y 10% para LDI. No es el 90% del precio de lista. Ejemplo real de nuestra prueba en el sandbox de Creem: venta de US$ 4,99 → US$ 0,70 de comisiones → US$ 4,29 de neto → US$ 3,86 para el estudio y US$ 0,43 para LDI.",
+      "divisao_titulo": "La división: 90 % del neto para ti, 10 % para LDI",
+      "divisao": "Publicar es gratis: no hay tasa de entrada. En cada venta, primero se descuentan los impuestos y todas las comisiones del medio de pago. Lo que queda es el neto final — y la división se hace sobre ese neto: 90 % para tu estudio y 10 % para LDI. No es el 90 % del precio de lista. Ejemplo real de nuestra prueba en el sandbox de Creem: venta de US$ 4,99 → US$ 0,70 de comisiones → US$ 4,29 de neto → US$ 3,86 para el estudio y US$ 0,43 para LDI.",
       "creem_titulo": "Ventas internacionales: Creem (merchant of record)",
       "creem": [
         "Creem es el vendedor legal frente al jugador (merchant of record). Cobra el pago, emite el recibo y calcula, recauda y remite los impuestos de cada país (VAT/GST/sales tax). No necesitas registrarte para impuestos en el exterior.",
-        "Para recibir, creas tu tienda en Creem, completas la verificación de identidad allí e informas tu Store ID en el panel del creador. El split es automático: cada venta cae ya dividida en tu saldo de Creem.",
-        "Comisiones de Creem por venta: 3,9% + US$ 0,40. El split automático suma 2% y, cuando la venta viene por enlace de afiliado, la plataforma de afiliados suma otro 2%. Todas esas comisiones salen antes de la división 90/10.",
-        "Plazos: cada venta queda retenida de 7 a 12 días por análisis de riesgo antes de liberarse. Tú solicitas el retiro en el panel de Creem, desde US$ 50 (o €50) liberados, y se paga dos veces al mes, los días 1 y 15.",
-        "Comisión de retiro: la transferencia bancaria cuesta US$ 7 o 1% del importe retirado (lo que sea mayor); el retiro en USDC cuesta 2%. Esa comisión es de Creem y sale de tu retiro.",
+        "Para recibir, creas tu tienda en Creem, completas la verificación de identidad allí e informas tu Store ID en el panel del creador. El reparto es automático: tu parte de cada venta se abona en tu saldo de Creem.",
+        "Comisiones de Creem por venta: 3,9 % + US$ 0,40. El reparto automático suma 2 % y, cuando la venta viene por enlace de afiliado, la plataforma de afiliados suma otro 2 %. Todas esas comisiones salen antes de la división 90/10.",
+        "Plazos: cada venta queda retenida de 7 a 12 días por análisis de riesgo antes de liberarse. Solicitas el retiro en el panel de Creem, desde US$ 50 (o €50) liberados, y se paga dos veces al mes, los días 1 y 15.",
+        "Comisión de retiro: la transferencia bancaria cuesta US$ 7 o 1 % del importe retirado (lo que sea mayor); el retiro en USDC cuesta 2 %. Esa comisión es de Creem y sale de tu retiro.",
         "Los reembolsos y contracargos los trata Creem y se dividen en la misma proporción de la venta. Cada contracargo cuesta US$ 25 de comisión de Creem. Creem puede retener saldo para investigar fraude o disputas, según sus propios términos."
       ],
       "stripe_titulo": "Compras en Brasil: Stripe Connect (Pix y tarjeta nacional)",
       "stripe": [
-        "Las compras hechas en Brasil se procesarán vía Stripe Connect, con split automático entre tu estudio y LDI. Este riel aún está en integración: mientras no entra, el checkout internacional es por Creem y puede no ofrecer Pix.",
-        "Según la tabla vigente de Stripe en Brasil: Pix cuesta 1,19% por Pix pagado y la tarjeta nacional cuesta 3,99% + R$ 0,39 por transacción aprobada (la tarjeta internacional tiene un adicional de 2%). Connect puede tener tarifas propias según el modelo de cuenta (por cuenta activa y por pago), y la disputa (contracargo) tiene tarifa propia en la tabla de Stripe.",
-        "La división es la misma: 90% para ti y 10% para LDI sobre el neto final, después de los impuestos aplicables y de todas las comisiones de Stripe.",
-        "Los plazos de pago en Brasil siguen las reglas de Stripe para cuentas brasileñas (pagos automáticos, con plazo de liquidación según el medio de pago; el primer pago puede tardar más). Confirmaremos los plazos exactos aquí cuando la integración entre en producción — sin promesas que el riel no cumpla."
+        "Stripe Connect procesará las compras en Brasil y repartirá automáticamente los ingresos entre tu estudio y LDI. Mientras se completa la integración, Creem gestiona los pagos internacionales y es posible que Pix no esté disponible.",
+        "Según la tabla vigente de Stripe en Brasil: Pix cuesta 1,19 % por Pix pagado y la tarjeta nacional cuesta 3,99 % + R$ 0,39 por transacción aprobada (la tarjeta internacional tiene un adicional de 2 %). Connect puede tener tarifas propias según el modelo de cuenta (por cuenta activa y por pago), y la disputa (contracargo) tiene tarifa propia en la tabla de Stripe.",
+        "La división es la misma: 90 % para ti y 10 % para LDI sobre el neto final, después de los impuestos aplicables y de todas las comisiones de Stripe.",
+        "Los plazos de pago en Brasil siguen las reglas de Stripe para cuentas brasileñas (pagos automáticos, con plazo de liquidación según el medio de pago; el primer pago puede tardar más). Confirmaremos los plazos exactos aquí cuando la integración entre en producción."
       ],
       "sem_promessa_titulo": "Lo que LDI Store no promete",
       "sem_promessa": "LDI Store es una vitrina curada y exclusiva para indies: ganas más por venta, tienes control total y ves la cuenta de cada compra. No promete visibilidad ni descubrimiento y no compite con Steam o Epic en público. El tráfico viene de ti y de quien promociona tu juego — incluso por enlace de afiliado, donde el creador gana un porcentaje de las ventas hechas por su enlace, con seguimiento transparente en el panel.",
       "aceite_titulo": "Términos de aceptación del desarrollador",
       "aceite": [
-        "Al publicar en LDI Store, aceptas la división de 90% para tu estudio y 10% para LDI, calculada sobre el neto final de cada venta, después de impuestos y de todas las comisiones del medio de pago (Creem en ventas internacionales; Stripe Connect en compras en Brasil).",
-        "Eres responsable de tu cuenta en Creem (y, cuando el riel brasileño entre, de tu cuenta conectada en Stripe), de la verificación de identidad que exijan y de solicitar tus retiros en sus paneles, respetados los mínimos, retenciones y comisiones de retiro descritos en esta página.",
+        "Al publicar en LDI Store, aceptas la división de 90 % para tu estudio y 10 % para LDI, calculada sobre el neto final de cada venta, después de impuestos y de todas las comisiones del medio de pago (Creem en ventas internacionales; Stripe Connect en compras en Brasil).",
+        "Eres responsable de tu cuenta en Creem (y, cuando se activen los pagos en Brasil, de tu cuenta conectada en Stripe), de la verificación de identidad que exijan y de solicitar tus retiros en sus paneles, respetados los mínimos, retenciones y comisiones de retiro descritos en esta página.",
         "Los reembolsos y contracargos se dividen en la misma proporción de la venta, y las comisiones cobradas por el medio de pago en esos casos (por ejemplo, US$ 25 por contracargo en Creem) se descuentan según las reglas del procesador.",
         "Las comisiones y plazos de los medios de pago pueden cambiar. Cuando cambien, esta página se actualiza y la división 90/10 sigue valiendo sobre el neto resultante.",
         "El juego y todos los derechos sobre él siguen siendo tuyos. Puedes retirar tu juego de la tienda cuando quieras, sin multa; las ventas ya hechas siguen las reglas anteriores hasta el retiro final.",
@@ -1327,9 +1327,9 @@
       "voltar_criador": "Panel del creador"
     },
     "descoberta": {
-      "rotulo": "Radar gamificado · gana XP sin gastar",
-      "titulo": "Fila de descubrimiento de la boutique",
-      "sub": "Recorre los juegos curados, abre su página, prueba la demo en el navegador o guárdalo en tu lista: cada interacción nueva suma XP rumbo a tu próximo rango.",
+      "rotulo": "Descubre juegos y gana XP sin gastar",
+      "titulo": "Lista de descubrimiento de la tienda",
+      "sub": "Explora la selección, abre la página de un juego, prueba la demo en el navegador o añádelo a tu lista de deseos. Cada acción nueva te da XP para alcanzar el siguiente rango.",
       "proximo": "Siguiente en la fila ({atual}/{total})",
       "passaporte_jogados": "Demos probadas",
       "passaporte_tempo": "Tiempo en demos",
@@ -1338,12 +1338,12 @@
     },
     "catalogo": {
       "ldi-tama": {
-        "tagline": "Tú trabajas en changas. Tu mascota vive como reina.",
+        "tagline": "Tú trabajas de sol a sol. Tu mascota vive a cuerpo de rey.",
         "sobre": [
           "Eclosiona un huevo, adopta a uno de los diez traviesos del Santuario y enfrenta la vida adulta por él. Repartos en pleno tráfico, bandejas en el restaurante, limpieza, obra, autolavado, caja del súper y hasta bailar disfrazado de mascota.",
           "Cada moneda sudada se vuelve un mimo: casa decorada, buena comida y vacaciones en París. Cada mascota tiene personalidad, frases propias y toda una vida por delante, del huevo a la vejez, hasta empezar una nueva generación."
         ],
-        "curadoria": "Una mascota virtual con corazón brasileño: cada changa es un minijuego de verdad y cada moneda tiene historia.",
+        "curadoria": "Una mascota virtual con corazón brasileño. Cada trabajo es un minijuego y cada moneda tiene su historia.",
         "recursos": [
           "30 minijuegos con tres dificultades",
           "10 lugares para explorar",
@@ -1363,7 +1363,7 @@
           "5 Venas, cada una con sus finales",
           "Duelos de ritmo contra más de 30 rivales",
           "Investigaciones point and click",
-          "Empieza gratis; juego completo dentro del juego"
+          "Empieza gratis y compra la versión completa dentro del juego"
         ]
       },
       "machick-2": {
@@ -1391,7 +1391,7 @@
           "Remas por un lago cubierto de niebla tras un padre que desapareció pescando. Cada isla guarda un recuerdo, y cada recuerdo cambia el camino de vuelta."
         ],
         "recursos": [
-          "Mapa abierto en bote a remo",
+          "Explora el mapa abierto en un bote de remos",
           "Banda sonora grabada en vivo",
           "Unas 4 horas de historia"
         ]
@@ -1452,7 +1452,7 @@
         ]
       },
       "exemplo-lanterna": {
-        "tagline": "Enciende la ciudad al ritmo de la música, una linterna por golpe.",
+        "tagline": "Ilumina la ciudad al ritmo de la música, un farol por cada pulso.",
         "sobre": [
           "Un juego de ritmo para la noche del festival: cada nota acertada enciende una linterna y la calle se llena de color. Tiene modo relajado para quien solo quiere disfrutar."
         ],
@@ -1477,9 +1477,9 @@
     "seo": {
       "home": [
         "LDI Store · La boutique de los juegos indie",
-        "Juegos indie con curaduría, sin DRM y con demo en el navegador. El 90% del neto de cada venta va a quien hizo el juego. Beta abierta.",
+        "Juegos indie con curaduría, sin DRM y con demo en el navegador. El 90 % del neto de cada venta va a quien hizo el juego. Beta abierta.",
         "LDI Store",
-        "La boutique de los juegos indie: curaduría de verdad, sin DRM, demo en el navegador y 90% de cada venta para el estudio."
+        "La boutique de los juegos indie: curaduría de verdad, sin DRM, demo en el navegador y 90 % del importe neto de cada venta para el estudio."
       ],
       "machick": [
         "Machick 2 · DeadPixel | LDI Store",
@@ -1489,9 +1489,9 @@
       ],
       "tama": [
         "LDI Tama · Mascota virtual de LDI | LDI Store",
-        "Cuida de tu mascota mientras haces changas en la ciudad. La mascota virtual de LDI para navegador, Windows, Android y Switch.",
+        "Cuida de tu mascota mientras haces trabajos temporales en la ciudad. La mascota virtual de LDI para navegador, Windows, Android y Switch.",
         "LDI Tama",
-        "Tú trabajas en changas. Tu mascota vive como reina. La mascota virtual de LDI."
+        "Tú trabajas de sol a sol. Tu mascota vive a cuerpo de rey."
       ],
       "lendas": [
         "LDI Lendas · Novela gráfica interactiva | LDI Store",
@@ -1507,19 +1507,19 @@
       ],
       "envie": [
         "Envía tu juego indie | LDI Store",
-        "Publica tu juego en LDI Store: curaduría con respuesta completa, publicar es gratis y el estudio se queda con el 90% del neto de cada venta.",
+        "Publica tu juego en LDI Store: curaduría con respuesta completa, publicar es gratis y el estudio se queda con el 90 % del neto de cada venta.",
         "Envía tu juego",
-        "Curaduría de verdad, respuesta completa y 90% del neto de cada venta para el estudio."
+        "Curaduría de verdad, respuesta completa y 90 % del neto de cada venta para el estudio."
       ],
       "creator": [
         "Área del creator: gana difundiendo juegos indie | LDI Store",
-        "Crea tu enlace para difundir juegos indie y gana una parte de cada venta que venga de ti. Sigue las copias vendidas y tus ganancias.",
+        "Crea tu enlace para difundir juegos indie y gana una parte de cada venta realizada con tu enlace. Sigue las copias vendidas y tus ganancias.",
         "Área del creator",
         "Difunde juegos indie con tu enlace y gana por cada venta que traigas."
       ],
       "como_recebe": [
         "Cómo cobra el estudio | LDI Store",
-        "Así funciona el pago de LDI Store: el 90% del neto de cada venta va al estudio, después de impuestos y comisiones del medio de pago.",
+        "Así funciona el pago de LDI Store: el 90 % del neto de cada venta va al estudio, después de impuestos y comisiones del medio de pago.",
         "Cómo cobras",
         "El camino del dinero de cada venta hasta el estudio."
       ]
@@ -1573,13 +1573,13 @@
       "meta_title": "Área del creator · LDI Store",
       "rotulo": "Para creators",
       "titulo": "Área del creator",
-      "sub": "Difunde juegos indie con tu propio enlace y gana una parte de cada venta que venga de ti.",
+      "sub": "Promociona juegos indie con tu enlace y gana una comisión por cada venta que genere.",
       "passo1": "Crea tu perfil",
       "passo1_texto": "Cuenta gratis de LDI, con el nombre de tu canal.",
       "passo2": "Genera el enlace del juego",
       "passo2_texto": "Cada juego abierto a creators tiene un enlace solo tuyo. También vale la invitación de un estudio.",
       "passo3": "Gana por venta",
-      "passo3_texto": "Quien compre por tu enlace en un plazo de 30 días cuenta para ti. Aquí ves las copias vendidas y cuánto ganaste por cada una.",
+      "passo3_texto": "Las compras realizadas hasta 30 días después de abrir tu enlace se atribuyen a tu cuenta. Aquí puedes ver las copias vendidas y tus ganancias por copia.",
       "entrar_texto": "Inicia sesión o crea tu cuenta para generar tus enlaces.",
       "convite_entrar": "Un estudio te invitó a difundir un juego. Inicia sesión o crea tu cuenta para aceptar.",
       "criar_conta": "Crear cuenta de creator",
@@ -1593,10 +1593,10 @@
       "perfil_salvar": "Guardar perfil",
       "canal_erro": "El enlace del canal debe empezar por https://",
       "convite_aceitar_titulo": "Aceptar la invitación del estudio",
-      "convite_aceitar_texto": "Confirma cómo quieres aparecer ante el estudio. Después tu enlace del juego queda listo.",
+      "convite_aceitar_texto": "Confirma el nombre que verá el estudio. Al aceptar la invitación recibirás el enlace del juego.",
       "convite_aceitar": "Aceptar invitación",
       "erro_aceitar": "No se pudo aceptar esta invitación. Puede que ya se haya usado o que el estudio la haya cerrado.",
-      "erro_proprio": "Un estudio no puede ser creator de su propio juego.",
+      "erro_proprio": "El estudio no puede recibir comisiones de afiliado por su propio juego.",
       "erro_carregar": "No se pudo cargar ahora. Inténtalo de nuevo en un momento.",
       "erro_salvar": "No se pudo guardar. Inténtalo de nuevo.",
       "erro_gerar": "No se pudo generar el enlace de este juego ahora.",
@@ -1606,7 +1606,7 @@
       "kpi_por_copia": "Ganancia por copia",
       "meus_links": "Tus enlaces",
       "sem_links": "Todavía no difundes ningún juego. Elige uno aquí abajo o acepta la invitación de un estudio.",
-      "voce_ganha": "Ganas el {pct}% del valor neto de cada venta por tu enlace.",
+      "voce_ganha": "Ganas el {pct} % del valor neto de cada venta por tu enlace.",
       "reembolsos": "{n} venta(s) reembolsada(s) no cuentan en las ganancias.",
       "disponiveis": "Juegos abiertos a creators",
       "disponiveis_texto": "Genera el enlace y empieza a difundir. El porcentaje es el que el estudio definió para el juego.",
@@ -1619,14 +1619,14 @@
       "status_ativo": "Activo",
       "status_convidado": "Invitación enviada",
       "status_encerrado": "Cerrado",
-      "titulo_dev": "Creators de tus juegos",
+      "titulo_dev": "Creators que promocionan tus juegos",
       "intro_dev": "Los creators difunden tus juegos con su propio enlace y ganan un porcentaje de cada venta que traen. Tú decides el porcentaje. Sale de tu parte y de la parte de LDI en la misma proporción.",
       "kpi_ativos": "Creators activos",
       "kpi_comissao": "Pagado a creators",
-      "regra_titulo": "Regla del juego",
+      "regra_titulo": "Comisión por juego",
       "jogo": "Juego",
-      "percentual": "Porcentaje del creator",
-      "percentual_ajuda": "De 0 a {max}%. Se aplica a las próximas ventas.",
+      "percentual": "Comisión del creator (%)",
+      "percentual_ajuda": "De 0 a {max} %. Se aplica a las próximas ventas.",
       "aberto": "Abierto a creators",
       "aberto_ajuda": "Cualquier creator de LDI puede generar un enlace de este juego con este porcentaje. Desactivado, solo entra quien tú invites.",
       "exemplo": "Ejemplo en una venta de {valor} netos",
@@ -1640,7 +1640,7 @@
       "email": "Correo del creator",
       "nome": "Nombre o canal (opcional)",
       "percentual_proprio": "Porcentaje propio (opcional)",
-      "percentual_proprio_ajuda": "Vacío sigue la regla del juego ({pct}%).",
+      "percentual_proprio_ajuda": "Deja el campo vacío para usar la comisión del juego ({pct} %).",
       "gerar_convite": "Generar invitación",
       "convite_pronto": "Invitación creada para {email}. Envía este enlace junto con la clave:",
       "erro_convite": "No se pudo crear la invitación. Revisa el correo e inténtalo de nuevo.",
