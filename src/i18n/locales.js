@@ -9,6 +9,7 @@
    • games     → strings de dentro dos jogos (inclui pp e toptrumps).
    • lendas    → Lendas do LDI (/games/ldi), JSON só dele: lendas/<lang>.json.
    • consoles  → jogos de console (/games/consoles e a página de cada jogo).
+   • store     → LDI Store (/ldi-store e tudo dentro dela).
    • creators  → área Creator (/creators).
    • prototype → laboratório.
 
@@ -42,6 +43,11 @@ const AREAS = {
     pt: () => import('./tama/pt.json'),
     es: () => import('./tama/es.json'),
     en: () => import('./tama/en.json'),
+  },
+  store: {
+    pt: () => import('./store/pt.json'),
+    es: () => import('./store/es.json'),
+    en: () => import('./store/en.json'),
   },
   creators: {
     pt: () => import('./creators/pt.json'),
@@ -101,6 +107,8 @@ export function areaDaRota(pathname) {
   if (/^\/games\/./.test(pathname)) return 'games'
   if (pathname.startsWith('/lab') || pathname.startsWith('/prototype')) return 'prototype'
   if (pathname.startsWith('/creators')) return 'creators'
+  // LDI Store (vitrine, páginas de jogo, desejos e painéis): JSON só dela.
+  if (/^\/(ldi-store|store)(\/|$)/.test(pathname)) return 'store'
   return null
 }
 

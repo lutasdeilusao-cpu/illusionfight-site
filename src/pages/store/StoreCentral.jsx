@@ -1,0 +1,351 @@
+// Central da LDI Store (rota sem link: /ldi-store/central). Painel exclusivo
+// da loja, separado do /painel do portal. A rota escondida NÃO é a proteção:
+// todo dado vem de tabelas com RLS e de store_resumo, que exigem eh_admin()
+// no banco. Para quem não é admin a tela finge não existir.
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { Helmet } from 'react-helmet-async'
+import { Link } from 'react-router-dom'
+import { useLanguage } from '../../context/LanguageContext'
+import { useAuth } from '../../context/AuthContext'
+import { ADMIN_EMAILS } from '../../config/launch'
+import { supabase } from '../../lib/supabase'
+import { CATALOGO_LOCAL } from './catalogo'
+import { MolduraLoja } from './componentes'
+import { Abas, GraficoDias, Kpi, TabelaPorJogo, dinheiro, pct } from './painel'
+import { Campo } from './StoreCriador'
+import { DEMO_EVENTOS, DEMO_JOGOS_TODOS, DEMO_PARCEIROS, DEMO_PEDIDOS, DEMO_SUBMISSOES, demoResumo } from './demo'
+import { ROTA_LOJA, emModoDemo } from './loja'
+import NotFound from '../site/NotFound/NotFound'
+import './LdiStore.css'
+
+const PERIODOS = [7, 30, 90]
+
+export default function StoreCentral() {
+  const { user, perfil, carregando } = useAuth()
+  const demo = emModoDemo()
+  if (demo) return <Central demo />
+  if (carregando || (user && !perfil)) return null
+  const admin = perfil?.is_admin === true || ADMIN_EMAILS.includes(user?.email || '')
+  return admin ? <Central /> : <NotFound />
+}
+
+function Central({ demo = false }) {
+  const { t, locale } = useLanguage()
+  const [aba, setAba] = useState('resumo')
+  const [dias, setDias] = useState(30)
+  const [d, setD] = useState(null)
+  const [erro, setErro] = useState('')
+  const [convitePre, setConvitePre] = useState(null)
+
+  const carregar = useCallback(async () => {
+    if (demo) {
+      setD({ resumo: demoResumo(false), parceiros: DEMO_PARCEIROS, jogos: DEMO_JOGOS_TODOS, pedidos: DEMO_PEDIDOS, eventos: DEMO_EVENTOS, submissoes: DEMO_SUBMISSOES })
+      return
+    }
+    const [r, p, j, pe, ev, sb] = await Promise.all([
+      supabase.rpc('store_resumo', { p_parceiro: null, p_dias: dias }),
+      supabase.from('store_parceiros').select('*').order('convidado_em', { ascending: false }),
+      supabase.from('store_jogos').select('*').order('atualizado_em', { ascending: false }),
+      supabase.from('store_pedidos').select('*').order('criado_em', { ascending: false }).limit(100),
+      supabase.from('store_eventos').select('id, criado_em, jogo_slug, evento, origem, dispositivo').order('criado_em', { ascending: false }).limit(60),
+      supabase.from('store_submissoes').select('*').order('criado_em', { ascending: false }).limit(200),
+    ])
+    const falha = [r, p, j, pe, ev, sb].find(x => x.error)
+    if (falha) setErro(falha.error.message)
+    setD({ resumo: r.data || { por_jogo: [], por_dia: [], vendas: {} }, parceiros: p.data || [], jogos: j.data || [], pedidos: pe.data || [], eventos: ev.data || [], submissoes: sb.data || [] })
+  }, [demo, dias])
+  useEffect(() => { carregar() }, [carregar])
+
+  const nomeDe = useMemo(() => {
+    const mapa = new Map(CATALOGO_LOCAL.map(j => [j.slug, j.nome]))
+    ;(d?.jogos || []).forEach(j => mapa.set(j.slug, j.dados?.nome || j.slug))
+    return (slug) => mapa.get(slug) || slug
+  }, [d])
+  const lojaDe = useMemo(() => {
+    const mapa = new Map((d?.parceiros || []).map(p => [p.user_id, p.estudio]))
+    return (id) => (id ? mapa.get(id) || '—' : t('store.central.origem_ldi'))
+  }, [d, t])
+
+  const atualizarJogo = async (jogo, mudanca) => {
+    if (!demo) {
+      const { error } = await supabase.from('store_jogos').update(mudanca).eq('id', jogo.id)
+      if (error) { setErro(error.message); return }
+    }
+    setD(x => ({ ...x, jogos: x.jogos.map(j => (j.id === jogo.id ? { ...j, ...mudanca } : j)) }))
+  }
+  const atualizarParceiro = async (p, mudanca) => {
+    if (!demo) {
+      const { error } = await supabase.from('store_parceiros').update(mudanca).eq('user_id', p.user_id)
+      if (error) { setErro(error.message); return }
+    }
+    setD(x => ({ ...x, parceiros: x.parceiros.map(y => (y.user_id === p.user_id ? { ...y, ...mudanca } : y)) }))
+  }
+
+  const atualizarSubmissao = async (sub, status, retorno) => {
+    const mudanca = retorno == null ? { status } : { status, retorno }
+    if (!demo) {
+      const { error } = await supabase.from('store_submissoes').update(mudanca).eq('id', sub.id)
+      if (error) { setErro(error.message); return }
+    }
+    setD(x => ({ ...x, submissoes: x.submissoes.map(y => (y.id === sub.id ? { ...y, ...mudanca } : y)) }))
+    setRecusando(null)
+  }
+  // Recusa sempre com retorno ao estúdio (promessa da página "Envie seu jogo").
+  const [recusando, setRecusando] = useState(null) // { id, texto }
+  const novas = (d?.submissoes || []).filter(x => x.status === 'nova').length
+
+  const r = d?.resumo
+  const v = r?.vendas || {}
+  const visitas = r ? r.por_jogo.reduce((s, l) => s + l.visitas, 0) : 0
+  const visitantes = r ? r.por_jogo.reduce((s, l) => s + l.visitantes, 0) : 0
+  const cliques = r ? r.por_jogo.reduce((s, l) => s + l.comprar, 0) : 0
+  const vendasPorJogo = useMemo(() => {
+    const m = {}
+    ;(d?.pedidos || []).filter(p => p.status === 'pago').forEach(p => { m[p.jogo_slug] = (m[p.jogo_slug] || 0) + 1 })
+    return m
+  }, [d])
+
+  return (
+    <MolduraLoja semBusca classe="ls--painel">
+      <Helmet>
+        <title>{t('store.central.meta_title')}</title>
+        <meta name="robots" content="noindex, nofollow" />
+      </Helmet>
+      <section className="lp">
+        <header className="lp-topo">
+          <h1 className="ls-pagina__nome">{t('store.central.titulo')}</h1>
+          <p className="ls-sub">{t('store.central.sub')}</p>
+        </header>
+        {demo && <p className="ls-aviso">{t('store.central.demo')}</p>}
+        {erro && <p className="lp-nota lp-nota--alerta" role="alert">{erro}</p>}
+
+        <div className="lp-cabeca">
+          <Abas rotulo={t('store.central.titulo')} atual={aba} onTrocar={setAba} abas={[
+            ['resumo', t('store.central.abas.resumo')], ['submissoes', `${t('store.central.abas.submissoes')}${novas ? ` (${novas})` : ''}`], ['jogos', t('store.central.abas.jogos')], ['lojas', t('store.central.abas.lojas')],
+            ['pedidos', t('store.central.abas.pedidos')], ['eventos', t('store.central.abas.eventos')],
+          ]} />
+          <label className="ls-ordem">
+            <span>{t('store.central.periodo')}</span>
+            <select value={dias} onChange={(e) => setDias(Number(e.target.value))}>
+              {PERIODOS.map(n => <option key={n} value={n}>{t('store.central.dias', { n })}</option>)}
+            </select>
+          </label>
+        </div>
+
+        {!d && <p className="lp-vazio">{t('store.criador.carregando')}</p>}
+
+        {d && aba === 'resumo' && (
+          <div className="lp-secao">
+            <div className="lp-kpis lp-kpis--8">
+              <Kpi rotulo={t('store.central.kpi.bruto')} valor={dinheiro(v.bruto, locale)} />
+              <Kpi rotulo={t('store.central.kpi.ldi')} valor={dinheiro(v.ldi, locale)} tom="ok" />
+              <Kpi rotulo={t('store.central.kpi.parceiros')} valor={dinheiro(v.parceiro, locale)} />
+              <Kpi rotulo={t('store.central.kpi.pedidos')} valor={v.pedidos || 0} detalhe={v.reembolsos ? `${v.reembolsos} ↩` : null} />
+              <Kpi rotulo={t('store.central.kpi.visitas')} valor={visitas.toLocaleString(locale)} />
+              <Kpi rotulo={t('store.central.kpi.visitantes')} valor={visitantes.toLocaleString(locale)} />
+              <Kpi rotulo={t('store.central.kpi.cliques')} valor={cliques.toLocaleString(locale)} />
+              <Kpi rotulo={t('store.central.kpi.conversao')} valor={pct(v.pedidos || 0, visitas)} />
+            </div>
+            <GraficoDias dados={r.por_dia} titulo={t('store.criador.resumo.por_dia')} />
+            <TabelaPorJogo linhas={r.por_jogo} nomeDe={nomeDe} extra={{ titulo: t('store.central.tabela.vendas'), valor: (l) => vendasPorJogo[l.jogo_slug] || 0 }} />
+            <p className="lp-nota">{t('store.central.aviso_dados')}</p>
+          </div>
+        )}
+
+        {d && aba === 'submissoes' && (
+          <div className="lp-secao">
+            {d.submissoes.length ? (
+              <ul className="lp-submissoes">
+                {d.submissoes.map(sb => (
+                  <li key={sb.id} className="lp-submissao">
+                    <div className="lp-submissao__topo">
+                      <b>{sb.jogo}</b>
+                      <span className={`lp-status lp-status--sub-${sb.status}`}>{t(`store.central.submissoes.status.${sb.status}`)}</span>
+                    </div>
+                    <span className="lp-sub-celula">{sb.estudio} · {sb.contato_nome} · {sb.email}</span>
+                    <span className="lp-submissao__links">
+                      <a href={sb.video} target="_blank" rel="noopener noreferrer nofollow" className="ls-link">{t('store.central.submissoes.video')}</a>
+                      {sb.build ? <a href={sb.build} target="_blank" rel="noopener noreferrer nofollow" className="ls-link">{t('store.central.submissoes.build')}</a> : <span className="lp-sub-celula">{t('store.central.submissoes.sem_build')}</span>}
+                      <span className="lp-sub-celula">{t(`store.envie.estagios.${sb.estagio}`)} · {(sb.generos || []).map(g => t(`store.generos.${g}`)).join(', ')}</span>
+                    </span>
+                    {sb.quer_porte && <span className="lp-status lp-status--sub-porte">{t('store.central.submissoes.porte', { consoles: (sb.porte_plataformas || []).map(c => t(`store.envie.porte.consoles.${c}`)).join(', ') || '—' })}</span>}
+                    {sb.mensagem && <p className="lp-submissao__msg">{sb.mensagem}</p>}
+                    <div className="lp-acoes">
+                      {sb.status === 'nova' && <button type="button" className="lp-mini" onClick={() => atualizarSubmissao(sb, 'em_analise')}>{t('store.central.submissoes.analisar')}</button>}
+                      {sb.status !== 'aceita' && <button type="button" className="lp-mini lp-mini--ok" onClick={() => atualizarSubmissao(sb, 'aceita')}>{t('store.central.submissoes.aceitar')}</button>}
+                      {sb.status !== 'recusada' && <button type="button" className="lp-mini lp-mini--alerta" onClick={() => setRecusando({ id: sb.id, texto: '' })}>{t('store.central.submissoes.recusar')}</button>}
+                      {sb.status === 'aceita' && <button type="button" className="lp-mini" onClick={() => { setConvitePre({ email: sb.email, estudio: sb.estudio }); setAba('lojas') }}>{t('store.central.submissoes.convidar')}</button>}
+                    </div>
+                    {sb.retorno && <p className="lp-submissao__msg"><b>{t('store.central.submissoes.retorno')}:</b> {sb.retorno}</p>}
+                    {recusando?.id === sb.id && (
+                      <div className="lp-retorno">
+                        <span className="lp-campo__rotulo">{t('store.central.submissoes.retorno')}</span>
+                        <div className="lp-acoes">
+                          {['faltou', 'genero'].map(k => <button key={k} type="button" className="lp-mini" onClick={() => setRecusando(r => ({ ...r, texto: t(`store.central.submissoes.modelos.${k}`) }))}>{t(`store.central.submissoes.modelos.${k}_rotulo`)}</button>)}
+                        </div>
+                        <textarea rows={4} value={recusando.texto} onChange={(e) => setRecusando(r => ({ ...r, texto: e.target.value }))} placeholder={t('store.central.submissoes.retorno_ajuda')} />
+                        <div className="lp-acoes">
+                          <button type="button" className="lp-mini lp-mini--alerta" disabled={recusando.texto.trim().length < 20} onClick={() => atualizarSubmissao(sb, 'recusada', recusando.texto.trim())}>{t('store.central.submissoes.recusar_enviar')}</button>
+                          <button type="button" className="lp-mini" onClick={() => setRecusando(null)}>{t('store.central.submissoes.cancelar')}</button>
+                        </div>
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            ) : <p className="lp-vazio">{t('store.central.submissoes.vazio')}</p>}
+          </div>
+        )}
+
+        {d && aba === 'jogos' && (
+          <div className="lp-secao">
+            <div className="lp-tabela-rola">
+              <table className="lp-tabela">
+                <thead><tr>
+                  <th>{t('store.central.tabela.jogo')}</th><th>{t('store.central.tabela.loja')}</th>
+                  <th>{t('store.central.tabela.status')}</th><th>{t('store.central.tabela.acoes')}</th>
+                </tr></thead>
+                <tbody>
+                  {CATALOGO_LOCAL.filter(j => j.origem === 'ldi').map(j => (
+                    <tr key={j.slug}>
+                      <th scope="row"><Link to={`${ROTA_LOJA}/${j.slug}`}>{j.nome}</Link></th>
+                      <td>{t('store.central.origem_ldi')}</td>
+                      <td><span className="lp-status lp-status--publicado">{t('store.criador.status.publicado')}</span></td>
+                      <td>—</td>
+                    </tr>
+                  ))}
+                  {d.jogos.map(j => (
+                    <tr key={j.id}>
+                      <th scope="row">{j.status === 'publicado' ? <Link to={`${ROTA_LOJA}/${j.slug}`}>{j.dados?.nome || j.slug}</Link> : (j.dados?.nome || j.slug)}{j.destaque && ' ★'}</th>
+                      <td>{lojaDe(j.parceiro_id)}</td>
+                      <td><span className={`lp-status lp-status--${j.status}`}>{t(`store.criador.status.${j.status}`)}</span></td>
+                      <td className="lp-acoes">
+                        {j.status !== 'publicado' && <button type="button" className="lp-mini lp-mini--ok" onClick={() => atualizarJogo(j, { status: 'publicado', nota_curadoria: null })}>{t('store.central.acoes.aprovar')}</button>}
+                        {j.status === 'publicado' && <button type="button" className="lp-mini" onClick={() => atualizarJogo(j, { status: 'pausado' })}>{t('store.central.acoes.pausar')}</button>}
+                        {['em_revisao', 'publicado'].includes(j.status) && (
+                          <button type="button" className="lp-mini lp-mini--alerta" onClick={() => {
+                            const nota = window.prompt(t('store.central.acoes.nota'))
+                            if (nota) atualizarJogo(j, { status: 'recusado', nota_curadoria: nota.slice(0, 500) })
+                          }}>{t('store.central.acoes.recusar')}</button>
+                        )}
+                        <button type="button" className="lp-mini" onClick={() => atualizarJogo(j, { destaque: !j.destaque })}>{j.destaque ? t('store.central.acoes.tirar_destaque') : t('store.central.acoes.destacar')}</button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
+        {d && aba === 'lojas' && (
+          <div className="lp-secao">
+            <div className="lp-tabela-rola">
+              <table className="lp-tabela">
+                <thead><tr>
+                  <th>{t('store.central.tabela.loja')}</th><th>{t('store.central.tabela.jogos')}</th><th>{t('store.central.tabela.comissao')}</th>
+                  <th>{t('store.central.tabela.creem')}</th><th>{t('store.central.tabela.status')}</th><th>{t('store.central.tabela.acoes')}</th>
+                </tr></thead>
+                <tbody>
+                  {d.parceiros.map(p => (
+                    <tr key={p.user_id}>
+                      <th scope="row">{p.estudio}<span className="lp-sub-celula">{p.contato}</span></th>
+                      <td>{d.jogos.filter(j => j.parceiro_id === p.user_id).length}</td>
+                      <td>{p.comissao_ldi}%</td>
+                      <td>{p.creem_store_id ? '✓' : '—'}</td>
+                      <td><span className={`lp-status lp-status--${p.status === 'ativo' ? 'publicado' : 'pausado'}`}>{p.status}</span></td>
+                      <td className="lp-acoes">
+                        {p.status === 'ativo'
+                          ? <button type="button" className="lp-mini lp-mini--alerta" onClick={() => atualizarParceiro(p, { status: 'suspenso' })}>{t('store.central.acoes.suspender')}</button>
+                          : <button type="button" className="lp-mini lp-mini--ok" onClick={() => atualizarParceiro(p, { status: 'ativo' })}>{t('store.central.acoes.reativar')}</button>}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <Convite key={convitePre?.email || 'vazio'} demo={demo} inicial={convitePre} onConvidado={carregar} />
+          </div>
+        )}
+
+        {d && aba === 'pedidos' && (
+          <div className="lp-secao">
+            {d.pedidos.length ? (
+              <div className="lp-tabela-rola">
+                <table className="lp-tabela">
+                  <thead><tr>
+                    <th>{t('store.central.tabela.quando')}</th><th>{t('store.central.tabela.jogo')}</th><th>{t('store.central.tabela.valor')}</th>
+                    <th>{t('store.central.tabela.comissao')}</th><th>{t('store.central.tabela.pais')}</th><th>{t('store.central.tabela.status')}</th>
+                  </tr></thead>
+                  <tbody>
+                    {d.pedidos.map(p => (
+                      <tr key={p.id}>
+                        <td>{new Date(p.criado_em).toLocaleString(locale === 'en' ? 'en-US' : locale === 'es' ? 'es-ES' : 'pt-BR', { dateStyle: 'short', timeStyle: 'short' })}</td>
+                        <th scope="row">{nomeDe(p.jogo_slug)}</th>
+                        <td>{dinheiro(p.bruto_centavos, locale)}</td>
+                        <td>{dinheiro(p.ldi_centavos, locale)}</td>
+                        <td>{p.pais || '—'}</td>
+                        <td><span className={`lp-status lp-status--${p.status === 'pago' ? 'publicado' : 'recusado'}`}>{p.status}</span></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : <p className="lp-vazio">{t('store.central.sem_dados')}</p>}
+          </div>
+        )}
+
+        {d && aba === 'eventos' && (
+          <div className="lp-secao">
+            <ul className="lp-ao-vivo">
+              {d.eventos.map(e => (
+                <li key={e.id}>
+                  <time>{new Date(e.criado_em).toLocaleTimeString(locale === 'en' ? 'en-US' : 'pt-BR', { hour: '2-digit', minute: '2-digit' })}</time>
+                  <b>{e.evento}</b>
+                  <span>{e.jogo_slug ? nomeDe(e.jogo_slug) : '—'}</span>
+                  <span className="lp-ao-vivo__meta">{[e.dispositivo, e.origem].filter(Boolean).join(' · ')}</span>
+                </li>
+              ))}
+            </ul>
+            {!d.eventos.length && <p className="lp-vazio">{t('store.central.sem_dados')}</p>}
+          </div>
+        )}
+      </section>
+    </MolduraLoja>
+  )
+}
+
+function Convite({ demo, inicial, onConvidado }) {
+  const { t } = useLanguage()
+  const slug = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40)
+  const [f, setF] = useState({ email: inicial?.email || '', estudio: inicial?.estudio || '', slug: slug(inicial?.estudio), comissao: '10' })
+  const [msg, setMsg] = useState('')
+  const enviar = async (e) => {
+    e.preventDefault()
+    setMsg('')
+    if (!demo) {
+      const { error } = await supabase.rpc('store_convidar_parceiro', { p_email: f.email, p_estudio: f.estudio, p_slug: f.slug, p_comissao: Number(f.comissao) || 10 })
+      if (error) { setMsg(t('store.central.convite.erro', { erro: error.message })); return }
+      onConvidado()
+    }
+    setMsg(t('store.central.convite.ok'))
+    setF({ email: '', estudio: '', slug: '', comissao: '10' })
+  }
+  const muda = (k) => (e) => setF(x => ({ ...x, [k]: k === 'slug' ? e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '') : e.target.value }))
+  return (
+    <form className="lp-form lp-convite" onSubmit={enviar}>
+      <h2 className="ls-titulo">{t('store.central.convite.titulo')}</h2>
+      <p className="lp-nota">{t('store.central.convite.texto')}</p>
+      <div className="lp-linha">
+        <Campo rotulo={t('store.central.convite.email')}><input type="email" required value={f.email} onChange={muda('email')} autoComplete="off" /></Campo>
+        <Campo rotulo={t('store.central.convite.estudio')}><input required value={f.estudio} onChange={muda('estudio')} /></Campo>
+      </div>
+      <div className="lp-linha">
+        <Campo rotulo={t('store.central.convite.slug')}><input required value={f.slug} onChange={muda('slug')} pattern="[a-z0-9][a-z0-9-]{1,40}" /></Campo>
+        <Campo rotulo={t('store.central.convite.comissao')}><input type="number" min="0" max="50" value={f.comissao} onChange={muda('comissao')} /></Campo>
+      </div>
+      {msg && <p className="lp-msg" role="status">{msg}</p>}
+      <div className="lp-form__acoes"><button type="submit" className="if-btn if-btn--primary">{t('store.central.convite.enviar')}</button></div>
+    </form>
+  )
+}

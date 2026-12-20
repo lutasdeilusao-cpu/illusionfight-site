@@ -1,0 +1,990 @@
+{
+  "store": {
+    "marca": "LDI Store",
+    "meta_title": "LDI Store · Indie game boutique",
+    "meta_desc": "LDI's indie game store: LDI Tama, IF Legends and hand-picked games from small studios. Trailers, wishlist and quick buying on your phone.",
+    "nav": {
+      "inicio": "Home",
+      "buscar": "Search",
+      "desejos": "Wishlist",
+      "conta": "Account",
+      "criadores": "For creators",
+      "voltar_portal": "Portal",
+      "ofertas": "Deals",
+      "launcher": "Launcher",
+      "envie": "Submit your game",
+      "carrinho": "Cart"
+    },
+    "busca": {
+      "placeholder": "Search games, studios, genres",
+      "limpar": "Clear search",
+      "rotulo": "Search the store"
+    },
+    "aviso_exemplo": "Beta: games marked as examples are fictional, just to show the store. Photos from Unsplash and videos from Pixabay.",
+    "selo": {
+      "exemplo": "Example",
+      "ldi": "Made by LDI",
+      "parceiro": "Partner",
+      "gratis": "Free",
+      "em_breve": "Coming soon",
+      "acesso_antecipado": "Early access",
+      "novo": "New",
+      "demo": "Free demo"
+    },
+    "vitrine": {
+      "destaque": "On display",
+      "ldi": "Made by LDI",
+      "ldi_sub": "The games born here.",
+      "indies": "The collection",
+      "indies_sub": "Small studios, chosen one by one.",
+      "promocao": "Special price",
+      "gratis": "Free to play",
+      "explorar": "Browse all",
+      "ver_tudo": "See all",
+      "resultados": "{n} games",
+      "resultado_um": "1 game",
+      "nada": "No games match these filters.",
+      "nada_acao": "Clear filters",
+      "anterior": "Previous",
+      "proximo": "Next",
+      "slide": "Go to {nome}",
+      "manifesto_titulo": "No blockbusters here. Just games that deserve you.",
+      "manifesto": "If you're looking for the same big releases as always, you won't find them here. LDI Store is a boutique for independent games only: works made with courage, hand-picked, all with a demo to play first, fair prices and no DRM. Every game is curated to be worth your time, and every purchase truly reaches the people who made it.",
+      "criador_titulo": "Does your game deserve a showcase?",
+      "criador_texto": "LDI Store opens to a few invited studios. Your own page, a YouTube trailer, a live sales dashboard and payouts straight to you.",
+      "criador_cta": "See the creator dashboard",
+      "ldi_rotulo": "House",
+      "indies_rotulo": "Curated",
+      "promocao_rotulo": "For a limited time",
+      "manifesto_rotulo": "About the boutique",
+      "ofertas_rotulo": "Limited time",
+      "ofertas": "Deals of the week",
+      "ofertas_sub": "The best discounts in the collection right now.",
+      "recomendados_rotulo": "For you",
+      "recomendados": "Recommended",
+      "recomendados_sub": "Picked by our curators to get you started.",
+      "recomendados_sub_gosto": "Based on what you saved and put in your cart.",
+      "novidades_rotulo": "Just arrived",
+      "novidades": "New releases",
+      "por_genero": "Browse by genre",
+      "ate30_rotulo": "Easy on the wallet",
+      "ate30": "Under R$ 30",
+      "so_quero": "Show me only",
+      "tudo": "Everything",
+      "dev_rotulo": "For studios",
+      "dev_titulo": "Your game deserves this shelf",
+      "dev_texto": "Real curation, 90% of every sale to you, free to publish. Even if it doesn't get in now, you get full feedback.",
+      "dev_painel": "See the dev dashboard inside",
+      "som_on": "Sound on",
+      "som_off": "Turn sound on",
+      "pausar": "Pause",
+      "continuar": "Resume",
+      "gameplay_previa": "On the site, each game's 15 s gameplay plays here."
+    },
+    "filtros": {
+      "titulo": "Filters",
+      "abrir": "Filters",
+      "fechar": "Close filters",
+      "limpar": "Clear",
+      "aplicar": "Show {n} games",
+      "ordem": "Sort by",
+      "genero": "Genre",
+      "preco": "Price",
+      "plataforma": "Platform",
+      "modo": "Mode",
+      "idioma": "Language",
+      "ptbr": "In Portuguese",
+      "faixas": {
+        "gratis": "Free",
+        "ate20": "Up to R$ 20",
+        "ate40": "Up to R$ 40",
+        "promocao": "On sale"
+      },
+      "ordens": {
+        "relevancia": "Relevance",
+        "lancamento": "Newest",
+        "menor_preco": "Lowest price",
+        "maior_preco": "Highest price",
+        "nome": "Name",
+        "desconto": "Biggest discount"
+      }
+    },
+    "generos": {
+      "aventura": "Adventure",
+      "acao": "Action",
+      "narrativo": "Narrative",
+      "puzzle": "Puzzle",
+      "estrategia": "Strategy",
+      "aconchegante": "Cozy",
+      "plataforma": "Platformer",
+      "simulacao": "Simulation",
+      "roguelite": "Roguelite",
+      "exploracao": "Exploration",
+      "ritmo": "Rhythm",
+      "luta": "Fighting",
+      "tiro": "Shooter"
+    },
+    "plataformas": {
+      "web": "Browser",
+      "windows": "Windows",
+      "mac": "macOS",
+      "linux": "Linux",
+      "android": "Android",
+      "ios": "iOS",
+      "switch": "Switch"
+    },
+    "modos": {
+      "solo": "Single player",
+      "coop": "Co-op",
+      "online": "Online"
+    },
+    "idiomas": {
+      "pt": "Portuguese",
+      "en": "English",
+      "es": "Spanish"
+    },
+    "preco": {
+      "gratis": "Free",
+      "sem_preco": "Price coming soon",
+      "de": "Was",
+      "por": "Now",
+      "no_jogo": "Full game for {preco} inside the game",
+      "ilustrativo": "illustrative price",
+      "economize": "Save {valor}"
+    },
+    "jogo": {
+      "voltar": "Store",
+      "nao_encontrado": "This game is not in the store.",
+      "por": "by {estudio}",
+      "trailer": "Trailer",
+      "tocar": "Watch the trailer",
+      "midia": "Image {n}",
+      "sem_trailer": "Trailer coming soon",
+      "comprar": "Buy",
+      "comprar_em_breve": "Buying through LDI Store opens soon",
+      "jogar_gratis": "Play free in the browser",
+      "jogar": "Play now",
+      "desejo_add": "Wishlist",
+      "desejo_tem": "On your wishlist",
+      "compartilhar": "Share",
+      "copiado": "Link copied",
+      "exemplo_titulo": "Fictional example game",
+      "exemplo_texto": "{nome} was made up to show what a page looks like on LDI Store. Photos from Unsplash and video from Pixabay, free to use.",
+      "exemplo_botao": "Example, not for sale",
+      "sobre": "About the game",
+      "recursos": "Highlights",
+      "detalhes": "Details",
+      "lancamento": "Release",
+      "estudio": "Studio",
+      "generos": "Genres",
+      "plataformas": "Platforms",
+      "modos": "Modes",
+      "idiomas": "Languages",
+      "classificacao": "Age rating",
+      "classificacao_l": "All ages",
+      "classificacao_n": "{n}+",
+      "sem_drm": "No DRM: the game is yours and runs without the store.",
+      "parecidos": "You might also like",
+      "situacao": {
+        "disponivel": "Available",
+        "em_breve": "Coming soon",
+        "acesso_antecipado": "Early access"
+      },
+      "comprar_agora": "Buy now",
+      "demo_cta": "Play the demo now",
+      "baixar_launcher": "Download with the launcher",
+      "reembolso": "Refund within 14 days, with under 2 h played",
+      "do_estudio": "More from this studio",
+      "parecidos_rotulo": "People who viewed this also viewed",
+      "no_youtube": "Open on YouTube",
+      "mais": "More games",
+      "sobre_rotulo": "The story",
+      "curadoria": "Why it's in the boutique",
+      "recursos_rotulo": "What's inside",
+      "detalhes_rotulo": "Specs"
+    },
+    "desejos": {
+      "titulo": "Wishlist",
+      "sub": "The games you want to play. Tap the heart on any game to save it here.",
+      "vazio": "Your wishlist is empty.",
+      "vazio_cta": "Browse the store",
+      "total": "{n} games on your list",
+      "remover": "Remove from list",
+      "em_promocao": "{n}% off now",
+      "sem_conta": "Your list stays on this device. Sign in to take it anywhere.",
+      "entrar": "Sign in",
+      "com_conta": "Your list is saved to your account."
+    },
+    "criador": {
+      "meta_title": "Creator dashboard · LDI Store",
+      "titulo": "Creator dashboard",
+      "sub": "Your page on LDI Store, your games and your live sales.",
+      "so_convidados": "The dashboard is only for studios invited by LDI.",
+      "entrar": "Sign in with your LDI account",
+      "sem_convite": "This account is not an LDI Store partner yet. Talk to LDI to get an invite.",
+      "suspenso": "Your partner account is paused. Talk to LDI.",
+      "carregando": "Loading the dashboard…",
+      "demo": "Demo mode: fake data to review the screen.",
+      "abas": {
+        "resumo": "Overview",
+        "jogos": "My games",
+        "editor": "Edit page",
+        "repasse": "Payouts"
+      },
+      "resumo": {
+        "periodo": "Last 30 days",
+        "vendas": "Sales",
+        "bruto": "Sold",
+        "sua_parte": "Your share",
+        "visitas": "Visits",
+        "conversao": "Conversion",
+        "desejos": "On wishlists",
+        "trailer": "Watched the trailer",
+        "por_jogo": "By game",
+        "por_dia": "Visits per day",
+        "regra": "You keep {pct}% after tax and payment fees. Creem pays straight to your account on the 1st and 15th."
+      },
+      "jogos": {
+        "novo": "New game",
+        "editar": "Edit",
+        "ver": "View in store",
+        "vazio": "No games yet. Start with your first game's page."
+      },
+      "status": {
+        "rascunho": "Draft",
+        "em_revisao": "In review",
+        "publicado": "Published",
+        "pausado": "Paused",
+        "recusado": "Needs changes"
+      },
+      "editor": {
+        "titulo_novo": "New game page",
+        "titulo_editar": "Editing {nome}",
+        "nome": "Game name",
+        "slug": "Store address",
+        "slug_ajuda": "illusionfight.com/ldi-store/{slug}",
+        "youtube": "YouTube trailer link",
+        "youtube_ajuda": "Paste the video link any way you like. The store plays the trailer right here.",
+        "youtube_ok": "Trailer found",
+        "youtube_erro": "No video found in this link.",
+        "tagline": "Short line",
+        "tagline_ajuda": "Shown on the store card. Up to 90 characters.",
+        "sobre": "About the game",
+        "sobre_ajuda": "One paragraph per line.",
+        "recursos": "Highlights",
+        "recursos_ajuda": "One per line, up to 6.",
+        "capa": "Cover link (16:9)",
+        "capa_ajuda": "Without a cover, the store uses the trailer thumbnail.",
+        "galeria": "Image links",
+        "galeria_ajuda": "One per line, up to 8.",
+        "generos": "Genres",
+        "plataformas": "Platforms",
+        "idiomas": "Languages",
+        "preco": "Price (R$)",
+        "preco_ajuda": "0 for free.",
+        "classificacao": "Age rating",
+        "idioma_texto": "Text in",
+        "previa": "Card preview",
+        "salvar": "Save draft",
+        "enviar": "Send for review",
+        "salvo": "Draft saved.",
+        "enviado": "Sent. LDI will let you know when the page is approved.",
+        "erro": "Could not save: {erro}",
+        "nota": "Review note",
+        "travado": "This game is published. To change it, talk to LDI.",
+        "demo": "Browser-playable demo (WebGL, .zip)",
+        "demo_ajuda": "Optional. Visitors play the demo without downloading anything. It is stored on LDI's R2.",
+        "demo_escolhida": "{nome} selected. Uploading to R2 comes in the next step."
+      },
+      "repasse": {
+        "titulo": "How you get paid",
+        "texto": "Sales go through Creem, which charges the player, collects each country's tax and splits the amount: {pct}% goes straight to your Creem store and the rest stays with LDI. Refunds and chargebacks are split the same way.",
+        "store_id": "Your Creem store ID",
+        "store_id_ajuda": "Creem, Settings, Store ID.",
+        "salvar": "Save",
+        "salvo": "Store ID saved.",
+        "calendario": "Withdrawals from US$ 50, paid on the 1st and 15th of each month, after a 7 to 12 day review."
+      },
+      "ainda_nao": "Not a partner yet? Submit your game"
+    },
+    "central": {
+      "meta_title": "Control room · LDI Store",
+      "titulo": "LDI Store control room",
+      "sub": "Every store, every game, sales and traffic.",
+      "sem_acesso": "Page not found.",
+      "demo": "Demo mode: fake data to review the screen.",
+      "abas": {
+        "resumo": "Overview",
+        "jogos": "Games",
+        "lojas": "Stores",
+        "pedidos": "Orders",
+        "eventos": "Live",
+        "submissoes": "Submissions"
+      },
+      "periodo": "Period",
+      "dias": "{n} days",
+      "kpi": {
+        "bruto": "Sold",
+        "ldi": "LDI share",
+        "parceiros": "Partner share",
+        "pedidos": "Orders",
+        "visitas": "Visits",
+        "visitantes": "Visitors",
+        "cliques": "Buy clicks",
+        "conversao": "Conversion"
+      },
+      "tabela": {
+        "jogo": "Game",
+        "loja": "Store",
+        "visitas": "Visits",
+        "trailer": "Trailer",
+        "desejos": "Wishlist",
+        "comprar": "Buy",
+        "jogar": "Play",
+        "vendas": "Sales",
+        "status": "Status",
+        "acoes": "Actions",
+        "comissao": "LDI",
+        "creem": "Creem",
+        "jogos": "Games",
+        "quando": "When",
+        "evento": "Event",
+        "origem": "Source",
+        "disp": "Device",
+        "valor": "Amount",
+        "pais": "Country"
+      },
+      "acoes": {
+        "aprovar": "Publish",
+        "pausar": "Pause",
+        "recusar": "Ask for changes",
+        "destacar": "Feature",
+        "tirar_destaque": "Unfeature",
+        "suspender": "Suspend",
+        "reativar": "Reactivate",
+        "nota": "What needs to change?"
+      },
+      "convite": {
+        "titulo": "Invite a studio",
+        "texto": "The person needs an account on the site. The invite links that account to the creator dashboard.",
+        "email": "Account email",
+        "estudio": "Studio name",
+        "slug": "Studio address",
+        "comissao": "LDI %",
+        "enviar": "Invite",
+        "ok": "Studio invited.",
+        "erro": "Could not invite: {erro}"
+      },
+      "sem_dados": "Nothing in this period.",
+      "origem_ldi": "LDI",
+      "aviso_dados": "Sales arrive through the Creem webhook; visits and clicks are recorded by the store itself, with no paid service.",
+      "submissoes": {
+        "titulo": "Submitted games",
+        "vazio": "No submissions in this period.",
+        "video": "Video",
+        "build": "Demo",
+        "sem_build": "no build",
+        "status": {
+          "nova": "New",
+          "em_analise": "Under review",
+          "aceita": "Accepted",
+          "recusada": "Declined"
+        },
+        "analisar": "Review",
+        "aceitar": "Accept",
+        "recusar": "Decline",
+        "convidar": "Invite to the dashboard",
+        "porte": "Wants a porting review: {consoles}",
+        "retorno": "Feedback to the studio",
+        "retorno_ajuda": "Explain what's missing or why the genre is full (at least 20 characters).",
+        "modelos": {
+          "faltou_rotulo": "Template: something missing",
+          "faltou": "Thanks for submitting. Right now the game doesn't join the boutique yet because: … Once that's fixed, we'd love to see it again.",
+          "genero_rotulo": "Template: genre full",
+          "genero": "Thanks for submitting. We liked the game, but we already have enough games in this genre and aren't opening new spots for now. We'll let you know when we do."
+        },
+        "recusar_enviar": "Decline and send feedback",
+        "cancelar": "Cancel"
+      }
+    },
+    "selo_marca": "Indie game boutique",
+    "rodape": {
+      "titulo": "LDI Store",
+      "frase": "An indie games boutique: real curation, no DRM, and most of every sale going to the people who made the game.",
+      "parceiro": "Partner area",
+      "termos": "Terms",
+      "privacidade": "Privacy",
+      "painel_demo": "Dev dashboard (demo)"
+    },
+    "oferta": {
+      "termina": "Deal ends in {tempo}",
+      "dias": "{d}d {h}h",
+      "horas": "{h}h {m}min"
+    },
+    "banner": {
+      "em_breve_casa": "LDI original · coming soon",
+      "oferta": "Deal of the week",
+      "gratis_casa": "LDI original · free to play",
+      "brasil": "Brazilian indie",
+      "cta_comprar": "Buy now",
+      "cta_ver": "See the game",
+      "gameplay": "Gameplay · 15 s"
+    },
+    "garantias": {
+      "sem_drm": "No DRM",
+      "sem_drm_sub": "The game is yours. It runs without the store, forever.",
+      "reembolso": "Easy refunds",
+      "reembolso_sub": "Within 14 days, with under 2 h played.",
+      "demo": "Demo in your browser",
+      "demo_sub": "Try it first, no download needed.",
+      "dev90": "90% to the makers",
+      "dev90_sub": "Buying here, the studio keeps almost everything."
+    },
+    "junto": {
+      "rotulo": "Frequently bought together",
+      "titulo": "Get both and pay less",
+      "extra": "{pct}% extra off together",
+      "levar": "Add all {n} to cart",
+      "ja": "Both are already in your cart",
+      "adicionado": "Bundle added to cart."
+    },
+    "carrinho": {
+      "titulo": "Cart",
+      "adicionar": "Add to cart",
+      "no_carrinho": "In cart",
+      "ver": "View cart",
+      "tirar": "Remove from cart",
+      "n_itens": "{n} games in your cart",
+      "vazio": "Your cart is empty.",
+      "vazio_sub": "Games you pick show up here.",
+      "ver_ofertas": "See the deals",
+      "resumo": "Summary",
+      "preco_cheio": "Full price",
+      "ofertas": "Deals",
+      "pacotes": "Bundle",
+      "total": "Total",
+      "economizou": "You save {valor} on this order.",
+      "pagar": "Go to checkout",
+      "pagar_em_breve": "Checkout with Creem comes in the next step. Nothing was charged.",
+      "aviso_exemplo": "Beta: example games are fictional and checkout is simulated. Nothing will be charged.",
+      "leve_rotulo": "Add these too",
+      "leve": "Goes well with your cart",
+      "dev": "90% of this order goes to the studios.",
+      "festa": {
+        "titulo": "Congrats, they're yours!",
+        "selo": "Purchase complete",
+        "sub": "{n} games went to your library, DRM-free, forever.",
+        "pagando": "Confirming payment…",
+        "simulada": "Simulated preview purchase. Nothing was charged.",
+        "dev": "90% of this purchase goes to the people who made the games.",
+        "biblioteca": "See my library",
+        "continuar": "Keep browsing"
+      }
+    },
+    "launcher": {
+      "rotulo": "LDI Store Launcher",
+      "titulo": "All your games in one place",
+      "sub": "Download, update and play your whole LDI Store library. No DRM: the launcher helps, but games open without it.",
+      "nota": "The launcher is still being built. Store games also download straight from your browser.",
+      "menu": {
+        "biblioteca": "Library",
+        "loja": "Store",
+        "downloads": "Downloads",
+        "amigos": "Friends"
+      },
+      "recursos": {
+        "biblioteca": "Library",
+        "biblioteca_sub": "Everything you bought, ready to download.",
+        "atualiza": "Updates itself",
+        "atualiza_sub": "New patches arrive without you hunting for them.",
+        "offline": "Plays offline",
+        "offline_sub": "No internet, no problem.",
+        "sem_drm": "No DRM",
+        "sem_drm_sub": "The game is yours, with or without the launcher."
+      }
+    },
+    "demo": {
+      "missao": "Mission: play 5 minutes",
+      "missao_ok": "Mission complete",
+      "tempo": "{min} of {meta} min",
+      "simulada": "Simulated demo (preview)",
+      "simulada_sub": "On the site, the studio's WebGL demo runs here. Time on this screen counts toward the mission.",
+      "mais_um_minuto": "Simulate +1 minute",
+      "titulo": "Game demo",
+      "sem_demo": "This game has no browser demo."
+    },
+    "envie": {
+      "rotulo": "For indie studios",
+      "titulo": "Submit your indie game",
+      "sub": "LDI Store is a storefront for independent games only. Send your game's video and demo, our curators play it closely and always reply, with full feedback. No sign-up, no red tape.",
+      "cta": "Submit my game",
+      "ja_parceiro": "Already a partner?",
+      "entrar": "Open the dashboard",
+      "passos_titulo": "How it works",
+      "passos": {
+        "envio": "You submit",
+        "envio_sub": "Video and a playable demo. Those are the two things curators need.",
+        "curadoria": "Curators play and watch",
+        "curadoria_sub": "Every submission is seen by people, not an algorithm.",
+        "conversa": "We talk",
+        "conversa_sub": "We reply by email with the next step, yes or no.",
+        "loja": "Your game on the shelf",
+        "loja_sub": "Once approved, you get access to the creator dashboard and build your page."
+      },
+      "promessas_titulo": "Your game stays yours",
+      "promessas": {
+        "sigilo": "Full confidentiality",
+        "sigilo_sub": "Nothing you send is disclosed or shared. Build and video stay with the curators only.",
+        "decisao": "Your call",
+        "decisao_sub": "Price, date and what to show: it all goes through you.",
+        "retirar": "Leave anytime",
+        "retirar_sub": "Changed your mind? Your game leaves the store, no penalty.",
+        "parte": "90% is yours",
+        "parte_sub": "LDI keeps 10% of each sale, after fees and taxes."
+      },
+      "rascunho_juridico": "Draft: this text will still be reviewed by a lawyer.",
+      "form_titulo": "Tell us about your game",
+      "form_sub": "Just the essentials. Video and demo are required.",
+      "campos": {
+        "jogo": "Game title",
+        "estudio": "Studio or your name",
+        "contato_nome": "Your name",
+        "email": "Email for our reply",
+        "video": "Link to your game's video",
+        "video_ajuda": "YouTube, Vimeo or any public link. This matters most.",
+        "video_ok": "Video found",
+        "video_erro": "This link doesn't look like a public video.",
+        "build": "Playable demo link",
+        "build_ajuda": "Required: every page has \"Play the demo now\". It can be a password-protected itch.io page or a shared folder.",
+        "site": "Game website or page (optional)",
+        "generos": "Genres",
+        "plataformas": "Platforms",
+        "estagio": "Current stage",
+        "mensagem": "Anything else we should know? (optional)",
+        "build_erro": "Paste a link that starts with https://",
+        "clipe": "15-second video for the storefront",
+        "clipe_ajuda": "Required: it plays in the banner at the store's entrance. Cut together the moments that sell your game best."
+      },
+      "estagios": {
+        "ideia": "Idea",
+        "producao": "In production",
+        "demo": "Has a demo",
+        "pronto": "Ready to launch",
+        "lancado": "Already released"
+      },
+      "termos_titulo": "Confidentiality and rights (read before submitting)",
+      "termos": [
+        "LDI uses the material you send only to evaluate the game for LDI Store. Video, build, texts and images are not published, shared or shown to anyone outside the curation team without your written permission.",
+        "The game and everything that comes with it remain yours. Submitting creates no obligation for you: you can withdraw at any time and ask us to delete everything you sent.",
+        "If the game is approved, the sales terms (price, 90% payout after fees and taxes, refunds and removal from the store whenever you want) go in a separate contract, which you read and sign before anything is published.",
+        "If you ask for a porting review and the game is chosen, porting to consoles (Nintendo Switch 1 and 2, Xbox, PlayStation) with LDI as publisher has its own contract, with the profit split agreed between the parties. In that case LDI is responsible only for the port, not for marketing the game.",
+        "Your contact details are used only so the curators can talk to you about this submission."
+      ],
+      "aceite": "I have read and agree to the confidentiality and rights above.",
+      "enviar": "Send to the curators",
+      "enviando": "Sending…",
+      "erro": "Couldn't send: {erro}",
+      "ok_titulo": "We got your game",
+      "ok_texto": "Thanks for trusting LDI. The curators will reply at {email}.",
+      "outro": "Submit another game",
+      "faq_titulo": "Common questions",
+      "faq": {
+        "quanto": "How much does it cost to submit?",
+        "quanto_r": "Nothing. Submitting and being reviewed is free.",
+        "exclusivo": "Do I have to sell only here?",
+        "exclusivo_r": "No. Your game can stay on Steam, itch.io and anywhere else you want.",
+        "build": "Is the demo required?",
+        "build_r": "Yes. Every boutique page has \"Play the demo now\" in the browser, and releasing a demo first is already standard on Steam. Our curators play your demo before replying.",
+        "prazo": "When do you reply?",
+        "prazo_r": "The curators reply to every submission by email, yes or no.",
+        "retirar": "What if I want to remove the game later?",
+        "retirar_r": "Just tell us and the game leaves the store. People who bought it keep it, because it has no DRM.",
+        "porte": "How does console porting work?",
+        "porte_r": "If you tick the porting review and the game is chosen, LDI ports it to Nintendo Switch 1 and 2, Xbox or PlayStation and releases it as publisher. The profit split is agreed with you in a contract. LDI handles only the port; marketing stays with you.",
+        "recusa": "What if my game doesn't get in?",
+        "recusa_r": "You get full feedback: what the game is missing right now or, if that's the case, that we already have enough games in that genre. You can submit again whenever you want."
+      },
+      "porte": {
+        "rotulo": "Console porting",
+        "titulo": "Your game can reach consoles too",
+        "texto": "Besides LDI Store, LDI ports games to Nintendo Switch 1 and 2, Xbox and PlayStation. Boutique games may be chosen for porting, with LDI as publisher. If you'd like to be reviewed for this, tick the box in the form.",
+        "itens": {
+          "consoles": "Nintendo Switch 1 and 2, Xbox and PlayStation.",
+          "lucro": "Porting includes a profit split, agreed with you in a contract before any work starts.",
+          "so_porte": "LDI handles only the port. Marketing the game stays with you.",
+          "opcional": "It's optional: the game joins the boutique with or without a port."
+        },
+        "caixa": "I'd like a porting review with LDI as publisher",
+        "caixa_sub": "Optional. Porting includes a profit split, to be agreed. LDI handles only the port, not marketing.",
+        "quais": "Which consoles?",
+        "consoles": {
+          "switch": "Nintendo Switch",
+          "switch2": "Nintendo Switch 2",
+          "xbox": "Xbox",
+          "playstation": "PlayStation"
+        }
+      },
+      "ver_painel": "See the dev dashboard inside",
+      "vagas": {
+        "rotulo": "Real curation",
+        "titulo": "Few spots per genre",
+        "texto": "The boutique hand-picks: at most {n} games per genre. That way buyers always find the best of each style. See where there's still room.",
+        "livres": "{n} spots",
+        "cheio": "Full for now"
+      },
+      "retorno": {
+        "rotulo": "Always an answer",
+        "titulo": "Even a no shows you the way",
+        "texto": "If the game doesn't get in now, the curators explain why.",
+        "itens": {
+          "faltou": "What the game is missing right now to join the boutique.",
+          "genero": "Or that the genre is full, and when a spot opens.",
+          "de_novo": "You can submit again whenever you want."
+        }
+      },
+      "clipe": {
+        "titulo": "15-second video rules",
+        "regras": {
+          "duracao": "Exactly 15 seconds.",
+          "gameplay": "Real gameplay from the first second (no studio logo intro).",
+          "mudo": "It has to work without sound: it plays muted on the storefront.",
+          "formato": "MP4, 16:9, 1080p.",
+          "texto": "Little on-screen text, large enough to read on a phone.",
+          "direitos": "Only music and images you have the right to use."
+        }
+      }
+    },
+    "parte": {
+      "titulo": "Buying here, you help {estudio} more",
+      "rotulo": "90% to the studio, 10% to LDI",
+      "dev": "90% studio",
+      "ldi": "10% LDI",
+      "nota": "After taxes and payment fees. On Steam and the Nintendo eShop, the store's standard share is 30%.",
+      "comparar": "How much the game's makers keep",
+      "fica": "{pct}% to the studio",
+      "lojas": {
+        "ldi": "LDI Store",
+        "steam": "Steam",
+        "nintendo": "Nintendo eShop"
+      },
+      "taxa": {
+        "gratis": "free to publish",
+        "us100": "US$ 100 to publish",
+        "contrato": "by contract"
+      }
+    },
+    "jogador": {
+      "selo": "Level {nivel}, {xp} XP. Open my account",
+      "nivel_n": "Level {nivel}",
+      "titulos": {
+        "novato": "Rookie",
+        "curioso": "Curious",
+        "explorador": "Explorer",
+        "cacador": "Indie hunter",
+        "colecionador": "Collector",
+        "curador": "Curator",
+        "mecenas": "Indie patron",
+        "lenda": "Boutique legend"
+      },
+      "feito": {
+        "missao": "Mission complete",
+        "conquista": "Achievement unlocked",
+        "nivel": "Level up"
+      },
+      "missoes": {
+        "lista": {
+          "nome": "Build your list",
+          "como": "Save 3 games to your wishlist."
+        },
+        "demo5": {
+          "nome": "Five minutes of demo",
+          "como": "Play 5 minutes of a browser demo."
+        },
+        "trailers": {
+          "nome": "Movie night",
+          "como": "Watch 3 trailers."
+        },
+        "generos": {
+          "nome": "Genre trail",
+          "como": "Explore 3 different genres."
+        },
+        "visitas": {
+          "nome": "Boutique stroll",
+          "como": "Visit 5 game pages."
+        },
+        "compartilhe": {
+          "nome": "Spread the word",
+          "como": "Share a game with someone."
+        },
+        "favoritos": {
+          "nome": "Your way",
+          "como": "Pick 3 favorite genres in your account."
+        },
+        "d_visitas": {
+          "nome": "Back to the shelf",
+          "como": "Visit 3 games today."
+        },
+        "d_trailer": {
+          "nome": "Trailer of the day",
+          "como": "Watch 1 trailer today."
+        },
+        "d_desejo": {
+          "nome": "A new wish",
+          "como": "Save 1 game to your list today."
+        },
+        "d_demo": {
+          "nome": "Quick session",
+          "como": "Play 2 minutes of a demo today."
+        },
+        "d_genero": {
+          "nome": "Genre of the day",
+          "como": "Explore 1 genre today."
+        }
+      },
+      "conquistas": {
+        "primeiro_desejo": {
+          "nome": "First wish",
+          "como": "Saved your first game."
+        },
+        "cinefilo": {
+          "nome": "Cinephile",
+          "como": "Watched 3 trailers."
+        },
+        "explorador": {
+          "nome": "Explorer",
+          "como": "Explored 3 genres."
+        },
+        "demo": {
+          "nome": "Hands on",
+          "como": "Opened a demo."
+        },
+        "demo_5min": {
+          "nome": "Hooked",
+          "como": "Played 5 minutes of a demo."
+        },
+        "missoes3": {
+          "nome": "Mission hunter",
+          "como": "Completed 3 missions."
+        },
+        "curador": {
+          "nome": "Curator",
+          "como": "Saved 5 games."
+        },
+        "primeira_compra": {
+          "nome": "First piece",
+          "como": "Bought your first game."
+        },
+        "apoiador": {
+          "nome": "Indie supporter",
+          "como": "Bought from an independent studio."
+        },
+        "colecionador": {
+          "nome": "Collector",
+          "como": "Has 3 games in the library."
+        },
+        "divulgador": {
+          "nome": "Ambassador",
+          "como": "Shared a game."
+        },
+        "viajante": {
+          "nome": "Traveler",
+          "como": "Visited 5 games."
+        }
+      },
+      "hoje": {
+        "rotulo": "Every day",
+        "titulo": "Today's missions",
+        "renova": "Resets in {h} h",
+        "ver": "See all missions"
+      }
+    },
+    "conta": {
+      "titulo": "My account",
+      "rotulo": "Your boutique journey",
+      "teste_nome": "Test player",
+      "visitante": "Visitor",
+      "teste_aviso": "Beta: simulated purchases, nothing is charged. Your progress stays on this device.",
+      "zerar": "Reset the test account",
+      "falta": "{xp} XP to level {nivel}",
+      "jogos": "Games",
+      "conquistas": "Achievements",
+      "conquistas_rotulo": "Collection",
+      "sem_login": "Your progress stays on this device. Sign in to take it anywhere.",
+      "entrar": "Sign in",
+      "missoes_rotulo": "Missions",
+      "missoes": "Things to do in the store",
+      "missoes_sub": "No mission asks you to spend. Just enjoy the boutique.",
+      "feita": "Done",
+      "para_voce_rotulo": "New for you",
+      "para_voce": "Just out, the way you like it",
+      "favoritos_sub": "Pick your favorite genres and we'll let you know when a new game arrives, with a demo to try.",
+      "saiu": "New in {genero}",
+      "testar_demo": "Try the demo",
+      "ver_jogo": "See the game",
+      "sem_novidades": "Pick a genre above to see what's new.",
+      "biblioteca_rotulo": "Your games",
+      "biblioteca": "Library",
+      "biblioteca_simulada": "Simulated preview purchases.",
+      "biblioteca_vazia": "Games you buy show up here, DRM-free, to download whenever you want.",
+      "comprado_em": "Bought on {data}",
+      "baixar_em_breve": "Download (coming soon)",
+      "como_ganhar": "How to earn XP",
+      "ganhos": {
+        "desejo_add": "Save a game to your list",
+        "trailer": "Watch a trailer",
+        "jogar": "Open a demo",
+        "filtro": "Explore a new genre",
+        "compartilhar": "Share a game",
+        "compra": "Buy a game"
+      },
+      "sem_gastar": "Missions and almost every achievement come without spending a thing.",
+      "dev_rotulo": "Make indie games?",
+      "dev_titulo": "See the developer dashboard",
+      "dev_texto": "A demo with live sales coming in, your 90% share and payouts.",
+      "dev_cta": "Open the demo dashboard",
+      "dev_criador": "Invited partner dashboard (demo)",
+      "central": "LDI central (admin, demo)"
+    },
+    "painel_demo": {
+      "titulo": "Developer dashboard",
+      "rotulo": "Demo",
+      "simulacao": "Simulation: example studio, games, sales and amounts. Nothing here is real.",
+      "sub": "This is how you follow your games on LDI Store, whether 2 or 30: live sales, your 90% share, payouts and what players do in the demo. The simulation starts from zero.",
+      "caminho": {
+        "enviar": "Submit your game",
+        "curadoria": "Curators reply",
+        "pagina": "Your page goes live",
+        "venda": "First sale"
+      },
+      "cta": "Submit my game",
+      "proxima": "Next simulated sale in {s}s",
+      "vender_agora": "Simulate a sale now",
+      "kpi": {
+        "vendas_hoje": "Sales this session",
+        "bruto_hoje": "Gross",
+        "parte_hoje": "Your share",
+        "parte_det": "90% after fees and taxes (estimate)",
+        "visitas": "Page visits",
+        "hoje": "today",
+        "desejos": "On wishlists",
+        "conversao": "Conversion",
+        "demos": "Demos played",
+        "tempo": "Average playtime",
+        "tempo_det": "in the demo, via SDK",
+        "ticket": "Average order"
+      },
+      "ao_vivo": "Live sales",
+      "saque": {
+        "titulo": "Your money",
+        "disponivel": "Available to withdraw",
+        "a_liberar": "Pending",
+        "liberado": "Withdrawals unlocked: you can withdraw everything",
+        "faltam": "{valor} to unlock withdrawals",
+        "tudo": "You withdraw everything",
+        "taxa_gateway": "Payment gateway fee (1%)",
+        "recebe": "Arrives in your account",
+        "regra_15": "Each sale becomes available 15 days later.",
+        "regra_50": "Withdrawals open from US$ 50, and then you withdraw everything.",
+        "regra_taxa": "On withdrawal, the payment gateway charges 1% to release the money. That fee is theirs, not LDI's.",
+        "sacar_tudo": "Withdraw everything",
+        "avancar": "Skip 15 days (simulation)",
+        "dias": "Simulation: +{d} days",
+        "feito": "Simulated withdrawal of {valor} on its way to your account ({taxa} went to the gateway)."
+      },
+      "grafico": "Visits and buy clicks, 30 days",
+      "sdk": {
+        "titulo": "What happens in the demo (SDK)",
+        "sub": "How far players get in {jogo}.",
+        "fases": {
+          "f1": "Level 1",
+          "f2": "Level 2",
+          "f3": "Level 3",
+          "chefe": "Boss",
+          "fim": "End of demo"
+        }
+      },
+      "ia": {
+        "selo": "LDI AI · example",
+        "titulo": "Insight of the week",
+        "texto": "38% of players stop at level 1, around the 3-minute mark, right after the bridge. A checkpoint before the bridge could keep more people going until the boss.",
+        "nota": "Future, optional phase: the AI runs on an LDI computer, reads only summaries, and you can opt out."
+      },
+      "lojas": {
+        "titulo": "All your stores in one place",
+        "sub": "Future phase: bring in sales from other stores to see everything together.",
+        "steam": "Steam",
+        "steam_como": "Steam API or CSV, encrypted",
+        "nintendo": "Nintendo eShop",
+        "nintendo_como": "CSV, encrypted",
+        "epic": "Epic Games Store",
+        "epic_como": "CSV, encrypted",
+        "csv": "Other stores",
+        "csv_como": "CSV, encrypted",
+        "em_breve": "Coming soon"
+      },
+      "fim_rotulo": "Your turn",
+      "fim_titulo": "Picture this with your game",
+      "fim_texto": "Publishing is free, 90% of every sale is yours, your outside data is yours alone and the curators always reply, with full feedback.",
+      "pausado": "Simulation paused",
+      "pausar": "Pause the simulation",
+      "retomar": "Resume",
+      "ver": "Show",
+      "todos": "All {n} games",
+      "esperando": "Waiting for the first sale…",
+      "jogos": {
+        "titulo": "Your games ({n})",
+        "buscar": "Search games",
+        "nome": "Game",
+        "receita": "Your share",
+        "vendas": "Sales",
+        "visitas": "Visits",
+        "conversao": "Conversion",
+        "desejos": "Wishlists",
+        "focar": "Show only this",
+        "todos": "Show all"
+      },
+      "mentor": {
+        "selo": "LDI AI Mentor · example",
+        "titulo": "Ask the AI Mentor",
+        "sub": "Exclusive to studios on the platform. Guides development and console porting with LDI's experience. It doesn't write your code.",
+        "nome": "AI Mentor",
+        "regras": "Simulation with example answers. The Mentor only guides: it doesn't hand out code and doesn't share anything under platform holders' confidentiality agreements.",
+        "q": {
+          "gamepad": "Does my game need to be fully playable on a controller?",
+          "switch_mouse": "Can I use a mouse on Switch?",
+          "destroy": "Is it bad to destroy and rebuild the menu screen every time?",
+          "textos": "How do I prepare text for translation?",
+          "certificacao": "What usually fails console certification?"
+        },
+        "r": {
+          "gamepad": "Yes. On console, everything has to work with the controller alone: menus, options, in-game store. Make sure something is always selected on screen and that the back button works everywhere.",
+          "switch_mouse": "Don't count on a mouse. Design for the controller, with touch in handheld mode as a bonus. If your game was born on mouse, think early about aiming and navigating with a stick.",
+          "destroy": "Most of the time, yes. Creating and destroying screens all the time causes hitches and memory garbage, which hurts more on console and mobile. The usual path is to build the screen once and just show or hide it.",
+          "textos": "Move all text out of the code into language tables from the start. Leave room: German and Portuguese are often much longer than English. And avoid text baked into images.",
+          "certificacao": "Common issues: the game breaking on suspend and resume, save messages that don't follow the platform's standard, no handling for controller disconnects, and text cut off in some language. Test these before submitting."
+        }
+      },
+      "cofre": {
+        "selo": "End-to-end encrypted",
+        "titulo": "Your sales from other stores are yours alone",
+        "sub": "Bring in your Steam, Nintendo and other sales to see everything together. The data is encrypted on your device with a key only you keep, the way Mega does it. LDI can't read it.",
+        "passos": {
+          "importa": "You import",
+          "importa_sub": "With your Steam API key or a CSV.",
+          "cifra": "Your browser encrypts",
+          "cifra_sub": "Before it leaves your device.",
+          "chave": "You keep the key",
+          "chave_sub": "Download the key file and keep it yourself.",
+          "ldi": "LDI only sees ciphertext",
+          "ldi_sub": "It never knows how much you sold elsewhere."
+        },
+        "excecao": "LDI only sees sales made on LDI Store itself. The exception is a game released with LDI as publisher (porting), and only that game, as the contract says.",
+        "perdeu": "If you lose the key, not even LDI can open that data. Just import it again."
+      }
+    },
+    "beta": {
+      "selo": "Beta · under construction",
+      "texto": "Purchases and dashboards are simulated: nothing is charged."
+    }
+  }
+}

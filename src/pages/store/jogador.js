@@ -1,0 +1,211 @@
+// Camada de jogo da LDI Store: quem compra ganha XP, sobe de nível e libera
+// conquistas por curtir, ver trailer, explorar gêneros, jogar demo e comprar.
+// Pedido do Isaias (20/12): "a experiência de estar na loja é quase um jogo".
+// Hoje o progresso fica no aparelho (localStorage). Com conta, a ideia é
+// espelhar numa tabela própria (ver LOJA_LDI.md, "Camada de jogo").
+import { useEffect, useState } from 'react'
+
+const CHAVE = 'ldi-store-jogador'
+
+// XP que cada ação dá. Ações que se repetem muito só contam uma vez por jogo
+// ou gênero (ver `unico`), para ninguém farmar XP abrindo e fechando página.
+const XP = {
+  visita: { xp: 2, unico: 'jogo' },
+  trailer: { xp: 5, unico: 'jogo' },
+  desejo_add: { xp: 10, unico: 'jogo' },
+  carrinho_add: { xp: 5, unico: 'jogo' },
+  jogar: { xp: 15, unico: 'jogo' },
+  compartilhar: { xp: 10, unico: 'jogo' },
+  filtro: { xp: 3, unico: 'genero' },
+  submissao: { xp: 50 },
+}
+export const XP_POR_COMPRA = 100
+
+// Limiares de nível. Depois do último, cada nível pede +800 XP.
+const LIMIARES = [0, 40, 120, 250, 450, 700, 1000, 1400, 1900, 2500]
+export const TITULOS = ['novato', 'curioso', 'explorador', 'cacador', 'colecionador', 'curador', 'mecenas', 'lenda']
+
+export const CONQUISTAS = [
+  { id: 'primeiro_desejo', ico: 'coracao', xp: 20, teste: (s) => (s.cont.desejo_add || 0) >= 1 },
+  { id: 'cinefilo', ico: 'play', xp: 30, teste: (s) => (s.cont.trailer || 0) >= 3 },
+  { id: 'explorador', ico: 'lupa', xp: 30, teste: (s) => (s.generos || []).length >= 3 },
+  { id: 'demo', ico: 'controle', xp: 30, teste: (s) => (s.cont.jogar || 0) >= 1 },
+  { id: 'demo_5min', ico: 'relogio', xp: 40, teste: (s) => Math.max(0, ...Object.values(s.demoSeg || {})) >= 300 },
+  { id: 'missoes3', ico: 'check', xp: 60, teste: (s) => (s.missoes || []).length >= 3 },
+  { id: 'curador', ico: 'coracao', xp: 50, teste: (s) => (s.cont.desejo_add || 0) >= 5 },
+  { id: 'primeira_compra', ico: 'carrinho', xp: 100, teste: (s) => s.biblioteca.length >= 1 },
+  { id: 'apoiador', ico: 'escudo', xp: 50, teste: (s) => s.biblioteca.some(b => b.indie) },
+  { id: 'colecionador', ico: 'check', xp: 150, teste: (s) => s.biblioteca.length >= 3 },
+  { id: 'divulgador', ico: 'compartilhar', xp: 20, teste: (s) => (s.cont.compartilhar || 0) >= 1 },
+  { id: 'viajante', ico: 'casa', xp: 20, teste: (s) => (s.cont.visita || 0) >= 5 },
+]
+
+// Missões: objetivos na loja que NUNCA pedem gastar dinheiro (pedido do
+// Isaias: obrigar a pessoa a comprar para avançar seria sacanagem).
+const maxDemo = (s) => Math.max(0, ...Object.values(s.demoSeg || {}))
+export const MISSOES = [
+  { id: 'lista', ico: 'coracao', xp: 40, meta: 3, progresso: (s) => s.cont.desejo_add || 0 },
+  { id: 'demo5', ico: 'controle', xp: 60, meta: 5, progresso: (s) => Math.floor(maxDemo(s) / 60) },
+  { id: 'trailers', ico: 'play', xp: 30, meta: 3, progresso: (s) => s.cont.trailer || 0 },
+  { id: 'generos', ico: 'lupa', xp: 30, meta: 3, progresso: (s) => (s.generos || []).length },
+  { id: 'visitas', ico: 'casa', xp: 25, meta: 5, progresso: (s) => s.cont.visita || 0 },
+  { id: 'compartilhe', ico: 'compartilhar', xp: 25, meta: 1, progresso: (s) => s.cont.compartilhar || 0 },
+  { id: 'favoritos', ico: 'mais', xp: 20, meta: 3, progresso: (s) => (s.favoritos || []).length },
+]
+
+// Missões de HOJE: 3 por dia, sorteadas pela data (todo mundo vê as mesmas),
+// renovam à meia-noite. Também nunca pedem dinheiro.
+export const MISSOES_DIARIAS = [
+  { id: 'd_visitas', ico: 'casa', xp: 15, meta: 3, progresso: (h) => h.cont.visita || 0 },
+  { id: 'd_trailer', ico: 'play', xp: 10, meta: 1, progresso: (h) => h.cont.trailer || 0 },
+  { id: 'd_desejo', ico: 'coracao', xp: 10, meta: 1, progresso: (h) => h.cont.desejo_add || 0 },
+  { id: 'd_demo', ico: 'controle', xp: 20, meta: 2, progresso: (h) => Math.floor((h.demoSeg || 0) / 60) },
+  { id: 'd_genero', ico: 'lupa', xp: 10, meta: 1, progresso: (h) => h.cont.filtro || 0 },
+]
+const hojeStr = () => new Date().toLocaleDateString('sv-SE') // AAAA-MM-DD no fuso do aparelho
+export function missoesDeHoje() {
+  const d = Math.floor(new Date(`${hojeStr()}T00:00:00`).getTime() / 86400000)
+  const n = MISSOES_DIARIAS.length
+  return [0, 1, 2].map(k => MISSOES_DIARIAS[(d + k * 2) % n])
+}
+const HOJE_VAZIO = () => ({ dia: hojeStr(), cont: {}, vistos: {}, demoSeg: 0, feitas: [] })
+export const hojeDe = (s) => (s.hoje?.dia === hojeStr() ? s.hoje : HOJE_VAZIO())
+
+const VAZIO = () => ({ xp: 0, cont: {}, vistos: {}, generos: [], conquistas: [], missoes: [], biblioteca: [], demoSeg: {}, favoritos: [], hoje: null })
+let estado = null
+const ouvintesEstado = new Set()
+const ouvintesFeito = new Set()
+
+function ler() {
+  if (estado) return estado
+  try { estado = { ...VAZIO(), ...JSON.parse(localStorage.getItem(CHAVE) || '{}') } } catch { estado = VAZIO() }
+  return estado
+}
+function gravar(novo) {
+  estado = novo
+  try { localStorage.setItem(CHAVE, JSON.stringify(novo)) } catch { /* sem storage */ }
+  ouvintesEstado.forEach(fn => fn(novo))
+}
+const avisarFeito = (f) => ouvintesFeito.forEach(fn => fn(f))
+
+export function nivelDe(xp) {
+  let n = 0
+  while (n + 1 < LIMIARES.length && xp >= LIMIARES[n + 1]) n++
+  let base = LIMIARES[n], prox = LIMIARES[n + 1]
+  if (prox == null) {
+    const extra = Math.floor((xp - base) / 800)
+    n += extra; base += extra * 800; prox = base + 800
+  }
+  return { nivel: n + 1, base, prox, falta: prox - xp, pct: Math.min(100, Math.round(((xp - base) / (prox - base)) * 100)), titulo: TITULOS[Math.min(n, TITULOS.length - 1)] }
+}
+
+// Confere conquistas novas depois de cada mudança e soma o XP delas.
+function conferirConquistas(s, feitos) {
+  const h = s.hoje
+  if (h) {
+    for (const m of missoesDeHoje()) {
+      if (h.feitas.includes(m.id) || m.progresso(h) < m.meta) continue
+      h.feitas = [...h.feitas, m.id]
+      s.xp += m.xp
+      feitos.push({ tipo: 'missao', id: m.id, xp: m.xp, ico: m.ico })
+    }
+  }
+  for (const m of MISSOES) {
+    if (s.missoes.some(x => x.id === m.id) || m.progresso(s) < m.meta) continue
+    s.missoes = [...s.missoes, { id: m.id, em: new Date().toISOString() }]
+    s.xp += m.xp
+    feitos.push({ tipo: 'missao', id: m.id, xp: m.xp, ico: m.ico })
+  }
+  for (const c of CONQUISTAS) {
+    if (s.conquistas.some(x => x.id === c.id) || !c.teste(s)) continue
+    s.conquistas = [...s.conquistas, { id: c.id, em: new Date().toISOString() }]
+    s.xp += c.xp
+    feitos.push({ tipo: 'conquista', id: c.id, xp: c.xp, ico: c.ico })
+  }
+}
+
+function aplicar(mudar) {
+  const antes = ler()
+  const s = { ...antes, cont: { ...antes.cont }, vistos: { ...antes.vistos }, generos: [...antes.generos], biblioteca: [...antes.biblioteca], missoes: [...(antes.missoes || [])], demoSeg: { ...(antes.demoSeg || {}) }, favoritos: [...(antes.favoritos || [])] }
+  { const h = hojeDe(antes); s.hoje = { ...h, cont: { ...h.cont }, vistos: { ...h.vistos }, feitas: [...h.feitas] } }
+  const feitos = []
+  mudar(s, feitos)
+  conferirConquistas(s, feitos)
+  const nAntes = nivelDe(antes.xp).nivel, nDepois = nivelDe(s.xp).nivel
+  if (nDepois > nAntes) feitos.push({ tipo: 'nivel', nivel: nDepois })
+  gravar(s)
+  feitos.forEach(avisarFeito)
+  return feitos
+}
+
+/** Chamado por registrarEvento: transforma ações de compra em XP. */
+export function ganharXp(evento, { jogo = null, params = {} } = {}) {
+  const regra = XP[evento]
+  if (!regra || typeof window === 'undefined') return
+  const chaves = !regra.unico ? [null]
+    : regra.unico === 'jogo' ? (jogo ? [jogo] : [])
+      : String(params?.genero || '').split(',').map(g => g.trim()).filter(Boolean)
+  if (!chaves.length) return
+  aplicar((s, feitos) => {
+    // Hoje: conta uma vez por jogo ou gênero no dia, para as missões diárias.
+    for (const chave of chaves) {
+      const k = `${evento}:${chave || ''}`
+      if (s.hoje.vistos[k]) continue
+      s.hoje.vistos[k] = 1
+      s.hoje.cont[evento] = (s.hoje.cont[evento] || 0) + 1
+    }
+    let ganho = 0
+    for (const chave of chaves) {
+      if (chave) {
+        const k = `${evento}:${chave}`
+        if (s.vistos[k]) continue
+        s.vistos[k] = 1
+        if (regra.unico === 'genero' && !s.generos.includes(chave)) s.generos.push(chave)
+      }
+      s.cont[evento] = (s.cont[evento] || 0) + 1
+      ganho += regra.xp
+    }
+    if (!ganho) return
+    s.xp += ganho
+    feitos.push({ tipo: 'xp', xp: ganho, evento })
+  })
+}
+
+/** Compra (simulada na prévia): jogos vão para a biblioteca e rendem XP. */
+export function registrarCompra(jogos) {
+  return aplicar((s, feitos) => {
+    const novos = jogos.filter(j => !s.biblioteca.some(b => b.slug === j.slug))
+    novos.forEach(j => s.biblioteca.push({ slug: j.slug, em: new Date().toISOString(), indie: !j.ldi }))
+    if (novos.length) {
+      s.xp += novos.length * XP_POR_COMPRA
+      feitos.push({ tipo: 'xp', xp: novos.length * XP_POR_COMPRA, evento: 'compra' })
+    }
+  })
+}
+
+/** Tempo jogado numa demo no navegador (contado pela página da demo). */
+export function somarTempoDemo(slug, segundos) {
+  if (!slug || !(segundos > 0)) return
+  aplicar((s) => { s.demoSeg[slug] = (s.demoSeg[slug] || 0) + segundos; s.hoje.demoSeg += segundos })
+}
+
+/** Gêneros favoritos que a pessoa marca na conta: base das novidades para ela. */
+export function alternarFavorito(genero) {
+  aplicar((s) => { s.favoritos = s.favoritos.includes(genero) ? s.favoritos.filter(g => g !== genero) : [...s.favoritos, genero] })
+}
+
+/** Gêneros das demos que a pessoa jogou: base para recomendar. */
+export const jogosJogados = (s) => Object.keys(s.vistos || {}).filter(k => k.startsWith('jogar:')).map(k => k.slice(6))
+
+export function zerarJogador() { gravar(VAZIO()) }
+
+export function useJogador() {
+  const [s, setS] = useState(() => (typeof window === 'undefined' ? VAZIO() : ler()))
+  useEffect(() => { ouvintesEstado.add(setS); return () => { ouvintesEstado.delete(setS) } }, [])
+  return s
+}
+
+/** Escuta XP, conquista e nível novos (para os efeitos na tela). */
+export function useFeitos(fn) {
+  useEffect(() => { ouvintesFeito.add(fn); return () => { ouvintesFeito.delete(fn) } }, [fn])
+}

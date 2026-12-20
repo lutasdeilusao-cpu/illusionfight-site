@@ -46,6 +46,17 @@ const Games = lazyWithReload(() => import('./pages/games/Games'))
 const GamesWeb = lazyWithReload(() => import('./pages/games/GamesWeb'))
 const Consoles = lazyWithReload(() => import('./pages/games/consoles/Consoles'))
 const JogoConsole = lazyWithReload(() => import('./pages/games/consoles/JogoConsole'))
+const LdiStore = lazyWithReload(() => import('./pages/store/LdiStore'))
+const StoreJogo = lazyWithReload(() => import('./pages/store/StoreJogo'))
+const StoreDesejos = lazyWithReload(() => import('./pages/store/StoreDesejos'))
+const StoreCriador = lazyWithReload(() => import('./pages/store/StoreCriador'))
+const StoreCentral = lazyWithReload(() => import('./pages/store/StoreCentral'))
+const StoreCarrinho = lazyWithReload(() => import('./pages/store/StoreCarrinho'))
+const StoreEnvie = lazyWithReload(() => import('./pages/store/StoreEnvie'))
+const StoreLauncher = lazyWithReload(() => import('./pages/store/StoreLauncher'))
+const StoreDemo = lazyWithReload(() => import('./pages/store/StoreDemo'))
+const StoreConta = lazyWithReload(() => import('./pages/store/StoreConta'))
+const StorePainelDemo = lazyWithReload(() => import('./pages/store/StorePainelDemo'))
 const MiniGames = lazyWithReload(() => import('./pages/games/MiniGames/MiniGames'))
 const TopTrumpsMP = lazyWithReload(() => import('./pages/games/TopTrumps/TopTrumpsMP'))
 const Confronto = lazyWithReload(() => import('./pages/games/TopTrumps/confronto/Confronto'))
@@ -295,6 +306,21 @@ export default function App() {
         <Route path="/games/bullet-hell-rafael" element={<SoAdmin><GameSessionRoute gameId="bullet_hell_rafael" gameName="Bullet Hell Rafael"><BulletHellRafael /></GameSessionRoute></SoAdmin>} />
         <Route path="/games/stabilizer-rafael" element={<SoAdmin><GameSessionRoute gameId="stabilizer_rafael" gameName="Stabilizer Rafael"><StabilizerRafael /></GameSessionRoute></SoAdmin>} />
         <Route path="/loja" element={<Loja />} />
+        {/* LDI Store (docs/agentes/LOJA_LDI.md). /store é atalho antigo do plano. A central não tem link em lugar nenhum. */}
+        <Route path="/ldi-store" element={<LdiStore />} />
+        <Route path="/ldi-store/buscar" element={<LdiStore modo="buscar" />} />
+        <Route path="/ldi-store/desejos" element={<StoreDesejos />} />
+        <Route path="/ldi-store/criador" element={<StoreCriador />} />
+        <Route path="/ldi-store/central" element={<StoreCentral />} />
+        <Route path="/ldi-store/carrinho" element={<StoreCarrinho />} />
+        <Route path="/ldi-store/envie-seu-jogo" element={<StoreEnvie />} />
+        <Route path="/ldi-store/launcher" element={<StoreLauncher />} />
+        <Route path="/ldi-store/conta" element={<StoreConta />} />
+        <Route path="/ldi-store/painel-demo" element={<StorePainelDemo />} />
+        <Route path="/ldi-store/:slug/demo" element={<StoreDemo />} />
+        <Route path="/ldi-store/:slug" element={<StoreJogo />} />
+        <Route path="/store" element={<Navigate to="/ldi-store" replace />} />
+        <Route path="/store/*" element={<Navigate to="/ldi-store" replace />} />
         <Route path="/games" element={<Games />} />
         <Route path="/games/web" element={<GamesWeb />} />
         <Route path="/games/consoles" element={<Consoles />} />
