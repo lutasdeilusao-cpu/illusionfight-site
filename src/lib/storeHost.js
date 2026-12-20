@@ -27,3 +27,9 @@ export function acessoLoja(pathname, pagina = 'login') {
   }[pathname.replace(/(.)\/$/, '$1')] || ''
   return '/' + pagina + sufixo
 }
+
+// Loja fechada (beta privado, pedido do Isaias em 20/12/2026): só admin ou convidado
+// da loja (migration 078) vê. Quando true: portão na tela (PortaoLoja), noindex,
+// sem sitemap/IndexNow e prévia de link genérica (scripts/store-pages.mjs).
+// Para reabrir: false, build e deploy. Ver docs/ldi-store/README.md.
+export const LOJA_FECHADA = true

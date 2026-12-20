@@ -1220,8 +1220,13 @@
       }
     },
     "beta": {
-      "selo": "Bêta · En développement",
-      "texto": "Les achats et les tableaux de bord sont simulés : rien n’est facturé."
+      "selo": "Bêta fermée · prototype",
+      "texto": "Boutique de test : les jeux ne sont pas encore en vente et rien n'est facturé.",
+      "aviso": {
+        "titulo": "Ceci est une boutique de test",
+        "texto": "La LDI Store est en bêta fermée : c'est un prototype pour tester l'expérience. Les jeux ne sont pas encore en vente et aucun achat n'est effectué ni facturé.",
+        "ok": "Compris"
+      }
     },
     "decisao": {
       "rotulo": "Décision rapide",
@@ -1659,6 +1664,36 @@
       "titulo": "Page introuvable",
       "texto": "Cette page n'existe pas sur la LDI Store. Le lien est peut-être cassé ou a changé d'adresse.",
       "portal": "Vous cherchiez Lutas de Ilusão ? Ouvrir sur le portail"
+    },
+    "fechada": {
+      "selo": "Bientôt",
+      "titulo": "Une nouvelle boutique indé de luxe est en train de naître",
+      "texto": "La LDI Store est la boutique des jeux indépendants : peu de jeux, choisis à la main, chacun testé par de vraies personnes. Nous peaufinons les derniers détails.",
+      "sem_acesso": "Votre compte n'a pas encore accès à la bêta de la LDI Store. Contactez l'équipe LDI pour demander une invitation.",
+      "entrar": "Se connecter",
+      "trocar": "Se connecter avec un autre compte",
+      "portal": "Aller sur le portail Lutas de Ilusão",
+      "equipe": "Vous faites partie de l'équipe ou avez reçu une invitation ?",
+      "seo_titulo": "LDI Store · La nouvelle boutique de jeux indé arrive",
+      "seo_resumo": "Une nouvelle boutique indé de luxe est en train de naître : une vraie sélection, sans DRM, des démos dans le navigateur et 90 % du net pour les créateurs. Bientôt.",
+      "pilares": {
+        "p1": {
+          "titulo": "Une vraie sélection",
+          "texto": "Cinq jeux au maximum par genre. Seul ce que l'équipe a joué et approuvé entre."
+        },
+        "p2": {
+          "titulo": "Sans DRM",
+          "texto": "Acheté, il est à vous. Téléchargez et jouez sans dépendre de la boutique."
+        },
+        "p3": {
+          "titulo": "Une démo avant d'acheter",
+          "texto": "Chaque jeu a une démo jouable dans le navigateur."
+        },
+        "p4": {
+          "titulo": "Les créateurs gagnent plus",
+          "texto": "90 % du montant net de chaque vente va au studio."
+        }
+      }
     }
   },
   "creators": {

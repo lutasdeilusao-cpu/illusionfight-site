@@ -1,5 +1,6 @@
 import RodapeLoja from './RodapeLoja'
-import { NA_LOJA, ORIGEM_PORTAL, acessoLoja } from '../../lib/storeHost'
+import { LOJA_FECHADA, NA_LOJA, acessoLoja } from '../../lib/storeHost'
+import { useAvisoLojaBeta, useCompraLiberada } from './acessoLoja'
 // Peças visuais da LDI Store: moldura (barra de cima, abas do celular e rodapé),
 // card de jogo com preço à vista, preço com economia, relógio de oferta,
 // coração da lista de desejos, botão do carrinho e o player de mídia.
@@ -50,7 +51,7 @@ export const Ico = ({ nome, cheio = false }) => (
 // Desktop: barra com marca, seções, busca e ícones (desejos, carrinho, conta).
 // Celular: a mesma barra enxuta em cima e quatro abas embaixo, no polegar.
 export function MolduraLoja({ children, aba, busca, onBusca, semBusca = false, classe = '' }) {
-  const { t, locale } = useLanguage()
+  const { t } = useLanguage()
   const { user } = useAuth()
   const { lista: desejos } = useDesejos(user?.id)
   const { lista: carrinho } = useCarrinho()
@@ -59,6 +60,7 @@ export function MolduraLoja({ children, aba, busca, onBusca, semBusca = false, c
   const emOfertas = new URLSearchParams(search).get('preco') === 'promocao'
   const acesso = t(user ? 'store.acesso.area' : 'site.login.entrar')
   const navigate = useNavigate()
+  const [avisoBeta, fecharAvisoBeta] = useAvisoLojaBeta()
   useEffect(() => { definirUsuarioDaLoja(user?.id) }, [user?.id])
 
   const enviarBusca = (e) => {
@@ -71,15 +73,16 @@ export function MolduraLoja({ children, aba, busca, onBusca, semBusca = false, c
 
   return (
     <div className={`ls ${NA_LOJA ? '' : 'ls--portal'} ${classe}`}>
-      {LOJA_BETA && (
+      {(LOJA_BETA || LOJA_FECHADA) && (
         <p className="ls-beta" role="note"><b>{t('store.beta.selo')}</b><span>{t('store.beta.texto')}</span></p>
       )}
       <header className="ls-barra">
         <div className="ls-barra__dentro">
-          <a href={ORIGEM_PORTAL + (['pt', 'es'].includes(locale) ? '/' + locale + '/' : '/')} className="ls-marca" aria-label={t('store.marca')}>
+          {/* A logo leva ao início da própria loja (pedido do Isaias, 20/12; antes ia ao portal). */}
+          <Link to={ROTA_LOJA || '/'} className="ls-marca" aria-label={t('store.marca')}>
             <span className="ls-marca__ldi">{t('store.campos.marca')}</span>
             <span className="ls-marca__store">{t('store.campos.store')}</span>
-          </a>
+          </Link>
           <nav className="ls-barra__secoes" aria-label={t('store.marca')}>
             <NavLink end to={ROTA_LOJA || '/'} className="ls-barra__link">{t('store.nav.inicio')}</NavLink>
             <NavLink to={`${ROTA_LOJA}/buscar?preco=promocao`} className={({ isActive }) => `ls-barra__link${isActive && emOfertas ? ' active' : ''}`}>{t('store.nav.ofertas')}</NavLink>
@@ -121,6 +124,7 @@ export function MolduraLoja({ children, aba, busca, onBusca, semBusca = false, c
 
       <div className="ls-conteudo">{children}</div>
       <CamadaJogo />
+      {avisoBeta && <AvisoLojaBeta fechar={fecharAvisoBeta} />}
 
       <RodapeLoja />
 
@@ -217,10 +221,12 @@ export function BotaoCarrinho({ jogo, origem, compacto = false, classe = '' }) {
   const { tem, por } = useCarrinho()
   const navigate = useNavigate()
   const [estouro, estourar] = useEstouro('ciano')
+  const liberada = useCompraLiberada()
   if (!vendavel(jogo)) return null
   const dentro = tem(jogo.slug)
   const clicar = (e) => {
     e.preventDefault(); e.stopPropagation()
+    if (!liberada()) return
     if (dentro) navigate(`${ROTA_LOJA}/carrinho`)
     else { estourar(); por([jogo.slug], origem) }
   }
@@ -498,6 +504,27 @@ export function ParteDoDev({ estudio }) {
         </tbody>
       </table>
       <p className="ls-parte__nota">{t('store.parte.nota')}</p>
+    </div>
+  )
+}
+
+// Aviso de loja teste: aparece em qualquer clique de compra de quem não é admin.
+function AvisoLojaBeta({ fechar }) {
+  const { t } = useLanguage()
+  const botao = useRef(null)
+  useEffect(() => {
+    botao.current?.focus()
+    const tecla = (e) => { if (e.key === 'Escape') fechar() }
+    window.addEventListener('keydown', tecla)
+    return () => window.removeEventListener('keydown', tecla)
+  }, [fechar])
+  return (
+    <div className="ls-aviso-beta" onClick={fechar}>
+      <div className="ls-aviso-beta__caixa" role="alertdialog" aria-modal="true" aria-labelledby="ls-aviso-beta-titulo" onClick={(e) => e.stopPropagation()}>
+        <h2 id="ls-aviso-beta-titulo">{t('store.beta.aviso.titulo')}</h2>
+        <p>{t('store.beta.aviso.texto')}</p>
+        <button ref={botao} type="button" className="if-btn if-btn--primary" onClick={fechar}>{t('store.beta.aviso.ok')}</button>
+      </div>
     </div>
   )
 }

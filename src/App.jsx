@@ -14,6 +14,7 @@ import ErroLocal from './components/ErroLocal'
 import ScrollToTop from './components/ScrollToTop'
 import ScrollToTopOnNav from './components/ScrollToTopOnNav'
 import CookieBanner from './components/CookieBanner'
+import PortaoLoja from './pages/store/PortaoLoja'
 import DesktopShellBar from './components/DesktopShellBar/DesktopShellBar'
 import AnalyticsTracker from './components/AnalyticsTracker'
 import DebugLogTracker from './components/DebugLogTracker/DebugLogTracker'
@@ -256,6 +257,7 @@ export default function App() {
       )}
       <Suspense fallback={<div className="route-loading" aria-hidden="true" />}>
       <div role="main" id="main-content">
+      <PortaoLoja>
       <Routes>
         {/* A loja existe só no subdomínio: /ldi-store e /store (portal ou links velhos) vão pra store.illusionfight.com. */}
         <Route path="/ldi-store/*" element={<TrocarDominio loja />} />
@@ -385,6 +387,7 @@ export default function App() {
         <Route path="*" element={<NotFound />} />
         </>}
       </Routes>
+      </PortaoLoja>
       </div>
       <Footer hidden={readerMode || NA_LOJA} />
       <TrialBanner hidden={readerMode || NA_LOJA} />

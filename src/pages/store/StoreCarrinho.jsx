@@ -3,6 +3,7 @@
 // pelo Creem (docs/agentes/LOJA_LDI.md); até lá o botão só registra a intenção.
 import { useMemo, useRef, useState } from 'react'
 import { CheckoutCreemDemo } from './CreemDemo'
+import { useCompraLiberada } from './acessoLoja'
 import { abrirCheckoutCreem, useCheckoutReal } from './creem'
 import { useAuth } from '../../context/AuthContext'
 import { Carteira, useCupons } from './Cupons'
@@ -24,6 +25,7 @@ export default function StoreCarrinho() {
   const [revisao, revisar] = useState(null)
   const processando = useRef(false)
   const { user } = useAuth()
+  const compraLiberada = useCompraLiberada()
   const comCreem = useCheckoutReal()
   const [indoAoCreem, setIndoAoCreem] = useState(false)
   const preferida = moedaDaLoja(locale)
@@ -60,6 +62,7 @@ export default function StoreCarrinho() {
   // Antes o botão só ficava desligado e o cliente não sabia o que fazer.
   const pagarSo = (jogo) => {
     if (compra || processando.current) return
+    if (!compraLiberada()) return
     if (!user) { avisar({ texto: t('store.creem.real.login') }); return }
     registrarEvento('checkout', { jogo: jogo.slug, params: { itens: 1, simulada: false, misto: true } })
     irAoCreem(jogo)
@@ -69,6 +72,7 @@ export default function StoreCarrinho() {
   // compra simulada, com comemoração, XP e os jogos indo para a biblioteca.
   const pagar = () => {
     if (compra || processando.current) return
+    if (!compraLiberada()) return
     const pedido = contaDoCarrinho(lista, jogos, preferida)
     const atual = carteira?.calcular(Date.now(), pedido) ?? pedido
     if (atual.total !== total || atual.ativo?.id !== cupom?.id || pedido.moeda !== moeda ||

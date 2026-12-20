@@ -1220,8 +1220,13 @@
       }
     },
     "beta": {
-      "selo": "Beta · em construção",
-      "texto": "Compras e painéis são simulação: nada é cobrado."
+      "selo": "Beta fechado · protótipo",
+      "texto": "Loja de teste: os jogos ainda não estão à venda e nada é cobrado.",
+      "aviso": {
+        "titulo": "Esta é uma loja teste",
+        "texto": "A LDI Store está em beta fechado: é um protótipo para testar a experiência. Os jogos ainda não estão à venda e nenhuma compra é feita nem cobrada.",
+        "ok": "Entendi"
+      }
     },
     "decisao": {
       "rotulo": "Decisão rápida",
@@ -1659,6 +1664,36 @@
       "titulo": "Página não encontrada",
       "texto": "Essa página não existe na LDI Store. O link pode estar quebrado ou ter mudado de lugar.",
       "portal": "Procurava o Lutas de Ilusão? Abrir no portal"
+    },
+    "fechada": {
+      "selo": "Em breve",
+      "titulo": "Uma nova loja indie de luxo está nascendo",
+      "texto": "A LDI Store é a boutique dos jogos independentes: poucos jogos, escolhidos a dedo, cada um testado por gente de verdade. Estamos afinando os últimos detalhes.",
+      "sem_acesso": "Sua conta ainda não tem acesso ao beta da LDI Store. Fale com a equipe LDI para pedir um convite.",
+      "entrar": "Entrar",
+      "trocar": "Entrar com outra conta",
+      "portal": "Ir para o portal Lutas de Ilusão",
+      "equipe": "Faz parte da equipe ou recebeu um convite?",
+      "seo_titulo": "LDI Store · A nova boutique de jogos indie está chegando",
+      "seo_resumo": "Uma nova loja indie de luxo está nascendo: curadoria de verdade, sem DRM, demo no navegador e 90% do líquido para quem cria. Em breve.",
+      "pilares": {
+        "p1": {
+          "titulo": "Curadoria de verdade",
+          "texto": "No máximo cinco jogos por gênero. Só entra o que a equipe jogou e aprovou."
+        },
+        "p2": {
+          "titulo": "Sem DRM",
+          "texto": "Comprou, é seu. Baixe e jogue sem depender da loja."
+        },
+        "p3": {
+          "titulo": "Demo antes de comprar",
+          "texto": "Todo jogo tem demo para jogar no navegador."
+        },
+        "p4": {
+          "titulo": "Quem cria ganha mais",
+          "texto": "90% do valor líquido de cada venda vai para o estúdio."
+        }
+      }
     }
   }
 }

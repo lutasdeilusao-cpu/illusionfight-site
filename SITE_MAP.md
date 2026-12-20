@@ -1,7 +1,7 @@
 # ILLUSIONFIGHT.COM — MAPA DO SITE E DO PROJETO
 
 > Referência do estado atual do projeto para navegação humana e contexto de IA.
-> `SITE_VERSION` **10.489.7**.
+> `SITE_VERSION` **10.489.8**.
 > Última atualização: 19/12/2026.
 > Este documento descreve só o que existe hoje. Histórico de mudanças não pertence aqui.
 > Regras de trabalho, arquivos proibidos e decisões arquiteturais: `AGENTS.md`.
@@ -140,6 +140,7 @@ Componentes montados globalmente por `App.jsx`: `AnalyticsPageView`, `AfinidadeT
 | `store.illusionfight.com/criador` | Vendas diárias e por jogo do estúdio convidado, filtros de período, modo e moeda (10.489.6); aba Creators com a porcentagem por jogo, convite e lista de creators (10.489.6) | `src/pages/store/StoreCriador.jsx` | Parceiro ou admin da LDI Company |
 | `store.illusionfight.com/creator` | Creator da loja (afiliados): perfil, link próprio por jogo, cópias vendidas, ganho por cópia, aceite de convite do estúdio. `/creators` na loja redireciona pra cá; não é a área Creators do portal | `src/pages/store/StoreCreator.jsx`, `src/pages/store/creators.jsx`, `src/pages/store/afiliados.js` | 10.489.6 |
 | `store.illusionfight.com/como-voce-recebe` | Guia de pagamentos | `src/pages/store/StoreComoRecebe.jsx` | 10.489.6 |
+| `store.illusionfight.com/` e iniciais por idioma, para quem não é admin nem convidado | Loja fechada (LOJA_FECHADA): página pública "em breve" indexada; o resto da loja só com login de admin ou convidado (migration 078) | `src/pages/store/PortaoLoja.jsx`, `src/pages/store/StoreEmBreve.jsx`, `src/pages/store/acessoLoja.js` | 10.489.8 |
 | `store.illusionfight.com/*` (caminho desconhecido) e `/central` para quem não é admin | 404 da própria loja, sem índice, com saída para o portal (antes caía no portal) | `src/pages/store/StoreNaoEncontrada.jsx` | 10.489.7 |
 | `store.illusionfight.com/central` | Central da loja (sem link em lugar nenhum): submissões, todas as lojas, jogos, pedidos e eventos. Quem não é admin vê a página 404 | `src/pages/store/StoreCentral.jsx` | Só admin |
 | `/games/toptrumps` | Super Trunfo oficial (Confronto 6.7.16: foco espacial, inspeção do deck, retomada de partida, abertura clássica, cassino, torres com modificadores de replay, copas com ranking local, blefe, cofre, reações na mesa, toast de conquistas e controle de reset por slot) | `src/pages/games/TopTrumps/confronto/Confronto.jsx` | Público |
@@ -445,7 +446,7 @@ Fonte única: `src/config/version.js`. Versão atual de cada módulo.
 
 | Constante | Módulo | Versão |
 |---|---|---:|
-| `SITE_VERSION` | Site global | **10.489.7** |
+| `SITE_VERSION` | Site global | **10.489.8** |
 | `PP_VERSION` | Pesadelo Particular | 2.3.2 |
 | `LDI_VERSION` | Lendas do LDI | **3.67.3** |
 | `JACK_PREVIEW_VERSION` | Jack Dream Beer (campanha Marelia 1951) | 0.14.17 |

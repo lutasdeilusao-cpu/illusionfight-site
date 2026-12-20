@@ -1220,8 +1220,13 @@
       }
     },
     "beta": {
-      "selo": "Beta · under construction",
-      "texto": "Purchases and dashboards are simulated: nothing is charged."
+      "selo": "Closed beta · prototype",
+      "texto": "Test store: games are not on sale yet and nothing is charged.",
+      "aviso": {
+        "titulo": "This is a test store",
+        "texto": "The LDI Store is in closed beta: it is a prototype to test the experience. Games are not on sale yet, and no purchase is made or charged.",
+        "ok": "Got it"
+      }
     },
     "decisao": {
       "rotulo": "Quick decision",
@@ -1659,6 +1664,36 @@
       "titulo": "Page not found",
       "texto": "This page doesn't exist in the LDI Store. The link may be broken or may have moved.",
       "portal": "Looking for Lutas de Ilusão? Open it on the portal"
+    },
+    "fechada": {
+      "selo": "Coming soon",
+      "titulo": "A new luxury indie store is being born",
+      "texto": "The LDI Store is the boutique for independent games: few games, hand-picked, each one tested by real people. We are polishing the final details.",
+      "sem_acesso": "Your account doesn't have access to the LDI Store beta yet. Contact the LDI team to ask for an invite.",
+      "entrar": "Sign in",
+      "trocar": "Sign in with another account",
+      "portal": "Go to the Lutas de Ilusão portal",
+      "equipe": "Part of the team or got an invite?",
+      "seo_titulo": "LDI Store · The new indie game boutique is coming",
+      "seo_resumo": "A new luxury indie store is being born: real curation, no DRM, browser demos and 90% of the net to the people who make the games. Coming soon.",
+      "pilares": {
+        "p1": {
+          "titulo": "Real curation",
+          "texto": "At most five games per genre. Only what the team has played and approved gets in."
+        },
+        "p2": {
+          "titulo": "No DRM",
+          "texto": "Buy it, it's yours. Download and play without depending on the store."
+        },
+        "p3": {
+          "titulo": "Demo before you buy",
+          "texto": "Every game has a demo you can play in the browser."
+        },
+        "p4": {
+          "titulo": "Creators earn more",
+          "texto": "90% of the net value of every sale goes to the studio."
+        }
+      }
     }
   }
 }

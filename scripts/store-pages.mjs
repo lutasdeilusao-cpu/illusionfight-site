@@ -1,4 +1,5 @@
 import { IDIOMAS_LOJA, prefixo as prefixoLoja } from '../src/i18n/idiomasLoja.js'
+import { LOJA_FECHADA } from '../src/lib/storeHost.js'
 // Rodar depois do prerender. Cloudflare Pages usa index.html como fallback da SPA.
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -36,7 +37,50 @@ const SEGURANCA = [
 ]
 writeFileSync(loja + '/_headers', '/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/*\n' + SEGURANCA.map(h => '  ' + h + '\n').join(''))
 writeFileSync(loja + '/_redirects', 'https://ldi-store.pages.dev/* ' + origem + '/:splat 301\n')
-for (const prefixo of IDIOMAS_LOJA.map(prefixoLoja)) {
+// Loja fechada (LOJA_FECHADA, pedido do Isaias em 20/12/2026): o público vê a página
+// "em breve" (StoreEmBreve). A inicial de cada idioma fica indexada, com o texto do
+// em breve no HTML, dados estruturados e prévia caprichada (WhatsApp, redes). As
+// outras páginas perdem o texto dos jogos, saem do índice (noindex, follow) e apontam
+// o canonical para a inicial. O sitemap só lista as iniciais. Para reabrir: flag false.
+const att = v => String(v).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')
+const txt = v => String(v).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+const textosLoja = id => JSON.parse(readFileSync(resolve('src/i18n/store/' + id + '.json'), 'utf8')).store.fechada
+const arteDe = id => ['en', 'pt', 'es', 'fr'].includes(id) ? id : 'en'
+function paginaFechada(html, id, inicial) {
+  const f = textosLoja(id)
+  const casa = origem + prefixoLoja(id) + '/'
+  const imagem = origem + '/og/loja/breve-' + arteDe(id) + '.jpg'
+  const corpo = '<main data-seo-static><h1>' + txt(f.titulo) + '</h1><p>' + txt(f.texto) + '</p><ul>' +
+    Object.values(f.pilares).map(p => '<li><b>' + txt(p.titulo) + '</b> ' + txt(p.texto) + '</li>').join('') + '</ul></main>'
+  const dados = '<script type="application/ld+json">' + JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebSite', name: 'LDI Store', url: casa, inLanguage: id, description: f.seo_resumo },
+      { '@type': 'Organization', name: 'LDI', url: 'https://illusionfight.com', brand: { '@type': 'Brand', name: 'LDI Store' } },
+    ],
+  }).replaceAll('<', '\\u003c') + '</script>'
+  let saida = html
+    .replace(/<div id="ldi-rotate-lock"[\s\S]*?<\/script>/, '')
+    .replaceAll(/<main data-seo-static[^>]*>[\s\S]*?<\/main>/g, '')
+    .replaceAll(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '')
+    .replace(/<title>[\s\S]*?<\/title>/, '<title>' + txt(f.seo_titulo) + '</title>')
+    .replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="' + (inicial ? 'index, follow' : 'noindex, follow') + '">')
+    .replace(/<meta name="description"[^>]*>/, '<meta name="description" content="' + att(f.seo_resumo) + '">')
+    .replace(/<meta property="og:title"[^>]*>/, '<meta property="og:title" content="' + att(f.seo_titulo) + '">')
+    .replace(/<meta property="og:description"[^>]*>/, '<meta property="og:description" content="' + att(f.seo_resumo) + '">')
+    .replace(/<meta property="og:image" [^>]*>/, '<meta property="og:image" content="' + imagem + '">')
+    .replace(/<meta property="og:image:alt"[^>]*>/, '<meta property="og:image:alt" content="' + att(f.seo_titulo) + '">')
+    .replace(/<meta name="twitter:title"[^>]*>/, '<meta name="twitter:title" content="' + att(f.seo_titulo) + '">')
+    .replace(/<meta name="twitter:description"[^>]*>/, '<meta name="twitter:description" content="' + att(f.seo_resumo) + '">')
+    .replace(/<meta name="twitter:image"[^>]*>/, '<meta name="twitter:image" content="' + imagem + '">')
+    .replace(/<meta property="og:site_name"[^>]*>/, '<meta property="og:site_name" content="LDI Store">')
+    .replaceAll(/href="(\/(?:pt|es))?\/ldi-store\//g, 'href="$1/')
+  if (!inicial) saida = saida.replace(/<link rel="canonical"[^>]*>/, '<link rel="canonical" href="' + casa + '">')
+  else saida = saida.replace('<div id="root"></div>', '<div id="root">' + corpo + '</div>').replace('</head>', dados + '</head>')
+  return saida
+}
+for (const id of IDIOMAS_LOJA) {
+  const prefixo = prefixoLoja(id)
   const fonte = dist + prefixo + '/ldi-store'
   const destino = loja + prefixo
   cpSync(fonte, destino, { recursive: true })
@@ -51,6 +95,7 @@ for (const prefixo of IDIOMAS_LOJA.map(prefixoLoja)) {
   }
   andar(destino)
   for (const arquivo of paginas) {
+    if (LOJA_FECHADA) { writeFileSync(arquivo, paginaFechada(readFileSync(arquivo, 'utf8'), id, arquivo === destino + '/index.html')); continue }
     if (!readFileSync(arquivo, 'utf8').includes('data-seo-static')) continue
     const html = readFileSync(arquivo, 'utf8')
       .replace(/<div id="ldi-rotate-lock"[\s\S]*?<\/script>/, '')
@@ -84,4 +129,11 @@ for (const prefixo of ['', '/pt', '/es']) {
 <noscript><meta http-equiv="refresh" content="0;url=${url}"></noscript>`)
     }
   }
+}
+// Fechada: o sitemap só lista as iniciais (o em breve), com os idiomas alternativos.
+if (LOJA_FECHADA) {
+  const alternativos = IDIOMAS_LOJA.map(id => `<xhtml:link rel="alternate" hreflang="${id}" href="${origem}${prefixoLoja(id)}/"/>`).join('')
+  const hoje = new Date().toISOString().slice(0, 10)
+  writeFileSync(loja + '/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
+    IDIOMAS_LOJA.map(id => `<url><loc>${origem}${prefixoLoja(id)}/</loc><lastmod>${hoje}</lastmod>${alternativos}</url>`).join('\n') + '\n</urlset>\n')
 }

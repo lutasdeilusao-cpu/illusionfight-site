@@ -8,6 +8,7 @@ import { usePosse } from './creem'
 import { AvaliacoesSteam, ExtrasMachick, GuiaMachick } from './Machick'
 import { VitrineCupons } from './Cupons'
 import { Helmet } from 'react-helmet-async'
+import { useCompraLiberada } from './acessoLoja'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { guardarRef } from './afiliados'
 import { useLanguage } from '../../context/LanguageContext'
@@ -27,6 +28,7 @@ export default function StoreJogo() {
   const jogos = useCatalogo()
   const jogo = jogoPorSlug(jogos, slug)
   const { por, tem } = useCarrinho()
+  const compraLiberada = useCompraLiberada()
   const navigate = useNavigate()
   const [Aviso, avisar] = useAviso()
   const [preferida, selecionar] = useState()
@@ -94,6 +96,7 @@ export default function StoreJogo() {
 
   // Comprar agora = põe no carrinho e já leva pra lá.
   const comprarAgora = () => {
+    if (!compraLiberada()) return
     registrarEvento('comprar', { jogo: jogo.slug })
     por([jogo.slug], 'comprar_agora')
     navigate(`${ROTA_LOJA}/carrinho`)
@@ -107,6 +110,7 @@ export default function StoreJogo() {
     } catch { /* cancelou */ }
   }
   const levarPacote = () => {
+    if (!compraLiberada()) return
     por(pacote.jogos, 'compre_junto')
     avisar({ texto: t('store.junto.adicionado'), link: { to: `${ROTA_LOJA}/carrinho`, texto: t('store.carrinho.ver') } })
   }

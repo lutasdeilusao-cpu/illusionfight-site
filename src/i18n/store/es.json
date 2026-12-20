@@ -1220,8 +1220,13 @@
       }
     },
     "beta": {
-      "selo": "Beta · en construcción",
-      "texto": "Las compras y los paneles son simulación: no se cobra nada."
+      "selo": "Beta cerrada · prototipo",
+      "texto": "Tienda de prueba: los juegos aún no están a la venta y no se cobra nada.",
+      "aviso": {
+        "titulo": "Esta es una tienda de prueba",
+        "texto": "La LDI Store está en beta cerrada: es un prototipo para probar la experiencia. Los juegos aún no están a la venta y no se realiza ni se cobra ninguna compra.",
+        "ok": "Entendido"
+      }
     },
     "decisao": {
       "rotulo": "Decisión rápida",
@@ -1659,6 +1664,36 @@
       "titulo": "Página no encontrada",
       "texto": "Esta página no existe en la LDI Store. Puede que el enlace esté roto o haya cambiado de lugar.",
       "portal": "¿Buscabas Lutas de Ilusão? Ábrelo en el portal"
+    },
+    "fechada": {
+      "selo": "Próximamente",
+      "titulo": "Está naciendo una nueva tienda indie de lujo",
+      "texto": "La LDI Store es la boutique de los juegos independientes: pocos juegos, elegidos a mano, cada uno probado por personas de verdad. Estamos puliendo los últimos detalles.",
+      "sem_acesso": "Tu cuenta aún no tiene acceso a la beta de la LDI Store. Habla con el equipo de LDI para pedir una invitación.",
+      "entrar": "Iniciar sesión",
+      "trocar": "Entrar con otra cuenta",
+      "portal": "Ir al portal Lutas de Ilusão",
+      "equipe": "¿Eres del equipo o recibiste una invitación?",
+      "seo_titulo": "LDI Store · Llega la nueva boutique de juegos indie",
+      "seo_resumo": "Está naciendo una nueva tienda indie de lujo: curaduría de verdad, sin DRM, demos en el navegador y el 90% del neto para quien crea. Próximamente.",
+      "pilares": {
+        "p1": {
+          "titulo": "Curaduría de verdad",
+          "texto": "Como máximo cinco juegos por género. Solo entra lo que el equipo jugó y aprobó."
+        },
+        "p2": {
+          "titulo": "Sin DRM",
+          "texto": "Lo compras, es tuyo. Descárgalo y juega sin depender de la tienda."
+        },
+        "p3": {
+          "titulo": "Demo antes de comprar",
+          "texto": "Cada juego tiene una demo para jugar en el navegador."
+        },
+        "p4": {
+          "titulo": "Quien crea gana más",
+          "texto": "El 90% del valor neto de cada venta va al estudio."
+        }
+      }
     }
   }
 }

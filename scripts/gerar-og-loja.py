@@ -175,6 +175,48 @@ def capa_de_jogo(fundo, logo, frase, rotulo='LDI STORE'):
     return base
 
 
+# Prévia da loja fechada (LOJA_FECHADA): selo dourado de "em breve" e a promessa da nova loja.
+BREVE = {
+    'en': {'selo': 'COMING SOON', 'linha1': 'A new luxury indie', 'linha2': 'store is being born'},
+    'pt': {'selo': 'EM BREVE', 'linha1': 'Uma nova loja indie', 'linha2': 'de luxo está nascendo'},
+    'es': {'selo': 'PRÓXIMAMENTE', 'linha1': 'Nace una nueva tienda', 'linha2': 'indie de lujo'},
+    'fr': {'selo': 'BIENTÔT', 'linha1': 'Une boutique indé', 'linha2': 'de luxe est née'},
+}
+OURO = (232, 194, 122)
+
+
+def capa_em_breve(idioma):
+    tx, bt = TEXTOS[idioma], BREVE[idioma]
+    base = fundo_base()
+    colar_cartao(base, ARTE['lendas_briga'], (900, 70, 250, 300))
+    colar_cartao(base, ARTE['tama_hero'], (610, 150, 420, 236))
+    colar_cartao(base, ARTE['lendas_ringue'], (880, 330, 270, 236))
+    veu = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    dv = ImageDraw.Draw(veu)
+    for x in range(0, 760):
+        a = int(240 * max(0, 1 - x / 760) ** 1.3)
+        dv.line([(x, 0), (x, H)], fill=FUNDO + (a,))
+    base.paste(veu, (0, 0), veu)
+    marca(base, 64, 80)
+    d = ImageDraw.Draw(base)
+    fs = fonte('BarlowCondensed-ExtraBold.ttf', 26)
+    w = d.textlength(bt['selo'], font=fs) + 40
+    d.rectangle([64, 218, 64 + w, 258], outline=OURO, width=2)
+    d.ellipse([80, 233, 90, 243], fill=OURO)
+    d.text((100, 222), bt['selo'], font=fs, fill=OURO)
+    titulo = fonte('BarlowCondensed-ExtraBold.ttf', 70)
+    for t in (titulo,):
+        while max(d.textlength(bt['linha1'], font=t), d.textlength(bt['linha2'], font=t)) > 640 and t.size > 50:
+            t = fonte('BarlowCondensed-ExtraBold.ttf', t.size - 2)
+        titulo = t
+    d.text((64, 282), bt['linha1'], font=titulo, fill=TEXTO, stroke_width=2, stroke_fill=FUNDO)
+    d.text((64, 282 + titulo.size + 6), bt['linha2'], font=titulo, fill=CIANO, stroke_width=2, stroke_fill=FUNDO)
+    chips(base, 64, 470, tx['chips'])
+    d.text((64, 548), 'store.illusionfight.com', font=fonte('BarlowCondensed-ExtraBold.ttf', 30), fill=TEXTO_2)
+    moldura(base)
+    return base
+
+
 def salvar(img, nome):
     SAIDA.mkdir(parents=True, exist_ok=True)
     img.convert('RGB').save(SAIDA / nome, 'JPEG', quality=86, optimize=True, progressive=True)
@@ -182,6 +224,11 @@ def salvar(img, nome):
 
 
 if __name__ == '__main__':
+    import sys
+    if '--breve' in sys.argv:
+        for idioma in BREVE:
+            salvar(capa_em_breve(idioma), f'breve-{idioma}.jpg')
+        sys.exit(0)
     for idioma in TEXTOS:
         salvar(capa_da_loja(idioma), f'home-{idioma}.jpg')
     import json
