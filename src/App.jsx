@@ -279,8 +279,9 @@ export default function App() {
           <Route path="/creators" element={<Creators />} />
           <Route path="/creators/destaques" element={<CreatorsDestaques />} />
           <Route path="/creator" element={<Navigate to="/creators" replace />} />
+          {['termos', 'privacidade', 'contato'].map(pagina => <Route key={pagina} path={'/' + pagina} element={<Institucional key={pagina} pagina={pagina} />} />)}
           <Route path="/perfil" element={<Perfil />} />
-          {['games','personagens','historias','livro','assinar','autor','musicas','watch','universos','mundo','webtoon','loja','leaderboard','quiz','prototype','custos','termos','privacidade','faq','contato','web-shard','calendario'].map(path =>
+          {['games','personagens','historias','livro','assinar','autor','musicas','watch','universos','mundo','webtoon','loja','leaderboard','quiz','prototype','custos','faq','web-shard','calendario'].map(path =>
             <Route key={path} path={'/' + path + '/*'} element={<TrocarDominio />} />)}
           <Route path="*" element={<TrocarDominio />} />
         </> : <>

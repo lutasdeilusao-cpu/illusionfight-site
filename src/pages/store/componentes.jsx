@@ -1,4 +1,5 @@
-import { NA_LOJA, acessoLoja } from '../../lib/storeHost'
+import RodapeLoja from './RodapeLoja'
+import { NA_LOJA, ORIGEM_PORTAL, acessoLoja } from '../../lib/storeHost'
 // Peças visuais da LDI Store: moldura (barra de cima, abas do celular e rodapé),
 // card de jogo com preço à vista, preço com economia, relógio de oferta,
 // coração da lista de desejos, botão do carrinho e o player de mídia.
@@ -46,7 +47,7 @@ export const Ico = ({ nome, cheio = false }) => (
 // Desktop: barra com marca, seções, busca e ícones (desejos, carrinho, conta).
 // Celular: a mesma barra enxuta em cima e quatro abas embaixo, no polegar.
 export function MolduraLoja({ children, aba, busca, onBusca, semBusca = false, classe = '' }) {
-  const { t } = useLanguage()
+  const { t, locale } = useLanguage()
   const { user } = useAuth()
   const { lista: desejos } = useDesejos(user?.id)
   const { lista: carrinho } = useCarrinho()
@@ -70,10 +71,10 @@ export function MolduraLoja({ children, aba, busca, onBusca, semBusca = false, c
       )}
       <header className="ls-barra">
         <div className="ls-barra__dentro">
-          <Link to={ROTA_LOJA || '/'} className="ls-marca" aria-label={t('store.marca')}>
+          <a href={ORIGEM_PORTAL + (locale === 'en' ? '/' : '/' + locale + '/')} className="ls-marca" aria-label={t('store.marca')}>
             <span className="ls-marca__ldi">LDI</span>
             <span className="ls-marca__store">STORE</span>
-          </Link>
+          </a>
           <nav className="ls-barra__secoes" aria-label={t('store.marca')}>
             <NavLink end to={ROTA_LOJA || '/'} className="ls-barra__link">{t('store.nav.inicio')}</NavLink>
             <NavLink to={`${ROTA_LOJA}/buscar?preco=promocao`} className="ls-barra__link">{t('store.nav.ofertas')}</NavLink>
@@ -116,23 +117,7 @@ export function MolduraLoja({ children, aba, busca, onBusca, semBusca = false, c
       <div className="ls-conteudo">{children}</div>
       <CamadaJogo />
 
-      <footer className="ls-rodape">
-        <div className="ls-rodape__dentro">
-          <div className="ls-rodape__marca">
-            <span className="ls-marca"><span className="ls-marca__ldi">LDI</span><span className="ls-marca__store">STORE</span></span>
-            <p>{t('store.rodape.frase')}</p>
-          </div>
-          <nav className="ls-rodape__links" aria-label={t('store.rodape.titulo')}>
-            <Link to={`${ROTA_LOJA}/envie-seu-jogo`}>{t('store.nav.envie')}</Link>
-            <Link to={`${ROTA_LOJA}/launcher`}>{t('store.nav.launcher')}</Link>
-            <Link to={`${ROTA_LOJA}/painel-demo`}>{t('store.rodape.painel_demo')}</Link>
-            <Link to={`${ROTA_LOJA}/conta`}>{t('store.nav.conta')}</Link>
-            <Link to={`${ROTA_LOJA}/criador`}>{t('store.rodape.parceiro')}</Link>
-            <Link to="/termos">{t('store.rodape.termos')}</Link>
-            <Link to="/privacidade">{t('store.rodape.privacidade')}</Link>
-          </nav>
-        </div>
-      </footer>
+      <RodapeLoja />
 
       <nav className="ls-abas" aria-label={t('store.marca')}>
         <NavLink end to={ROTA_LOJA || '/'} className={`ls-aba${aba === 'inicio' ? ' is-on' : ''}`}><Ico nome="casa" /><span>{t('store.nav.inicio')}</span></NavLink>

@@ -132,8 +132,8 @@ Componentes montados globalmente por `App.jsx`: `AnalyticsPageView`, `AfinidadeT
 | `/games/web` | Vitrine dos jogos web grátis, os 3 da Temporada 1 (Gangues, Lendas, Super Trunfo); admin vê a lista dos fora do catálogo | `src/pages/games/GamesWeb.jsx` | Público |
 | `/games/consoles` | Vitrine dos jogos de console (linha 2027: Switch, PS5, Xbox, Steam, Android, iOS), lida de `consoles/catalogo.js` | `src/pages/games/consoles/Consoles.jsx` | Público |
 | `/games/consoles/:slug` | Página de cada jogo de console (história, trailer do YouTube, bicos, pets, plataformas). Hoje: `ldi-tama` | `src/pages/games/consoles/JogoConsole.jsx` | Público |
-| `store.illusionfight.com/login`, `store.illusionfight.com/cadastro` | Cliente, desenvolvedor ou creator | `src/pages/store/StoreAcesso.jsx` | 10.488.36 |
-| `store.illusionfight.com/`, `store.illusionfight.com/buscar`, `store.illusionfight.com/:slug` | Vitrine LDI e parceiros. A loja existe só no subdomínio: illusionfight.com/ldi-store/* e /store/* redirecionam pra cá preservando caminho, idioma e busca | `src/pages/store/LdiStore.jsx`, `src/pages/store/StoreJogo.jsx`, `src/App.jsx` | 10.488.36 |
+| `store.illusionfight.com/login`, `store.illusionfight.com/cadastro` | Cliente, desenvolvedor ou creator | `src/pages/store/StoreAcesso.jsx` | 10.488.37 |
+| `store.illusionfight.com/`, `store.illusionfight.com/buscar`, `store.illusionfight.com/:slug` | Vitrine LDI e parceiros. A loja existe só no subdomínio: illusionfight.com/ldi-store/* e /store/* redirecionam pra cá preservando caminho, idioma e busca | `src/pages/store/LdiStore.jsx`, `src/pages/store/StoreJogo.jsx`, `src/App.jsx` | 10.488.37 |
 | `store.illusionfight.com/conta`, `store.illusionfight.com/desejos` | Biblioteca com download privado e lista de desejos | `src/pages/store/Vitrine.jsx` | 10.488.29 |
 | `store.illusionfight.com/envie-seu-jogo` | Submissões protegidas por Turnstile | `src/pages/store/StoreEnvie.jsx` | 10.488.29 |
 | `store.illusionfight.com/carrinho`, `store.illusionfight.com/painel-demo`, `store.illusionfight.com/launcher`, `store.illusionfight.com/:slug/demo` | Redirecionamento à vitrine | `src/App.jsx` | 10.488.29 |
