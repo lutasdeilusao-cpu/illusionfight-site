@@ -36,26 +36,5 @@
     "Deixa essa night rolar.mp3": "Deixa Essa Night Rolar",
     "O Dia Depois Do Julgamento - Isaias Leal Music.mp3": "O Dia Depois do Julgamento"
   },
-  "bloqueios": [
-    {
-      "musica_t1": 1,
-      "arquivos": [
-        "Lutas de Ilusão(Opening) - Isaias Leal Music.mp3",
-        "Luchas de ilusión (Opening) - Isaias Leal Music.mp3",
-        "Illusion Fight (Opening)  - Isaias Leal Music.mp3"
-      ],
-      "fecha_em": "2026-11-01",
-      "conta": "2106-12-15",
-      "publico": "2107-01-15"
-    },
-    {
-      "musica_t1": 2,
-      "arquivos": [
-        "O Dia Depois Do Julgamento - Isaias Leal Music.mp3"
-      ],
-      "fecha_em": "2026-11-01",
-      "conta": "2107-01-15",
-      "publico": "2107-02-15"
-    }
-  ]
+  "bloqueios": []
 }
