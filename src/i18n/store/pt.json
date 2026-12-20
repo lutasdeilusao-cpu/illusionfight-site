@@ -61,7 +61,18 @@
       "cartao": "Cartão de teste",
       "confirmar": "Simular pagamento de {valor}",
       "cancelar": "Voltar ao carrinho",
-      "recibos": "Recibos de teste"
+      "recibos": "Recibos de teste",
+      "real": {
+        "pagar": "Pagar com Creem · modo de teste",
+        "indo": "Abrindo o Creem…",
+        "login": "Entre na sua conta para comprar: o jogo fica nela.",
+        "um_por_vez": "Este jogo tem pagamento real: compre um jogo por vez.",
+        "ja_tem": "Esse jogo já está na sua biblioteca.",
+        "erro": "Não deu para abrir o pagamento agora. Tente de novo em instantes.",
+        "confirmando": "Pagamento recebido. Confirmando com o Creem…",
+        "chegou": "Pronto! O jogo já está na sua biblioteca.",
+        "selo": "Comprado pelo Creem"
+      }
     },
     "machick": {
       "repetir": "Tentar reproduzir novamente",
@@ -423,7 +434,21 @@
         "salvo": "Store ID salvo.",
         "calendario": "Saque a partir de US$ 50, pago nos dias 1 e 15 de cada mês, depois de 7 a 12 dias de análise."
       },
-      "ainda_nao": "Ainda não é parceiro? Envie seu jogo"
+      "ainda_nao": "Ainda não é parceiro? Envie seu jogo",
+      "ao_vivo": {
+        "titulo": "Vendas ao vivo",
+        "quando": "Quando",
+        "jogo": "Jogo",
+        "bruto": "Pago",
+        "taxa": "Taxas",
+        "sua_parte": "Sua parte",
+        "status": "Status",
+        "teste": "teste",
+        "vazio": "Nenhuma venda ainda. Quando alguém comprar, aparece aqui na hora.",
+        "st_pago": "Pago",
+        "st_reembolsado": "Reembolsado",
+        "st_estornado": "Estornado"
+      }
     },
     "central": {
       "meta_title": "Central · LDI Store",

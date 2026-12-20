@@ -3,6 +3,8 @@
 // pelo Creem (docs/agentes/LOJA_LDI.md); até lá o botão só registra a intenção.
 import { useMemo, useRef, useState } from 'react'
 import { CheckoutCreemDemo } from './CreemDemo'
+import { abrirCheckoutCreem, useCheckoutReal } from './creem'
+import { useAuth } from '../../context/AuthContext'
 import { Carteira, useCupons } from './Cupons'
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
@@ -21,6 +23,9 @@ export default function StoreCarrinho() {
   const [Aviso, avisar] = useAviso()
   const [revisao, revisar] = useState(null)
   const processando = useRef(false)
+  const { user } = useAuth()
+  const comCreem = useCheckoutReal()
+  const [indoAoCreem, setIndoAoCreem] = useState(false)
   const preferida = moedaDaLoja(locale)
   const conta = contaDoCarrinho(lista, jogos, preferida)
   const { moeda } = conta
@@ -52,6 +57,22 @@ export default function StoreCarrinho() {
       revisar(null)
       cupons?.revalidar()
       avisar({ texto: t('store.cupons.revisar') })
+      return
+    }
+    // Checkout real (Creem, modo de teste): um jogo por pedido, conta logada.
+    const reais = pedido.itens.filter(j => comCreem.has(j.slug))
+    if (reais.length) {
+      if (!user) { avisar({ texto: t('store.creem.real.login') }); return }
+      if (pedido.itens.length > 1) { avisar({ texto: t('store.creem.real.um_por_vez') }); return }
+      registrarEvento('checkout', { jogo: reais[0].slug, params: { itens: 1, simulada: false } })
+      processando.current = true
+      setIndoAoCreem(true)
+      abrirCheckoutCreem(reais[0].slug).then(({ url, erro }) => {
+        if (url) { window.location.assign(url); return }
+        processando.current = false
+        setIndoAoCreem(false)
+        avisar({ texto: t(erro === 'ja_tem' ? 'store.creem.real.ja_tem' : 'store.creem.real.erro') })
+      })
       return
     }
     if (!revisao) registrarEvento('checkout', { params: { itens: conta.itens.length, total, moeda, simulada: compraSimulada(), cupom: cupom?.id } })
@@ -123,7 +144,7 @@ export default function StoreCarrinho() {
               {conta.cheio - total > 0 && <p className="ls-resumo__economia">{t('store.carrinho.economizou', { valor: dinheiro(conta.cheio - total) })}</p>}
               <p className="ls-resumo__dev"><Ico nome="coracao" cheio /> {t('store.carrinho.dev')}</p>
               {temExemplo && <p className="ls-resumo__aviso">{t('store.carrinho.aviso_exemplo')}</p>}
-              <button type="button" className="if-btn if-btn--primary ls-cta" onClick={pagar}>{t(compraSimulada() ? 'store.creem.continuar' : 'store.carrinho.pagar')}</button>
+              <button type="button" className="if-btn if-btn--primary ls-cta" onClick={pagar} disabled={indoAoCreem}>{t(indoAoCreem ? 'store.creem.real.indo' : conta.itens.some(j => comCreem.has(j.slug)) ? 'store.creem.real.pagar' : compraSimulada() ? 'store.creem.continuar' : 'store.carrinho.pagar')}</button>
               {!regional && <ul className="ls-compra__garantias">
                 <li><Ico nome="relogio" />{t('store.jogo.reembolso')}</li>
                 <li><Ico nome="baixar" />{t('store.jogo.sem_drm')}</li>

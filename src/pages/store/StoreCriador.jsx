@@ -10,6 +10,7 @@ import { supabase } from '../../lib/supabase'
 import { GENEROS, PLATAFORMAS } from './catalogo'
 import { CardJogo, MolduraLoja } from './componentes'
 import { Abas, GraficoDias, Kpi, TabelaPorJogo, dinheiro, pct } from './painel'
+import { usePedidosAoVivo } from './creem'
 import { DEMO_JOGOS_PARCEIRO, DEMO_PARCEIRO, demoResumo } from './demo'
 import { ROTA_LOJA, embedDoYoutube, capaDoYoutube, emModoDemo, formatarPreco, idDoYoutube } from './loja'
 import './LdiStore.css'
@@ -79,7 +80,11 @@ function PainelParceiro({ parceiro, jogos, resumo, demo, userId, onJogos, onParc
   const parte = 100 - parceiro.comissao_ldi
   const nomeDe = (slug) => jogos.find(j => j.slug === slug)?.dados?.nome || slug
   const visitas = resumo.por_jogo.reduce((s, l) => s + l.visitas, 0)
-  const v = resumo.vendas || {}
+  // Vendas ao vivo: cada pedido novo do webhook do Creem chega pelo Realtime.
+  const [vendasVivas, setVendasVivas] = useState(null)
+  const pedidos = usePedidosAoVivo(demo ? null : userId, () => supabase.rpc('store_resumo', { p_parceiro: userId, p_dias: 30 })
+    .then(({ data }) => { if (data?.vendas) setVendasVivas(data.vendas) }))
+  const v = vendasVivas || resumo.vendas || {}
 
   const abrirEditor = (jogo) => { setEditando(jogo || null); setAba('editor') }
 
@@ -103,6 +108,30 @@ function PainelParceiro({ parceiro, jogos, resumo, demo, userId, onJogos, onParc
           <h2 className="ls-titulo">{t('store.criador.resumo.por_jogo')}</h2>
           <TabelaPorJogo linhas={resumo.por_jogo} nomeDe={nomeDe} extra={{ titulo: t('store.central.tabela.status'), valor: (l) => t(`store.criador.status.${jogos.find(j => j.slug === l.jogo_slug)?.status || 'rascunho'}`) }} />
           <p className="lp-nota">{t('store.criador.resumo.regra', { pct: parte })}</p>
+          {!demo && (
+            <>
+              <h2 className="ls-titulo">{t('store.criador.ao_vivo.titulo')}</h2>
+              {pedidos.length ? (
+                <div className="lp-tabela-rola"><table className="lp-tabela">
+                  <thead><tr>
+                    <th>{t('store.criador.ao_vivo.quando')}</th><th>{t('store.criador.ao_vivo.jogo')}</th>
+                    <th>{t('store.criador.ao_vivo.bruto')}</th><th>{t('store.criador.ao_vivo.taxa')}</th>
+                    <th>{t('store.criador.ao_vivo.sua_parte')}</th><th>{t('store.criador.ao_vivo.status')}</th>
+                  </tr></thead>
+                  <tbody>{pedidos.map(pd => (
+                    <tr key={pd.id}>
+                      <td>{new Date(pd.criado_em).toLocaleString(locale === 'en' ? 'en-US' : locale === 'es' ? 'es-ES' : 'pt-BR')}</td>
+                      <td>{nomeDe(pd.jogo_slug)}{pd.modo === 'teste' ? ` · ${t('store.criador.ao_vivo.teste')}` : ''}</td>
+                      <td>{formatarPreco(pd.bruto_centavos, locale, pd.moeda)}</td>
+                      <td>-{formatarPreco(pd.taxa_centavos, locale, pd.moeda)}</td>
+                      <td>{formatarPreco(pd.parceiro_centavos, locale, pd.moeda)}</td>
+                      <td>{t(`store.criador.ao_vivo.st_${pd.status}`)}</td>
+                    </tr>))}
+                  </tbody>
+                </table></div>
+              ) : <p className="lp-vazio">{t('store.criador.ao_vivo.vazio')}</p>}
+            </>
+          )}
         </div>
       )}
 

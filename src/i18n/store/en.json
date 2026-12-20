@@ -61,7 +61,18 @@
       "cartao": "Test card",
       "confirmar": "Simulate payment of {valor}",
       "cancelar": "Back to cart",
-      "recibos": "Test receipts"
+      "recibos": "Test receipts",
+      "real": {
+        "pagar": "Pay with Creem · test mode",
+        "indo": "Opening Creem…",
+        "login": "Sign in to buy: the game is saved to your account.",
+        "um_por_vez": "This game has real checkout: buy one game at a time.",
+        "ja_tem": "This game is already in your library.",
+        "erro": "Could not open checkout right now. Try again shortly.",
+        "confirmando": "Payment received. Confirming with Creem…",
+        "chegou": "Done! The game is in your library.",
+        "selo": "Bought with Creem"
+      }
     },
     "machick": {
       "repetir": "Retry trailer",
@@ -426,7 +437,21 @@
         "salvo": "Store ID saved.",
         "calendario": "Withdrawals from US$ 50, paid on the 1st and 15th of each month, after a 7 to 12 day review."
       },
-      "ainda_nao": "Not a partner yet? Submit your game"
+      "ainda_nao": "Not a partner yet? Submit your game",
+      "ao_vivo": {
+        "titulo": "Live sales",
+        "quando": "When",
+        "jogo": "Game",
+        "bruto": "Paid",
+        "taxa": "Fees",
+        "sua_parte": "Your share",
+        "status": "Status",
+        "teste": "test",
+        "vazio": "No sales yet. When someone buys, it shows up here instantly.",
+        "st_pago": "Paid",
+        "st_reembolsado": "Refunded",
+        "st_estornado": "Charged back"
+      }
     },
     "central": {
       "meta_title": "Control room · LDI Store",

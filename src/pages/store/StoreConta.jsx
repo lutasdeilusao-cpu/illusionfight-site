@@ -4,9 +4,10 @@
 // simulada; no site, sem login, o progresso fica neste aparelho.
 import { useMemo, useState } from 'react'
 import { RecibosCreemDemo } from './CreemDemo'
+import { usePosse } from './creem'
 import { VitrineCupons } from './Cupons'
 import { Helmet } from 'react-helmet-async'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
 import { useAuth } from '../../context/AuthContext'
 import { GENEROS } from './catalogo'
@@ -38,7 +39,15 @@ export default function StoreConta() {
   const novidades = useMemo(() => jogos
     .filter(j => !s.biblioteca.some(b => b.slug === j.slug) && (j.generos || []).some(g => gostos.has(g)))
     .sort((a, b) => String(b.lancamento).localeCompare(String(a.lancamento))).slice(0, 3), [jogos, s.biblioteca, gostos])
-  const biblioteca = s.biblioteca.map(b => ({ ...b, jogo: jogos.find(j => j.slug === b.slug) })).filter(b => b.jogo)
+  // Compra real (Creem): o pagamento volta com ?compra=<slug> e a posse chega pelo webhook.
+  const [params] = useSearchParams()
+  const esperando = params.get('compra')
+  const posse = usePosse(user?.id, esperando)
+  const ativas = posse.filter(p => p.status === 'ativa')
+  const chegou = esperando && ativas.some(p => p.jogo_slug === esperando)
+  const reais = ativas.map(p => ({ slug: p.jogo_slug, em: p.criado_em, real: true }))
+  const biblioteca = [...reais, ...s.biblioteca.filter(b => !reais.some(r => r.slug === b.slug))]
+    .map(b => ({ ...b, jogo: jogos.find(j => j.slug === b.slug) })).filter(b => b.jogo)
 
   return (
     <MolduraLoja semBusca classe="ls--conta">
@@ -178,10 +187,11 @@ export default function StoreConta() {
             {demo && <p className="ls-sub">{t('store.conta.biblioteca_simulada')}</p>}
           </div>
         </header>
+        {esperando && <p className="ls-aviso" role="status">{t(chegou ? 'store.creem.real.chegou' : 'store.creem.real.confirmando')}</p>}
         <RecibosCreemDemo recibos={s.recibosDemo} />
         {biblioteca.length ? (
           <ul className="ls-desejos__lista">
-            {biblioteca.map(({ jogo, em }) => (
+            {biblioteca.map(({ jogo, em, real }) => (
               <li key={jogo.slug} className="ls-desejo-item ls-biblioteca-item">
                 <Link to={`${ROTA_LOJA}/${jogo.slug}`} className="ls-desejo-item__link">
                   <span className="ls-desejo-item__capa"><Capa jogo={jogo} /></span>
@@ -189,6 +199,7 @@ export default function StoreConta() {
                     <Selos jogo={jogo} />
                     <span className="ls-card__nome">{nomeDoJogo(jogo, locale)}</span>
                     <span className="ls-card__generos">{t('store.conta.comprado_em', { data: new Date(em).toLocaleDateString(locale === 'en' ? 'en-US' : locale === 'es' ? 'es-ES' : 'pt-BR') })}</span>
+                    {real && <span className="ls-card__generos">{t('store.creem.real.selo')}</span>}
                   </span>
                 </Link>
                 <button type="button" className="if-btn if-btn--ghost ls-biblioteca-item__baixar" disabled><Ico nome="baixar" />{t('store.conta.baixar_em_breve')}</button>
