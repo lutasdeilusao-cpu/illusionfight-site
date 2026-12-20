@@ -1,0 +1,334 @@
+/* ══════════════════════════════════════════════════════════════
+   LDI STORE · Poder de Decisão, Descoberta Gamificada e
+   Simulação Financeira Real (Creem MoR 90/10 + Stripe Connect)
+   Estética: boutique azul-marinho LDI, ciano/laranja/verde/âmbar,
+   zero style inline, mobile-first (360px → 1366px).
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Raio-X de Decisão Rápida na Página do Jogo ── */
+.ls-decisao {
+  display: grid;
+  gap: 14px;
+  padding: clamp(14px, 2.4vw, 22px);
+  border: 1px solid var(--ls-borda-forte);
+  border-radius: 14px;
+  background:
+    radial-gradient(520px 220px at 0% 0%, rgb(24 218 251 / .10), transparent 70%),
+    var(--ls-painel);
+  box-shadow: var(--ls-sombra);
+}
+.ls-decisao__topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ls-decisao__grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 720px) {
+  .ls-decisao__grade {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.ls-decisao__item {
+  display: grid;
+  gap: 4px;
+  padding: 11px 12px;
+  border: 1px solid var(--ls-borda);
+  border-radius: 10px;
+  background: rgb(4 11 26 / .55);
+}
+.ls-decisao__item small {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 700 .66rem var(--font-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ls-texto-3);
+}
+.ls-decisao__item small .ls-ico {
+  width: 14px;
+  height: 14px;
+  color: var(--ls-ciano);
+}
+.ls-decisao__item b {
+  font: 700 1rem/1.2 var(--font-display);
+  letter-spacing: .02em;
+  color: var(--ls-texto);
+}
+.ls-decisao__check {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--ls-borda);
+  border-radius: 10px;
+  background: rgb(24 218 251 / .05);
+}
+.ls-decisao__check-res {
+  display: grid;
+  gap: 2px;
+  font-size: .86rem;
+  color: var(--ls-texto-2);
+}
+.ls-decisao__check-res b {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ls-verde);
+}
+.ls-decisao__check-res.is-aviso b {
+  color: var(--ls-ambar);
+}
+.ls-decisao__check-res small {
+  font-size: .76rem;
+  color: var(--ls-texto-3);
+}
+
+/* ── Transparência Centavo a Centavo (Página do Jogo + Painéis) ── */
+.ls-fin {
+  display: grid;
+  gap: 14px;
+  padding: clamp(14px, 2.5vw, 22px);
+  border: 1px solid var(--ls-borda);
+  border-radius: 14px;
+  background:
+    radial-gradient(600px 220px at 100% 0%, rgb(70 224 138 / .08), transparent 68%),
+    var(--ls-painel);
+}
+.ls-fin__topo {
+  display: grid;
+  gap: 4px;
+}
+.ls-fin__canais {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ls-fin__canal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  font: 700 .76rem var(--font-display);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--ls-texto-2);
+  background: rgb(255 255 255 / .04);
+  border: 1px solid var(--ls-borda);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color .18s, background .18s, color .18s;
+}
+.ls-fin__canal:hover {
+  color: var(--ls-texto);
+  border-color: var(--ls-borda-forte);
+}
+.ls-fin__canal.is-on {
+  color: #03131c;
+  background: var(--ls-ciano);
+  border-color: var(--ls-ciano);
+  box-shadow: 0 0 16px rgb(24 218 251 / .32);
+}
+.ls-fin__extrato {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--ls-borda);
+  border-radius: 10px;
+  background: rgb(3 9 22 / .65);
+}
+.ls-fin__extrato > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: .88rem;
+  color: var(--ls-texto-2);
+}
+.ls-fin__extrato dt {
+  min-width: 0;
+}
+.ls-fin__extrato dd {
+  margin: 0;
+  font: 700 .88rem var(--font-mono);
+  white-space: nowrap;
+}
+.ls-fin__extrato .is-taxa dd {
+  color: var(--ls-texto-3);
+}
+.ls-fin__extrato .is-liquido {
+  padding-top: 8px;
+  border-top: 1px dashed var(--ls-borda);
+  color: var(--ls-texto);
+}
+.ls-fin__extrato .is-dev {
+  padding: 8px 10px;
+  margin: 2px -6px 0;
+  border-radius: 8px;
+  background: rgb(70 224 138 / .11);
+  border: 1px solid rgb(70 224 138 / .32);
+  color: #d8ffea;
+}
+.ls-fin__extrato .is-dev dd {
+  color: var(--ls-verde);
+  font-size: 1rem;
+}
+.ls-fin__extrato .is-ldi dd {
+  color: var(--ls-ciano);
+}
+.ls-fin__extrato .is-steam {
+  padding-top: 6px;
+  border-top: 1px solid rgb(255 255 255 / .06);
+  font-size: .8rem;
+  color: var(--ls-texto-3);
+}
+.ls-fin__nota {
+  margin: 0;
+  font-size: .78rem;
+  line-height: 1.45;
+  color: var(--ls-texto-3);
+}
+
+/* ── Simulador Interativo de Checkout/Split no Painel Demo e Criador ── */
+.ls-sim {
+  display: grid;
+  gap: 16px;
+  padding: clamp(16px, 2.8vw, 24px);
+  border: 1px solid var(--ls-borda-forte);
+  border-radius: 16px;
+  background:
+    radial-gradient(640px 260px at 0% 0%, rgb(24 218 251 / .11), transparent 70%),
+    var(--ls-painel);
+}
+.ls-sim__controles {
+  display: grid;
+  gap: 12px;
+}
+@media (min-width: 780px) {
+  .ls-sim__controles {
+    grid-template-columns: 1.3fr 1fr auto;
+    align-items: end;
+  }
+}
+.ls-sim__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ls-sim__precos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ls-sim__prova {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgb(70 224 138 / .28);
+  background: rgb(70 224 138 / .07);
+  font-size: .82rem;
+  color: var(--ls-texto-2);
+}
+.ls-sim__prova b {
+  color: var(--ls-verde);
+}
+.ls-sim__prova code {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgb(0 0 0 / .35);
+  font: 600 .75rem var(--font-mono);
+  color: var(--ls-ciano);
+}
+
+/* ── Fila de Descoberta Gamificada na Conta do Comprador ── */
+.ls-radar {
+  display: grid;
+  gap: 14px;
+  padding: clamp(14px, 2.5vw, 22px);
+  border: 1px solid var(--ls-borda-forte);
+  border-radius: 16px;
+  background:
+    radial-gradient(560px 240px at 100% 0%, rgb(168 85 244 / .14), transparent 68%),
+    var(--ls-painel);
+}
+.ls-radar__palco {
+  display: grid;
+  gap: 14px;
+}
+@media (min-width: 760px) {
+  .ls-radar__palco {
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+  }
+}
+.ls-radar__midia {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--ls-borda);
+  background: #030916;
+}
+.ls-radar__midia img,
+.ls-radar__midia video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.ls-radar__info {
+  display: grid;
+  gap: 10px;
+}
+.ls-radar__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ls-passaporte {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 720px) {
+  .ls-passaporte {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.ls-passaporte li {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--ls-borda);
+  background: rgb(4 11 26 / .55);
+}
+.ls-passaporte small {
+  font: 700 .64rem var(--font-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ls-texto-3);
+}
+.ls-passaporte b {
+  font: 700 1.05rem var(--font-display);
+  color: var(--ls-ciano);
+}

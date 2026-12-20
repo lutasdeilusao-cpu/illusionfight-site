@@ -32,7 +32,7 @@ export default function StoreCarrinho() {
   // No site: o Creem entra na próxima etapa. Na prévia (modo demonstração):
   // compra simulada, com comemoração, XP e os jogos indo para a biblioteca.
   const pagar = () => {
-    registrarEvento('checkout', { params: { itens: lista.length, total: conta.total } })
+    registrarEvento('checkout', { params: { itens: conta.itens.length, total: conta.total, simulada: compraSimulada() } })
     if (!compraSimulada()) { avisar({ texto: t('store.carrinho.pagar_em_breve') }); return }
     const itens = conta.itens, total = conta.total
     setCompra({ fase: 'pagando' })
@@ -85,7 +85,7 @@ export default function StoreCarrinho() {
               {conta.cheio - conta.total > 0 && <p className="ls-resumo__economia">{t('store.carrinho.economizou', { valor: dinheiro(conta.cheio - conta.total) })}</p>}
               <p className="ls-resumo__dev"><Ico nome="coracao" cheio /> {t('store.carrinho.dev')}</p>
               {temExemplo && <p className="ls-resumo__aviso">{t('store.carrinho.aviso_exemplo')}</p>}
-              <button type="button" className="if-btn if-btn--primary ls-cta" onClick={pagar}>{t('store.carrinho.pagar')}</button>
+              <button type="button" className="if-btn if-btn--primary ls-cta" onClick={pagar}>{t(compraSimulada() ? 'store.escolha.simular' : 'store.carrinho.pagar')}</button>
               <ul className="ls-compra__garantias">
                 <li><Ico nome="relogio" />{t('store.jogo.reembolso')}</li>
                 <li><Ico nome="baixar" />{t('store.jogo.sem_drm')}</li>

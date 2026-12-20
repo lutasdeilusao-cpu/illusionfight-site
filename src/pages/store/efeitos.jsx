@@ -38,16 +38,16 @@ export function CamadaJogo() {
   const n = useRef(0)
   useFeitos(useCallback((f) => {
     const id = ++n.current
-    setFila(x => [...x.slice(-3), { ...f, id }])
-    setTimeout(() => setFila(x => x.filter(i => i.id !== id)), f.tipo === 'xp' ? 1800 : 4200)
+    setFila(x => [...x.slice(-3), { ...f, avisoId: id }])
+    setTimeout(() => setFila(x => x.filter(i => i.avisoId !== id)), f.tipo === 'xp' ? 1800 : 4200)
   }, []))
   if (!fila.length) return null
   return (
     <div className="ls-camada" aria-live="polite">
       {fila.map(f => f.tipo === 'xp' ? (
-        <span key={f.id} className="ls-xp">+{f.xp} XP</span>
+        <span key={f.avisoId} className="ls-xp">+{f.xp} XP</span>
       ) : (
-        <div key={f.id} className={`ls-feito ls-feito--${f.tipo}`} role="status">
+        <div key={f.avisoId} className={`ls-feito ls-feito--${f.tipo}`} role="status">
           <span className="ls-feito__ico"><Ico nome={f.tipo === 'nivel' ? 'mais' : f.ico} cheio={f.ico === 'coracao' || f.ico === 'play'} /></span>
           <span className="ls-feito__texto">
             <small>{t(`store.jogador.feito.${f.tipo}`)}</small>

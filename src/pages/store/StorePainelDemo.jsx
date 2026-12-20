@@ -15,6 +15,7 @@ import { Confete } from './efeitos'
 import { ROTA_LOJA, formatarPreco } from './loja'
 import { Kpi } from './painel'
 import './LdiStore.css'
+import './SimuladorFinanceiro.css'
 
 // Catálogo fictício de um estúdio grande (14 jogos), com o peso de cada um nas vendas.
 const JOGOS = [
@@ -26,24 +27,48 @@ const JOGOS = [
 ].map(([id, nome, preco, peso]) => ({ id, nome, preco, peso }))
 const PESO_TOTAL = JOGOS.reduce((a, j) => a + j.peso, 0)
 const PAISES = ['BR', 'US', 'PT', 'MX', 'DE', 'JP', 'AR', 'FR', 'CA', 'ES', 'CL', 'IT']
-const TAXA = 0.12 // taxas de pagamento e impostos: estimativa só para a simulação
 const PARTE_DEV = 0.9
 const SAQUE_MIN = 5000 // US$ 50
-const TAXA_SAQUE = 0.01 // cobrada pelo gateway de pagamento, não pela LDI
+const TAXA_SAQUE_MIN = 700 // Creem: US$ 7 ou 1% (o que for maior)
+const TAXA_SAQUE = 0.01
 const INTERVALO = 5 // segundos entre vendas simuladas
 
-const parteDe = (bruto) => Math.round(bruto * (1 - TAXA) * PARTE_DEV)
+// Matemática validada no sandbox do Creem (3,9% + $0,40 + 2% split no bruto) + estimativa Stripe BR (convertida p/ USD do saldo).
+function calcularSplitUsd(brutoUsd, canal = 'us_creem') {
+  if (canal === 'br_pix') {
+    const taxa = Math.max(1, Math.round(brutoUsd * 0.012)), liq = Math.max(0, brutoUsd - taxa), dev = Math.round(liq * PARTE_DEV)
+    return { bruto: brutoUsd, imposto: 0, taxa, liq, parte: dev, ldi: liq - dev, canal }
+  }
+  if (canal === 'br_cartao') {
+    const taxa = Math.round(brutoUsd * 0.0399) + 8, liq = Math.max(0, brutoUsd - taxa), dev = Math.round(liq * PARTE_DEV)
+    return { bruto: brutoUsd, imposto: 0, taxa, liq, parte: dev, ldi: liq - dev, canal }
+  }
+  const imposto = canal === 'eu_creem' ? (brutoUsd - Math.round(brutoUsd / 1.21)) : 0
+  const base = brutoUsd - imposto
+  const taxa = Math.ceil(base * 0.039) + 40 + Math.round(base * 0.02)
+  const liq = Math.max(0, base - taxa), dev = Math.round(liq * PARTE_DEV)
+  return { bruto: brutoUsd, imposto, taxa, liq, parte: dev, ldi: liq - dev, canal }
+}
+
 let seq = 0
 function sortearJogo() {
   let r = Math.random() * PESO_TOTAL
   for (const j of JOGOS) { r -= j.peso; if (r <= 0) return j }
   return JOGOS[0]
 }
-function novaVenda() {
-  const j = sortearJogo()
-  const desconto = Math.random() < 0.25 ? 0.2 : 0
-  const bruto = Math.round(j.preco * (1 - desconto))
-  return { id: ++seq, jogo: j.id, pais: PAISES[Math.floor(Math.random() * PAISES.length)], bruto, parte: parteDe(bruto), quando: Date.now(), desconto }
+function canalDoPais(pais) {
+  if (pais === 'BR') return Math.random() < 0.65 ? 'br_pix' : 'br_cartao'
+  if (['PT', 'DE', 'FR', 'ES', 'IT'].includes(pais)) return 'eu_creem'
+  return 'us_creem'
+}
+function novaVenda(custom) {
+  const j = custom?.jogoObj || sortearJogo()
+  const pais = custom?.pais || PAISES[Math.floor(Math.random() * PAISES.length)]
+  const canal = custom?.canal || canalDoPais(pais)
+  const desconto = custom ? 0 : (Math.random() < 0.25 ? 0.2 : 0)
+  const bruto = custom?.bruto ?? Math.round(j.preco * (1 - desconto))
+  const calc = calcularSplitUsd(bruto, canal)
+  return { id: ++seq, jogo: j.id, pais, ...calc, quando: Date.now(), desconto }
 }
 const PERGUNTAS = ['gamepad', 'switch_mouse', 'destroy', 'textos', 'certificacao']
 
@@ -64,23 +89,44 @@ export default function StorePainelDemo() {
   const [busca, setBusca] = useState('')
   const [ordem, setOrdem] = useState('receita')
   const [pergunta, setPergunta] = useState(null)
+  const [precoSim, setPrecoSim] = useState(499)
+  const [canalSim, setCanalSim] = useState('us_creem')
+  const [msgReembolso, setMsgReembolso] = useState('')
 
-  const vender = () => {
-    const v = novaVenda()
+  const vender = (custom = null) => {
+    const v = novaVenda(custom)
     setVisitas(x => x + 8 + Math.floor(Math.random() * 12))
     setVendas(x => [v, ...x].slice(0, 400))
     setPendente(p => p + v.parte)
     setNova(v.id)
+    setMsgReembolso('')
     setTimeout(() => setNova(n => (n === v.id ? null : n)), 2200)
+  }
+  // Somente vendas ainda pendentes do canal e valor selecionados.
+  const reembolsavel = vendas.find(v => !v.liberada && v.canal === canalSim && v.bruto === precoSim)
+  const simularReembolso = () => {
+    const calc = reembolsavel
+    if (!calc) return
+    setVendas(lista => lista.filter(v => v.id !== calc.id))
+    setPendente(p => p - calc.parte)
+    setMsgReembolso(t('store.financeiro.sim.reembolso_msg', { dev: usd(calc.parte), ldi: usd(calc.ldi), taxa: usd(calc.taxa) }))
   }
   useEffect(() => {
     if (pausado) return undefined
-    const id = setInterval(() => setFalta(f => { if (f <= 1) { vender(); return INTERVALO } return f - 1 }), 1000)
-    return () => clearInterval(id)
-  }, [pausado])
+    const id = setTimeout(() => {
+      if (falta <= 1) vender()
+      setFalta(falta <= 1 ? INTERVALO : falta - 1)
+    }, 1000)
+    return () => clearTimeout(id)
+  }, [pausado, falta])
 
-  const avancar = () => { setDisponivel(d => d + pendente); setPendente(0); setDiasPassados(d => d + 15) }
-  const taxaSaque = Math.round(disponivel * TAXA_SAQUE)
+  const avancar = () => {
+    setVendas(lista => lista.map(v => ({ ...v, liberada: true })))
+    setDisponivel(d => d + pendente)
+    setPendente(0)
+    setDiasPassados(d => d + 15)
+  }
+  const taxaSaque = disponivel >= SAQUE_MIN ? Math.max(TAXA_SAQUE_MIN, Math.round(disponivel * TAXA_SAQUE)) : 0
   const sacar = () => {
     if (disponivel < SAQUE_MIN) return
     setSaques(s => [{ valor: disponivel - taxaSaque, taxa: taxaSaque, quando: Date.now() }, ...s]); setDisponivel(0); setFesta(f => f + 1)
@@ -146,6 +192,59 @@ export default function StorePainelDemo() {
         </div>
       </section>
 
+      <section className="ls-sim" aria-label={t('store.financeiro.sim.rotulo')}>
+        <header className="ls-fin__topo">
+          <span className="ls-rotulo">{t('store.financeiro.sim.rotulo')}</span>
+          <h2 className="ls-titulo">{t('store.financeiro.sim.titulo')}</h2>
+          <p className="ls-sub">{t('store.financeiro.sim.sub')}</p>
+        </header>
+        <div className="ls-sim__prova">
+          <Ico nome="check" />
+          <b>{t('store.financeiro.sim.prova')}</b>
+          <code>prod_1JXnAxM4KsUwAdaPNaUerH · split 90/10</code>
+        </div>
+        <div className="ls-sim__controles">
+          <div>
+            <span className="ls-rotulo">{t('store.financeiro.sim.escolher_canal')}</span>
+            <div className="ls-fin__canais">
+              {['us_creem', 'br_pix', 'br_cartao', 'eu_creem'].map(c => (
+                <button key={c} type="button" className={`ls-fin__canal${canalSim === c ? ' is-on' : ''}`} onClick={() => setCanalSim(c)}>{t(`store.financeiro.canais.${c}`)}</button>
+              ))}
+            </div>
+          </div>
+          <div>
+            <span className="ls-rotulo">{t('store.financeiro.sim.escolher_preco')}</span>
+            <div className="ls-sim__precos">
+              {[499, 999, 1499, 2499].map(p => (
+                <button key={p} type="button" className={`ls-chip${precoSim === p ? ' is-on' : ''}`} onClick={() => setPrecoSim(p)}>{usd(p)}</button>
+              ))}
+            </div>
+          </div>
+          <div className="ls-sim__acoes">
+            <button type="button" className="if-btn if-btn--primary" onClick={() => vender({ bruto: precoSim, canal: canalSim, pais: canalSim.startsWith('br') ? 'BR' : canalSim === 'eu_creem' ? 'ES' : 'US' })}>
+              {t('store.financeiro.sim.disparar_venda')}
+            </button>
+            <button type="button" className="if-btn if-btn--ghost" disabled={!reembolsavel} onClick={simularReembolso}>
+              {t('store.financeiro.sim.disparar_reembolso')}
+            </button>
+          </div>
+        </div>
+        {(() => {
+          const c = calcularSplitUsd(precoSim, canalSim)
+          return (
+            <dl className="ls-fin__extrato">
+              <div><dt>{t('store.financeiro.linhas.pago')}</dt><dd>{usd(c.bruto)}</dd></div>
+              {c.imposto > 0 && <div className="is-taxa"><dt>{t('store.financeiro.linhas.imposto_mor')}</dt><dd>-{usd(c.imposto)}</dd></div>}
+              <div className="is-taxa"><dt>{t(canalSim === 'br_pix' ? 'store.financeiro.linhas.taxa_pix' : canalSim === 'br_cartao' ? 'store.financeiro.linhas.taxa_cartao_br' : 'store.financeiro.linhas.taxa_split')}</dt><dd>-{usd(c.taxa)}</dd></div>
+              <div className="is-liquido"><dt>{t('store.financeiro.linhas.liquido')}</dt><dd>{usd(c.liq)}</dd></div>
+              <div className="is-dev"><dt><b>{t('store.financeiro.linhas.dev90', { estudio: 'Dev VIP' })}</b></dt><dd>{usd(c.parte)}</dd></div>
+              <div className="is-ldi"><dt>{t('store.financeiro.linhas.ldi10')}</dt><dd>{usd(c.ldi)}</dd></div>
+            </dl>
+          )
+        })()}
+        {msgReembolso && <p className="lp-msg" role="status">{msgReembolso}</p>}
+      </section>
+
       <div className="ls-pd-grade">
         <section className="ls-pd-cartao ls-pd-vendas">
           <h2 className="lp-grafico__titulo">{t('store.painel_demo.ao_vivo')}</h2>
@@ -156,7 +255,7 @@ export default function StorePainelDemo() {
                   <span className="ls-pd-lista__moeda" aria-hidden="true">$</span>
                   <span className="ls-pd-lista__info">
                     <b>{nomeJogo(v.jogo)}</b>
-                    <small>{v.pais} · {hora(v.quando)}{v.desconto ? ` · -${v.desconto * 100}%` : ''}</small>
+                    <small>{v.pais} · {t(`store.financeiro.canais.${v.canal || 'us_creem'}`)} · {hora(v.quando)}{v.desconto ? ` · -${v.desconto * 100}%` : ''}</small>
                   </span>
                   <span className="ls-pd-lista__valor"><b>+{usd(v.parte)}</b><small>{usd(v.bruto)}</small></span>
                   {v.id === nova && <span className="ls-pd-lista__xp" aria-hidden="true">+{usd(v.parte)}</span>}
@@ -179,14 +278,14 @@ export default function StorePainelDemo() {
           {disponivel >= SAQUE_MIN && (
             <dl className="ls-pd-conta-saque">
               <div><dt>{t('store.painel_demo.saque.tudo')}</dt><dd>{usd(disponivel)}</dd></div>
-              <div><dt>{t('store.painel_demo.saque.taxa_gateway')}</dt><dd>-{usd(taxaSaque)}</dd></div>
+              <div><dt>{t('store.financeiro.sim.saque_taxa_creem')}</dt><dd>-{usd(taxaSaque)}</dd></div>
               <div className="is-total"><dt>{t('store.painel_demo.saque.recebe')}</dt><dd>{usd(disponivel - taxaSaque)}</dd></div>
             </dl>
           )}
           <ul className="ls-compra__garantias ls-pd-regras">
-            <li><Ico nome="relogio" />{t('store.painel_demo.saque.regra_15')}</li>
+            <li><Ico nome="relogio" />{t('store.financeiro.sim.regra_creem_7')}</li>
             <li><Ico nome="check" />{t('store.painel_demo.saque.regra_50')}</li>
-            <li><Ico nome="escudo" />{t('store.painel_demo.saque.regra_taxa')}</li>
+            <li><Ico nome="escudo" />{t('store.financeiro.sim.regra_creem_taxa')}</li>
           </ul>
           <div className="ls-pd-saque__botoes">
             <button type="button" className="if-btn if-btn--primary" disabled={disponivel < SAQUE_MIN} onClick={sacar}>{t('store.painel_demo.saque.sacar_tudo')}</button>

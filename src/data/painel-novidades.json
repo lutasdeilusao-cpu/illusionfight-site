@@ -1,5 +1,65 @@
 [
  {
+  "data": "2026-12-20",
+  "area": "Ldi-store",
+  "texto": "página completa do Machick 2 com o material oficial",
+  "versao": "10.488.14"
+ },
+ {
+  "data": "2026-12-20",
+  "area": "Ldi-store",
+  "texto": "beta pública, banner com gameplay, Machick 2 e painel do dev ao vivo",
+  "versao": "10.488.13"
+ },
+ {
+  "data": "2026-12-20",
+  "area": "Ldi-store",
+  "texto": "loja com cara de jogo, conta do comprador e painel demo do dev",
+  "versao": "10.488.12"
+ },
+ {
+  "data": "2026-12-20",
+  "area": "Ldi-store",
+  "texto": "loja refeita em azul-marinho LDI e com foco em vender",
+  "versao": "10.488.11"
+ },
+ {
+  "data": "2026-12-20",
+  "area": null,
+  "texto": "LDI Store em /ldi-store (vitrine, jogo, desejos, criador, central)",
+  "versao": "10.488.10"
+ },
+ {
+  "data": "2026-12-19",
+  "area": "Tama",
+  "texto": "remove o gacha antigo (código morto) e proíbe sorteio pago com DIX",
+  "versao": "10.488.6"
+ },
+ {
+  "data": "2026-12-19",
+  "area": "Consoles",
+  "texto": "novo visual da lista e da página do LDI Tama + v10.488.5 (#3)",
+  "versao": null
+ },
+ {
+  "data": "2026-12-19",
+  "area": "LDI Tama",
+  "texto": "Switch com lançamento em fevereiro de 2027",
+  "versao": "10.488.4"
+ },
+ {
+  "data": "2026-12-19",
+  "area": "Área Games",
+  "texto": "corrige título atrás da navbar e topo do LDI Tama no celular",
+  "versao": "10.488.3"
+ },
+ {
+  "data": "2026-12-19",
+  "area": "SEO",
+  "texto": "tira 'webtoon brasileiro' da frase dos capítulos + sitemap e novidades",
+  "versao": "10.488.2"
+ },
+ {
   "data": "2026-12-19",
   "area": "Textos para IA e busca",
   "texto": "Isaias pelo que faz, Kim fiel à história + v10.488.1 (#2)",
@@ -837,66 +897,6 @@
   "data": "2026-12-05",
   "area": "LDI Lendas",
   "texto": "esconderijos em todas as investigações (gaveta, armário, cofre, lençol, almofada, caixote, contêiner, rack); pistas ficam dentro",
-  "versao": null
- },
- {
-  "data": "2026-12-05",
-  "area": "Jack Dream Beer",
-  "texto": "cura individual (café, caldo, ressaca) no lugar do gole + bot de caos com oráculo de luta, celular lento e idioma",
-  "versao": "10.487.69"
- },
- {
-  "data": "2026-12-05",
-  "area": "LDI Lendas",
-  "texto": "dica pergunta de novo após 5 min, desligar por cômodo na 3ª; panorama com sala alta (rolagem vertical)",
-  "versao": null
- },
- {
-  "data": "2026-12-05",
-  "area": "LDI Lendas",
-  "texto": "dica na investigação após 3 min travado",
-  "versao": null
- },
- {
-  "data": "2026-12-05",
-  "area": "Jack Dream Beer",
-  "texto": "luta beat'em up, um inimigo por membro com vida e golpes individuais",
-  "versao": null
- },
- {
-  "data": "2026-12-05",
-  "area": "Lendas",
-  "texto": "rivais únicos por Veia (25 novos), dificuldade pelo degrau, NULL_ENTITY em 3 fases",
-  "versao": null
- },
- {
-  "data": "2026-12-05",
-  "area": "Jack Dream Beer",
-  "texto": "retrato acompanha a moldura em qualquer tela, ação embaixo do texto no balão, luta para de andar ao encostar no rival, Becos/Carvão pedem nível 3",
-  "versao": "10.487.67"
- },
- {
-  "data": "2026-12-05",
-  "area": "Jack Dream Beer",
-  "texto": "correções do bot de caos (doca inteira, saldo compacto, foco visível, motivo do travado, spam idempotente, save volta após queda), retrato preenchendo a moldura, acelerada escolhida por save (admin) + bot de caos",
-  "versao": "10.487.66"
- },
- {
-  "data": "2026-12-05",
-  "area": "Jack Dream Beer",
-  "texto": "3 slots de jogo com apagar save (confirmação no cartão)",
-  "versao": "10.487.65"
- },
- {
-  "data": "2026-12-05",
-  "area": "Lendas",
-  "texto": "perdeu o desafio, não avança (tentar de novo ou voltar à escolha); fim dos deslizes",
-  "versao": null
- },
- {
-  "data": "2026-12-05",
-  "area": "Lendas",
-  "texto": "dificuldade em 4 níveis (muito fácil / fácil / médio / difícil); saves antigos mantêm o ajuste",
   "versao": null
  }
 ]

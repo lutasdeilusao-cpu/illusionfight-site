@@ -1,5 +1,38 @@
 {
   "store": {
+    "machick": {
+      "steam": "Ver en Steam",
+      "positivas": "{n}% de reseñas positivas",
+      "resumo": "Steam · {n} reseñas al 20/12/2026",
+      "gameplay": "Descubre cómo se juega",
+      "varinhas": "Varitas",
+      "magias": "Hechizos",
+      "acessorios": "Accesorios",
+      "reliquias": "Reliquias",
+      "chefes": "Jefes",
+      "recursos": "Funciones de la versión de Steam",
+      "conquistas": "{n} logros",
+      "funcoes": "Cromos, Steam Cloud, marcadores y préstamo familiar. Compatibilidad total con mando.",
+      "idiomas": "Interfaz y subtítulos en 30 idiomas",
+      "extras": "Más de Machick 2 en Steam",
+      "journey": "Acompaña a Wuchick en cuatro mapas inspirados en la mitología china.",
+      "trilha": "Escucha la banda sonora oficial de las aventuras y batallas.",
+      "todas": "Ver todos los logros",
+      "separado": "El contenido adicional se vende por separado en Steam.",
+      "linguas": "Inglés, Portugués de Brasil, Francés, Alemán, Chino simplificado, Chino tradicional, Italiano, Español de España, Árabe, Búlgaro, Checo, Danés, Holandés, Finés, Griego, Húngaro, Indonesio, Japonés, Coreano, Noruego, Polaco, Portugués de Portugal, Rumano, Ruso, Español de Hispanoamérica, Sueco, Tailandés, Turco, Ucraniano, Vietnamita"
+    },
+    "escolha": {
+      "ofertas": "Ofertas en tu lista",
+      "testar": "Prueba antes de elegir",
+      "demo": "Con demo disponible",
+      "simular": "Simular compra sin cargo",
+      "feita": "Completada",
+      "missao": "{xp} XP",
+      "salvar": "Guarda otro juego para comparar",
+      "jogo": "Juego {n}",
+      "fechar": "Ocultar comparación",
+      "comparar": "Comparar lado a lado"
+    },
     "marca": "LDI Store",
     "meta_title": "LDI Store · Boutique de juegos indie",
     "meta_desc": "La tienda de juegos indie de LDI: LDI Tama, LDI Leyendas y juegos de estudios pequeños elegidos a mano. Tráiler, lista de deseos y compra rápida en el celular.",
@@ -97,6 +130,7 @@
       "faixas": {
         "gratis": "Gratis",
         "ate20": "Hasta R$ 20",
+        "ate30": "Hasta R$ 30",
         "ate40": "Hasta R$ 40",
         "promocao": "En oferta"
       },
@@ -711,6 +745,10 @@
         "nivel": "Subiste de nivel"
       },
       "missoes": {
+        "comparar": {
+          "nome": "Ojo de curador",
+          "como": "Compara dos juegos de tu lista de deseos."
+        },
         "lista": {
           "nome": "Arma tu lista",
           "como": "Guarda 3 juegos en la lista de deseos."
@@ -1004,6 +1042,83 @@
     "beta": {
       "selo": "Beta · en construcción",
       "texto": "Las compras y los paneles son simulación: no se cobra nada."
+    },
+    "decisao": {
+      "rotulo": "Decisión rápida",
+      "titulo": "Todo lo que necesitas saber en 10 segundos",
+      "duracao": "Duración estimada",
+      "duracao_padrao": "Abierto",
+      "controle": "Control y teclado",
+      "controle_ok": "Soporte completo",
+      "posse": "Propiedad y red",
+      "posse_ok": "Sin DRM · juega offline",
+      "teste": "Antes de comprar",
+      "teste_demo": "Demo gratis en el navegador",
+      "teste_reembolso": "Reembolso hasta 14d / 2h",
+      "check_btn": "Verificar navegador",
+      "check_sub": "Comprueba WebGL 2 y muestra la memoria estimada cuando está disponible. Los datos se quedan en tu dispositivo.",
+      "check_ok": "WebGL 2 disponible. Prueba la demo para evaluar el rendimiento.",
+      "check_aviso": "WebGL 2 no disponible. Consulta los requisitos del juego.",
+      "check_det": "Detectado localmente: {det} (estimación del navegador)"
+    },
+    "financeiro": {
+      "rotulo": "Transparencia centavo a centavo",
+      "titulo": "A dónde va cada centavo de esta compra (estimación)",
+      "sub": "Simulación de comisiones e ingresos del estudio. Los importes varían según el medio de pago y la región.",
+      "canais": {
+        "br_pix": "Brasil · Pix",
+        "br_cartao": "Brasil · Tarjeta",
+        "us_creem": "Global · USD (Creem)",
+        "eu_creem": "Europa · EUR (Creem)"
+      },
+      "linhas": {
+        "pago": "Pagado por el comprador",
+        "imposto_mor": "IVA europeo recaudado por el MoR (~21%, estimación)",
+        "imposto_fora": "Impuesto local (calculado aparte por el MoR cuando aplica)",
+        "taxa_pix": "Comisión de procesamiento Pix (~1,2%, estimación)",
+        "taxa_cartao_br": "Comisión de tarjeta nacional (~3,99% + R$ 0,39, estimación)",
+        "taxa_creem": "Comisión Creem MoR (3,9% + {fixo})",
+        "taxa_split": "Comisión de split automático Creem (2% sobre bruto)",
+        "liquido": "Neto disponible para división (split net)",
+        "dev90": "Directo a la cuenta de {estudio} (90% del neto)",
+        "ldi10": "Comisión de LDI Store (10% del neto)",
+        "comparativo_steam": "Referencia Steam (70%): ~{valor} con pago mensual"
+      },
+      "nota": "Valores estimados por transparencia. En Creem, el pago va directo a la cuenta del estudio (retención de 7 a 12 días, retiros los días 1 y 15 desde US$ 50; comisión de retiro de la pasarela de US$ 7 o 1%, lo que sea mayor, a cargo del estudio).",
+      "sim": {
+        "rotulo": "Simulador real validado en sandbox",
+        "titulo": "Prueba una venta o reembolso proporcional 90/10 ahora",
+        "sub": "Usa la misma matemática validada en la prueba de Creem (US$ 4,99 → US$ 0,70 comisiones → US$ 4,29 neto → US$ 3,86 directo al dev y US$ 0,43 a LDI) y la estimación de Stripe Connect para Brasil.",
+        "prova": "Prueba validada en sandbox de Creem: producto US$ 4,99 → neto US$ 4,29 → US$ 3,86 en el saldo del socio al instante + US$ 0,43 en LDI Store.",
+        "escolher_preco": "Precio de prueba",
+        "escolher_canal": "Canal de pago",
+        "disparar_venda": "Disparar venta simulada",
+        "disparar_reembolso": "Simular reembolso 90/10",
+        "reembolso_msg": "Reembolso proporcional (Split refunds): −{dev} del saldo del dev y −{ldi} de LDI. Las comisiones de procesamiento ({taxa}) no se devuelven.",
+        "saque_taxa_creem": "Comisión de retiro Creem (US$ 7 mín. o 1%, a cargo del dev)",
+        "regra_creem_7": "Retención de seguridad de 7 a 12 días antes de liberar para retiro (días 1 y 15).",
+        "regra_creem_taxa": "Comisión de retiro de Creem: US$ 7 o 1% (lo que sea mayor), descontada al retirar el dev."
+      },
+      "onboarding": {
+        "passo1": "1. Crea tu tienda en Creem",
+        "passo1_sub": "Abre tu cuenta en Creem y completa la verificación de identidad allá.",
+        "passo2": "2. Pega tu Store ID (sto_…)",
+        "passo2_sub": "En Settings de Creem, copia tu Store ID y guárdalo abajo para activar el split automático del 90%.",
+        "passo3": "3. Recibe al instante y retira los días 1 y 15",
+        "passo3_sub": "Cada venta cae ya dividida en tu saldo Creem. Desde US$ 50 liberados, retira con el botón Withdraw en Creem.",
+        "abrir_creem": "Crear o abrir cuenta en Creem",
+        "sacar_creem": "Retirar en el panel de Creem"
+      }
+    },
+    "descoberta": {
+      "rotulo": "Radar gamificado · gana XP sin gastar",
+      "titulo": "Fila de descubrimiento de la boutique",
+      "sub": "Recorre los juegos curados, abre su página, prueba la demo en el navegador o guárdalo en tu lista: cada interacción nueva suma XP rumbo a tu próximo rango.",
+      "proximo": "Siguiente en la fila ({atual}/{total})",
+      "passaporte_jogados": "Demos probadas",
+      "passaporte_tempo": "Tiempo en demos",
+      "passaporte_generos": "Géneros explorados",
+      "passaporte_desejos": "En lista de deseos"
     }
   }
 }

@@ -1,7 +1,7 @@
 // Peças visuais da LDI Store: moldura (barra de cima, abas do celular e rodapé),
 // card de jogo com preço à vista, preço com economia, relógio de oferta,
 // coração da lista de desejos, botão do carrinho e o player de mídia.
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
 import { CamadaJogo, SeloNivel, useEstouro } from './efeitos'
@@ -85,7 +85,7 @@ export function MolduraLoja({ children, aba, busca, onBusca, semBusca = false, c
                 name="q"
                 type="search"
                 {...(onBusca ? { value: busca ?? '' } : { defaultValue: '' })}
-                placeholder={t('store.busca.placeholder')}
+                placeholder={t('store.nav.buscar')}
                 aria-label={t('store.busca.rotulo')}
                 enterKeyHint="search"
                 autoComplete="off"
@@ -335,21 +335,50 @@ export function useAviso() {
 
 // ── Player de mídia (trailer + imagens), estilo página da Steam ──
 // O iframe do YouTube só nasce quando a pessoa toca: a página abre leve.
+// O Safari toca HLS nativamente. Nos demais navegadores, baixar o player
+// somente após o clique e liberar a transmissão ao trocar de mídia.
+function TrailerHls({ item, pagina }) {
+  const { t } = useLanguage()
+  const ref = useRef(null)
+  const [falhou, falhar] = useState(false)
+  useEffect(() => {
+    if (falhou) return
+    const video = ref.current
+    let ativo = true
+    let hls
+    const erro = () => { if (ativo) falhar(true) }
+    if (video.canPlayType('application/vnd.apple.mpegurl')) {
+      video.src = item.src
+    } else {
+      import('hls.js').then(({ default: Hls }) => {
+        if (!ativo) return
+        if (!Hls.isSupported()) return erro()
+        hls = new Hls({ maxBufferLength: 20, capLevelToPlayerSize: true })
+        hls.on(Hls.Events.ERROR, (_, info) => { if (info.fatal) erro() })
+        hls.loadSource(item.src)
+        hls.attachMedia(video)
+      }).catch(erro)
+    }
+    return () => { ativo = false; hls?.destroy() }
+  }, [item.src, falhou])
+  if (falhou) return (
+    <a className="ls-player__poster" href={pagina} target="_blank" rel="noopener noreferrer">
+      <img className="ls-player__img" src={item.thumb} alt="" />
+      <span className="ls-player__rotulo">{t('store.jogo.trailer_oficial')} ↗</span>
+    </a>
+  )
+  return <video ref={ref} className="ls-player__img" poster={item.thumb} autoPlay playsInline controls aria-label={item.nome} onError={() => falhar(true)} />
+}
+
 export function PlayerMidia({ jogo }) {
   const { t, locale } = useLanguage()
   const yt = idDoYoutube(jogo.youtube)
   const itens = [
     ...(yt ? [{ tipo: 'video', id: yt, thumb: capaDoJogo({ youtube: yt }) }] : []),
     ...(jogo.trailers || []).map(tr => ({ tipo: 'hls', src: tr.hls, thumb: tr.capa, nome: tr.nome })),
-    ...(jogo.videos || []).map(src => ({ tipo: 'arquivo', src, thumb: jogo.capa })),
+    ...(jogo.videos || []).map(src => ({ tipo: 'arquivo', src, thumb: jogo.slug === 'machick-2' ? src.replace('.webm', '.poster.avif') : jogo.capa })),
     ...(jogo.galeria || []).map(src => ({ tipo: 'imagem', src, thumb: miniDaArte(src) })),
   ]
-  // HLS (m3u8) toca nativo no Safari, iPhone e alguns navegadores; nos outros,
-  // a capa do trailer leva para a página oficial do jogo.
-  const [hlsNativo, setHlsNativo] = useState(false)
-  useEffect(() => {
-    try { setHlsNativo(!!document.createElement('video').canPlayType('application/vnd.apple.mpegurl')) } catch { setHlsNativo(false) }
-  }, [])
   const [atual, setAtual] = useState(0)
   const [tocando, setTocando] = useState(false)
   const item = itens[atual]
@@ -379,28 +408,15 @@ export function PlayerMidia({ jogo }) {
           </button>
         )}
         {item.tipo === 'imagem' && <img className="ls-player__img" src={item.src} alt={t('store.jogo.midia', { n: atual + 1 })} decoding="async" />}
-        {item.tipo === 'hls' && tocando && hlsNativo && (
-          <video key={item.src} className="ls-player__img" src={item.src} poster={item.thumb} autoPlay playsInline controls />
+        {item.tipo === 'hls' && (tocando
+          ? <TrailerHls key={item.src} item={item} pagina={jogo.paginaOficial} />
+          : <button type="button" className="ls-player__poster" onClick={tocar} aria-label={`${t('store.jogo.tocar')}: ${item.nome}`}>
+              <img className="ls-player__img" src={item.thumb} alt="" decoding="async" />
+              <span className="ls-player__play"><Ico nome="play" cheio /></span>
+              <span className="ls-player__rotulo">{item.nome}</span>
+            </button>
         )}
-        {item.tipo === 'hls' && !(tocando && hlsNativo) && (
-          hlsNativo
-            ? (
-              <button type="button" className="ls-player__poster" onClick={tocar} aria-label={`${t('store.jogo.tocar')}: ${item.nome}`}>
-                <img className="ls-player__img" src={item.thumb} alt="" decoding="async" />
-                <span className="ls-player__play"><Ico nome="play" cheio /></span>
-                <span className="ls-player__rotulo">{item.nome}</span>
-              </button>
-            )
-            : (
-              <a className="ls-player__poster" href={jogo.paginaOficial} target="_blank" rel="noopener noreferrer"
-                onClick={() => registrarEvento('trailer', { jogo: jogo.slug, params: { oficial: true } })} aria-label={`${t('store.jogo.trailer_oficial')}: ${item.nome}`}>
-                <img className="ls-player__img" src={item.thumb} alt="" decoding="async" />
-                <span className="ls-player__play"><Ico nome="play" cheio /></span>
-                <span className="ls-player__rotulo">{item.nome} · {t('store.jogo.trailer_oficial')}</span>
-              </a>
-            )
-        )}
-        {item.tipo === 'arquivo' && <video key={item.src} className="ls-player__img" src={item.src} poster={jogo.capa} autoPlay muted loop playsInline controls onPlay={() => registrarEvento('trailer', { jogo: jogo.slug })} />}
+        {item.tipo === 'arquivo' && <video key={item.src} className="ls-player__img" src={item.src} poster={item.thumb} autoPlay muted loop playsInline controls onPlay={() => registrarEvento('trailer', { jogo: jogo.slug })} />}
       </div>
       {itens.length > 1 && (
         <div className="ls-player__trilho">

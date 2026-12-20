@@ -1,0 +1,36 @@
+.ls-duelo {
+  display: grid;
+  gap: 16px;
+  padding: clamp(14px, 3vw, 24px);
+  border: 1px solid #24446c;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at top left, #12395b, transparent 65%), #09162c;
+  box-shadow: 0 14px 36px #0003;
+  overflow-wrap: anywhere;
+}
+.ls-duelo header, .ls-duelo header span, .ls-duelo label { display: flex; align-items: center; gap: 6px; }
+.ls-duelo header { justify-content: space-between; flex-wrap: wrap; }
+.ls-duelo h2 { font: 700 clamp(1.08rem, 3vw, 1.55rem) var(--font-body); margin: 0; letter-spacing: -.025em; }
+.ls-duelo header span { color: #71f6d2; background: #0b363d; padding: 5px 9px; border-radius: 20px; font: 700 .72rem var(--font-body); gap: 3px; }
+.ls-duelo header .ls-ico { width: 14px; height: 14px; }
+.ls-duelo__par { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); }
+.ls-duelo__jogo { display: grid; grid-template-rows: auto 1fr auto; min-width: 0; }
+.ls-duelo .ls-capa { border-radius: 10px; }
+.ls-duelo .ls-capa__reserva { font-size: 0; background: radial-gradient(circle at 67% 38%, #ffd593 0 10%, transparent 11%), linear-gradient(155deg, transparent 60%, #06496c 61% 74%, #052646 75%), linear-gradient(20deg, #118a9c 30%, #fa9473); }
+.ls-duelo__jogo + .ls-duelo__jogo .ls-capa__reserva { filter: hue-rotate(75deg); transform: scaleX(-1); }
+.ls-duelo label { position: relative; min-height: 44px; padding: 6px 0; justify-content: space-between; font: 700 clamp(.9rem, 2vw, 1.1rem)/1.2 var(--font-body); }
+.ls-duelo label:has(select)::after { content: ""; width: 7px; height: 7px; margin: 0 5px 4px 0; flex: none; border: solid var(--ls-ciano); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.ls-duelo select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+.ls-duelo .ls-preco { flex-wrap: wrap; align-items: center; gap: 6px; min-height: 40px; }
+.ls-duelo .ls-preco__por { font-size: 1.05rem; }
+.ls-duelo .ls-preco__desconto { padding: 4px; font-size: .76rem; border-radius: 5px; }
+.ls-duelo__botao { cursor: pointer; min-height: 46px; background: #62e7fb; color: #03172b; border: 0; border-radius: 10px; font: 750 .95rem var(--font-body); }
+.ls-duelo__botao[aria-expanded=true] { background: #132e4a; color: #8eefff; }
+.ls-duelo__dados { display: grid; gap: 14px; font: 500 .9rem/1.45 var(--font-body); text-align: center; }
+.ls-duelo__dados p { margin: 0; }
+.ls-duelo h3 { margin: 0 0 5px; display: flex; align-items: center; gap: 12px; font: 600 .77rem var(--font-body); color: #adc5df; }
+.ls-duelo h3::before, .ls-duelo h3::after { content: ""; height: 1px; background: #203555; flex: 1; }
+.ls-duelo [role="group"] { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.ls-duelo .if-btn, .ls-duelo .ls-link { white-space: normal; text-align: center; min-height: 44px; padding: 8px; justify-content: center; }
+.ls-duelo [role="group"] .if-btn { width: 100%; margin-top: auto; font-size: .8rem; letter-spacing: 0; }
+.ls-duelo :focus-visible, .ls-duelo label:focus-within { outline: 2px solid var(--ls-ciano); outline-offset: 2px; }

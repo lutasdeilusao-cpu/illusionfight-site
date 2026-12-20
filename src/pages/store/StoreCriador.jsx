@@ -11,8 +11,9 @@ import { GENEROS, PLATAFORMAS } from './catalogo'
 import { CardJogo, MolduraLoja } from './componentes'
 import { Abas, GraficoDias, Kpi, TabelaPorJogo, dinheiro, pct } from './painel'
 import { DEMO_JOGOS_PARCEIRO, DEMO_PARCEIRO, demoResumo } from './demo'
-import { ROTA_LOJA, embedDoYoutube, capaDoYoutube, emModoDemo, idDoYoutube } from './loja'
+import { ROTA_LOJA, embedDoYoutube, capaDoYoutube, emModoDemo, formatarPreco, idDoYoutube } from './loja'
 import './LdiStore.css'
+import './SimuladorFinanceiro.css'
 
 const IDIOMAS = ['pt', 'en', 'es']
 const CLASSIFICACOES = ['L', '10', '12', '14', '16']
@@ -263,9 +264,10 @@ function Editor({ jogo, parceiro, demo, userId, onSalvo }) {
 }
 
 function Repasse({ parceiro, demo, onParceiro }) {
-  const { t } = useLanguage()
+  const { t, locale } = useLanguage()
   const [id, setId] = useState(parceiro.creem_store_id || '')
   const [msg, setMsg] = useState('')
+  const [canal, setCanal] = useState('us_creem')
   const salvar = async (e) => {
     e.preventDefault()
     if (!demo) {
@@ -275,11 +277,28 @@ function Repasse({ parceiro, demo, onParceiro }) {
     onParceiro({ ...parceiro, creem_store_id: id.trim() })
     setMsg(t('store.criador.repasse.salvo'))
   }
+  const usd = (v) => formatarPreco(v, locale, canal.startsWith('br') ? 'BRL' : canal === 'eu_creem' ? 'EUR' : 'USD')
+  const bruto = canal.startsWith('br') ? 2500 : canal === 'eu_creem' ? 599 : 499
+  const iva = canal === 'eu_creem' ? (bruto - Math.round(bruto / 1.21)) : 0
+  const base = bruto - iva
+  const taxa = canal === 'br_pix' ? Math.round(base * 0.012) : canal === 'br_cartao' ? (Math.round(base * 0.0399) + 39) : (Math.ceil(base * 0.039) + 40 + Math.round(base * 0.02))
+  const liq = Math.max(0, base - taxa)
+  const devPct = (100 - parceiro.comissao_ldi) / 100
+  const parteDev = Math.round(liq * devPct)
+
   return (
     <div className="lp-secao lp-repasse">
       <h2 className="ls-titulo">{t('store.criador.repasse.titulo')}</h2>
       <p>{t('store.criador.repasse.texto', { pct: 100 - parceiro.comissao_ldi })}</p>
-      <p className="lp-nota">{t('store.criador.repasse.calendario')}</p>
+      <ol className="ls-pd-cofre__passos">
+        <li><span>1</span><b>{t('store.financeiro.onboarding.passo1')}</b><small>{t('store.financeiro.onboarding.passo1_sub')}</small></li>
+        <li><span>2</span><b>{t('store.financeiro.onboarding.passo2')}</b><small>{t('store.financeiro.onboarding.passo2_sub')}</small></li>
+        <li><span>3</span><b>{t('store.financeiro.onboarding.passo3')}</b><small>{t('store.financeiro.onboarding.passo3_sub')}</small></li>
+      </ol>
+      <div className="ls-sim__acoes">
+        <a href="https://www.creem.io/dashboard" target="_blank" rel="noopener noreferrer" className="if-btn if-btn--ghost">{t('store.financeiro.onboarding.abrir_creem')}</a>
+        {id.trim() && <a href="https://www.creem.io/dashboard/finance/balance" target="_blank" rel="noopener noreferrer" className="if-btn if-btn--ghost">{t('store.financeiro.onboarding.sacar_creem')}</a>}
+      </div>
       <form className="lp-form" onSubmit={salvar}>
         <Campo rotulo={t('store.criador.repasse.store_id')} ajuda={t('store.criador.repasse.store_id_ajuda')}>
           <input value={id} onChange={(e) => setId(e.target.value)} placeholder="sto_…" autoComplete="off" />
@@ -287,6 +306,22 @@ function Repasse({ parceiro, demo, onParceiro }) {
         {msg && <p className="lp-msg" role="status">{msg}</p>}
         <div className="lp-form__acoes"><button type="submit" className="if-btn if-btn--primary">{t('store.criador.repasse.salvar')}</button></div>
       </form>
+      <div className="ls-fin">
+        <div className="ls-fin__canais">
+          {['us_creem', 'br_pix', 'br_cartao', 'eu_creem'].map(c => (
+            <button key={c} type="button" className={`ls-fin__canal${canal === c ? ' is-on' : ''}`} onClick={() => setCanal(c)}>{t(`store.financeiro.canais.${c}`)}</button>
+          ))}
+        </div>
+        <dl className="ls-fin__extrato">
+          <div><dt>{t('store.financeiro.linhas.pago')}</dt><dd>{usd(bruto)}</dd></div>
+          {iva > 0 && <div className="is-taxa"><dt>{t('store.financeiro.linhas.imposto_mor')}</dt><dd>-{usd(iva)}</dd></div>}
+          <div className="is-taxa"><dt>{t(canal === 'br_pix' ? 'store.financeiro.linhas.taxa_pix' : canal === 'br_cartao' ? 'store.financeiro.linhas.taxa_cartao_br' : 'store.financeiro.linhas.taxa_split')}</dt><dd>-{usd(taxa)}</dd></div>
+          <div className="is-liquido"><dt>{t('store.financeiro.linhas.liquido')}</dt><dd>{usd(liq)}</dd></div>
+          <div className="is-dev"><dt><b>{t('store.financeiro.linhas.dev90', { estudio: parceiro.estudio })}</b></dt><dd>{usd(parteDev)}</dd></div>
+          <div className="is-ldi"><dt>{t('store.financeiro.linhas.ldi10')}</dt><dd>{usd(liq - parteDev)}</dd></div>
+        </dl>
+        <p className="ls-fin__nota">{t('store.financeiro.nota')}</p>
+      </div>
     </div>
   )
 }

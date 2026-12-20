@@ -2,17 +2,18 @@
 // dinheiro, conquistas, gêneros favoritos, novidades com demo para testar e a
 // biblioteca. Na prévia (modo demonstração) é a conta de teste, com compra
 // simulada; no site, sem login, o progresso fica neste aparelho.
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
 import { useAuth } from '../../context/AuthContext'
 import { GENEROS } from './catalogo'
-import { Capa, Ico, MolduraLoja, Selos } from './componentes'
+import { BotaoDesejo, Capa, Ico, MolduraLoja, Preco, Selos } from './componentes'
 import { MissoesHoje } from './efeitos'
-import { LOJA_BETA, ROTA_LOJA, emModoDemo, nomeDoJogo, textoDoJogo, useCatalogo, useDesejos } from './loja'
+import { LOJA_BETA, ROTA_LOJA, clipeDoJogo, compraSimulada, emModoDemo, nomeDoJogo, registrarEvento, textoDoJogo, urlDaDemo, useCatalogo, useDesejos } from './loja'
 import { CONQUISTAS, MISSOES, XP_POR_COMPRA, alternarFavorito, jogosJogados, nivelDe, useJogador, zerarJogador } from './jogador'
 import './LdiStore.css'
+import './SimuladorFinanceiro.css'
 
 const COMO_GANHAR = [['desejo_add', 10], ['trailer', 5], ['jogar', 15], ['filtro', 3], ['compartilhar', 10], ['compra', XP_POR_COMPRA]]
 
@@ -71,6 +72,15 @@ export default function StoreConta() {
 
       <MissoesHoje />
 
+      <ul className="ls-passaporte">
+        <li><small>{t('store.descoberta.passaporte_jogados')}</small><b>{jogosJogados(s).length}</b></li>
+        <li><small>{t('store.descoberta.passaporte_tempo')}</small><b>{Math.floor(Object.values(s.demoSeg || {}).reduce((a, b) => a + b, 0) / 60)} min</b></li>
+        <li><small>{t('store.descoberta.passaporte_generos')}</small><b>{(s.generos || []).length}/{GENEROS.length}</b></li>
+        <li><small>{t('store.descoberta.passaporte_desejos')}</small><b>{desejos.length}</b></li>
+      </ul>
+
+      <FilaDescoberta jogos={jogos} />
+
       <section className="ls-bloco-jogo">
         <header className="ls-fileira__topo">
           <div>
@@ -124,7 +134,7 @@ export default function StoreConta() {
                     <b>{nomeDoJogo(j, locale)}</b>
                     <span>{textoDoJogo(j, locale).tagline}</span>
                     <div className="ls-anuncio__botoes">
-                      <Link to={j.demo?.rota || `${ROTA_LOJA}/${j.slug}/demo`} className="if-btn if-btn--primary ls-btn-demo"><Ico nome="controle" />{t('store.conta.testar_demo')}</Link>
+                      {urlDaDemo(j) && <Link to={j.demo?.rota || `${ROTA_LOJA}/${j.slug}/demo`} className="if-btn if-btn--primary ls-btn-demo"><Ico nome="controle" />{t('store.conta.testar_demo')}</Link>}
                       <Link to={`${ROTA_LOJA}/${j.slug}`} className="ls-link">{t('store.conta.ver_jogo')}</Link>
                     </div>
                   </div>
@@ -209,5 +219,57 @@ export default function StoreConta() {
         </div>
       </section>
     </MolduraLoja>
+  )
+}
+
+function FilaDescoberta({ jogos }) {
+  const { t, locale } = useLanguage()
+  const [idx, setIdx] = useState(0)
+  if (!jogos.length) return null
+  const j = jogos[idx % jogos.length]
+  const clipe = clipeDoJogo(j)
+  const tx = textoDoJogo(j, locale)
+  const realDemo = urlDaDemo(j)
+  const demoHref = realDemo ? (realDemo.startsWith('/') ? realDemo : `${ROTA_LOJA}/${j.slug}/demo`) : (j.slug !== 'machick-2' && compraSimulada() ? `${ROTA_LOJA}/${j.slug}/demo` : null)
+  const proximo = () => {
+    const prox = (idx + 1) % jogos.length
+    setIdx(prox)
+    registrarEvento('visita', { jogo: jogos[prox].slug, origem: 'fila_descoberta', idioma: locale })
+  }
+
+  return (
+    <section className="ls-radar" aria-label={t('store.descoberta.titulo')}>
+      <header className="ls-fileira__topo">
+        <div>
+          <span className="ls-rotulo">{t('store.descoberta.rotulo')}</span>
+          <h2 className="ls-titulo">{t('store.descoberta.titulo')}</h2>
+          <p className="ls-sub">{t('store.descoberta.sub')}</p>
+        </div>
+      </header>
+      <div className="ls-radar__palco" key={j.slug}>
+        <div className="ls-radar__midia">
+          {clipe?.tipo === 'video'
+            ? <video src={clipe.src} poster={j.capa} autoPlay muted loop playsInline />
+            : <Capa jogo={j} />}
+        </div>
+        <div className="ls-radar__info">
+          <Selos jogo={j} />
+          <h3 className="ls-titulo">{nomeDoJogo(j, locale)}</h3>
+          <p className="ls-sub">{tx.tagline}</p>
+          <Preco jogo={j} economiaVisivel />
+          <div className="ls-radar__acoes">
+            {demoHref && <Link to={demoHref} className="if-btn ls-btn-demo" onClick={() => registrarEvento('jogar', { jogo: j.slug, params: { demo: true } })}>
+              <Ico nome="controle" /><span>{t(realDemo ? 'store.conta.testar_demo' : 'store.demo.simulada')}</span>
+            </Link>}
+            <Link to={`${ROTA_LOJA}/${j.slug}`} className="if-btn if-btn--ghost">{t('store.conta.ver_jogo')}</Link>
+            <BotaoDesejo jogo={j} origem="fila_descoberta" texto />
+            <button type="button" className="if-btn if-btn--primary" onClick={proximo}>
+              <span>{t('store.descoberta.proximo', { atual: (idx % jogos.length) + 1, total: jogos.length })}</span>
+              <Ico nome="setaDir" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
   )
 }

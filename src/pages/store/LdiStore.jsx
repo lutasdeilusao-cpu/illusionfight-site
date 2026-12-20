@@ -56,6 +56,7 @@ function Vitrine({ jogos, temExemplo }) {
   const jogador = useJogador()
   const ldi = jogos.filter(j => j.origem === 'ldi')
   const ofertas = jogos.filter(j => descontoAtivo(j) > 0).sort((a, b) => descontoAtivo(b) - descontoAtivo(a))
+  const salvosEmOferta = ofertas.filter(j => desejos.includes(j.slug))
   const fimOfertas = ofertas.map(j => j.promoAte).filter(Boolean).sort()[0]
   const novidades = [...jogos].filter(j => j.origem !== 'ldi').sort((a, b) => String(b.lancamento).localeCompare(String(a.lancamento))).slice(0, 8)
   const ate30 = jogos.filter(j => { const p = precoFinal(j); return p > 0 && p <= 3000 })
@@ -75,16 +76,12 @@ function Vitrine({ jogos, temExemplo }) {
 
   return (
     <MolduraLoja aba="inicio">
-      {temExemplo && <AvisoExemplo />}
       <BannerPrincipal jogos={jogos} />
       <FiltroRapido jogos={jogos} />
-      <section className="ls-manifesto">
-        <span className="ls-rotulo">{t('store.vitrine.manifesto_rotulo')}</span>
-        <h2 className="ls-manifesto__titulo">{t('store.vitrine.manifesto_titulo')}</h2>
-        <p className="ls-manifesto__texto">{t('store.vitrine.manifesto')}</p>
-      </section>
-      <Garantias />
-      <MissoesHoje compacto />
+      {salvosEmOferta.length > 0 && (
+        <Fileira titulo={t('store.escolha.ofertas')} jogos={salvosEmOferta} origem="ofertas_desejos"
+          acao={<Link className="ls-link" to={`${ROTA_LOJA}/desejos`}>{t('store.desejos.titulo')}</Link>} />
+      )}
 
       <Fileira
         classe="ls-fileira--ofertas"
@@ -97,6 +94,7 @@ function Vitrine({ jogos, temExemplo }) {
         acao={<Link className="ls-link" to={`${ROTA_LOJA}/buscar?preco=promocao`}>{t('store.vitrine.ver_tudo')}</Link>}
       />
 
+      <MissoesHoje compacto />
       <section className="ls-fileira ls-fileira--ldi">
         <header className="ls-fileira__topo">
           <div>
@@ -123,9 +121,16 @@ function Vitrine({ jogos, temExemplo }) {
       </nav>
 
       <Fileira rotulo={t('store.vitrine.ate30_rotulo')} titulo={t('store.vitrine.ate30')} jogos={ate30} origem="fileira_ate30"
-        acao={<Link className="ls-link" to={`${ROTA_LOJA}/buscar?preco=ate40&ordem=menor_preco`}>{t('store.vitrine.ver_tudo')}</Link>} />
+        acao={<Link className="ls-link" to={`${ROTA_LOJA}/buscar?preco=ate30&ordem=menor_preco`}>{t('store.vitrine.ver_tudo')}</Link>} />
       <Fileira titulo={t('store.vitrine.gratis')} jogos={gratis} origem="fileira_gratis" />
 
+      <section className="ls-manifesto">
+        <span className="ls-rotulo">{t('store.vitrine.manifesto_rotulo')}</span>
+        <h2 className="ls-manifesto__titulo">{t('store.vitrine.manifesto_titulo')}</h2>
+        <p className="ls-manifesto__texto">{t('store.vitrine.manifesto')}</p>
+      </section>
+      <Garantias />
+      {temExemplo && <AvisoExemplo />}
       <section className="ls-convite-dev">
         <div className="ls-convite-dev__texto">
           <span className="ls-rotulo">{t('store.vitrine.dev_rotulo')}</span>
@@ -162,6 +167,7 @@ function FiltroRapido({ jogos, atual, onEscolher }) {
       <span className="ls-rapido__rotulo">{t('store.vitrine.so_quero')}</span>
       <div className="ls-rapido__trilho">
         {item('', null, t('store.vitrine.tudo'))}
+        {!onEscolher && <Link className="ls-rapido__chip ls-rapido__demo" to={`${ROTA_LOJA}/buscar?demoDisponivel=1`}><Ico nome="controle" />{t('store.escolha.demo')}</Link>}
         {conta.map(([g, n]) => item(g, n, t(`store.generos.${g}`)))}
       </div>
     </nav>
@@ -192,7 +198,7 @@ function BannerPrincipal({ jogos }) {
   }, [jogos, jogador.favoritos, semente])
   const [atual, setAtual] = useState(0)
   const [som, setSom] = useState(false)
-  const [pausado, setPausado] = useState(false)
+  const [pausado, setPausado] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const toque = useRef(null)
   const semEmbed = typeof window !== 'undefined' && window.__LDI_PREVIA
   const n = slides.length
@@ -213,7 +219,7 @@ function BannerPrincipal({ jogos }) {
   const selo = marcado ? marcado.selo : descontoAtivo(j) > 0 ? 'oferta' : 'gameplay'
 
   return (
-    <section className="ls-banner ls-banner--video" aria-roledescription="carousel" aria-label={t('store.vitrine.destaque')}
+    <section className="ls-banner ls-banner--video" aria-label={t('store.vitrine.destaque')}
       onTouchStart={(e) => { toque.current = e.touches[0].clientX }}
       onTouchEnd={(e) => { const dx = e.changedTouches[0].clientX - (toque.current ?? 0); if (Math.abs(dx) > 50) ir(atual + (dx < 0 ? 1 : -1)) }}>
       <div className="ls-banner__palco" key={j.slug}>
@@ -221,7 +227,7 @@ function BannerPrincipal({ jogos }) {
         {clipe && !semEmbed && !pausado && (
           clipe.tipo === 'video'
             ? <video className="ls-banner__video" src={clipe.src} autoPlay muted={!som} playsInline loop={false} />
-            : <iframe key={som ? 'som' : 'mudo'} className="ls-banner__video" src={embedDoClipe(clipe.id, clipe.inicio, som)} title={`${nomeDoJogo(j, locale)} · gameplay`} allow="autoplay; encrypted-media" tabIndex={-1} />
+            : <iframe key={som ? 'som' : 'mudo'} className="ls-banner__video" src={embedDoClipe(clipe.id, clipe.inicio, som)} title={`${nomeDoJogo(j, locale)}`} allow="autoplay; encrypted-media" tabIndex={-1} />
         )}
         <span className="ls-banner__veu" aria-hidden="true" />
       </div>
@@ -243,7 +249,7 @@ function BannerPrincipal({ jogos }) {
       </Link>
 
       <div className="ls-banner__controles">
-        {clipe && !semEmbed && (
+        {clipe && !semEmbed && !pausado && (
           <button type="button" className="ls-banner__som" onClick={() => setSom(x => !x)} aria-pressed={som}>
             <Ico nome={som ? 'som' : 'mudo'} />{som ? t('store.vitrine.som_on') : t('store.vitrine.som_off')}
           </button>
@@ -300,6 +306,7 @@ function lerFiltros(params) {
     preco: FAIXAS_PRECO.includes(params.get('preco')) ? params.get('preco') : '',
     plataformas: params.getAll('plataforma').filter(p => PLATAFORMAS.includes(p)),
     modos: params.getAll('modo').filter(m => MODOS.includes(m)),
+    demo: params.get('demoDisponivel') === '1',
     ptbr: params.get('pt') === '1',
     ordem: ORDENS.includes(params.get('ordem')) ? params.get('ordem') : 'relevancia',
   }
@@ -311,6 +318,7 @@ function paraParams(f) {
   if (f.preco) p.set('preco', f.preco)
   f.plataformas.forEach(x => p.append('plataforma', x))
   f.modos.forEach(m => p.append('modo', m))
+  if (f.demo) p.set('demoDisponivel', '1')
   if (f.ptbr) p.set('pt', '1')
   if (f.ordem !== 'relevancia') p.set('ordem', f.ordem)
   return p
@@ -327,7 +335,12 @@ function Busca({ jogos, temExemplo }) {
   const mudar = (parcial) => {
     const novo = { ...f, ...parcial }
     setParams(paraParams(novo), { replace: true })
-    if (!('busca' in parcial)) registrarEvento('filtro', { params: Object.fromEntries(Object.entries(parcial).map(([k, v]) => [k, String(v).slice(0, 40)])) })
+    if (!('busca' in parcial)) {
+      const params = Object.fromEntries(Object.entries(parcial).map(([k, v]) => [k, String(v).slice(0, 40)]))
+      // A missão só conta gêneros recém-selecionados.
+      if (parcial.generos) params.genero = parcial.generos.filter(g => !f.generos.includes(g)).join(',')
+      registrarEvento('filtro', { params })
+    }
   }
   const alternarEm = (campo, valor) => mudar({ [campo]: f[campo].includes(valor) ? f[campo].filter(x => x !== valor) : [...f[campo], valor] })
   const limpar = () => mudar({ ...FILTROS_VAZIOS, busca: f.busca })
@@ -353,6 +366,9 @@ function Busca({ jogos, temExemplo }) {
       </Grupo>
       <Grupo titulo={t('store.filtros.modo')}>
         {MODOS.map(m => <Chip key={m} ativo={f.modos.includes(m)} onClick={() => alternarEm('modos', m)}>{t(`store.modos.${m}`)}</Chip>)}
+      </Grupo>
+      <Grupo titulo={t('store.escolha.testar')}>
+        <Chip ativo={f.demo} onClick={() => mudar({ demo: !f.demo })}>{t('store.escolha.demo')}</Chip>
       </Grupo>
       <Grupo titulo={t('store.filtros.idioma')}>
         <Chip ativo={f.ptbr} onClick={() => mudar({ ptbr: !f.ptbr })}>{t('store.filtros.ptbr')}</Chip>
@@ -396,6 +412,7 @@ function Busca({ jogos, temExemplo }) {
               {f.preco && <Chip ativo removivel onClick={() => mudar({ preco: '' })}>{t(`store.filtros.faixas.${f.preco}`)}</Chip>}
               {f.plataformas.map(p => <Chip key={p} ativo removivel onClick={() => alternarEm('plataformas', p)}>{t(`store.plataformas.${p}`)}</Chip>)}
               {f.modos.map(m => <Chip key={m} ativo removivel onClick={() => alternarEm('modos', m)}>{t(`store.modos.${m}`)}</Chip>)}
+              {f.demo && <Chip ativo removivel onClick={() => mudar({ demo: false })}>{t('store.escolha.demo')}</Chip>}
               {f.ptbr && <Chip ativo removivel onClick={() => mudar({ ptbr: false })}>{t('store.filtros.ptbr')}</Chip>}
             </div>
           )}

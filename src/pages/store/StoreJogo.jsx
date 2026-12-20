@@ -3,6 +3,7 @@
 // navegador, "compre junto", mais do mesmo estúdio e jogos parecidos.
 // No celular a compra fica numa barra presa embaixo, acima das abas.
 import { useEffect, useMemo, useState } from 'react'
+import { AvaliacoesSteam, ExtrasMachick, GuiaMachick } from './Machick'
 import { Helmet } from 'react-helmet-async'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
@@ -12,6 +13,7 @@ import {
   precoFinal, registrarEvento, textoDoJogo, urlDaDemo, useCarrinho, useCatalogo, vendavel,
 } from './loja'
 import './LdiStore.css'
+import './SimuladorFinanceiro.css'
 
 export default function StoreJogo() {
   const { slug } = useParams()
@@ -60,6 +62,7 @@ export default function StoreJogo() {
   const url = `https://illusionfight.com${ROTA_LOJA}/${jogo.slug}`
   const yt = idDoYoutube(jogo.youtube)
   const imagemOg = yt ? `https://i.ytimg.com/vi/${yt}/maxresdefault.jpg` : capaDoJogo(jogo)
+  const machick = jogo.slug === 'machick-2'
   const demo = urlDaDemo(jogo)
   const pacote = pacoteDe(jogo.slug)
   const pac = pacote ? precoDoPacote(pacote, jogos) : null
@@ -85,9 +88,9 @@ export default function StoreJogo() {
 
   // A demo da LDI abre no próprio portal; a do parceiro, na página da demo (domínio isolado).
   // Demo é obrigatória para entrar na boutique (20/12). Na prévia, jogo sem build abre a demo simulada.
-  const destinoDemo = demo ? (demo.startsWith('/') ? demo : `${ROTA_LOJA}/${jogo.slug}/demo`) : (compraSimulada() ? `${ROTA_LOJA}/${jogo.slug}/demo` : null)
+  const destinoDemo = demo ? (demo.startsWith('/') ? demo : `${ROTA_LOJA}/${jogo.slug}/demo`) : (!machick && compraSimulada() ? `${ROTA_LOJA}/${jogo.slug}/demo` : null)
   const botaoDemo = (classe = '') => (destinoDemo
-    ? <Link to={destinoDemo} className={`if-btn ls-btn-demo ${classe}`} onClick={jogarDemo}><Ico nome="controle" /><span>{t('store.jogo.demo_cta')}</span></Link>
+    ? <Link to={destinoDemo} className={`if-btn ls-btn-demo ${classe}`} onClick={jogarDemo}><Ico nome="controle" /><span>{t(demo ? 'store.jogo.demo_cta' : 'store.demo.simulada')}</span></Link>
     : null)
 
   // Ação principal: comprar (pago), jogar (grátis) ou guardar na lista (em breve).
@@ -157,26 +160,28 @@ export default function StoreJogo() {
           <aside className="ls-compra">
             <div className="ls-compra__caixa">
               <div className="ls-compra__preco">
-                <Preco jogo={jogo} grande economiaVisivel />
+                {machick ? <strong className="ls-rotulo">{t('store.jogo.em_breve_aqui')}</strong> : <Preco jogo={jogo} grande economiaVisivel />}
                 {d > 0 && jogo.promoAte && <Relogio ate={jogo.promoAte} />}
                 {jogo.exemplo && final > 0 && <span className="ls-compra__nota">{t('store.preco.ilustrativo')}</span>}
                 {jogo.precoNoJogo > 0 && <span className="ls-compra__nota">{t('store.preco.no_jogo', { preco: formatarPreco(jogo.precoNoJogo, locale) })}</span>}
               </div>
+              {machick && <AvaliacoesSteam jogo={jogo} />}
               <div className="ls-compra__botoes">
+                {machick && <a className="if-btn if-btn--primary" href={jogo.paginaOficial} target="_blank" rel="noopener noreferrer">{t('store.machick.steam')} ↗</a>}
                 {principal}
                 <BotaoCarrinho jogo={jogo} origem="pagina" />
                 {botaoDemo()}
-                {temPc && <Link to={`${ROTA_LOJA}/launcher`} className="if-btn ls-btn-launcher"><Ico nome="baixar" /><span>{t('store.jogo.baixar_launcher')}</span></Link>}
+                {temPc && !machick && <Link to={`${ROTA_LOJA}/launcher`} className="if-btn ls-btn-launcher"><Ico nome="baixar" /><span>{t('store.jogo.baixar_launcher')}</span></Link>}
                 <div className="ls-compra__menores">
                   {principal.type !== BotaoDesejo && <BotaoDesejo jogo={jogo} origem="pagina" texto />}
                   <button type="button" className="ls-icone-botao ls-icone-botao--texto" onClick={compartilhar}><Ico nome="compartilhar" /><span>{t('store.jogo.compartilhar')}</span></button>
                 </div>
               </div>
-              <ul className="ls-compra__garantias">
+              {!machick && <ul className="ls-compra__garantias">
                 <li><Ico nome="baixar" />{t('store.jogo.sem_drm')}</li>
                 <li><Ico nome="relogio" />{t('store.jogo.reembolso')}</li>
-              </ul>
-              {jogo.origem !== 'ldi' && <ParteDoDev estudio={jogo.estudio} />}
+              </ul>}
+              {!machick && jogo.origem !== 'ldi' && <ParteDoDev estudio={jogo.estudio} />}
             </div>
             <p className="ls-compra__tagline">{tx.tagline}</p>
             <ul className="ls-tags">
@@ -186,6 +191,8 @@ export default function StoreJogo() {
         </div>
 
         {/* Compre junto: dois jogos com desconto extra (pacote do estúdio ou da LDI). */}
+        {!machick && <RaioXDecisao jogo={jogo} temDemo={Boolean(demo)} />}
+        {jogo.origem !== 'ldi' && vendavel(jogo) && <ExtratoTransparente jogo={jogo} />}
         {pac && pac.itens.length > 1 && (
           <section className="ls-junto">
             <header>
@@ -223,12 +230,13 @@ export default function StoreJogo() {
           <a href="#sobre">{t('store.jogo.sobre')}</a>
           {tx.recursos?.length > 0 && <a href="#destaques">{t('store.jogo.recursos')}</a>}
           {capturas.length >= 6 && <a href="#galeria">{t('store.jogo.galeria')}</a>}
+          {machick && <a href="#steam">{t('store.machick.recursos')}</a>}
           <a href="#detalhes">{t('store.jogo.detalhes')}</a>
           {(doEstudio.length > 0 || parecidos.length > 0) && <a href="#mais">{t('store.jogo.mais')}</a>}
         </nav>
 
         {/* Sobre: texto ao lado de uma arte grande do jogo. */}
-        <section id="sobre" className="ls-jogo-sobre">
+        {machick ? <GuiaMachick jogo={jogo} /> : <section id="sobre" className="ls-jogo-sobre">
           <div className="ls-jogo-sobre__texto">
             <span className="ls-rotulo">{t('store.jogo.sobre_rotulo')}</span>
             <h2 className="ls-titulo">{t('store.jogo.sobre')}</h2>
@@ -238,7 +246,7 @@ export default function StoreJogo() {
             )}
           </div>
           {arte(1) && <figure className="ls-jogo-sobre__arte"><img src={arte(1)} alt="" loading="lazy" decoding="async" /></figure>}
-        </section>
+        </section>}
 
         {/* Destaques: cada recurso vira um cartão com arte. */}
         {tx.recursos?.length > 0 && (
@@ -271,6 +279,7 @@ export default function StoreJogo() {
           </div>
         </section>
 
+        {machick && <ExtrasMachick />}
         <section id="detalhes" className="ls-jogo-detalhes">
           <header><span className="ls-rotulo">{t('store.jogo.detalhes_rotulo')}</span><h2 className="ls-titulo">{t('store.jogo.detalhes')}</h2></header>
           <dl className="ls-jogo-detalhes__grade">
@@ -287,12 +296,12 @@ export default function StoreJogo() {
             </div>
           )}
           {jogo.autorizado && <p className="ls-jogo-credito">{t('store.jogo.credito_parceiro', { estudio: jogo.estudio })}</p>}
-          <ul className="ls-garantias ls-jogo-detalhes__garantias">
+          {!machick && <ul className="ls-garantias ls-jogo-detalhes__garantias">
             <li><Ico nome="baixar" /><span><b>{t('store.garantias.sem_drm')}</b>{t('store.garantias.sem_drm_sub')}</span></li>
             <li><Ico nome="relogio" /><span><b>{t('store.garantias.reembolso')}</b>{t('store.garantias.reembolso_sub')}</span></li>
             <li><Ico nome="controle" /><span><b>{t('store.garantias.demo')}</b>{t('store.garantias.demo_sub')}</span></li>
             <li><Ico nome="coracao" cheio /><span><b>{t('store.garantias.dev90')}</b>{t('store.garantias.dev90_sub')}</span></li>
-          </ul>
+          </ul>}
         </section>
 
         <div id="mais" />
@@ -317,7 +326,9 @@ export default function StoreJogo() {
           <Preco jogo={jogo} />
         </div>
         <BotaoDesejo jogo={jogo} origem="barra" />
-        {emBreve && destinoDemo ? botaoDemo('ls-cta') : principal}
+        {machick
+          ? <a className="if-btn if-btn--primary ls-cta" href={jogo.paginaOficial} target="_blank" rel="noopener noreferrer">{t('store.machick.steam')} ↗</a>
+          : emBreve && destinoDemo ? botaoDemo('ls-cta') : principal}
       </div>
 
       <Aviso />
@@ -376,6 +387,90 @@ function GaleriaJogo({ capturas, nome, slug }) {
           <span className="ls-galeria-tela__conta">{aberta + 1} / {total}</span>
         </div>
       )}
+    </section>
+  )
+}
+
+// Raio-X de decisão rápida + estimativa local de compatibilidade (sem enviar dados).
+function RaioXDecisao({ jogo, temDemo }) {
+  const { t } = useLanguage()
+  const [check, setCheck] = useState(null)
+  const testarAparelho = () => {
+    let gl2 = false
+    try { gl2 = Boolean(document.createElement('canvas').getContext('webgl2')) } catch { gl2 = false }
+    const ram = typeof navigator !== 'undefined' && navigator.deviceMemory ? `~${navigator.deviceMemory} GB RAM` : null
+    setCheck({ ok: gl2, det: [gl2 ? 'WebGL 2' : 'WebGL 2 ×', ram].filter(Boolean).join(' · ') })
+  }
+  return (
+    <section className="ls-decisao" aria-label={t('store.decisao.rotulo')}>
+      <div className="ls-decisao__topo">
+        <div><span className="ls-rotulo">{t('store.decisao.rotulo')}</span><h2 className="ls-titulo">{t('store.decisao.titulo')}</h2></div>
+      </div>
+      <ul className="ls-decisao__grade">
+        <li className="ls-decisao__item"><small><Ico nome="relogio" />{t('store.decisao.duracao')}</small><b>{jogo.duracao || t('store.decisao.duracao_padrao')}</b></li>
+        <li className="ls-decisao__item"><small><Ico nome="controle" />{t('store.decisao.controle')}</small><b>{jogo.controle ? t(`store.jogo.controle_${jogo.controle}`) : t('store.decisao.controle_ok')}</b></li>
+        <li className="ls-decisao__item"><small><Ico nome="baixar" />{t('store.decisao.posse')}</small><b>{t('store.decisao.posse_ok')}</b></li>
+        <li className="ls-decisao__item"><small><Ico nome="escudo" />{t('store.decisao.teste')}</small><b>{temDemo ? t('store.decisao.teste_demo') : t('store.decisao.teste_reembolso')}</b></li>
+      </ul>
+      {jogo.plataformas?.includes('web') && <div className="ls-decisao__check">
+        {check ? (
+          <div className={`ls-decisao__check-res${check.ok ? '' : ' is-aviso'}`} role="status">
+            <b><Ico nome={check.ok ? 'check' : 'escudo'} />{t(check.ok ? 'store.decisao.check_ok' : 'store.decisao.check_aviso')}</b>
+            <small>{t('store.decisao.check_det', { det: check.det })}</small>
+          </div>
+        ) : <span className="ls-decisao__check-res">{t('store.decisao.check_sub')}</span>}
+        <button type="button" className="if-btn if-btn--ghost" onClick={testarAparelho}><Ico nome="controle" /><span>{t('store.decisao.check_btn')}</span></button>
+      </div>}
+    </section>
+  )
+}
+
+const CANAIS_FIN = ['br_pix', 'br_cartao', 'us_creem', 'eu_creem']
+function calcularCanal(canal, precoBrlCentavos) {
+  const baseBrl = precoBrlCentavos > 0 ? precoBrlCentavos : 2500
+  if (canal === 'br_pix') {
+    const taxa = Math.round(baseBrl * 0.012), liq = Math.max(0, baseBrl - taxa), dev = Math.round(liq * 0.9)
+    return { moeda: 'BRL', bruto: baseBrl, taxaPix: taxa, liq, dev, ldi: liq - dev, steam: Math.round(baseBrl * 0.7) }
+  }
+  if (canal === 'br_cartao') {
+    const taxa = Math.round(baseBrl * 0.0399) + 39, liq = Math.max(0, baseBrl - taxa), dev = Math.round(liq * 0.9)
+    return { moeda: 'BRL', bruto: baseBrl, taxaCartao: taxa, liq, dev, ldi: liq - dev, steam: Math.round(baseBrl * 0.7) }
+  }
+  if (canal === 'us_creem') {
+    const bruto = Math.max(199, Math.round(baseBrl / 500) * 100 - 1)
+    const taxaCreem = Math.ceil(bruto * 0.039) + 40, taxaSplit = Math.round(bruto * 0.02), liq = Math.max(0, bruto - taxaCreem - taxaSplit), dev = Math.round(liq * 0.9)
+    return { moeda: 'USD', bruto, taxaCreem, taxaSplit, fixo: 'US$ 0,40', liq, dev, ldi: liq - dev, steam: Math.round(bruto * 0.7) }
+  }
+  const bruto = Math.max(299, Math.round(baseBrl / 420) * 100 - 1), iva = bruto - Math.round(bruto / 1.21), semIva = bruto - iva
+  const taxaCreem = Math.ceil(semIva * 0.039) + 40, taxaSplit = Math.round(semIva * 0.02), liq = Math.max(0, semIva - taxaCreem - taxaSplit), dev = Math.round(liq * 0.9)
+  return { moeda: 'EUR', bruto, iva, taxaCreem, taxaSplit, fixo: '€ 0,40', liq, dev, ldi: liq - dev, steam: Math.round(semIva * 0.7) }
+}
+
+function ExtratoTransparente({ jogo }) {
+  const { t, locale } = useLanguage()
+  const [canal, setCanal] = useState('br_pix')
+  const c = calcularCanal(canal, precoFinal(jogo))
+  const fmt = (v) => formatarPreco(v, locale, c.moeda)
+  return (
+    <section className="ls-fin" aria-label={t('store.financeiro.rotulo')}>
+      <header className="ls-fin__topo"><span className="ls-rotulo">{t('store.financeiro.rotulo')}</span><h2 className="ls-titulo">{t('store.financeiro.titulo')}</h2><p className="ls-sub">{t('store.financeiro.sub')}</p></header>
+      <div className="ls-fin__canais" role="tablist">
+        {CANAIS_FIN.map(id => <button key={id} type="button" role="tab" aria-selected={canal === id} className={`ls-fin__canal${canal === id ? ' is-on' : ''}`} onClick={() => setCanal(id)}>{t(`store.financeiro.canais.${id}`)}</button>)}
+      </div>
+      <dl className="ls-fin__extrato">
+        <div><dt>{t('store.financeiro.linhas.pago')}</dt><dd>{fmt(c.bruto)}</dd></div>
+        {c.iva > 0 && <div className="is-taxa"><dt>{t('store.financeiro.linhas.imposto_mor')}</dt><dd>-{fmt(c.iva)}</dd></div>}
+        {canal === 'us_creem' && <div className="is-taxa"><dt>{t('store.financeiro.linhas.imposto_fora')}</dt><dd>+0</dd></div>}
+        {c.taxaPix > 0 && <div className="is-taxa"><dt>{t('store.financeiro.linhas.taxa_pix')}</dt><dd>-{fmt(c.taxaPix)}</dd></div>}
+        {c.taxaCartao > 0 && <div className="is-taxa"><dt>{t('store.financeiro.linhas.taxa_cartao_br')}</dt><dd>-{fmt(c.taxaCartao)}</dd></div>}
+        {c.taxaCreem > 0 && <div className="is-taxa"><dt>{t('store.financeiro.linhas.taxa_creem', { fixo: c.fixo })}</dt><dd>-{fmt(c.taxaCreem)}</dd></div>}
+        {c.taxaSplit > 0 && <div className="is-taxa"><dt>{t('store.financeiro.linhas.taxa_split')}</dt><dd>-{fmt(c.taxaSplit)}</dd></div>}
+        <div className="is-liquido"><dt>{t('store.financeiro.linhas.liquido')}</dt><dd>{fmt(c.liq)}</dd></div>
+        <div className="is-dev"><dt><b>{t('store.financeiro.linhas.dev90', { estudio: jogo.estudio })}</b></dt><dd>{fmt(c.dev)}</dd></div>
+        <div className="is-ldi"><dt>{t('store.financeiro.linhas.ldi10')}</dt><dd>{fmt(c.ldi)}</dd></div>
+        <div className="is-steam"><dt>{t('store.financeiro.linhas.comparativo_steam', { valor: fmt(c.steam) })}</dt><dd>70%</dd></div>
+      </dl>
+      <p className="ls-fin__nota">{t('store.financeiro.nota')}</p>
     </section>
   )
 }

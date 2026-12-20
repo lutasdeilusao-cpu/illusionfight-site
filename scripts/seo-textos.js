@@ -15,6 +15,19 @@ export const OG_LOCALE = { en: 'en_US', pt: 'pt_BR', es: 'es_LA' }
 export const MARCA = { en: 'Illusion Fight', pt: 'Lutas de Ilusão', es: 'Luchas de Ilusión' }
 
 export const FIXAS = {
+  '/ldi-store': {
+    meta: ['0.8', 'weekly'],
+    pt: ['LDI Store · Jogos indie', 'Descubra jogos independentes, teste demos e compare seus favoritos. Compras simuladas durante a beta.', 'LDI Store', 'Explore os jogos por gênero, plataforma ou preço. Salve seus favoritos e cumpra missões sem gastar.'],
+    en: ['LDI Store · Indie games', 'Discover indie games, try demos and compare your favorites. Purchases are simulated during beta.', 'LDI Store', 'Explore by genre, platform or price. Save your favorites and complete missions for free.'],
+    es: ['LDI Store · Juegos indie', 'Descubre juegos independientes, prueba demos y compara tus favoritos. Las compras se simulan durante la beta.', 'LDI Store', 'Explora por género, plataforma o precio. Guarda tus favoritos y completa misiones gratis.'],
+  },
+  '/ldi-store/machick-2': {
+    meta: ['0.8', 'weekly'],
+    og: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3449040/db9fb740f0c8fe4eb7e5e6932d4782615131eca6/capsule_616x353.jpg',
+    pt: ['Machick 2 · DeadPixel | LDI Store', 'Monte sua varinha, combine magias e enfrente hordas de sapos. Confira os trailers, a galeria e os requisitos para PC.', 'Machick 2', 'Conheça o roguelike de sobrevivência da DeadPixel para Windows. Já disponível na Steam e em breve na LDI Store.'],
+    en: ['Machick 2 · DeadPixel | LDI Store', 'Craft a wand, combine spells and fight hordes of frogs. Watch the trailers and check screenshots and PC requirements.', 'Machick 2', 'Explore the survival roguelike by DeadPixel for Windows. Available on Steam and coming to LDI Store.'],
+    es: ['Machick 2 · DeadPixel | LDI Store', 'Crea tu varita, combina hechizos y enfréntate a hordas de ranas. Mira los tráileres, las capturas y los requisitos para PC.', 'Machick 2', 'Descubre el roguelike de supervivencia de DeadPixel para Windows. Disponible en Steam y próximamente en LDI Store.'],
+  },
   '/login': {
     meta: ['0.0', 'yearly', false],
     en: ['Log in — Illusion Fight', 'Log in to your Illusion Fight account to pick up your stories, games and progress.', 'Log in to Illusion Fight', 'Access your account to continue your progress.'],

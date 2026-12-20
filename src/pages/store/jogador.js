@@ -43,7 +43,9 @@ export const CONQUISTAS = [
 // Missões: objetivos na loja que NUNCA pedem gastar dinheiro (pedido do
 // Isaias: obrigar a pessoa a comprar para avançar seria sacanagem).
 const maxDemo = (s) => Math.max(0, ...Object.values(s.demoSeg || {}))
+export const MISSAO_COMPARAR = { id: 'comparar', ico: 'lupa', xp: 20, meta: 1, progresso: s => s.cont.comparar || 0 }
 export const MISSOES = [
+  MISSAO_COMPARAR,
   { id: 'lista', ico: 'coracao', xp: 40, meta: 3, progresso: (s) => s.cont.desejo_add || 0 },
   { id: 'demo5', ico: 'controle', xp: 60, meta: 5, progresso: (s) => Math.floor(maxDemo(s) / 60) },
   { id: 'trailers', ico: 'play', xp: 30, meta: 3, progresso: (s) => s.cont.trailer || 0 },
@@ -172,6 +174,10 @@ export function ganharXp(evento, { jogo = null, params = {} } = {}) {
 }
 
 /** Compra (simulada na prévia): jogos vão para a biblioteca e rendem XP. */
+export function registrarComparacao() {
+  if (!ler().cont.comparar) aplicar(s => { s.cont.comparar = 1 })
+}
+
 export function registrarCompra(jogos) {
   return aplicar((s, feitos) => {
     const novos = jogos.filter(j => !s.biblioteca.some(b => b.slug === j.slug))

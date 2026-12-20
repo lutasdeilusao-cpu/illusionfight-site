@@ -67,6 +67,9 @@ export const JOGOS_LDI = [
     situacao: 'em_breve',
     lancamento: '2027-02',
     classificacao: 'L',
+    duracao: '100+ h',
+    controle: 'total',
+    requisitos: { so: 'Windows 10 64-bit / WebGL 2', cpu: 'Dual-Core 2,2 GHz', ram: '4 GB', video: 'DirectX 11 / WebGL 2.0', espaco: '1,2 GB' },
     jogarNoSite: '/jogar/tama',
     // Demo no navegador: a da LDI roda no próprio portal; a de parceiro, no domínio isolado (ver loja.js, urlDaDemo).
     demo: { rota: '/jogar/tama' },
@@ -122,6 +125,9 @@ export const JOGOS_LDI = [
     situacao: 'disponivel',
     lancamento: '2026',
     classificacao: '12',
+    duracao: '15–25 h',
+    controle: 'total',
+    requisitos: { so: 'Navegador WebGL 2 / Android 10+', cpu: 'Dual-Core 2,0 GHz', ram: '2 GB', video: 'WebGL 2.0', espaco: '350 MB' },
     jogarNoSite: '/games/ldi',
     demo: { rota: '/games/ldi' },
     destaque: true,
@@ -196,13 +202,28 @@ export const JOGOS_PARCEIROS = [
         'd065832e8ab72d021ec21633821594fd08bc05c5',
         '85c47d3b3b483afb6173e894ae70ae6123480cce',
       ].map(capturaMachick),
-      `${STEAM_MACHICK}/extras/78690d416fa9bd5fe4d0766714eeaa6a.webp`,
-      `${STEAM_MACHICK}/extras/b88e8c37e1af4706e6266f276045b219.webp`,
-      `${STEAM_MACHICK}/extras/c9f922e0fc7c2b8ddc5a2b972fc7ca13.webp`,
     ],
-    // Trailers oficiais. A Steam só entrega em HLS (m3u8): toca direto no
-    // Safari, iPhone e nos navegadores com HLS nativo; nos outros o player
-    // mostra a capa e um link para assistir na página oficial.
+    // Cabeçalhos ilustrados da descrição oficial, na ordem dos capítulos.
+    faixas: {
+      "pt": [
+        "6a90bb6d8d8ec5a05f8f594e966f5f56",
+        "803133cd7812e4d0c154015dcae89ac0",
+        "e31a7f71391051140d6d61599ecaf21b",
+        "73a18ad91cfe75c583cf6280f68c6c33"
+      ],
+      "en": [
+        "78690d416fa9bd5fe4d0766714eeaa6a",
+        "b88e8c37e1af4706e6266f276045b219",
+        "701b1a21477b10d8c6be8906c90791f1",
+        "c9f922e0fc7c2b8ddc5a2b972fc7ca13"
+      ],
+      "es": [
+        "2955ec8b3f7dd5cce1da1b8f094af16e",
+        "b88e8c37e1af4706e6266f276045b219",
+        "701b1a21477b10d8c6be8906c90791f1",
+        "1e6f99cffc6d5fcf8115cd0fe8cf8045"
+      ]
+    },
     trailers: [
       { nome: 'Melhor Que Nunca', capa: `${STEAM_TRAILER_CAPA}/257290883/2213d2f532f801115037f20c31d9523ac53823ec/movie_600x337.jpg`, hls: `${STEAM_VIDEO}/130033301/c10b41ec278f608be3ec03808c7eb3d992af69ad/1771572068/hls_264_master.m3u8` },
       { nome: 'Launch Trailer', capa: `${STEAM_TRAILER_CAPA}/257195593/bf16ce8bc7c1083f4fc61bb148eee91e249a04d2/movie_600x337.jpg`, hls: `${STEAM_VIDEO}/1824640056/5f4bf6e5911877ebe6e06fe92b45654c7a814e11/1757503375/hls_264_master.m3u8` },
@@ -213,6 +234,8 @@ export const JOGOS_PARCEIROS = [
       `${STEAM_MACHICK}/extras/07d209d62c543ebfed5009f8dffd3f6d.webm`,
       `${STEAM_MACHICK}/extras/60bfe8eb8d0c9c784fca4c8cd88ad1ec.webm`,
       `${STEAM_MACHICK}/extras/66354159546fb1705249236c77b2ccf8.webm`,
+      `${STEAM_MACHICK}/extras/d710c1e76f8db664864788b464511caa.webm`,
+      `${STEAM_MACHICK}/extras/480d620ffa6f82abaedb2f68c0e4bf73.webm`,
     ],
     clipe: { src: `${STEAM_MACHICK}/extras/07d209d62c543ebfed5009f8dffd3f6d.webm` },
     generos: ['roguelite', 'acao'],
@@ -225,8 +248,8 @@ export const JOGOS_PARCEIROS = [
     situacao: 'em_breve',
     lancamento: '2025-09-10',
     lancadoEm: '2025-09-10', // já lançado no PC; aqui na loja ainda "em breve"
-    classificacao: '10',
-    requisitos: { so: 'Windows 10 64-bit', cpu: '2,5 GHz', ram: '4 GB', video: 'DirectX 11', espaco: '1 GB' },
+    classificacao: '6',
+    requisitos: { so: 'Windows 10 64-bit', cpu: '2,5 GHz', ram: '4 GB', video: 'DX11 / DX12 · DirectX 11', espaco: '1 GB' },
     textos: {
       pt: {
         tagline: 'Galinhas magas, sapos furiosos e uma varinha que você monta do seu jeito.',
@@ -296,17 +319,21 @@ export const JOGOS_PARCEIROS = [
 // Servidos direto da fonte (nada pesado no repositório). Saem quando entrarem
 // jogos de parceiros de verdade.
 const foto = (id, w = 1600) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=70`
-const ex = ({ fotos, ...base }) => ({
+const ex = ({ fotos, video, ram = '4 GB', espaco = '2 GB', ...base }) => ({
   origem: 'exemplo', exemplo: true, idiomas: ['pt', 'en', 'es'], modos: ['solo'], plataformas: ['web', 'windows', 'mac'],
-  capa: foto(fotos[0]), galeria: fotos.map(f => foto(f, 1280)), situacao: 'disponivel', ...base,
+  controle: 'total',
+  requisitos: { so: 'Windows 10 / macOS 12 / WebGL 2', cpu: 'Dual-Core 2,0 GHz', ram, video: 'WebGL 2.0 / DirectX 11', espaco },
+  capa: foto(fotos[0]), galeria: fotos.map(f => foto(f, 1280)),
+  ...(video ? { clipe: { src: video }, videos: [video] } : {}),
+  situacao: 'disponivel', ...base,
 })
 const PIXABAY = (caminho) => `https://cdn.pixabay.com/video/${caminho}_large.mp4`
 const tx3 = (pt, en, es) => ({ pt, en, es })
 
 export const EXEMPLOS_INDIE = [
   ex({
-    slug: 'exemplo-mare-baixa', nome: 'Maré Baixa', estudio: 'Estúdio Exemplo', pais: 'BR', destaque: true,
-    fotos: ['1505159940484-eb2b9f2588e2', '1534447677768-be436bb09401', '1465056836041-7f43ac27dcb5'],
+    slug: 'exemplo-mare-baixa', nome: 'Maré Baixa', estudio: 'Estúdio Exemplo', pais: 'BR', destaque: true, duracao: '4–6 h', ram: '4 GB', espaco: '1,4 GB',
+    fotos: ['1505159940484-eb2b9f2588e2', '1534447677768-be436bb09401', '1465056836041-7f43ac27dcb5', '1439066615861-d1af74d74000', '1476514525535-07fb3b4ae5f1', '1501785888041-af3ef285b470'],
     generos: ['aventura', 'narrativo', 'exploracao'], preco: 2999, desconto: 40, promoAte: '2026-12-31T23:59:00-03:00', lancamento: '2026', classificacao: 'L',
     textos: tx3(
       { tagline: 'Um barco, um lago sem fim e uma carta que nunca chegou.', sobre: ['Você rema por um lago coberto de névoa atrás do pai que sumiu na pescaria. Cada ilha guarda uma lembrança, e cada lembrança muda o caminho de volta.'], recursos: ['Mapa aberto em barco a remo', 'Trilha sonora ao vivo', 'Cerca de 4 horas de história'] },
@@ -315,9 +342,9 @@ export const EXEMPLOS_INDIE = [
     ),
   }),
   ex({
-    slug: 'exemplo-vira-lata-neon', nome: 'Vira-Lata Neon', estudio: 'Estúdio Exemplo', pais: 'BR', destaque: true,
-    fotos: ['1561344640-2453889cde5b', '1519608487953-e999c86e7455', '1601042879364-f3947d3f9c16'],
-    clipe: { src: PIXABAY('2024/06/14/216761') },
+    slug: 'exemplo-vira-lata-neon', nome: 'Vira-Lata Neon', estudio: 'Estúdio Exemplo', pais: 'BR', destaque: true, duracao: '8–12 h', ram: '4 GB', espaco: '1,8 GB',
+    fotos: ['1561344640-2453889cde5b', '1519608487953-e999c86e7455', '1601042879364-f3947d3f9c16', '1555680202-c86f0e12f086', '1542751371-adc38448a05e', '1550745165-9bc0b252726f'],
+    video: PIXABAY('2024/06/14/216761'),
     generos: ['acao', 'plataforma'], preco: 2499, desconto: 25, promoAte: '2026-12-27T23:59:00-03:00', lancamento: '2026', classificacao: '10',
     textos: tx3(
       { tagline: 'Pule de telhado em telhado numa cidade que nunca apaga a luz.', sobre: ['Um cão de rua com um jetpack improvisado corre pela metrópole de neon para salvar o bairro de um despejo. Movimento rápido, combos no ar e nenhum segundo parado.'], recursos: ['40 fases de plataforma veloz', 'Modo contra o relógio', 'Controle e teclado'] },
@@ -326,8 +353,8 @@ export const EXEMPLOS_INDIE = [
     ),
   }),
   ex({
-    slug: 'exemplo-punho-de-aco', nome: 'Punho de Aço', estudio: 'Estúdio Exemplo', pais: 'BR', destaque: true,
-    fotos: ['1509563268479-0f004cf3f58b', '1549719386-74dfcbf7dbed', '1546711076-85a7923432ab'],
+    slug: 'exemplo-punho-de-aco', nome: 'Punho de Aço', estudio: 'Estúdio Exemplo', pais: 'BR', destaque: true, duracao: '10–25 h', ram: '8 GB', espaco: '3,2 GB',
+    fotos: ['1509563268479-0f004cf3f58b', '1549719386-74dfcbf7dbed', '1546711076-85a7923432ab', '1517438322307-e67111335449', '1552072092-7f9b8d63efcb', '1599058945522-28d584b6f0ff'],
     generos: ['luta', 'acao'], modos: ['solo', 'online'], preco: 3499, lancamento: '2026', classificacao: '12',
     textos: tx3(
       { tagline: 'Do ringue de bairro ao cinturão. Cada soco tem peso.', sobre: ['Luta de boxe com leitura de movimento: esquive, encaixe e vire a luta no último round. Carreira solo de 12 lutadores e partidas online.'], recursos: ['12 lutadores com estilos próprios', 'Carreira e online', 'Netcode com rollback'] },
@@ -336,8 +363,8 @@ export const EXEMPLOS_INDIE = [
     ),
   }),
   ex({
-    slug: 'exemplo-floresta-de-vidro', nome: 'Floresta de Vidro', estudio: 'Estúdio Exemplo', pais: 'PT',
-    fotos: ['1523712999610-f77fbcfc3843', '1432958576632-8a39f6b97dc7', '1506260408121-e353d10b87c7'],
+    slug: 'exemplo-floresta-de-vidro', nome: 'Floresta de Vidro', estudio: 'Estúdio Exemplo', pais: 'PT', duracao: '5–7 h', ram: '2 GB', espaco: '900 MB',
+    fotos: ['1523712999610-f77fbcfc3843', '1432958576632-8a39f6b97dc7', '1506260408121-e353d10b87c7', '1441974231531-c6227db76b6e', '1448375240586-882707db888b', '1511497584788-876760111969'],
     generos: ['puzzle', 'aconchegante', 'exploracao'], preco: 1999, lancamento: '2025', classificacao: 'L',
     textos: tx3(
       { tagline: 'Gire a luz do sol e a floresta inteira muda de forma.', sobre: ['Um quebra-cabeça calmo de luz e sombra: cada raio de sol que você desvia faz uma ponte crescer, uma flor abrir ou um caminho aparecer.'], recursos: ['60 enigmas feitos à mão', 'Sem pressa e sem game over', 'Joga com uma mão só'] },
@@ -346,8 +373,8 @@ export const EXEMPLOS_INDIE = [
     ),
   }),
   ex({
-    slug: 'exemplo-castelo-na-nevoa', nome: 'Castelo na Névoa', estudio: 'Estúdio Exemplo', pais: 'BR',
-    fotos: ['1514539079130-25950c84af65', '1465056836041-7f43ac27dcb5', '1505159940484-eb2b9f2588e2'],
+    slug: 'exemplo-castelo-na-nevoa', nome: 'Castelo na Névoa', estudio: 'Estúdio Exemplo', pais: 'BR', duracao: '15–30 h', ram: '4 GB', espaco: '1,6 GB',
+    fotos: ['1514539079130-25950c84af65', '1465056836041-7f43ac27dcb5', '1505159940484-eb2b9f2588e2', '1533154683836-84ea7a0bc310', '1577495508048-b635879837f1', '1599946347371-68eb71b16afc'],
     generos: ['estrategia', 'roguelite'], preco: 2799, desconto: 50, promoAte: '2026-12-23T23:59:00-03:00', lancamento: '2025', classificacao: '10', modos: ['solo', 'coop'],
     textos: tx3(
       { tagline: 'Defenda o castelo por mais uma noite. A névoa sempre volta.', sobre: ['Estratégia por turnos com cartas: monte a defesa de dia, sobreviva à névoa de noite e recomece mais forte a cada derrota.'], recursos: ['Mais de 200 cartas', 'Cooperativo para dois', 'Cada partida é diferente'] },
@@ -356,9 +383,9 @@ export const EXEMPLOS_INDIE = [
     ),
   }),
   ex({
-    slug: 'exemplo-corredor-zero', nome: 'Corredor Zero', estudio: 'Estúdio Exemplo', pais: 'MX',
-    fotos: ['1500462918059-b1a0cb512f1d', '1519608487953-e999c86e7455', '1561344640-2453889cde5b'],
-    clipe: { src: PIXABAY('2019/09/02/26475-360248610') },
+    slug: 'exemplo-corredor-zero', nome: 'Corredor Zero', estudio: 'Estúdio Exemplo', pais: 'MX', duracao: '12–20 h', ram: '8 GB', espaco: '2,8 GB',
+    fotos: ['1500462918059-b1a0cb512f1d', '1519608487953-e999c86e7455', '1561344640-2453889cde5b', '1518709268805-4e9042af9f23', '1550745165-9bc0b252726f', '1542751371-adc38448a05e'],
+    video: PIXABAY('2019/09/02/26475-360248610'),
     generos: ['tiro', 'roguelite', 'acao'], preco: 2299, lancamento: '2026', classificacao: '14',
     textos: tx3(
       { tagline: 'Um corredor, mil saídas. Atire primeiro, pergunte no próximo loop.', sobre: ['Tiro em primeira pessoa num complexo que se refaz a cada morte. Armas que se combinam, inimigos que aprendem e um chefe que muda de fase.'], recursos: ['Armas que se fundem', 'Fases geradas a cada partida', 'Trilha synthwave'] },
@@ -367,9 +394,9 @@ export const EXEMPLOS_INDIE = [
     ),
   }),
   ex({
-    slug: 'exemplo-lanterna', nome: 'Lanterna', estudio: 'Estúdio Exemplo', pais: 'AR',
-    fotos: ['1534214526114-0ea4d47b04f2', '1528360983277-13d401cdc186', '1601042879364-f3947d3f9c16'],
-    clipe: { src: PIXABAY('2023/05/06/161917-824623504') },
+    slug: 'exemplo-lanterna', nome: 'Lanterna', estudio: 'Estúdio Exemplo', pais: 'AR', duracao: '4–8 h', ram: '2 GB', espaco: '800 MB',
+    fotos: ['1534214526114-0ea4d47b04f2', '1528360983277-13d401cdc186', '1601042879364-f3947d3f9c16', '1513682121497-80211f36a7d3', '1508804185872-d7badad00f7d', '1555680202-c86f0e12f086'],
+    video: PIXABAY('2023/05/06/161917-824623504'),
     generos: ['ritmo', 'aconchegante'], preco: 1499, lancamento: '2026', classificacao: 'L',
     textos: tx3(
       { tagline: 'Acenda a cidade no ritmo da música, uma lanterna por batida.', sobre: ['Um jogo de ritmo para a noite do festival: cada nota certa acende uma lanterna e a rua ganha cor. Tem modo relaxado para quem só quer curtir.'], recursos: ['30 músicas originais', 'Modo relaxado sem erro', 'Toque, controle ou teclado'] },
@@ -378,8 +405,8 @@ export const EXEMPLOS_INDIE = [
     ),
   }),
   ex({
-    slug: 'exemplo-trilha-verde', nome: 'Trilha Verde', estudio: 'Estúdio Exemplo', pais: 'BR',
-    fotos: ['1506260408121-e353d10b87c7', '1432958576632-8a39f6b97dc7', '1523712999610-f77fbcfc3843'],
+    slug: 'exemplo-trilha-verde', nome: 'Trilha Verde', estudio: 'Estúdio Exemplo', pais: 'BR', duracao: '10+ h', ram: '2 GB', espaco: '650 MB',
+    fotos: ['1506260408121-e353d10b87c7', '1432958576632-8a39f6b97dc7', '1523712999610-f77fbcfc3843', '1466692476868-aef1dfb1e735', '1585320806297-9794b3e4eeae', '1416879595882-3373a0480b5b'],
     generos: ['simulacao', 'aconchegante'], preco: 0, lancamento: '2026', classificacao: 'L', plataformas: ['web', 'android', 'ios'],
     textos: tx3(
       { tagline: 'Cuide de um parque esquecido até ele voltar a florescer.', sobre: ['Um simulador tranquilo de jardinagem: limpe trilhas, plante mudas nativas e receba visitantes que contam histórias do lugar. Grátis para jogar.'], recursos: ['Estações do ano de verdade', 'Mais de 80 plantas nativas', 'Grátis, sem anúncio'] },

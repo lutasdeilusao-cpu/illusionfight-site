@@ -243,11 +243,14 @@ export function useCarrinho() {
 
 /** Conta do carrinho: itens, subtotal, descontos de oferta e de pacote, total. */
 export function contaDoCarrinho(slugs, jogos) {
-  const itens = slugs.map(s => jogos.find(j => j.slug === s)).filter(Boolean)
+  const itens = [...new Set(slugs)].map(s => jogos.find(j => j.slug === s)).filter(j => j && vendavel(j))
   const cheio = itens.reduce((t, j) => t + (j.preco || 0), 0)
   const comOferta = itens.reduce((t, j) => t + (precoFinal(j) || 0), 0)
-  const pacotes = PACOTES.filter(p => p.jogos.every(s => slugs.includes(s)))
-  const descPacotes = pacotes.reduce((t, p) => t + Math.round(p.jogos.reduce((x, s) => x + (precoFinal(jogos.find(j => j.slug === s) || {}) || 0), 0) * p.desconto / 100), 0)
+  const pacotes = PACOTES.filter(p => p.jogos.every(s => itens.some(j => j.slug === s)))
+  const descPacotes = pacotes.reduce((t, p) => {
+    const { soma, total } = precoDoPacote(p, itens)
+    return t + soma - total
+  }, 0)
   return { itens, cheio, ofertas: cheio - comOferta, pacotes, descPacotes, total: comOferta - descPacotes }
 }
 
@@ -289,8 +292,8 @@ export function useCatalogo() {
 export const jogoPorSlug = (jogos, slug) => jogos.find(j => j.slug === slug) || null
 
 // ── Filtros e ordem ─────────────────────────────────────────────
-export const FILTROS_VAZIOS = { busca: '', generos: [], preco: '', plataformas: [], modos: [], ptbr: false, ordem: 'relevancia' }
-export const FAIXAS_PRECO = ['gratis', 'ate20', 'ate40', 'promocao']
+export const FILTROS_VAZIOS = { busca: '', generos: [], preco: '', plataformas: [], modos: [], ptbr: false, demo: false, ordem: 'relevancia' }
+export const FAIXAS_PRECO = ['gratis', 'ate20', 'ate30', 'ate40', 'promocao']
 export const ORDENS = ['relevancia', 'lancamento', 'menor_preco', 'maior_preco', 'nome', 'desconto']
 
 const semAcento = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
@@ -306,10 +309,12 @@ export function filtrar(jogos, f, locale) {
     if (f.generos.length && !f.generos.some(g => j.generos?.includes(g))) return false
     if (f.plataformas.length && !f.plataformas.some(p => j.plataformas?.includes(p))) return false
     if (f.modos.length && !f.modos.some(m => j.modos?.includes(m))) return false
+    if (f.demo && !urlDaDemo(j)) return false
     if (f.ptbr && !j.idiomas?.includes('pt')) return false
     const p = precoFinal(j)
     if (f.preco === 'gratis' && p !== 0) return false
     if (f.preco === 'ate20' && (p == null || p > 2000)) return false
+    if (f.preco === 'ate30' && (p == null || p > 3000)) return false
     if (f.preco === 'ate40' && (p == null || p > 4000)) return false
     if (f.preco === 'promocao' && !descontoAtivo(j)) return false
     return true
@@ -319,7 +324,7 @@ export function filtrar(jogos, f, locale) {
     relevancia: (a, b) => (b.origem === 'ldi') - (a.origem === 'ldi') || (b.destaque === true) - (a.destaque === true),
     lancamento: (a, b) => String(b.lancamento || '').localeCompare(String(a.lancamento || '')),
     menor_preco: (a, b) => preco(a) - preco(b),
-    maior_preco: (a, b) => preco(b) - preco(a),
+    maior_preco: (a, b) => (precoFinal(b) ?? -1) - (precoFinal(a) ?? -1),
     nome: (a, b) => nomeDoJogo(a, locale).localeCompare(nomeDoJogo(b, locale)),
     desconto: (a, b) => descontoAtivo(b) - descontoAtivo(a),
   }
@@ -327,7 +332,7 @@ export function filtrar(jogos, f, locale) {
 }
 
 export const filtrosAtivos = (f) =>
-  f.generos.length + f.plataformas.length + f.modos.length + (f.preco ? 1 : 0) + (f.ptbr ? 1 : 0)
+  f.generos.length + f.plataformas.length + f.modos.length + (f.preco ? 1 : 0) + (f.ptbr ? 1 : 0) + (f.demo ? 1 : 0)
 
 // Miniatura leve de uma arte: a Steam tem 600x338 para cada captura 1920x1080;
 // o Unsplash aceita largura menor. Outras artes ficam como estão.

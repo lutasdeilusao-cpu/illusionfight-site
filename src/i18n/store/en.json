@@ -1,5 +1,38 @@
 {
   "store": {
+    "machick": {
+      "steam": "View on Steam",
+      "positivas": "{n}% positive reviews",
+      "resumo": "Steam · {n} reviews as of Dec 20, 2026",
+      "gameplay": "See how it plays",
+      "varinhas": "Wands",
+      "magias": "Spells",
+      "acessorios": "Accessories",
+      "reliquias": "Relics",
+      "chefes": "Bosses",
+      "recursos": "Steam features",
+      "conquistas": "{n} achievements",
+      "funcoes": "Trading cards, Steam Cloud, leaderboards and family sharing. Full controller support.",
+      "idiomas": "Interface and subtitles in 30 languages",
+      "extras": "More Machick 2 on Steam",
+      "journey": "Follow Wuchick across four maps inspired by Chinese mythology.",
+      "trilha": "Listen to the official soundtrack from the adventures and battles.",
+      "todas": "View all achievements",
+      "separado": "Additional content is sold separately on Steam.",
+      "linguas": "English, Portuguese - Brazil, French, German, Simplified Chinese, Traditional Chinese, Italian, Spanish - Spain, Arabic, Bulgarian, Czech, Danish, Dutch, Finnish, Greek, Hungarian, Indonesian, Japanese, Korean, Norwegian, Polish, Portuguese - Portugal, Romanian, Russian, Spanish - Latin America, Swedish, Thai, Turkish, Ukrainian, Vietnamese"
+    },
+    "escolha": {
+      "ofertas": "Deals on your wishlist",
+      "testar": "Try before you choose",
+      "demo": "Demo available",
+      "simular": "Simulate purchase at no charge",
+      "feita": "Complete",
+      "missao": "{xp} XP",
+      "salvar": "Save one more game to compare",
+      "jogo": "Game {n}",
+      "fechar": "Hide comparison",
+      "comparar": "Compare side by side"
+    },
     "marca": "LDI Store",
     "meta_title": "LDI Store · Indie game boutique",
     "meta_desc": "LDI's indie game store: LDI Tama, IF Legends and hand-picked games from small studios. Trailers, wishlist and quick buying on your phone.",
@@ -97,6 +130,7 @@
       "faixas": {
         "gratis": "Free",
         "ate20": "Up to R$ 20",
+        "ate30": "Up to R$ 30",
         "ate40": "Up to R$ 40",
         "promocao": "On sale"
       },
@@ -711,6 +745,10 @@
         "nivel": "Level up"
       },
       "missoes": {
+        "comparar": {
+          "nome": "Curator’s eye",
+          "como": "Compare two games on your wishlist."
+        },
         "lista": {
           "nome": "Build your list",
           "como": "Save 3 games to your wishlist."
@@ -1004,6 +1042,83 @@
     "beta": {
       "selo": "Beta · under construction",
       "texto": "Purchases and dashboards are simulated: nothing is charged."
+    },
+    "decisao": {
+      "rotulo": "Quick decision",
+      "titulo": "Everything you need to decide in 10 seconds",
+      "duracao": "Estimated length",
+      "duracao_padrao": "Open-ended",
+      "controle": "Controller & keyboard",
+      "controle_ok": "Full support",
+      "posse": "Ownership & offline",
+      "posse_ok": "DRM-free · offline play",
+      "teste": "Before you buy",
+      "teste_demo": "Free browser demo",
+      "teste_reembolso": "14d / 2h refund window",
+      "check_btn": "Check browser",
+      "check_sub": "Checks WebGL 2 and shows estimated memory when available. Data stays on this device.",
+      "check_ok": "WebGL 2 is available. Try the demo to check performance.",
+      "check_aviso": "WebGL 2 is unavailable. Check the game requirements.",
+      "check_det": "Detected locally: {det} (browser estimate)"
+    },
+    "financeiro": {
+      "rotulo": "Cent-by-cent transparency",
+      "titulo": "Where every cent of this purchase goes (estimate)",
+      "sub": "Simulated fees and studio earnings. Amounts vary by payment method and region.",
+      "canais": {
+        "br_pix": "Brazil · Pix",
+        "br_cartao": "Brazil · Card",
+        "us_creem": "Global · USD (Creem)",
+        "eu_creem": "Europe · EUR (Creem)"
+      },
+      "linhas": {
+        "pago": "Paid by buyer",
+        "imposto_mor": "EU VAT collected by MoR (~21%, estimate)",
+        "imposto_fora": "Local sales tax (added at checkout by MoR when applicable)",
+        "taxa_pix": "Pix processing fee (~1.2%, estimate)",
+        "taxa_cartao_br": "Domestic card fee (~3.99% + R$ 0.39, estimate)",
+        "taxa_creem": "Creem MoR fee (3.9% + {fixo})",
+        "taxa_split": "Creem automatic split fee (2% on gross)",
+        "liquido": "Net amount available for split (split net)",
+        "dev90": "Straight to {estudio}'s account (90% of net)",
+        "ldi10": "LDI Store commission (10% of net)",
+        "comparativo_steam": "Steam benchmark (70%): ~{valor} paid monthly"
+      },
+      "nota": "Estimated figures for transparency. With Creem, payouts go straight to the studio's account (7–12 day risk hold, withdrawals on the 1st and 15th from US$ 50; gateway payout fee of US$ 7 or 1%, whichever is higher, paid by the studio).",
+      "sim": {
+        "rotulo": "Sandbox-validated live simulator",
+        "titulo": "Test a live sale or proportional 90/10 refund now",
+        "sub": "Uses the exact math validated in our Creem sandbox test (US$ 4.99 → US$ 0.70 fees → US$ 4.29 net → US$ 3.86 straight to dev and US$ 0.43 to LDI) plus Stripe Connect estimates for Brazil.",
+        "prova": "Validated Creem sandbox test: US$ 4.99 product → US$ 4.29 net → US$ 3.86 in partner balance immediately + US$ 0.43 to LDI Store.",
+        "escolher_preco": "Test price",
+        "escolher_canal": "Payment channel",
+        "disparar_venda": "Trigger simulated sale",
+        "disparar_reembolso": "Simulate 90/10 refund",
+        "reembolso_msg": "Proportional refund (Split refunds): −{dev} from dev balance and −{ldi} from LDI. Processing fees ({taxa}) are non-refundable.",
+        "saque_taxa_creem": "Creem withdrawal fee (US$ 7 min or 1%, paid by dev)",
+        "regra_creem_7": "7–12 day security hold before funds unlock for withdrawal (1st and 15th).",
+        "regra_creem_taxa": "Creem payout fee: US$ 7 or 1% (whichever is greater), deducted when the dev withdraws."
+      },
+      "onboarding": {
+        "passo1": "1. Create your Creem store",
+        "passo1_sub": "Open your Creem account and complete identity verification there.",
+        "passo2": "2. Paste your Store ID (sto_…)",
+        "passo2_sub": "In Creem Settings, copy your Store ID and save it below to activate the automatic 90% split.",
+        "passo3": "3. Receive instantly & withdraw on the 1st and 15th",
+        "passo3_sub": "Every sale lands pre-split in your Creem balance. Once US$ 50 is unlocked, withdraw via the Withdraw button in Creem.",
+        "abrir_creem": "Create or open Creem account",
+        "sacar_creem": "Withdraw in Creem dashboard"
+      }
+    },
+    "descoberta": {
+      "rotulo": "Gamified radar · earn XP for free",
+      "titulo": "Boutique discovery queue",
+      "sub": "Flip through curated games, open their page, try the browser demo or wishlist: every new interaction grants XP toward your next rank.",
+      "proximo": "Next in queue ({atual}/{total})",
+      "passaporte_jogados": "Demos played",
+      "passaporte_tempo": "Time in demos",
+      "passaporte_generos": "Genres explored",
+      "passaporte_desejos": "Wishlisted"
     }
   }
 }
