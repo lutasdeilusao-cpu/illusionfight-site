@@ -14,6 +14,7 @@ import {
   FAIXAS_PRECO, FILTROS_VAZIOS, ORDENS, ROTA_LOJA, descontoAtivo, filtrar, filtrosAtivos, logoDoJogo,
   nomeDoJogo, precoFinal, registrarEvento, textoDoJogo, useCarrinho, useCatalogo, useDesejos, vendavel,
 } from './loja'
+import { jogosJogados, useJogador } from './jogador'
 import './LdiStore.css'
 
 export default function LdiStore({ modo = 'vitrine' }) {
@@ -51,6 +52,7 @@ function Vitrine({ jogos, temExemplo }) {
   const { user } = useAuth()
   const { lista: desejos } = useDesejos(user?.id)
   const { lista: carrinho } = useCarrinho()
+  const jogador = useJogador()
   const ldi = jogos.filter(j => j.origem === 'ldi')
   const ofertas = jogos.filter(j => descontoAtivo(j) > 0).sort((a, b) => descontoAtivo(b) - descontoAtivo(a))
   const fimOfertas = ofertas.map(j => j.promoAte).filter(Boolean).sort()[0]
@@ -60,19 +62,26 @@ function Vitrine({ jogos, temExemplo }) {
 
   // Recomendados: gêneros do que a pessoa guardou ou pôs no carrinho; sem isso, os destaques.
   const recomendados = useMemo(() => {
-    const base = [...desejos, ...carrinho].map(s => jogos.find(j => j.slug === s)).filter(Boolean)
-    const gostos = new Set(base.flatMap(j => j.generos || []))
+    // Gostos: favoritos marcados na conta, demos jogadas, desejos e carrinho.
+    const base = [...jogosJogados(jogador), ...desejos, ...carrinho].map(s => jogos.find(j => j.slug === s)).filter(Boolean)
+    const gostos = new Set([...(jogador.favoritos || []), ...base.flatMap(j => j.generos || [])])
     const ja = new Set(base.map(j => j.slug))
     const lista = gostos.size
       ? jogos.filter(j => !ja.has(j.slug)).map(j => ({ j, n: (j.generos || []).filter(g => gostos.has(g)).length })).filter(x => x.n).sort((a, b) => b.n - a.n).map(x => x.j)
       : jogos.filter(j => j.destaque && j.origem !== 'ldi')
     return lista.slice(0, 4)
-  }, [jogos, desejos, carrinho])
+  }, [jogos, desejos, carrinho, jogador])
 
   return (
     <MolduraLoja aba="inicio">
       {temExemplo && <AvisoExemplo />}
       <BannerPrincipal jogos={jogos} />
+      <FiltroRapido jogos={jogos} />
+      <section className="ls-manifesto">
+        <span className="ls-rotulo">{t('store.vitrine.manifesto_rotulo')}</span>
+        <h2 className="ls-manifesto__titulo">{t('store.vitrine.manifesto_titulo')}</h2>
+        <p className="ls-manifesto__texto">{t('store.vitrine.manifesto')}</p>
+      </section>
       <Garantias />
 
       <Fileira
@@ -98,7 +107,7 @@ function Vitrine({ jogos, temExemplo }) {
       </section>
 
       <Fileira rotulo={t('store.vitrine.recomendados_rotulo')} titulo={t('store.vitrine.recomendados')}
-        sub={desejos.length || carrinho.length ? t('store.vitrine.recomendados_sub_gosto') : t('store.vitrine.recomendados_sub')}
+        sub={desejos.length || carrinho.length || jogador.favoritos?.length || jogosJogados(jogador).length ? t('store.vitrine.recomendados_sub_gosto') : t('store.vitrine.recomendados_sub')}
         jogos={recomendados} origem="fileira_recomendados" />
 
       <Fileira rotulo={t('store.vitrine.novidades_rotulo')} titulo={t('store.vitrine.novidades')} jogos={novidades} origem="fileira_novidades"
@@ -117,9 +126,10 @@ function Vitrine({ jogos, temExemplo }) {
 
       <section className="ls-convite-dev">
         <div className="ls-convite-dev__texto">
-          <span className="ls-rotulo">{t('store.vitrine.manifesto_rotulo')}</span>
-          <h2 className="ls-titulo">{t('store.vitrine.manifesto_titulo')}</h2>
-          <p>{t('store.vitrine.manifesto')}</p>
+          <span className="ls-rotulo">{t('store.vitrine.dev_rotulo')}</span>
+          <h2 className="ls-titulo">{t('store.vitrine.dev_titulo')}</h2>
+          <p>{t('store.vitrine.dev_texto')}</p>
+          <Link to={`${ROTA_LOJA}/painel-demo`} className="ls-link">{t('store.vitrine.dev_painel')}</Link>
         </div>
         <div className="ls-convite-dev__cta">
           <h3>{t('store.vitrine.criador_titulo')}</h3>
@@ -128,6 +138,31 @@ function Vitrine({ jogos, temExemplo }) {
         </div>
       </section>
     </MolduraLoja>
+  )
+}
+
+// "Só quero ver": um toque e a loja mostra só jogos de luta, de estratégia...
+// Pedido do Isaias (20/12) e Baymard (filtros por tema visíveis, não escondidos).
+// Mostra só gêneros que têm jogo, do que tem mais para o que tem menos.
+function FiltroRapido({ jogos, atual, onEscolher }) {
+  const { t } = useLanguage()
+  const conta = GENEROS.map(g => [g, jogos.filter(j => (j.generos || []).includes(g)).length]).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1])
+  const item = (g, n, rotulo) => {
+    const on = atual === g
+    const cls = `ls-rapido__chip${on ? ' is-on' : ''}${g ? ` ls-genero--${g}` : ''}`
+    const conteudo = <>{rotulo}{n != null && <small>{n}</small>}</>
+    return onEscolher
+      ? <button key={g || 'todos'} type="button" className={cls} aria-pressed={on} onClick={() => onEscolher(g)}>{conteudo}</button>
+      : <Link key={g || 'todos'} to={g ? `${ROTA_LOJA}/buscar?genero=${g}` : `${ROTA_LOJA}/buscar`} className={cls}>{conteudo}</Link>
+  }
+  return (
+    <nav className="ls-rapido" aria-label={t('store.vitrine.so_quero')}>
+      <span className="ls-rapido__rotulo">{t('store.vitrine.so_quero')}</span>
+      <div className="ls-rapido__trilho">
+        {item('', null, t('store.vitrine.tudo'))}
+        {conta.map(([g, n]) => item(g, n, t(`store.generos.${g}`)))}
+      </div>
+    </nav>
   )
 }
 
@@ -321,6 +356,8 @@ function Busca({ jogos, temExemplo }) {
               </select>
             </label>
           </div>
+
+          <FiltroRapido jogos={jogos} atual={f.generos.length === 1 ? f.generos[0] : f.generos.length ? null : ''} onEscolher={(g) => mudar({ generos: g ? [g] : [] })} />
 
           {ativos > 0 && (
             <div className="ls-ativos">

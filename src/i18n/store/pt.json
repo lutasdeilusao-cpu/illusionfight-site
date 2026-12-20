@@ -48,15 +48,15 @@
       "anterior": "Anterior",
       "proximo": "Próximo",
       "slide": "Ir para {nome}",
-      "manifesto_titulo": "Um palco só dos indies",
-      "manifesto": "Aqui jogo indie não disputa espaço com os grandes. Cada jogo entra por curadoria, sem loot box e sem DRM: o jogo é seu e roda sem a loja. E a maior parte de cada venda vai direto para quem criou.",
+      "manifesto_titulo": "Aqui não tem blockbuster. Tem jogo que merece você.",
+      "manifesto": "Se você procura os grandes lançamentos de sempre, não vai achar aqui. A LDI Store é uma boutique só de jogos independentes: obras feitas com coragem, escolhidas a dedo, todas com demo para você jogar antes, preço justo e sem DRM. Cada jogo foi curado para valer o seu tempo, e cada compra chega de verdade a quem o criou.",
       "criador_titulo": "Você faz jogo indie?",
       "criador_texto": "Mande o vídeo do seu jogo. A curadoria olha com carinho e responde. Seu projeto fica em sigilo e a decisão é sempre sua.",
       "criador_cta": "Envie seu jogo",
       "ldi_rotulo": "Da casa",
       "indies_rotulo": "Curadoria",
       "promocao_rotulo": "Por tempo limitado",
-      "manifesto_rotulo": "Por que a LDI Store",
+      "manifesto_rotulo": "Sobre a boutique",
       "ofertas_rotulo": "Por tempo limitado",
       "ofertas": "Ofertas da semana",
       "ofertas_sub": "Os melhores descontos da coleção agora.",
@@ -68,7 +68,13 @@
       "novidades": "Novidades",
       "por_genero": "Navegue por gênero",
       "ate30_rotulo": "Cabe no bolso",
-      "ate30": "Até R$ 30"
+      "ate30": "Até R$ 30",
+      "so_quero": "Só quero ver",
+      "tudo": "Tudo",
+      "dev_rotulo": "Para estúdios",
+      "dev_titulo": "Seu jogo merece esta vitrine",
+      "dev_texto": "Curadoria de verdade, 90% de cada venda para você, publicar é grátis. Mesmo se não entrar agora, você recebe um retorno completo.",
+      "dev_painel": "Ver o painel do dev por dentro"
     },
     "filtros": {
       "titulo": "Filtros",
@@ -109,7 +115,9 @@
       "simulacao": "Simulação",
       "roguelite": "Roguelite",
       "exploracao": "Exploração",
-      "ritmo": "Ritmo"
+      "ritmo": "Ritmo",
+      "luta": "Luta",
+      "tiro": "Tiro"
     },
     "plataformas": {
       "web": "Navegador",
@@ -361,7 +369,7 @@
         "titulo": "Jogos enviados",
         "vazio": "Nenhum envio no período.",
         "video": "Vídeo",
-        "build": "Build",
+        "build": "Demo",
         "sem_build": "sem build",
         "status": {
           "nova": "Nova",
@@ -373,7 +381,17 @@
         "aceitar": "Aceitar",
         "recusar": "Recusar",
         "convidar": "Convidar para o painel",
-        "porte": "Quer avaliação para porte: {consoles}"
+        "porte": "Quer avaliação para porte: {consoles}",
+        "retorno": "Retorno ao estúdio",
+        "retorno_ajuda": "Explique o que faltou ou por que o gênero está lotado (mínimo de 20 caracteres).",
+        "modelos": {
+          "faltou_rotulo": "Modelo: faltou algo",
+          "faltou": "Obrigado por enviar. Neste momento o jogo ainda não entra na boutique porque: … Ajustando isso, adoraríamos ver de novo.",
+          "genero_rotulo": "Modelo: gênero lotado",
+          "genero": "Obrigado por enviar. Gostamos do jogo, mas já temos jogos suficientes deste gênero e por agora não abrimos novas vagas. Avisamos quando abrir."
+        },
+        "recusar_enviar": "Recusar e enviar retorno",
+        "cancelar": "Cancelar"
       }
     },
     "selo_marca": "A loja dos jogos indie",
@@ -382,7 +400,8 @@
       "frase": "Uma boutique de jogos indie: curadoria de verdade, sem DRM, e a maior parte de cada venda indo para quem criou.",
       "parceiro": "Área do parceiro",
       "termos": "Termos",
-      "privacidade": "Privacidade"
+      "privacidade": "Privacidade",
+      "painel_demo": "Painel do dev (demonstração)"
     },
     "oferta": {
       "termina": "A oferta termina em {tempo}",
@@ -436,7 +455,17 @@
       "aviso_exemplo": "Vitrine de revisão: os jogos marcados como exemplo não estão à venda. Nada será cobrado.",
       "leve_rotulo": "Leve também",
       "leve": "Combina com o seu carrinho",
-      "dev": "Desta compra, 90% vai para os estúdios."
+      "dev": "Desta compra, 90% vai para os estúdios.",
+      "festa": {
+        "titulo": "Parabéns, são seus!",
+        "selo": "Compra concluída",
+        "sub": "{n} jogos foram para a sua biblioteca, sem DRM, para sempre.",
+        "pagando": "Confirmando o pagamento…",
+        "simulada": "Compra simulada da prévia. Nada foi cobrado.",
+        "dev": "90% desta compra vai para quem fez os jogos.",
+        "biblioteca": "Ver minha biblioteca",
+        "continuar": "Continuar na loja"
+      }
     },
     "launcher": {
       "rotulo": "LDI Store Launcher",
@@ -461,20 +490,26 @@
       }
     },
     "demo": {
+      "missao": "Missão: jogue 5 minutos",
+      "missao_ok": "Missão cumprida",
+      "tempo": "{min} de {meta} min",
+      "simulada": "Demo simulada (prévia)",
+      "simulada_sub": "No site, aqui roda a demo WebGL do estúdio. O tempo nesta tela conta para a missão.",
+      "mais_um_minuto": "Simular +1 minuto",
       "titulo": "Demo do jogo",
       "sem_demo": "Este jogo não tem demo no navegador."
     },
     "envie": {
       "rotulo": "Para estúdios indie",
       "titulo": "Envie seu jogo indie",
-      "sub": "A LDI Store é uma vitrine só para jogos independentes. Mande o vídeo do seu jogo, a curadoria olha com atenção e a gente responde. Sem cadastro, sem burocracia.",
+      "sub": "A LDI Store é uma vitrine só para jogos independentes. Mande o vídeo e a demo do seu jogo, a curadoria joga com atenção e responde sempre, com retorno completo. Sem cadastro, sem burocracia.",
       "cta": "Enviar meu jogo",
       "ja_parceiro": "Já é parceiro?",
       "entrar": "Entrar no painel",
       "passos_titulo": "Como funciona",
       "passos": {
         "envio": "Você envia",
-        "envio_sub": "O vídeo do jogo é o principal. Se tiver uma build, melhor ainda.",
+        "envio_sub": "Vídeo e demo jogável. São os dois que a curadoria precisa.",
         "curadoria": "A curadoria joga e assiste",
         "curadoria_sub": "Cada envio é visto por pessoas, não por algoritmo.",
         "conversa": "A gente conversa",
@@ -495,7 +530,7 @@
       },
       "rascunho_juridico": "Rascunho: este texto ainda vai passar pela revisão de um advogado.",
       "form_titulo": "Conte do seu jogo",
-      "form_sub": "Só o essencial. Leva uns 3 minutos.",
+      "form_sub": "Só o essencial. Vídeo e demo são obrigatórios.",
       "campos": {
         "jogo": "Nome do jogo",
         "estudio": "Estúdio ou seu nome",
@@ -505,13 +540,14 @@
         "video_ajuda": "YouTube, Vimeo ou qualquer link público. É o que mais importa.",
         "video_ok": "Vídeo encontrado",
         "video_erro": "Esse link não parece um vídeo público.",
-        "build": "Link da build (opcional)",
-        "build_ajuda": "Uma build jogável ajuda muito a curadoria. Pode ser itch.io com senha ou uma pasta compartilhada.",
+        "build": "Link da demo jogável",
+        "build_ajuda": "Obrigatório: toda vitrine tem \"Jogue a demo agora\". Pode ser itch.io com senha ou uma pasta compartilhada.",
         "site": "Site ou página do jogo (opcional)",
         "generos": "Gêneros",
         "plataformas": "Plataformas",
         "estagio": "Em que fase está",
-        "mensagem": "Algo mais que a gente deva saber? (opcional)"
+        "mensagem": "Algo mais que a gente deva saber? (opcional)",
+        "build_erro": "Cole um link que comece com https://"
       },
       "estagios": {
         "ideia": "Ideia",
@@ -541,14 +577,16 @@
         "quanto_r": "Nada. Enviar e ser avaliado é grátis.",
         "exclusivo": "Preciso vender só aqui?",
         "exclusivo_r": "Não. Seu jogo pode continuar na Steam, no itch.io e onde mais você quiser.",
-        "build": "Preciso mandar a build?",
-        "build_r": "Não é obrigatório: o vídeo já basta para começar. Com a build, a curadoria joga e responde com mais segurança.",
+        "build": "A demo é obrigatória?",
+        "build_r": "Sim. Toda página da boutique tem \"Jogue a demo agora\", no navegador, e na Steam soltar demo antes já virou padrão. A curadoria joga a sua demo antes de responder.",
         "prazo": "Quando vocês respondem?",
         "prazo_r": "A curadoria responde todo envio por e-mail, sendo sim ou não.",
         "retirar": "E se eu quiser tirar o jogo depois?",
         "retirar_r": "Você avisa e o jogo sai da loja. Quem já comprou continua com o jogo, porque é sem DRM.",
         "porte": "Como funciona o porte para consoles?",
-        "porte_r": "Se você marcar a avaliação para porte e o jogo for escolhido, a LDI faz o porte para Nintendo Switch 1 e 2, Xbox ou PlayStation e publica como publisher. A divisão de lucro é combinada com você em contrato. A LDI cuida só do porte; o marketing continua com você."
+        "porte_r": "Se você marcar a avaliação para porte e o jogo for escolhido, a LDI faz o porte para Nintendo Switch 1 e 2, Xbox ou PlayStation e publica como publisher. A divisão de lucro é combinada com você em contrato. A LDI cuida só do porte; o marketing continua com você.",
+        "recusa": "E se o meu jogo não entrar?",
+        "recusa_r": "Você recebe um retorno completo: o que faltou no jogo neste momento ou, se for o caso, que já temos jogos suficientes daquele gênero. Pode mandar de novo quando quiser."
       },
       "porte": {
         "rotulo": "Porte para consoles",
@@ -568,6 +606,24 @@
           "switch2": "Nintendo Switch 2",
           "xbox": "Xbox",
           "playstation": "PlayStation"
+        }
+      },
+      "ver_painel": "Ver o painel do dev por dentro",
+      "vagas": {
+        "rotulo": "Curadoria de verdade",
+        "titulo": "Poucas vagas por gênero",
+        "texto": "A boutique escolhe a dedo: no máximo {n} jogos por gênero. Assim quem compra sempre acha o melhor de cada estilo. Veja onde ainda tem espaço.",
+        "livres": "{n} vagas",
+        "cheio": "Lotado por agora"
+      },
+      "retorno": {
+        "rotulo": "Resposta sempre",
+        "titulo": "Mesmo no não, você sai sabendo o caminho",
+        "texto": "Se o jogo não entrar agora, a curadoria explica por quê.",
+        "itens": {
+          "faltou": "O que faltou no jogo neste momento para entrar na boutique.",
+          "genero": "Ou que o gênero já está lotado, e quando abre vaga.",
+          "de_novo": "Você pode mandar de novo quando quiser."
         }
       }
     },
@@ -589,6 +645,226 @@
         "us100": "US$ 100 para publicar",
         "contrato": "por contrato"
       }
+    },
+    "jogador": {
+      "selo": "Nível {nivel}, {xp} XP. Abrir minha conta",
+      "nivel_n": "Nível {nivel}",
+      "titulos": {
+        "novato": "Novato",
+        "curioso": "Curioso",
+        "explorador": "Explorador",
+        "cacador": "Caçador de indies",
+        "colecionador": "Colecionador",
+        "curador": "Curador",
+        "mecenas": "Mecenas indie",
+        "lenda": "Lenda da boutique"
+      },
+      "feito": {
+        "missao": "Missão cumprida",
+        "conquista": "Conquista desbloqueada",
+        "nivel": "Subiu de nível"
+      },
+      "missoes": {
+        "lista": {
+          "nome": "Monte sua lista",
+          "como": "Guarde 3 jogos na lista de desejos."
+        },
+        "demo5": {
+          "nome": "Cinco minutos de demo",
+          "como": "Jogue 5 minutos de uma demo no navegador."
+        },
+        "trailers": {
+          "nome": "Sessão de cinema",
+          "como": "Assista a 3 trailers."
+        },
+        "generos": {
+          "nome": "Rota dos gêneros",
+          "como": "Explore 3 gêneros diferentes."
+        },
+        "visitas": {
+          "nome": "Passeio pela boutique",
+          "como": "Visite a página de 5 jogos."
+        },
+        "compartilhe": {
+          "nome": "Espalhe a palavra",
+          "como": "Compartilhe um jogo com alguém."
+        },
+        "favoritos": {
+          "nome": "Do seu jeito",
+          "como": "Marque 3 gêneros favoritos na sua conta."
+        }
+      },
+      "conquistas": {
+        "primeiro_desejo": {
+          "nome": "Primeiro desejo",
+          "como": "Guardou o primeiro jogo."
+        },
+        "cinefilo": {
+          "nome": "Cinéfilo",
+          "como": "Viu 3 trailers."
+        },
+        "explorador": {
+          "nome": "Explorador",
+          "como": "Explorou 3 gêneros."
+        },
+        "demo": {
+          "nome": "Mão no controle",
+          "como": "Abriu uma demo."
+        },
+        "demo_5min": {
+          "nome": "Fisgado",
+          "como": "Jogou 5 minutos de uma demo."
+        },
+        "missoes3": {
+          "nome": "Caçador de missões",
+          "como": "Cumpriu 3 missões."
+        },
+        "curador": {
+          "nome": "Curador",
+          "como": "Guardou 5 jogos."
+        },
+        "primeira_compra": {
+          "nome": "Primeira peça",
+          "como": "Comprou o primeiro jogo."
+        },
+        "apoiador": {
+          "nome": "Apoiador indie",
+          "como": "Comprou de um estúdio independente."
+        },
+        "colecionador": {
+          "nome": "Colecionador",
+          "como": "Tem 3 jogos na biblioteca."
+        },
+        "divulgador": {
+          "nome": "Divulgador",
+          "como": "Compartilhou um jogo."
+        },
+        "viajante": {
+          "nome": "Viajante",
+          "como": "Visitou 5 jogos."
+        }
+      }
+    },
+    "conta": {
+      "titulo": "Minha conta",
+      "rotulo": "Sua jornada na boutique",
+      "teste_nome": "Jogador de teste",
+      "visitante": "Visitante",
+      "teste_aviso": "Conta de teste da prévia: compras simuladas, nada é cobrado.",
+      "zerar": "Zerar a conta de teste",
+      "falta": "Faltam {xp} XP para o nível {nivel}",
+      "jogos": "Jogos",
+      "conquistas": "Conquistas",
+      "conquistas_rotulo": "Coleção",
+      "sem_login": "Seu progresso fica neste aparelho. Entre para levar para qualquer lugar.",
+      "entrar": "Entrar",
+      "missoes_rotulo": "Missões",
+      "missoes": "Coisas para fazer na loja",
+      "missoes_sub": "Nenhuma missão pede para você gastar. É só curtir a boutique.",
+      "feita": "Feita",
+      "para_voce_rotulo": "Novidades para você",
+      "para_voce": "Saiu do jeito que você gosta",
+      "favoritos_sub": "Marque seus gêneros favoritos e a gente avisa quando chegar jogo novo, com demo para testar.",
+      "saiu": "Novo em {genero}",
+      "testar_demo": "Testar a demo",
+      "ver_jogo": "Ver o jogo",
+      "sem_novidades": "Marque um gênero acima para ver as novidades.",
+      "biblioteca_rotulo": "Seus jogos",
+      "biblioteca": "Biblioteca",
+      "biblioteca_simulada": "Compras simuladas da prévia.",
+      "biblioteca_vazia": "Os jogos que você comprar aparecem aqui, sem DRM, para baixar quando quiser.",
+      "comprado_em": "Comprado em {data}",
+      "baixar_em_breve": "Baixar (em breve)",
+      "como_ganhar": "Como ganhar XP",
+      "ganhos": {
+        "desejo_add": "Guardar um jogo na lista",
+        "trailer": "Assistir a um trailer",
+        "jogar": "Abrir uma demo",
+        "filtro": "Explorar um gênero novo",
+        "compartilhar": "Compartilhar um jogo",
+        "compra": "Comprar um jogo"
+      },
+      "sem_gastar": "Missões e quase todas as conquistas saem sem gastar nada.",
+      "dev_rotulo": "Faz jogo indie?",
+      "dev_titulo": "Veja o painel do desenvolvedor",
+      "dev_texto": "Uma demonstração com vendas caindo ao vivo, a sua parte de 90% e o saque.",
+      "dev_cta": "Abrir o painel de demonstração",
+      "dev_criador": "Painel do parceiro convidado (demo)"
+    },
+    "painel_demo": {
+      "titulo": "Painel do desenvolvedor",
+      "rotulo": "Demonstração",
+      "simulacao": "Simulação: estúdio, jogos, vendas e valores de exemplo. Nada aqui é real.",
+      "sub": "É assim que você acompanha seu jogo na LDI Store: vendas caindo ao vivo, a sua parte de 90%, o saque e o que os jogadores fazem na demo.",
+      "caminho": {
+        "enviar": "Envie seu jogo",
+        "curadoria": "Curadoria responde",
+        "pagina": "Sua página no ar",
+        "venda": "Primeira venda"
+      },
+      "cta": "Enviar meu jogo",
+      "proxima": "Próxima venda simulada em {s}s",
+      "vender_agora": "Simular venda agora",
+      "kpi": {
+        "vendas_hoje": "Vendas hoje",
+        "bruto_hoje": "Faturado hoje",
+        "parte_hoje": "Sua parte hoje",
+        "parte_det": "90% depois de taxas e impostos (estimativa)",
+        "visitas": "Visitas na página",
+        "hoje": "hoje",
+        "desejos": "Na lista de desejos",
+        "conversao": "Conversão",
+        "demos": "Demos jogadas",
+        "tempo": "Tempo médio de jogo",
+        "tempo_det": "na demo, pelo SDK"
+      },
+      "ao_vivo": "Vendas ao vivo",
+      "saque": {
+        "titulo": "Seu dinheiro",
+        "disponivel": "Disponível para saque",
+        "a_liberar": "A liberar",
+        "liberado": "Saque liberado",
+        "faltam": "Faltam {valor} para liberar o saque",
+        "regra": "Cada venda fica disponível 15 dias depois. O saque abre a partir de US$ 50.",
+        "sacar": "Sacar",
+        "avancar": "Avançar 15 dias (simulação)",
+        "dias": "Simulação: +{d} dias",
+        "feito": "Saque simulado de {valor} a caminho da sua conta."
+      },
+      "grafico": "Visitas e cliques em comprar, 30 dias",
+      "sdk": {
+        "titulo": "O que acontece na demo (SDK)",
+        "sub": "Até onde os jogadores chegam em {jogo}.",
+        "fases": {
+          "f1": "Fase 1",
+          "f2": "Fase 2",
+          "f3": "Fase 3",
+          "chefe": "Chefe",
+          "fim": "Fim da demo"
+        }
+      },
+      "ia": {
+        "selo": "IA LDI · exemplo",
+        "titulo": "Insight da semana",
+        "texto": "38% dos jogadores param na fase 1, por volta dos 3 minutos, logo depois da ponte. Um checkpoint antes da ponte pode segurar mais gente até o chefe.",
+        "nota": "Fase futura e opcional: a IA roda num computador da LDI, lê só resumos e você pode recusar."
+      },
+      "lojas": {
+        "titulo": "Todas as suas lojas num lugar",
+        "sub": "Fase futura: traga as vendas das outras lojas para ver tudo junto.",
+        "steam": "Steam",
+        "steam_como": "Chave da API cifrada, só você usa",
+        "nintendo": "Nintendo eShop",
+        "nintendo_como": "Importar CSV",
+        "epic": "Epic Games Store",
+        "epic_como": "Importar CSV",
+        "csv": "Outras lojas",
+        "csv_como": "Importar CSV",
+        "em_breve": "Em breve"
+      },
+      "fim_rotulo": "Sua vez",
+      "fim_titulo": "Imagine isso com o seu jogo",
+      "fim_texto": "Publicar é grátis, 90% de cada venda é seu e a curadoria responde sempre, com retorno completo."
     }
   }
 }

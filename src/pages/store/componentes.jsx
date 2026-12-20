@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
+import { CamadaJogo, SeloNivel, useEstouro } from './efeitos'
 import { useAuth } from '../../context/AuthContext'
 import {
   ROTA_LOJA, capaDoJogo, descontoAtivo, economia, embedDoYoutube, formatarPreco, idDoYoutube, logoDoJogo,
@@ -94,12 +95,13 @@ export function MolduraLoja({ children, aba, busca, onBusca, semBusca = false, c
               <Ico nome="carrinho" />
               {carrinho.length > 0 && <b className="ls-contador ls-contador--cta">{carrinho.length}</b>}
             </NavLink>
-            <Link to={user ? '/perfil' : '/login'} className="ls-icone-link ls-icone-link--conta" aria-label={t('store.nav.conta')}><Ico nome="pessoa" /></Link>
+            <SeloNivel />
           </div>
         </div>
       </header>
 
       <div className="ls-conteudo">{children}</div>
+      <CamadaJogo />
 
       <footer className="ls-rodape">
         <div className="ls-rodape__dentro">
@@ -110,6 +112,8 @@ export function MolduraLoja({ children, aba, busca, onBusca, semBusca = false, c
           <nav className="ls-rodape__links" aria-label={t('store.rodape.titulo')}>
             <Link to={`${ROTA_LOJA}/envie-seu-jogo`}>{t('store.nav.envie')}</Link>
             <Link to={`${ROTA_LOJA}/launcher`}>{t('store.nav.launcher')}</Link>
+            <Link to={`${ROTA_LOJA}/painel-demo`}>{t('store.rodape.painel_demo')}</Link>
+            <Link to={`${ROTA_LOJA}/conta`}>{t('store.nav.conta')}</Link>
             <Link to={`${ROTA_LOJA}/criador`}>{t('store.rodape.parceiro')}</Link>
             <Link to="/termos">{t('store.rodape.termos')}</Link>
             <Link to="/privacidade">{t('store.rodape.privacidade')}</Link>
@@ -177,6 +181,7 @@ export function BotaoDesejo({ jogo, origem, texto = false }) {
   const { user } = useAuth()
   const { tem, alternar } = useDesejos(user?.id)
   const ativo = tem(jogo.slug)
+  const [estouro, estourar] = useEstouro('rosa')
   const rotulo = ativo ? t('store.jogo.desejo_tem') : t('store.jogo.desejo_add')
   return (
     <button
@@ -184,9 +189,10 @@ export function BotaoDesejo({ jogo, origem, texto = false }) {
       className={`ls-desejo${ativo ? ' is-on' : ''}${texto ? ' ls-desejo--texto' : ''}`}
       aria-pressed={ativo}
       aria-label={`${rotulo}: ${nomeDoJogo(jogo, locale)}`}
-      onClick={(e) => { e.preventDefault(); e.stopPropagation(); alternar(jogo.slug, origem) }}
+      onClick={(e) => { e.preventDefault(); e.stopPropagation(); if (!ativo) estourar(); alternar(jogo.slug, origem) }}
     >
       <Ico nome="coracao" cheio={ativo} />
+      {estouro}
       {texto && <span>{rotulo}</span>}
     </button>
   )
@@ -199,18 +205,20 @@ export function BotaoCarrinho({ jogo, origem, compacto = false, classe = '' }) {
   const { t } = useLanguage()
   const { tem, por } = useCarrinho()
   const navigate = useNavigate()
+  const [estouro, estourar] = useEstouro('ciano')
   if (!vendavel(jogo)) return null
   const dentro = tem(jogo.slug)
   const clicar = (e) => {
     e.preventDefault(); e.stopPropagation()
     if (dentro) navigate(`${ROTA_LOJA}/carrinho`)
-    else por([jogo.slug], origem)
+    else { estourar(); por([jogo.slug], origem) }
   }
   if (compacto) {
     return (
       <button type="button" className={`ls-mini-carrinho${dentro ? ' is-on' : ''} ${classe}`} onClick={clicar}
         aria-label={dentro ? t('store.carrinho.no_carrinho') : t('store.carrinho.adicionar')}>
         <Ico nome={dentro ? 'check' : 'carrinho'} />
+        {estouro}
       </button>
     )
   }
@@ -218,6 +226,7 @@ export function BotaoCarrinho({ jogo, origem, compacto = false, classe = '' }) {
     <button type="button" className={`if-btn ls-btn-carrinho${dentro ? ' is-on' : ''} ${classe}`} onClick={clicar}>
       <Ico nome={dentro ? 'check' : 'carrinho'} />
       <span>{dentro ? t('store.carrinho.ver') : t('store.carrinho.adicionar')}</span>
+      {estouro}
     </button>
   )
 }

@@ -36,7 +36,10 @@ import lendasLona from '../games/LDI/arte/2.lona.2c-2.webp'
 import lendasInvestiga from '../games/LDI/arte/3.2_investiga-1b.webp'
 import lendasBriga from '../games/LDI/arte/4.1d-briga-1b.webp'
 
-export const GENEROS = ['aventura', 'acao', 'narrativo', 'puzzle', 'estrategia', 'aconchegante', 'plataforma', 'simulacao', 'roguelite', 'exploracao', 'ritmo']
+export const GENEROS = ['aventura', 'acao', 'luta', 'tiro', 'narrativo', 'puzzle', 'estrategia', 'aconchegante', 'plataforma', 'simulacao', 'roguelite', 'exploracao', 'ritmo']
+// Curadoria com poucas vagas por gênero (pedido do Isaias: "5 jogos de tiro,
+// 5 de luta"). A página "Envie seu jogo" mostra as vagas que sobram.
+export const VAGAS_POR_GENERO = 5
 export const PLATAFORMAS = ['web', 'windows', 'mac', 'linux', 'android', 'ios', 'switch']
 export const MODOS = ['solo', 'coop', 'online']
 

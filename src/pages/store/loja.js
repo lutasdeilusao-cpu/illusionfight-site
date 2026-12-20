@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { supabase } from '../../lib/supabase'
 import { CATALOGO_LOCAL, PACOTES } from './catalogo'
+import { ganharXp } from './jogador'
 
 export const ROTA_LOJA = '/ldi-store'
 
@@ -116,6 +117,7 @@ export function definirUsuarioDaLoja(id) { userIdAtual = id || null }
 
 /** Grava visita ou clique. Nunca trava a tela: erro vira só um aviso no console. */
 export function registrarEvento(evento, { jogo = null, origem = null, params = {}, idioma = null } = {}) {
+  ganharXp(evento, { jogo, params })
   const linha = {
     visitante: idVisitante(),
     user_id: userIdAtual,

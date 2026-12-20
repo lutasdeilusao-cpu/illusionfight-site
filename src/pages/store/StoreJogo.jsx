@@ -8,7 +8,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
 import { BotaoCarrinho, BotaoDesejo, Capa, CardJogo, Ico, MolduraLoja, ParteDoDev, PlayerMidia, Preco, Relogio, Selos, useAviso } from './componentes'
 import {
-  ROTA_LOJA, capaDoJogo, descontoAtivo, formatarPreco, idDoYoutube, jogoPorSlug, nomeDoJogo, pacoteDe, precoDoPacote,
+  ROTA_LOJA, emModoDemo, capaDoJogo, descontoAtivo, formatarPreco, idDoYoutube, jogoPorSlug, nomeDoJogo, pacoteDe, precoDoPacote,
   precoFinal, registrarEvento, textoDoJogo, urlDaDemo, useCarrinho, useCatalogo, vendavel,
 } from './loja'
 import './LdiStore.css'
@@ -79,7 +79,8 @@ export default function StoreJogo() {
   }
 
   // A demo da LDI abre no próprio portal; a do parceiro, na página da demo (domínio isolado).
-  const destinoDemo = demo ? (demo.startsWith('/') ? demo : `${ROTA_LOJA}/${jogo.slug}/demo`) : null
+  // Demo é obrigatória para entrar na boutique (20/12). Na prévia, jogo sem build abre a demo simulada.
+  const destinoDemo = demo ? (demo.startsWith('/') ? demo : `${ROTA_LOJA}/${jogo.slug}/demo`) : (emModoDemo() ? `${ROTA_LOJA}/${jogo.slug}/demo` : null)
   const botaoDemo = (classe = '') => (destinoDemo
     ? <Link to={destinoDemo} className={`if-btn ls-btn-demo ${classe}`} onClick={jogarDemo}><Ico nome="controle" /><span>{t('store.jogo.demo_cta')}</span></Link>
     : null)

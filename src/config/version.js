@@ -6,7 +6,7 @@
  */
 
 // ── Site ──────────────────────────────────────────
-export const SITE_VERSION = '10.488.11'
+export const SITE_VERSION = '10.488.12'
 
 // ── Games ─────────────────────────────────────────
 export const PP_VERSION        = '2.3.2'

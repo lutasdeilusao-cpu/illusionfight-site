@@ -1,6 +1,7 @@
 // "Envie seu jogo indie" (/ldi-store/envie-seu-jogo): a porta pública dos estúdios.
-// Não tem cadastro de conta: o estúdio manda o mínimo (vídeo do jogo; build é
-// opcional) e a curadoria responde. Conta de parceiro só nasce depois, criada
+// Não tem cadastro de conta: o estúdio manda o mínimo (vídeo e demo jogável,
+// os dois obrigatórios: decisão do Isaias em 20/12, toda vitrine tem "Jogue a
+// demo agora") e a curadoria responde, com retorno completo mesmo na recusa. Conta de parceiro só nasce depois, criada
 // pela LDI na central. Grava em store_submissoes (insert anônimo, leitura só admin).
 //
 // TEXTOS DE CONFIDENCIALIDADE E DIREITOS: RASCUNHO. Precisam da revisão de um
@@ -11,15 +12,18 @@ import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
 import { supabase } from '../../lib/supabase'
-import { GENEROS, PLATAFORMAS } from './catalogo'
+import { CATALOGO_LOCAL, GENEROS, PLATAFORMAS, VAGAS_POR_GENERO } from './catalogo'
 import { Ico, MolduraLoja } from './componentes'
 import { ROTA_LOJA, emModoDemo, idDoYoutube, registrarEvento } from './loja'
 import './LdiStore.css'
 
 export const TERMOS_REVISADOS = false
-const ESTAGIOS = ['ideia', 'producao', 'demo', 'pronto', 'lancado']
+const ESTAGIOS = ['producao', 'demo', 'pronto', 'lancado']
 const CONSOLES_PORTE = ['switch', 'switch2', 'xbox', 'playstation']
 const PASSOS = ['envio', 'curadoria', 'conversa', 'loja']
+const urlOk = (u) => /^https:\/\/\S+\.\S+/.test(u.trim())
+// Vagas que sobram por gênero: conta os jogos de verdade do catálogo (os de exemplo não contam).
+const ocupadas = (g) => CATALOGO_LOCAL.filter(j => !j.exemplo && (j.generos || []).includes(g)).length
 const PROMESSAS = [['escudo', 'sigilo'], ['check', 'decisao'], ['fechar', 'retirar'], ['controle', 'parte']]
 const VAZIO = { estudio: '', contato_nome: '', email: '', jogo: '', video: '', build: '', site: '', generos: [], plataformas: [], estagio: 'demo', mensagem: '', porte: false, porte_plataformas: [], aceite: false, sobrenome: '' }
 
@@ -35,11 +39,11 @@ export default function StoreEnvie() {
   const enviar = async (e) => {
     e.preventDefault()
     if (f.sobrenome) return // campo-isca: robô preenche, gente não vê
-    if (!videoOk || !f.aceite) return
+    if (!videoOk || !urlOk(f.build) || !f.aceite) return
     setEstado({ fase: 'enviando' })
     const linha = {
       estudio: f.estudio.trim(), contato_nome: f.contato_nome.trim(), email: f.email.trim(), jogo: f.jogo.trim(),
-      video: f.video.trim(), build: f.build.trim() || null, site: f.site.trim() || null,
+      video: f.video.trim(), build: f.build.trim(), site: f.site.trim() || null,
       generos: f.generos, plataformas: f.plataformas, estagio: f.estagio, mensagem: f.mensagem.trim().slice(0, 2000) || null,
       quer_porte: f.porte, porte_plataformas: f.porte ? f.porte_plataformas : [],
       aceite_termos_versao: TERMOS_REVISADOS ? 'v1' : 'rascunho',
@@ -63,7 +67,10 @@ export default function StoreEnvie() {
         <span className="ls-rotulo">{t('store.envie.rotulo')}</span>
         <h1 className="ls-pagina__nome">{t('store.envie.titulo')}</h1>
         <p className="ls-envie__sub">{t('store.envie.sub')}</p>
-        <a href="#enviar" className="if-btn if-btn--primary">{t('store.envie.cta')}</a>
+        <div className="ls-envie__heroi-botoes">
+          <a href="#enviar" className="if-btn if-btn--primary">{t('store.envie.cta')}</a>
+          <Link to={`${ROTA_LOJA}/painel-demo`} className="if-btn if-btn--ghost">{t('store.envie.ver_painel')}</Link>
+        </div>
         <p className="ls-envie__parceiro">{t('store.envie.ja_parceiro')} <Link to={`${ROTA_LOJA}/criador`} className="ls-link">{t('store.envie.entrar')}</Link></p>
       </section>
 
@@ -82,6 +89,36 @@ export default function StoreEnvie() {
         <ul className="ls-garantias">
           {PROMESSAS.map(([ico, k]) => <li key={k}><Ico nome={ico} /><span><b>{t(`store.envie.promessas.${k}`)}</b>{t(`store.envie.promessas.${k}_sub`)}</span></li>)}
         </ul>
+      </section>
+
+      {/* Curadoria de poucas vagas e retorno completo, mesmo na recusa. */}
+      <section className="ls-envie__curadoria">
+        <div>
+          <span className="ls-rotulo">{t('store.envie.vagas.rotulo')}</span>
+          <h2 className="ls-titulo">{t('store.envie.vagas.titulo')}</h2>
+          <p className="ls-envie__sub">{t('store.envie.vagas.texto', { n: VAGAS_POR_GENERO })}</p>
+          <ul className="ls-vagas">
+            {GENEROS.map(g => {
+              const usadas = Math.min(VAGAS_POR_GENERO, ocupadas(g))
+              return (
+                <li key={g} className={usadas >= VAGAS_POR_GENERO ? 'is-cheio' : ''}>
+                  <span>{t(`store.generos.${g}`)}</span>
+                  <span className="ls-vagas__pontos" aria-hidden="true">{Array.from({ length: VAGAS_POR_GENERO }, (_, i) => <i key={i} className={i < usadas ? 'is-on' : ''} />)}</span>
+                  <small>{usadas >= VAGAS_POR_GENERO ? t('store.envie.vagas.cheio') : t('store.envie.vagas.livres', { n: VAGAS_POR_GENERO - usadas })}</small>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+        <div className="ls-envie__retorno">
+          <span className="ls-rotulo">{t('store.envie.retorno.rotulo')}</span>
+          <h3>{t('store.envie.retorno.titulo')}</h3>
+          <p>{t('store.envie.retorno.texto')}</p>
+          <ul className="ls-compra__garantias">
+            {['faltou', 'genero', 'de_novo'].map(k => <li key={k}><Ico nome="check" /><span>{t(`store.envie.retorno.itens.${k}`)}</span></li>)}
+          </ul>
+          <Link to={`${ROTA_LOJA}/painel-demo`} className="if-btn if-btn--ghost">{t('store.envie.ver_painel')}</Link>
+        </div>
       </section>
 
       {/* Porte com a LDI como publisher: opcional, só para quem marcar. Texto em rascunho (ver TERMOS_REVISADOS). */}
@@ -122,8 +159,8 @@ export default function StoreEnvie() {
               <input required inputMode="url" placeholder="https://youtu.be/…" value={f.video} onChange={muda('video')} />
             </Campo>
             {yt && <div className="lp-trailer"><img src={`https://i.ytimg.com/vi/${yt}/hqdefault.jpg`} alt="" /></div>}
-            <Campo rotulo={t('store.envie.campos.build')} ajuda={t('store.envie.campos.build_ajuda')}>
-              <input inputMode="url" placeholder="itch.io, Google Drive, Dropbox…" value={f.build} onChange={muda('build')} />
+            <Campo rotulo={t('store.envie.campos.build')} ajuda={f.build && !urlOk(f.build) ? t('store.envie.campos.build_erro') : t('store.envie.campos.build_ajuda')} erro={Boolean(f.build) && !urlOk(f.build)} destaque>
+              <input required inputMode="url" placeholder="https://… (itch.io, Google Drive, Dropbox)" value={f.build} onChange={muda('build')} />
             </Campo>
             <Campo rotulo={t('store.envie.campos.site')}><input inputMode="url" value={f.site} onChange={muda('site')} /></Campo>
 
@@ -159,7 +196,7 @@ export default function StoreEnvie() {
 
             {estado.erro && <p className="lp-nota lp-nota--alerta" role="alert">{t('store.envie.erro', { erro: estado.erro })}</p>}
             <div className="lp-form__acoes">
-              <button type="submit" className="if-btn if-btn--primary" disabled={estado.fase === 'enviando' || !videoOk || !f.aceite}>
+              <button type="submit" className="if-btn if-btn--primary" disabled={estado.fase === 'enviando' || !videoOk || !urlOk(f.build) || !f.aceite}>
                 {estado.fase === 'enviando' ? t('store.envie.enviando') : t('store.envie.enviar')}
               </button>
             </div>
@@ -169,7 +206,7 @@ export default function StoreEnvie() {
 
       <section className="ls-envie__faq">
         <h2 className="ls-titulo">{t('store.envie.faq_titulo')}</h2>
-        {['quanto', 'exclusivo', 'build', 'porte', 'prazo', 'retirar'].map(k => (
+        {['quanto', 'exclusivo', 'build', 'recusa', 'porte', 'prazo', 'retirar'].map(k => (
           <details key={k} className="ls-faq">
             <summary>{t(`store.envie.faq.${k}`)}</summary>
             <p>{t(`store.envie.faq.${k}_r`)}</p>

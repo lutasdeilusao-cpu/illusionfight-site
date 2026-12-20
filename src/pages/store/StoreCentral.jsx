@@ -81,13 +81,17 @@ function Central({ demo = false }) {
     setD(x => ({ ...x, parceiros: x.parceiros.map(y => (y.user_id === p.user_id ? { ...y, ...mudanca } : y)) }))
   }
 
-  const atualizarSubmissao = async (sub, status) => {
+  const atualizarSubmissao = async (sub, status, retorno) => {
+    const mudanca = retorno == null ? { status } : { status, retorno }
     if (!demo) {
-      const { error } = await supabase.from('store_submissoes').update({ status }).eq('id', sub.id)
+      const { error } = await supabase.from('store_submissoes').update(mudanca).eq('id', sub.id)
       if (error) { setErro(error.message); return }
     }
-    setD(x => ({ ...x, submissoes: x.submissoes.map(y => (y.id === sub.id ? { ...y, status } : y)) }))
+    setD(x => ({ ...x, submissoes: x.submissoes.map(y => (y.id === sub.id ? { ...y, ...mudanca } : y)) }))
+    setRecusando(null)
   }
+  // Recusa sempre com retorno ao estúdio (promessa da página "Envie seu jogo").
+  const [recusando, setRecusando] = useState(null) // { id, texto }
   const novas = (d?.submissoes || []).filter(x => x.status === 'nova').length
 
   const r = d?.resumo
@@ -169,9 +173,23 @@ function Central({ demo = false }) {
                     <div className="lp-acoes">
                       {sb.status === 'nova' && <button type="button" className="lp-mini" onClick={() => atualizarSubmissao(sb, 'em_analise')}>{t('store.central.submissoes.analisar')}</button>}
                       {sb.status !== 'aceita' && <button type="button" className="lp-mini lp-mini--ok" onClick={() => atualizarSubmissao(sb, 'aceita')}>{t('store.central.submissoes.aceitar')}</button>}
-                      {sb.status !== 'recusada' && <button type="button" className="lp-mini lp-mini--alerta" onClick={() => atualizarSubmissao(sb, 'recusada')}>{t('store.central.submissoes.recusar')}</button>}
+                      {sb.status !== 'recusada' && <button type="button" className="lp-mini lp-mini--alerta" onClick={() => setRecusando({ id: sb.id, texto: '' })}>{t('store.central.submissoes.recusar')}</button>}
                       {sb.status === 'aceita' && <button type="button" className="lp-mini" onClick={() => { setConvitePre({ email: sb.email, estudio: sb.estudio }); setAba('lojas') }}>{t('store.central.submissoes.convidar')}</button>}
                     </div>
+                    {sb.retorno && <p className="lp-submissao__msg"><b>{t('store.central.submissoes.retorno')}:</b> {sb.retorno}</p>}
+                    {recusando?.id === sb.id && (
+                      <div className="lp-retorno">
+                        <span className="lp-campo__rotulo">{t('store.central.submissoes.retorno')}</span>
+                        <div className="lp-acoes">
+                          {['faltou', 'genero'].map(k => <button key={k} type="button" className="lp-mini" onClick={() => setRecusando(r => ({ ...r, texto: t(`store.central.submissoes.modelos.${k}`) }))}>{t(`store.central.submissoes.modelos.${k}_rotulo`)}</button>)}
+                        </div>
+                        <textarea rows={4} value={recusando.texto} onChange={(e) => setRecusando(r => ({ ...r, texto: e.target.value }))} placeholder={t('store.central.submissoes.retorno_ajuda')} />
+                        <div className="lp-acoes">
+                          <button type="button" className="lp-mini lp-mini--alerta" disabled={recusando.texto.trim().length < 20} onClick={() => atualizarSubmissao(sb, 'recusada', recusando.texto.trim())}>{t('store.central.submissoes.recusar_enviar')}</button>
+                          <button type="button" className="lp-mini" onClick={() => setRecusando(null)}>{t('store.central.submissoes.cancelar')}</button>
+                        </div>
+                      </div>
+                    )}
                   </li>
                 ))}
               </ul>

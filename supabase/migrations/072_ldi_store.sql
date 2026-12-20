@@ -158,7 +158,7 @@ create table if not exists public.store_submissoes (
   email         text not null,
   jogo          text not null,
   video         text not null,
-  build         text,
+  build         text not null,  -- link da demo jogável: obrigatória para entrar na boutique (20/12)
   site          text,
   generos       text[] not null default '{}',
   plataformas   text[] not null default '{}',
@@ -169,16 +169,19 @@ create table if not exists public.store_submissoes (
   aceite_termos_versao text not null,
   status        text not null default 'nova',
   nota_interna  text,
+  retorno       text,  -- retorno completo ao estúdio (obrigatório na recusa, ver a central)
   constraint store_sub_status_ck  check (status in ('nova', 'em_analise', 'aceita', 'recusada')),
-  constraint store_sub_estagio_ck check (estagio in ('ideia', 'producao', 'demo', 'pronto', 'lancado')),
+  constraint store_sub_estagio_ck check (estagio in ('producao', 'demo', 'pronto', 'lancado')),
   constraint store_sub_tam_ck check (
     char_length(estudio) between 1 and 80 and char_length(contato_nome) between 1 and 80 and char_length(jogo) between 1 and 80
     and char_length(email) between 5 and 120 and email ~ '^[^@\s]+@[^@\s]+\.[^@\s]+$'
     and char_length(video) between 10 and 400 and video ~ '^https://'
-    and (build is null or (char_length(build) <= 400 and build ~ '^https://'))
+    and char_length(build) between 10 and 400 and build ~ '^https://'
     and (site is null or (char_length(site) <= 400 and site ~ '^https://'))
     and (mensagem is null or char_length(mensagem) <= 2000)
-    and coalesce(array_length(generos, 1), 0) <= 11 and coalesce(array_length(plataformas, 1), 0) <= 7
+    and (retorno is null or char_length(retorno) <= 4000)
+    and (status <> 'recusada' or char_length(coalesce(retorno, '')) >= 20)
+    and coalesce(array_length(generos, 1), 0) <= 13 and coalesce(array_length(plataformas, 1), 0) <= 7
     and porte_plataformas <@ array['switch', 'switch2', 'xbox', 'playstation']::text[])
 );
 create index if not exists store_submissoes_data_idx on public.store_submissoes (status, criado_em desc);

@@ -1,0 +1,209 @@
+// Conta do comprador (/ldi-store/conta): nível e XP, missões que nunca pedem
+// dinheiro, conquistas, gêneros favoritos, novidades com demo para testar e a
+// biblioteca. Na prévia (modo demonstração) é a conta de teste, com compra
+// simulada; no site, sem login, o progresso fica neste aparelho.
+import { useMemo } from 'react'
+import { Helmet } from 'react-helmet-async'
+import { Link } from 'react-router-dom'
+import { useLanguage } from '../../context/LanguageContext'
+import { useAuth } from '../../context/AuthContext'
+import { GENEROS } from './catalogo'
+import { Capa, Ico, MolduraLoja, Selos } from './componentes'
+import { ROTA_LOJA, emModoDemo, nomeDoJogo, textoDoJogo, useCatalogo, useDesejos } from './loja'
+import { CONQUISTAS, MISSOES, XP_POR_COMPRA, alternarFavorito, jogosJogados, nivelDe, useJogador, zerarJogador } from './jogador'
+import './LdiStore.css'
+
+const COMO_GANHAR = [['desejo_add', 10], ['trailer', 5], ['jogar', 15], ['filtro', 3], ['compartilhar', 10], ['compra', XP_POR_COMPRA]]
+
+export default function StoreConta() {
+  const { t, locale } = useLanguage()
+  const { user, perfil } = useAuth()
+  const demo = emModoDemo()
+  const s = useJogador()
+  const n = nivelDe(s.xp)
+  const jogos = useCatalogo()
+  const { lista: desejos } = useDesejos(user?.id)
+  const nome = demo ? t('store.conta.teste_nome') : (perfil?.username || perfil?.nome || t('store.conta.visitante'))
+
+  // Novidades para você: gêneros favoritos; sem favoritos, o que jogou ou guardou.
+  const gostos = useMemo(() => {
+    if (s.favoritos?.length) return new Set(s.favoritos)
+    const base = [...jogosJogados(s), ...desejos].map(sl => jogos.find(j => j.slug === sl)).filter(Boolean)
+    return new Set(base.flatMap(j => j.generos || []))
+  }, [s, desejos, jogos])
+  const novidades = useMemo(() => jogos
+    .filter(j => !s.biblioteca.some(b => b.slug === j.slug) && (j.generos || []).some(g => gostos.has(g)))
+    .sort((a, b) => String(b.lancamento).localeCompare(String(a.lancamento))).slice(0, 3), [jogos, s.biblioteca, gostos])
+  const biblioteca = s.biblioteca.map(b => ({ ...b, jogo: jogos.find(j => j.slug === b.slug) })).filter(b => b.jogo)
+
+  return (
+    <MolduraLoja semBusca classe="ls--conta">
+      <Helmet><title>{`${t('store.conta.titulo')} · ${t('store.marca')}`}</title><meta name="robots" content="noindex" /></Helmet>
+
+      {demo && (
+        <p className="ls-aviso ls-conta__aviso">
+          {t('store.conta.teste_aviso')}{' '}
+          <button type="button" className="ls-link" onClick={zerarJogador}>{t('store.conta.zerar')}</button>
+        </p>
+      )}
+
+      <section className="ls-perfil">
+        <div className="ls-perfil__avatar" aria-hidden="true">{nome.slice(0, 1).toUpperCase()}</div>
+        <div className="ls-perfil__info">
+          <span className="ls-rotulo">{t('store.conta.rotulo')}</span>
+          <h1 className="ls-pagina__nome">{nome}</h1>
+          <p className="ls-perfil__titulo">{t('store.jogador.nivel_n', { nivel: n.nivel })} · {t(`store.jogador.titulos.${n.titulo}`)}</p>
+          <div className="ls-perfil__xp">
+            <span className="ls-perfil__barra"><i style={{ '--p': `${n.pct}%` }} /></span>
+            <small>{t('store.conta.falta', { xp: n.falta, nivel: n.nivel + 1 })}</small>
+          </div>
+        </div>
+        <dl className="ls-perfil__numeros">
+          <div><dt>XP</dt><dd>{s.xp}</dd></div>
+          <div><dt>{t('store.conta.jogos')}</dt><dd>{biblioteca.length}</dd></div>
+          <div><dt>{t('store.conta.conquistas')}</dt><dd>{s.conquistas.length}/{CONQUISTAS.length}</dd></div>
+        </dl>
+        {!user && !demo && (
+          <p className="ls-perfil__entrar">{t('store.conta.sem_login')} <Link to="/login" className="ls-link">{t('store.conta.entrar')}</Link></p>
+        )}
+      </section>
+
+      <section className="ls-bloco-jogo">
+        <header className="ls-fileira__topo">
+          <div>
+            <span className="ls-rotulo">{t('store.conta.missoes_rotulo')}</span>
+            <h2 className="ls-titulo">{t('store.conta.missoes')}</h2>
+            <p className="ls-sub">{t('store.conta.missoes_sub')}</p>
+          </div>
+        </header>
+        <ul className="ls-missoes">
+          {MISSOES.map(m => {
+            const feita = s.missoes?.some(x => x.id === m.id)
+            const atual = Math.min(m.meta, m.progresso(s))
+            return (
+              <li key={m.id} className={`ls-missao${feita ? ' is-feita' : ''}`}>
+                <span className="ls-missao__ico"><Ico nome={feita ? 'check' : m.ico} /></span>
+                <span className="ls-missao__texto">
+                  <b>{t(`store.jogador.missoes.${m.id}.nome`)}</b>
+                  <small>{t(`store.jogador.missoes.${m.id}.como`)}</small>
+                  <span className="ls-missao__barra"><i style={{ '--p': `${(atual / m.meta) * 100}%` }} /></span>
+                </span>
+                <span className="ls-missao__xp">{feita ? t('store.conta.feita') : `${atual}/${m.meta}`}<small>+{m.xp} XP</small></span>
+              </li>
+            )
+          })}
+        </ul>
+      </section>
+
+      <section className="ls-bloco-jogo">
+        <header className="ls-fileira__topo">
+          <div>
+            <span className="ls-rotulo">{t('store.conta.para_voce_rotulo')}</span>
+            <h2 className="ls-titulo">{t('store.conta.para_voce')}</h2>
+            <p className="ls-sub">{t('store.conta.favoritos_sub')}</p>
+          </div>
+        </header>
+        <div className="ls-grupo__chips ls-favoritos">
+          {GENEROS.map(g => {
+            const on = s.favoritos?.includes(g)
+            return <button key={g} type="button" className={`ls-chip${on ? ' is-on' : ''}`} aria-pressed={on} onClick={() => alternarFavorito(g)}>{on && <Ico nome="check" />}{t(`store.generos.${g}`)}</button>
+          })}
+        </div>
+        {novidades.length ? (
+          <ul className="ls-anuncios">
+            {novidades.map(j => {
+              const g = (j.generos || []).find(x => gostos.has(x))
+              return (
+                <li key={j.slug} className="ls-anuncio">
+                  <Link to={`${ROTA_LOJA}/${j.slug}`} className="ls-anuncio__capa"><Capa jogo={j} /></Link>
+                  <div className="ls-anuncio__texto">
+                    <span className="ls-anuncio__selo">{t('store.conta.saiu', { genero: t(`store.generos.${g}`) })}</span>
+                    <b>{nomeDoJogo(j, locale)}</b>
+                    <span>{textoDoJogo(j, locale).tagline}</span>
+                    <div className="ls-anuncio__botoes">
+                      <Link to={j.demo?.rota || `${ROTA_LOJA}/${j.slug}/demo`} className="if-btn if-btn--primary ls-btn-demo"><Ico nome="controle" />{t('store.conta.testar_demo')}</Link>
+                      <Link to={`${ROTA_LOJA}/${j.slug}`} className="ls-link">{t('store.conta.ver_jogo')}</Link>
+                    </div>
+                  </div>
+                </li>
+              )
+            })}
+          </ul>
+        ) : <p className="ls-sub">{t('store.conta.sem_novidades')}</p>}
+      </section>
+
+      <section className="ls-bloco-jogo">
+        <header className="ls-fileira__topo">
+          <div>
+            <span className="ls-rotulo">{t('store.conta.conquistas_rotulo')}</span>
+            <h2 className="ls-titulo">{t('store.conta.conquistas')}</h2>
+          </div>
+        </header>
+        <ul className="ls-conquistas">
+          {CONQUISTAS.map(c => {
+            const tem = s.conquistas.some(x => x.id === c.id)
+            return (
+              <li key={c.id} className={`ls-conquista${tem ? ' is-on' : ''}`}>
+                <span className="ls-conquista__ico"><Ico nome={c.ico} cheio={tem && (c.ico === 'coracao' || c.ico === 'play')} /></span>
+                <b>{t(`store.jogador.conquistas.${c.id}.nome`)}</b>
+                <small>{t(`store.jogador.conquistas.${c.id}.como`)}</small>
+                <span className="ls-conquista__xp">+{c.xp} XP</span>
+              </li>
+            )
+          })}
+        </ul>
+      </section>
+
+      <section className="ls-bloco-jogo">
+        <header className="ls-fileira__topo">
+          <div>
+            <span className="ls-rotulo">{t('store.conta.biblioteca_rotulo')}</span>
+            <h2 className="ls-titulo">{t('store.conta.biblioteca')}</h2>
+            {demo && <p className="ls-sub">{t('store.conta.biblioteca_simulada')}</p>}
+          </div>
+        </header>
+        {biblioteca.length ? (
+          <ul className="ls-desejos__lista">
+            {biblioteca.map(({ jogo, em }) => (
+              <li key={jogo.slug} className="ls-desejo-item ls-biblioteca-item">
+                <Link to={`${ROTA_LOJA}/${jogo.slug}`} className="ls-desejo-item__link">
+                  <span className="ls-desejo-item__capa"><Capa jogo={jogo} /></span>
+                  <span className="ls-desejo-item__info">
+                    <Selos jogo={jogo} />
+                    <span className="ls-card__nome">{nomeDoJogo(jogo, locale)}</span>
+                    <span className="ls-card__generos">{t('store.conta.comprado_em', { data: new Date(em).toLocaleDateString(locale === 'en' ? 'en-US' : locale === 'es' ? 'es-ES' : 'pt-BR') })}</span>
+                  </span>
+                </Link>
+                <button type="button" className="if-btn if-btn--ghost ls-biblioteca-item__baixar" disabled><Ico nome="baixar" />{t('store.conta.baixar_em_breve')}</button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div className="ls-vazio">
+            <span className="ls-vazio__coracao"><Ico nome="controle" /></span>
+            <p>{t('store.conta.biblioteca_vazia')}</p>
+            <Link to={ROTA_LOJA} className="if-btn if-btn--ghost">{t('store.carrinho.ver_ofertas')}</Link>
+          </div>
+        )}
+      </section>
+
+      <section className="ls-bloco-jogo ls-como-xp">
+        <h2 className="ls-titulo">{t('store.conta.como_ganhar')}</h2>
+        <ul>{COMO_GANHAR.map(([k, xp]) => <li key={k}><span>{t(`store.conta.ganhos.${k}`)}</span><b>+{xp} XP</b></li>)}</ul>
+        <p className="ls-sub">{t('store.conta.sem_gastar')}</p>
+      </section>
+
+      <section className="ls-convite-dev ls-conta__dev">
+        <div className="ls-convite-dev__texto">
+          <span className="ls-rotulo">{t('store.conta.dev_rotulo')}</span>
+          <h2 className="ls-titulo">{t('store.conta.dev_titulo')}</h2>
+          <p>{t('store.conta.dev_texto')}</p>
+        </div>
+        <div className="ls-convite-dev__cta">
+          <Link to={`${ROTA_LOJA}/painel-demo`} className="if-btn if-btn--primary">{t('store.conta.dev_cta')}</Link>
+          {demo && <Link to={`${ROTA_LOJA}/criador`} className="ls-link">{t('store.conta.dev_criador')}</Link>}
+        </div>
+      </section>
+    </MolduraLoja>
+  )
+}

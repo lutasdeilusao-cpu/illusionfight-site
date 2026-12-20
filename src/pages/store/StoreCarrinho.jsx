@@ -1,18 +1,21 @@
 // Carrinho (/ldi-store/carrinho): conta clara (preço cheio, ofertas, pacotes,
 // total), sugestão de "leve também" e o botão de pagar. O pagamento entra
 // pelo Creem (docs/agentes/LOJA_LDI.md); até lá o botão só registra a intenção.
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
+import { Confete } from './efeitos'
+import { registrarCompra } from './jogador'
 import { useLanguage } from '../../context/LanguageContext'
 import { Capa, CardJogo, Ico, MolduraLoja, Preco, Selos, useAviso } from './componentes'
-import { ROTA_LOJA, contaDoCarrinho, formatarPreco, nomeDoJogo, registrarEvento, textoDoJogo, useCarrinho, useCatalogo, vendavel } from './loja'
+import { ROTA_LOJA, contaDoCarrinho, emModoDemo, formatarPreco, nomeDoJogo, registrarEvento, textoDoJogo, useCarrinho, useCatalogo, vendavel } from './loja'
 import './LdiStore.css'
 
 export default function StoreCarrinho() {
   const { t, locale } = useLanguage()
   const jogos = useCatalogo()
-  const { lista, tirar } = useCarrinho()
+  const { lista, tirar, limpar } = useCarrinho()
+  const [compra, setCompra] = useState(null) // { fase: 'pagando' | 'festa', jogos, feitos, total }
   const [Aviso, avisar] = useAviso()
   const conta = contaDoCarrinho(lista, jogos)
   const temExemplo = conta.itens.some(j => j.exemplo)
@@ -26,9 +29,18 @@ export default function StoreCarrinho() {
       .sort((a, b) => b.n - a.n).slice(0, 4).map(x => x.j)
   }, [jogos, lista, conta.itens])
 
+  // No site: o Creem entra na próxima etapa. Na prévia (modo demonstração):
+  // compra simulada, com comemoração, XP e os jogos indo para a biblioteca.
   const pagar = () => {
     registrarEvento('checkout', { params: { itens: lista.length, total: conta.total } })
-    avisar({ texto: t('store.carrinho.pagar_em_breve') })
+    if (!emModoDemo()) { avisar({ texto: t('store.carrinho.pagar_em_breve') }); return }
+    const itens = conta.itens, total = conta.total
+    setCompra({ fase: 'pagando' })
+    setTimeout(() => {
+      const feitos = registrarCompra(itens)
+      limpar()
+      setCompra({ fase: 'festa', jogos: itens, feitos, total })
+    }, 1400)
   }
 
   return (
@@ -96,6 +108,43 @@ export default function StoreCarrinho() {
         )}
       </section>
       <Aviso />
+      {compra && <Comemoracao compra={compra} onFechar={() => setCompra(null)} />}
     </MolduraLoja>
+  )
+}
+
+function Comemoracao({ compra, onFechar }) {
+  const { t, locale } = useLanguage()
+  const xp = (compra.feitos || []).reduce((a, f) => a + (f.xp || 0), 0)
+  const conquistas = (compra.feitos || []).filter(f => f.tipo === 'conquista' || f.tipo === 'missao')
+  return (
+    <div className="ls-festa" role="dialog" aria-modal="true" aria-label={t('store.carrinho.festa.titulo')}>
+      {compra.fase === 'pagando' ? (
+        <div className="ls-festa__caixa ls-festa__caixa--pagando">
+          <span className="ls-festa__giro" aria-hidden="true" />
+          <b>{t('store.carrinho.festa.pagando')}</b>
+          <small>{t('store.carrinho.festa.simulada')}</small>
+        </div>
+      ) : (
+        <>
+          <Confete ativo />
+          <div className="ls-festa__caixa">
+            <span className="ls-festa__selo">{t('store.carrinho.festa.selo')}</span>
+            <h2 className="ls-festa__titulo">{t('store.carrinho.festa.titulo')}</h2>
+            <p className="ls-festa__sub">{t('store.carrinho.festa.sub', { n: compra.jogos.length })}</p>
+            <ul className="ls-festa__jogos">
+              {compra.jogos.map(j => <li key={j.slug}><Capa jogo={j} /><span>{nomeDoJogo(j, locale)}</span></li>)}
+            </ul>
+            <div className="ls-festa__xp"><b>+{xp} XP</b>{conquistas.map(f => <span key={f.id}><Ico nome="check" />{t(f.tipo === 'missao' ? `store.jogador.missoes.${f.id}.nome` : `store.jogador.conquistas.${f.id}.nome`)}</span>)}</div>
+            <p className="ls-festa__dev"><Ico nome="coracao" cheio />{t('store.carrinho.festa.dev')}</p>
+            <div className="ls-festa__botoes">
+              <Link to={`${ROTA_LOJA}/conta`} className="if-btn if-btn--primary">{t('store.carrinho.festa.biblioteca')}</Link>
+              <button type="button" className="if-btn if-btn--ghost" onClick={onFechar}>{t('store.carrinho.festa.continuar')}</button>
+            </div>
+            <small className="ls-festa__nota">{t('store.carrinho.festa.simulada')}</small>
+          </div>
+        </>
+      )}
+    </div>
   )
 }
