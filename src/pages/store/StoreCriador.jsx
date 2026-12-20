@@ -150,7 +150,7 @@ function Editor({ jogo, parceiro, demo, userId, onSalvo }) {
   const [f, setF] = useState(() => ({
     nome: d.nome || '', slug: jogo?.slug || '', youtube: d.youtube || '', capa: d.capa || '',
     galeria: (d.galeria || []).join('\n'), generos: d.generos || [], plataformas: d.plataformas || [], idiomas: d.idiomas || ['pt'],
-    preco: jogo ? String((jogo.preco_centavos || 0) / 100).replace('.', ',') : '', classificacao: d.classificacao || 'L',
+    preco: jogo ? String((jogo.preco_centavos || 0) / 100).replace('.', ',') : '', classificacao: d.classificacao || 'L', aceitaCupons: d.aceitaCupons === true,
     textos: IDIOMAS.reduce((o, l) => ({ ...o, [l]: { tagline: d.textos?.[l]?.tagline || '', sobre: (d.textos?.[l]?.sobre || []).join('\n'), recursos: (d.textos?.[l]?.recursos || []).join('\n') } }), {}),
   }))
   const [idioma, setIdioma] = useState('pt')
@@ -168,7 +168,7 @@ function Editor({ jogo, parceiro, demo, userId, onSalvo }) {
   const dados = useMemo(() => ({
     nome: f.nome.trim(), estudio: parceiro.estudio, pais: parceiro.pais || null, youtube: yt, capa: f.capa.trim() || null,
     galeria: linhas(f.galeria, 8), generos: f.generos, plataformas: f.plataformas, idiomas: f.idiomas, modos: d.modos || ['solo'],
-    classificacao: f.classificacao, situacao: d.situacao || 'disponivel', lancamento: d.lancamento || String(new Date().getFullYear()),
+    classificacao: f.classificacao, aceitaCupons: f.aceitaCupons === true, situacao: d.situacao || 'disponivel', lancamento: d.lancamento || String(new Date().getFullYear()),
     textos: Object.fromEntries(IDIOMAS.filter(l => f.textos[l].tagline).map(l => [l, {
       tagline: f.textos[l].tagline.trim().slice(0, 90), sobre: linhas(f.textos[l].sobre, 12), recursos: linhas(f.textos[l].recursos, 6),
     }])),
@@ -250,6 +250,13 @@ function Editor({ jogo, parceiro, demo, userId, onSalvo }) {
             </select>
           </Campo>
         </div>
+
+        <Campo rotulo={t('store.criador.editor.cupons')} ajuda={t('store.criador.editor.cupons_ajuda')}>
+          <label className="lp-toggle">
+            <input type="checkbox" checked={f.aceitaCupons} onChange={(e) => muda('aceitaCupons', e.target.checked)} />
+            <span>{t('store.criador.editor.cupons')}</span>
+          </label>
+        </Campo>
 
         {msg && <p className="lp-msg" role="status">{msg}</p>}
         <div className="lp-form__acoes">
