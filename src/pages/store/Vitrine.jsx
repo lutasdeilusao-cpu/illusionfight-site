@@ -89,6 +89,16 @@ export default function Vitrine({ modo = 'inicio' }) {
       {slug && jogos.map(j => <section key={j.slug}>
         <PlayerMidia jogo={j} />
         {textoDoJogo(j,locale).sobre?.map(p=><p key={p}>{p}</p>)}
+        {textoDoJogo(j,locale).recursos?.length > 0 && <div>
+          <h2>{t('store.jogo.recursos')}</h2>
+          <ul>{textoDoJogo(j,locale).recursos.map(r=><li key={r}>{r}</li>)}</ul>
+        </div>}
+        {j.requisitos && <div className="ls-jogo-requisitos">
+          <h2>{t('store.jogo.requisitos')}</h2>
+          <dl>{['so','cpu','ram','video','espaco'].filter(k=>j.requisitos[k]).map(k=>
+            <div key={k}><dt>{t('store.jogo.req_'+k)}</dt><dd>{j.requisitos[k]}</dd></div>
+          )}</dl>
+        </div>}
       </section>)}
       <p><Link to={ROTA_LOJA+'/envie-seu-jogo'}>{t('store.nav.envie')}</Link></p>
       <aside>{t('store.segura.privacidade')} <Link to="/contato">{t('store.segura.ajuda')}</Link></aside>
