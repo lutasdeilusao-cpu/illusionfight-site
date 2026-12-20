@@ -50,6 +50,7 @@ const LdiStore = lazyWithReload(() => import('./pages/store/Vitrine'))
 const StoreCriador = lazyWithReload(() => import('./pages/store/StoreCriador'))
 const StoreCentral = lazyWithReload(() => import('./pages/store/StoreCentral'))
 const StoreEnvie = lazyWithReload(() => import('./pages/store/StoreEnvie'))
+const StoreComoRecebe = lazyWithReload(() => import('./pages/store/StoreComoRecebe'))
 const MiniGames = lazyWithReload(() => import('./pages/games/MiniGames/MiniGames'))
 const TopTrumpsMP = lazyWithReload(() => import('./pages/games/TopTrumps/TopTrumpsMP'))
 const Confronto = lazyWithReload(() => import('./pages/games/TopTrumps/confronto/Confronto'))
@@ -308,6 +309,7 @@ export default function App() {
         <Route path="/ldi-store/central" element={<StoreCentral />} />
         <Route path="/ldi-store/carrinho" element={<Navigate to="/ldi-store" replace />} />
         <Route path="/ldi-store/envie-seu-jogo" element={<StoreEnvie />} />
+        <Route path="/ldi-store/como-voce-recebe" element={<StoreComoRecebe />} />
         <Route path="/ldi-store/launcher" element={<Navigate to="/ldi-store" replace />} />
         <Route path="/ldi-store/conta" element={<LdiStore modo="conta" />} />
         <Route path="/ldi-store/painel-demo" element={<Navigate to="/ldi-store" replace />} />

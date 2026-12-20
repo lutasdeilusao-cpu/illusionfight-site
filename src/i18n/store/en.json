@@ -199,7 +199,7 @@
       "tudo": "Everything",
       "dev_rotulo": "For studios",
       "dev_titulo": "Your game deserves this shelf",
-      "dev_texto": "Real curation, 90% of every sale to you, free to publish. Even if it doesn't get in now, you get full feedback.",
+      "dev_texto": "Real curation, 90% of the net of every sale to you (after taxes and payment fees), free to publish. Even if it doesn't get in now, you get full feedback.",
       "dev_painel": "See the dev dashboard inside",
       "som_on": "Sound on",
       "som_off": "Turn sound on",
@@ -390,7 +390,7 @@
         "trailer": "Watched the trailer",
         "por_jogo": "By game",
         "por_dia": "Visits per day",
-        "regra": "You keep {pct}% after tax and payment fees. Creem pays straight to your account on the 1st and 15th."
+        "regra": "You keep {pct}% of the final net, after taxes and all payment fees. On Creem, you request the withdrawal and it is paid on the 1st and 15th, from US$ 50 released (7–12 day risk hold)."
       },
       "jogos": {
         "novo": "New game",
@@ -446,7 +446,7 @@
       },
       "repasse": {
         "titulo": "How you get paid",
-        "texto": "Sales go through Creem, which charges the player, collects each country's tax and splits the amount: {pct}% goes straight to your Creem store and the rest stays with LDI. Refunds and chargebacks are split the same way.",
+        "texto": "International sales go through Creem (merchant of record): it charges the player, collects and remits each country's tax (VAT/GST/sales tax) and splits the final net — after taxes and all Creem fees — {pct}% to your Creem store and the rest to LDI. Refunds and chargebacks are split the same way. Purchases in Brazil (Pix and domestic cards) will be processed via Stripe Connect, with the same split on the net. See every number under “How you get paid”.",
         "store_id": "Your Creem store ID",
         "store_id_ajuda": "Creem, Settings, Store ID.",
         "salvar": "Save",
@@ -741,7 +741,7 @@
       "termos": [
         "LDI uses the material you send only to evaluate the game for LDI Store. Video, build, texts and images are not published, shared or shown to anyone outside the curation team without your written permission.",
         "The game and everything that comes with it remain yours. Submitting creates no obligation for you: you can withdraw at any time and ask us to delete everything you sent.",
-        "If the game is approved, the sales terms (price, 90% payout after fees and taxes, refunds and removal from the store whenever you want) go in a separate contract, which you read and sign before anything is published.",
+        "If the game is approved, the sales terms (price, 90% of the final net after taxes and all payment fees (Creem for international sales; Stripe Connect for purchases in Brazil/Pix), with the payout timing, minimums and withdrawal fees described on the “How you get paid” page, refunds and removal from the store whenever you want) go in a separate contract, which you read and sign before anything is published.",
         "If you ask for a porting review and the game is chosen, porting to consoles (Nintendo Switch 1 and 2, Xbox, PlayStation) with LDI as publisher has its own contract, with the profit split agreed between the parties. In that case LDI is responsible only for the port, not for marketing the game.",
         "Your contact details are used only so the curators can talk to you about this submission."
       ],
@@ -821,7 +821,7 @@
     },
     "parte": {
       "titulo": "Buying here, you help {estudio} more",
-      "rotulo": "90% to the studio, 10% to LDI",
+      "rotulo": "90% of the net to the studio, 10% to LDI",
       "dev": "90% studio",
       "ldi": "10% LDI",
       "nota": "After taxes and payment fees. On Steam and the Nintendo eShop, the store's standard share is 30%.",
@@ -1009,7 +1009,7 @@
       "sem_gastar": "Missions and almost every achievement come without spending a thing.",
       "dev_rotulo": "Make indie games?",
       "dev_titulo": "See the developer dashboard",
-      "dev_texto": "A demo with live sales coming in, your 90% share and payouts.",
+      "dev_texto": "A demo with live sales coming in, your 90% share of the net and payouts.",
       "dev_cta": "Open the demo dashboard",
       "dev_criador": "Invited partner dashboard (demo)",
       "central": "LDI central (admin, demo)"
@@ -1018,7 +1018,7 @@
       "titulo": "Developer dashboard",
       "rotulo": "Demo",
       "simulacao": "Simulation: example studio, games, sales and amounts. Nothing here is real.",
-      "sub": "This is how you follow your games on LDI Store, whether 2 or 30: live sales, your 90% share, payouts and what players do in the demo. The simulation starts from zero.",
+      "sub": "This is how you follow your games on LDI Store, whether 2 or 30: live sales, your 90% share of the net, payouts and what players do in the demo. The simulation starts from zero.",
       "caminho": {
         "enviar": "Submit your game",
         "curadoria": "Curators reply",
@@ -1032,7 +1032,7 @@
         "vendas_hoje": "Sales this session",
         "bruto_hoje": "Gross",
         "parte_hoje": "Your share",
-        "parte_det": "90% after fees and taxes (estimate)",
+        "parte_det": "90% of the net, after taxes and fees (estimate)",
         "visitas": "Page visits",
         "hoje": "today",
         "desejos": "On wishlists",
@@ -1053,8 +1053,8 @@
         "taxa_gateway": "Payment gateway fee (1%)",
         "recebe": "Arrives in your account",
         "regra_15": "Each sale becomes available 15 days later.",
-        "regra_50": "Withdrawals open from US$ 50, and then you withdraw everything.",
-        "regra_taxa": "On withdrawal, the payment gateway charges 1% to release the money. That fee is theirs, not LDI's.",
+        "regra_50": "Withdrawals open from US$ 50 released, on request, and then you withdraw everything.",
+        "regra_taxa": "On bank withdrawal, Creem charges US$ 7 or 1% of the amount (whichever is higher); via USDC, 2%. That fee is theirs, not LDI's.",
         "sacar_tudo": "Withdraw everything",
         "avancar": "Skip 15 days (simulation)",
         "dias": "Simulation: +{d} days",
@@ -1093,7 +1093,7 @@
       },
       "fim_rotulo": "Your turn",
       "fim_titulo": "Picture this with your game",
-      "fim_texto": "Publishing is free, 90% of every sale is yours, your outside data is yours alone and the curators always reply, with full feedback.",
+      "fim_texto": "Publishing is free, 90% of the net of every sale is yours, your outside data is yours alone and the curators always reply, with full feedback.",
       "pausado": "Simulation paused",
       "pausar": "Pause the simulation",
       "retomar": "Resume",
@@ -1196,7 +1196,7 @@
         "ldi10": "LDI Store commission (10% of net)",
         "comparativo_steam": "Steam benchmark (70%): ~{valor} paid monthly"
       },
-      "nota": "Estimated figures for transparency. With Creem, payouts go straight to the studio's account (7–12 day risk hold, withdrawals on the 1st and 15th from US$ 50; gateway payout fee of US$ 7 or 1%, whichever is higher, paid by the studio).",
+      "nota": "Estimated figures for transparency. International (Creem, merchant of record): 3.9% + US$ 0.40 per sale, split +2% and affiliate +2% when applicable; 7–12 day risk hold; withdrawal requested by the studio, paid on the 1st and 15th from US$ 50 released, with a payout fee of US$ 7 or 1% (whichever is higher) paid by the studio; US$ 25 chargeback fee per occurrence. Brazil (Stripe Connect, being integrated): Pix 1.19% and domestic cards 3.99% + R$ 0.39 per Stripe's pricing, plus Connect fees depending on the account model. The 90/10 split is always on the final net, after taxes and all of these fees.",
       "sim": {
         "rotulo": "Sandbox-validated live simulator",
         "titulo": "Test a live sale or proportional 90/10 refund now",
@@ -1221,6 +1221,43 @@
         "abrir_creem": "Create or open Creem account",
         "sacar_creem": "Withdraw in Creem dashboard"
       }
+    },
+    "como_recebe": {
+      "botao": "How you get paid",
+      "rotulo": "For developers",
+      "titulo": "How you get paid on LDI Store",
+      "sub": "No fine print: who processes each sale, what it costs, when the money is released and how the split is calculated. The store is in beta; this page describes the payment providers' current terms and is updated when they change.",
+      "divisao_titulo": "The split: 90% of the net to you, 10% to LDI",
+      "divisao": "Publishing is free: there is no entry fee. On each sale, taxes and all payment fees come out first. What remains is the final net — and the split happens on that net: 90% to your studio and 10% to LDI. It is not 90% of the sticker price. Real example from our Creem sandbox test: US$ 4.99 sale → US$ 0.70 in fees → US$ 4.29 net → US$ 3.86 to the studio and US$ 0.43 to LDI.",
+      "creem_titulo": "International sales: Creem (merchant of record)",
+      "creem": [
+        "Creem is the legal seller to the player (merchant of record). It charges the payment, issues the receipt and calculates, collects and remits each country's taxes (VAT/GST/sales tax). You do not need to register for tax abroad.",
+        "To get paid, you create your store on Creem, complete identity verification there and enter your Store ID in the creator dashboard. The split is automatic: each sale lands already divided in your Creem balance.",
+        "Creem fees per sale: 3.9% + US$ 0.40. The automatic split adds 2% and, when the sale comes through an affiliate link, the affiliate platform adds another 2%. All of these fees come out before the 90/10 split.",
+        "Timing: each sale is held 7–12 days for risk review before it is released. You request the withdrawal in the Creem dashboard, from US$ 50 (or €50) released, and it is paid twice a month, on the 1st and 15th.",
+        "Withdrawal fee: bank transfer costs US$ 7 or 1% of the amount withdrawn (whichever is higher); USDC withdrawal costs 2%. That fee is Creem's and comes out of your withdrawal.",
+        "Refunds and chargebacks are handled by Creem and split in the same proportion as the sale. Each chargeback carries a US$ 25 Creem fee. Creem may hold balances to investigate fraud or disputes, under its own terms."
+      ],
+      "stripe_titulo": "Purchases in Brazil: Stripe Connect (Pix and domestic cards)",
+      "stripe": [
+        "Purchases made in Brazil will be processed via Stripe Connect, with an automatic split between your studio and LDI. This rail is still being integrated: until it goes live, international checkout runs on Creem and may not offer Pix.",
+        "Per Stripe's current Brazil pricing: Pix costs 1.19% per paid Pix and domestic cards cost 3.99% + R$ 0.39 per successful transaction (international cards carry an extra 2%). Connect may have its own fees depending on the account model (per active account and per payout), and disputes (chargebacks) have their own fee in Stripe's pricing.",
+        "The split is the same: 90% to you and 10% to LDI on the final net, after applicable taxes and all Stripe fees.",
+        "Payout timing in Brazil follows Stripe's rules for Brazilian accounts (automatic payouts, with settlement timing depending on the payment method; the first payout may take longer). We will confirm the exact timing here when the integration goes live — no promises the rail cannot keep."
+      ],
+      "sem_promessa_titulo": "What LDI Store does not promise",
+      "sem_promessa": "LDI Store is a curated storefront built exclusively for indies: you earn more per sale, keep full control and see the math on every purchase. It does not promise visibility or discovery and does not compete with Steam or Epic on audience. Traffic comes from you and from whoever promotes your game — including affiliate links, where the creator earns a percentage of sales made through their link, tracked transparently in the dashboard.",
+      "aceite_titulo": "Developer acceptance terms",
+      "aceite": [
+        "By publishing on LDI Store, you accept the split of 90% to your studio and 10% to LDI, calculated on the final net of each sale, after taxes and all payment fees (Creem for international sales; Stripe Connect for purchases in Brazil).",
+        "You are responsible for your Creem account (and, once the Brazilian rail goes live, your Stripe connected account), for the identity verification they require and for requesting your withdrawals in their dashboards, subject to the minimums, holds and withdrawal fees described on this page.",
+        "Refunds and chargebacks are split in the same proportion as the sale, and the fees charged by the payment provider in those cases (for example, US$ 25 per chargeback on Creem) are deducted under the processor's rules.",
+        "Payment providers' fees and timing may change. When they do, this page is updated and the 90/10 split keeps applying to the resulting net.",
+        "The game and all rights to it remain yours. You can remove your game from the store whenever you want, with no penalty; sales already made follow the rules above through the final withdrawal.",
+        "These terms summarize the store's financial conditions in beta and do not replace the publishing contract, which you read and sign before any game goes live."
+      ],
+      "voltar_envie": "Submit my game",
+      "voltar_criador": "Creator dashboard"
     },
     "descoberta": {
       "rotulo": "Gamified radar · earn XP for free",

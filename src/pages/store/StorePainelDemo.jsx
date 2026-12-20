@@ -167,6 +167,7 @@ export default function StorePainelDemo() {
         </ol>
         <div className="ls-pd-topo__botoes">
           <Link to={`${ROTA_LOJA}/envie-seu-jogo`} className="if-btn if-btn--primary">{t('store.painel_demo.cta')}</Link>
+          <Link to={`${ROTA_LOJA}/como-voce-recebe`} className="if-btn if-btn--ghost">{t('store.como_recebe.botao')}</Link>
           <span className="ls-pd-relogio"><span className={`ls-pd-pulso${pausado ? ' is-parado' : ''}`} />{pausado ? t('store.painel_demo.pausado') : t('store.painel_demo.proxima', { s: falta })}</span>
           <button type="button" className="ls-link" onClick={() => setPausado(x => !x)}>{pausado ? t('store.painel_demo.retomar') : t('store.painel_demo.pausar')}</button>
         </div>
