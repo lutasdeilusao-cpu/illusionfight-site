@@ -37,7 +37,7 @@ export async function resgatarConvite() {
 // pode abrir noutra aba. Só caminho interno.
 const CHAVE_VOLTA = 'ldi-volta-pos-login'
 export function guardarVoltaPosLogin(caminho) {
-  try { if (typeof caminho === 'string' && caminho.startsWith('/') && !caminho.startsWith('//')) localStorage.setItem(CHAVE_VOLTA, caminho) } catch { /* sem storage */ }
+  try { if (typeof caminho === 'string' && /^\/(?![/\\])/.test(caminho)) localStorage.setItem(CHAVE_VOLTA, caminho) } catch { /* sem storage */ }
 }
 function tirarVolta() {
   try { const v = localStorage.getItem(CHAVE_VOLTA); localStorage.removeItem(CHAVE_VOLTA); return v } catch { return null }

@@ -239,7 +239,7 @@ html.ls-travado, html.ls-travado body { overflow: hidden; }
 .ls-envie__parceiro { margin: 0; font-size: .84rem; color: var(--ls-texto-3); }
 .ls-envie__passos { display: grid; gap: 14px; }
 .ls-envie__passos ol { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.ls-envie__passos li { display: grid; grid-template-columns: auto 1fr; grid-template-areas: 'n b' 'n s'; gap: 2px 14px; padding: 14px; background: var(--ls-painel); border: 1px solid var(--ls-borda); }
+.ls-envie__passos li { display: grid; align-content: start; grid-template-columns: auto 1fr; grid-template-areas: 'n b' 'n s'; gap: 2px 14px; padding: 14px; background: var(--ls-painel); border: 1px solid var(--ls-borda); }
 .ls-envie__n { grid-area: n; font: 400 1.6rem/1 var(--font-title); color: var(--ls-ciano); text-shadow: 0 0 14px rgb(24 218 251 / .5); }
 .ls-envie__passos b { grid-area: b; font: 700 1rem var(--font-display); letter-spacing: .05em; text-transform: uppercase; }
 .ls-envie__passos li > span:last-child { grid-area: s; font-size: .84rem; line-height: 1.45; color: var(--ls-texto-2); }
@@ -370,3 +370,11 @@ html.ls-travado, html.ls-travado body { overflow: hidden; }
 .lp-previa__card { max-width: 340px; }
 .lp-repasse > p { margin: 0; font-size: .92rem; line-height: 1.6; color: var(--ls-texto-2); }
 .lp-convite { padding-top: 18px; border-top: 1px solid var(--ls-borda); }
+
+/* 404 da loja */
+.ls-nao-encontrada { padding-block: 72px; }
+.ls-nao-encontrada__acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.ls-nao-encontrada__portal { font-size: .84rem; color: var(--ls-texto-2); }
+.ls-nao-encontrada__portal:hover { color: var(--ls-ciano); }
+.ls-resumo__misto { display: grid; gap: 8px; }
+.ls-resumo__misto p { margin: 0; font-size: .84rem; line-height: 1.45; color: var(--ls-texto-2); }

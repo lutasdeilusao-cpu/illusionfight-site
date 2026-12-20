@@ -133,12 +133,13 @@
         "pagar": "Creemで支払う · テストモード",
         "indo": "Creemを開いています…",
         "login": "購入にはログインが必要です。ゲームはアカウントに追加されます。",
-        "um_por_vez": "Creem決済ではゲームを1本ずつ購入してください。",
+        "um_por_vez": "テスト決済は1回の注文につき1本のみです。1本ずつお支払いください：",
         "ja_tem": "このゲームはすでにライブラリにあります。",
         "erro": "決済画面を開けませんでした。しばらくしてからもう一度お試しください。",
         "confirmando": "支払いを受け取りました。Creemで確認中…",
         "chegou": "ライブラリにゲームを追加しました。",
-        "selo": "Creemで購入済み"
+        "selo": "Creemで購入済み",
+        "pagar_so": "{nome} だけ支払う"
       }
     },
     "machick": {
@@ -175,7 +176,7 @@
       "comparar": "並べて比較する"
     },
     "marca": "LDI Store",
-    "meta_title": "LDI Store · インディーゲームストア",
+    "meta_title": "LDI Store · インディーゲームのストア",
     "meta_desc": "LDI StoreでLDI Tama、LDI Lendasやインディーゲームスタジオの作品をお楽しみください。",
     "nav": {
       "inicio": "ホーム",
@@ -1653,6 +1654,11 @@
       "do_jogo": "ゲーム設定",
       "encerrar": "終了",
       "reativar": "再開"
+    },
+    "nao_encontrada": {
+      "titulo": "ページが見つかりません",
+      "texto": "このページは LDI Store にありません。リンクが壊れているか、移動した可能性があります。",
+      "portal": "Lutas de Ilusão をお探しですか？ポータルで開く"
     }
   },
   "creators": {

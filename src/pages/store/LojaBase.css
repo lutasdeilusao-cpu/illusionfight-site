@@ -102,6 +102,8 @@
 @media (max-width: 899px) { body:has(.ls-abas) { padding-bottom: calc(62px + var(--radio-nina-h, 0px) + env(safe-area-inset-bottom, 0px)); } }
 @media (max-width: 899px) {
   body:has(.ls-abas) .cookie-banner { bottom: calc(62px + var(--radio-nina-h, 0px) + env(safe-area-inset-bottom, 0px)); z-index: 452; }
+  /* Na página do jogo o aviso de cookies cobria a barra de compra: ele sobe e fica acima dela. */
+  body:has(.ls-barra-compra) .cookie-banner { bottom: calc(62px + 66px + var(--radio-nina-h, 0px) + env(safe-area-inset-bottom, 0px)); }
   .ls .ls-barra:has(+ .ls-conteudo > .ls-banner) { margin-bottom: 0; }
   .ls .ls-marca { gap: 3px; }
   .ls .ls-marca__store { font-size: .88rem; letter-spacing: .12em; }

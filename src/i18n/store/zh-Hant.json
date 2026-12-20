@@ -133,12 +133,13 @@
         "pagar": "使用 Creem 支付 · 測試模式",
         "indo": "正在開啟 Creem…",
         "login": "請先登入，購買的遊戲會新增到您的帳號。",
-        "um_por_vez": "透過 Creem 結帳時，每次只能購買一款遊戲。",
+        "um_por_vez": "測試結帳每筆訂單只能包含一款遊戲。請逐一付款：",
         "ja_tem": "該遊戲已在您的庫中。",
         "erro": "暫時無法開啟付款頁面，請稍後再試。",
         "confirmando": "已收到付款，正在向 Creem 確認…",
         "chegou": "遊戲已新增到您的遊戲庫。",
-        "selo": "已透過 Creem 購買"
+        "selo": "已透過 Creem 購買",
+        "pagar_so": "只為 {nome} 付款"
       }
     },
     "machick": {
@@ -1653,6 +1654,11 @@
       "do_jogo": "遊戲規則",
       "encerrar": "結束",
       "reativar": "重新啟用"
+    },
+    "nao_encontrada": {
+      "titulo": "找不到頁面",
+      "texto": "LDI Store 中沒有這個頁面。連結可能已失效或已變更位置。",
+      "portal": "在找 Lutas de Ilusão？在入口網站中開啟"
     }
   },
   "creators": {

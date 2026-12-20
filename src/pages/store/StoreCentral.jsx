@@ -15,7 +15,7 @@ import { Abas, GraficoDias, Kpi, TabelaPorJogo, dinheiro, pct } from './painel'
 import { Campo } from './StoreCriador'
 import { jogosDemo, DEMO_EVENTOS, DEMO_JOGOS_TODOS, DEMO_PARCEIROS, DEMO_PEDIDOS, DEMO_SUBMISSOES, demoResumo } from './demo'
 import { ROTA_LOJA, emModoDemo } from './loja'
-import NotFound from '../site/NotFound/NotFound'
+import StoreNaoEncontrada from './StoreNaoEncontrada'
 import './LdiStore.css'
 
 const PERIODOS = [7, 30, 90]
@@ -26,7 +26,7 @@ export default function StoreCentral() {
   if (demo) return <Central demo />
   if (carregando || (user && !perfil)) return null
   const admin = perfil?.is_admin === true || ADMIN_EMAILS.includes(user?.email || '')
-  return admin ? <Central /> : <NotFound />
+  return admin ? <Central /> : <StoreNaoEncontrada />
 }
 
 function Central({ demo = false }) {

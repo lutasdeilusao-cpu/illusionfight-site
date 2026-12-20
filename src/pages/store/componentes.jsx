@@ -54,7 +54,9 @@ export function MolduraLoja({ children, aba, busca, onBusca, semBusca = false, c
   const { user } = useAuth()
   const { lista: desejos } = useDesejos(user?.id)
   const { lista: carrinho } = useCarrinho()
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
+  // NavLink ignora a query: sem isto, Ofertas e Explorar tudo acendiam juntos em /buscar.
+  const emOfertas = new URLSearchParams(search).get('preco') === 'promocao'
   const acesso = t(user ? 'store.acesso.area' : 'site.login.entrar')
   const navigate = useNavigate()
   useEffect(() => { definirUsuarioDaLoja(user?.id) }, [user?.id])
@@ -80,8 +82,8 @@ export function MolduraLoja({ children, aba, busca, onBusca, semBusca = false, c
           </a>
           <nav className="ls-barra__secoes" aria-label={t('store.marca')}>
             <NavLink end to={ROTA_LOJA || '/'} className="ls-barra__link">{t('store.nav.inicio')}</NavLink>
-            <NavLink to={`${ROTA_LOJA}/buscar?preco=promocao`} className="ls-barra__link">{t('store.nav.ofertas')}</NavLink>
-            <NavLink to={`${ROTA_LOJA}/buscar`} className="ls-barra__link">{t('store.vitrine.explorar')}</NavLink>
+            <NavLink to={`${ROTA_LOJA}/buscar?preco=promocao`} className={({ isActive }) => `ls-barra__link${isActive && emOfertas ? ' active' : ''}`}>{t('store.nav.ofertas')}</NavLink>
+            <NavLink to={`${ROTA_LOJA}/buscar`} className={({ isActive }) => `ls-barra__link${isActive && !emOfertas ? ' active' : ''}`}>{t('store.vitrine.explorar')}</NavLink>
             <NavLink to={`${ROTA_LOJA}/launcher`} className="ls-barra__link">{t('store.nav.launcher')}</NavLink>
             <NavLink to={`${ROTA_LOJA}/envie-seu-jogo`} className="ls-barra__link ls-barra__link--dev">{t('store.nav.envie')}</NavLink>
           </nav>

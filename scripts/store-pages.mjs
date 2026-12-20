@@ -22,7 +22,19 @@ writeFileSync(loja + '/manifest.webmanifest', JSON.stringify({
   theme_color:manifest.theme_color, background_color:manifest.background_color, icons:manifest.icons
 }))
 writeFileSync(loja + '/robots.txt', 'User-agent: *\nAllow: /\nSitemap: ' + origem + '/sitemap.xml\n')
-writeFileSync(loja + '/_headers', '/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n')
+// Cabeçalhos de segurança da loja (docs/ldi-store/SEGURANCA.md): ninguém de fora
+// pode pôr a loja num iframe (clickjacking no carrinho e no login), sem <base> ou
+// plugins injetados, HTTPS obrigatório e sem acesso a câmera, microfone e local.
+// A CSP completa (script-src etc.) fica para quando o back dedicado estiver no ar.
+const SEGURANCA = [
+  'X-Content-Type-Options: nosniff',
+  'Referrer-Policy: strict-origin-when-cross-origin',
+  'X-Frame-Options: SAMEORIGIN',
+  "Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'",
+  'Strict-Transport-Security: max-age=31536000',
+  'Permissions-Policy: camera=(), microphone=(), geolocation=()',
+]
+writeFileSync(loja + '/_headers', '/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/*\n' + SEGURANCA.map(h => '  ' + h + '\n').join(''))
 writeFileSync(loja + '/_redirects', 'https://ldi-store.pages.dev/* ' + origem + '/:splat 301\n')
 for (const prefixo of IDIOMAS_LOJA.map(prefixoLoja)) {
   const fonte = dist + prefixo + '/ldi-store'

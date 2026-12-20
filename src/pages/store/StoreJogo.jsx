@@ -65,6 +65,7 @@ export default function StoreJogo() {
   if (!jogo) {
     return (
       <MolduraLoja>
+        <Helmet><title>{t('store.nao_encontrada.titulo')} · {t('store.marca')}</title><meta name="robots" content="noindex" /></Helmet>
         <div className="ls-vazio">
           <p>{t('store.jogo.nao_encontrado')}</p>
           <Link to={ROTA_LOJA || '/'} className="if-btn if-btn--ghost">{t('store.jogo.voltar')}</Link>
@@ -370,6 +371,11 @@ export default function StoreJogo() {
 
 // Data AAAA-MM-DD no jeito de cada idioma ("10 de set. de 2025"); ano sozinho fica como está.
 function dataLegivel(valor, locale) {
+  // Só ano e mês (ex.: 2027-02): mostra "fev. de 2027" em vez do texto cru.
+  if (valor && /^\d{4}-\d{2}$/.test(valor)) {
+    const [a, m] = valor.split('-').map(Number)
+    return new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(Date.UTC(a, m - 1, 1))
+  }
   if (!valor || !/^\d{4}-\d{2}-\d{2}$/.test(valor)) return valor
   const [a, m, d] = valor.split('-').map(Number)
   const loc = locale

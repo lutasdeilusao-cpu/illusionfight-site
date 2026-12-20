@@ -133,12 +133,13 @@
         "pagar": "Payer avec Creem · Mode test",
         "indo": "Ouverture de Creem…",
         "login": "Connectez-vous pour acheter : le jeu est enregistré sur votre compte.",
-        "um_por_vez": "Avec Creem, vous ne pouvez acheter qu’un jeu à la fois.",
+        "um_por_vez": "Le paiement de test accepte un jeu par commande. Payez-les un par un :",
         "ja_tem": "Ce jeu est déjà dans votre bibliothèque.",
         "erro": "Impossible d’ouvrir la page de paiement. Réessayez dans quelques instants.",
         "confirmando": "Paiement reçu. Confirmation avec Creem…",
         "chegou": "C’est fait ! Le jeu est dans votre bibliothèque.",
-        "selo": "Acheté avec Creem"
+        "selo": "Acheté avec Creem",
+        "pagar_so": "Payer seulement {nome}"
       }
     },
     "machick": {
@@ -175,7 +176,7 @@
       "comparar": "Comparer côte à côte"
     },
     "marca": "LDI Store",
-    "meta_title": "LDI Store · Boutique de jeux indépendants",
+    "meta_title": "LDI Store · La boutique des jeux indés",
     "meta_desc": "Découvrez LDI Tama, LDI Lendas et les jeux de studios indépendants sur LDI Store.",
     "nav": {
       "inicio": "Accueil",
@@ -1653,6 +1654,11 @@
       "do_jogo": "du jeu",
       "encerrar": "Terminer",
       "reativar": "Réactiver"
+    },
+    "nao_encontrada": {
+      "titulo": "Page introuvable",
+      "texto": "Cette page n'existe pas sur la LDI Store. Le lien est peut-être cassé ou a changé d'adresse.",
+      "portal": "Vous cherchiez Lutas de Ilusão ? Ouvrir sur le portail"
     }
   },
   "creators": {

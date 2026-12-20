@@ -42,7 +42,7 @@
 .lc-status--encerrado { color: var(--ls-texto); background: #33456a; }
 
 .lc-passos { counter-reset: passo; }
-.lc-passos li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 2px 12px; padding: 14px; background: var(--ls-painel); border: 1px solid var(--ls-borda); clip-path: var(--ls-chanfra); }
+.lc-passos li { display: grid; align-content: start; grid-template-columns: 40px minmax(0, 1fr); gap: 2px 12px; padding: 14px; background: var(--ls-painel); border: 1px solid var(--ls-borda); clip-path: var(--ls-chanfra); }
 .lc-passos li > span { grid-row: span 2; display: grid; place-items: center; width: 40px; height: 40px; font: 700 1.1rem var(--font-title); color: #031018; background: var(--ls-ciano); box-shadow: 0 0 16px rgb(24 218 251 / .35); }
 .lc-passos b { font: 700 .95rem var(--font-display); color: #fff; }
 .lc-passos p { margin: 0; font-size: .86rem; line-height: 1.5; color: var(--ls-texto-2); }

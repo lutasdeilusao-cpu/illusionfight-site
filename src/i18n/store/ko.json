@@ -133,12 +133,13 @@
         "pagar": "Creem으로 결제 · 테스트 모드",
         "indo": "Creem을 여는 중…",
         "login": "로그인 후 구매하면 계정에 게임이 추가됩니다.",
-        "um_por_vez": "Creem 결제 시 게임을 한 번에 하나씩 구매하세요.",
+        "um_por_vez": "테스트 결제는 주문당 게임 1개만 받습니다. 하나씩 결제하세요:",
         "ja_tem": "이 게임은 이미 라이브러리에 있습니다.",
         "erro": "결제 화면을 열 수 없습니다. 잠시 후 다시 시도하세요.",
         "confirmando": "Creem에서 결제 확인 중입니다…",
         "chegou": "완료! 게임이 라이브러리에 있습니다.",
-        "selo": "Creem으로 구매"
+        "selo": "Creem으로 구매",
+        "pagar_so": "{nome}만 결제"
       }
     },
     "machick": {
@@ -1653,6 +1654,11 @@
       "do_jogo": "게임 규칙",
       "encerrar": "종료",
       "reativar": "재개"
+    },
+    "nao_encontrada": {
+      "titulo": "페이지를 찾을 수 없습니다",
+      "texto": "이 페이지는 LDI Store에 없습니다. 링크가 깨졌거나 위치가 바뀌었을 수 있습니다.",
+      "portal": "Lutas de Ilusão를 찾으세요? 포털에서 열기"
     }
   },
   "creators": {

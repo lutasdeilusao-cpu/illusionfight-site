@@ -133,12 +133,13 @@
         "pagar": "Pagar com Creem · modo de teste",
         "indo": "Abrindo o Creem…",
         "login": "Entre para comprar. O jogo será adicionado à sua biblioteca.",
-        "um_por_vez": "Com o Creem, compre um jogo por vez.",
+        "um_por_vez": "O pagamento de teste aceita um jogo por pedido. Pague um de cada vez:",
         "ja_tem": "Esse jogo já está na sua biblioteca.",
         "erro": "Não deu para abrir o pagamento agora. Tente de novo em instantes.",
         "confirmando": "Pagamento recebido. Confirmando com o Creem…",
         "chegou": "Pronto! O jogo já está na sua biblioteca.",
-        "selo": "Comprado pelo Creem"
+        "selo": "Comprado pelo Creem",
+        "pagar_so": "Pagar só {nome}"
       }
     },
     "machick": {
@@ -175,7 +176,7 @@
       "comparar": "Comparar lado a lado"
     },
     "marca": "LDI Store",
-    "meta_title": "LDI Store · Loja de jogos indie",
+    "meta_title": "LDI Store · A boutique dos jogos indie",
     "meta_desc": "Conheça LDI Tama, LDI Lendas e jogos de estúdios independentes na LDI Store.",
     "nav": {
       "inicio": "Início",
@@ -1653,6 +1654,11 @@
       "do_jogo": "do jogo",
       "encerrar": "Encerrar",
       "reativar": "Reativar"
+    },
+    "nao_encontrada": {
+      "titulo": "Página não encontrada",
+      "texto": "Essa página não existe na LDI Store. O link pode estar quebrado ou ter mudado de lugar.",
+      "portal": "Procurava o Lutas de Ilusão? Abrir no portal"
     }
   }
 }

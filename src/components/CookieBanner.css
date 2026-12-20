@@ -53,3 +53,25 @@
   padding: 6px 14px;
 }
 
+
+/* Recusar com o mesmo peso de aceitar (LGPD/GDPR): dois botões lado a lado. */
+.cookie-banner-acoes {
+  display: flex;
+  flex-shrink: 0;
+  gap: 6px;
+}
+
+.cookie-banner-btn--sec {
+  border-color: var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.cookie-banner-btn--sec:hover {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+@media (max-width: 480px) {
+  .cookie-banner { flex-wrap: wrap; }
+  .cookie-banner-acoes { width: 100%; justify-content: flex-end; }
+}

@@ -133,12 +133,13 @@
         "pagar": "Pay with Creem · test mode",
         "indo": "Opening Creem…",
         "login": "Sign in to buy: the game is saved to your account.",
-        "um_por_vez": "Creem checkout supports one game per order.",
+        "um_por_vez": "The test checkout takes one game per order. Pay for one at a time:",
         "ja_tem": "This game is already in your library.",
         "erro": "Could not open checkout right now. Try again shortly.",
         "confirmando": "Payment received. Confirming with Creem…",
         "chegou": "Done! The game is in your library.",
-        "selo": "Bought with Creem"
+        "selo": "Bought with Creem",
+        "pagar_so": "Pay for {nome} only"
       }
     },
     "machick": {
@@ -175,7 +176,7 @@
       "comparar": "Compare side by side"
     },
     "marca": "LDI Store",
-    "meta_title": "LDI Store · Indie game boutique",
+    "meta_title": "LDI Store · The boutique for indie games",
     "meta_desc": "Discover LDI Tama, LDI Lendas and games by independent studios at LDI Store.",
     "nav": {
       "inicio": "Home",
@@ -1653,6 +1654,11 @@
       "do_jogo": "game rule",
       "encerrar": "End",
       "reativar": "Reactivate"
+    },
+    "nao_encontrada": {
+      "titulo": "Page not found",
+      "texto": "This page doesn't exist in the LDI Store. The link may be broken or may have moved.",
+      "portal": "Looking for Lutas de Ilusão? Open it on the portal"
     }
   }
 }

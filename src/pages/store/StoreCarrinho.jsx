@@ -46,6 +46,25 @@ export default function StoreCarrinho() {
       .sort((a, b) => b.n - a.n).slice(0, 4).map(x => x.j)
   }, [jogos, lista, conta.itens])
 
+  const irAoCreem = (jogo) => {
+    processando.current = true
+    setIndoAoCreem(true)
+    abrirCheckoutCreem(jogo.slug, jogo.oferta, locale).then(({ url, erro }) => {
+      if (url) { window.location.assign(url); return }
+      processando.current = false
+      setIndoAoCreem(false)
+      avisar({ texto: t(erro === 'ja_tem' ? 'store.creem.real.ja_tem' : 'store.creem.real.erro') })
+    })
+  }
+  // Carrinho misto (jogo à venda + outros): o checkout aceita um jogo por pedido.
+  // Antes o botão só ficava desligado e o cliente não sabia o que fazer.
+  const pagarSo = (jogo) => {
+    if (compra || processando.current) return
+    if (!user) { avisar({ texto: t('store.creem.real.login') }); return }
+    registrarEvento('checkout', { jogo: jogo.slug, params: { itens: 1, simulada: false, misto: true } })
+    irAoCreem(jogo)
+  }
+
   // No site: o Creem entra na próxima etapa. Na prévia (modo demonstração):
   // compra simulada, com comemoração, XP e os jogos indo para a biblioteca.
   const pagar = () => {
@@ -67,13 +86,7 @@ export default function StoreCarrinho() {
       if (pedido.itens.length > 1) { avisar({ texto: t('store.creem.real.um_por_vez') }); return }
       registrarEvento('checkout', { jogo: reais[0].slug, params: { itens: 1, simulada: false } })
       processando.current = true
-      setIndoAoCreem(true)
-      abrirCheckoutCreem(reais[0].slug, reais[0].oferta, locale).then(({ url, erro }) => {
-        if (url) { window.location.assign(url); return }
-        processando.current = false
-        setIndoAoCreem(false)
-        avisar({ texto: t(erro === 'ja_tem' ? 'store.creem.real.ja_tem' : 'store.creem.real.erro') })
-      })
+      irAoCreem(reais[0])
       return
     }
     if (!revisao) registrarEvento('checkout', { params: { itens: conta.itens.length, total, moeda, simulada: compraSimulada(), cupom: cupom?.id } })
@@ -135,7 +148,14 @@ export default function StoreCarrinho() {
               {carteira && <Carteira carteira={carteira} carrinho />}
               {moeda !== 'BRL' && <p className="ls-resumo__aviso">{t('store.carrinho.cupons_brl')}</p>}
               {regional && moeda !== preferida && <p className="ls-resumo__aviso">{t('store.carrinho.misto_brl')}</p>}
-              {misto ? <p role="status">{t('store.creem.real.um_por_vez')}</p> : <dl>
+              {misto ? <div className="ls-resumo__misto">
+                <p role="status">{t('store.creem.real.um_por_vez')}</p>
+                {user && conta.itens.filter(j => j.oferta).map(j => (
+                  <button key={j.slug} type="button" className="if-btn if-btn--ghost" onClick={() => pagarSo(j)} disabled={indoAoCreem}>
+                    {t('store.creem.real.pagar_so', { nome: nomeDoJogo(j, locale) })}
+                  </button>
+                ))}
+              </div> : <dl>
                 <div><dt>{t('store.carrinho.preco_cheio')}</dt><dd>{dinheiro(conta.cheio)}</dd></div>
                 {conta.ofertas > 0 && <div className="is-desconto"><dt>{t('store.carrinho.ofertas')}</dt><dd>-{dinheiro(conta.ofertas)}</dd></div>}
                 {conta.descPacotes > 0 && <div className="is-desconto"><dt>{t('store.carrinho.pacotes')}</dt><dd>-{dinheiro(conta.descPacotes)}</dd></div>}

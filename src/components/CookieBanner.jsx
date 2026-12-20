@@ -25,6 +25,14 @@ export default function CookieBanner() {
     setVisible(false)
   }
 
+  // Recusar tem que ser tão fácil quanto aceitar (LGPD/GDPR): grava a escolha
+  // e mantém a análise desligada (analytics.js só liga com 'true').
+  const handleReject = () => {
+    localStorage.setItem('ldi-cookies-accepted', 'false')
+    updateAnalyticsConsent(false)
+    setVisible(false)
+  }
+
   if (!visible) return null
 
   return (
@@ -32,9 +40,14 @@ export default function CookieBanner() {
       <p className="cookie-banner-text">
         {t('cookie.text')}
       </p>
-      <button className="cookie-banner-btn" data-analytics-id="cookie_accept" onClick={handleAccept}>
-        {t('cookie.accept')}
-      </button>
+      <div className="cookie-banner-acoes">
+        <button className="cookie-banner-btn cookie-banner-btn--sec" data-analytics-id="cookie_reject" onClick={handleReject}>
+          {t('cookie.reject')}
+        </button>
+        <button className="cookie-banner-btn" data-analytics-id="cookie_accept" onClick={handleAccept}>
+          {t('cookie.accept')}
+        </button>
+      </div>
     </div>
   )
 }

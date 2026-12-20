@@ -1222,8 +1222,9 @@
     }
   },
   "cookie": {
-    "text": "This site uses technical and third-party cookies (YouTube, TikTok, X) to function properly. By continuing to browse, you agree to this.",
-    "accept": "GOT IT"
+    "text": "We use technical cookies so the site works and, only if you accept, analytics cookies. YouTube, TikTok and X videos may set their own cookies.",
+    "accept": "ACCEPT",
+    "reject": "ESSENTIAL ONLY"
   },
   "tamaPrivacidade": {
     "metaTitulo": "LDI Tama Privacy Policy | Illusion Fight",

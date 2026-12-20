@@ -58,6 +58,7 @@ const StoreDemo = lazyWithReload(() => import('./pages/store/StoreDemo'))
 const StoreJogo = lazyWithReload(() => import('./pages/store/StoreJogo'))
 const StoreCriador = lazyWithReload(() => import('./pages/store/StoreCriador'))
 const StoreCreator = lazyWithReload(() => import('./pages/store/StoreCreator'))
+const StoreNaoEncontrada = lazyWithReload(() => import('./pages/store/StoreNaoEncontrada'))
 const StoreCentral = lazyWithReload(() => import('./pages/store/StoreCentral'))
 const StoreEnvie = lazyWithReload(() => import('./pages/store/StoreEnvie'))
 const StoreComoRecebe = lazyWithReload(() => import('./pages/store/StoreComoRecebe'))
@@ -285,7 +286,9 @@ export default function App() {
           <Route path="/perfil" element={<Perfil />} />
           {['games','personagens','historias','livro','assinar','autor','musicas','watch','universos','mundo','webtoon','loja','leaderboard','quiz','prototype','custos','faq','web-shard','calendario'].map(path =>
             <Route key={path} path={'/' + path + '/*'} element={<TrocarDominio />} />)}
-          <Route path="*" element={<TrocarDominio />} />
+          {/* Caminho desconhecido na loja: 404 da própria loja, com saída para o portal.
+              Antes ia direto ao portal e o cliente saía da loja sem aviso. */}
+          <Route path="*" element={<StoreNaoEncontrada />} />
         </> : <>
         <Route path="/" element={<Home />} />
         <Route path="/personagens" element={<Personagens />} />
