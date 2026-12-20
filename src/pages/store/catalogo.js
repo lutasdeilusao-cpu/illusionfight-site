@@ -16,7 +16,8 @@
 //   modos [ids], idiomas [pt|en|es], preco (centavos, 0 = grátis), desconto (%),
 //   situacao ('disponivel' | 'em_breve' | 'acesso_antecipado'), lancamento ('AAAA-MM-DD' | 'AAAA'),
 //   classificacao ('L' | '10' | '12' | '14' | '16'), jogarNoSite (rota), precoNoJogo (texto),
-//   destaque (bool), textos { pt|en|es: { tagline, sobre: [parágrafos], recursos: [itens] } }
+//   demo ({ rota } no portal, só jogos da LDI | { r2: 'pasta' } build WebGL do parceiro no domínio isolado),
+//   promoAte (ISO, fim da oferta), destaque (bool), textos { pt|en|es: { tagline, sobre: [parágrafos], recursos: [itens] } }
 
 import tamaHero from '../../assets/images/games/consoles/ldi-tama/hero.webp'
 import tamaCapa from '../../assets/images/games/consoles/ldi-tama/capa.webp'
@@ -67,6 +68,8 @@ export const JOGOS_LDI = [
     lancamento: '2027-02',
     classificacao: 'L',
     jogarNoSite: '/jogar/tama',
+    // Demo no navegador: a da LDI roda no próprio portal; a de parceiro, no domínio isolado (ver loja.js, urlDaDemo).
+    demo: { rota: '/jogar/tama' },
     destaque: true,
     textos: {
       pt: {
@@ -117,6 +120,7 @@ export const JOGOS_LDI = [
     lancamento: '2026',
     classificacao: '12',
     jogarNoSite: '/games/ldi',
+    demo: { rota: '/games/ldi' },
     destaque: true,
     textos: {
       pt: {
@@ -155,7 +159,7 @@ export const EXEMPLOS_INDIE = [
   ex({
     slug: 'exemplo-a-short-hike', nome: 'A Short Hike', estudio: 'adamgryu', pais: 'CA', youtube: 'usBVx4J4CUM',
     generos: ['aventura', 'exploracao', 'aconchegante'], plataformas: ['windows', 'mac', 'linux', 'switch'],
-    preco: 2799, desconto: 40, situacao: 'disponivel', lancamento: '2019', classificacao: 'L', destaque: true,
+    preco: 2799, desconto: 40, promoAte: '2026-12-31T23:59:00-03:00', situacao: 'disponivel', lancamento: '2019', classificacao: 'L', destaque: true,
     textos: {
       pt: { tagline: 'Suba até o pico de uma ilha e aproveite cada desvio.', sobre: ['Uma caminhada curtinha por um parque nacional, com pássaros falantes, pescaria e voo planado. Feito por uma pessoa só.'] },
       en: { tagline: 'Hike to the peak of an island and enjoy every detour.', sobre: ['A little hike through a provincial park, with chatty birds, fishing and gliding. Made by one person.'] },
@@ -185,7 +189,7 @@ export const EXEMPLOS_INDIE = [
   ex({
     slug: 'exemplo-venba', nome: 'Venba', estudio: 'Visai Games', pais: 'CA', youtube: 'A6Lk7TJKTWs',
     generos: ['narrativo', 'puzzle', 'aconchegante'], plataformas: ['windows', 'switch'],
-    preco: 3699, desconto: 25, situacao: 'disponivel', lancamento: '2023', classificacao: '10',
+    preco: 3699, desconto: 25, promoAte: '2026-12-27T23:59:00-03:00', situacao: 'disponivel', lancamento: '2023', classificacao: '10',
     textos: {
       pt: { tagline: 'Cozinhe receitas de família e reconstrua as que se perderam.', sobre: ['Uma história curta sobre uma família tâmil que se muda para o Canadá, contada por pratos e memórias.'] },
       en: { tagline: 'Cook family recipes and rebuild the lost ones.', sobre: ['A short story about a Tamil family that moves to Canada, told through dishes and memories.'] },
@@ -215,7 +219,7 @@ export const EXEMPLOS_INDIE = [
   ex({
     slug: 'exemplo-dome-keeper', nome: 'Dome Keeper', estudio: 'Bippinbits', pais: 'DE', youtube: 'HzIMwM8nJBw',
     generos: ['roguelite', 'acao', 'estrategia'], plataformas: ['windows', 'mac', 'linux'], modos: ['solo', 'coop'], idiomas: ['pt', 'en', 'es'],
-    preco: 4699, desconto: 50, situacao: 'disponivel', lancamento: '2022', classificacao: '10',
+    preco: 4699, desconto: 50, promoAte: '2026-12-23T23:59:00-03:00', situacao: 'disponivel', lancamento: '2022', classificacao: '10',
     textos: {
       pt: { tagline: 'Cave fundo, volte a tempo e defenda a cúpula.', sobre: ['Roguelite de mineração: entre ondas de monstros você escava recursos para melhorar a cúpula.'] },
       en: { tagline: 'Dig deep, get back in time and defend the dome.', sobre: ['A mining roguelite: between monster waves you dig for resources to upgrade your dome.'] },
@@ -235,3 +239,21 @@ export const EXEMPLOS_INDIE = [
 ]
 
 export const CATALOGO_LOCAL = [...JOGOS_LDI, ...EXEMPLOS_INDIE]
+
+// Banner principal da vitrine: o espaço de divulgação no topo. Cada slide aponta
+// para um jogo e diz por que ele está ali (selo). A arte vem do próprio jogo.
+// Ordem = ordem do carrossel. Parceiro pode comprar/ganhar um slide no futuro.
+export const BANNERS = [
+  { jogo: 'ldi-tama', selo: 'em_breve_casa' },
+  { jogo: 'exemplo-dome-keeper', selo: 'oferta' },
+  { jogo: 'ldi-lendas', selo: 'gratis_casa' },
+  { jogo: 'exemplo-dandara', selo: 'brasil' },
+]
+
+// "Compre junto": pacotes com desconto extra quando os jogos vão juntos no carrinho.
+// O parceiro que tem dois jogos monta o pacote dele; a LDI monta os da casa.
+export const PACOTES = [
+  { id: 'caminhadas', jogos: ['exemplo-a-short-hike', 'exemplo-toem'], desconto: 15 },
+  { id: 'construir', jogos: ['exemplo-dorfromantik', 'exemplo-unpacking'], desconto: 10 },
+  { id: 'cores', jogos: ['exemplo-chicory', 'exemplo-venba'], desconto: 10 },
+]

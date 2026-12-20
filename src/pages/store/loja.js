@@ -2,7 +2,7 @@
 // eventos (visitas e cliques) e o catálogo (local + jogos publicados no Supabase).
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { supabase } from '../../lib/supabase'
-import { CATALOGO_LOCAL } from './catalogo'
+import { CATALOGO_LOCAL, PACOTES } from './catalogo'
 
 export const ROTA_LOJA = '/ldi-store'
 
@@ -37,14 +37,55 @@ const LOCALE_NUM = { pt: 'pt-BR', en: 'en-US', es: 'es-ES' }
 export function formatarPreco(centavos, locale = 'pt', moeda = 'BRL') {
   return new Intl.NumberFormat(LOCALE_NUM[locale] || 'pt-BR', { style: 'currency', currency: moeda }).format((centavos || 0) / 100)
 }
+/** Desconto que vale agora (some sozinho quando a oferta passa de `promoAte`). */
+export function descontoAtivo(jogo, agora = Date.now()) {
+  const d = Math.max(0, Math.min(90, jogo.desconto || 0))
+  if (!d) return 0
+  if (jogo.promoAte && Date.parse(jogo.promoAte) <= agora) return 0
+  return d
+}
 /** Preço que o jogador paga (com desconto). null = sem preço ainda; 0 = grátis. */
 export function precoFinal(jogo) {
   if (jogo.preco == null) return null
-  const d = Math.max(0, Math.min(90, jogo.desconto || 0))
-  return Math.round(jogo.preco * (100 - d) / 100)
+  return Math.round(jogo.preco * (100 - descontoAtivo(jogo)) / 100)
+}
+/** Quanto economiza (centavos) com o desconto de agora. */
+export const economia = (jogo) => (jogo.preco > 0 ? jogo.preco - precoFinal(jogo) : 0)
+/** Pode ir pro carrinho: tem preço acima de zero e não está só "em breve". */
+export const vendavel = (jogo) => jogo.preco > 0 && jogo.situacao !== 'em_breve'
+
+/** Tempo até o fim da oferta, para o relógio da página ({ d, h, m } ou null). */
+export function tempoAte(iso, agora = Date.now()) {
+  if (!iso) return null
+  const ms = Date.parse(iso) - agora
+  if (!(ms > 0)) return null
+  const m = Math.floor(ms / 60000)
+  return { d: Math.floor(m / 1440), h: Math.floor((m % 1440) / 60), m: m % 60 }
+}
+
+// ── Pacotes ("compre junto") ────────────────────────────────────
+export const pacoteDe = (slug) => PACOTES.find(p => p.jogos.includes(slug)) || null
+/** Preço do pacote: soma dos preços de agora, menos o desconto extra do pacote. */
+export function precoDoPacote(pacote, jogos) {
+  const itens = pacote.jogos.map(s => jogos.find(j => j.slug === s)).filter(Boolean)
+  const soma = itens.reduce((t, j) => t + (precoFinal(j) || 0), 0)
+  const cheio = itens.reduce((t, j) => t + (j.preco || 0), 0)
+  return { itens, soma, total: Math.round(soma * (100 - pacote.desconto) / 100), cheio }
 }
 
 // ── Textos do jogo ──────────────────────────────────────────────
+// ── Demo no navegador ───────────────────────────────────────────
+// A demo WebGL de um parceiro é código de terceiros: ela NUNCA roda no domínio do
+// portal. Fica no R2, servida pelo Worker num domínio só dela (sem cookies nem
+// login do portal), e abre num iframe com sandbox. Ver LOJA_LDI.md, "Demo no navegador".
+export const ORIGEM_DEMOS = import.meta.env.VITE_STORE_DEMOS_ORIGEM || 'https://demos.illusionfight.com'
+export function urlDaDemo(jogo) {
+  if (!jogo.demo) return null
+  if (jogo.demo.rota) return jogo.demo.rota
+  if (jogo.demo.r2 && /^[a-z0-9][a-z0-9-]{1,60}$/.test(jogo.demo.r2)) return `${ORIGEM_DEMOS}/${jogo.demo.r2}/index.html`
+  return null
+}
+
 export const textoDoJogo = (jogo, locale) => jogo.textos?.[locale] || jogo.textos?.pt || jogo.textos?.en || {}
 export const nomeDoJogo = (jogo, locale) => jogo.nomes?.[locale] || jogo.nome
 export const logoDoJogo = (jogo, locale) => (jogo.logo ? jogo.logo[locale] || jogo.logo.pt : null)
@@ -142,6 +183,50 @@ export function useDesejos(userId) {
   }), [lista, userId])
 }
 
+// ── Carrinho ────────────────────────────────────────────────────
+// Também no aparelho (rápido, sem conta). O pagamento entra pelo Creem.
+const CHAVE_CARRINHO = 'ldi-store-carrinho'
+const ouvintesCarrinho = new Set()
+let carrinhoCache = null
+function lerCarrinho() {
+  if (carrinhoCache) return carrinhoCache
+  try { carrinhoCache = JSON.parse(localStorage.getItem(CHAVE_CARRINHO) || '[]').filter(s => typeof s === 'string') }
+  catch { carrinhoCache = [] }
+  return carrinhoCache
+}
+function gravarCarrinho(lista) {
+  carrinhoCache = [...new Set(lista)]
+  try { localStorage.setItem(CHAVE_CARRINHO, JSON.stringify(carrinhoCache)) } catch { /* sem storage */ }
+  ouvintesCarrinho.forEach(fn => fn())
+}
+const assinarCarrinho = (fn) => { ouvintesCarrinho.add(fn); return () => ouvintesCarrinho.delete(fn) }
+
+export function useCarrinho() {
+  const lista = useSyncExternalStore(assinarCarrinho, lerCarrinho, () => [])
+  return useMemo(() => ({
+    lista,
+    tem: (slug) => lista.includes(slug),
+    por: (slugs, origem) => {
+      const novos = slugs.filter(s => !lerCarrinho().includes(s))
+      if (!novos.length) return
+      gravarCarrinho([...lerCarrinho(), ...novos])
+      novos.forEach(s => registrarEvento('carrinho_add', { jogo: s, origem }))
+    },
+    tirar: (slug) => gravarCarrinho(lerCarrinho().filter(s => s !== slug)),
+    limpar: () => gravarCarrinho([]),
+  }), [lista])
+}
+
+/** Conta do carrinho: itens, subtotal, descontos de oferta e de pacote, total. */
+export function contaDoCarrinho(slugs, jogos) {
+  const itens = slugs.map(s => jogos.find(j => j.slug === s)).filter(Boolean)
+  const cheio = itens.reduce((t, j) => t + (j.preco || 0), 0)
+  const comOferta = itens.reduce((t, j) => t + (precoFinal(j) || 0), 0)
+  const pacotes = PACOTES.filter(p => p.jogos.every(s => slugs.includes(s)))
+  const descPacotes = pacotes.reduce((t, p) => t + Math.round(p.jogos.reduce((x, s) => x + (precoFinal(jogos.find(j => j.slug === s) || {}) || 0), 0) * p.desconto / 100), 0)
+  return { itens, cheio, ofertas: cheio - comOferta, pacotes, descPacotes, total: comOferta - descPacotes }
+}
+
 // ── Catálogo ────────────────────────────────────────────────────
 // Local na hora; os jogos publicados dos parceiros chegam do banco em seguida.
 let remotoCache = null
@@ -202,7 +287,7 @@ export function filtrar(jogos, f, locale) {
     if (f.preco === 'gratis' && p !== 0) return false
     if (f.preco === 'ate20' && (p == null || p > 2000)) return false
     if (f.preco === 'ate40' && (p == null || p > 4000)) return false
-    if (f.preco === 'promocao' && !(j.desconto > 0)) return false
+    if (f.preco === 'promocao' && !descontoAtivo(j)) return false
     return true
   })
   const preco = (j) => precoFinal(j) ?? Number.MAX_SAFE_INTEGER
@@ -212,7 +297,7 @@ export function filtrar(jogos, f, locale) {
     menor_preco: (a, b) => preco(a) - preco(b),
     maior_preco: (a, b) => preco(b) - preco(a),
     nome: (a, b) => nomeDoJogo(a, locale).localeCompare(nomeDoJogo(b, locale)),
-    desconto: (a, b) => (b.desconto || 0) - (a.desconto || 0),
+    desconto: (a, b) => descontoAtivo(b) - descontoAtivo(a),
   }
   return [...lista].sort(ordens[f.ordem] || ordens.relevancia)
 }

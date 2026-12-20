@@ -1,15 +1,19 @@
 {
   "store": {
     "marca": "LDI Store",
-    "meta_title": "LDI Store · Boutique de jogos indie",
-    "meta_desc": "Loja de jogos indie da LDI: LDI Tama, LDI Lendas e jogos de estúdios pequenos escolhidos a dedo. Trailer, lista de desejos e compra rápida no celular.",
+    "meta_title": "LDI Store · A loja dos jogos indie",
+    "meta_desc": "A loja de jogos indie da LDI: LDI Tama, LDI Lendas e jogos de estúdios pequenos escolhidos a dedo. Ofertas, demos no navegador, sem DRM e compra rápida no celular.",
     "nav": {
       "inicio": "Início",
       "buscar": "Buscar",
       "desejos": "Desejos",
       "conta": "Conta",
       "criadores": "Para criadores",
-      "voltar_portal": "Portal"
+      "voltar_portal": "Portal",
+      "ofertas": "Ofertas",
+      "launcher": "Launcher",
+      "envie": "Envie seu jogo",
+      "carrinho": "Carrinho"
     },
     "busca": {
       "placeholder": "Buscar jogos, estúdios, gêneros",
@@ -24,7 +28,8 @@
       "gratis": "Grátis",
       "em_breve": "Em breve",
       "acesso_antecipado": "Acesso antecipado",
-      "novo": "Novo"
+      "novo": "Novo",
+      "demo": "Demo grátis"
     },
     "vitrine": {
       "destaque": "Em vitrine",
@@ -43,15 +48,27 @@
       "anterior": "Anterior",
       "proximo": "Próximo",
       "slide": "Ir para {nome}",
-      "manifesto_titulo": "Uma boutique de jogos indie",
-      "manifesto": "Aqui não tem prateleira infinita. Cada jogo entra por curadoria, como peça escolhida a dedo: feito por poucas mãos, com muito cuidado. Sem loot box, sem DRM, e com a maior parte de cada venda indo direto para quem criou.",
-      "criador_titulo": "Seu jogo merece vitrine?",
-      "criador_texto": "A LDI Store abre para poucos estúdios convidados. Página própria, trailer do YouTube, painel de vendas ao vivo e repasse direto para você.",
-      "criador_cta": "Conhecer o painel do criador",
+      "manifesto_titulo": "Um palco só dos indies",
+      "manifesto": "Aqui jogo indie não disputa espaço com os grandes. Cada jogo entra por curadoria, sem loot box e sem DRM: o jogo é seu e roda sem a loja. E a maior parte de cada venda vai direto para quem criou.",
+      "criador_titulo": "Você faz jogo indie?",
+      "criador_texto": "Mande o vídeo do seu jogo. A curadoria olha com carinho e responde. Seu projeto fica em sigilo e a decisão é sempre sua.",
+      "criador_cta": "Envie seu jogo",
       "ldi_rotulo": "Da casa",
       "indies_rotulo": "Curadoria",
       "promocao_rotulo": "Por tempo limitado",
-      "manifesto_rotulo": "Boutique"
+      "manifesto_rotulo": "Por que a LDI Store",
+      "ofertas_rotulo": "Por tempo limitado",
+      "ofertas": "Ofertas da semana",
+      "ofertas_sub": "Os melhores descontos da coleção agora.",
+      "recomendados_rotulo": "Para você",
+      "recomendados": "Recomendados",
+      "recomendados_sub": "Escolhidos pela curadoria para começar.",
+      "recomendados_sub_gosto": "Pelo que você guardou e pôs no carrinho.",
+      "novidades_rotulo": "Acabou de chegar",
+      "novidades": "Novidades",
+      "por_genero": "Navegue por gênero",
+      "ate30_rotulo": "Cabe no bolso",
+      "ate30": "Até R$ 30"
     },
     "filtros": {
       "titulo": "Filtros",
@@ -119,7 +136,8 @@
       "de": "De",
       "por": "Por",
       "no_jogo": "Jogo completo por {preco} dentro do jogo",
-      "ilustrativo": "preço ilustrativo"
+      "ilustrativo": "preço ilustrativo",
+      "economize": "Economize {valor}"
     },
     "jogo": {
       "voltar": "Loja",
@@ -129,9 +147,6 @@
       "tocar": "Assistir ao trailer",
       "midia": "Imagem {n}",
       "sem_trailer": "Trailer em breve",
-      "comprar": "Comprar",
-      "comprar_em_breve": "A compra pela LDI Store abre em breve",
-      "jogar_gratis": "Jogar grátis no navegador",
       "jogar": "Jogar agora",
       "desejo_add": "Lista de desejos",
       "desejo_tem": "Na sua lista",
@@ -152,13 +167,20 @@
       "classificacao": "Classificação",
       "classificacao_l": "Livre",
       "classificacao_n": "{n} anos",
-      "sem_drm": "Sem DRM: o jogo é seu e roda sem a loja.",
+      "sem_drm": "Sem DRM: o jogo é seu e roda sem a loja",
       "parecidos": "Você também pode curtir",
       "situacao": {
         "disponivel": "Disponível",
         "em_breve": "Em breve",
         "acesso_antecipado": "Acesso antecipado"
-      }
+      },
+      "comprar_agora": "Comprar agora",
+      "demo_cta": "Jogue a demo agora",
+      "baixar_launcher": "Baixar pelo launcher",
+      "reembolso": "Reembolso em até 14 dias, com menos de 2 h de jogo",
+      "do_estudio": "Mais deste estúdio",
+      "parecidos_rotulo": "Quem viu este também viu",
+      "no_youtube": "Abrir no YouTube"
     },
     "desejos": {
       "titulo": "Lista de desejos",
@@ -173,12 +195,12 @@
       "com_conta": "Sua lista está salva na sua conta."
     },
     "criador": {
-      "meta_title": "Painel do criador · LDI Store",
-      "titulo": "Painel do criador",
+      "meta_title": "Painel do parceiro · LDI Store",
+      "titulo": "Painel do parceiro",
       "sub": "Sua página na LDI Store, seus jogos e suas vendas ao vivo.",
-      "so_convidados": "O painel é só para estúdios convidados pela LDI.",
+      "so_convidados": "O painel é só para estúdios aprovados pela curadoria da LDI.",
       "entrar": "Entrar com a conta LDI",
-      "sem_convite": "Esta conta ainda não é parceira da LDI Store. Fale com a LDI para receber o convite.",
+      "sem_convite": "Esta conta ainda não é parceira da LDI Store. Comece enviando seu jogo para a curadoria.",
       "suspenso": "Sua conta de parceiro está pausada. Fale com a LDI.",
       "carregando": "Carregando o painel…",
       "demo": "Modo demonstração: dados de mentira para revisar a tela.",
@@ -248,7 +270,10 @@
         "enviado": "Enviado. A LDI avisa quando a página for aprovada.",
         "erro": "Não deu para salvar: {erro}",
         "nota": "Nota da curadoria",
-        "travado": "Este jogo está publicado. Para mudar, fale com a LDI."
+        "travado": "Este jogo está publicado. Para mudar, fale com a LDI.",
+        "demo": "Demo jogável no navegador (WebGL, .zip)",
+        "demo_ajuda": "Opcional. Quem visitar a página joga a demo sem baixar nada. Fica guardada no R2 da LDI.",
+        "demo_escolhida": "{nome} escolhido. O envio para o R2 chega na próxima etapa."
       },
       "repasse": {
         "titulo": "Como você recebe",
@@ -258,7 +283,8 @@
         "salvar": "Salvar",
         "salvo": "Store ID salvo.",
         "calendario": "Saque a partir de US$ 50, pago nos dias 1 e 15 de cada mês, depois de 7 a 12 dias de análise."
-      }
+      },
+      "ainda_nao": "Ainda não é parceiro? Envie seu jogo"
     },
     "central": {
       "meta_title": "Central · LDI Store",
@@ -271,7 +297,8 @@
         "jogos": "Jogos",
         "lojas": "Lojas",
         "pedidos": "Pedidos",
-        "eventos": "Ao vivo"
+        "eventos": "Ao vivo",
+        "submissoes": "Submissões"
       },
       "periodo": "Período",
       "dias": "{n} dias",
@@ -329,8 +356,239 @@
       },
       "sem_dados": "Nada no período.",
       "origem_ldi": "LDI",
-      "aviso_dados": "Vendas chegam pelo webhook do Creem; visitas e cliques são gravados pela própria loja, sem serviço pago."
+      "aviso_dados": "Vendas chegam pelo webhook do Creem; visitas e cliques são gravados pela própria loja, sem serviço pago.",
+      "submissoes": {
+        "titulo": "Jogos enviados",
+        "vazio": "Nenhum envio no período.",
+        "video": "Vídeo",
+        "build": "Build",
+        "sem_build": "sem build",
+        "status": {
+          "nova": "Nova",
+          "em_analise": "Em análise",
+          "aceita": "Aceita",
+          "recusada": "Recusada"
+        },
+        "analisar": "Analisar",
+        "aceitar": "Aceitar",
+        "recusar": "Recusar",
+        "convidar": "Convidar para o painel",
+        "porte": "Quer avaliação para porte: {consoles}"
+      }
     },
-    "selo_marca": "Boutique de jogos indie"
+    "selo_marca": "A loja dos jogos indie",
+    "rodape": {
+      "titulo": "LDI Store",
+      "frase": "Uma boutique de jogos indie: curadoria de verdade, sem DRM, e a maior parte de cada venda indo para quem criou.",
+      "parceiro": "Área do parceiro",
+      "termos": "Termos",
+      "privacidade": "Privacidade"
+    },
+    "oferta": {
+      "termina": "A oferta termina em {tempo}",
+      "dias": "{d}d {h}h",
+      "horas": "{h}h {m}min"
+    },
+    "banner": {
+      "em_breve_casa": "Da casa · em breve",
+      "oferta": "Oferta da semana",
+      "gratis_casa": "Da casa · grátis para jogar",
+      "brasil": "Indie brasileiro",
+      "cta_comprar": "Comprar agora",
+      "cta_ver": "Ver o jogo"
+    },
+    "garantias": {
+      "sem_drm": "Sem DRM",
+      "sem_drm_sub": "O jogo é seu. Roda sem a loja, para sempre.",
+      "reembolso": "Reembolso fácil",
+      "reembolso_sub": "Em até 14 dias, com menos de 2 h de jogo.",
+      "demo": "Demo no navegador",
+      "demo_sub": "Experimente antes, sem baixar nada.",
+      "dev90": "90% para quem fez",
+      "dev90_sub": "Comprando aqui, o estúdio fica com quase tudo."
+    },
+    "junto": {
+      "rotulo": "Compre junto",
+      "titulo": "Leve os dois e pague menos",
+      "extra": "{pct}% a mais de desconto juntos",
+      "levar": "Levar os {n} para o carrinho",
+      "ja": "Os dois já estão no carrinho",
+      "adicionado": "Pacote no carrinho."
+    },
+    "carrinho": {
+      "titulo": "Carrinho",
+      "adicionar": "Pôr no carrinho",
+      "no_carrinho": "No carrinho",
+      "ver": "Ver carrinho",
+      "tirar": "Tirar do carrinho",
+      "n_itens": "{n} jogos no carrinho",
+      "vazio": "Seu carrinho está vazio.",
+      "vazio_sub": "Os jogos que você escolher aparecem aqui.",
+      "ver_ofertas": "Ver as ofertas",
+      "resumo": "Resumo",
+      "preco_cheio": "Preço cheio",
+      "ofertas": "Ofertas",
+      "pacotes": "Compre junto",
+      "total": "Total",
+      "economizou": "Você economiza {valor} nesta compra.",
+      "pagar": "Ir para o pagamento",
+      "pagar_em_breve": "O pagamento pelo Creem chega na próxima etapa. Nada foi cobrado.",
+      "aviso_exemplo": "Vitrine de revisão: os jogos marcados como exemplo não estão à venda. Nada será cobrado.",
+      "leve_rotulo": "Leve também",
+      "leve": "Combina com o seu carrinho",
+      "dev": "Desta compra, 90% vai para os estúdios."
+    },
+    "launcher": {
+      "rotulo": "LDI Store Launcher",
+      "titulo": "Seus jogos num lugar só",
+      "sub": "Baixe, atualize e jogue toda a sua biblioteca da LDI Store. Sem DRM: o launcher ajuda, mas o jogo abre sem ele.",
+      "nota": "O launcher ainda está em construção. Os jogos da loja também baixam direto pelo navegador.",
+      "menu": {
+        "biblioteca": "Biblioteca",
+        "loja": "Loja",
+        "downloads": "Downloads",
+        "amigos": "Amigos"
+      },
+      "recursos": {
+        "biblioteca": "Biblioteca",
+        "biblioteca_sub": "Tudo que você comprou, pronto para baixar.",
+        "atualiza": "Atualiza sozinho",
+        "atualiza_sub": "Patch novo do estúdio chega sem você caçar.",
+        "offline": "Joga offline",
+        "offline_sub": "Sem internet, sem problema.",
+        "sem_drm": "Sem DRM",
+        "sem_drm_sub": "O jogo é seu, com ou sem o launcher."
+      }
+    },
+    "demo": {
+      "titulo": "Demo do jogo",
+      "sem_demo": "Este jogo não tem demo no navegador."
+    },
+    "envie": {
+      "rotulo": "Para estúdios indie",
+      "titulo": "Envie seu jogo indie",
+      "sub": "A LDI Store é uma vitrine só para jogos independentes. Mande o vídeo do seu jogo, a curadoria olha com atenção e a gente responde. Sem cadastro, sem burocracia.",
+      "cta": "Enviar meu jogo",
+      "ja_parceiro": "Já é parceiro?",
+      "entrar": "Entrar no painel",
+      "passos_titulo": "Como funciona",
+      "passos": {
+        "envio": "Você envia",
+        "envio_sub": "O vídeo do jogo é o principal. Se tiver uma build, melhor ainda.",
+        "curadoria": "A curadoria joga e assiste",
+        "curadoria_sub": "Cada envio é visto por pessoas, não por algoritmo.",
+        "conversa": "A gente conversa",
+        "conversa_sub": "Respondemos por e-mail com o próximo passo, sendo sim ou não.",
+        "loja": "Seu jogo na vitrine",
+        "loja_sub": "Aprovado, você ganha acesso ao painel do criador e monta a sua página."
+      },
+      "promessas_titulo": "Seu jogo continua seu",
+      "promessas": {
+        "sigilo": "Sigilo total",
+        "sigilo_sub": "Nada do que você enviar é divulgado ou compartilhado. Build e vídeo ficam só com a curadoria.",
+        "decisao": "A decisão é sua",
+        "decisao_sub": "Preço, data e o que mostrar: tudo passa por você.",
+        "retirar": "Saia quando quiser",
+        "retirar_sub": "Mudou de ideia? Seu jogo sai da loja, sem multa.",
+        "parte": "90% é seu",
+        "parte_sub": "A LDI fica com 10% de cada venda, depois de taxas e impostos."
+      },
+      "rascunho_juridico": "Rascunho: este texto ainda vai passar pela revisão de um advogado.",
+      "form_titulo": "Conte do seu jogo",
+      "form_sub": "Só o essencial. Leva uns 3 minutos.",
+      "campos": {
+        "jogo": "Nome do jogo",
+        "estudio": "Estúdio ou seu nome",
+        "contato_nome": "Seu nome",
+        "email": "E-mail para resposta",
+        "video": "Link do vídeo do jogo",
+        "video_ajuda": "YouTube, Vimeo ou qualquer link público. É o que mais importa.",
+        "video_ok": "Vídeo encontrado",
+        "video_erro": "Esse link não parece um vídeo público.",
+        "build": "Link da build (opcional)",
+        "build_ajuda": "Uma build jogável ajuda muito a curadoria. Pode ser itch.io com senha ou uma pasta compartilhada.",
+        "site": "Site ou página do jogo (opcional)",
+        "generos": "Gêneros",
+        "plataformas": "Plataformas",
+        "estagio": "Em que fase está",
+        "mensagem": "Algo mais que a gente deva saber? (opcional)"
+      },
+      "estagios": {
+        "ideia": "Ideia",
+        "producao": "Em produção",
+        "demo": "Tem demo",
+        "pronto": "Pronto para lançar",
+        "lancado": "Já lançado"
+      },
+      "termos_titulo": "Sigilo e direitos (leia antes de enviar)",
+      "termos": [
+        "A LDI usa o material enviado só para avaliar o jogo para a LDI Store. Vídeo, build, textos e imagens não são publicados, compartilhados nem mostrados a ninguém fora da curadoria sem a sua autorização por escrito.",
+        "O jogo e tudo que vem com ele continuam seus. Enviar não cria nenhuma obrigação para você: você pode desistir a qualquer momento e pedir que apaguemos tudo que mandou.",
+        "Se o jogo for aprovado, as condições de venda (preço, repasse de 90% depois de taxas e impostos, reembolso e retirada da loja quando você quiser) ficam num contrato próprio, que você lê e assina antes de qualquer publicação.",
+        "Se você pedir avaliação para porte e o jogo for escolhido, o porte para consoles (Nintendo Switch 1 e 2, Xbox, PlayStation) com a LDI como publisher tem contrato próprio, com a divisão de lucro combinada entre as partes. Nesse caso a LDI se responsabiliza só pelo porte, não pelo marketing do jogo.",
+        "Seus dados de contato servem só para a curadoria falar com você sobre este envio."
+      ],
+      "aceite": "Li e concordo com o sigilo e os direitos acima.",
+      "enviar": "Enviar para a curadoria",
+      "enviando": "Enviando…",
+      "erro": "Não deu para enviar: {erro}",
+      "ok_titulo": "Recebemos o seu jogo",
+      "ok_texto": "Obrigado por confiar na LDI. A curadoria vai responder em {email}.",
+      "outro": "Enviar outro jogo",
+      "faq_titulo": "Perguntas comuns",
+      "faq": {
+        "quanto": "Quanto custa enviar?",
+        "quanto_r": "Nada. Enviar e ser avaliado é grátis.",
+        "exclusivo": "Preciso vender só aqui?",
+        "exclusivo_r": "Não. Seu jogo pode continuar na Steam, no itch.io e onde mais você quiser.",
+        "build": "Preciso mandar a build?",
+        "build_r": "Não é obrigatório: o vídeo já basta para começar. Com a build, a curadoria joga e responde com mais segurança.",
+        "prazo": "Quando vocês respondem?",
+        "prazo_r": "A curadoria responde todo envio por e-mail, sendo sim ou não.",
+        "retirar": "E se eu quiser tirar o jogo depois?",
+        "retirar_r": "Você avisa e o jogo sai da loja. Quem já comprou continua com o jogo, porque é sem DRM.",
+        "porte": "Como funciona o porte para consoles?",
+        "porte_r": "Se você marcar a avaliação para porte e o jogo for escolhido, a LDI faz o porte para Nintendo Switch 1 e 2, Xbox ou PlayStation e publica como publisher. A divisão de lucro é combinada com você em contrato. A LDI cuida só do porte; o marketing continua com você."
+      },
+      "porte": {
+        "rotulo": "Porte para consoles",
+        "titulo": "Seu jogo também pode chegar aos consoles",
+        "texto": "Além da LDI Store, a LDI faz porte para Nintendo Switch 1 e 2, Xbox e PlayStation. Jogos da boutique podem ser escolhidos para porte, com a LDI como publisher. Se quiser ser avaliado para isso, marque no formulário.",
+        "itens": {
+          "consoles": "Nintendo Switch 1 e 2, Xbox e PlayStation.",
+          "lucro": "No porte existe divisão de lucro, combinada com você em contrato antes de qualquer trabalho.",
+          "so_porte": "A LDI cuida só do porte. O marketing do jogo continua com você.",
+          "opcional": "É opcional: o jogo entra na boutique com ou sem porte."
+        },
+        "caixa": "Quero avaliação para porte com a LDI como publisher",
+        "caixa_sub": "Opcional. No porte há divisão de lucro, a combinar. A LDI cuida só do porte, não do marketing.",
+        "quais": "Para quais consoles?",
+        "consoles": {
+          "switch": "Nintendo Switch",
+          "switch2": "Nintendo Switch 2",
+          "xbox": "Xbox",
+          "playstation": "PlayStation"
+        }
+      }
+    },
+    "parte": {
+      "titulo": "Comprando aqui, você ajuda mais {estudio}",
+      "rotulo": "90% para o estúdio, 10% para a LDI",
+      "dev": "90% estúdio",
+      "ldi": "10% LDI",
+      "nota": "Depois de impostos e taxas de pagamento. Na Steam e na Nintendo eShop, a parte padrão da loja é de 30%.",
+      "comparar": "Quanto fica com quem fez o jogo",
+      "fica": "{pct}% para o estúdio",
+      "lojas": {
+        "ldi": "LDI Store",
+        "steam": "Steam",
+        "nintendo": "Nintendo eShop"
+      },
+      "taxa": {
+        "gratis": "publicar é grátis",
+        "us100": "US$ 100 para publicar",
+        "contrato": "por contrato"
+      }
+    }
   }
 }

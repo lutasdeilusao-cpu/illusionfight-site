@@ -9,7 +9,11 @@
       "desejos": "Deseos",
       "conta": "Cuenta",
       "criadores": "Para creadores",
-      "voltar_portal": "Portal"
+      "voltar_portal": "Portal",
+      "ofertas": "Ofertas",
+      "launcher": "Launcher",
+      "envie": "Envía tu juego",
+      "carrinho": "Carrito"
     },
     "busca": {
       "placeholder": "Buscar juegos, estudios, géneros",
@@ -24,7 +28,8 @@
       "gratis": "Gratis",
       "em_breve": "Próximamente",
       "acesso_antecipado": "Acceso anticipado",
-      "novo": "Nuevo"
+      "novo": "Nuevo",
+      "demo": "Demo gratis"
     },
     "vitrine": {
       "destaque": "En vitrina",
@@ -51,7 +56,19 @@
       "ldi_rotulo": "De la casa",
       "indies_rotulo": "Curaduría",
       "promocao_rotulo": "Por tiempo limitado",
-      "manifesto_rotulo": "Boutique"
+      "manifesto_rotulo": "Boutique",
+      "ofertas_rotulo": "Por tiempo limitado",
+      "ofertas": "Ofertas de la semana",
+      "ofertas_sub": "Los mejores descuentos de la colección ahora.",
+      "recomendados_rotulo": "Para ti",
+      "recomendados": "Recomendados",
+      "recomendados_sub": "Elegidos por la curaduría para empezar.",
+      "recomendados_sub_gosto": "Según lo que guardaste y pusiste en el carrito.",
+      "novidades_rotulo": "Recién llegado",
+      "novidades": "Novedades",
+      "por_genero": "Explora por género",
+      "ate30_rotulo": "Cabe en el bolsillo",
+      "ate30": "Hasta R$ 30"
     },
     "filtros": {
       "titulo": "Filtros",
@@ -119,7 +136,8 @@
       "de": "Antes",
       "por": "Ahora",
       "no_jogo": "Juego completo por {preco} dentro del juego",
-      "ilustrativo": "precio ilustrativo"
+      "ilustrativo": "precio ilustrativo",
+      "economize": "Ahorra {valor}"
     },
     "jogo": {
       "voltar": "Tienda",
@@ -158,7 +176,14 @@
         "disponivel": "Disponible",
         "em_breve": "Próximamente",
         "acesso_antecipado": "Acceso anticipado"
-      }
+      },
+      "comprar_agora": "Comprar ahora",
+      "demo_cta": "Juega la demo ahora",
+      "baixar_launcher": "Descargar con el launcher",
+      "reembolso": "Reembolso en hasta 14 días, con menos de 2 h de juego",
+      "do_estudio": "Más de este estudio",
+      "parecidos_rotulo": "Quien vio este también vio",
+      "no_youtube": "Abrir en YouTube"
     },
     "desejos": {
       "titulo": "Lista de deseos",
@@ -248,7 +273,10 @@
         "enviado": "Enviado. LDI te avisa cuando la página sea aprobada.",
         "erro": "No se pudo guardar: {erro}",
         "nota": "Nota de curaduría",
-        "travado": "Este juego está publicado. Para cambiarlo, habla con LDI."
+        "travado": "Este juego está publicado. Para cambiarlo, habla con LDI.",
+        "demo": "Demo jugable en el navegador (WebGL, .zip)",
+        "demo_ajuda": "Opcional. Quien visite la página juega la demo sin descargar nada. Se guarda en el R2 de LDI.",
+        "demo_escolhida": "{nome} elegido. La subida al R2 llega en la próxima etapa."
       },
       "repasse": {
         "titulo": "Cómo cobras",
@@ -258,7 +286,8 @@
         "salvar": "Guardar",
         "salvo": "Store ID guardado.",
         "calendario": "Retiro desde US$ 50, pagado los días 1 y 15 de cada mes, después de 7 a 12 días de análisis."
-      }
+      },
+      "ainda_nao": "¿Aún no eres socio? Envía tu juego"
     },
     "central": {
       "meta_title": "Central · LDI Store",
@@ -271,7 +300,8 @@
         "jogos": "Juegos",
         "lojas": "Tiendas",
         "pedidos": "Pedidos",
-        "eventos": "En vivo"
+        "eventos": "En vivo",
+        "submissoes": "Envíos"
       },
       "periodo": "Período",
       "dias": "{n} días",
@@ -329,8 +359,239 @@
       },
       "sem_dados": "Nada en el período.",
       "origem_ldi": "LDI",
-      "aviso_dados": "Las ventas llegan por el webhook de Creem; las visitas y clics los registra la propia tienda, sin servicio pago."
+      "aviso_dados": "Las ventas llegan por el webhook de Creem; las visitas y clics los registra la propia tienda, sin servicio pago.",
+      "submissoes": {
+        "titulo": "Juegos enviados",
+        "vazio": "Ningún envío en el período.",
+        "video": "Video",
+        "build": "Build",
+        "sem_build": "sin build",
+        "status": {
+          "nova": "Nuevo",
+          "em_analise": "En análisis",
+          "aceita": "Aceptado",
+          "recusada": "Rechazado"
+        },
+        "analisar": "Analizar",
+        "aceitar": "Aceptar",
+        "recusar": "Rechazar",
+        "convidar": "Invitar al panel",
+        "porte": "Quiere evaluación para port: {consoles}"
+      }
     },
-    "selo_marca": "Boutique de juegos indie"
+    "selo_marca": "Boutique de juegos indie",
+    "rodape": {
+      "titulo": "LDI Store",
+      "frase": "Una boutique de juegos indie: curaduría de verdad, sin DRM, y la mayor parte de cada venta para quien creó el juego.",
+      "parceiro": "Área de socios",
+      "termos": "Términos",
+      "privacidade": "Privacidad"
+    },
+    "oferta": {
+      "termina": "La oferta termina en {tempo}",
+      "dias": "{d}d {h}h",
+      "horas": "{h}h {m}min"
+    },
+    "banner": {
+      "em_breve_casa": "De la casa · próximamente",
+      "oferta": "Oferta de la semana",
+      "gratis_casa": "De la casa · gratis para jugar",
+      "brasil": "Indie brasileño",
+      "cta_comprar": "Comprar ahora",
+      "cta_ver": "Ver el juego"
+    },
+    "garantias": {
+      "sem_drm": "Sin DRM",
+      "sem_drm_sub": "El juego es tuyo. Funciona sin la tienda, para siempre.",
+      "reembolso": "Reembolso fácil",
+      "reembolso_sub": "En hasta 14 días, con menos de 2 h de juego.",
+      "demo": "Demo en el navegador",
+      "demo_sub": "Pruébalo antes, sin descargar nada.",
+      "dev90": "90% para quien lo hizo",
+      "dev90_sub": "Comprando aquí, el estudio se queda con casi todo."
+    },
+    "junto": {
+      "rotulo": "Compra junto",
+      "titulo": "Llévate los dos y paga menos",
+      "extra": "{pct}% más de descuento juntos",
+      "levar": "Llevar los {n} al carrito",
+      "ja": "Los dos ya están en el carrito",
+      "adicionado": "Paquete en el carrito."
+    },
+    "carrinho": {
+      "titulo": "Carrito",
+      "adicionar": "Añadir al carrito",
+      "no_carrinho": "En el carrito",
+      "ver": "Ver carrito",
+      "tirar": "Quitar del carrito",
+      "n_itens": "{n} juegos en el carrito",
+      "vazio": "Tu carrito está vacío.",
+      "vazio_sub": "Los juegos que elijas aparecen aquí.",
+      "ver_ofertas": "Ver las ofertas",
+      "resumo": "Resumen",
+      "preco_cheio": "Precio completo",
+      "ofertas": "Ofertas",
+      "pacotes": "Compra junto",
+      "total": "Total",
+      "economizou": "Ahorras {valor} en esta compra.",
+      "pagar": "Ir al pago",
+      "pagar_em_breve": "El pago con Creem llega en la próxima etapa. No se cobró nada.",
+      "aviso_exemplo": "Vitrina de revisión: los juegos marcados como ejemplo no están a la venta. No se cobrará nada.",
+      "leve_rotulo": "Llévate también",
+      "leve": "Combina con tu carrito",
+      "dev": "De esta compra, el 90% va para los estudios."
+    },
+    "launcher": {
+      "rotulo": "LDI Store Launcher",
+      "titulo": "Tus juegos en un solo lugar",
+      "sub": "Descarga, actualiza y juega toda tu biblioteca de LDI Store. Sin DRM: el launcher ayuda, pero el juego abre sin él.",
+      "nota": "El launcher aún está en construcción. Los juegos de la tienda también se descargan directo desde el navegador.",
+      "menu": {
+        "biblioteca": "Biblioteca",
+        "loja": "Tienda",
+        "downloads": "Descargas",
+        "amigos": "Amigos"
+      },
+      "recursos": {
+        "biblioteca": "Biblioteca",
+        "biblioteca_sub": "Todo lo que compraste, listo para descargar.",
+        "atualiza": "Se actualiza solo",
+        "atualiza_sub": "Los parches nuevos llegan sin que los busques.",
+        "offline": "Juega sin conexión",
+        "offline_sub": "Sin internet, sin problema.",
+        "sem_drm": "Sin DRM",
+        "sem_drm_sub": "El juego es tuyo, con o sin el launcher."
+      }
+    },
+    "demo": {
+      "titulo": "Demo del juego",
+      "sem_demo": "Este juego no tiene demo en el navegador."
+    },
+    "envie": {
+      "rotulo": "Para estudios indie",
+      "titulo": "Envía tu juego indie",
+      "sub": "LDI Store es una vitrina solo para juegos independientes. Envía el video de tu juego, la curaduría lo mira con atención y te respondemos. Sin registro, sin burocracia.",
+      "cta": "Enviar mi juego",
+      "ja_parceiro": "¿Ya eres socio?",
+      "entrar": "Entrar al panel",
+      "passos_titulo": "Cómo funciona",
+      "passos": {
+        "envio": "Tú envías",
+        "envio_sub": "El video del juego es lo principal. Si tienes una build, mejor aún.",
+        "curadoria": "La curaduría juega y mira",
+        "curadoria_sub": "Cada envío lo ven personas, no un algoritmo.",
+        "conversa": "Conversamos",
+        "conversa_sub": "Respondemos por correo con el próximo paso, sea sí o no.",
+        "loja": "Tu juego en la vitrina",
+        "loja_sub": "Si se aprueba, recibes acceso al panel del creador y armas tu página."
+      },
+      "promessas_titulo": "Tu juego sigue siendo tuyo",
+      "promessas": {
+        "sigilo": "Confidencialidad total",
+        "sigilo_sub": "Nada de lo que envíes se divulga ni se comparte. La build y el video quedan solo con la curaduría.",
+        "decisao": "La decisión es tuya",
+        "decisao_sub": "Precio, fecha y qué mostrar: todo pasa por ti.",
+        "retirar": "Sal cuando quieras",
+        "retirar_sub": "¿Cambiaste de idea? Tu juego sale de la tienda, sin multa.",
+        "parte": "El 90% es tuyo",
+        "parte_sub": "LDI se queda con el 10% de cada venta, después de tasas e impuestos."
+      },
+      "rascunho_juridico": "Borrador: este texto todavía pasará por la revisión de un abogado.",
+      "form_titulo": "Cuéntanos de tu juego",
+      "form_sub": "Solo lo esencial. Toma unos 3 minutos.",
+      "campos": {
+        "jogo": "Nombre del juego",
+        "estudio": "Estudio o tu nombre",
+        "contato_nome": "Tu nombre",
+        "email": "Correo para la respuesta",
+        "video": "Enlace del video del juego",
+        "video_ajuda": "YouTube, Vimeo o cualquier enlace público. Es lo que más importa.",
+        "video_ok": "Video encontrado",
+        "video_erro": "Este enlace no parece un video público.",
+        "build": "Enlace de la build (opcional)",
+        "build_ajuda": "Una build jugable ayuda mucho a la curaduría. Puede ser itch.io con contraseña o una carpeta compartida.",
+        "site": "Sitio o página del juego (opcional)",
+        "generos": "Géneros",
+        "plataformas": "Plataformas",
+        "estagio": "En qué etapa está",
+        "mensagem": "¿Algo más que debamos saber? (opcional)"
+      },
+      "estagios": {
+        "ideia": "Idea",
+        "producao": "En producción",
+        "demo": "Tiene demo",
+        "pronto": "Listo para lanzar",
+        "lancado": "Ya lanzado"
+      },
+      "termos_titulo": "Confidencialidad y derechos (léelo antes de enviar)",
+      "termos": [
+        "LDI usa el material enviado solo para evaluar el juego para LDI Store. Video, build, textos e imágenes no se publican, no se comparten ni se muestran a nadie fuera de la curaduría sin tu autorización por escrito.",
+        "El juego y todo lo que viene con él siguen siendo tuyos. Enviar no crea ninguna obligación para ti: puedes desistir en cualquier momento y pedir que borremos todo lo que enviaste.",
+        "Si el juego se aprueba, las condiciones de venta (precio, pago del 90% después de tasas e impuestos, reembolso y retiro de la tienda cuando quieras) quedan en un contrato propio, que lees y firmas antes de cualquier publicación.",
+        "Si pides evaluación para port y el juego es elegido, el port a consolas (Nintendo Switch 1 y 2, Xbox, PlayStation) con LDI como publisher tiene contrato propio, con el reparto de ganancias acordado entre las partes. En ese caso LDI se responsabiliza solo del port, no del marketing del juego.",
+        "Tus datos de contacto sirven solo para que la curaduría hable contigo sobre este envío."
+      ],
+      "aceite": "Leí y acepto la confidencialidad y los derechos de arriba.",
+      "enviar": "Enviar a la curaduría",
+      "enviando": "Enviando…",
+      "erro": "No se pudo enviar: {erro}",
+      "ok_titulo": "Recibimos tu juego",
+      "ok_texto": "Gracias por confiar en LDI. La curaduría responderá a {email}.",
+      "outro": "Enviar otro juego",
+      "faq_titulo": "Preguntas frecuentes",
+      "faq": {
+        "quanto": "¿Cuánto cuesta enviar?",
+        "quanto_r": "Nada. Enviar y ser evaluado es gratis.",
+        "exclusivo": "¿Tengo que vender solo aquí?",
+        "exclusivo_r": "No. Tu juego puede seguir en Steam, itch.io y donde quieras.",
+        "build": "¿Tengo que enviar la build?",
+        "build_r": "No es obligatorio: el video basta para empezar. Con la build, la curaduría juega y responde con más seguridad.",
+        "prazo": "¿Cuándo responden?",
+        "prazo_r": "La curaduría responde cada envío por correo, sea sí o no.",
+        "retirar": "¿Y si quiero quitar el juego después?",
+        "retirar_r": "Nos avisas y el juego sale de la tienda. Quien ya lo compró lo conserva, porque es sin DRM.",
+        "porte": "¿Cómo funciona el port a consolas?",
+        "porte_r": "Si marcas la evaluación para port y el juego es elegido, LDI hace el port a Nintendo Switch 1 y 2, Xbox o PlayStation y lo publica como publisher. El reparto de ganancias se acuerda contigo en contrato. LDI se encarga solo del port; el marketing sigue contigo."
+      },
+      "porte": {
+        "rotulo": "Port a consolas",
+        "titulo": "Tu juego también puede llegar a las consolas",
+        "texto": "Además de LDI Store, LDI hace port a Nintendo Switch 1 y 2, Xbox y PlayStation. Los juegos de la boutique pueden ser elegidos para port, con LDI como publisher. Si quieres ser evaluado para eso, márcalo en el formulario.",
+        "itens": {
+          "consoles": "Nintendo Switch 1 y 2, Xbox y PlayStation.",
+          "lucro": "En el port hay reparto de ganancias, acordado contigo en contrato antes de cualquier trabajo.",
+          "so_porte": "LDI se encarga solo del port. El marketing del juego sigue contigo.",
+          "opcional": "Es opcional: el juego entra en la boutique con o sin port."
+        },
+        "caixa": "Quiero evaluación para port con LDI como publisher",
+        "caixa_sub": "Opcional. En el port hay reparto de ganancias, a acordar. LDI se encarga solo del port, no del marketing.",
+        "quais": "¿Para qué consolas?",
+        "consoles": {
+          "switch": "Nintendo Switch",
+          "switch2": "Nintendo Switch 2",
+          "xbox": "Xbox",
+          "playstation": "PlayStation"
+        }
+      }
+    },
+    "parte": {
+      "titulo": "Comprando aquí, ayudas más a {estudio}",
+      "rotulo": "90% para el estudio, 10% para LDI",
+      "dev": "90% estudio",
+      "ldi": "10% LDI",
+      "nota": "Después de impuestos y tasas de pago. En Steam y en la Nintendo eShop, la parte estándar de la tienda es del 30%.",
+      "comparar": "Cuánto queda para quien hizo el juego",
+      "fica": "{pct}% para el estudio",
+      "lojas": {
+        "ldi": "LDI Store",
+        "steam": "Steam",
+        "nintendo": "Nintendo eShop"
+      },
+      "taxa": {
+        "gratis": "publicar es gratis",
+        "us100": "US$ 100 para publicar",
+        "contrato": "por contrato"
+      }
+    }
   }
 }

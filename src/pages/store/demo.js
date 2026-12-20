@@ -90,3 +90,9 @@ export const DEMO_EVENTOS = Array.from({ length: 12 }, (_, i) => ({
   origem: ['google.com', null, 'instagram.com', null][i % 4],
   dispositivo: ['celular', 'celular', 'desktop', 'tablet'][i % 4],
 }))
+
+export const DEMO_SUBMISSOES = [
+  { id: 'demo-s1', criado_em: new Date(Date.now() - 3600000).toISOString(), estudio: 'Mangue Bit Games', contato_nome: 'Ana', email: 'ana@exemplo.com', jogo: 'Maré Baixa', video: 'https://youtu.be/exemplo', build: 'https://exemplo.itch.io/mare-baixa', generos: ['aventura', 'narrativo'], plataformas: ['windows'], estagio: 'demo', quer_porte: true, porte_plataformas: ['switch', 'switch2'], mensagem: 'Jogo de pescador no Recife. A demo tem 40 minutos.', status: 'nova' },
+  { id: 'demo-s2', criado_em: new Date(Date.now() - 86400000).toISOString(), estudio: 'Dois Pixels', contato_nome: 'Rui', email: 'rui@exemplo.com', jogo: 'Feira Noturna', video: 'https://youtu.be/exemplo2', build: null, generos: ['simulacao', 'aconchegante'], plataformas: ['windows', 'switch'], estagio: 'producao', mensagem: null, status: 'em_analise' },
+  { id: 'demo-s3', criado_em: new Date(Date.now() - 3 * 86400000).toISOString(), estudio: 'Caju Games', contato_nome: 'Lia', email: 'oi@exemplo.com', jogo: 'Ponte Quebrada', video: 'https://youtu.be/exemplo3', build: 'https://exemplo.com/build', generos: ['puzzle'], plataformas: ['windows', 'mac'], estagio: 'lancado', mensagem: null, status: 'aceita' },
+]

@@ -116,7 +116,7 @@ create table if not exists public.store_eventos (
   params     jsonb not null default '{}'::jsonb,
   constraint store_eventos_evento_ck check (evento in (
     'vitrine', 'visita', 'trailer', 'midia', 'desejo_add', 'desejo_remove',
-    'comprar', 'jogar', 'busca', 'filtro', 'compartilhar')),
+    'comprar', 'jogar', 'busca', 'filtro', 'compartilhar', 'carrinho_add', 'checkout', 'submissao')),
   constraint store_eventos_slug_ck   check (jogo_slug is null or jogo_slug ~ '^[a-z0-9][a-z0-9-]{1,60}$'),
   constraint store_eventos_idioma_ck check (idioma is null or idioma in ('pt', 'en', 'es')),
   constraint store_eventos_disp_ck   check (dispositivo is null or dispositivo in ('celular', 'tablet', 'desktop')),
@@ -147,12 +147,56 @@ create table if not exists public.store_pedidos (
 create index if not exists store_pedidos_jogo_idx on public.store_pedidos (jogo_slug, criado_em desc);
 create index if not exists store_pedidos_parceiro_idx on public.store_pedidos (parceiro_id, criado_em desc);
 
+-- ── Submissões ("Envie seu jogo indie") ─────────────────────────
+-- Porta pública dos estúdios: sem conta. Qualquer um grava; só o admin lê.
+-- Conta de parceiro nasce depois, pela central (store_convidar_parceiro).
+create table if not exists public.store_submissoes (
+  id            uuid primary key default gen_random_uuid(),
+  criado_em     timestamptz not null default now(),
+  estudio       text not null,
+  contato_nome  text not null,
+  email         text not null,
+  jogo          text not null,
+  video         text not null,
+  build         text,
+  site          text,
+  generos       text[] not null default '{}',
+  plataformas   text[] not null default '{}',
+  estagio       text not null default 'demo',
+  mensagem      text,
+  quer_porte    boolean not null default false,  -- pediu avaliação para porte com a LDI como publisher
+  porte_plataformas text[] not null default '{}',
+  aceite_termos_versao text not null,
+  status        text not null default 'nova',
+  nota_interna  text,
+  constraint store_sub_status_ck  check (status in ('nova', 'em_analise', 'aceita', 'recusada')),
+  constraint store_sub_estagio_ck check (estagio in ('ideia', 'producao', 'demo', 'pronto', 'lancado')),
+  constraint store_sub_tam_ck check (
+    char_length(estudio) between 1 and 80 and char_length(contato_nome) between 1 and 80 and char_length(jogo) between 1 and 80
+    and char_length(email) between 5 and 120 and email ~ '^[^@\s]+@[^@\s]+\.[^@\s]+$'
+    and char_length(video) between 10 and 400 and video ~ '^https://'
+    and (build is null or (char_length(build) <= 400 and build ~ '^https://'))
+    and (site is null or (char_length(site) <= 400 and site ~ '^https://'))
+    and (mensagem is null or char_length(mensagem) <= 2000)
+    and coalesce(array_length(generos, 1), 0) <= 11 and coalesce(array_length(plataformas, 1), 0) <= 7
+    and porte_plataformas <@ array['switch', 'switch2', 'xbox', 'playstation']::text[])
+);
+create index if not exists store_submissoes_data_idx on public.store_submissoes (status, criado_em desc);
+
 -- ── RLS ─────────────────────────────────────────────────────────
 alter table public.store_parceiros enable row level security;
 alter table public.store_jogos     enable row level security;
 alter table public.store_desejos   enable row level security;
 alter table public.store_eventos   enable row level security;
 alter table public.store_pedidos   enable row level security;
+alter table public.store_submissoes enable row level security;
+
+drop policy if exists "submissoes insere" on public.store_submissoes;
+create policy "submissoes insere" on public.store_submissoes for insert to anon, authenticated
+  with check (status = 'nova' and nota_interna is null);
+drop policy if exists "submissoes admin" on public.store_submissoes;
+create policy "submissoes admin" on public.store_submissoes for all to authenticated
+  using (public.eh_admin()) with check (public.eh_admin());
 
 drop policy if exists "parceiros le" on public.store_parceiros;
 create policy "parceiros le" on public.store_parceiros for select to authenticated

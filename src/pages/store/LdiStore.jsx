@@ -1,15 +1,18 @@
 // LDI Store: a vitrine (/ldi-store) e a busca com filtros (/ldi-store/buscar).
-// Celular primeiro: abas embaixo, carrossel que desliza com o dedo, filtros
-// numa gaveta que sobe de baixo. No desktop vira barra lateral e grade.
+// Celular primeiro: abas embaixo, banner que desliza com o dedo, filtros numa
+// gaveta que sobe de baixo. No desktop vira barra lateral e grade.
+// Decisões de venda (preço à vista, botão preso, recomendações) com as fontes
+// em docs/agentes/LOJA_LDI.md, "Por que a loja é assim".
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
-import { GENEROS, MODOS, PLATAFORMAS } from './catalogo'
-import { BotaoDesejo, CardJogo, Capa, Fileira, Ico, MolduraLoja, Preco, Selos } from './componentes'
+import { useAuth } from '../../context/AuthContext'
+import { BANNERS, GENEROS, MODOS, PLATAFORMAS } from './catalogo'
+import { BotaoDesejo, CardJogo, Capa, Fileira, Garantias, Ico, MolduraLoja, Preco, Relogio, Selos } from './componentes'
 import {
-  FAIXAS_PRECO, FILTROS_VAZIOS, ORDENS, ROTA_LOJA, filtrar, filtrosAtivos, logoDoJogo,
-  nomeDoJogo, registrarEvento, textoDoJogo, useCatalogo,
+  FAIXAS_PRECO, FILTROS_VAZIOS, ORDENS, ROTA_LOJA, descontoAtivo, filtrar, filtrosAtivos, logoDoJogo,
+  nomeDoJogo, precoFinal, registrarEvento, textoDoJogo, useCarrinho, useCatalogo, useDesejos, vendavel,
 } from './loja'
 import './LdiStore.css'
 
@@ -41,24 +44,47 @@ function AvisoExemplo() {
 }
 
 // ── Vitrine ─────────────────────────────────────────────────────
+// Ordem pensada pra vender: banner de divulgação, garantias, ofertas com prazo,
+// os da casa, recomendados pelo gosto da pessoa, novidades, faixas de preço.
 function Vitrine({ jogos, temExemplo }) {
   const { t } = useLanguage()
-  const destaques = jogos.filter(j => j.destaque)
+  const { user } = useAuth()
+  const { lista: desejos } = useDesejos(user?.id)
+  const { lista: carrinho } = useCarrinho()
   const ldi = jogos.filter(j => j.origem === 'ldi')
-  const indies = jogos.filter(j => j.origem !== 'ldi')
-  const promo = jogos.filter(j => j.desconto > 0)
-  const gratis = jogos.filter(j => j.preco === 0)
+  const ofertas = jogos.filter(j => descontoAtivo(j) > 0).sort((a, b) => descontoAtivo(b) - descontoAtivo(a))
+  const fimOfertas = ofertas.map(j => j.promoAte).filter(Boolean).sort()[0]
+  const novidades = [...jogos].filter(j => j.origem !== 'ldi').sort((a, b) => String(b.lancamento).localeCompare(String(a.lancamento))).slice(0, 8)
+  const ate30 = jogos.filter(j => { const p = precoFinal(j); return p > 0 && p <= 3000 })
+  const gratis = jogos.filter(j => precoFinal(j) === 0)
+
+  // Recomendados: gêneros do que a pessoa guardou ou pôs no carrinho; sem isso, os destaques.
+  const recomendados = useMemo(() => {
+    const base = [...desejos, ...carrinho].map(s => jogos.find(j => j.slug === s)).filter(Boolean)
+    const gostos = new Set(base.flatMap(j => j.generos || []))
+    const ja = new Set(base.map(j => j.slug))
+    const lista = gostos.size
+      ? jogos.filter(j => !ja.has(j.slug)).map(j => ({ j, n: (j.generos || []).filter(g => gostos.has(g)).length })).filter(x => x.n).sort((a, b) => b.n - a.n).map(x => x.j)
+      : jogos.filter(j => j.destaque && j.origem !== 'ldi')
+    return lista.slice(0, 4)
+  }, [jogos, desejos, carrinho])
 
   return (
     <MolduraLoja aba="inicio">
       {temExemplo && <AvisoExemplo />}
-      <Carrossel jogos={destaques} />
+      <BannerPrincipal jogos={jogos} />
+      <Garantias />
 
-      <nav className="ls-generos" aria-label={t('store.filtros.genero')}>
-        {GENEROS.map(g => (
-          <Link key={g} to={`${ROTA_LOJA}/buscar?genero=${g}`} className="ls-chip">{t(`store.generos.${g}`)}</Link>
-        ))}
-      </nav>
+      <Fileira
+        classe="ls-fileira--ofertas"
+        rotulo={t('store.vitrine.ofertas_rotulo')}
+        titulo={t('store.vitrine.ofertas')}
+        sub={t('store.vitrine.ofertas_sub')}
+        jogos={ofertas}
+        origem="fileira_ofertas"
+        extra={fimOfertas && <Relogio ate={fimOfertas} />}
+        acao={<Link className="ls-link" to={`${ROTA_LOJA}/buscar?preco=promocao`}>{t('store.vitrine.ver_tudo')}</Link>}
+      />
 
       <section className="ls-fileira ls-fileira--ldi">
         <header className="ls-fileira__topo">
@@ -68,82 +94,91 @@ function Vitrine({ jogos, temExemplo }) {
             <p className="ls-sub">{t('store.vitrine.ldi_sub')}</p>
           </div>
         </header>
-        <ul className="ls-ldi">
-          {ldi.map(j => <li key={j.slug}><CardLargo jogo={j} /></li>)}
-        </ul>
+        <ul className="ls-ldi">{ldi.map(j => <li key={j.slug}><CardLargo jogo={j} /></li>)}</ul>
       </section>
 
-      <Fileira
-        rotulo={t('store.vitrine.indies_rotulo')}
-        titulo={t('store.vitrine.indies')}
-        sub={t('store.vitrine.indies_sub')}
-        jogos={indies}
-        origem="fileira_indies"
-        acao={<Link className="ls-link" to={`${ROTA_LOJA}/buscar`}>{t('store.vitrine.ver_tudo')}</Link>}
-      />
-      <Fileira rotulo={t('store.vitrine.promocao_rotulo')} titulo={t('store.vitrine.promocao')} jogos={promo} origem="fileira_promocao"
-        acao={<Link className="ls-link" to={`${ROTA_LOJA}/buscar?preco=promocao`}>{t('store.vitrine.ver_tudo')}</Link>} />
+      <Fileira rotulo={t('store.vitrine.recomendados_rotulo')} titulo={t('store.vitrine.recomendados')}
+        sub={desejos.length || carrinho.length ? t('store.vitrine.recomendados_sub_gosto') : t('store.vitrine.recomendados_sub')}
+        jogos={recomendados} origem="fileira_recomendados" />
+
+      <Fileira rotulo={t('store.vitrine.novidades_rotulo')} titulo={t('store.vitrine.novidades')} jogos={novidades} origem="fileira_novidades"
+        acao={<Link className="ls-link" to={`${ROTA_LOJA}/buscar?ordem=lancamento`}>{t('store.vitrine.ver_tudo')}</Link>} />
+
+      <nav className="ls-generos-grade" aria-label={t('store.filtros.genero')}>
+        <h2 className="ls-titulo">{t('store.vitrine.por_genero')}</h2>
+        <ul>
+          {GENEROS.map(g => <li key={g}><Link to={`${ROTA_LOJA}/buscar?genero=${g}`} className={`ls-genero ls-genero--${g}`}>{t(`store.generos.${g}`)}</Link></li>)}
+        </ul>
+      </nav>
+
+      <Fileira rotulo={t('store.vitrine.ate30_rotulo')} titulo={t('store.vitrine.ate30')} jogos={ate30} origem="fileira_ate30"
+        acao={<Link className="ls-link" to={`${ROTA_LOJA}/buscar?preco=ate40&ordem=menor_preco`}>{t('store.vitrine.ver_tudo')}</Link>} />
       <Fileira titulo={t('store.vitrine.gratis')} jogos={gratis} origem="fileira_gratis" />
 
-      <section className="ls-manifesto">
-        <div>
+      <section className="ls-convite-dev">
+        <div className="ls-convite-dev__texto">
           <span className="ls-rotulo">{t('store.vitrine.manifesto_rotulo')}</span>
           <h2 className="ls-titulo">{t('store.vitrine.manifesto_titulo')}</h2>
           <p>{t('store.vitrine.manifesto')}</p>
         </div>
-        <div className="ls-manifesto__criador">
+        <div className="ls-convite-dev__cta">
           <h3>{t('store.vitrine.criador_titulo')}</h3>
           <p>{t('store.vitrine.criador_texto')}</p>
-          <Link to={`${ROTA_LOJA}/criador`} className="if-btn if-btn--ghost">{t('store.vitrine.criador_cta')}</Link>
+          <Link to={`${ROTA_LOJA}/envie-seu-jogo`} className="if-btn if-btn--primary">{t('store.vitrine.criador_cta')}</Link>
         </div>
       </section>
     </MolduraLoja>
   )
 }
 
-// Carrossel de destaques: desliza com o dedo (scroll-snap nativo, sem lib);
-// no desktop ganha setas e pontinhos e passa sozinho até a pessoa mexer.
-function Carrossel({ jogos }) {
+// Banner principal: o espaço de divulgação do topo (dados em BANNERS).
+// Arte grande, nome, frase, preço com desconto e o botão de compra na cara.
+// Desliza com o dedo (scroll-snap); no desktop tem a fila de miniaturas.
+function BannerPrincipal({ jogos }) {
   const { t, locale } = useLanguage()
+  const slides = BANNERS.map(b => ({ ...b, jogo: jogos.find(j => j.slug === b.jogo) })).filter(b => b.jogo)
   const trilho = useRef(null)
   const [atual, setAtual] = useState(0)
   const [parado, setParado] = useState(false)
 
   const ir = (i) => {
     const el = trilho.current
-    if (!el) return
-    const n = (i + jogos.length) % jogos.length
+    if (!el || !slides.length) return
+    const n = (i + slides.length) % slides.length
     el.scrollTo({ left: n * el.clientWidth, behavior: 'smooth' })
   }
   useEffect(() => {
-    if (parado || jogos.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const id = setInterval(() => ir(atual + 1), 7000)
-    return () => clearInterval(id)
+    if (parado || slides.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const id = setTimeout(() => ir(atual + 1), 6500)
+    return () => clearTimeout(id)
   })
 
-  if (!jogos.length) return null
+  if (!slides.length) return null
   return (
-    <section className="ls-carrossel" aria-roledescription="carousel" aria-label={t('store.vitrine.destaque')}
+    <section className="ls-banner" aria-roledescription="carousel" aria-label={t('store.vitrine.destaque')}
       onPointerEnter={() => setParado(true)} onPointerLeave={() => setParado(false)} onTouchStart={() => setParado(true)} onFocusCapture={() => setParado(true)}>
-      <ul className="ls-carrossel__trilho" ref={trilho}
+      <ul className="ls-banner__trilho" ref={trilho}
         onScroll={(e) => setAtual(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}>
-        {jogos.map((j, i) => {
+        {slides.map(({ jogo: j, selo }, i) => {
           const tx = textoDoJogo(j, locale)
           const logo = logoDoJogo(j, locale)
           return (
-            <li key={j.slug} className="ls-carrossel__item" aria-roledescription="slide" aria-hidden={i !== atual}>
-              <Link to={`${ROTA_LOJA}/${j.slug}`} className="ls-heroi" tabIndex={i === atual ? 0 : -1}>
-                <span className="ls-heroi__midia"><Capa jogo={{ ...j, logo: null }} prioridade={i === 0} /></span>
-                <span className="ls-heroi__info">
-                  <Selos jogo={j} />
+            <li key={j.slug} className="ls-banner__slide" aria-roledescription="slide" aria-hidden={i !== atual}>
+              <Link to={`${ROTA_LOJA}/${j.slug}`} className="ls-banner__link" tabIndex={i === atual ? 0 : -1}>
+                <span className="ls-banner__arte"><Capa jogo={{ ...j, logo: null }} prioridade={i === 0} /></span>
+                <span className="ls-banner__info">
+                  <span className="ls-banner__selo">{t(`store.banner.${selo}`)}</span>
                   {logo && !j.capaTemLogo
-                    ? <img className="ls-heroi__logo" src={logo} alt={nomeDoJogo(j, locale)} />
-                    : <span className="ls-heroi__nome">{nomeDoJogo(j, locale)}</span>}
-                  <span className="ls-heroi__tagline">{tx.tagline}</span>
-                  <span className="ls-heroi__generos">{(j.generos || []).map(g => t(`store.generos.${g}`)).join(' · ')}</span>
-                  <span className="ls-heroi__compra">
+                    ? <img className="ls-banner__logo" src={logo} alt={nomeDoJogo(j, locale)} />
+                    : <span className="ls-banner__nome">{nomeDoJogo(j, locale)}</span>}
+                  <span className="ls-banner__tagline">{tx.tagline}</span>
+                  <span className="ls-banner__compra">
                     <Preco jogo={j} grande />
-                    <BotaoDesejo jogo={j} origem="carrossel" />
+                    {j.promoAte && descontoAtivo(j) > 0 && <Relogio ate={j.promoAte} compacto />}
+                  </span>
+                  <span className="ls-banner__botoes">
+                    <span className="if-btn if-btn--primary ls-banner__cta">{vendavel(j) ? t('store.banner.cta_comprar') : precoFinal(j) === 0 ? t('store.jogo.jogar') : t('store.banner.cta_ver')}</span>
+                    <BotaoDesejo jogo={j} origem="banner" />
                   </span>
                 </span>
               </Link>
@@ -151,16 +186,18 @@ function Carrossel({ jogos }) {
           )
         })}
       </ul>
-      {jogos.length > 1 && (
-        <div className="ls-carrossel__controles">
-          <button type="button" className="ls-carrossel__seta" onClick={() => ir(atual - 1)} aria-label={t('store.vitrine.anterior')}><Ico nome="seta" /></button>
-          <div className="ls-carrossel__pontos">
-            {jogos.map((j, i) => (
-              <button key={j.slug} type="button" className={`ls-ponto${i === atual ? ' is-on' : ''}`} onClick={() => ir(i)}
-                aria-label={t('store.vitrine.slide', { nome: nomeDoJogo(j, locale) })} aria-current={i === atual} />
-            ))}
-          </div>
-          <button type="button" className="ls-carrossel__seta" onClick={() => ir(atual + 1)} aria-label={t('store.vitrine.proximo')}><Ico nome="setaDir" /></button>
+      {slides.length > 1 && (
+        <div className="ls-banner__fila">
+          <button type="button" className="ls-banner__seta" onClick={() => ir(atual - 1)} aria-label={t('store.vitrine.anterior')}><Ico nome="seta" /></button>
+          {slides.map(({ jogo: j }, i) => (
+            <button key={j.slug} type="button" className={`ls-banner__mini${i === atual ? ' is-on' : ''}`} onClick={() => ir(i)}
+              aria-label={t('store.vitrine.slide', { nome: nomeDoJogo(j, locale) })} aria-current={i === atual}>
+              <Capa jogo={{ ...j, logo: null }} />
+              <span className="ls-banner__mini-nome">{nomeDoJogo(j, locale)}</span>
+              {i === atual && !parado && <span className="ls-banner__progresso" />}
+            </button>
+          ))}
+          <button type="button" className="ls-banner__seta" onClick={() => ir(atual + 1)} aria-label={t('store.vitrine.proximo')}><Ico nome="setaDir" /></button>
         </div>
       )}
     </section>
@@ -174,11 +211,13 @@ function CardLargo({ jogo }) {
     <Link to={`${ROTA_LOJA}/${jogo.slug}`} className="ls-largo">
       <span className="ls-largo__midia"><Capa jogo={jogo} /></span>
       <span className="ls-largo__info">
-        <span className="ls-card__nome">{nomeDoJogo(jogo, locale)}</span>
+        <Selos jogo={jogo} />
+        <span className="ls-largo__nome">{nomeDoJogo(jogo, locale)}</span>
         <span className="ls-card__tagline">{tx.tagline}</span>
-        <span className="ls-card__rodape">
-          <span className="ls-card__generos">{(jogo.plataformas || []).slice(0, 3).map(p => t(`store.plataformas.${p}`)).join(' · ')}</span>
+        <span className="ls-card__generos">{(jogo.plataformas || []).slice(0, 4).map(p => t(`store.plataformas.${p}`)).join(' · ')}</span>
+        <span className="ls-card__compra">
           <Preco jogo={jogo} />
+          {jogo.demo && <span className="ls-largo__demo"><Ico nome="controle" /> {t('store.jogo.demo_cta')}</span>}
         </span>
       </span>
       <BotaoDesejo jogo={jogo} origem="fileira_ldi" />

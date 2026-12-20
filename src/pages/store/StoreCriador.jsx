@@ -60,9 +60,10 @@ export default function StoreCriador() {
           <div className="lp-portao">
             <p>{t('store.criador.so_convidados')}</p>
             <Link to="/login" className="if-btn if-btn--primary">{t('store.criador.entrar')}</Link>
+            <Link to={`${ROTA_LOJA}/envie-seu-jogo`} className="ls-link">{t('store.criador.ainda_nao')}</Link>
           </div>
         )}
-        {estado.fase === 'sem_convite' && <div className="lp-portao"><p>{t('store.criador.sem_convite')}</p></div>}
+        {estado.fase === 'sem_convite' && <div className="lp-portao"><p>{t('store.criador.sem_convite')}</p><Link to={`${ROTA_LOJA}/envie-seu-jogo`} className="if-btn if-btn--primary">{t('store.nav.envie')}</Link></div>}
         {estado.fase === 'suspenso' && <div className="lp-portao"><p>{t('store.criador.suspenso')}</p></div>}
         {estado.fase === 'ok' && <PainelParceiro {...estado} demo={demo} userId={user?.id} onJogos={(jogos) => setEstado(e => ({ ...e, jogos }))} onParceiro={(parceiro) => setEstado(e => ({ ...e, parceiro }))} />}
       </section>
@@ -149,6 +150,9 @@ function Editor({ jogo, parceiro, demo, userId, onSalvo }) {
     textos: IDIOMAS.reduce((o, l) => ({ ...o, [l]: { tagline: d.textos?.[l]?.tagline || '', sobre: (d.textos?.[l]?.sobre || []).join('\n'), recursos: (d.textos?.[l]?.recursos || []).join('\n') } }), {}),
   }))
   const [idioma, setIdioma] = useState('pt')
+  // Build de demo WebGL: vai pro R2 (pasta do jogo, domínio isolado) por uma edge function
+  // na próxima etapa. Aqui só o campo, para o fluxo do painel ficar completo.
+  const [demoArquivo, setDemoArquivo] = useState('')
   const [msg, setMsg] = useState('')
   const travado = jogo && !['rascunho', 'em_revisao', 'recusado'].includes(jogo.status)
   const yt = idDoYoutube(f.youtube)
@@ -215,6 +219,10 @@ function Editor({ jogo, parceiro, demo, userId, onSalvo }) {
         </Campo>
         <Campo rotulo={t('store.criador.editor.recursos')} ajuda={t('store.criador.editor.recursos_ajuda')}>
           <textarea rows={3} value={tx.recursos} onChange={(e) => mudaTexto('recursos', e.target.value)} />
+        </Campo>
+
+        <Campo rotulo={t('store.criador.editor.demo')} ajuda={demoArquivo ? t('store.criador.editor.demo_escolhida', { nome: demoArquivo }) : t('store.criador.editor.demo_ajuda')}>
+          <input type="file" accept=".zip,application/zip" onChange={(e) => setDemoArquivo(e.target.files?.[0]?.name || '')} />
         </Campo>
 
         <Campo rotulo={t('store.criador.editor.capa')} ajuda={t('store.criador.editor.capa_ajuda')}>

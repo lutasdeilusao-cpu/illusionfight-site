@@ -51,6 +51,10 @@ const StoreJogo = lazyWithReload(() => import('./pages/store/StoreJogo'))
 const StoreDesejos = lazyWithReload(() => import('./pages/store/StoreDesejos'))
 const StoreCriador = lazyWithReload(() => import('./pages/store/StoreCriador'))
 const StoreCentral = lazyWithReload(() => import('./pages/store/StoreCentral'))
+const StoreCarrinho = lazyWithReload(() => import('./pages/store/StoreCarrinho'))
+const StoreEnvie = lazyWithReload(() => import('./pages/store/StoreEnvie'))
+const StoreLauncher = lazyWithReload(() => import('./pages/store/StoreLauncher'))
+const StoreDemo = lazyWithReload(() => import('./pages/store/StoreDemo'))
 const MiniGames = lazyWithReload(() => import('./pages/games/MiniGames/MiniGames'))
 const TopTrumpsMP = lazyWithReload(() => import('./pages/games/TopTrumps/TopTrumpsMP'))
 const Confronto = lazyWithReload(() => import('./pages/games/TopTrumps/confronto/Confronto'))
@@ -306,6 +310,10 @@ export default function App() {
         <Route path="/ldi-store/desejos" element={<StoreDesejos />} />
         <Route path="/ldi-store/criador" element={<StoreCriador />} />
         <Route path="/ldi-store/central" element={<StoreCentral />} />
+        <Route path="/ldi-store/carrinho" element={<StoreCarrinho />} />
+        <Route path="/ldi-store/envie-seu-jogo" element={<StoreEnvie />} />
+        <Route path="/ldi-store/launcher" element={<StoreLauncher />} />
+        <Route path="/ldi-store/:slug/demo" element={<StoreDemo />} />
         <Route path="/ldi-store/:slug" element={<StoreJogo />} />
         <Route path="/store" element={<Navigate to="/ldi-store" replace />} />
         <Route path="/store/*" element={<Navigate to="/ldi-store" replace />} />

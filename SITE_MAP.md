@@ -1,7 +1,7 @@
 # ILLUSIONFIGHT.COM — MAPA DO SITE E DO PROJETO
 
 > Referência do estado atual do projeto para navegação humana e contexto de IA.
-> `SITE_VERSION` **10.488.10**.
+> `SITE_VERSION` **10.488.11**.
 > Última atualização: 19/12/2026.
 > Este documento descreve só o que existe hoje. Histórico de mudanças não pertence aqui.
 > Regras de trabalho, arquivos proibidos e decisões arquiteturais: `AGENTS.md`.
@@ -132,12 +132,16 @@ Componentes montados globalmente por `App.jsx`: `AnalyticsPageView`, `AfinidadeT
 | `/games/web` | Vitrine dos jogos web grátis, os 3 da Temporada 1 (Gangues, Lendas, Super Trunfo); admin vê a lista dos fora do catálogo | `src/pages/games/GamesWeb.jsx` | Público |
 | `/games/consoles` | Vitrine dos jogos de console (linha 2027: Switch, PS5, Xbox, Steam, Android, iOS), lida de `consoles/catalogo.js` | `src/pages/games/consoles/Consoles.jsx` | Público |
 | `/games/consoles/:slug` | Página de cada jogo de console (história, trailer do YouTube, bicos, pets, plataformas). Hoje: `ldi-tama` | `src/pages/games/consoles/JogoConsole.jsx` | Público |
-| `/ldi-store` | LDI Store: vitrine de boutique de jogos indie (destaques, Feito pela LDI, coleção, preço especial). `/store` e `/store/*` redirecionam pra cá | `src/pages/store/LdiStore.jsx` | Público |
+| `/ldi-store` | LDI Store: vitrine de boutique de jogos indie (banner principal, ofertas com relógio, Feito pela LDI, recomendados, gêneros, convite para estúdios). `/store` e `/store/*` redirecionam pra cá | `src/pages/store/LdiStore.jsx` | Público |
 | `/ldi-store/buscar` | Busca com filtros (gênero, preço, plataforma, modo, PT), ordem e filtros na URL | `src/pages/store/LdiStore.jsx` (`modo="buscar"`) | Público |
-| `/ldi-store/:slug` | Página de venda do jogo: trailer do YouTube, imagens, compra, desejos, detalhes, parecidos | `src/pages/store/StoreJogo.jsx` | Público |
+| `/ldi-store/carrinho` | Carrinho: ofertas, compre junto, total, 90% para os estúdios (pagamento Creem ainda não ligado) | `src/pages/store/StoreCarrinho.jsx` | Público |
+| `/ldi-store/envie-seu-jogo` | Envie seu jogo indie: submissão pública sem login (vídeo obrigatório, build opcional, avaliação para porte opcional) para `store_submissoes` | `src/pages/store/StoreEnvie.jsx` | Público |
+| `/ldi-store/launcher` | LDI Store Launcher: página simulada, download "em breve" | `src/pages/store/StoreLauncher.jsx` | Público |
+| `/ldi-store/:slug/demo` | Demo WebGL do jogo no navegador (origem separada, iframe com sandbox) | `src/pages/store/StoreDemo.jsx` | Público |
+| `/ldi-store/:slug` | Página de venda do jogo: preço grande, trailer do YouTube, compra, carrinho, demo, compre junto, mais do estúdio, parecidos, 90% para quem fez | `src/pages/store/StoreJogo.jsx` | Público |
 | `/ldi-store/desejos` | Lista de desejos (no aparelho; com conta, em `store_desejos`) | `src/pages/store/StoreDesejos.jsx` | Público |
 | `/ldi-store/criador` | Painel do criador: só estúdio convidado (linha ativa em `store_parceiros`) | `src/pages/store/StoreCriador.jsx` | Parceiro |
-| `/ldi-store/central` | Central da loja (sem link em lugar nenhum): todas as lojas, jogos, pedidos e eventos. Quem não é admin vê a página 404 | `src/pages/store/StoreCentral.jsx` | Só admin |
+| `/ldi-store/central` | Central da loja (sem link em lugar nenhum): submissões, todas as lojas, jogos, pedidos e eventos. Quem não é admin vê a página 404 | `src/pages/store/StoreCentral.jsx` | Só admin |
 | `/games/toptrumps` | Super Trunfo oficial (Confronto 6.7.16: foco espacial, inspeção do deck, retomada de partida, abertura clássica, cassino, torres com modificadores de replay, copas com ranking local, blefe, cofre, reações na mesa, toast de conquistas e controle de reset por slot) | `src/pages/games/TopTrumps/confronto/Confronto.jsx` | Público |
 | `/games/toptrumps/v2` | Redirect legado para `/games/toptrumps` | `Navigate` em `src/App.jsx` | Redirect |
 | `/games/toptrumps/lobby` | Redirect legado para o lobby compartilhado | `Navigate` em `src/App.jsx` | Redirect |
@@ -441,7 +445,7 @@ Fonte única: `src/config/version.js`. Versão atual de cada módulo.
 
 | Constante | Módulo | Versão |
 |---|---|---:|
-| `SITE_VERSION` | Site global | **10.488.10** |
+| `SITE_VERSION` | Site global | **10.488.11** |
 | `PP_VERSION` | Pesadelo Particular | 2.3.2 |
 | `LDI_VERSION` | Lendas do LDI | **3.67.3** |
 | `JACK_PREVIEW_VERSION` | Jack Dream Beer (campanha Marelia 1951) | 0.14.17 |

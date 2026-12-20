@@ -13,7 +13,7 @@ import { CATALOGO_LOCAL } from './catalogo'
 import { MolduraLoja } from './componentes'
 import { Abas, GraficoDias, Kpi, TabelaPorJogo, dinheiro, pct } from './painel'
 import { Campo } from './StoreCriador'
-import { DEMO_EVENTOS, DEMO_JOGOS_TODOS, DEMO_PARCEIROS, DEMO_PEDIDOS, demoResumo } from './demo'
+import { DEMO_EVENTOS, DEMO_JOGOS_TODOS, DEMO_PARCEIROS, DEMO_PEDIDOS, DEMO_SUBMISSOES, demoResumo } from './demo'
 import { ROTA_LOJA, emModoDemo } from './loja'
 import NotFound from '../site/NotFound/NotFound'
 import './LdiStore.css'
@@ -35,22 +35,24 @@ function Central({ demo = false }) {
   const [dias, setDias] = useState(30)
   const [d, setD] = useState(null)
   const [erro, setErro] = useState('')
+  const [convitePre, setConvitePre] = useState(null)
 
   const carregar = useCallback(async () => {
     if (demo) {
-      setD({ resumo: demoResumo(false), parceiros: DEMO_PARCEIROS, jogos: DEMO_JOGOS_TODOS, pedidos: DEMO_PEDIDOS, eventos: DEMO_EVENTOS })
+      setD({ resumo: demoResumo(false), parceiros: DEMO_PARCEIROS, jogos: DEMO_JOGOS_TODOS, pedidos: DEMO_PEDIDOS, eventos: DEMO_EVENTOS, submissoes: DEMO_SUBMISSOES })
       return
     }
-    const [r, p, j, pe, ev] = await Promise.all([
+    const [r, p, j, pe, ev, sb] = await Promise.all([
       supabase.rpc('store_resumo', { p_parceiro: null, p_dias: dias }),
       supabase.from('store_parceiros').select('*').order('convidado_em', { ascending: false }),
       supabase.from('store_jogos').select('*').order('atualizado_em', { ascending: false }),
       supabase.from('store_pedidos').select('*').order('criado_em', { ascending: false }).limit(100),
       supabase.from('store_eventos').select('id, criado_em, jogo_slug, evento, origem, dispositivo').order('criado_em', { ascending: false }).limit(60),
+      supabase.from('store_submissoes').select('*').order('criado_em', { ascending: false }).limit(200),
     ])
-    const falha = [r, p, j, pe, ev].find(x => x.error)
+    const falha = [r, p, j, pe, ev, sb].find(x => x.error)
     if (falha) setErro(falha.error.message)
-    setD({ resumo: r.data || { por_jogo: [], por_dia: [], vendas: {} }, parceiros: p.data || [], jogos: j.data || [], pedidos: pe.data || [], eventos: ev.data || [] })
+    setD({ resumo: r.data || { por_jogo: [], por_dia: [], vendas: {} }, parceiros: p.data || [], jogos: j.data || [], pedidos: pe.data || [], eventos: ev.data || [], submissoes: sb.data || [] })
   }, [demo, dias])
   useEffect(() => { carregar() }, [carregar])
 
@@ -79,6 +81,15 @@ function Central({ demo = false }) {
     setD(x => ({ ...x, parceiros: x.parceiros.map(y => (y.user_id === p.user_id ? { ...y, ...mudanca } : y)) }))
   }
 
+  const atualizarSubmissao = async (sub, status) => {
+    if (!demo) {
+      const { error } = await supabase.from('store_submissoes').update({ status }).eq('id', sub.id)
+      if (error) { setErro(error.message); return }
+    }
+    setD(x => ({ ...x, submissoes: x.submissoes.map(y => (y.id === sub.id ? { ...y, status } : y)) }))
+  }
+  const novas = (d?.submissoes || []).filter(x => x.status === 'nova').length
+
   const r = d?.resumo
   const v = r?.vendas || {}
   const visitas = r ? r.por_jogo.reduce((s, l) => s + l.visitas, 0) : 0
@@ -106,7 +117,7 @@ function Central({ demo = false }) {
 
         <div className="lp-cabeca">
           <Abas rotulo={t('store.central.titulo')} atual={aba} onTrocar={setAba} abas={[
-            ['resumo', t('store.central.abas.resumo')], ['jogos', t('store.central.abas.jogos')], ['lojas', t('store.central.abas.lojas')],
+            ['resumo', t('store.central.abas.resumo')], ['submissoes', `${t('store.central.abas.submissoes')}${novas ? ` (${novas})` : ''}`], ['jogos', t('store.central.abas.jogos')], ['lojas', t('store.central.abas.lojas')],
             ['pedidos', t('store.central.abas.pedidos')], ['eventos', t('store.central.abas.eventos')],
           ]} />
           <label className="ls-ordem">
@@ -134,6 +145,37 @@ function Central({ demo = false }) {
             <GraficoDias dados={r.por_dia} titulo={t('store.criador.resumo.por_dia')} />
             <TabelaPorJogo linhas={r.por_jogo} nomeDe={nomeDe} extra={{ titulo: t('store.central.tabela.vendas'), valor: (l) => vendasPorJogo[l.jogo_slug] || 0 }} />
             <p className="lp-nota">{t('store.central.aviso_dados')}</p>
+          </div>
+        )}
+
+        {d && aba === 'submissoes' && (
+          <div className="lp-secao">
+            {d.submissoes.length ? (
+              <ul className="lp-submissoes">
+                {d.submissoes.map(sb => (
+                  <li key={sb.id} className="lp-submissao">
+                    <div className="lp-submissao__topo">
+                      <b>{sb.jogo}</b>
+                      <span className={`lp-status lp-status--sub-${sb.status}`}>{t(`store.central.submissoes.status.${sb.status}`)}</span>
+                    </div>
+                    <span className="lp-sub-celula">{sb.estudio} · {sb.contato_nome} · {sb.email}</span>
+                    <span className="lp-submissao__links">
+                      <a href={sb.video} target="_blank" rel="noopener noreferrer nofollow" className="ls-link">{t('store.central.submissoes.video')}</a>
+                      {sb.build ? <a href={sb.build} target="_blank" rel="noopener noreferrer nofollow" className="ls-link">{t('store.central.submissoes.build')}</a> : <span className="lp-sub-celula">{t('store.central.submissoes.sem_build')}</span>}
+                      <span className="lp-sub-celula">{t(`store.envie.estagios.${sb.estagio}`)} · {(sb.generos || []).map(g => t(`store.generos.${g}`)).join(', ')}</span>
+                    </span>
+                    {sb.quer_porte && <span className="lp-status lp-status--sub-porte">{t('store.central.submissoes.porte', { consoles: (sb.porte_plataformas || []).map(c => t(`store.envie.porte.consoles.${c}`)).join(', ') || '—' })}</span>}
+                    {sb.mensagem && <p className="lp-submissao__msg">{sb.mensagem}</p>}
+                    <div className="lp-acoes">
+                      {sb.status === 'nova' && <button type="button" className="lp-mini" onClick={() => atualizarSubmissao(sb, 'em_analise')}>{t('store.central.submissoes.analisar')}</button>}
+                      {sb.status !== 'aceita' && <button type="button" className="lp-mini lp-mini--ok" onClick={() => atualizarSubmissao(sb, 'aceita')}>{t('store.central.submissoes.aceitar')}</button>}
+                      {sb.status !== 'recusada' && <button type="button" className="lp-mini lp-mini--alerta" onClick={() => atualizarSubmissao(sb, 'recusada')}>{t('store.central.submissoes.recusar')}</button>}
+                      {sb.status === 'aceita' && <button type="button" className="lp-mini" onClick={() => { setConvitePre({ email: sb.email, estudio: sb.estudio }); setAba('lojas') }}>{t('store.central.submissoes.convidar')}</button>}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            ) : <p className="lp-vazio">{t('store.central.submissoes.vazio')}</p>}
           </div>
         )}
 
@@ -204,7 +246,7 @@ function Central({ demo = false }) {
                 </tbody>
               </table>
             </div>
-            <Convite demo={demo} onConvidado={carregar} />
+            <Convite key={convitePre?.email || 'vazio'} demo={demo} inicial={convitePre} onConvidado={carregar} />
           </div>
         )}
 
@@ -255,9 +297,10 @@ function Central({ demo = false }) {
   )
 }
 
-function Convite({ demo, onConvidado }) {
+function Convite({ demo, inicial, onConvidado }) {
   const { t } = useLanguage()
-  const [f, setF] = useState({ email: '', estudio: '', slug: '', comissao: '10' })
+  const slug = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40)
+  const [f, setF] = useState({ email: inicial?.email || '', estudio: inicial?.estudio || '', slug: slug(inicial?.estudio), comissao: '10' })
   const [msg, setMsg] = useState('')
   const enviar = async (e) => {
     e.preventDefault()
