@@ -43,7 +43,7 @@ export default function StoreLauncher() {
         <ul className="ls-garantias ls-garantias--launcher">
           {RECURSOS.map(([ico, k]) => <li key={k}><Ico nome={ico} /><span><b>{t(`store.launcher.recursos.${k}`)}</b>{t(`store.launcher.recursos.${k}_sub`)}</span></li>)}
         </ul>
-        <p className="ls-launcher__voltar"><Link to={ROTA_LOJA} className="ls-link">{t('store.jogo.voltar')}</Link></p>
+        <p className="ls-launcher__voltar"><Link to={ROTA_LOJA || '/'} className="ls-link">{t('store.jogo.voltar')}</Link></p>
       </section>
     </MolduraLoja>
   )

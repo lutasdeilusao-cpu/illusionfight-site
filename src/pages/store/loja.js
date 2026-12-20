@@ -241,7 +241,8 @@ export function useCarrinho() {
 export function contaDoCarrinho(slugs, jogos, preferida = 'BRL') {
   const produtos = [...new Set(slugs)].map(s => jogos.find(j => j.slug === s)).filter(j => j && vendavel(j))
   // Um único total por pedido. Jogos de exemplo só têm tabela em reais.
-  const moeda = produtos.length && produtos.every(j => j.precosRegionais?.[preferida] != null) ? preferida : 'BRL'
+  const moeda = produtos.some(j => j.oferta?.currency === 'USD') ? 'USD'
+    : produtos.length && produtos.every(j => j.precosRegionais?.[preferida] != null) ? preferida : 'BRL'
   const itens = produtos.map(j => j.precosRegionais ? { ...j, preco: j.precosRegionais[moeda], moeda } : j)
   const cheio = itens.reduce((t, j) => t + (j.preco || 0), 0)
   const comOferta = itens.reduce((t, j) => t + (precoFinal(j) || 0), 0)
@@ -294,9 +295,13 @@ export function useCatalogo() {
     const locais = new Set(CATALOGO_LOCAL.map(j => j.slug))
     const porSlug = new Map(remotos.map(j => [j.slug, j.oferta]))
     return [
-      ...CATALOGO_LOCAL.filter(j => !j.exemplo).map(j => ({ ...j, oferta: porSlug.get(j.slug) })),
+      ...CATALOGO_LOCAL.map(j => ({ ...j, oferta: porSlug.get(j.slug) })),
       ...remotos.filter(j => !locais.has(j.slug)),
-    ]
+    ].map(j => j.oferta ? {
+      ...j, preco: j.oferta.price, moeda: j.oferta.currency, situacao: 'disponivel',
+      precosRegionais: null, ofertasRegionais: null, simularLancamento: false,
+      desconto: 0, promoAte: null, aceitaCupons: false,
+    } : j)
   }, [remotos])
 }
 export const jogoPorSlug = (jogos, slug) => jogos.find(j => j.slug === slug) || null

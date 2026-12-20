@@ -1,4 +1,4 @@
-import { NA_LOJA, NO_PORTAL, BASE_LOJA, ORIGEM_PORTAL, enderecoLoja } from './lib/storeHost'
+import { NA_LOJA, BASE_LOJA, ORIGEM_PORTAL, enderecoLoja } from './lib/storeHost'
 import { Suspense, useState, useEffect, useRef, useCallback } from 'react'
 import { Navigate, Routes, Route, useLocation, useMatch, useParams } from 'react-router-dom'
 import lazyWithReload from './lib/lazyWithReload'
@@ -48,7 +48,13 @@ const GamesWeb = lazyWithReload(() => import('./pages/games/GamesWeb'))
 const Consoles = lazyWithReload(() => import('./pages/games/consoles/Consoles'))
 const JogoConsole = lazyWithReload(() => import('./pages/games/consoles/JogoConsole'))
 const LdiStore = lazyWithReload(() => import('./pages/store/LdiStore'))
-const Vitrine = lazyWithReload(() => import('./pages/store/Vitrine'))
+const StoreDesejos = lazyWithReload(() => import('./pages/store/StoreDesejos'))
+const StoreConta = lazyWithReload(() => import('./pages/store/StoreConta'))
+const StoreCarrinho = lazyWithReload(() => import('./pages/store/StoreCarrinho'))
+const StoreLauncher = lazyWithReload(() => import('./pages/store/StoreLauncher'))
+const StorePainelDemo = lazyWithReload(() => import('./pages/store/StorePainelDemo'))
+const StoreDemo = lazyWithReload(() => import('./pages/store/StoreDemo'))
+const StoreJogo = lazyWithReload(() => import('./pages/store/StoreJogo'))
 const StoreCriador = lazyWithReload(() => import('./pages/store/StoreCriador'))
 const StoreCentral = lazyWithReload(() => import('./pages/store/StoreCentral'))
 const StoreEnvie = lazyWithReload(() => import('./pages/store/StoreEnvie'))
@@ -157,7 +163,7 @@ function AnalyticsPageView() {
   // vídeo): depois de entrar, volta pra lá — ver destinoPosLogin.
   useEffect(() => {
     const atual = location.pathname
-    if (NA_LOJA) {
+    if (NA_LOJA || /^\/ldi-store(\/|$)/.test(atual)) {
       if (!/^\/(login|cadastro|perfil)(\/|$)/.test(atual)) guardarVoltaPosLogin(atual + location.search)
       return
     }
@@ -237,8 +243,8 @@ export default function App() {
       <DebugLogTracker />
       <AnalyticsTracker />
       <ScrollToTopOnNav />
-      {!naLoja && <DesktopShellBar />}
-      {!naLoja && <Navbar hidden={readerMode} onSearchOpen={() => setSearchOpen(true)} />}
+      {!NA_LOJA && <DesktopShellBar />}
+      {!NA_LOJA && <Navbar hidden={readerMode} onSearchOpen={() => setSearchOpen(true)} />}
       {searchOpen && (
         <ErroLocal nome="busca" onErro={() => setSearchOpen(false)}>
           <Suspense fallback={null}>
@@ -249,25 +255,25 @@ export default function App() {
       <Suspense fallback={<div className="route-loading" aria-hidden="true" />}>
       <div role="main" id="main-content">
       <Routes>
-        {NO_PORTAL || NA_LOJA ? <>
+        {NA_LOJA ? <>
           <Route path="/ldi-store/*" element={<TrocarDominio loja />} />
           <Route path="/store/*" element={<TrocarDominio loja />} />
         </> : <Route path="/store/*" element={<Navigate to="/ldi-store" replace />} />}
-        {!NO_PORTAL && <>
+        <>
         <Route path={BASE_LOJA || '/'} element={<LdiStore />} />
         <Route path={BASE_LOJA + "/buscar"} element={<LdiStore modo="buscar" />} />
-        <Route path={BASE_LOJA + "/desejos"} element={<Vitrine modo="desejos" />} />
+        <Route path={BASE_LOJA + "/desejos"} element={<StoreDesejos />} />
         <Route path={BASE_LOJA + "/criador"} element={<StoreCriador />} />
         <Route path={BASE_LOJA + "/central"} element={<StoreCentral />} />
-        <Route path={BASE_LOJA + "/carrinho"} element={<Navigate to={BASE_LOJA || '/'} replace />} />
+        <Route path={BASE_LOJA + "/carrinho"} element={<StoreCarrinho />} />
         <Route path={BASE_LOJA + "/envie-seu-jogo"} element={<StoreEnvie />} />
         <Route path={BASE_LOJA + "/como-voce-recebe"} element={<StoreComoRecebe />} />
-        <Route path={BASE_LOJA + "/launcher"} element={<Navigate to={BASE_LOJA || '/'} replace />} />
-        <Route path={BASE_LOJA + "/conta"} element={<Vitrine modo="conta" />} />
-        <Route path={BASE_LOJA + "/painel-demo"} element={<Navigate to={BASE_LOJA || '/'} replace />} />
-        <Route path={BASE_LOJA + "/:slug/demo"} element={<Navigate to={BASE_LOJA || '/'} replace />} />
-        <Route path={BASE_LOJA + "/:slug"} element={<Vitrine />} />
-        </>}
+        <Route path={BASE_LOJA + "/launcher"} element={<StoreLauncher />} />
+        <Route path={BASE_LOJA + "/conta"} element={<StoreConta />} />
+        <Route path={BASE_LOJA + "/painel-demo"} element={<StorePainelDemo />} />
+        <Route path={BASE_LOJA + "/:slug/demo"} element={<StoreDemo />} />
+        <Route path={BASE_LOJA + "/:slug"} element={<StoreJogo />} />
+        </>
         {NA_LOJA ? <>
           <Route path="/login" element={<Login />} />
           <Route path="/cadastro" element={<Cadastro />} />
@@ -373,11 +379,11 @@ export default function App() {
       </Routes>
       </div>
       <Footer hidden={readerMode || naLoja} />
-      <TrialBanner hidden={readerMode || naLoja} />
+      <TrialBanner hidden={readerMode || NA_LOJA} />
       </Suspense>
       {/* lendo um capítulo: nada por cima do texto (aviso, rádio, conquista, cookies) */}
       {!readerMode && <ScrollToTop />}
-      {!naLoja && deferredUiReady && !readerMode && (
+      {!NA_LOJA && deferredUiReady && !readerMode && (
         <Suspense fallback={null}>
           <LDINotification />
           <RadioNina />
@@ -385,7 +391,7 @@ export default function App() {
         </Suspense>
       )}
       {/* convite de conta da sessão: no leitor do webtoon também (o leitor de texto tem o dele) */}
-      {!naLoja && deferredUiReady && (
+      {!NA_LOJA && deferredUiReady && (
         <Suspense fallback={null}>
           <ConviteSessao leitura={readerMode} />
         </Suspense>

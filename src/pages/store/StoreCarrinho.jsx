@@ -29,6 +29,7 @@ export default function StoreCarrinho() {
   const preferida = moedaDaLoja(locale)
   const conta = contaDoCarrinho(lista, jogos, preferida)
   const { moeda } = conta
+  const misto = conta.itens.some(j => j.oferta) && conta.itens.length > 1
   const regional = conta.itens.some(j => j.precosRegionais)
   const cupons = useCupons(conta)
   const carteira = moeda === 'BRL' ? cupons : null
@@ -60,14 +61,14 @@ export default function StoreCarrinho() {
       return
     }
     // Checkout real (Creem, modo de teste): um jogo por pedido, conta logada.
-    const reais = pedido.itens.filter(j => comCreem.has(j.slug))
+    const reais = pedido.itens.filter(j => j.oferta)
     if (reais.length) {
       if (!user) { avisar({ texto: t('store.creem.real.login') }); return }
       if (pedido.itens.length > 1) { avisar({ texto: t('store.creem.real.um_por_vez') }); return }
       registrarEvento('checkout', { jogo: reais[0].slug, params: { itens: 1, simulada: false } })
       processando.current = true
       setIndoAoCreem(true)
-      abrirCheckoutCreem(reais[0].slug).then(({ url, erro }) => {
+      abrirCheckoutCreem(reais[0].slug, reais[0].oferta).then(({ url, erro }) => {
         if (url) { window.location.assign(url); return }
         processando.current = false
         setIndoAoCreem(false)
@@ -134,17 +135,22 @@ export default function StoreCarrinho() {
               {carteira && <Carteira carteira={carteira} carrinho />}
               {moeda !== 'BRL' && <p className="ls-resumo__aviso">{t('store.carrinho.cupons_brl')}</p>}
               {regional && moeda !== preferida && <p className="ls-resumo__aviso">{t('store.carrinho.misto_brl')}</p>}
-              <dl>
+              {misto ? <p role="status">{t('store.creem.real.um_por_vez')}</p> : <dl>
                 <div><dt>{t('store.carrinho.preco_cheio')}</dt><dd>{dinheiro(conta.cheio)}</dd></div>
                 {conta.ofertas > 0 && <div className="is-desconto"><dt>{t('store.carrinho.ofertas')}</dt><dd>-{dinheiro(conta.ofertas)}</dd></div>}
                 {conta.descPacotes > 0 && <div className="is-desconto"><dt>{t('store.carrinho.pacotes')}</dt><dd>-{dinheiro(conta.descPacotes)}</dd></div>}
                 {cupom && <div className="is-desconto"><dt>{t('store.cupons.linha', { nome: t(`store.cupons.${cupom.id}`) })}</dt><dd>−{dinheiro(cupom.desconto)}</dd></div>}
                 <div className="ls-resumo__total" aria-live="polite"><dt>{t('store.carrinho.total')}</dt><dd>{dinheiro(total)}</dd></div>
-              </dl>
-              {conta.cheio - total > 0 && <p className="ls-resumo__economia">{t('store.carrinho.economizou', { valor: dinheiro(conta.cheio - total) })}</p>}
+              </dl>}
+              {!misto && conta.cheio - total > 0 && <p className="ls-resumo__economia">{t('store.carrinho.economizou', { valor: dinheiro(conta.cheio - total) })}</p>}
               <p className="ls-resumo__dev"><Ico nome="coracao" cheio /> {t('store.carrinho.dev')}</p>
               {temExemplo && <p className="ls-resumo__aviso">{t('store.carrinho.aviso_exemplo')}</p>}
-              <button type="button" className="if-btn if-btn--primary ls-cta" onClick={pagar} disabled={indoAoCreem}>{t(indoAoCreem ? 'store.creem.real.indo' : conta.itens.some(j => comCreem.has(j.slug)) ? 'store.creem.real.pagar' : compraSimulada() ? 'store.creem.continuar' : 'store.carrinho.pagar')}</button>
+              {conta.itens.some(j => j.oferta) && <>
+                <p className="ls-resumo__aviso">{t('store.segura.teste')}</p>
+                <p className="ls-resumo__aviso">{t('store.segura.build')}</p>
+              </>}
+              {!user && conta.itens.some(j => j.oferta) ? <Link className="if-btn if-btn--primary ls-cta" to="/login">{t('store.segura.login')}</Link> :
+              <button type="button" className="if-btn if-btn--primary ls-cta" onClick={pagar} disabled={indoAoCreem || misto}>{t(indoAoCreem ? 'store.creem.real.indo' : conta.itens.some(j => comCreem.has(j.slug)) ? 'store.creem.real.pagar' : compraSimulada() ? 'store.creem.continuar' : 'store.carrinho.pagar')}</button>}
               {!regional && <ul className="ls-compra__garantias">
                 <li><Ico nome="relogio" />{t('store.jogo.reembolso')}</li>
                 <li><Ico nome="baixar" />{t('store.jogo.sem_drm')}</li>

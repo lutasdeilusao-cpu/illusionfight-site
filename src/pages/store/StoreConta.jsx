@@ -4,6 +4,7 @@
 // simulada; no site, sem login, o progresso fica neste aparelho.
 import { useEffect, useMemo, useState } from 'react'
 import { RecibosCreemDemo } from './CreemDemo'
+import { supabase } from '../../lib/supabase'
 import { usePosse } from './creem'
 import { VitrineCupons } from './Cupons'
 import { Helmet } from 'react-helmet-async'
@@ -43,12 +44,24 @@ export default function StoreConta() {
   const [params] = useSearchParams()
   const esperando = params.get('compra')
   const posse = usePosse(user?.id, esperando)
+  const [baixando, baixar] = useState(null)
+  const [falhou, falhar] = useState(false)
+  async function baixarJogo(slug) {
+    baixar(slug)
+    falhar(false)
+    try {
+      const { data, error } = await supabase.functions.invoke('store', { body: { action: 'download', slug } })
+      if (error || !data?.url) throw Error()
+      window.location.assign(data.url)
+    } catch { falhar(true) }
+    finally { baixar(null) }
+  }
   const ativas = posse.filter(p => p.status === 'ativa')
   const chegou = esperando && ativas.some(p => p.jogo_slug === esperando)
   const { tirar } = useCarrinho()
   useEffect(() => { if (chegou) tirar(esperando) }, [chegou, esperando]) // eslint-disable-line react-hooks/exhaustive-deps
   const reais = ativas.map(p => ({ slug: p.jogo_slug, em: p.criado_em, real: true }))
-  const biblioteca = [...reais, ...s.biblioteca.filter(b => !reais.some(r => r.slug === b.slug))]
+  const biblioteca = (demo ? [...reais, ...s.biblioteca.filter(b => !reais.some(r => r.slug === b.slug))] : reais)
     .map(b => ({ ...b, jogo: jogos.find(j => j.slug === b.slug) })).filter(b => b.jogo)
 
   return (
@@ -190,7 +203,8 @@ export default function StoreConta() {
           </div>
         </header>
         {esperando && <p className="ls-aviso" role="status">{t(chegou ? 'store.creem.real.chegou' : 'store.creem.real.confirmando')}</p>}
-        <RecibosCreemDemo recibos={s.recibosDemo} />
+        {demo && <RecibosCreemDemo recibos={s.recibosDemo} />}
+        {falhou && <p role="alert">{t('store.segura.erro')}</p>}
         {biblioteca.length ? (
           <ul className="ls-desejos__lista">
             {biblioteca.map(({ jogo, em, real }) => (
@@ -204,7 +218,7 @@ export default function StoreConta() {
                     {real && <span className="ls-card__generos">{t('store.creem.real.selo')}</span>}
                   </span>
                 </Link>
-                <button type="button" className="if-btn if-btn--ghost ls-biblioteca-item__baixar" disabled><Ico nome="baixar" />{t('store.conta.baixar_em_breve')}</button>
+                <button type="button" className="if-btn if-btn--ghost ls-biblioteca-item__baixar" disabled={!real || !!baixando} onClick={() => baixarJogo(jogo.slug)}><Ico nome="baixar" />{t(real ? 'store.segura.baixar' : 'store.conta.baixar_em_breve')}</button>
               </li>
             ))}
           </ul>
@@ -212,7 +226,7 @@ export default function StoreConta() {
           <div className="ls-vazio">
             <span className="ls-vazio__coracao"><Ico nome="controle" /></span>
             <p>{t('store.conta.biblioteca_vazia')}</p>
-            <Link to={ROTA_LOJA} className="if-btn if-btn--ghost">{t('store.carrinho.ver_ofertas')}</Link>
+            <Link to={ROTA_LOJA || '/'} className="if-btn if-btn--ghost">{t('store.carrinho.ver_ofertas')}</Link>
           </div>
         )}
       </section>

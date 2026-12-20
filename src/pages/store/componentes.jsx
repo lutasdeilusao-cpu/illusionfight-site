@@ -1,10 +1,11 @@
+import { NA_LOJA } from '../../lib/storeHost'
 // Peças visuais da LDI Store: moldura (barra de cima, abas do celular e rodapé),
 // card de jogo com preço à vista, preço com economia, relógio de oferta,
 // coração da lista de desejos, botão do carrinho e o player de mídia.
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
-import { useEstouro } from './efeitos'
+import { CamadaJogo, SeloNivel, useEstouro } from './efeitos'
 import { useAuth } from '../../context/AuthContext'
 import {
   LOJA_BETA, ROTA_LOJA, capaDoJogo, descontoAtivo, precoExibido, embedDoYoutube, formatarPreco, idDoYoutube, logoDoJogo, miniDaArte,
@@ -48,6 +49,7 @@ export function MolduraLoja({ children, aba, busca, onBusca, semBusca = false, c
   const { t } = useLanguage()
   const { user } = useAuth()
   const { lista: desejos } = useDesejos(user?.id)
+  const { lista: carrinho } = useCarrinho()
   const navigate = useNavigate()
   useEffect(() => { definirUsuarioDaLoja(user?.id) }, [user?.id])
 
@@ -60,7 +62,7 @@ export function MolduraLoja({ children, aba, busca, onBusca, semBusca = false, c
   }
 
   return (
-    <div className={`ls ${classe}`}>
+    <div className={`ls ${NA_LOJA ? '' : 'ls--portal'} ${classe}`}>
       {LOJA_BETA && (
         <p className="ls-beta" role="note"><b>{t('store.beta.selo')}</b><span>{t('store.beta.texto')}</span></p>
       )}
@@ -72,7 +74,9 @@ export function MolduraLoja({ children, aba, busca, onBusca, semBusca = false, c
           </Link>
           <nav className="ls-barra__secoes" aria-label={t('store.marca')}>
             <NavLink end to={ROTA_LOJA || '/'} className="ls-barra__link">{t('store.nav.inicio')}</NavLink>
+            <NavLink to={`${ROTA_LOJA}/buscar?preco=promocao`} className="ls-barra__link">{t('store.nav.ofertas')}</NavLink>
             <NavLink to={`${ROTA_LOJA}/buscar`} className="ls-barra__link">{t('store.vitrine.explorar')}</NavLink>
+            <NavLink to={`${ROTA_LOJA}/launcher`} className="ls-barra__link">{t('store.nav.launcher')}</NavLink>
             <NavLink to={`${ROTA_LOJA}/envie-seu-jogo`} className="ls-barra__link ls-barra__link--dev">{t('store.nav.envie')}</NavLink>
           </nav>
           {!semBusca && (
@@ -95,12 +99,17 @@ export function MolduraLoja({ children, aba, busca, onBusca, semBusca = false, c
               <Ico nome="coracao" cheio={desejos.length > 0} />
               {desejos.length > 0 && <b className="ls-contador">{desejos.length}</b>}
             </NavLink>
-            <NavLink to={ROTA_LOJA+"/conta"} className="ls-barra__link">{t("store.nav.conta")}</NavLink>
+            <NavLink to={`${ROTA_LOJA}/carrinho`} className="ls-icone-link" aria-label={t('store.nav.carrinho')}>
+              <Ico nome="carrinho" />
+              {carrinho.length > 0 && <b className="ls-contador ls-contador--cta">{carrinho.length}</b>}
+            </NavLink>
+            <SeloNivel />
           </div>
         </div>
       </header>
 
       <div className="ls-conteudo">{children}</div>
+      <CamadaJogo />
 
       <footer className="ls-rodape">
         <div className="ls-rodape__dentro">
@@ -110,6 +119,8 @@ export function MolduraLoja({ children, aba, busca, onBusca, semBusca = false, c
           </div>
           <nav className="ls-rodape__links" aria-label={t('store.rodape.titulo')}>
             <Link to={`${ROTA_LOJA}/envie-seu-jogo`}>{t('store.nav.envie')}</Link>
+            <Link to={`${ROTA_LOJA}/launcher`}>{t('store.nav.launcher')}</Link>
+            <Link to={`${ROTA_LOJA}/painel-demo`}>{t('store.rodape.painel_demo')}</Link>
             <Link to={`${ROTA_LOJA}/conta`}>{t('store.nav.conta')}</Link>
             <Link to={`${ROTA_LOJA}/criador`}>{t('store.rodape.parceiro')}</Link>
             <Link to="/termos">{t('store.rodape.termos')}</Link>
@@ -125,7 +136,10 @@ export function MolduraLoja({ children, aba, busca, onBusca, semBusca = false, c
           <Ico nome="coracao" cheio={aba === 'desejos'} /><span>{t('store.nav.desejos')}</span>
           {desejos.length > 0 && <b className="ls-contador">{desejos.length}</b>}
         </NavLink>
-        <NavLink to={ROTA_LOJA+"/conta"} className="ls-aba">{t("store.nav.conta")}</NavLink>
+        <NavLink to={`${ROTA_LOJA}/carrinho`} className={`ls-aba${aba === 'carrinho' ? ' is-on' : ''}`}>
+          <Ico nome="carrinho" /><span>{t('store.nav.carrinho')}</span>
+          {carrinho.length > 0 && <b className="ls-contador ls-contador--cta">{carrinho.length}</b>}
+        </NavLink>
       </nav>
     </div>
   )
@@ -285,7 +299,9 @@ export function CardJogo({ jogo, origem, prioridade = false }) {
         <span className="ls-card__generos">{etiquetas.join(' · ')}</span>
         <span className="ls-card__compra">
           <Preco jogo={jogo} />
-          <span className="ls-mini-carrinho ls-card__acao" title={t('store.banner.cta_ver')} aria-hidden="true"><Ico nome="controle" /></span>
+          {vendavel(jogo)
+            ? <BotaoCarrinho jogo={jogo} origem={origem} compacto />
+            : <span className="ls-mini-carrinho ls-card__acao" title={t('store.banner.cta_ver')} aria-hidden="true"><Ico nome="controle" /></span>}
         </span>
       </span>
     </Link>

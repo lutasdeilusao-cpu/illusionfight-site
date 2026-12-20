@@ -30,7 +30,5 @@ for (const prefixo of ['', '/pt', '/es']) {
     const html = readFileSync(arquivo, 'utf8')
       .replaceAll(/href="(\/(?:pt|es))?\/ldi-store\//g, 'href="$1/')
     writeFileSync(arquivo, html)
-    const url = origem + prefixo + rota + '/'
-    writeFileSync(fonte + rota + '/index.html', `<!doctype html><meta charset="utf-8"><link rel="canonical" href="${url}"><script>location.replace("${url}"+location.search+location.hash)</script><noscript><meta http-equiv="refresh" content="0;url=${url}"></noscript><a href="${url}">LDI Store</a>`)
   }
 }

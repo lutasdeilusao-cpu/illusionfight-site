@@ -58,7 +58,7 @@ export default function StoreDesejos() {
           <div className="ls-vazio">
             <span className="ls-vazio__coracao"><Ico nome="coracao" /></span>
             <p>{t('store.desejos.vazio')}</p>
-            <Link to={ROTA_LOJA} className="if-btn if-btn--primary">{t('store.desejos.vazio_cta')}</Link>
+            <Link to={ROTA_LOJA || '/'} className="if-btn if-btn--primary">{t('store.desejos.vazio_cta')}</Link>
           </div>
         )}
       </section>
@@ -97,7 +97,7 @@ function Comparador({ itens }) {
         <span><Ico nome={feita ? 'check' : 'mais'} />{feita ? t('store.escolha.feita') : t('store.escolha.missao', { xp: MISSAO_COMPARAR.xp })}</span>
       </header>
       {par.length < 2 ? (
-        <Link className="ls-link" to={ROTA_LOJA}>{t('store.escolha.salvar')}</Link>
+        <Link className="ls-link" to={ROTA_LOJA || '/'}>{t('store.escolha.salvar')}</Link>
       ) : (
         <>
           <div className="ls-duelo__par">

@@ -320,3 +320,11 @@
 .ls-envie__retorno .if-btn { justify-self: start; margin-top: 6px; }
 .lp-retorno { display: grid; gap: 8px; padding: 12px; background: rgb(255 0 85 / .05); border: 1px solid rgb(255 0 85 / .25); }
 .lp-retorno textarea { width: 100%; min-height: 96px; padding: 10px; box-sizing: border-box; font: 500 .9rem var(--font-body); color: var(--ls-texto); background: rgb(4 10 23 / .6); border: 1px solid var(--ls-borda); resize: vertical; }
+
+/* A barra fixa do portal ocupa 48px apenas na rota original. */
+.ls--portal .ls-barra { top: 48px; }
+.ls--portal .ls-resultados__barra { top: 108px; }
+@media (min-width: 900px) {
+  html.is-wide .ls.ls--portal { padding-top: 48px; }
+  html.is-wide .ls--portal .ls-barra { top: 48px; }
+}

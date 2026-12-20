@@ -3,6 +3,8 @@
 // navegador, "compre junto", mais do mesmo estúdio e jogos parecidos.
 // No celular a compra fica numa barra presa embaixo, acima das abas.
 import { useEffect, useMemo, useState } from 'react'
+import { useAuth } from '../../context/AuthContext'
+import { usePosse } from './creem'
 import { AvaliacoesSteam, ExtrasMachick, GuiaMachick } from './Machick'
 import { VitrineCupons } from './Cupons'
 import { Helmet } from 'react-helmet-async'
@@ -18,6 +20,8 @@ import './SimuladorFinanceiro.css'
 
 export default function StoreJogo() {
   const { slug } = useParams()
+  const { user } = useAuth()
+  const adquirido = usePosse(user?.id).some(p => p.jogo_slug === slug && p.status === 'ativa')
   const { t, locale } = useLanguage()
   const jogos = useCatalogo()
   const jogo = jogoPorSlug(jogos, slug)
@@ -51,7 +55,7 @@ export default function StoreJogo() {
       <MolduraLoja>
         <div className="ls-vazio">
           <p>{t('store.jogo.nao_encontrado')}</p>
-          <Link to={ROTA_LOJA} className="if-btn if-btn--ghost">{t('store.jogo.voltar')}</Link>
+          <Link to={ROTA_LOJA || '/'} className="if-btn if-btn--ghost">{t('store.jogo.voltar')}</Link>
         </div>
       </MolduraLoja>
     )
@@ -67,7 +71,7 @@ export default function StoreJogo() {
   const precos = jogo.precosRegionais
   const final = precoFinal(jogo)
   const d = descontoAtivo(jogo)
-  const url = `https://illusionfight.com${ROTA_LOJA}/${jogo.slug}`
+  const url = `${window.location.origin}${ROTA_LOJA}/${jogo.slug}`
   const yt = idDoYoutube(jogo.youtube)
   const imagemOg = yt ? `https://i.ytimg.com/vi/${yt}/maxresdefault.jpg` : capaDoJogo(jogo)
   const machick = jogo.slug === 'machick-2'
@@ -104,7 +108,8 @@ export default function StoreJogo() {
   // Ação principal: comprar (pago), jogar (grátis) ou guardar na lista (em breve).
   const emBreve = !vendavel(jogo) && final !== 0
   let principal
-  if (vendavel(jogo)) principal = <button type="button" className="if-btn if-btn--primary ls-cta" onClick={comprarAgora}>{t('store.jogo.comprar_agora')}</button>
+  if (adquirido) principal = <Link className="if-btn if-btn--primary ls-cta" to={ROTA_LOJA + '/conta'}>{t('store.conta.biblioteca')}</Link>
+  else if (vendavel(jogo)) principal = <button type="button" className="if-btn if-btn--primary ls-cta" onClick={comprarAgora}>{t('store.jogo.comprar_agora')}</button>
   else if (final === 0 && jogo.jogarNoSite) principal = <Link to={jogo.jogarNoSite} className="if-btn if-btn--primary ls-cta" onClick={jogarDemo}>{t('store.jogo.jogar')}</Link>
   else principal = <BotaoDesejo jogo={jogo} origem="cta" texto />
 
@@ -143,7 +148,7 @@ export default function StoreJogo() {
         {/* Fundo de cinema: a arte do jogo, desfocada, atrás do topo da página. */}
         {arte(0) && <div className="ls-jogo-fundo" aria-hidden="true"><img src={arte(0)} alt="" /></div>}
         <nav className="ls-trilha" aria-label={t('store.jogo.voltar')}>
-          <Link to={ROTA_LOJA}><Ico nome="seta" /> {t('store.jogo.voltar')}</Link>
+          <Link to={ROTA_LOJA || '/'}><Ico nome="seta" /> {t('store.jogo.voltar')}</Link>
           {jogo.generos?.[0] && <><span aria-hidden="true">/</span><Link to={`${ROTA_LOJA}/buscar?genero=${jogo.generos[0]}`}>{t(`store.generos.${jogo.generos[0]}`)}</Link></>}
         </nav>
 
@@ -183,7 +188,8 @@ export default function StoreJogo() {
               {machick && <AvaliacoesSteam />}
               <div className="ls-compra__botoes">
                 {principal}
-                <BotaoCarrinho jogo={jogo} origem="pagina" />
+                {!adquirido && <BotaoCarrinho jogo={jogo} origem="pagina" />}
+                {jogo.oferta && <p className="ls-aviso">{t('store.segura.teste')} {t('store.segura.build')}</p>}
                 {vendavel(jogo) && (!precos || moeda === 'BRL') && <VitrineCupons jogo={jogo} />}
                 {(jogo.aceitaCupons === true || (jogo.aceitaCupons == null && jogo.origem === 'ldi')) && <p className="ls-cupom-autorizado">{t('store.cupons.autorizado')}</p>}
                 {botaoDemo()}

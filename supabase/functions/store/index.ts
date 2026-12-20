@@ -273,7 +273,11 @@ export async function handle(req: Request) {
       product_id: j.creem_product_id,
       request_id: trace,
       customer: { email: user.email },
-      success_url: "https://store.illusionfight.com/conta?compra=" + b.slug,
+      success_url: (req.headers.get("origin") === "https://illusionfight.com"
+        ? "https://illusionfight.com/ldi-store/conta"
+        : req.headers.get("origin") === "https://www.illusionfight.com"
+        ? "https://www.illusionfight.com/ldi-store/conta"
+        : "https://store.illusionfight.com/conta") + "?compra=" + b.slug,
       metadata: { user_id: user.id, slug: b.slug },
     });
     const url = new URL(session.checkout_url);
