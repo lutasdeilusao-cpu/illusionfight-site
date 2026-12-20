@@ -1,5 +1,5 @@
-// Creem de verdade (modo de teste por enquanto): checkout pela edge function
-// creem-checkout, posse gravada pelo creem-webhook, vendas ao vivo no painel.
+// Creem de verdade (modo de teste por enquanto): checkout pela RPC
+// store_criar_checkout, posse gravada pela RPC creem_webhook (migration 074), vendas ao vivo no painel.
 // Plano em docs/agentes/LOJA_LDI.md. Jogo sem produto no Creem segue simulado.
 import { useEffect, useState } from 'react'
 import { supabase } from '../../lib/supabase'
@@ -23,16 +23,14 @@ export function useCheckoutReal() {
   return slugs
 }
 
-/** Cria o checkout no Creem e devolve a URL de pagamento (ou { erro }). */
+/** Cria o checkout no Creem (RPC store_criar_checkout, migration 074) e devolve a URL (ou { erro }). */
 export async function abrirCheckoutCreem(slug) {
-  const { data, error } = await supabase.functions.invoke('creem-checkout', { body: { slug } })
-  if (error) {
-    let codigo = 'erro'
-    try { codigo = (await error.context.json()).error || codigo } catch { /* sem corpo */ }
-    console.warn('[LDI Store] creem-checkout', codigo)
-    return { erro: codigo }
+  const { data, error } = await supabase.rpc('store_criar_checkout', { p_slug: slug })
+  if (error || !data) {
+    console.warn('[LDI Store] store_criar_checkout', error?.message)
+    return { erro: error?.message || 'erro' }
   }
-  return { url: data?.url }
+  return { url: data }
 }
 
 /** Jogos da conta (store_posse). Com `esperar`, consulta de novo até o jogo chegar. */
