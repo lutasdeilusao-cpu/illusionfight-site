@@ -2,7 +2,7 @@
 // dinheiro, conquistas, gêneros favoritos, novidades com demo para testar e a
 // biblioteca. Na prévia (modo demonstração) é a conta de teste, com compra
 // simulada; no site, sem login, o progresso fica neste aparelho.
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { RecibosCreemDemo } from './CreemDemo'
 import { usePosse } from './creem'
 import { VitrineCupons } from './Cupons'
@@ -13,7 +13,7 @@ import { useAuth } from '../../context/AuthContext'
 import { GENEROS } from './catalogo'
 import { BotaoDesejo, Capa, Ico, MolduraLoja, Preco, Selos } from './componentes'
 import { MissoesHoje } from './efeitos'
-import { LOJA_BETA, ROTA_LOJA, clipeDoJogo, compraSimulada, emModoDemo, nomeDoJogo, registrarEvento, textoDoJogo, urlDaDemo, useCatalogo, useDesejos } from './loja'
+import { LOJA_BETA, ROTA_LOJA, clipeDoJogo, compraSimulada, emModoDemo, nomeDoJogo, registrarEvento, textoDoJogo, urlDaDemo, useCarrinho, useCatalogo, useDesejos } from './loja'
 import { CONQUISTAS, MISSOES, XP_POR_COMPRA, alternarFavorito, jogosJogados, nivelDe, useJogador, zerarJogador } from './jogador'
 import './LdiStore.css'
 import './SimuladorFinanceiro.css'
@@ -45,6 +45,8 @@ export default function StoreConta() {
   const posse = usePosse(user?.id, esperando)
   const ativas = posse.filter(p => p.status === 'ativa')
   const chegou = esperando && ativas.some(p => p.jogo_slug === esperando)
+  const { tirar } = useCarrinho()
+  useEffect(() => { if (chegou) tirar(esperando) }, [chegou, esperando]) // eslint-disable-line react-hooks/exhaustive-deps
   const reais = ativas.map(p => ({ slug: p.jogo_slug, em: p.criado_em, real: true }))
   const biblioteca = [...reais, ...s.biblioteca.filter(b => !reais.some(r => r.slug === b.slug))]
     .map(b => ({ ...b, jogo: jogos.find(j => j.slug === b.slug) })).filter(b => b.jogo)

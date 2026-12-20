@@ -48,7 +48,7 @@ export function GraficoDias({ dados, titulo }) {
 }
 
 export const pct = (a, b) => (b ? `${((a / b) * 100).toFixed(1).replace('.', ',')}%` : '0%')
-export const dinheiro = (c, locale) => formatarPreco(c || 0, locale, 'BRL')
+export const dinheiro = (c, locale, moeda = 'BRL') => formatarPreco(c || 0, locale, moeda)
 
 export function TabelaPorJogo({ linhas, nomeDe, extra }) {
   const { t } = useLanguage()

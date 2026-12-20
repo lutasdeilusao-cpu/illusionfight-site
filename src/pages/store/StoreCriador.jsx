@@ -85,6 +85,7 @@ function PainelParceiro({ parceiro, jogos, resumo, demo, userId, onJogos, onParc
   const pedidos = usePedidosAoVivo(demo ? null : userId, () => supabase.rpc('store_resumo', { p_parceiro: userId, p_dias: 30 })
     .then(({ data }) => { if (data?.vendas) setVendasVivas(data.vendas) }))
   const v = vendasVivas || resumo.vendas || {}
+  const moedaVendas = pedidos[0]?.moeda || 'BRL' // Creem cobra em USD no teste
 
   const abrirEditor = (jogo) => { setEditando(jogo || null); setAba('editor') }
 
@@ -99,8 +100,8 @@ function PainelParceiro({ parceiro, jogos, resumo, demo, userId, onJogos, onParc
         <div className="lp-secao">
           <p className="lp-periodo">{t('store.criador.resumo.periodo')}</p>
           <div className="lp-kpis">
-            <Kpi rotulo={t('store.criador.resumo.sua_parte')} valor={dinheiro(v.parceiro, locale)} tom="ok" detalhe={t('store.criador.resumo.vendas') + `: ${v.pedidos || 0}`} />
-            <Kpi rotulo={t('store.criador.resumo.bruto')} valor={dinheiro(v.bruto, locale)} />
+            <Kpi rotulo={t('store.criador.resumo.sua_parte')} valor={dinheiro(v.parceiro, locale, moedaVendas)} tom="ok" detalhe={t('store.criador.resumo.vendas') + `: ${v.pedidos || 0}`} />
+            <Kpi rotulo={t('store.criador.resumo.bruto')} valor={dinheiro(v.bruto, locale, moedaVendas)} />
             <Kpi rotulo={t('store.criador.resumo.visitas')} valor={visitas.toLocaleString(locale)} />
             <Kpi rotulo={t('store.criador.resumo.conversao')} valor={pct(v.pedidos || 0, visitas)} />
           </div>
