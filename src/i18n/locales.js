@@ -97,6 +97,7 @@ export async function carregarArea(area, locale) {
  *  O catálogo /games usa site.games.*, que mora no núcleo; só as
  *  telas de dentro (/games/algum-jogo) precisam do pedaço pesado. */
 export function areaDaRota(pathname) {
+  if (pathname.startsWith('/creators')) return 'creators'
   if (NA_LOJA) return 'store'
   if (/^\/games\/toptrumps(\/(confronto|v2))?\/?$/.test(pathname)) return 'confronto'
   if (pathname.startsWith('/games/ldi-arena')) return 'prototype'
@@ -108,7 +109,6 @@ export function areaDaRota(pathname) {
   if (/^\/games\/consoles(\/|$)/.test(pathname)) return 'consoles'
   if (/^\/games\/./.test(pathname)) return 'games'
   if (pathname.startsWith('/lab') || pathname.startsWith('/prototype')) return 'prototype'
-  if (pathname.startsWith('/creators')) return 'creators'
   // LDI Store (vitrine, páginas de jogo, desejos e painéis): JSON só dela.
   if (/^\/(ldi-store|store)(\/|$)/.test(pathname)) return 'store'
   return null

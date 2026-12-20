@@ -1,3 +1,4 @@
+import { BASE_LOJA, RECUPERANDO_SENHA } from '../../lib/storeHost'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
 import { useAuth } from '../../context/AuthContext'
@@ -7,8 +8,8 @@ import { MolduraLoja } from './componentes'
 import './LdiStore.css'
 
 const destinos = {
-  cliente: '/ldi-store/conta',
-  dev: '/ldi-store/criador',
+  cliente: BASE_LOJA + '/conta',
+  dev: BASE_LOJA + '/criador',
   creator: '/creators',
 }
 
@@ -19,8 +20,8 @@ export default function StoreAcesso({ cadastro = false }) {
   const area = Object.hasOwn(destinos, params.get('area')) ? params.get('area') : 'cliente'
   const retorno = params.get('voltar')
   const voltar = area === 'cliente' && ['carrinho', 'desejos'].includes(retorno)
-  const destino = voltar ? '/ldi-store/' + retorno : destinos[area]
-  const outraPagina = '/ldi-store/' + (cadastro ? 'login' : 'cadastro') + '?' + params
+  const destino = voltar ? BASE_LOJA + '/' + retorno : destinos[area]
+  const outraPagina = BASE_LOJA + '/' + (cadastro ? 'login' : 'cadastro') + '?' + params
   const Formulario = cadastro ? Cadastro : Login
   const seletor = (
     <fieldset className="ls-acesso-areas">
@@ -40,7 +41,7 @@ export default function StoreAcesso({ cadastro = false }) {
   )
   return (
     <MolduraLoja semBusca classe="ls-acesso">
-      {!carregando && (user ? (
+      {!carregando && (user && !RECUPERANDO_SENHA ? (
         <section className="auth-page">
           <div className="auth-card">
             <h1 className="auth-titulo">{t('store.acesso.continuar')}</h1>

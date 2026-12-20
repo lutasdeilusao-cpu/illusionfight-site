@@ -13,14 +13,16 @@ export function enderecoLoja(url) {
   return destino.href
 }
 
-// Apenas a rota original oferece a seleção de área nesta versão.
+// O Supabase pode limpar o fragmento antes de carregar o formulário.
+export const RECUPERANDO_SENHA = typeof window !== 'undefined' && /type=recovery/.test(window.location.hash)
+
 export function acessoLoja(pathname, pagina = 'login') {
-  const caminho = pathname.replace(/\/$/, '')
+  const caminho = (NA_LOJA ? '/ldi-store' + pathname : pathname).replace(/\/$/, '')
   if (!/^\/ldi-store(\/|$)/.test(caminho)) return '/' + pagina
   const sufixo = {
     '/ldi-store/criador': '?area=dev',
     '/ldi-store/carrinho': '?voltar=carrinho',
     '/ldi-store/desejos': '?voltar=desejos',
   }[caminho] || ''
-  return '/ldi-store/' + pagina + sufixo
+  return BASE_LOJA + '/' + pagina + sufixo
 }

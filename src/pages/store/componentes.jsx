@@ -105,11 +105,9 @@ export function MolduraLoja({ children, aba, busca, onBusca, semBusca = false, c
               <Ico nome="carrinho" />
               {carrinho.length > 0 && <b className="ls-contador ls-contador--cta">{carrinho.length}</b>}
             </NavLink>
-            {!NA_LOJA && (
-              <NavLink className="ls-icone-link ls-icone-link--conta" to={acessoLoja(pathname)} title={acesso} aria-label={acesso}>
-                <Ico nome="pessoa" />
-              </NavLink>
-            )}
+            <NavLink className="ls-icone-link ls-icone-link--conta" to={acessoLoja(pathname)} title={acesso} aria-label={acesso}>
+              <Ico nome="pessoa" />
+            </NavLink>
             <SeloNivel />
           </div>
         </div>

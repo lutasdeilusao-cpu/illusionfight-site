@@ -92,7 +92,7 @@ export default function StoreConta() {
           <div><dt>{t('store.conta.conquistas')}</dt><dd>{s.conquistas.length}/{CONQUISTAS.length}</dd></div>
         </dl>
         {!user && !demo && (
-          <p className="ls-perfil__entrar">{t('store.conta.sem_login')} <Link to={ROTA_LOJA ? '/ldi-store/login' : '/login'} className="ls-link">{t('store.conta.entrar')}</Link></p>
+          <p className="ls-perfil__entrar">{t('store.conta.sem_login')} <Link to={ROTA_LOJA + '/login'} className="ls-link">{t('store.conta.entrar')}</Link></p>
         )}
       </section>
 

@@ -41,3 +41,19 @@ test('login da loja original separa os destinos sem mudar o login do portal', as
   assert.equal(acessoLoja('/games'), '/login')
   assert.equal(acessoLoja('/ldi-store-fake'), '/login')
 })
+
+test('acesso no subdomínio preserva área e retorno sem o prefixo do portal', async () => {
+  const anterior = globalThis.window
+  try {
+    globalThis.window = { location: { hostname: 'store.illusionfight.com', hash: '' } }
+    const { acessoLoja, BASE_LOJA } = await import('../src/lib/storeHost.js?subdominio')
+    assert.equal(BASE_LOJA, '')
+    assert.equal(acessoLoja('/'), '/login')
+    assert.equal(acessoLoja('/criador/'), '/login?area=dev')
+    assert.equal(acessoLoja('/desejos'), '/login?voltar=desejos')
+    assert.equal(acessoLoja('/carrinho', 'cadastro'), '/cadastro?voltar=carrinho')
+  } finally {
+    if (anterior === undefined) delete globalThis.window
+    else globalThis.window = anterior
+  }
+})

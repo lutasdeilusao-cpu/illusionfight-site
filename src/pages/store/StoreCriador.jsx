@@ -68,7 +68,7 @@ export default function StoreCriador() {
         {estado.fase === 'sem_login' && (
           <div className="lp-portao">
             <p>{t('store.criador.so_convidados')}</p>
-            <Link to={ROTA_LOJA ? '/ldi-store/login?area=dev' : '/login'} className="if-btn if-btn--primary">{t('store.criador.entrar')}</Link>
+            <Link to={ROTA_LOJA + '/login?area=dev'} className="if-btn if-btn--primary">{t('store.criador.entrar')}</Link>
             <Link to={`${ROTA_LOJA}/envie-seu-jogo`} className="ls-link">{t('store.criador.ainda_nao')}</Link>
           </div>
         )}

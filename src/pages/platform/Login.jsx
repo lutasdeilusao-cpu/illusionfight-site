@@ -1,6 +1,6 @@
-import { NA_LOJA, ORIGEM_LOJA, ORIGEM_PORTAL } from '../../lib/storeHost'
+import { NA_LOJA, ORIGEM_LOJA, ORIGEM_PORTAL, RECUPERANDO_SENHA } from '../../lib/storeHost'
 import { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useHref, useNavigate } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { supabase } from '../../lib/supabase'
 import { useLanguage } from '../../context/LanguageContext'
@@ -18,7 +18,8 @@ const URL_VOLTA = (NA_LOJA ? ORIGEM_LOJA : ORIGEM_PORTAL) + '/login'
 export default function Login({ destino, outraPagina, seletor }) {
   const { t } = useLanguage()
   const navigate = useNavigate()
-  const [modo, setModo] = useState(() => (typeof location !== 'undefined' && /type=recovery/.test(location.hash) ? 'nova_senha' : 'entrar'))
+  const aposRecuperacao = useHref(destino || '/perfil')
+  const [modo, setModo] = useState(() => (RECUPERANDO_SENHA ? 'nova_senha' : 'entrar'))
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [erro, setErro] = useState('')
@@ -97,7 +98,7 @@ export default function Login({ destino, outraPagina, seletor }) {
     setCarregando(false)
     trackEvent('password_reset_done', { ok: !error })
     if (error) { setErro(t('site.login.erro_generico')); return }
-    navigate('/perfil')
+    window.location.replace(aposRecuperacao)
   }
 
   const campoEmail = (

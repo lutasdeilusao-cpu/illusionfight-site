@@ -261,10 +261,8 @@ export default function App() {
           <Route path="/store/*" element={<TrocarDominio loja />} />
         </> : <Route path="/store/*" element={<Navigate to="/ldi-store" replace />} />}
         <>
-        {!NA_LOJA && <>
-          <Route path="/ldi-store/login" element={<StoreAcesso />} />
-          <Route path="/ldi-store/cadastro" element={<StoreAcesso cadastro />} />
-        </>}
+        <Route path={BASE_LOJA + "/login"} element={<StoreAcesso />} />
+        <Route path={BASE_LOJA + "/cadastro"} element={<StoreAcesso cadastro />} />
         <Route path={BASE_LOJA || '/'} element={<LdiStore />} />
         <Route path={BASE_LOJA + "/buscar"} element={<LdiStore modo="buscar" />} />
         <Route path={BASE_LOJA + "/desejos"} element={<StoreDesejos />} />
@@ -280,10 +278,11 @@ export default function App() {
         <Route path={BASE_LOJA + "/:slug"} element={<StoreJogo />} />
         </>
         {NA_LOJA ? <>
-          <Route path="/login" element={<Login />} />
-          <Route path="/cadastro" element={<Cadastro />} />
+          <Route path="/creators" element={<Creators />} />
+          <Route path="/creators/destaques" element={<CreatorsDestaques />} />
+          <Route path="/creator" element={<Navigate to="/creators" replace />} />
           <Route path="/perfil" element={<Perfil />} />
-          {['games','personagens','historias','livro','assinar','autor','musicas','watch','universos','mundo','webtoon','loja','leaderboard','quiz','creators','creator','prototype','custos','termos','privacidade','faq','contato','web-shard','calendario'].map(path =>
+          {['games','personagens','historias','livro','assinar','autor','musicas','watch','universos','mundo','webtoon','loja','leaderboard','quiz','prototype','custos','termos','privacidade','faq','contato','web-shard','calendario'].map(path =>
             <Route key={path} path={'/' + path + '/*'} element={<TrocarDominio />} />)}
           <Route path="*" element={<TrocarDominio />} />
         </> : <>

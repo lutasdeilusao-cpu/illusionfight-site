@@ -1,3 +1,4 @@
+import { NA_LOJA, ORIGEM_LOJA, ORIGEM_PORTAL } from '../../lib/storeHost'
 import { runtimePlatform } from '../../lib/runtimePlatform'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
@@ -97,7 +98,7 @@ export default function Cadastro({ destino, outraPagina, seletor }) {
         supabase.auth.signUp({
           email,
           password: form.senha,
-          options: { emailRedirectTo: 'https://illusionfight.com/login', data: dadosPerfil },
+          options: { emailRedirectTo: (NA_LOJA ? ORIGEM_LOJA : ORIGEM_PORTAL) + '/login', data: dadosPerfil },
         }),
         20000,
         'signup',
