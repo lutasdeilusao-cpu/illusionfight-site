@@ -328,3 +328,12 @@ export function filtrar(jogos, f, locale) {
 
 export const filtrosAtivos = (f) =>
   f.generos.length + f.plataformas.length + f.modos.length + (f.preco ? 1 : 0) + (f.ptbr ? 1 : 0)
+
+// Miniatura leve de uma arte: a Steam tem 600x338 para cada captura 1920x1080;
+// o Unsplash aceita largura menor. Outras artes ficam como estão.
+export function miniDaArte(src) {
+  if (!src) return src
+  if (src.includes('.1920x1080.jpg')) return src.replace('.1920x1080.jpg', '.600x338.jpg')
+  if (src.includes('images.unsplash.com')) return src.replace(/w=\d+/, 'w=640')
+  return src
+}

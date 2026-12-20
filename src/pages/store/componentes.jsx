@@ -7,7 +7,7 @@ import { useLanguage } from '../../context/LanguageContext'
 import { CamadaJogo, SeloNivel, useEstouro } from './efeitos'
 import { useAuth } from '../../context/AuthContext'
 import {
-  LOJA_BETA, ROTA_LOJA, capaDoJogo, descontoAtivo, economia, embedDoYoutube, formatarPreco, idDoYoutube, logoDoJogo,
+  LOJA_BETA, ROTA_LOJA, capaDoJogo, descontoAtivo, economia, embedDoYoutube, formatarPreco, idDoYoutube, logoDoJogo, miniDaArte,
   nomeDoJogo, precoFinal, registrarEvento, tempoAte, textoDoJogo, useCarrinho, useDesejos, definirUsuarioDaLoja, vendavel,
 } from './loja'
 
@@ -340,9 +340,16 @@ export function PlayerMidia({ jogo }) {
   const yt = idDoYoutube(jogo.youtube)
   const itens = [
     ...(yt ? [{ tipo: 'video', id: yt, thumb: capaDoJogo({ youtube: yt }) }] : []),
+    ...(jogo.trailers || []).map(tr => ({ tipo: 'hls', src: tr.hls, thumb: tr.capa, nome: tr.nome })),
     ...(jogo.videos || []).map(src => ({ tipo: 'arquivo', src, thumb: jogo.capa })),
-    ...(jogo.galeria || []).map(src => ({ tipo: 'imagem', src, thumb: src })),
+    ...(jogo.galeria || []).map(src => ({ tipo: 'imagem', src, thumb: miniDaArte(src) })),
   ]
+  // HLS (m3u8) toca nativo no Safari, iPhone e alguns navegadores; nos outros,
+  // a capa do trailer leva para a página oficial do jogo.
+  const [hlsNativo, setHlsNativo] = useState(false)
+  useEffect(() => {
+    try { setHlsNativo(!!document.createElement('video').canPlayType('application/vnd.apple.mpegurl')) } catch { setHlsNativo(false) }
+  }, [])
   const [atual, setAtual] = useState(0)
   const [tocando, setTocando] = useState(false)
   const item = itens[atual]
@@ -372,15 +379,36 @@ export function PlayerMidia({ jogo }) {
           </button>
         )}
         {item.tipo === 'imagem' && <img className="ls-player__img" src={item.src} alt={t('store.jogo.midia', { n: atual + 1 })} decoding="async" />}
+        {item.tipo === 'hls' && tocando && hlsNativo && (
+          <video key={item.src} className="ls-player__img" src={item.src} poster={item.thumb} autoPlay playsInline controls />
+        )}
+        {item.tipo === 'hls' && !(tocando && hlsNativo) && (
+          hlsNativo
+            ? (
+              <button type="button" className="ls-player__poster" onClick={tocar} aria-label={`${t('store.jogo.tocar')}: ${item.nome}`}>
+                <img className="ls-player__img" src={item.thumb} alt="" decoding="async" />
+                <span className="ls-player__play"><Ico nome="play" cheio /></span>
+                <span className="ls-player__rotulo">{item.nome}</span>
+              </button>
+            )
+            : (
+              <a className="ls-player__poster" href={jogo.paginaOficial} target="_blank" rel="noopener noreferrer"
+                onClick={() => registrarEvento('trailer', { jogo: jogo.slug, params: { oficial: true } })} aria-label={`${t('store.jogo.trailer_oficial')}: ${item.nome}`}>
+                <img className="ls-player__img" src={item.thumb} alt="" decoding="async" />
+                <span className="ls-player__play"><Ico nome="play" cheio /></span>
+                <span className="ls-player__rotulo">{item.nome} · {t('store.jogo.trailer_oficial')}</span>
+              </a>
+            )
+        )}
         {item.tipo === 'arquivo' && <video key={item.src} className="ls-player__img" src={item.src} poster={jogo.capa} autoPlay muted loop playsInline controls onPlay={() => registrarEvento('trailer', { jogo: jogo.slug })} />}
       </div>
       {itens.length > 1 && (
         <div className="ls-player__trilho">
           {itens.map((it, i) => (
             <button key={`${it.tipo}-${i}`} type="button" className={`ls-player__thumb${i === atual ? ' is-on' : ''}`} onClick={() => escolher(i)}
-              aria-label={it.tipo === 'video' ? t('store.jogo.trailer') : t('store.jogo.midia', { n: i + 1 })} aria-current={i === atual}>
+              aria-label={it.tipo === 'video' || it.tipo === 'hls' ? (it.nome || t('store.jogo.trailer')) : t('store.jogo.midia', { n: i + 1 })} aria-current={i === atual}>
               <ImagemComReserva src={it.thumb} />
-              {(it.tipo === 'video' || it.tipo === 'arquivo') && <span className="ls-player__thumb-play"><Ico nome="play" cheio /></span>}
+              {(it.tipo === 'video' || it.tipo === 'arquivo' || it.tipo === 'hls') && <span className="ls-player__thumb-play"><Ico nome="play" cheio /></span>}
             </button>
           ))}
         </div>
@@ -392,7 +420,7 @@ export function PlayerMidia({ jogo }) {
           <Ico nome="play" cheio />{t('store.jogo.no_youtube')}
         </a>
       )}
-      {!yt && !jogo.videos?.length && <p className="ls-player__nota">{t('store.jogo.sem_trailer')}</p>}
+      {!yt && !jogo.videos?.length && !jogo.trailers?.length && <p className="ls-player__nota">{t('store.jogo.sem_trailer')}</p>}
     </div>
   )
 }

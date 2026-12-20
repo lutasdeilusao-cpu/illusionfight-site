@@ -2,13 +2,13 @@
 // preço grande no topo com desconto e prazo, compra em um toque, demo no
 // navegador, "compre junto", mais do mesmo estúdio e jogos parecidos.
 // No celular a compra fica numa barra presa embaixo, acima das abas.
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
 import { BotaoCarrinho, BotaoDesejo, Capa, CardJogo, Ico, MolduraLoja, ParteDoDev, PlayerMidia, Preco, Relogio, Selos, useAviso } from './componentes'
 import {
-  ROTA_LOJA, compraSimulada, capaDoJogo, descontoAtivo, formatarPreco, idDoYoutube, jogoPorSlug, nomeDoJogo, pacoteDe, precoDoPacote,
+  ROTA_LOJA, compraSimulada, miniDaArte, capaDoJogo, descontoAtivo, formatarPreco, idDoYoutube, jogoPorSlug, nomeDoJogo, pacoteDe, precoDoPacote,
   precoFinal, registrarEvento, textoDoJogo, urlDaDemo, useCarrinho, useCatalogo, vendavel,
 } from './loja'
 import './LdiStore.css'
@@ -52,6 +52,8 @@ export default function StoreJogo() {
   const tx = textoDoJogo(jogo, locale)
   // Artes do jogo para os banners da página: galeria, depois capa.
   const artes = [...(jogo.galeria || []), jogo.capa].filter(Boolean)
+  // Capturas de tela de verdade (as artes largas do jogo), para a galeria.
+  const capturas = (jogo.galeria || []).filter(src => /\/ss_|1920x1080|unsplash/.test(src))
   const arte = (i) => (artes.length ? artes[i % artes.length] : null)
   const final = precoFinal(jogo)
   const d = descontoAtivo(jogo)
@@ -98,12 +100,20 @@ export default function StoreJogo() {
   const classificacao = jogo.classificacao === 'L' ? t('store.jogo.classificacao_l') : t('store.jogo.classificacao_n', { n: jogo.classificacao })
   const detalhes = [
     [t('store.jogo.estudio'), `${jogo.estudio}${jogo.pais ? ` · ${jogo.pais}` : ''}`],
-    [t('store.jogo.lancamento'), jogo.situacao === 'em_breve' ? `${t('store.jogo.situacao.em_breve')} · ${jogo.lancamento}` : jogo.lancamento],
+    jogo.publicadoras?.length ? [t('store.jogo.publicadoras'), jogo.publicadoras.join(', ')] : null,
+    [t('store.jogo.lancamento'), jogo.situacao === 'em_breve'
+      ? (jogo.lancadoEm ? t('store.jogo.em_breve_aqui') : [t('store.jogo.situacao.em_breve'), dataLegivel(jogo.lancamento, locale)].filter(Boolean).join(' · '))
+      : dataLegivel(jogo.lancamento, locale)],
+    jogo.lancadoEm ? [t('store.jogo.lancado_pc'), dataLegivel(jogo.lancadoEm, locale)] : null,
     [t('store.jogo.plataformas'), (jogo.plataformas || []).map(p => t(`store.plataformas.${p}`)).join(', ')],
     [t('store.jogo.modos'), (jogo.modos || []).map(m => t(`store.modos.${m}`)).join(', ')],
-    [t('store.jogo.idiomas'), (jogo.idiomas || []).map(i => t(`store.idiomas.${i}`)).join(', ')],
+    [t('store.jogo.idiomas'), [
+      (jogo.idiomas || []).map(i => t(`store.idiomas.${i}`)).join(', '),
+      jogo.idiomasTotal > (jogo.idiomas || []).length ? t('store.jogo.idiomas_mais', { n: jogo.idiomasTotal - (jogo.idiomas || []).length }) : '',
+    ].filter(Boolean).join(' ')],
+    jogo.controle ? [t('store.jogo.controle'), t(`store.jogo.controle_${jogo.controle}`)] : null,
     [t('store.jogo.classificacao'), classificacao],
-  ].filter(([, v]) => v)
+  ].filter(Boolean).filter(([, v]) => v)
   const temPc = (jogo.plataformas || []).some(p => ['windows', 'mac', 'linux'].includes(p))
 
   return (
@@ -212,6 +222,7 @@ export default function StoreJogo() {
         <nav className="ls-jogo-secoes" aria-label={nome}>
           <a href="#sobre">{t('store.jogo.sobre')}</a>
           {tx.recursos?.length > 0 && <a href="#destaques">{t('store.jogo.recursos')}</a>}
+          {capturas.length >= 6 && <a href="#galeria">{t('store.jogo.galeria')}</a>}
           <a href="#detalhes">{t('store.jogo.detalhes')}</a>
           {(doEstudio.length > 0 || parecidos.length > 0) && <a href="#mais">{t('store.jogo.mais')}</a>}
         </nav>
@@ -245,6 +256,9 @@ export default function StoreJogo() {
           </section>
         )}
 
+        {/* Galeria completa: todas as capturas, abrem em tela cheia. */}
+        {capturas.length >= 6 && <GaleriaJogo capturas={capturas} nome={nome} slug={jogo.slug} />}
+
         {/* Faixa de arte: respiro visual com a frase do jogo e a demo à mão. */}
         <section className="ls-jogo-faixa">
           {arte(0) && <img src={arte(0)} alt="" loading="lazy" decoding="async" />}
@@ -262,6 +276,17 @@ export default function StoreJogo() {
           <dl className="ls-jogo-detalhes__grade">
             {detalhes.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
           </dl>
+          {jogo.requisitos && (
+            <div className="ls-jogo-requisitos">
+              <h3>{t('store.jogo.requisitos')}</h3>
+              <dl>
+                {['so', 'cpu', 'ram', 'video', 'espaco'].filter(k => jogo.requisitos[k]).map(k => (
+                  <div key={k}><dt>{t(`store.jogo.req_${k}`)}</dt><dd>{jogo.requisitos[k]}</dd></div>
+                ))}
+              </dl>
+            </div>
+          )}
+          {jogo.autorizado && <p className="ls-jogo-credito">{t('store.jogo.credito_parceiro', { estudio: jogo.estudio })}</p>}
           <ul className="ls-garantias ls-jogo-detalhes__garantias">
             <li><Ico nome="baixar" /><span><b>{t('store.garantias.sem_drm')}</b>{t('store.garantias.sem_drm_sub')}</span></li>
             <li><Ico nome="relogio" /><span><b>{t('store.garantias.reembolso')}</b>{t('store.garantias.reembolso_sub')}</span></li>
@@ -297,5 +322,60 @@ export default function StoreJogo() {
 
       <Aviso />
     </MolduraLoja>
+  )
+}
+
+// Data AAAA-MM-DD no jeito de cada idioma ("10 de set. de 2025"); ano sozinho fica como está.
+function dataLegivel(valor, locale) {
+  if (!valor || !/^\d{4}-\d{2}-\d{2}$/.test(valor)) return valor
+  const [a, m, d] = valor.split('-').map(Number)
+  const loc = locale === 'en' ? 'en-US' : locale === 'es' ? 'es-ES' : 'pt-BR'
+  return new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(Date.UTC(a, m - 1, d))
+}
+
+// Galeria em grade; um toque abre a captura em tela cheia, com setas e teclado.
+function GaleriaJogo({ capturas, nome, slug }) {
+  const { t } = useLanguage()
+  const [aberta, setAberta] = useState(-1)
+  const total = capturas.length
+  const ir = (passo) => setAberta(i => (i + passo + total) % total)
+
+  useEffect(() => {
+    if (aberta < 0) return undefined
+    const tecla = (e) => {
+      if (e.key === 'Escape') setAberta(-1)
+      if (e.key === 'ArrowRight') ir(1)
+      if (e.key === 'ArrowLeft') ir(-1)
+    }
+    window.addEventListener('keydown', tecla)
+    const antes = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => { window.removeEventListener('keydown', tecla); document.body.style.overflow = antes }
+  }, [aberta]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const abrir = (i) => { setAberta(i); registrarEvento('midia', { jogo: slug, params: { i, galeria: true } }) }
+
+  return (
+    <section id="galeria" className="ls-jogo-galeria">
+      <header><span className="ls-rotulo">{t('store.jogo.galeria_rotulo', { n: total })}</span><h2 className="ls-titulo">{t('store.jogo.galeria')}</h2></header>
+      <ul>
+        {capturas.map((src, i) => (
+          <li key={src} className={i === 0 ? 'is-grande' : ''}>
+            <button type="button" onClick={() => abrir(i)} aria-label={t('store.jogo.midia', { n: i + 1 })}>
+              <img src={i === 0 ? src : miniDaArte(src)} alt="" loading="lazy" decoding="async" />
+            </button>
+          </li>
+        ))}
+      </ul>
+      {aberta >= 0 && (
+        <div className="ls-galeria-tela" role="dialog" aria-modal="true" aria-label={`${nome} · ${t('store.jogo.galeria')}`} onClick={() => setAberta(-1)}>
+          <img src={capturas[aberta]} alt={t('store.jogo.midia', { n: aberta + 1 })} onClick={e => e.stopPropagation()} />
+          <button type="button" className="ls-galeria-tela__seta is-antes" onClick={e => { e.stopPropagation(); ir(-1) }} aria-label={t('store.jogo.anterior')}>‹</button>
+          <button type="button" className="ls-galeria-tela__seta is-depois" onClick={e => { e.stopPropagation(); ir(1) }} aria-label={t('store.jogo.proxima')}>›</button>
+          <button type="button" className="ls-galeria-tela__fechar" onClick={() => setAberta(-1)} aria-label={t('store.jogo.fechar')}>×</button>
+          <span className="ls-galeria-tela__conta">{aberta + 1} / {total}</span>
+        </div>
+      )}
+    </section>
   )
 }

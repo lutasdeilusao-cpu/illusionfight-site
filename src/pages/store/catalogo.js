@@ -159,26 +159,55 @@ export const JOGOS_LDI = [
 
 // ── Parceiros em destaque ───────────────────────────────────────
 // Machick 2 (DeadPixel, estúdio brasileiro): o Isaias liberou mostrar na rota
-// pública com nome, arte e vídeos oficiais (20/12/2026), para apresentar a loja
-// ao estúdio. Arte e vídeos vêm da página oficial na Steam (app 3449040),
-// servidos de lá. Ainda não está à venda aqui: aparece como "em breve".
+// pública (20/12/2026) e o estúdio autorizou trazer a página da Steam inteira:
+// capturas, trailers, descrição e ficha técnica (app 3449040). Tudo servido
+// direto da Steam, nada pesado no repositório. Ainda não está à venda aqui:
+// aparece como "em breve". Textos reescritos com as nossas palavras a partir
+// da página oficial e do material de imprensa do estúdio.
 const STEAM_MACHICK = 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3449040'
+const STEAM_VIDEO = 'https://video.fastly.steamstatic.com/store_trailers/3449040'
+const STEAM_TRAILER_CAPA = 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps'
+const capturaMachick = (h) => `${STEAM_MACHICK}/${h}/ss_${h}.1920x1080.jpg`
 export const JOGOS_PARCEIROS = [
   {
     slug: 'machick-2',
     nome: 'Machick 2',
     estudio: 'DeadPixel',
+    publicadoras: ['DeadPixel', 'Vsoo Games'],
     pais: 'BR',
     origem: 'parceiro',
     destaque: true,
     fixoNoBanner: true,
+    autorizado: true,
+    paginaOficial: 'https://store.steampowered.com/app/3449040/',
     capa: `${STEAM_MACHICK}/db9fb740f0c8fe4eb7e5e6932d4782615131eca6/capsule_616x353.jpg`,
     capaTemLogo: true,
     galeria: [
       `${STEAM_MACHICK}/de75d85cf78264b345e82c196a5075fb48983213/page_bg_raw.jpg`,
+      ...[
+        'f4d4ea3017ac4420c94472d1a2c87527debebab6',
+        '2a1284726453cb9491bbf2a8ec5a89a92595b1d7',
+        '270455526ad0e4f4274372eaed2a4d2ba26cb1e1',
+        'c839bacfc26de435ae60a966df1d66853e2858a2',
+        '547d604b9d1411592e36bf8d7b347f4a9a02ed8d',
+        'b86930b11be87d69d824b889110df4065b4e7d18',
+        'cbfc249ed7e8223de747ed12c25c2dc875f591e7',
+        'c4b84711dd90e4c2501f47c80c6a4918e4a6e376',
+        'd065832e8ab72d021ec21633821594fd08bc05c5',
+        '85c47d3b3b483afb6173e894ae70ae6123480cce',
+      ].map(capturaMachick),
       `${STEAM_MACHICK}/extras/78690d416fa9bd5fe4d0766714eeaa6a.webp`,
       `${STEAM_MACHICK}/extras/b88e8c37e1af4706e6266f276045b219.webp`,
       `${STEAM_MACHICK}/extras/c9f922e0fc7c2b8ddc5a2b972fc7ca13.webp`,
+    ],
+    // Trailers oficiais. A Steam só entrega em HLS (m3u8): toca direto no
+    // Safari, iPhone e nos navegadores com HLS nativo; nos outros o player
+    // mostra a capa e um link para assistir na página oficial.
+    trailers: [
+      { nome: 'Melhor Que Nunca', capa: `${STEAM_TRAILER_CAPA}/257290883/2213d2f532f801115037f20c31d9523ac53823ec/movie_600x337.jpg`, hls: `${STEAM_VIDEO}/130033301/c10b41ec278f608be3ec03808c7eb3d992af69ad/1771572068/hls_264_master.m3u8` },
+      { nome: 'Launch Trailer', capa: `${STEAM_TRAILER_CAPA}/257195593/bf16ce8bc7c1083f4fc61bb148eee91e249a04d2/movie_600x337.jpg`, hls: `${STEAM_VIDEO}/1824640056/5f4bf6e5911877ebe6e06fe92b45654c7a814e11/1757503375/hls_264_master.m3u8` },
+      { nome: 'Trailer de Lançamento', capa: `${STEAM_TRAILER_CAPA}/257167980/62c3aa45761a7c9fdad372550e693e31783b5c59/movie_600x337.jpg`, hls: `${STEAM_VIDEO}/790558410/06c28f00a184266d5a334aa1b4877b552f134073/1752273460/hls_264_master.m3u8` },
+      { nome: 'Trailer de Gameplay', capa: `${STEAM_TRAILER_CAPA}/257193889/07e2c54ed2a7bf69f9395d24ee3b57149c1805fb/movie_600x337.jpg`, hls: `${STEAM_VIDEO}/835243975/2d5ca846b1f3cacc70135ae15fe0fa1e4f79fcc7/1757136078/hls_264_master.m3u8` },
     ],
     videos: [
       `${STEAM_MACHICK}/extras/07d209d62c543ebfed5009f8dffd3f6d.webm`,
@@ -190,36 +219,70 @@ export const JOGOS_PARCEIROS = [
     plataformas: ['windows'],
     modos: ['solo'],
     idiomas: ['pt', 'en', 'es'],
+    idiomasTotal: 30,
+    controle: 'total',
     preco: null,
     situacao: 'em_breve',
-    lancamento: '2025',
+    lancamento: '2025-09-10',
+    lancadoEm: '2025-09-10', // já lançado no PC; aqui na loja ainda "em breve"
     classificacao: '10',
+    requisitos: { so: 'Windows 10 64-bit', cpu: '2,5 GHz', ram: '4 GB', video: 'DirectX 11', espaco: '1 GB' },
     textos: {
       pt: {
         tagline: 'Galinhas magas, sapos furiosos e uma varinha que você monta do seu jeito.',
         sobre: [
-          'A continuação do caótico Machick, feita pelo estúdio brasileiro DeadPixel. Um roguelike de sobrevivência em que você monta a sua varinha mágica, funde feitiços, equipa acessórios e encara hordas de sapos e chefes gigantes.',
-          'Arte desenhada à mão, humor absurdo e um mundo de combinações: cada partida vira uma build nova.',
+          'A continuação do caótico Machick, feita pelo estúdio brasileiro DeadPixel. Um roguelike de sobrevivência em que você monta a própria varinha e a própria build para virar a galinha mais caótica do campo de batalha.',
+          'Junte combinações para varrer hordas de sapos famintos, evolua cada habilidade até a versão mais destrutiva e funda feitiços em misturas que ninguém esperava.',
+          'Abra os baús espalhados pelo mapa e encontre acessórios bizarros vindos de universos paralelos: cada um muda o jeito de jogar e soma bônus à partida.',
+          'Reúna os fragmentos das relíquias sagradas do panteão das galinhas e solte esse poder na hora certa.',
+          'No fim, encare chefes e monstros gigantes e derrube os pilares que sustentam a realidade corrompida dos sapos. Cada partida é diferente da anterior.',
         ],
-        recursos: ['24 habilidades com 3 evoluções cada', '20 pintinhos jogáveis e 12 skins', 'Mais de 1 bilhão de combinações de varinha', '11 fases, mais de 60 inimigos e chefes únicos'],
+        recursos: [
+          'Monte a sua varinha: mais de 1 bilhão de combinações',
+          '24 habilidades com 3 evoluções cada e 12 fusões',
+          'Acessórios de universos paralelos que mudam a partida',
+          'Relíquias do panteão das galinhas com poderes únicos',
+          '20 pintinhos jogáveis e 12 skins',
+          '11 fases, mais de 60 inimigos e chefes gigantes',
+        ],
         curadoria: 'Um dos indies brasileiros mais queridos dos últimos anos: caos na medida, build que vicia e muito humor.',
       },
       en: {
         tagline: 'Wizard chickens, furious frogs and a wand you build your own way.',
         sobre: [
-          'The sequel to the chaotic Machick, made by Brazilian studio DeadPixel. A roguelike survivor where you craft your magic wand, fuse spells, equip gear and take on hordes of frogs and giant bosses.',
-          'Hand-drawn art, absurd humor and a world of combinations: every run becomes a new build.',
+          'The sequel to the chaotic Machick, made by Brazilian studio DeadPixel. A roguelike survivor where you craft your own wand and your own build to become the most chaotic chicken on the battlefield.',
+          'Stack combinations to sweep away hordes of hungry frogs, evolve every skill into its most destructive form and fuse spells into mixes nobody saw coming.',
+          'Open the chests scattered across the map to find bizarre gear from parallel universes: each piece changes how you play and adds bonuses to the run.',
+          'Gather the fragments of the sacred relics of the chicken pantheon and unleash their power at the right moment.',
+          'Then face giant bosses and monsters and bring down the pillars holding up the frogs\' corrupted reality. No two runs are alike.',
         ],
-        recursos: ['24 skills with 3 evolutions each', '20 playable chicks and 12 skins', 'Over 1 billion wand combinations', '11 stages, 60+ enemies and unique bosses'],
+        recursos: [
+          'Build your wand: over 1 billion combinations',
+          '24 skills with 3 evolutions each and 12 fusions',
+          'Gear from parallel universes that changes the run',
+          'Relics of the chicken pantheon with unique powers',
+          '20 playable chicks and 12 skins',
+          '11 stages, 60+ enemies and giant bosses',
+        ],
         curadoria: 'One of the most beloved Brazilian indies of recent years: just the right chaos, addictive builds and plenty of humor.',
       },
       es: {
         tagline: 'Gallinas magas, sapos furiosos y una varita que armas a tu manera.',
         sobre: [
-          'La secuela del caótico Machick, hecha por el estudio brasileño DeadPixel. Un roguelike de supervivencia donde armas tu varita mágica, fusionas hechizos, equipas accesorios y enfrentas hordas de sapos y jefes gigantes.',
-          'Arte dibujado a mano, humor absurdo y un mundo de combinaciones: cada partida se vuelve una build nueva.',
+          'La secuela del caótico Machick, hecha por el estudio brasileño DeadPixel. Un roguelike de supervivencia donde armas tu propia varita y tu propia build para ser la gallina más caótica del campo de batalla.',
+          'Junta combinaciones para barrer hordas de sapos hambrientos, evoluciona cada habilidad hasta su versión más destructiva y fusiona hechizos en mezclas que nadie esperaba.',
+          'Abre los cofres repartidos por el mapa y encuentra accesorios extraños de universos paralelos: cada uno cambia tu forma de jugar y suma bonos a la partida.',
+          'Reúne los fragmentos de las reliquias sagradas del panteón de las gallinas y libera su poder en el momento justo.',
+          'Al final, enfrenta jefes y monstruos gigantes y derriba los pilares que sostienen la realidad corrompida de los sapos. Ninguna partida es igual a otra.',
         ],
-        recursos: ['24 habilidades con 3 evoluciones cada una', '20 pollitos jugables y 12 skins', 'Más de mil millones de combinaciones de varita', '11 fases, más de 60 enemigos y jefes únicos'],
+        recursos: [
+          'Arma tu varita: más de mil millones de combinaciones',
+          '24 habilidades con 3 evoluciones cada una y 12 fusiones',
+          'Accesorios de universos paralelos que cambian la partida',
+          'Reliquias del panteón de las gallinas con poderes únicos',
+          '20 pollitos jugables y 12 skins',
+          '11 fases, más de 60 enemigos y jefes gigantes',
+        ],
         curadoria: 'Uno de los indies brasileños más queridos de los últimos años: caos a la medida, builds adictivas y mucho humor.',
       },
     },

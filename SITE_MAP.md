@@ -1,7 +1,7 @@
 # ILLUSIONFIGHT.COM — MAPA DO SITE E DO PROJETO
 
 > Referência do estado atual do projeto para navegação humana e contexto de IA.
-> `SITE_VERSION` **10.488.13**.
+> `SITE_VERSION` **10.488.14**.
 > Última atualização: 19/12/2026.
 > Este documento descreve só o que existe hoje. Histórico de mudanças não pertence aqui.
 > Regras de trabalho, arquivos proibidos e decisões arquiteturais: `AGENTS.md`.
@@ -140,7 +140,7 @@ Componentes montados globalmente por `App.jsx`: `AnalyticsPageView`, `AfinidadeT
 | `/ldi-store/painel-demo` | Painel do desenvolvedor em demonstração: vendas simuladas a cada minuto, 90%, saque, SDK, IA de exemplo | `src/pages/store/StorePainelDemo.jsx` | Público |
 | `/ldi-store/launcher` | LDI Store Launcher: página simulada, download "em breve" | `src/pages/store/StoreLauncher.jsx` | Público |
 | `/ldi-store/:slug/demo` | Demo WebGL do jogo no navegador (origem separada, iframe com sandbox) | `src/pages/store/StoreDemo.jsx` | Público |
-| `/ldi-store/:slug` | Página de venda do jogo: preço grande, trailer do YouTube, compra, carrinho, demo, compre junto, mais do estúdio, parecidos, 90% para quem fez | `src/pages/store/StoreJogo.jsx` | Público |
+| `/ldi-store/:slug` | Página de venda do jogo: preço grande, trailers (YouTube, vídeo ou HLS oficial), galeria em tela cheia, ficha com idiomas, controle e requisitos, compra, carrinho, demo, compre junto, mais do estúdio, parecidos, 90% para quem fez | `src/pages/store/StoreJogo.jsx` | Público |
 | `/ldi-store/desejos` | Lista de desejos (no aparelho; com conta, em `store_desejos`) | `src/pages/store/StoreDesejos.jsx` | Público |
 | `/ldi-store/criador` | Painel do criador: só estúdio convidado (linha ativa em `store_parceiros`) | `src/pages/store/StoreCriador.jsx` | Parceiro |
 | `/ldi-store/central` | Central da loja (sem link em lugar nenhum): submissões, todas as lojas, jogos, pedidos e eventos. Quem não é admin vê a página 404 | `src/pages/store/StoreCentral.jsx` | Só admin |
@@ -447,7 +447,7 @@ Fonte única: `src/config/version.js`. Versão atual de cada módulo.
 
 | Constante | Módulo | Versão |
 |---|---|---:|
-| `SITE_VERSION` | Site global | **10.488.13** |
+| `SITE_VERSION` | Site global | **10.488.14** |
 | `PP_VERSION` | Pesadelo Particular | 2.3.2 |
 | `LDI_VERSION` | Lendas do LDI | **3.67.3** |
 | `JACK_PREVIEW_VERSION` | Jack Dream Beer (campanha Marelia 1951) | 0.14.17 |
