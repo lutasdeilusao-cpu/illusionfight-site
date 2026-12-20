@@ -31,6 +31,16 @@ begin
  update store_afiliados set status='encerrado' where id=af;
  assert store_processar(replace(e::text,'qc1','qc3')::jsonb)='ok';
  assert (select afiliado_id from store_pedidos where creem_order_id='qc3') is null;
+ -- Extrato do creator (079): só as vendas dele, sem dados do comprador.
+ if to_regprocedure('public.store_creator_vendas(integer)') is not null then
+   assert not has_function_privilege('anon','public.store_creator_vendas(integer)','execute');
+   perform set_config('request.jwt.claims', jsonb_build_object('sub', cr, 'role', 'authenticated')::text, true);
+   perform set_config('request.jwt.claim.sub', cr::text, true);
+   assert (select count(*) from store_creator_vendas(30) v where v.jogo_slug = j.slug and v.creator_centavos = p.creator_centavos) = 1;
+   perform set_config('request.jwt.claims', jsonb_build_object('sub', u, 'role', 'authenticated')::text, true);
+   perform set_config('request.jwt.claim.sub', u::text, true);
+   assert not exists(select from store_creator_vendas(30));
+ end if;
  -- Reembolso tira a venda dos ganhos.
  assert store_processar('{"id":"rc1","eventType":"refund.created","object":{"order":"qc1"}}')='revogado';
  assert (select status from store_pedidos where creem_order_id='qc1')='reembolsado';

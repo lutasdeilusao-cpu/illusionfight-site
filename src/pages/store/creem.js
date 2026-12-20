@@ -60,7 +60,7 @@ export function usePedidosAoVivo(userId, inicio) {
       // Ordenação estável quando duas compras chegam no mesmo instante.
       for (let de = 0; ativo && atual === versao; de += 500) {
         const { data, error } = await supabase.from('store_pedidos')
-          .select('id,criado_em,jogo_slug,modo,moeda,status,bruto_centavos,taxa_centavos,parceiro_centavos')
+          .select('id,criado_em,jogo_slug,parceiro_id,modo,moeda,status,pais,bruto_centavos,imposto_centavos,taxa_centavos,ldi_centavos,parceiro_centavos,creator_centavos,creator_percentual,afiliado_id')
           .eq('parceiro_id', userId).gte('criado_em', inicio)
           .order('criado_em', { ascending: false }).order('id').range(de, de + 499)
         if (!ativo || atual !== versao) return

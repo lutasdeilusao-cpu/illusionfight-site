@@ -104,7 +104,7 @@ function PainelParceiro({ parceiro, jogos, resumo, demo, userId, adminVendo, onJ
 
       {aba === 'resumo' && (
         <div className="lp-secao">
-          <VendasParceiro key={userId} userId={demo ? null : userId} jogos={jogos} parte={parte} />
+          <VendasParceiro key={userId} userId={demo ? null : userId} jogos={jogos} parte={parte} parceiro={parceiro} adminVendo={adminVendo} />
           <details className="vp-trafego">
             <summary>{t('store.vp.trafego')}</summary>
             <TabelaPorJogo linhas={resumo.por_jogo} nomeDe={nomeDe} extra={{ titulo: t('store.central.tabela.status'), valor: (l) => t(`store.criador.status.${jogos.find(j => j.slug === l.jogo_slug)?.status || 'rascunho'}`) }} />

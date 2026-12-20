@@ -16,6 +16,8 @@ import { Miniatura } from './VendasParceiro'
 import { BotaoCopiar, CampoCreator } from './creators'
 import { linkDoCreator } from './afiliados'
 import { emModoDemo } from './loja'
+import { deBanco, janela, naJanela, paraSimular, porDia, simular, somar, agrupar } from './financeiro'
+import { AvisoSimulacao, Caminho, ComoCalculamos, GraficoVendas, Kpis, SeletorFonte, Tabela, TabelaVendas, useFormatos } from './Extrato'
 import './LdiStore.css'
 
 const CONVITE = /^[a-f0-9]{32}$/
@@ -190,6 +192,8 @@ function PainelDoCreator({ dados, px, demo, onMudou }) {
         <Kpi rotulo={t('store.creators.kpi_por_copia')} valor={dinheiro(total.vendas ? Math.round(total.ganhos / total.vendas) : 0, locale, moeda)} />
       </div>
 
+      <VendasDoCreator jogos={jogos} demo={demo} />
+
       <section className="lc-lista">
         <h2 className="ls-titulo">{t('store.creators.meus_links')}</h2>
         {jogos.length === 0 && <p className="lp-vazio">{t('store.creators.sem_links')}</p>}
@@ -264,6 +268,58 @@ function Disponiveis({ lista, demo, onGerado }) {
         ))}
       </ul>
       {erro && <p className="lp-nota lp-nota--alerta" role="alert">{erro}</p>}
+    </section>
+  )
+}
+
+// Cada venda que veio dos links do creator: quando, jogo, país, valor e quanto ele ganhou.
+// Enquanto a loja é beta, a fonte "Simulação" mostra vendas de exemplo com as regras públicas.
+function VendasDoCreator({ jogos, demo }) {
+  const { t, dinheiro } = useFormatos()
+  const [reais, setReais] = useState([])
+  const [escolhida, setFonte] = useState('')
+  const [periodo, setPeriodo] = useState(30)
+  const [codigo, setCodigo] = useState('')
+  useEffect(() => {
+    if (demo) return
+    supabase.rpc('store_creator_vendas', { p_dias: 180 }).then(({ data, error }) => {
+      if (error) { console.warn('[LDI Store] extrato do creator', error.message); return }
+      setReais((data || []).map(p => ({ ...deBanco(p, { nomeDe: () => p.nome }), creatorNome: '' })))
+    })
+  }, [demo])
+  const simuladas = useMemo(() => simular(jogos.map(j => paraSimular({ slug: j.jogo_slug, nome: j.nome, parceiro_id: 'estudio', creatorPct: j.percentual, preco: j.preco, moeda: j.moeda })),
+    180, 'creator', { chanceCreator: 1, volume: 0.35 }), [jogos])
+  const fonte = escolhida || (reais.some(v => v.modo === 'real') ? 'real' : 'simulacao')
+  const daFonte = fonte === 'simulacao' ? simuladas : reais.filter(v => v.modo === fonte)
+  const moedas = [...new Set(daFonte.map(v => v.moeda))].sort()
+  const moeda = moedas.includes(codigo) ? codigo : moedas.includes('USD') ? 'USD' : moedas[0] || 'USD'
+  const base = daFonte.filter(v => v.moeda === moeda)
+  const atual = base.filter(v => naJanela(v, janela(periodo)))
+  const total = somar(atual)
+  const K = 'store.extrato.'
+  return (
+    <section className="lc-lista vp">
+      <h2 className="ls-titulo">{t(K + 'creator_titulo')}</h2>
+      <div className="vp-tools">
+        <SeletorFonte valor={fonte} onTrocar={setFonte} />
+        {moedas.length > 1 && <label>{t('store.vp.moeda')}<select value={moeda} onChange={(e) => setCodigo(e.target.value)}>{moedas.map(m => <option key={m}>{m}</option>)}</select></label>}
+        <div role="group" aria-label={t('store.vp.periodo')}>
+          {[7, 30, 90].map(n => <button key={n} type="button" aria-pressed={periodo === n} onClick={() => setPeriodo(n)}>{t('store.vp.dias', { n })}</button>)}
+        </div>
+      </div>
+      <AvisoSimulacao fonte={fonte} />
+      <Kpis total={total} moeda={moeda} escopo="creator" />
+      <Caminho total={total} moeda={moeda} escopo="creator" />
+      <GraficoVendas key={[periodo, fonte, moeda].join('/')} dias={porDia(base, periodo)} moeda={moeda} campo="creator" />
+      <Tabela linhas={agrupar(atual, v => v.jogo_slug)} colunas={[
+        { id: 'jogo', titulo: t(K + 'c_jogo'), valor: l => l.exemplo.jogo, mostra: l => <span className="vp-name"><Miniatura jogo={{ slug: l.chave }} />{l.exemplo.jogo}</span> },
+        { id: 'vendas', titulo: t(K + 'k_vendas'), valor: l => l.vendas },
+        { id: 'bruto', titulo: t(K + 'c_bruto'), valor: l => l.bruto, mostra: l => dinheiro(l.bruto, moeda) },
+        { id: 'pct', titulo: t(K + 'c_pct'), valor: l => l.exemplo.creatorPct, mostra: l => l.exemplo.creatorPct + '%' },
+        { id: 'voce', titulo: t(K + 'c_voce'), valor: l => l.creator, mostra: l => <b>{dinheiro(l.creator, moeda)}</b> },
+      ]} />
+      <TabelaVendas vendas={atual} escopo="creator" />
+      <ComoCalculamos />
     </section>
   )
 }

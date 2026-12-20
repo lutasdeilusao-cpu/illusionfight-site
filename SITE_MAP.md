@@ -1,7 +1,7 @@
 # ILLUSIONFIGHT.COM — MAPA DO SITE E DO PROJETO
 
 > Referência do estado atual do projeto para navegação humana e contexto de IA.
-> `SITE_VERSION` **10.489.9**.
+> `SITE_VERSION` **10.490.0**.
 > Última atualização: 20/12/2026.
 > Este documento descreve só o que existe hoje. Histórico de mudanças não pertence aqui.
 > Regras de trabalho, arquivos proibidos e decisões arquiteturais: `AGENTS.md`.
@@ -137,12 +137,12 @@ Componentes montados globalmente por `App.jsx`: `AnalyticsPageView`, `AfinidadeT
 | `store.illusionfight.com/conta`, `store.illusionfight.com/desejos` | Biblioteca com download privado e lista de desejos | `src/pages/store/Vitrine.jsx` | 10.489.6 |
 | `store.illusionfight.com/envie-seu-jogo` | Submissões protegidas por Turnstile | `src/pages/store/StoreEnvie.jsx` | 10.489.6 |
 | `store.illusionfight.com/carrinho`, `store.illusionfight.com/painel-demo`, `store.illusionfight.com/launcher`, `store.illusionfight.com/:slug/demo` | Carrinho, painel de demonstração, launcher e demo | `src/App.jsx` | 10.489.6 |
-| `store.illusionfight.com/criador` | Vendas diárias e por jogo do estúdio convidado, filtros de período, modo e moeda (10.489.6); aba Creators com a porcentagem por jogo, convite e lista de creators (10.489.6) | `src/pages/store/StoreCriador.jsx` | Parceiro ou admin da LDI Company |
-| `store.illusionfight.com/creator` | Creator da loja (afiliados): perfil, link próprio por jogo, cópias vendidas, ganho por cópia, aceite de convite do estúdio. `/creators` na loja redireciona pra cá; não é a área Creators do portal | `src/pages/store/StoreCreator.jsx`, `src/pages/store/creators.jsx`, `src/pages/store/afiliados.js` | 10.489.6 |
+| `store.illusionfight.com/criador` | Extrato do estúdio centavo a centavo (10.490.0): cada venda com data, hora, país, meio de pagamento, valor pago, imposto, taxa, comissão da LDI, comissão do creator e o que fica com o estúdio; saldo e taxa de saque; por jogo, por país e por hora; fonte Simulação, Teste ou Real. Aba Creators com a porcentagem por jogo, convite e lista de creators (10.489.6) | `src/pages/store/StoreCriador.jsx`, `src/pages/store/VendasParceiro.jsx`, `src/pages/store/Extrato.jsx`, `src/pages/store/financeiro.js` | Parceiro ou admin da LDI Company |
+| `store.illusionfight.com/creator` | Creator da loja (afiliados): perfil, link próprio por jogo, cópias vendidas, ganho por cópia, aceite de convite do estúdio, e cada venda dos links dele com jogo, data, hora, país, valor e comissão (10.490.0, RPC `store_creator_vendas` da migration 079). `/creators` na loja redireciona pra cá; não é a área Creators do portal | `src/pages/store/StoreCreator.jsx`, `src/pages/store/creators.jsx`, `src/pages/store/afiliados.js` | 10.489.6 |
 | `store.illusionfight.com/como-voce-recebe` | Guia de pagamentos | `src/pages/store/StoreComoRecebe.jsx` | 10.489.6 |
 | `store.illusionfight.com/` e iniciais por idioma, para quem não é admin nem convidado | Loja fechada (LOJA_FECHADA): página pública "em breve" indexada; o resto da loja só com login de admin ou convidado (migration 078) | `src/pages/store/PortaoLoja.jsx`, `src/pages/store/StoreEmBreve.jsx`, `src/pages/store/acessoLoja.js` | 10.489.8 |
 | `store.illusionfight.com/*` (caminho desconhecido) e `/central` para quem não é admin | 404 da própria loja, sem índice, com saída para o portal (antes caía no portal) | `src/pages/store/StoreNaoEncontrada.jsx` | 10.489.7 |
-| `store.illusionfight.com/central` | Central da loja (sem link em lugar nenhum): gráfico diário de visitas e interações em 7, 30 ou 90 dias, submissões, todas as lojas, jogos, pedidos e eventos. Quem não é admin vê a página 404 | `src/pages/store/StoreCentral.jsx` | Só admin |
+| `store.illusionfight.com/central` | Central da loja (sem link em lugar nenhum), 10.490.0: resumo financeiro (bruto, impostos, taxas, LDI, creators, estúdios, "para onde foi cada centavo", vendas por dia, candidatos a chamariz), cada venda com estúdio, jogo, data, hora, país e a conta aberta, estúdios, ranking de jogos com tendência, países e horários, filtros por estúdio, jogo e país, planilha CSV; fonte Simulação, Teste ou Real. Tráfego ao vivo (visitas e interações por dia), submissões, curadoria e lojas. Quem não é admin vê a página 404 | `src/pages/store/StoreCentral.jsx` | Só admin |
 | `/games/toptrumps` | Super Trunfo oficial (Confronto 6.7.16: foco espacial, inspeção do deck, retomada de partida, abertura clássica, cassino, torres com modificadores de replay, copas com ranking local, blefe, cofre, reações na mesa, toast de conquistas e controle de reset por slot) | `src/pages/games/TopTrumps/confronto/Confronto.jsx` | Público |
 | `/games/toptrumps/v2` | Redirect legado para `/games/toptrumps` | `Navigate` em `src/App.jsx` | Redirect |
 | `/games/toptrumps/lobby` | Redirect legado para o lobby compartilhado | `Navigate` em `src/App.jsx` | Redirect |
@@ -446,7 +446,7 @@ Fonte única: `src/config/version.js`. Versão atual de cada módulo.
 
 | Constante | Módulo | Versão |
 |---|---|---:|
-| `SITE_VERSION` | Site global | **10.489.9** |
+| `SITE_VERSION` | Site global | **10.490.0** |
 | `PP_VERSION` | Pesadelo Particular | 2.3.2 |
 | `LDI_VERSION` | Lendas do LDI | **3.67.3** |
 | `JACK_PREVIEW_VERSION` | Jack Dream Beer (campanha Marelia 1951) | 0.14.17 |

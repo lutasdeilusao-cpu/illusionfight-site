@@ -1,12 +1,19 @@
-import { useEffect, useMemo, useState, useRef } from 'react'
+// Vendas do estúdio, centavo a centavo: quanto o cliente pagou, imposto, taxa
+// do meio de pagamento, comissão da LDI, comissão do creator e o que sobra
+// para o estúdio, venda a venda e somado. Enquanto a loja é beta, a fonte
+// "Simulação" mostra vendas de exemplo calculadas com as regras públicas.
+import { useEffect, useMemo, useState } from 'react'
 import { useLanguage } from '../../context/LanguageContext'
+import { supabase } from '../../lib/supabase'
 import { usePedidosAoVivo } from './creem'
 import { JOGOS_LDI, JOGOS_PARCEIROS } from './catalogo'
-import { capaDoJogo, logoDoJogo, formatarPreco } from './loja'
-import { Kpi } from './painel'
+import { capaDoJogo, logoDoJogo } from './loja'
+import { agrupar, deBanco, hojeBrasilia, janela, naJanela, paraSimular, porDia, porHora, simular, somar, variacao } from './financeiro'
+import { AvisoSimulacao, Caminho, ComoCalculamos, GraficoHoras, GraficoVendas, Kpis, Saldo, SeletorFonte, Tabela, TabelaVendas, useFormatos } from './Extrato'
 import './VendasParceiro.css'
 
 const locais = new Map([...JOGOS_LDI, ...JOGOS_PARCEIROS].map(j => [j.slug, j]))
+const K = 'store.extrato.'
 
 export function Miniatura({ jogo }) {
   const { locale } = useLanguage()
@@ -22,169 +29,106 @@ export function Miniatura({ jogo }) {
   </span>
 }
 
-const zona = 'America/Sao_Paulo'
-const calendario = new Intl.DateTimeFormat('sv-SE', { timeZone: zona })
-const diaDe = data => calendario.format(new Date(data))
 const diaMs = 86400000
-const totais = () => ({ vendas: 0, bruto: 0, parte: 0 })
-function somar(total, pedido) {
-  total.vendas++
-  total.bruto += pedido.bruto_centavos
-  total.parte += pedido.parceiro_centavos
+
+/** Tendência contra o período anterior, em verde ou vermelho. */
+export function Tendencia({ v }) {
+  const { pct } = useFormatos()
+  if (!Number.isFinite(v) || v === 0) return <span>—</span>
+  return <span className={v > 0 ? 'ex-sobe' : 'ex-desce'}>{v > 0 ? '▲ ' : '▼ '}{pct(Math.abs(v))}</span>
 }
 
-function calcular(jogos, pedidos, hoje, periodo, filtro, modo, moeda) {
-  const fim = Date.parse(hoje)
-  const dias = Array.from({ length: periodo }, (_, i) => ({
-    dia: new Date(fim - (periodo - 1 - i) * diaMs).toISOString().slice(0, 10),
-    ...totais(), segmentos: new Map(),
-  }))
-  const porDia = new Map(dias.map(d => [d.dia, d]))
-  const catalogo = new Map()
-  const incluir = (slug, nome, registro) => {
-    if (!catalogo.has(slug)) catalogo.set(slug, { slug, registro: registro || { slug }, nome: nome || slug, cor: catalogo.size % 8, ...totais() })
-  }
-  jogos.forEach(j => incluir(j.slug, j.dados?.nome, j))
-  const total = totais()
-  const lista = []
-  for (const p of pedidos) {
-    incluir(p.jogo_slug)
-    const d = porDia.get(diaDe(p.criado_em))
-    if (!d || p.modo !== modo || p.moeda !== moeda) continue
-    const jogo = catalogo.get(p.jogo_slug)
-    if (p.status === 'pago') somar(jogo, p)
-    if (filtro && filtro !== p.jogo_slug) continue
-    lista.push(p)
-    if (p.status !== 'pago') continue
-    somar(total, p)
-    somar(d, p)
-    d.segmentos.set(jogo, (d.segmentos.get(jogo) || 0) + 1)
-  }
-  // A ordem das cores se mantém entre dias mesmo quando muda o primeiro jogo vendido.
-  dias.forEach(d => { d.segmentos = new Map([...d.segmentos].sort(([a], [b]) => a.cor - b.cor)) })
-  const ranking = [...catalogo.values()].sort((a, b) => b.vendas - a.vendas || a.nome.localeCompare(b.nome))
-  return { dias, ranking, total, lista, catalogo }
-}
-
-function Grafico({ dias, dinheiro, locale }) {
-  const { t } = useLanguage()
-  const scroll = useRef(null)
-  useEffect(() => { scroll.current.scrollLeft = scroll.current.scrollWidth }, [dias.length])
-  const [selecao, selecionar] = useState(null)
-  const ativo = dias.find(d => d.dia === selecao) || dias.findLast(d => d.vendas) || dias.at(-1)
-  const passo = Math.max(1, Math.ceil(Math.max(...dias.map(d => d.vendas)) / 4))
-  const max = passo * 4
-  const fmt = new Intl.DateTimeFormat(locale, { day: '2-digit', month: '2-digit', timeZone: 'UTC' })
-  const data = d => fmt.format(new Date(d.dia))
-  const detalhe = d => [data(d), ...Array.from(d.segmentos, ([j, n]) => j.nome + ' · ' + n), dinheiro(d.parte)].join(' | ')
-  return <figure className="vp-chart">
-    <figcaption>
-      <h2>{t('store.vp.dia')}</h2>
-      <span>{ativo === dias.at(-1) ? t('store.vp.hoje') : data(ativo)} · {t('store.criador.resumo.vendas')} {ativo.vendas} · <b>{dinheiro(ativo.parte)}</b></span>
-    </figcaption>
-    <div className="vp-scroll" ref={scroll}>
-      <div className={'vp-plot vp-p' + dias.length}>
-        <div className="vp-axis" aria-hidden="true">{[4,3,2,1,0].map(n => <span key={n}>{n * passo}</span>)}</div>
-        <div className="vp-bars">
-          {dias.map((d, i) => {
-            let topo = max
-            return <button type="button" key={d.dia} aria-label={detalhe(d)} title={detalhe(d)}
-              aria-pressed={ativo === d} onFocus={() => selecionar(d.dia)} onClick={() => selecionar(d.dia)}
-              onPointerEnter={e => { if (e.pointerType === 'mouse') selecionar(d.dia) }}>
-              <svg viewBox={'0 0 20 ' + max} preserveAspectRatio="none" aria-hidden="true">
-                {Array.from(d.segmentos, ([j, n]) => {
-                  topo -= n
-                  return <rect key={j.slug} className={'vp-c' + j.cor} width="20" height={n} y={topo} />
-                })}
-              </svg>
-              {(!d.vendas) && <i />}
-              {(i === dias.length - 1 || (i % (dias.length === 7 ? 1 : dias.length === 30 ? 5 : 10) === 0)) && <small>{data(d)}</small>}
-            </button>
-          })}
-        </div>
-      </div>
-    </div>
-    <div className="vp-detail">
-      {Array.from(ativo.segmentos, ([j, n]) => <span key={j.slug}><i className={'vp-dot vp-c'+j.cor} />{j.nome} · {n}</span>)}
-      {!ativo.vendas && <span>{t('store.vp.vendas')} · 0</span>}
-    </div>
-  </figure>
-}
-
-export default function VendasParceiro({ userId, jogos, parte }) {
-  const { t, locale } = useLanguage()
-  const [hoje, setHoje] = useState(() => diaDe(Date.now()))
-  useEffect(() => {
-    const timer = setInterval(() => setHoje(diaDe(Date.now())), 60000)
-    return () => clearInterval(timer)
-  }, [])
-  const inicio = new Date(Date.parse(hoje) - 89 * diaMs).toISOString().slice(0,10) + 'T00:00:00-03:00'
+export default function VendasParceiro({ userId, jogos, parte, parceiro, adminVendo }) {
+  const f = useFormatos()
+  const { t, dinheiro, pais } = f
+  const inicio = useMemo(() => new Date(Date.parse(hojeBrasilia()) - 179 * diaMs).toISOString().slice(0, 10) + 'T00:00:00-03:00', [])
   const { pedidos, erro, carregando, tentar } = usePedidosAoVivo(userId, inicio)
+  const [creators, setCreators] = useState(new Map())
+  useEffect(() => {
+    if (!userId) return
+    supabase.rpc('store_dev_afiliados', { p_parceiro: adminVendo || null })
+      .then(({ data }) => setCreators(new Map((data || []).map(a => [a.id, a.nome || a.email]))))
+  }, [userId, adminVendo])
   const [periodo, setPeriodo] = useState(30)
   const [filtro, setFiltro] = useState('')
-  const [ambiente, setAmbiente] = useState('')
+  const [escolhida, setFonte] = useState('')
   const [codigo, setCodigo] = useState('')
-  const [limite, setLimite] = useState(20)
-  const modo = ambiente || (pedidos.some(p => p.modo === 'real') ? 'real' : 'teste')
-  const moedas = [...new Set(pedidos.filter(p => p.modo === modo).map(p => p.moeda))].sort()
-  const moeda = moedas.includes(codigo) ? codigo : moedas[0] || 'USD'
-  const dinheiro = v => formatarPreco(v, locale, moeda)
-  const { dias, ranking, total, lista, catalogo } = useMemo(
-    () => calcular(jogos, pedidos, hoje, periodo, filtro, modo, moeda),
-    [jogos, pedidos, hoje, periodo, filtro, modo, moeda])
-  const mudar = setter => e => { setter(e.target.value); setLimite(20) }
-  const chave = 'store.criador.ao_vivo.'
+  const comissao = parceiro?.comissao_ldi ?? 100 - parte
+  const nomes = useMemo(() => new Map(jogos.map(j => [j.slug, j.dados?.nome || j.slug])), [jogos])
+  const nomeDe = (slug) => nomes.get(slug) || locais.get(slug)?.nome || slug
+  const dadosDe = (slug) => jogos.find(j => j.slug === slug)?.dados
+
+  const reais = useMemo(() => pedidos.map(p => deBanco(p, {
+    comissaoDe: () => comissao, nomeDe: (s) => nomes.get(s) || s, estudioDe: () => parceiro?.estudio, creatorDe: (id) => creators.get(id),
+  })), [pedidos, comissao, creators, parceiro, nomes])
+  const simuladas = useMemo(() => simular(jogos.map(j => paraSimular({
+    slug: j.slug, nome: j.dados?.nome, estudio: parceiro?.estudio, parceiro_id: parceiro?.user_id || 'estudio', comissao,
+    preco: j.preco_centavos, moeda: j.moeda, regionais: locais.get(j.slug)?.precosRegionais,
+  })), 180, 'dev' + (parceiro?.user_id || ''), { volume: 0.6 }), [jogos, parceiro, comissao])
+
+  const fonte = escolhida || (reais.some(v => v.modo === 'real') ? 'real' : 'simulacao')
+  const daFonte = fonte === 'simulacao' ? simuladas : reais.filter(v => v.modo === fonte)
+  const moedas = [...new Set(daFonte.map(v => v.moeda))].sort()
+  const moeda = moedas.includes(codigo) ? codigo : moedas.includes('USD') ? 'USD' : moedas[0] || 'USD'
+  const base = daFonte.filter(v => v.moeda === moeda && (!filtro || v.jogo_slug === filtro))
+  const atual = base.filter(v => naJanela(v, janela(periodo)))
+  const antes = new Map(agrupar(base.filter(v => naJanela(v, janela(periodo, 1))), v => v.jogo_slug).map(g => [g.chave, g]))
+  const total = somar(atual)
+  const tendencia = (l) => variacao(l.vendas, antes.get(l.chave)?.vendas || 0)
+
   if (carregando) return <p role="status">{t('store.criador.carregando')}</p>
   if (erro) return <p role="alert">{t('store.vp.erro')} <button onClick={tentar}>{t('store.vp.tentar')}</button></p>
+  const $ = (v) => dinheiro(v, moeda)
   return <div className="vp">
     <div className="vp-tools">
-      {filtro && <Miniatura jogo={catalogo.get(filtro)?.registro} />}
-      <label>{t(chave+'jogo')}
-        <select value={filtro} onChange={mudar(setFiltro)}>
-          <option value="">{t('store.vp.todos')} ({ranking.length})</option>
-          {ranking.map(j => <option key={j.slug} value={j.slug}>{j.nome}</option>)}
+      {filtro && <Miniatura jogo={{ slug: filtro, dados: dadosDe(filtro) }} />}
+      <label>{t('store.criador.ao_vivo.jogo')}
+        <select value={filtro} onChange={(e) => setFiltro(e.target.value)}>
+          <option value="">{t('store.vp.todos')} ({jogos.length})</option>
+          {jogos.map(j => <option key={j.slug} value={j.slug}>{nomeDe(j.slug)}</option>)}
         </select>
       </label>
-      <label>{t('store.vp.ambiente')}
-        <select value={modo} onChange={mudar(setAmbiente)}>
-          {['real','teste'].map(m => <option key={m} value={m}>{t('store.vp.'+m)}</option>)}
-        </select>
-      </label>
-      {moedas.length > 1 && <label>{t('store.vp.moeda')}<select value={moeda} onChange={mudar(setCodigo)}>
+      <SeletorFonte valor={fonte} onTrocar={setFonte} />
+      {moedas.length > 1 && <label>{t('store.vp.moeda')}<select value={moeda} onChange={(e) => setCodigo(e.target.value)}>
         {moedas.map(m => <option key={m}>{m}</option>)}
       </select></label>}
       <div role="group" aria-label={t('store.vp.periodo')}>
-        {[7,30,90].map(n => <button key={n} type="button" aria-pressed={periodo===n}
-          onClick={() => { setPeriodo(n); setLimite(20) }}>{t('store.vp.dias',{n})}</button>)}
+        {[7, 30, 90].map(n => <button key={n} type="button" aria-pressed={periodo === n} onClick={() => setPeriodo(n)}>{t('store.vp.dias', { n })}</button>)}
       </div>
     </div>
-    <div className="lp-kpis">
-      <Kpi rotulo={t('store.vp.vendas')} valor={total.vendas} />
-      <Kpi rotulo={t('store.vp.bruto')} valor={dinheiro(total.bruto)} />
-      <Kpi rotulo={t('store.criador.resumo.sua_parte')} valor={dinheiro(total.parte)} tom="ok" />
-      <Kpi rotulo={t('store.vp.media')} valor={dinheiro(total.vendas ? Math.round(total.bruto / total.vendas) : 0)} />
-    </div>
-    {modo === 'teste' && <p className="vp-warning">{t('store.vp.aviso')}</p>}
-    <Grafico key={[periodo,filtro,modo,moeda].join('/')} dias={dias} dinheiro={dinheiro} locale={locale} />
+    <AvisoSimulacao fonte={fonte} />
+    {moedas.length > 1 && <p className="lp-nota">{t(K + 'moedas_separadas')}</p>}
+    <Kpis total={total} moeda={moeda} escopo="dev" />
+    <Caminho total={total} moeda={moeda} escopo="dev" />
+    <GraficoVendas key={[periodo, filtro, fonte, moeda].join('/')} dias={porDia(base, periodo)} moeda={moeda} campo="parceiro" />
+    <Saldo vendas={daFonte} moeda={moeda} />
     <h2 className="ls-titulo">{t('store.vp.jogos')}</h2>
-    <div className="vp-ranking">
-      <div><span>{t(chave+'jogo')}</span><span>{t('store.criador.resumo.vendas')}</span><span>{t('store.vp.bruto')}</span><span>{t(chave+'sua_parte')}</span></div>
-      {ranking.map(j => <button type="button" key={j.slug} aria-pressed={filtro===j.slug}
-        onClick={() => { setFiltro(filtro===j.slug?'':j.slug); setLimite(20) }}>
-        <span className="vp-name"><Miniatura jogo={j.registro} /><span><i className={'vp-dot vp-c'+j.cor} />{j.nome}</span></span><span>{j.vendas}</span><span>{dinheiro(j.bruto)}</span><b>{dinheiro(j.parte)}</b>
-      </button>)}
+    <Tabela linhas={agrupar(atual, v => v.jogo_slug)} onLinha={(l) => setFiltro(filtro === l.chave ? '' : l.chave)} colunas={[
+      { id: 'jogo', titulo: t(K + 'c_jogo'), valor: l => nomeDe(l.chave), mostra: l => <span className="vp-name"><Miniatura jogo={{ slug: l.chave, dados: dadosDe(l.chave) }} />{nomeDe(l.chave)}</span> },
+      { id: 'vendas', titulo: t(K + 'k_vendas'), valor: l => l.vendas },
+      { id: 'bruto', titulo: t(K + 'c_bruto'), valor: l => l.bruto, mostra: l => $(l.bruto) },
+      { id: 'imposto', titulo: t(K + 'c_imposto'), valor: l => l.imposto, mostra: l => $(l.imposto) },
+      { id: 'taxa', titulo: t(K + 'c_taxa'), valor: l => l.taxa, mostra: l => $(l.taxa) },
+      { id: 'ldi', titulo: t(K + 'c_ldi'), valor: l => l.ldi, mostra: l => $(l.ldi) },
+      { id: 'creator', titulo: t(K + 'c_creator'), valor: l => l.creator, mostra: l => $(l.creator) },
+      { id: 'voce', titulo: t(K + 'c_voce'), valor: l => l.parceiro, mostra: l => <b>{$(l.parceiro)}</b> },
+      { id: 'tend', titulo: t(K + 'c_tendencia'), valor: tendencia, mostra: l => <Tendencia v={tendencia(l)} /> },
+    ]} />
+    <div className="ex-grade ex-grade--2">
+      <div className="ex-grade">
+        <h2 className="ls-titulo">{t(K + 'por_pais')}</h2>
+        <Tabela linhas={agrupar(atual, v => v.pais)} colunas={[
+          { id: 'pais', titulo: t(K + 'c_pais'), valor: l => pais(l.chave) },
+          { id: 'vendas', titulo: t(K + 'k_vendas'), valor: l => l.vendas },
+          { id: 'imposto', titulo: t(K + 'c_imposto'), valor: l => l.imposto, mostra: l => `${$(l.imposto)} (${f.pct(l.exemplo.aliquota)})` },
+          { id: 'voce', titulo: t(K + 'c_voce'), valor: l => l.parceiro, mostra: l => $(l.parceiro) },
+        ]} />
+      </div>
+      <GraficoHoras horas={porHora(atual)} />
     </div>
+    <h2 className="ls-titulo">{t(K + 'vendas_titulo')}</h2>
+    <TabelaVendas vendas={atual} escopo="dev" />
     <p className="lp-nota">{t('store.criador.resumo.regra', { pct: parte })}</p>
-    <h2 className="ls-titulo">{t(chave+'titulo')}</h2>
-    {lista.length ? <div className="lp-tabela-rola"><table className="lp-tabela">
-      <thead><tr>{['quando','jogo','bruto','taxa','sua_parte','status'].map(k => <th key={k}>{t(chave+k)}</th>)}</tr></thead>
-      <tbody>{lista.slice(0,limite).map(p => <tr key={p.id}>
-        <td>{new Date(p.criado_em).toLocaleString(locale,{timeZone:zona})}</td>
-        <td><span className="vp-name"><Miniatura jogo={catalogo.get(p.jogo_slug).registro} />{catalogo.get(p.jogo_slug).nome}</span></td><td>{dinheiro(p.bruto_centavos)}</td>
-        <td>−{dinheiro(p.taxa_centavos)}</td><td>{dinheiro(p.parceiro_centavos)}</td>
-        <td>{t(chave+'st_'+p.status)}</td>
-      </tr>)}</tbody>
-    </table></div> : <p className="lp-vazio">{t('store.vp.vazio')}</p>}
-    {lista.length > limite && <button className="if-btn if-btn--ghost" onClick={() => setLimite(limite+20)}>{t('store.vp.mais')}</button>}
+    <ComoCalculamos />
   </div>
 }
