@@ -45,7 +45,7 @@
       "trocar": "Cambiar",
       "beta": "LDI STORE · SIMULACIÓN",
       "fechar": "Cerrar cartera",
-      "regra": "Un cupón por pedido después de ofertas y paquetes. El carrito aplica el mejor descuento automáticamente. Todo se simula en este dispositivo.",
+      "regra": "Un cupón por pedido, tras ofertas y paquetes, solo en juegos cuyo desarrollador habilitó cupones de clientes. El descuento se divide proporcionalmente: 90% desarrollador, 10% tienda — la división 90/10 vale sobre el valor ya con descuento. Las misiones y logros nunca piden dinero: generan cupones.",
       "brasilia": "Hora de Brasilia",
       "simulada": "Hora simulada",
       "relogio": "Probar horarios",
@@ -89,7 +89,18 @@
       "linha": "Cupón · {nome}",
       "revisar": "El descuento cambió. Revisa el nuevo total.",
       "ganhou": "Cupón desbloqueado · {nome}",
-      "recibo": "Total simulado · {valor}"
+      "recibo": "Total simulado · {valor}",
+      "explorador": "Explorador",
+      "explorador_regra": "Logro por explorar 3 géneros. Uso único, válido por 30 días.",
+      "explorador_meta": "Explora 3 géneros diferentes.",
+      "demo5": "Demo jugada",
+      "demo5_regra": "Logro por jugar 5 minutos de demo. Uso único, válido por 30 días.",
+      "demo5_meta": "Juega 5 minutos de una demo.",
+      "missoes": "Misiones cumplidas",
+      "missoes_regra": "Logro por completar 3 misiones. Uso único, válido por 30 días.",
+      "missoes_meta": "Completa 3 misiones de la tienda.",
+      "sem_jogo_autorizado": "Ningún juego de este pedido acepta cupones",
+      "autorizado": "Este juego acepta cupones de clientes"
     },
     "creem": {
       "continuar": "Continuar con Creem · Demo",
@@ -463,7 +474,9 @@
         "travado": "Este juego está publicado. Para cambiarlo, habla con LDI.",
         "demo": "Demo jugable en el navegador (WebGL, .zip)",
         "demo_ajuda": "Opcional. Quien visite la página juega la demo sin descargar nada. Se guarda en el R2 de LDI.",
-        "demo_escolhida": "{nome} elegido. La subida al R2 llega en la próxima etapa."
+        "demo_escolhida": "{nome} elegido. La subida al R2 llega en la próxima etapa.",
+        "cupons": "Aceptar cupones de clientes en este juego",
+        "cupons_ajuda": "Quiero habilitar cupones para mi juego — ayuda a vender. El descuento del cupón se divide proporcionalmente: tú cubres el 90% y la tienda el 10%, así la división 90/10 del neto sigue valiendo sobre el valor ya con descuento. Si está apagado, ningún cupón vale en este juego."
       },
       "repasse": {
         "titulo": "Cómo cobras",
@@ -1170,6 +1183,12 @@
         },
         "excecao": "LDI solo ve las ventas hechas en la propia LDI Store. La excepción es un juego publicado con LDI como publisher (port), y solo ese juego, como dice el contrato.",
         "perdeu": "Si pierdes la clave, ni LDI puede abrir esos datos. Solo vuelve a importarlos."
+      },
+      "cupons": {
+        "titulo": "Cupones de clientes",
+        "texto": "Tú eliges, por juego, si aceptas cupones que los jugadores ganan en misiones y logros. El descuento se divide proporcionalmente: 90% tú, 10% la tienda — la división 90/10 vale sobre el valor ya con descuento.",
+        "ligado": "Cupones habilitados en este juego",
+        "desligado": "Cupones apagados en este juego"
       }
     },
     "beta": {

@@ -247,7 +247,13 @@ export function contaDoCarrinho(slugs, jogos, preferida = 'BRL') {
     const { soma, total } = precoDoPacote(p, itens)
     return t + soma - total
   }, 0)
-  return { itens, moeda, cheio, ofertas: cheio - comOferta, pacotes, descPacotes, total: comOferta - descPacotes }
+  const total = comOferta - descPacotes
+  // Cupom de cliente só vale em jogo que o dev autorizou (aceitaCupons).
+  // Jogos da própria LDI já nascem autorizados; parceiro precisa optar no painel.
+  const elegiveis = itens.filter(j => j.aceitaCupons === true || (j.aceitaCupons == null && j.origem === 'ldi'))
+  const somaElegivel = elegiveis.reduce((t, j) => t + (precoFinal(j) || 0), 0)
+  const totalElegivelCupons = comOferta > 0 ? Math.round(total * somaElegivel / comOferta) : 0
+  return { itens, moeda, cheio, ofertas: cheio - comOferta, pacotes, descPacotes, total, totalElegivelCupons, jogosComCupom: elegiveis.map(j => j.slug) }
 }
 
 // ── Catálogo ────────────────────────────────────────────────────

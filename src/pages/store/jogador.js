@@ -223,9 +223,17 @@ export function useFeitos(fn) {
 // Apenas para a simulação local. Valores em centavos, sempre sobre o
 // subtotal já reduzido por ofertas e pacotes. O relógio só afeta cupons.
 const HORA = 3600000
+// Modelo do Isaias (20/12): toda ação do jogador (XP, missão, conquista)
+// aponta para ganhar cupom; o cupom só vale em jogo que o dev autorizou
+// (aceitaCupons) e o desconto é dividido proporcionalmente — dev arca com
+// 90% e loja com 10%, ou seja, a divisão 90/10 do líquido vale sobre o
+// valor já com desconto. Um cupom por compra, teto por cupom.
 export const CUPONS = [
   { id: 'boas', valor: 300, minimo: 1400 },
   { id: 'favorito', pct: 10, teto: 800, conquista: 'primeiro_desejo', permanente: true },
+  { id: 'explorador', pct: 5, teto: 500, conquista: 'explorador', dias: 30 },
+  { id: 'demo5', pct: 10, teto: 1000, conquista: 'demo_5min', dias: 30 },
+  { id: 'missoes', pct: 10, teto: 1000, conquista: 'missoes3', dias: 30 },
   { id: 'almoco', valor: 600, minimo: 2000, inicio: 11, fim: 15 },
   { id: 'cinema', pct: 25, teto: 1200, conquista: 'cinefilo', inicio: 18, fim: 23 },
   { id: 'dupla', valor: 800, minimo: 2500, missao: 'comparar', horas: 24, quantidade: 2 },
@@ -244,6 +252,7 @@ export function horaLoja(instante) {
 export function calcularCupons(jogador, conta, agora, escolha = 'auto') {
   const { dia, hora, minutos } = horaLoja(agora)
   const total = conta?.total || 0
+  const base = conta ? (conta.totalElegivelCupons ?? total) : 0
   const cupons = CUPONS.map(c => {
     const feito = c.missao
       ? jogador.missoes.find(m => m.id === c.missao)
@@ -251,15 +260,16 @@ export function calcularCupons(jogador, conta, agora, escolha = 'auto') {
     const trava = (c.conquista || c.missao) && !feito
     const uso = jogador.cuponsUsados?.[c.id]
     const usado = !c.permanente && (c.inicio ? uso === dia : Boolean(uso))
-    const ate = c.horas && feito ? Date.parse(feito.em) + c.horas * HORA : null
+    const ate = feito && (c.horas || c.dias) ? Date.parse(feito.em) + (c.horas || c.dias * 24) * HORA : null
     const fechado = c.inicio && (minutos < c.inicio * 60 || minutos >= c.fim * 60)
     const faltam = Math.max(0, (c.minimo || 0) - total)
     const estado = trava ? 'bloqueado' : usado ? 'usado'
       : ate && agora >= ate ? 'expirado' : fechado ? 'fechado'
-      : !conta ? 'livre' : (conta.itens.length < (c.quantidade || 1)) ? 'itens'
+      : !conta ? 'livre' : base <= 0 ? 'sem_jogo_autorizado'
+      : (conta.itens.length < (c.quantidade || 1)) ? 'itens'
       : faltam ? 'minimo' : 'livre'
-    const valor = c.valor || Math.min(c.teto, Math.round(total * c.pct / 100))
-    const desconto = estado === 'livre' ? Math.min(total, valor) : 0
+    const valor = c.valor || Math.min(c.teto, Math.round(base * c.pct / 100))
+    const desconto = estado === 'livre' ? Math.min(base, valor) : 0
     return { ...c, estado, desconto, faltam, dia, ate }
   })
   const disponiveis = cupons.filter(c => c.estado === 'livre').sort((a, b) => b.desconto - a.desconto)

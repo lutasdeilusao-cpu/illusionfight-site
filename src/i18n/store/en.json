@@ -45,7 +45,7 @@
       "trocar": "Change",
       "beta": "LDI STORE · SIMULATION",
       "fechar": "Close wallet",
-      "regra": "One coupon per order after sales and bundles. Your cart automatically applies the best discount. Everything is simulated on this device.",
+      "regra": "One coupon per order, after offers and bundles, only on games whose developer enabled customer coupons. The discount is split proportionally: 90% developer, 10% store — the 90/10 split applies to the already-discounted amount. Missions and achievements never ask for money: they earn coupons.",
       "brasilia": "Brasília time",
       "simulada": "Simulated time",
       "relogio": "Try other times",
@@ -89,7 +89,18 @@
       "linha": "Coupon · {nome}",
       "revisar": "Your discount changed. Review the new total.",
       "ganhou": "Coupon unlocked · {nome}",
-      "recibo": "Simulated total · {valor}"
+      "recibo": "Simulated total · {valor}",
+      "explorador": "Explorer",
+      "explorador_regra": "Achievement for exploring 3 genres. Single use, valid for 30 days.",
+      "explorador_meta": "Explore 3 different genres.",
+      "demo5": "Demo played",
+      "demo5_regra": "Achievement for playing 5 minutes of a demo. Single use, valid for 30 days.",
+      "demo5_meta": "Play 5 minutes of a demo.",
+      "missoes": "Missions done",
+      "missoes_regra": "Achievement for completing 3 missions. Single use, valid for 30 days.",
+      "missoes_meta": "Complete 3 store missions.",
+      "sem_jogo_autorizado": "No game in this order accepts coupons",
+      "autorizado": "This game accepts customer coupons"
     },
     "creem": {
       "continuar": "Continue with Creem · Demo",
@@ -463,7 +474,9 @@
         "travado": "This game is published. To change it, talk to LDI.",
         "demo": "Browser-playable demo (WebGL, .zip)",
         "demo_ajuda": "Optional. Visitors play the demo without downloading anything. It is stored on LDI's R2.",
-        "demo_escolhida": "{nome} selected. Uploading to R2 comes in the next step."
+        "demo_escolhida": "{nome} selected. Uploading to R2 comes in the next step.",
+        "cupons": "Accept customer coupons on this game",
+        "cupons_ajuda": "I want to enable coupons for my game — it helps sales. The coupon discount is split proportionally: you cover 90% and the store 10%, so the 90/10 net split still applies to the already-discounted amount. If off, no coupon works on this game."
       },
       "repasse": {
         "titulo": "How you get paid",
@@ -1170,6 +1183,12 @@
         },
         "excecao": "LDI only sees sales made on LDI Store itself. The exception is a game released with LDI as publisher (porting), and only that game, as the contract says.",
         "perdeu": "If you lose the key, not even LDI can open that data. Just import it again."
+      },
+      "cupons": {
+        "titulo": "Customer coupons",
+        "texto": "You choose, per game, whether to accept coupons players earn from missions and achievements. The discount is split proportionally: 90% you, 10% the store — the 90/10 split applies to the already-discounted amount.",
+        "ligado": "Coupons enabled on this game",
+        "desligado": "Coupons off on this game"
       }
     },
     "beta": {

@@ -77,6 +77,7 @@ export default function StorePainelDemo() {
   const usd = (c) => formatarPreco(c, locale, 'USD')
   const [vendas, setVendas] = useState([])
   const [visitas, setVisitas] = useState(0)
+  const [aceitaCupons, setAceitaCupons] = useState(true)
   const [pendente, setPendente] = useState(0)
   const [disponivel, setDisponivel] = useState(0)
   const [diasPassados, setDiasPassados] = useState(0)
@@ -296,6 +297,15 @@ export default function StorePainelDemo() {
           {saques.length > 0 && <p className="lp-msg">{t('store.painel_demo.saque.feito', { valor: usd(saques[0].valor), taxa: usd(saques[0].taxa) })}</p>}
         </section>
       </div>
+
+      <section className="ls-pd-cartao">
+        <h2 className="lp-grafico__titulo">{t('store.painel_demo.cupons.titulo')}</h2>
+        <p>{t('store.painel_demo.cupons.texto')}</p>
+        <label className="lp-toggle">
+          <input type="checkbox" checked={aceitaCupons} onChange={(e) => setAceitaCupons(e.target.checked)} />
+          <span>{t(aceitaCupons ? 'store.painel_demo.cupons.ligado' : 'store.painel_demo.cupons.desligado')}</span>
+        </label>
+      </section>
 
       <section className="ls-pd-cartao">
         <div className="ls-pd-tabela-topo">

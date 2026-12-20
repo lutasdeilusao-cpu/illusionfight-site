@@ -185,6 +185,7 @@ export default function StoreJogo() {
                 {principal}
                 <BotaoCarrinho jogo={jogo} origem="pagina" />
                 {vendavel(jogo) && (!precos || moeda === 'BRL') && <VitrineCupons jogo={jogo} />}
+                {(jogo.aceitaCupons === true || (jogo.aceitaCupons == null && jogo.origem === 'ldi')) && <p className="ls-cupom-autorizado">{t('store.cupons.autorizado')}</p>}
                 {botaoDemo()}
                 {temPc && !machick && <Link to={`${ROTA_LOJA}/launcher`} className="if-btn ls-btn-launcher"><Ico nome="baixar" /><span>{t('store.jogo.baixar_launcher')}</span></Link>}
                 <div className="ls-compra__menores">
