@@ -15,10 +15,10 @@
 
 /* ══ Desktop: sem abas embaixo, barra completa, compra na lateral ══ */
 @media (min-width: 900px) {
-  html.is-wide .ls { --ls-gap: 28px; padding-top: 48px; }
+  html.is-wide .ls { --ls-gap: 28px; padding-top: 0; }
   html.is-wide .ls-abas, html.is-wide .ls-barra-compra { display: none; }
   html.is-wide .ls--jogo .ls-conteudo { padding-bottom: 40px; }
-  html.is-wide .ls-barra { top: 48px; margin-bottom: 26px; }
+  html.is-wide .ls-barra { top: 0; margin-bottom: 26px; }
   html.is-wide .ls-barra__dentro { gap: 22px; padding-block: 12px; }
   html.is-wide .ls-marca__ldi { font-size: 1.25rem; }
   html.is-wide .ls-barra__secoes { display: flex; align-items: center; gap: 2px; }

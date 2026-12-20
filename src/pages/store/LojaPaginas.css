@@ -10,7 +10,7 @@
 .ls-busca-pagina { display: grid; gap: 16px; }
 .ls-filtros--lateral { display: none; }
 .ls-resultados { display: grid; gap: 14px; align-content: start; }
-.ls-resultados__barra { position: sticky; top: 108px; z-index: 30; display: flex; align-items: center; gap: 10px; margin: 0 calc(var(--ls-gap) * -1); padding: 8px var(--ls-gap); background: rgb(5 12 28 / .92); backdrop-filter: blur(12px); }
+.ls-resultados__barra { position: sticky; top: 60px; z-index: 30; display: flex; align-items: center; gap: 10px; margin: 0 calc(var(--ls-gap) * -1); padding: 8px var(--ls-gap); background: rgb(5 12 28 / .92); backdrop-filter: blur(12px); }
 .ls-botao-filtro { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 14px; font: 700 .82rem var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--ls-texto); background: rgb(24 218 251 / .08); border: 1px solid var(--ls-borda-forte); cursor: pointer; clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%); }
 .ls-resultados__n { flex: 1; margin: 0; font-size: .82rem; color: var(--ls-texto-2); }
 .ls-ordem { display: none; align-items: center; gap: 8px; font-size: .8rem; color: var(--ls-texto-2); }

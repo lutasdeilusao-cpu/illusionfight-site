@@ -286,6 +286,7 @@
       (function () {
         var el = document.getElementById('ldi-intro');
         if (!el) return;
+        if (['store.illusionfight.com', 'ldi-store.pages.dev', 'store.localhost'].includes(location.hostname)) { el.remove(); return; }
         var KEY = 'ldi-intro-build', lang = 'en', lastBuild = null;
         var buildMeta = document.querySelector('meta[name="ldi-build"]');
         var currentBuild = buildMeta && buildMeta.content;

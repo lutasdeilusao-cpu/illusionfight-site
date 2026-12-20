@@ -285,9 +285,7 @@ export function CardJogo({ jogo, origem, prioridade = false }) {
         <span className="ls-card__generos">{etiquetas.join(' · ')}</span>
         <span className="ls-card__compra">
           <Preco jogo={jogo} />
-          {vendavel(jogo)
-            ? <BotaoCarrinho jogo={jogo} origem={origem} compacto />
-            : <span className="ls-mini-carrinho ls-card__acao" title={t('store.banner.cta_ver')} aria-hidden="true"><Ico nome="controle" /></span>}
+          <span className="ls-mini-carrinho ls-card__acao" title={t('store.banner.cta_ver')} aria-hidden="true"><Ico nome="controle" /></span>
         </span>
       </span>
     </Link>
