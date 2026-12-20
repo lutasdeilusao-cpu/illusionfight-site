@@ -48,6 +48,7 @@
 .ls > * { position: relative; z-index: 1; }
 .ls a { color: inherit; }
 .ls-ico { width: 20px; height: 20px; flex: none; }
+.ls-conteudo > *, .ls-fileira > *, .ls-rapido > *, .ls-resultados, .ls-grade > li { min-width: 0; }
 .ls-conteudo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 34px; width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 var(--ls-gap) 40px; box-sizing: border-box; }
 
 /* ── Botões (linguagem LDI: chanfro, caixa alta, brilho) ── */
@@ -673,9 +674,8 @@ html.ls-travado, html.ls-travado body { overflow: hidden; }
   html.is-wide .ls-barra__link--dev { color: #d9c4ff; }
   html.is-wide .ls-busca { max-width: 360px; margin-left: auto; }
   html.is-wide .ls-conteudo { gap: 36px; }
-  html.is-wide .ls-conteudo > *, html.is-wide .ls-fileira > *, html.is-wide .ls-rapido > * { min-width: 0; }
   html.is-wide .ls-titulo { font-size: 1.85rem; }
-  html.is-wide .ls-aviso { justify-self: start; }
+  html.is-wide .ls-aviso { text-align: center; }
 
   /* Banner: arte enorme com o texto por cima, à esquerda, e fila de miniaturas */
   html.is-wide .ls-banner { margin: 0; gap: 12px; }
@@ -702,8 +702,16 @@ html.ls-travado, html.ls-travado body { overflow: hidden; }
 
   html.is-wide .ls-garantias li { padding: 16px; }
 
-  /* Fileiras viram grade de 4 */
-  html.is-wide .ls-fileira__lista { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-columns: auto; gap: 18px; margin: 0; padding: 0; overflow: visible; }
+  /* Distribui o espaço de cada linha, inclusive em listas curtas e personalizadas. */
+  html.is-wide .ls-fileira { grid-template-columns: minmax(0, 1fr); }
+  html.is-wide .ls-fileira__lista { display: flex; flex-wrap: wrap; gap: 18px; margin: 0; padding: 0; overflow: visible; }
+  html.is-wide .ls-fileira__lista > li { flex: 1 1 250px; }
+  html.is-wide .ls-fileira__lista:has(> li:is(:nth-child(3), :nth-child(5), :nth-child(6)):last-child) > li { flex-basis: 30%; }
+  html.is-wide .ls-card { grid-template-columns: minmax(0, 1fr); }
+  html.is-wide .ls-card__generos { white-space: normal; overflow-wrap: anywhere; line-height: 1.4; }
+  html.is-wide .ls-card__compra { flex-wrap: wrap; }
+  html.is-wide .ls-fileira__lista > li:only-child .ls-card { grid-template-columns: minmax(0, 38%) minmax(0, 1fr); grid-template-rows: auto; }
+  html.is-wide .ls-fileira__lista > li:only-child .ls-capa { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
   html.is-wide .ls-fileira--ofertas { margin: 0; padding: 26px 28px 22px; border: 1px solid rgb(70 224 138 / .22); clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%); }
   html.is-wide .ls-largo { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); height: 100%; }
   html.is-wide .ls-largo__midia { position: relative; min-height: 244px; }
@@ -713,8 +721,10 @@ html.ls-travado, html.ls-travado body { overflow: hidden; }
   html.is-wide .ls-largo .ls-card__tagline { align-self: start; }
   html.is-wide .ls-largo__info { grid-template-rows: auto auto 1fr auto auto; padding: 30px 18px 18px; }
   html.is-wide .ls-largo__nome { font-size: 1.6rem; }
-  html.is-wide .ls-generos-grade ul { grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); }
-  html.is-wide .ls-genero { min-height: 92px; }
+  html.is-wide .ls-generos-grade ul { display: flex; flex-wrap: wrap; }
+  html.is-wide .ls-generos-grade li { flex: 1 1 19%; min-width: 0; }
+  html.is-wide .ls-generos-grade li:nth-last-child(-n+8) { flex-basis: 23%; }
+  html.is-wide .ls-genero { min-height: 80px; overflow-wrap: anywhere; }
   html.is-wide .ls-convite-dev { grid-template-columns: 1.3fr 1fr; gap: 44px; padding: 40px; }
   html.is-wide .ls-convite-dev__cta { padding: 0 0 0 44px; border-top: 0; border-left: 1px solid var(--ls-borda); }
   html.is-wide .ls-rodape__dentro { grid-template-columns: 1fr auto; align-items: center; padding-block: 30px 40px; }
@@ -1036,6 +1046,7 @@ html.ls-travado, html.ls-travado body { overflow: hidden; }
   html.is-wide .ls--conta .ls-desejos__lista { grid-template-columns: 1fr 1fr; }
   html.is-wide .ls-rapido { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 16px; }
   html.is-wide .ls-rapido__trilho { margin: 0; padding: 2px 0 6px; flex-wrap: wrap; }
+  html.is-wide .ls-rapido__chip { flex-grow: 1; justify-content: center; }
   html.is-wide .ls-manifesto { padding: 40px 44px; }
   html.is-wide .ls-envie__curadoria { grid-template-columns: 1.3fr 1fr; gap: 36px; align-items: start; }
   html.is-wide .ls-vagas { grid-template-columns: repeat(3, 1fr); }
@@ -1301,6 +1312,12 @@ a.ls-player__poster { color: inherit; text-decoration: none; }
   .ls-machick__extras { grid-template-columns: 1fr 1fr; }
 }
 
+@media (min-width: 900px) and (max-width: 1109px) {
+  html.is-wide .ls-fileira__lista:has(> li:nth-child(4):last-child) > li { flex-basis: 45%; }
+  html.is-wide .ls-generos-grade li { flex-basis: 23%; }
+  html.is-wide .ls-generos-grade li:nth-last-child(-n+9) { flex-basis: 30%; }
+}
+
 @media (min-width: 900px) and (max-width: 1180px) {
   html.is-wide .ls-barra__dentro { gap: 10px; }
   html.is-wide .ls-barra__secoes { order: 1; width: 100%; justify-content: center; }
@@ -1309,7 +1326,7 @@ a.ls-player__poster { color: inherit; text-decoration: none; }
   html.is-wide .ls-jogo-secoes { top: 136px; }
   html.is-wide .ls-pagina [id] { scroll-margin-top: 202px; }
   html.is-wide .ls-barra__link { font-size: .72rem; padding: 0 6px; letter-spacing: .06em; }
-  html.is-wide .ls-fileira__lista { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
   html.is-wide .ls-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   html.is-wide .ls-pagina__grade { grid-template-columns: minmax(0, 1fr) 320px; gap: 18px; }
   html.is-wide .ls-rapido { grid-template-columns: minmax(0, 1fr); gap: 8px; }

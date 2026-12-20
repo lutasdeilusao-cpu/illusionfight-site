@@ -2,6 +2,12 @@
  {
   "data": "2026-12-20",
   "area": "Ldi-store",
+  "texto": "cupons por conquista e horário, vitrine desktop alinhada",
+  "versao": "10.488.16"
+ },
+ {
+  "data": "2026-12-20",
+  "area": "Ldi-store",
   "texto": "Machick 2 oficial, comparação, missões e simulações da beta",
   "versao": "10.488.15"
  },
@@ -891,12 +897,6 @@
   "data": "2026-12-05",
   "area": "LDI Lendas",
   "texto": "painéis de graphic novel do Faro (lote 1, 17 painéis)",
-  "versao": null
- },
- {
-  "data": "2026-12-05",
-  "area": "LDI Lendas",
-  "texto": "pista aberta fica por cima da seta de porta",
   "versao": null
  }
 ]
