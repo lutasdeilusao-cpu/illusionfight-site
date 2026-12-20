@@ -8,7 +8,7 @@
       "creator": "創作者",
       "cliente_sub": "管理您的帳號和遊戲庫。",
       "dev_sub": "您在工作室儀表板中的遊戲和銷售情況。",
-      "creator_sub": "LDI 入口網站上的創作者區域。",
+      "creator_sub": "你的推廣連結和每筆銷售的收益。",
       "carrinho_sub": "返回您的購物車結帳。",
       "desejos_sub": "返回您的願望清單。",
       "continuar": "繼續"
@@ -434,7 +434,8 @@
         "resumo": "概述",
         "jogos": "工作室遊戲",
         "editor": "編輯頁面",
-        "repasse": "支出"
+        "repasse": "支出",
+        "creators": "創作者"
       },
       "resumo": {
         "periodo": "過去 30 天",
@@ -635,7 +636,8 @@
       "parceiro": "合作夥伴專區",
       "termos": "條款",
       "privacidade": "隱私",
-      "painel_demo": "開發儀表板（示範）"
+      "painel_demo": "開發儀表板（示範）",
+      "creator": "創作者專區"
     },
     "oferta": {
       "termina": "優惠剩餘{tempo}",
@@ -1474,16 +1476,52 @@
     },
     "seo": {
       "home": [
-        "LDI Store · 獨立遊戲",
-        "探索 LDI 和合作工作室的遊戲。付款功能正在測試中，不會實際扣款。",
+        "LDI Store · 獨立遊戲精品店",
+        "精選獨立遊戲，無 DRM，可在瀏覽器試玩。每筆銷售淨額的 90% 歸遊戲的製作者。公開測試中。",
         "LDI Store",
-        "瀏覽遊戲、加入願望清單，查看您的遊戲庫。"
+        "獨立遊戲精品店：真正的精選、無 DRM、瀏覽器試玩，每筆銷售的 90% 歸工作室。"
       ],
       "machick": [
         "Machick 2 · DeadPixel | LDI Store",
         "製作魔杖、組合咒語並對抗成群的青蛙。觀看預告片並檢查螢幕截圖和 PC 要求。",
         "Machick 2",
         "探索 DeadPixel 為 Windows 打造的 Roguelike 生存遊戲。"
+      ],
+      "tama": [
+        "LDI Tama · LDI 虛擬寵物 | LDI Store",
+        "一邊在城裡打零工，一邊照顧你的寵物。LDI 的虛擬寵物，支援瀏覽器、Windows、Android 和 Switch。",
+        "LDI Tama",
+        "你在打零工，寵物過得像國王。"
+      ],
+      "lendas": [
+        "LDI Lendas · 互動圖像小說 | LDI Store",
+        "每個選擇都會變成一格畫面的格鬥互動圖像小說。可在瀏覽器或 Android 免費遊玩。",
+        "LDI Lendas",
+        "每個選擇都變成一格畫面的互動圖像小說。免費遊玩。"
+      ],
+      "buscar": [
+        "瀏覽獨立遊戲 | LDI Store",
+        "依類型、價格、平台和是否有試玩搜尋獨立遊戲。本週特惠和免費遊戲盡在 LDI Store。",
+        "瀏覽遊戲",
+        "依類型、價格和平台篩選，找到你的下一款獨立遊戲。"
+      ],
+      "envie": [
+        "提交你的獨立遊戲 | LDI Store",
+        "在 LDI Store 發布你的遊戲：附帶完整回饋的審核，免費上架，每筆銷售淨額的 90% 歸工作室。",
+        "提交你的遊戲",
+        "真正的審核、完整的回饋，每筆銷售淨額的 90% 歸工作室。"
+      ],
+      "creator": [
+        "創作者專區：推廣獨立遊戲賺收益 | LDI Store",
+        "產生你的獨立遊戲推廣連結，每筆由你帶來的銷售都有分潤。可查看售出份數和收益。",
+        "創作者專區",
+        "用你的連結推廣獨立遊戲，每帶來一筆銷售就有收益。"
+      ],
+      "como_recebe": [
+        "工作室如何收款 | LDI Store",
+        "LDI Store 的結算方式：扣除稅費和支付手續費後，每筆銷售淨額的 90% 歸工作室。",
+        "如何收款",
+        "每筆銷售的款項如何到達工作室。"
       ]
     },
     "nativos": {
@@ -1530,6 +1568,91 @@
       "sobre": "控制台範例。",
       "mensagem": "以雷西菲為背景的釣魚遊戲，試玩時間為40分鐘。",
       "retorno": "切換關卡時試玩版會當機。建議在第一分鐘展現遊戲特色，期待再次體驗。"
+    },
+    "creators": {
+      "meta_title": "創作者專區 · LDI Store",
+      "rotulo": "給創作者",
+      "titulo": "創作者專區",
+      "sub": "用你自己的連結推廣獨立遊戲，每一筆由你帶來的銷售都有分潤。",
+      "passo1": "建立個人資料",
+      "passo1_texto": "用你的頻道名稱建立免費的 LDI 帳號。",
+      "passo2": "產生遊戲連結",
+      "passo2_texto": "每款向創作者開放的遊戲都有一個專屬於你的連結。工作室寄來的邀請也能使用。",
+      "passo3": "依銷售獲得收益",
+      "passo3_texto": "30 天內透過你的連結購買都會計入你的成績。你可以在這裡看到售出份數和每份的收益。",
+      "entrar_texto": "登入或建立帳號來產生你的連結。",
+      "convite_entrar": "有工作室邀請你推廣一款遊戲。登入或建立帳號即可接受。",
+      "criar_conta": "建立創作者帳號",
+      "ja_tenho": "我已有帳號",
+      "perfil_titulo": "你的創作者資料",
+      "perfil_editar": "編輯資料",
+      "perfil_nome": "名稱或頻道",
+      "perfil_nome_ajuda": "這是工作室在面板中看到的名稱。",
+      "perfil_canal": "頻道連結（選填）",
+      "perfil_canal_ajuda": "YouTube、Twitch、TikTok 等，以 https:// 開頭",
+      "perfil_salvar": "儲存資料",
+      "canal_erro": "頻道連結必須以 https:// 開頭",
+      "convite_aceitar_titulo": "接受工作室的邀請",
+      "convite_aceitar_texto": "確認你希望在工作室面前如何顯示。接受後，你的遊戲連結就準備好了。",
+      "convite_aceitar": "接受邀請",
+      "erro_aceitar": "無法接受此邀請。它可能已被使用，或已被工作室關閉。",
+      "erro_proprio": "工作室不能成為自己遊戲的創作者。",
+      "erro_carregar": "暫時無法載入。請稍後再試。",
+      "erro_salvar": "無法儲存。請再試一次。",
+      "erro_gerar": "暫時無法產生這款遊戲的連結。",
+      "kpi_jogos": "推廣中的遊戲",
+      "kpi_vendas": "售出份數",
+      "kpi_ganhos": "收益",
+      "kpi_por_copia": "每份收益",
+      "meus_links": "你的連結",
+      "sem_links": "你還沒有推廣任何遊戲。在下方選擇一款，或接受工作室的邀請。",
+      "voce_ganha": "透過你的連結完成的每筆銷售，你可獲得淨額的 {pct}%。",
+      "reembolsos": "{n} 筆已退款的銷售不計入收益。",
+      "disponiveis": "向創作者開放的遊戲",
+      "disponiveis_texto": "產生連結即可開始推廣。比例由工作室為該遊戲設定。",
+      "gerar_link": "產生我的連結",
+      "regras": "只計算已付款的購買。退款和拒付會從收益中扣除，透過自己的連結購買不會產生收益。商店目前處於測試階段：創作者分潤將與真實銷售同時開始。",
+      "copiar": "複製",
+      "copiado": "已複製",
+      "copiar_link": "複製連結",
+      "copiar_convite": "複製邀請",
+      "status_ativo": "進行中",
+      "status_convidado": "已寄出邀請",
+      "status_encerrado": "已結束",
+      "titulo_dev": "你的遊戲的創作者",
+      "intro_dev": "創作者用自己的連結推廣你的遊戲，每帶來一筆銷售就獲得一定比例。比例由你決定。這部分從你的分潤和 LDI 的分潤中按相同比例扣除。",
+      "kpi_ativos": "活躍創作者",
+      "kpi_comissao": "支付給創作者",
+      "regra_titulo": "遊戲規則",
+      "jogo": "遊戲",
+      "percentual": "創作者比例",
+      "percentual_ajuda": "0 到 {max}%。適用於之後的銷售。",
+      "aberto": "向創作者開放",
+      "aberto_ajuda": "任何 LDI 創作者都可以依此比例產生這款遊戲的連結。關閉後，只有你邀請的創作者可以參與。",
+      "exemplo": "以一筆淨額 {valor} 的銷售為例",
+      "estudio": "你",
+      "ldi": "LDI",
+      "creator": "創作者",
+      "salvar": "儲存",
+      "salvo": "已儲存。適用於之後的銷售。",
+      "convite_titulo": "邀請創作者推廣 {jogo}",
+      "convite_texto": "產生邀請連結，並與遊戲序號一起寄出。創作者註冊並接受後，就能看到售出份數和每份收益。",
+      "email": "創作者電子郵件",
+      "nome": "名稱或頻道（選填）",
+      "percentual_proprio": "個別比例（選填）",
+      "percentual_proprio_ajuda": "留空則沿用遊戲規則（{pct}%）。",
+      "gerar_convite": "產生邀請",
+      "convite_pronto": "已為 {email} 建立邀請。請與序號一起寄出此連結：",
+      "erro_convite": "無法建立邀請。請檢查電子郵件後再試一次。",
+      "lista": "已連結的創作者",
+      "lista_vazia": "還沒有創作者。邀請一位，或讓遊戲保持向創作者開放。",
+      "sem_jogos": "新增一款遊戲即可啟用創作者功能。",
+      "sem_nome": "創作者",
+      "origem_convite": "邀請",
+      "origem_link": "開放連結",
+      "do_jogo": "遊戲規則",
+      "encerrar": "結束",
+      "reativar": "重新啟用"
     }
   },
   "creators": {

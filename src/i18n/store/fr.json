@@ -8,7 +8,7 @@
       "creator": "Créateur",
       "cliente_sub": "Votre compte et votre bibliothèque de jeux.",
       "dev_sub": "Vos jeux et ventes dans le tableau de bord du studio.",
-      "creator_sub": "Votre espace créateur sur le portail LDI.",
+      "creator_sub": "Vos liens de promotion et vos gains par vente.",
       "carrinho_sub": "Retournez à votre panier pour procéder au paiement.",
       "desejos_sub": "Revenez à votre liste de souhaits.",
       "continuar": "Continuer"
@@ -434,7 +434,8 @@
         "resumo": "Aperçu",
         "jogos": "Jeux d'atelier",
         "editor": "Modifier la page",
-        "repasse": "Paiements"
+        "repasse": "Paiements",
+        "creators": "Créateurs"
       },
       "resumo": {
         "periodo": "30 derniers jours",
@@ -635,7 +636,8 @@
       "parceiro": "Espace partenaire",
       "termos": "Conditions",
       "privacidade": "Confidentialité",
-      "painel_demo": "Tableau de bord de développement (démo)"
+      "painel_demo": "Tableau de bord de développement (démo)",
+      "creator": "Espace créateur"
     },
     "oferta": {
       "termina": "Fin de l’offre dans {tempo}",
@@ -1474,16 +1476,52 @@
     },
     "seo": {
       "home": [
-        "LDI Store · Jeux indépendants",
-        "Découvrez les jeux de LDI et des studios partenaires. Le paiement est en phase de test. Aucun montant ne sera débité.",
+        "LDI Store · La boutique des jeux indés",
+        "Des jeux indés sélectionnés, sans DRM, avec démo dans le navigateur. 90 % du net de chaque vente revient aux créateurs du jeu. Bêta ouverte.",
         "LDI Store",
-        "Parcourez les jeux, ajoutez vos favoris à votre liste de souhaits et retrouvez votre bibliothèque."
+        "La boutique des jeux indés : vraie sélection, sans DRM, démo dans le navigateur et 90 % de chaque vente pour le studio."
       ],
       "machick": [
         "Machick 2 · DeadPixel | LDI Store",
         "Fabriquez une baguette, combinez des sorts et combattez des hordes de grenouilles. Regardez les bandes-annonces et vérifiez les captures d'écran et la configuration requise du PC.",
         "Machick 2",
         "Découvrez le roguelike de survie de DeadPixel pour Windows."
+      ],
+      "tama": [
+        "LDI Tama · L'animal virtuel de LDI | LDI Store",
+        "Prenez soin de votre animal en enchaînant les petits boulots en ville. L'animal virtuel de LDI pour navigateur, Windows, Android et Switch.",
+        "LDI Tama",
+        "Vous faites des petits boulots. Votre animal vit comme un roi."
+      ],
+      "lendas": [
+        "LDI Lendas · Roman graphique interactif | LDI Store",
+        "Un roman graphique interactif de combat où chaque choix devient une case. Jouez gratuitement dans le navigateur ou sur Android.",
+        "LDI Lendas",
+        "Un roman graphique interactif où chaque choix devient une case. Gratuit."
+      ],
+      "buscar": [
+        "Explorer les jeux indés | LDI Store",
+        "Cherchez des jeux indés par genre, prix, plateforme et démo disponible. Promos de la semaine et jeux gratuits sur LDI Store.",
+        "Explorer les jeux",
+        "Filtrez par genre, prix et plateforme et trouvez votre prochain jeu indé."
+      ],
+      "envie": [
+        "Proposez votre jeu indé | LDI Store",
+        "Publiez votre jeu sur LDI Store : sélection avec retour complet, publication gratuite et 90 % du net de chaque vente pour le studio.",
+        "Proposez votre jeu",
+        "Vraie sélection, retour complet et 90 % du net de chaque vente pour le studio."
+      ],
+      "creator": [
+        "Espace créateur : gagnez en promouvant des jeux indés | LDI Store",
+        "Obtenez votre lien de promotion de jeux indés et gagnez une part de chaque vente qui vient de vous. Suivez copies vendues et gains.",
+        "Espace créateur",
+        "Faites connaître des jeux indés avec votre lien et gagnez à chaque vente."
+      ],
+      "como_recebe": [
+        "Comment le studio est payé | LDI Store",
+        "Les versements de LDI Store : 90 % du net de chaque vente reviennent au studio, après taxes et frais de paiement.",
+        "Comment vous êtes payé",
+        "Le trajet de l'argent de chaque vente jusqu'au studio."
       ]
     },
     "nativos": {
@@ -1530,6 +1568,91 @@
       "sobre": "Exemple du tableau de bord.",
       "mensagem": "Jeu de pêche à Recife. La démo dure 40 minutes.",
       "retorno": "La démo se bloque entre les niveaux. Montrez dès la première minute ce qui distingue votre jeu. Nous aimerions le réessayer."
+    },
+    "creators": {
+      "meta_title": "Espace créateur · LDI Store",
+      "rotulo": "Pour les créateurs",
+      "titulo": "Espace créateur",
+      "sub": "Faites connaître des jeux indés avec votre propre lien et gagnez une part de chaque vente qui vient de vous.",
+      "passo1": "Créez votre profil",
+      "passo1_texto": "Un compte LDI gratuit, au nom de votre chaîne.",
+      "passo2": "Obtenez le lien du jeu",
+      "passo2_texto": "Chaque jeu ouvert aux créateurs a un lien rien qu'à vous. L'invitation d'un studio fonctionne aussi.",
+      "passo3": "Gagnez à chaque vente",
+      "passo3_texto": "Tout achat fait via votre lien dans les 30 jours compte pour vous. Ici, vous voyez les copies vendues et ce que vous avez gagné sur chacune.",
+      "entrar_texto": "Connectez-vous ou créez votre compte pour obtenir vos liens.",
+      "convite_entrar": "Un studio vous a invité à promouvoir un jeu. Connectez-vous ou créez votre compte pour accepter.",
+      "criar_conta": "Créer un compte créateur",
+      "ja_tenho": "J'ai déjà un compte",
+      "perfil_titulo": "Votre profil de créateur",
+      "perfil_editar": "Modifier le profil",
+      "perfil_nome": "Nom ou chaîne",
+      "perfil_nome_ajuda": "C'est le nom que les studios voient dans leur tableau de bord.",
+      "perfil_canal": "Lien de la chaîne (facultatif)",
+      "perfil_canal_ajuda": "YouTube, Twitch, TikTok ou autre, commençant par https://",
+      "perfil_salvar": "Enregistrer le profil",
+      "canal_erro": "Le lien de la chaîne doit commencer par https://",
+      "convite_aceitar_titulo": "Accepter l'invitation du studio",
+      "convite_aceitar_texto": "Confirmez comment vous voulez apparaître auprès du studio. Ensuite, votre lien du jeu est prêt.",
+      "convite_aceitar": "Accepter l'invitation",
+      "erro_aceitar": "Impossible d'accepter cette invitation. Elle a peut-être déjà été utilisée ou fermée par le studio.",
+      "erro_proprio": "Un studio ne peut pas être créateur de son propre jeu.",
+      "erro_carregar": "Chargement impossible pour le moment. Réessayez dans un instant.",
+      "erro_salvar": "Enregistrement impossible. Réessayez.",
+      "erro_gerar": "Impossible de créer le lien de ce jeu pour le moment.",
+      "kpi_jogos": "Jeux promus",
+      "kpi_vendas": "Copies vendues",
+      "kpi_ganhos": "Gains",
+      "kpi_por_copia": "Gain par copie",
+      "meus_links": "Vos liens",
+      "sem_links": "Vous ne promouvez encore aucun jeu. Choisissez-en un ci-dessous ou acceptez l'invitation d'un studio.",
+      "voce_ganha": "Vous gagnez {pct} % du montant net de chaque vente faite via votre lien.",
+      "reembolsos": "{n} vente(s) remboursée(s) ne comptent pas dans les gains.",
+      "disponiveis": "Jeux ouverts aux créateurs",
+      "disponiveis_texto": "Obtenez le lien et commencez la promotion. Le pourcentage est celui que le studio a fixé pour le jeu.",
+      "gerar_link": "Obtenir mon lien",
+      "regras": "Seuls les achats payés comptent. Les remboursements et rétrofacturations sont déduits des gains, et personne ne gagne en achetant via son propre lien. La boutique est en phase de test : les versements aux créateurs commencent avec les vraies ventes.",
+      "copiar": "Copier",
+      "copiado": "Copié",
+      "copiar_link": "Copier le lien",
+      "copiar_convite": "Copier l'invitation",
+      "status_ativo": "Actif",
+      "status_convidado": "Invitation envoyée",
+      "status_encerrado": "Terminé",
+      "titulo_dev": "Les créateurs de vos jeux",
+      "intro_dev": "Les créateurs font connaître vos jeux avec leur propre lien et gagnent un pourcentage de chaque vente qu'ils apportent. Vous choisissez le pourcentage. Il est pris sur votre part et sur celle de LDI dans la même proportion.",
+      "kpi_ativos": "Créateurs actifs",
+      "kpi_comissao": "Versé aux créateurs",
+      "regra_titulo": "Règle du jeu",
+      "jogo": "Jeu",
+      "percentual": "Pourcentage du créateur",
+      "percentual_ajuda": "De 0 à {max} %. S'applique aux prochaines ventes.",
+      "aberto": "Ouvert aux créateurs",
+      "aberto_ajuda": "Tout créateur LDI peut obtenir un lien pour ce jeu avec ce pourcentage. Désactivé, seuls les créateurs que vous invitez peuvent participer.",
+      "exemplo": "Exemple sur une vente de {valor} nets",
+      "estudio": "Vous",
+      "ldi": "LDI",
+      "creator": "Créateur",
+      "salvar": "Enregistrer",
+      "salvo": "Enregistré. S'applique aux prochaines ventes.",
+      "convite_titulo": "Inviter un créateur pour {jogo}",
+      "convite_texto": "Créez le lien d'invitation et envoyez-le avec la clé du jeu. Le créateur ouvre un compte, accepte, puis voit les copies vendues et son gain par copie.",
+      "email": "E-mail du créateur",
+      "nome": "Nom ou chaîne (facultatif)",
+      "percentual_proprio": "Pourcentage personnalisé (facultatif)",
+      "percentual_proprio_ajuda": "Vide, il suit la règle du jeu ({pct} %).",
+      "gerar_convite": "Créer l'invitation",
+      "convite_pronto": "Invitation créée pour {email}. Envoyez ce lien avec la clé :",
+      "erro_convite": "Impossible de créer l'invitation. Vérifiez l'e-mail et réessayez.",
+      "lista": "Créateurs associés",
+      "lista_vazia": "Aucun créateur pour l'instant. Invitez quelqu'un ou laissez le jeu ouvert aux créateurs.",
+      "sem_jogos": "Ajoutez un jeu pour activer les créateurs.",
+      "sem_nome": "Créateur",
+      "origem_convite": "invitation",
+      "origem_link": "lien ouvert",
+      "do_jogo": "du jeu",
+      "encerrar": "Terminer",
+      "reativar": "Réactiver"
     }
   },
   "creators": {

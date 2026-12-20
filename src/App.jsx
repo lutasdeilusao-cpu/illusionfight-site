@@ -57,6 +57,7 @@ const StorePainelDemo = lazyWithReload(() => import('./pages/store/StorePainelDe
 const StoreDemo = lazyWithReload(() => import('./pages/store/StoreDemo'))
 const StoreJogo = lazyWithReload(() => import('./pages/store/StoreJogo'))
 const StoreCriador = lazyWithReload(() => import('./pages/store/StoreCriador'))
+const StoreCreator = lazyWithReload(() => import('./pages/store/StoreCreator'))
 const StoreCentral = lazyWithReload(() => import('./pages/store/StoreCentral'))
 const StoreEnvie = lazyWithReload(() => import('./pages/store/StoreEnvie'))
 const StoreComoRecebe = lazyWithReload(() => import('./pages/store/StoreComoRecebe'))
@@ -276,9 +277,10 @@ export default function App() {
         <Route path={BASE_LOJA + "/:slug"} element={<StoreJogo />} />
         </>}
         {NA_LOJA ? <>
-          <Route path="/creators" element={<Creators />} />
-          <Route path="/creators/destaques" element={<CreatorsDestaques />} />
-          <Route path="/creator" element={<Navigate to="/creators" replace />} />
+          {/* Área de creator da LDI Store (links de divulgação, afiliados). A área
+              Creators do portal fica só em illusionfight.com/creators. */}
+          <Route path="/creator" element={<StoreCreator />} />
+          <Route path="/creators/*" element={<Navigate to="/creator" replace />} />
           {['termos', 'privacidade', 'contato'].map(pagina => <Route key={pagina} path={'/' + pagina} element={<Institucional key={pagina} pagina={pagina} />} />)}
           <Route path="/perfil" element={<Perfil />} />
           {['games','personagens','historias','livro','assinar','autor','musicas','watch','universos','mundo','webtoon','loja','leaderboard','quiz','prototype','custos','faq','web-shard','calendario'].map(path =>

@@ -19,6 +19,26 @@ test('checkout, divisão, reembolso, idempotência, limites e RLS',async()=>{
  }finally{await db.query('rollback');await db.end()}
 })
 
+test('creators: comissão sai das duas partes, sem autoindicação e sem reembolso',async()=>{
+ assert.ok(process.env.SUPABASE_DB_URL)
+ const db=new pg.Client({connectionString:process.env.SUPABASE_DB_URL})
+ await db.connect()
+ try{
+  await db.query("begin;set local lock_timeout='3s';set local plpgsql.check_asserts=on")
+  if(!(await db.query("select to_regclass('public.store_afiliados') as t")).rows[0].t)
+   await db.query(fs.readFileSync('supabase/migrations/077_store_creators.sql','utf8'))
+  await db.query(fs.readFileSync('tests/store-creators.sql','utf8'))
+ }finally{await db.query('rollback');await db.end()}
+})
+
+test('divisão do creator no painel bate com a do banco',async()=>{
+ const {dividirComCreator}=await import('../src/pages/store/afiliados.js')
+ const d=dividirComCreator(1000,90,20)
+ assert.deepEqual(d,{estudio:720,ldi:80,creator:200,doEstudio:180,daLdi:20})
+ const z=dividirComCreator(431,0,10)
+ assert.equal(z.estudio+z.ldi+z.creator,431)
+})
+
 test('links antigos da loja preservam idioma, busca, compra e fragmento',async()=>{
  const {enderecoLoja}=await import('../src/lib/storeHost.js')
  for(const [antes,depois] of [

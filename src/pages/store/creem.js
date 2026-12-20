@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../../lib/supabase'
+import { refDoJogo } from './afiliados'
 
 let cacheSlugs = null
 
@@ -21,7 +22,8 @@ export function useCheckoutReal() {
 }
 
 export async function abrirCheckoutCreem(slug, oferta, locale) {
-  const {data,error} = await supabase.functions.invoke('store',{body:{action:'checkout',locale,slug,...oferta}})
+  const ref = refDoJogo(slug)
+  const {data,error} = await supabase.functions.invoke('store',{body:{action:'checkout',locale,slug,...oferta,...(ref ? { ref } : {})}})
   return error ? {erro:error.message} : data
 }
 

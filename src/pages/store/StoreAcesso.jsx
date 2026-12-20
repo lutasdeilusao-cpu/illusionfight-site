@@ -15,7 +15,8 @@ import './StoreAcesso.css'
 const areas = [
   { id: 'cliente', arte: cliente, icone: 'controle', rota: BASE_LOJA + '/conta' },
   { id: 'dev', arte: dev, icone: 'codigo', rota: BASE_LOJA + '/criador' },
-  { id: 'creator', arte: creator, icone: 'video', rota: '/creators' },
+  // Área de creator da própria loja (links de divulgação, afiliados). Não é o /creators do portal.
+  { id: 'creator', arte: creator, icone: 'video', rota: BASE_LOJA + '/creator' },
 ]
 
 export default function StoreAcesso({ cadastro = false }) {
@@ -25,7 +26,10 @@ export default function StoreAcesso({ cadastro = false }) {
   const area = areas.find(a => a.id === params.get('area')) || areas[0]
   const retorno = params.get('voltar')
   const voltar = ['carrinho', 'desejos'].includes(retorno)
-  const destino = a => a.id === 'cliente' && voltar ? BASE_LOJA + '/' + retorno : a.rota
+  // Convite de estúdio para creator (/creator?convite=...) atravessa o login e o cadastro.
+  const convite = /^[a-f0-9]{32}$/.test(params.get('convite') || '') ? params.get('convite') : null
+  const destino = a => a.id === 'cliente' && voltar ? BASE_LOJA + '/' + retorno
+    : a.id === 'creator' && convite ? a.rota + '?convite=' + convite : a.rota
   const outraPagina = BASE_LOJA + '/' + (cadastro ? 'login' : 'cadastro') + '?' + params
   const Formulario = cadastro ? Cadastro : Login
   const conectado = user && !RECUPERANDO_SENHA

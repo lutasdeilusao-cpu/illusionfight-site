@@ -18,6 +18,7 @@ export default function RodapeLoja() {
           <Link to={`${ROTA_LOJA}/painel-demo`}>{t('store.rodape.painel_demo')}</Link>
           <Link to={`${ROTA_LOJA}/conta`}>{t('store.nav.conta')}</Link>
           <Link to={`${ROTA_LOJA}/criador`}>{t('store.rodape.parceiro')}</Link>
+          <Link to={`${ROTA_LOJA}/creator`}>{t('store.rodape.creator')}</Link>
           <Link to="/termos">{t('store.rodape.termos')}</Link>
           <Link to="/privacidade">{t('store.rodape.privacidade')}</Link>
           {IDIOMAS_LOJA.map(id => (

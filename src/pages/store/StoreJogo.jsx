@@ -8,7 +8,8 @@ import { usePosse } from './creem'
 import { AvaliacoesSteam, ExtrasMachick, GuiaMachick } from './Machick'
 import { VitrineCupons } from './Cupons'
 import { Helmet } from 'react-helmet-async'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { guardarRef } from './afiliados'
 import { useLanguage } from '../../context/LanguageContext'
 import { BotaoCarrinho, BotaoDesejo, Capa, CardJogo, Ico, MolduraLoja, ParteDoDev, PlayerMidia, Preco, Relogio, Selos, useAviso } from './componentes'
 import {
@@ -34,6 +35,17 @@ export default function StoreJogo() {
     selecionar({ locale, codigo })
     salvarMoeda(locale, codigo)
   }
+
+  // Link de creator (?ref=codigo): guarda para a compra deste jogo e tira da barra de endereço.
+  const [params, definirParams] = useSearchParams()
+  const ref = params.get('ref')
+  useEffect(() => {
+    if (!ref) return
+    guardarRef(slug, ref)
+    const resto = new URLSearchParams(params)
+    resto.delete('ref')
+    definirParams(resto, { replace: true })
+  }, [ref, slug]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (jogo) registrarEvento('visita', { jogo: jogo.slug, idioma: locale, origem: document.referrer ? new URL(document.referrer).hostname : null })

@@ -20,16 +20,41 @@ export const HTML_LANG = Object.fromEntries(IDIOMAS_LOJA.map(id => [id, langHtml
 export const OG_LOCALE = { en: 'en_US', pt: 'pt_BR', es: 'es_LA', fr: 'fr_FR', ja: 'ja_JP', ko: 'ko_KR', 'zh-Hans': 'zh_CN', 'zh-Hant': 'zh_TW' }
 export const MARCA = { en: 'Illusion Fight', pt: 'Lutas de Ilusão', es: 'Luchas de Ilusión' }
 
+// Imagens de compartilhamento da loja (scripts/gerar-og-loja.py): uma por
+// idioma latino; japonês, coreano e chinês usam a de inglês.
+const OG_LOJA = 'https://store.illusionfight.com/og/loja/'
+const ogLoja = nome => L => OG_LOJA + nome + '-' + (['pt', 'es', 'fr'].includes(L) ? L : 'en') + '.jpg'
+
 export const FIXAS = {
   '/ldi-store': {
-    meta: ['0.8', 'weekly'],
+    meta: ['0.9', 'daily'],
+    og: ogLoja('home'),
+    loja: { tipo: 'home' },
     ...seoLoja('home'),
+  },
+  '/ldi-store/ldi-tama': {
+    meta: ['0.8', 'weekly'],
+    og: ogLoja('ldi-tama'),
+    loja: { tipo: 'jogo', autor: 'LDI', generos: ['Virtual pet', 'Simulation', 'Casual'], plataformas: ['Web Browser', 'Windows', 'Android', 'Nintendo Switch'] },
+    ...seoLoja('tama'),
+  },
+  '/ldi-store/ldi-lendas': {
+    meta: ['0.8', 'weekly'],
+    og: ogLoja('ldi-lendas'),
+    loja: { tipo: 'jogo', autor: 'LDI', generos: ['Visual novel', 'Fighting', 'Adventure'], plataformas: ['Web Browser', 'Android'], gratis: true },
+    ...seoLoja('lendas'),
   },
   '/ldi-store/machick-2': {
     meta: ['0.8', 'weekly'],
     og: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3449040/db9fb740f0c8fe4eb7e5e6932d4782615131eca6/capsule_616x353.jpg',
+    ogSize: [616, 353],
+    loja: { tipo: 'jogo', autor: 'DeadPixel', generos: ['Roguelite', 'Action'], plataformas: ['Windows'] },
     ...seoLoja('machick'),
   },
+  '/ldi-store/buscar': { meta: ['0.6', 'daily'], og: ogLoja('home'), ...seoLoja('buscar') },
+  '/ldi-store/envie-seu-jogo': { meta: ['0.6', 'monthly'], og: ogLoja('home'), ...seoLoja('envie') },
+  '/ldi-store/creator': { meta: ['0.6', 'monthly'], og: ogLoja('home'), ...seoLoja('creator') },
+  '/ldi-store/como-voce-recebe': { meta: ['0.5', 'monthly'], og: ogLoja('home'), ...seoLoja('como_recebe') },
   '/login': {
     meta: ['0.0', 'yearly', false],
     en: ['Log in — Illusion Fight', 'Log in to your Illusion Fight account to pick up your stories, games and progress.', 'Log in to Illusion Fight', 'Access your account to continue your progress.'],

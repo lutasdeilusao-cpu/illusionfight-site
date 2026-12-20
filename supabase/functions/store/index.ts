@@ -307,7 +307,15 @@ export async function handle(req: Request) {
         : req.headers.get("origin") === "https://www.illusionfight.com"
         ? "https://www.illusionfight.com/ldi-store/conta"
         : conta(idioma(b.locale))) + "?compra=" + b.slug,
-      metadata: { user_id: user.id, slug: b.slug, locale: idioma(b.locale) },
+      metadata: {
+        user_id: user.id,
+        slug: b.slug,
+        locale: idioma(b.locale),
+        // Link de creator (migration 077): o banco confere se é do mesmo jogo e está ativo.
+        ...(typeof b.ref === "string" && /^[a-f0-9]{10}$/.test(b.ref)
+          ? { ref: b.ref }
+          : {}),
+      },
     });
     const url = new URL(session.checkout_url);
     if (url.protocol !== "https:" || !/(^|\.)creem\.io$/.test(url.hostname)) {

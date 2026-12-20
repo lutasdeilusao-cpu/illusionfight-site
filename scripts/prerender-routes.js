@@ -81,7 +81,8 @@ function rotasDoIdioma(L) {
   for (const [p, t] of Object.entries(FIXAS)) {
     const [title, description, heading, content] = t[L]
     const [priority, changefreq, indexable = true] = t.meta
-    R.push({ path: p, title, description, heading, content, priority, changefreq, indexable, ...(t.og ? { ogImage: t.og } : {}) })
+    const og = typeof t.og === 'function' ? t.og(L) : t.og
+    R.push({ path: p, title, description, heading, content, priority, changefreq, indexable, ...(og ? { ogImage: og } : {}), ...(t.ogSize ? { ogSize: t.ogSize } : {}), ...(t.loja ? { loja: t.loja } : {}) })
   }
 
   personagens.forEach(personagem => {
@@ -305,9 +306,32 @@ const urlDe = (L, base) => {
 
 const replace = (html, pattern, value) => html.replace(pattern, value)
 
+const LOJA_ORG = { '@type': 'Organization', '@id': 'https://store.illusionfight.com/#org', name: 'LDI Store', url: 'https://store.illusionfight.com/', logo: 'https://store.illusionfight.com/icon-if-512.png', parentOrganization: { '@type': 'Organization', name: 'Illusion Fight', url: SITE_URL } }
+
+// Dados estruturados da loja: a home vira WebSite (com a busca da loja) +
+// Organization; cada jogo vira VideoGame com imagem, estúdio, gêneros e
+// plataformas. Preço fica de fora: a oferta real muda por moeda e vem do banco.
+function schemaLoja(route, url) {
+  const common = { name: route.heading, description: route.description, url, inLanguage: HTML_LANG[route.lang] }
+  const loja = route.loja || {}
+  if (loja.tipo === 'home') {
+    return [
+      { '@type': 'WebSite', ...common, publisher: { '@id': LOJA_ORG['@id'] },
+        potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: urlDe(route.lang, '/ldi-store/buscar') + '?q={search_term_string}' }, 'query-input': 'required name=search_term_string' } },
+      LOJA_ORG,
+    ]
+  }
+  if (loja.tipo === 'jogo') {
+    return [{ '@type': 'VideoGame', ...common, image: route.ogImage, genre: loja.generos, gamePlatform: loja.plataformas, playMode: 'SinglePlayer',
+      author: { '@type': 'Organization', name: loja.autor }, publisher: { '@type': 'Organization', name: loja.autor },
+      ...(loja.gratis ? { isAccessibleForFree: true } : {}), provider: { '@id': LOJA_ORG['@id'] } }, LOJA_ORG]
+  }
+  return [{ '@type': 'WebPage', ...common, isPartOf: { '@type': 'WebSite', name: 'LDI Store', url: urlDe(route.lang, '/ldi-store') } }]
+}
+
 function schemaFor(route, url) {
   const common = { name: route.heading, description: route.description, url, inLanguage: HTML_LANG[route.lang] }
-  if (ehLoja(route.base)) return { '@type': route.base === '/ldi-store' ? 'CollectionPage' : 'VideoGame', ...common }
+  if (ehLoja(route.base)) return schemaLoja(route, url)
   const autor = { '@type': 'Person', name: 'Isaias Leal', url: urlDe(route.lang, '/autor') }
   const livro = route.book || { name: UI[route.lang].livro, path: '/historias/lutas-de-ilusao/' }
   if (route.schemaType === 'character') return { '@type': 'ProfilePage', ...common, mainEntity: { '@type': 'Person', name: route.heading, description: route.description } }
@@ -375,7 +399,7 @@ function pageHtml(baseHtml, route) {
   const url = urlDe(L, route.base)
   const title = escapeHtml(route.title)
   const description = escapeHtml(route.description)
-  const structuredData = JSON.stringify({ '@context': 'https://schema.org', '@graph': [schemaFor(route, url), breadcrumbFor(route, url)] })
+  const structuredData = JSON.stringify({ '@context': 'https://schema.org', '@graph': [...[schemaFor(route, url)].flat(), breadcrumbFor(route, url)] })
   const heroImage = route.base === '' ? baseHtml.match(/<link data-home-hero-preload[^>]+href="([^"]+)"/i)?.[1] || '' : ''
   let html = baseHtml
   if (route.base !== '') html = html.replace(/\s*<link data-home-hero-preload[^>]*>/i, '')
@@ -398,6 +422,16 @@ function pageHtml(baseHtml, route) {
     const img = route.ogImage.startsWith('http') ? route.ogImage : `${SITE_URL}${route.ogImage}`
     html = replace(html, /<meta property="og:image" content="[^"]*">/i, `<meta property="og:image" content="${img}">`)
     html = replace(html, /<meta name="twitter:image" content="[^"]*">/i, `<meta name="twitter:image" content="${img}">`)
+    if (route.ogSize) {
+      html = replace(html, /<meta property="og:image:width" content="[^"]*">/i, `<meta property="og:image:width" content="${route.ogSize[0]}">`)
+      html = replace(html, /<meta property="og:image:height" content="[^"]*">/i, `<meta property="og:image:height" content="${route.ogSize[1]}">`)
+    }
+  }
+  if (ehLoja(route.base)) {
+    // Prévia no WhatsApp e nas redes com a cara da loja, não do portal.
+    html = replace(html, /<meta property="og:site_name" content="[^"]*">/i, '<meta property="og:site_name" content="LDI Store">')
+    html = html.replace(/(<meta property="og:image" content="[^"]*">)/i, `$1\n    <meta property="og:image:alt" content="${title}">`)
+    html = html.replace(/(<meta name="twitter:image" content="[^"]*">)/i, `$1\n    <meta name="twitter:image:alt" content="${title}">`)
   }
   html = html.replace('</head>', `    <meta name="ldi-build" content="${escapeHtml(BUILD_HASH)}">\n    <script type="application/ld+json">${structuredData}</script>\n  </head>`)
   return html.replace('<div id="root"></div>', `<div id="root">${staticContent(route, heroImage)}</div><noscript>${staticContent(route, heroImage)}</noscript>`)
@@ -453,8 +487,9 @@ for (const L of IDIOMAS) {
 }
 for (const L of IDIOMAS_LOJA.filter(id => !IDIOMAS.includes(id))) {
   for (const modelo of todas.filter(r => ehLoja(r.base) && r.lang === 'en')) {
-    const [title, description, heading, content] = FIXAS[modelo.base][L]
-    const route = { ...modelo, lang: L, title, description, heading, content }
+    const fixa = FIXAS[modelo.base]
+    const [title, description, heading, content] = fixa[L]
+    const route = { ...modelo, lang: L, title, description, heading, content, ...(typeof fixa.og === 'function' ? { ogImage: fixa.og(L) } : {}) }
     writeRoute(px(L, route.base), pageHtml(indexHtml, route))
     todas.push(route)
   }

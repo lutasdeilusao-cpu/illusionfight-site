@@ -8,7 +8,7 @@
       "creator": "Creator",
       "cliente_sub": "Tu biblioteca y tu cuenta de la tienda.",
       "dev_sub": "Tus juegos y ventas en el panel del estudio.",
-      "creator_sub": "Tu área de creator en el portal LDI.",
+      "creator_sub": "Tus enlaces de difusión y tus ganancias por venta.",
       "carrinho_sub": "Vuelve al carrito para finalizar la compra.",
       "desejos_sub": "Vuelve a tu lista de deseos.",
       "continuar": "Continuar"
@@ -434,7 +434,8 @@
         "resumo": "Resumen",
         "jogos": "Juegos del estudio",
         "editor": "Editar página",
-        "repasse": "Pagos"
+        "repasse": "Pagos",
+        "creators": "Creators"
       },
       "resumo": {
         "periodo": "Últimos 30 días",
@@ -635,7 +636,8 @@
       "parceiro": "Área de socios",
       "termos": "Términos",
       "privacidade": "Privacidad",
-      "painel_demo": "Panel del dev (demostración)"
+      "painel_demo": "Panel del dev (demostración)",
+      "creator": "Área del creator"
     },
     "oferta": {
       "termina": "La oferta termina en {tempo}",
@@ -1474,16 +1476,52 @@
     },
     "seo": {
       "home": [
-        "LDI Store · Juegos indie",
-        "Descubre juegos de LDI y estudios asociados. Pago internacional de prueba sin cargos reales.",
+        "LDI Store · La boutique de los juegos indie",
+        "Juegos indie con curaduría, sin DRM y con demo en el navegador. El 90% del neto de cada venta va a quien hizo el juego. Beta abierta.",
         "LDI Store",
-        "Explora los juegos, guarda tus favoritos y accede a la biblioteca de tu cuenta."
+        "La boutique de los juegos indie: curaduría de verdad, sin DRM, demo en el navegador y 90% de cada venta para el estudio."
       ],
       "machick": [
         "Machick 2 · DeadPixel | LDI Store",
         "Crea tu varita, combina hechizos y enfréntate a hordas de ranas. Mira los tráileres, las capturas y los requisitos para PC.",
         "Machick 2",
         "Descubre el roguelike de supervivencia de DeadPixel para Windows."
+      ],
+      "tama": [
+        "LDI Tama · Mascota virtual de LDI | LDI Store",
+        "Cuida de tu mascota mientras haces changas en la ciudad. La mascota virtual de LDI para navegador, Windows, Android y Switch.",
+        "LDI Tama",
+        "Tú trabajas en changas. Tu mascota vive como reina. La mascota virtual de LDI."
+      ],
+      "lendas": [
+        "LDI Lendas · Novela gráfica interactiva | LDI Store",
+        "Una novela gráfica interactiva de peleas donde cada elección se vuelve viñeta. Juega gratis en el navegador o en Android.",
+        "LDI Lendas",
+        "Una novela gráfica interactiva donde cada elección se vuelve viñeta. Gratis."
+      ],
+      "buscar": [
+        "Explorar juegos indie | LDI Store",
+        "Busca juegos indie por género, precio, plataforma y demo disponible. Ofertas de la semana y juegos gratis en LDI Store.",
+        "Explorar juegos",
+        "Filtra por género, precio y plataforma y encuentra tu próximo juego indie."
+      ],
+      "envie": [
+        "Envía tu juego indie | LDI Store",
+        "Publica tu juego en LDI Store: curaduría con respuesta completa, publicar es gratis y el estudio se queda con el 90% del neto de cada venta.",
+        "Envía tu juego",
+        "Curaduría de verdad, respuesta completa y 90% del neto de cada venta para el estudio."
+      ],
+      "creator": [
+        "Área del creator: gana difundiendo juegos indie | LDI Store",
+        "Crea tu enlace para difundir juegos indie y gana una parte de cada venta que venga de ti. Sigue las copias vendidas y tus ganancias.",
+        "Área del creator",
+        "Difunde juegos indie con tu enlace y gana por cada venta que traigas."
+      ],
+      "como_recebe": [
+        "Cómo cobra el estudio | LDI Store",
+        "Así funciona el pago de LDI Store: el 90% del neto de cada venta va al estudio, después de impuestos y comisiones del medio de pago.",
+        "Cómo cobras",
+        "El camino del dinero de cada venta hasta el estudio."
       ]
     },
     "nativos": {
@@ -1530,6 +1568,91 @@
       "sobre": "Ejemplo del panel.",
       "mensagem": "Juego de pesca en Recife. La demo dura 40 minutos.",
       "retorno": "La demo se bloquea al cambiar de nivel. Muestra qué hace especial a tu juego en el primer minuto. Nos encantaría volver a probarlo."
+    },
+    "creators": {
+      "meta_title": "Área del creator · LDI Store",
+      "rotulo": "Para creators",
+      "titulo": "Área del creator",
+      "sub": "Difunde juegos indie con tu propio enlace y gana una parte de cada venta que venga de ti.",
+      "passo1": "Crea tu perfil",
+      "passo1_texto": "Cuenta gratis de LDI, con el nombre de tu canal.",
+      "passo2": "Genera el enlace del juego",
+      "passo2_texto": "Cada juego abierto a creators tiene un enlace solo tuyo. También vale la invitación de un estudio.",
+      "passo3": "Gana por venta",
+      "passo3_texto": "Quien compre por tu enlace en un plazo de 30 días cuenta para ti. Aquí ves las copias vendidas y cuánto ganaste por cada una.",
+      "entrar_texto": "Inicia sesión o crea tu cuenta para generar tus enlaces.",
+      "convite_entrar": "Un estudio te invitó a difundir un juego. Inicia sesión o crea tu cuenta para aceptar.",
+      "criar_conta": "Crear cuenta de creator",
+      "ja_tenho": "Ya tengo cuenta",
+      "perfil_titulo": "Tu perfil de creator",
+      "perfil_editar": "Editar perfil",
+      "perfil_nome": "Nombre o canal",
+      "perfil_nome_ajuda": "Es el nombre que los estudios ven en su panel.",
+      "perfil_canal": "Enlace del canal (opcional)",
+      "perfil_canal_ajuda": "YouTube, Twitch, TikTok u otro, empezando por https://",
+      "perfil_salvar": "Guardar perfil",
+      "canal_erro": "El enlace del canal debe empezar por https://",
+      "convite_aceitar_titulo": "Aceptar la invitación del estudio",
+      "convite_aceitar_texto": "Confirma cómo quieres aparecer ante el estudio. Después tu enlace del juego queda listo.",
+      "convite_aceitar": "Aceptar invitación",
+      "erro_aceitar": "No se pudo aceptar esta invitación. Puede que ya se haya usado o que el estudio la haya cerrado.",
+      "erro_proprio": "Un estudio no puede ser creator de su propio juego.",
+      "erro_carregar": "No se pudo cargar ahora. Inténtalo de nuevo en un momento.",
+      "erro_salvar": "No se pudo guardar. Inténtalo de nuevo.",
+      "erro_gerar": "No se pudo generar el enlace de este juego ahora.",
+      "kpi_jogos": "Juegos difundidos",
+      "kpi_vendas": "Copias vendidas",
+      "kpi_ganhos": "Ganancias",
+      "kpi_por_copia": "Ganancia por copia",
+      "meus_links": "Tus enlaces",
+      "sem_links": "Todavía no difundes ningún juego. Elige uno aquí abajo o acepta la invitación de un estudio.",
+      "voce_ganha": "Ganas el {pct}% del valor neto de cada venta por tu enlace.",
+      "reembolsos": "{n} venta(s) reembolsada(s) no cuentan en las ganancias.",
+      "disponiveis": "Juegos abiertos a creators",
+      "disponiveis_texto": "Genera el enlace y empieza a difundir. El porcentaje es el que el estudio definió para el juego.",
+      "gerar_link": "Generar mi enlace",
+      "regras": "Solo cuentan las compras pagadas. Los reembolsos y contracargos se descuentan de las ganancias, y nadie gana comprando por su propio enlace. La tienda está en fase de prueba: los pagos a los creators empiezan junto con las ventas reales.",
+      "copiar": "Copiar",
+      "copiado": "Copiado",
+      "copiar_link": "Copiar enlace",
+      "copiar_convite": "Copiar invitación",
+      "status_ativo": "Activo",
+      "status_convidado": "Invitación enviada",
+      "status_encerrado": "Cerrado",
+      "titulo_dev": "Creators de tus juegos",
+      "intro_dev": "Los creators difunden tus juegos con su propio enlace y ganan un porcentaje de cada venta que traen. Tú decides el porcentaje. Sale de tu parte y de la parte de LDI en la misma proporción.",
+      "kpi_ativos": "Creators activos",
+      "kpi_comissao": "Pagado a creators",
+      "regra_titulo": "Regla del juego",
+      "jogo": "Juego",
+      "percentual": "Porcentaje del creator",
+      "percentual_ajuda": "De 0 a {max}%. Se aplica a las próximas ventas.",
+      "aberto": "Abierto a creators",
+      "aberto_ajuda": "Cualquier creator de LDI puede generar un enlace de este juego con este porcentaje. Desactivado, solo entra quien tú invites.",
+      "exemplo": "Ejemplo en una venta de {valor} netos",
+      "estudio": "Tú",
+      "ldi": "LDI",
+      "creator": "Creator",
+      "salvar": "Guardar",
+      "salvo": "Guardado. Se aplica a las próximas ventas.",
+      "convite_titulo": "Invitar a un creator a {jogo}",
+      "convite_texto": "Genera el enlace de invitación y envíalo junto con la clave del juego. El creator crea su cuenta, acepta y pasa a ver las copias que vendió y cuánto ganó por copia.",
+      "email": "Correo del creator",
+      "nome": "Nombre o canal (opcional)",
+      "percentual_proprio": "Porcentaje propio (opcional)",
+      "percentual_proprio_ajuda": "Vacío sigue la regla del juego ({pct}%).",
+      "gerar_convite": "Generar invitación",
+      "convite_pronto": "Invitación creada para {email}. Envía este enlace junto con la clave:",
+      "erro_convite": "No se pudo crear la invitación. Revisa el correo e inténtalo de nuevo.",
+      "lista": "Creators vinculados",
+      "lista_vazia": "Todavía no hay creators. Invita a alguien o deja el juego abierto a creators.",
+      "sem_jogos": "Registra un juego para habilitar a los creators.",
+      "sem_nome": "Creator",
+      "origem_convite": "invitación",
+      "origem_link": "enlace abierto",
+      "do_jogo": "del juego",
+      "encerrar": "Cerrar",
+      "reativar": "Reactivar"
     }
   }
 }

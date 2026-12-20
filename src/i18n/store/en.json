@@ -8,7 +8,7 @@
       "creator": "Creator",
       "cliente_sub": "Your library and store account.",
       "dev_sub": "Your games and sales in the studio dashboard.",
-      "creator_sub": "Your creator area on the LDI portal.",
+      "creator_sub": "Your promo links and your earnings per sale.",
       "carrinho_sub": "Return to your cart to check out.",
       "desejos_sub": "Return to your wishlist.",
       "continuar": "Continue"
@@ -434,7 +434,8 @@
         "resumo": "Overview",
         "jogos": "Studio games",
         "editor": "Edit page",
-        "repasse": "Payouts"
+        "repasse": "Payouts",
+        "creators": "Creators"
       },
       "resumo": {
         "periodo": "Last 30 days",
@@ -635,7 +636,8 @@
       "parceiro": "Partner area",
       "termos": "Terms",
       "privacidade": "Privacy",
-      "painel_demo": "Dev dashboard (demo)"
+      "painel_demo": "Dev dashboard (demo)",
+      "creator": "Creator area"
     },
     "oferta": {
       "termina": "Deal ends in {tempo}",
@@ -1474,16 +1476,52 @@
     },
     "seo": {
       "home": [
-        "LDI Store · Indie games",
-        "Discover games by LDI and partner studios. International test checkout with no real charges.",
+        "LDI Store · The boutique for indie games",
+        "Curated indie games with no DRM and browser demos. 90% of the net from every sale goes to the people who made the game. Open beta.",
         "LDI Store",
-        "Browse games, save your favorites and access your account library."
+        "The boutique for indie games: real curation, no DRM, browser demos and 90% of every sale to the studio."
       ],
       "machick": [
         "Machick 2 · DeadPixel | LDI Store",
         "Craft a wand, combine spells and fight hordes of frogs. Watch the trailers and check screenshots and PC requirements.",
         "Machick 2",
         "Explore the survival roguelike by DeadPixel for Windows."
+      ],
+      "tama": [
+        "LDI Tama · LDI virtual pet | LDI Store",
+        "Care for your pet while you work odd jobs around town. LDI's virtual pet for browser, Windows, Android and Switch. See it on LDI Store.",
+        "LDI Tama",
+        "You work odd jobs. Your pet lives like royalty. LDI's virtual pet."
+      ],
+      "lendas": [
+        "LDI Lendas · Interactive graphic novel | LDI Store",
+        "An interactive fighting graphic novel where every choice becomes a panel. Play free in your browser or on Android on LDI Store.",
+        "LDI Lendas",
+        "An interactive graphic novel where every choice becomes a panel. Free to play."
+      ],
+      "buscar": [
+        "Browse indie games | LDI Store",
+        "Search indie games by genre, price, platform and available demo. Weekly deals and free games on LDI Store.",
+        "Browse games",
+        "Filter by genre, price and platform and find your next indie game."
+      ],
+      "envie": [
+        "Submit your indie game | LDI Store",
+        "Publish your game on LDI Store: curation with full feedback, free to publish, and the studio keeps 90% of the net from every sale.",
+        "Submit your game",
+        "Real curation, full feedback and 90% of the net from every sale to the studio."
+      ],
+      "creator": [
+        "Creator area: earn by promoting indie games | LDI Store",
+        "Get your own promo link for indie games and earn a share of every sale that comes from you. Track copies sold and earnings.",
+        "Creator area",
+        "Promote indie games with your link and earn on every sale you bring."
+      ],
+      "como_recebe": [
+        "How studios get paid | LDI Store",
+        "How LDI Store payouts work: 90% of the net from every sale goes to the studio, after taxes and payment fees.",
+        "How you get paid",
+        "How the money from each sale reaches the studio."
       ]
     },
     "nativos": {
@@ -1530,6 +1568,91 @@
       "sobre": "Dashboard example.",
       "mensagem": "A fishing game set in Recife. The demo lasts 40 minutes.",
       "retorno": "The demo freezes between levels. Show what makes your game special in the first minute. We’d love to try it again."
+    },
+    "creators": {
+      "meta_title": "Creator area · LDI Store",
+      "rotulo": "For creators",
+      "titulo": "Creator area",
+      "sub": "Promote indie games with your own link and earn a share of every sale that comes from you.",
+      "passo1": "Create your profile",
+      "passo1_texto": "A free LDI account with your channel name.",
+      "passo2": "Get the game's link",
+      "passo2_texto": "Every game open to creators gets a link that is only yours. Invites from studios work too.",
+      "passo3": "Earn per sale",
+      "passo3_texto": "Anyone who buys through your link within 30 days counts for you. Here you see copies sold and how much you earned on each one.",
+      "entrar_texto": "Log in or create your account to get your links.",
+      "convite_entrar": "A studio invited you to promote a game. Log in or create your account to accept.",
+      "criar_conta": "Create creator account",
+      "ja_tenho": "I already have an account",
+      "perfil_titulo": "Your creator profile",
+      "perfil_editar": "Edit profile",
+      "perfil_nome": "Name or channel",
+      "perfil_nome_ajuda": "This is the name studios see in their dashboard.",
+      "perfil_canal": "Channel link (optional)",
+      "perfil_canal_ajuda": "YouTube, Twitch, TikTok or another one, starting with https://",
+      "perfil_salvar": "Save profile",
+      "canal_erro": "The channel link must start with https://",
+      "convite_aceitar_titulo": "Accept the studio's invite",
+      "convite_aceitar_texto": "Confirm how you want to appear to the studio. After that, your game link is ready.",
+      "convite_aceitar": "Accept invite",
+      "erro_aceitar": "This invite could not be accepted. It may have been used already or closed by the studio.",
+      "erro_proprio": "A studio can't be a creator for its own game.",
+      "erro_carregar": "This couldn't load right now. Please try again in a moment.",
+      "erro_salvar": "This couldn't be saved. Please try again.",
+      "erro_gerar": "The link for this game couldn't be created right now.",
+      "kpi_jogos": "Games promoted",
+      "kpi_vendas": "Copies sold",
+      "kpi_ganhos": "Earnings",
+      "kpi_por_copia": "Earned per copy",
+      "meus_links": "Your links",
+      "sem_links": "You don't promote any game yet. Pick one below or accept a studio's invite.",
+      "voce_ganha": "You earn {pct}% of the net amount of every sale through your link.",
+      "reembolsos": "{n} refunded sale(s) don't count toward earnings.",
+      "disponiveis": "Games open to creators",
+      "disponiveis_texto": "Get the link and start promoting. The percentage is the one the studio set for the game.",
+      "gerar_link": "Get my link",
+      "regras": "Only paid purchases count. Refunds and chargebacks come out of earnings, and nobody earns by buying through their own link. The store is in a test phase: payouts to creators start together with real sales.",
+      "copiar": "Copy",
+      "copiado": "Copied",
+      "copiar_link": "Copy link",
+      "copiar_convite": "Copy invite",
+      "status_ativo": "Active",
+      "status_convidado": "Invite sent",
+      "status_encerrado": "Ended",
+      "titulo_dev": "Creators of your games",
+      "intro_dev": "Creators promote your games with their own link and earn a percentage of every sale they bring. You choose the percentage. It comes out of your share and LDI's share in the same proportion.",
+      "kpi_ativos": "Active creators",
+      "kpi_comissao": "Paid to creators",
+      "regra_titulo": "Game rule",
+      "jogo": "Game",
+      "percentual": "Creator percentage",
+      "percentual_ajuda": "From 0 to {max}%. Applies to future sales.",
+      "aberto": "Open to creators",
+      "aberto_ajuda": "Any LDI creator can get a link for this game at this percentage. When off, only creators you invite can join.",
+      "exemplo": "Example on a sale of {valor} net",
+      "estudio": "You",
+      "ldi": "LDI",
+      "creator": "Creator",
+      "salvar": "Save",
+      "salvo": "Saved. Applies to future sales.",
+      "convite_titulo": "Invite a creator to {jogo}",
+      "convite_texto": "Create the invite link and send it together with the game key. The creator signs up, accepts and then sees the copies they sold and how much they earned per copy.",
+      "email": "Creator's email",
+      "nome": "Name or channel (optional)",
+      "percentual_proprio": "Custom percentage (optional)",
+      "percentual_proprio_ajuda": "Leave empty to follow the game rule ({pct}%).",
+      "gerar_convite": "Create invite",
+      "convite_pronto": "Invite created for {email}. Send this link together with the key:",
+      "erro_convite": "The invite couldn't be created. Check the email and try again.",
+      "lista": "Linked creators",
+      "lista_vazia": "No creators yet. Invite someone or keep the game open to creators.",
+      "sem_jogos": "Add a game to unlock creators.",
+      "sem_nome": "Creator",
+      "origem_convite": "invite",
+      "origem_link": "open link",
+      "do_jogo": "game rule",
+      "encerrar": "End",
+      "reativar": "Reactivate"
     }
   }
 }

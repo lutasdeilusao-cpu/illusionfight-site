@@ -12,6 +12,7 @@ import { Abas, TabelaPorJogo } from './painel'
 import VendasParceiro, { Miniatura } from './VendasParceiro'
 import { jogosDemo, DEMO_JOGOS_PARCEIRO, DEMO_PARCEIRO, demoResumo } from './demo'
 import { ROTA_LOJA, embedDoYoutube, emModoDemo, formatarPreco, idDoYoutube } from './loja'
+import { CreatorsDoEstudio } from './creators'
 import './LdiStore.css'
 import './SimuladorFinanceiro.css'
 
@@ -80,13 +81,13 @@ export default function StoreCriador() {
         )}
         {estado.fase === 'sem_convite' && <div className="lp-portao"><p>{t('store.criador.sem_convite')}</p><Link to={`${ROTA_LOJA}/envie-seu-jogo`} className="if-btn if-btn--primary">{t('store.nav.envie')}</Link></div>}
         {estado.fase === 'suspenso' && <div className="lp-portao"><p>{t('store.criador.suspenso')}</p></div>}
-        {estado.fase === 'ok' && <PainelParceiro {...estado} demo={demo} userId={estado.parceiro.user_id} onJogos={(jogos) => setEstado(e => ({ ...e, jogos }))} onParceiro={(parceiro) => setEstado(e => ({ ...e, parceiro }))} />}
+        {estado.fase === 'ok' && <PainelParceiro {...estado} demo={demo} userId={estado.parceiro.user_id} adminVendo={estado.parceiro.user_id !== user?.id ? estado.parceiro.user_id : null} onJogos={(jogos) => setEstado(e => ({ ...e, jogos }))} onParceiro={(parceiro) => setEstado(e => ({ ...e, parceiro }))} />}
       </section>
     </MolduraLoja>
   )
 }
 
-function PainelParceiro({ parceiro, jogos, resumo, demo, userId, onJogos, onParceiro }) {
+function PainelParceiro({ parceiro, jogos, resumo, demo, userId, adminVendo, onJogos, onParceiro }) {
   const { t } = useLanguage()
   const [aba, setAba] = useState('resumo')
   const [editando, setEditando] = useState(null)
@@ -98,7 +99,7 @@ function PainelParceiro({ parceiro, jogos, resumo, demo, userId, onJogos, onParc
     <>
       <Abas rotulo={t('store.criador.titulo')} atual={aba} onTrocar={(a) => { if (a === 'editor' && aba !== 'editor') setEditando(null); setAba(a) }} abas={[
         ['resumo', t('store.criador.abas.resumo')], ['jogos', t('store.criador.abas.jogos') + ' (' + jogos.length + ')'],
-        ['editor', t('store.criador.abas.editor')], ['repasse', t('store.criador.abas.repasse')],
+        ['editor', t('store.criador.abas.editor')], ['creators', t('store.criador.abas.creators')], ['repasse', t('store.criador.abas.repasse')],
       ]} />
 
       {aba === 'resumo' && (
@@ -144,6 +145,8 @@ function PainelParceiro({ parceiro, jogos, resumo, demo, userId, onJogos, onParc
             if (linha.status === 'em_revisao') setAba('jogos')
           }} />
       )}
+
+      {aba === 'creators' && <CreatorsDoEstudio jogos={jogos} parte={parte} demo={demo} parceiroId={adminVendo} />}
 
       {aba === 'repasse' && <Repasse parceiro={parceiro} demo={demo} onParceiro={onParceiro} />}
     </>
