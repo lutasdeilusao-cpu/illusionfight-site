@@ -58,6 +58,8 @@ test('no portal o login é sempre o do portal (a loja só existe no subdomínio)
   assert.equal(acessoLoja('/games'), '/login')
   assert.equal(acessoLoja('/ldi-store/criador'), '/login')
   assert.equal(acessoLoja('/', 'cadastro'), '/cadastro')
+  assert.equal(acessoLoja('/creators'), '/login')
+  assert.equal(acessoLoja('/creators', 'cadastro'), '/cadastro')
 })
 
 test('acesso no subdomínio preserva área e retorno sem o prefixo do portal', async () => {
@@ -68,6 +70,8 @@ test('acesso no subdomínio preserva área e retorno sem o prefixo do portal', a
     assert.equal(BASE_LOJA, '')
     assert.equal(acessoLoja('/'), '/login')
     assert.equal(acessoLoja('/criador/'), '/login?area=dev')
+    assert.equal(acessoLoja('/creator/'), '/login?area=creator')
+    assert.equal(acessoLoja('/creator', 'cadastro'), '/cadastro?area=creator')
     assert.equal(acessoLoja('/desejos'), '/login?voltar=desejos')
     assert.equal(acessoLoja('/carrinho', 'cadastro'), '/cadastro?voltar=carrinho')
   } finally {

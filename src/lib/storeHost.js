@@ -21,6 +21,7 @@ export function acessoLoja(pathname, pagina = 'login') {
   if (!NA_LOJA) return '/' + pagina
   const sufixo = {
     '/criador': '?area=dev',
+    '/creator': '?area=creator',
     '/carrinho': '?voltar=carrinho',
     '/desejos': '?voltar=desejos',
   }[pathname.replace(/(.)\/$/, '$1')] || ''

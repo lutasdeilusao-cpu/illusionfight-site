@@ -1,7 +1,7 @@
 # ILLUSIONFIGHT.COM — MAPA DO SITE E DO PROJETO
 
 > Referência do estado atual do projeto para navegação humana e contexto de IA.
-> `SITE_VERSION` **10.489.5**.
+> `SITE_VERSION` **10.489.6**.
 > Última atualização: 19/12/2026.
 > Este documento descreve só o que existe hoje. Histórico de mudanças não pertence aqui.
 > Regras de trabalho, arquivos proibidos e decisões arquiteturais: `AGENTS.md`.
@@ -116,10 +116,10 @@ Componentes montados globalmente por `App.jsx`: `AnalyticsPageView`, `AfinidadeT
 | `/login` | Login | `src/pages/platform/Login.jsx` |
 | `/cadastro` | Cadastro | `src/pages/platform/Cadastro.jsx` |
 | `/perfil` | Perfil, progresso, coleção e conta | `src/pages/platform/Perfil/Perfil.jsx` |
-| `/creators` | Área Creator: porta com login, termos, NeoGuide servindo livros, webtoon, jogos, artes, press kit (`/presskit/illusion-fight-presskit.zip`, montado no build por `scripts/gerar-presskit.cjs` com as artes, as artes de divulgação geradas por `scripts/presskit/gerar-artes.cjs` e os textos de imprensa `scripts/presskit/<idioma>.txt`), ficha técnica e dúvidas. Acesso pela tag `is_creator` (migration 052), concedida na aba Creators do painel ou por link de convite (`/creators?convite=CODIGO`, migrations 053/055) | `src/pages/creators/Creators.jsx` |
+| `/creators` | Creators do portal (illusionfight.com, pt/en/es): porta com login, termos, NeoGuide servindo livros, webtoon, jogos, artes, press kit (`/presskit/illusion-fight-presskit.zip`, montado no build por `scripts/gerar-presskit.cjs` com as artes, as artes de divulgação geradas por `scripts/presskit/gerar-artes.cjs` e os textos de imprensa `scripts/presskit/<idioma>.txt`), ficha técnica e dúvidas. Acesso pela tag `is_creator` (migration 052), concedida na aba Creators do painel ou por link de convite (`/creators?convite=CODIGO`, migrations 053/055) | `src/pages/creators/Creators.jsx` |
 | `/watch` | Vídeos oficiais com autoplay por rolagem, som compartilhado e reações anônimas; depois da primeira reação, convite pro canal do YouTube (`youtube_prompt_view`/`youtube_cta_click`) | `src/pages/content/watch/Watch.jsx` | gratuito |
 | `/creators/destaques` | Destaques dos creators: o creator envia o link do conteúdo que fez (YouTube, TikTok, Instagram, X, Twitch, Kwai) e embaixo fica a vitrine pública do que o admin aprovou (migration 054) | `src/pages/creators/CreatorsDestaques.jsx` |
-| `/creator` | Redirect para `/creators` | `Navigate` em `src/App.jsx` |
+| `/creator` | Somente no portal, redirect para `/creators` | `Navigate` em `src/App.jsx` |
 | `/admin` (`ROTA_PAINEL`) | Área do Administrador, abre em **Números**. Seções em ordem: **Números** (Visão, Agora, Sessões, Steam), **Projeto** (resumo pronto/em andamento/falta, "o que entrou nos últimos 30 dias" gerado do git log a cada build em `src/data/painel-novidades.json` por `scripts/gerar-novidades.cjs`, e cada grupo da Temporada 1 com o que não está pronto primeiro; `PainelProjeto`), **Dinheiro**, **Tarefas** (quadro simples a fazer / em progresso / em teste / feito: cada tarefa é texto + prints no bucket privado `tarefas`; em teste: Corrigido → feito, Não corrigiu → volta pra a fazer com o porquê e print novo; feito some depois de 7 dias; sem prioridade, prazo, responsável ou revisor; `PainelTarefas`, migration 064; pelo terminal: `node scripts/tarefas.cjs`) e **Mais** (Creators e Logs). Escondido, só `is_admin`, `noindex` | `src/pages/painel/Painel.jsx` |
 
 **Ver como (só conta admin):** botão "Ver como Admin / Usuário" no menu (hambúrguer) e na navbar do desktop. No modo Usuário a conta admin vê o site como conta grátis comum: `AuthContext` entrega o perfil sem admin, creator e assinatura, e `ADMIN_EMAILS` (`config/launch.js`) não reconhece ninguém. O painel `/admin`, o botão de troca e o analytics usam o admin real (`adminReal`, `ADMIN_EMAILS_REAIS`). Escolha em `localStorage['ldi-ver-como']`; trocar recarrega a página.
@@ -132,14 +132,14 @@ Componentes montados globalmente por `App.jsx`: `AnalyticsPageView`, `AfinidadeT
 | `/games/web` | Vitrine dos jogos web grátis, os 3 da Temporada 1 (Gangues, Lendas, Super Trunfo); admin vê a lista dos fora do catálogo | `src/pages/games/GamesWeb.jsx` | Público |
 | `/games/consoles` | Vitrine dos jogos de console (linha 2027: Switch, PS5, Xbox, Steam, Android, iOS), lida de `consoles/catalogo.js` | `src/pages/games/consoles/Consoles.jsx` | Público |
 | `/games/consoles/:slug` | Página de cada jogo de console (história, trailer do YouTube, bicos, pets, plataformas). Hoje: `ldi-tama` | `src/pages/games/consoles/JogoConsole.jsx` | Público |
-| `store.illusionfight.com/login`, `store.illusionfight.com/cadastro` | Cliente, desenvolvedor ou creator | `src/pages/store/StoreAcesso.jsx` | 10.489.5 |
-| `store.illusionfight.com/`, `store.illusionfight.com/buscar`, `store.illusionfight.com/:slug` | Vitrine LDI e parceiros. A loja existe só no subdomínio: illusionfight.com/ldi-store/* e /store/* redirecionam pra cá preservando caminho, idioma e busca | `src/pages/store/LdiStore.jsx`, `src/pages/store/StoreJogo.jsx`, `src/App.jsx` | 10.489.5 |
-| `store.illusionfight.com/conta`, `store.illusionfight.com/desejos` | Biblioteca com download privado e lista de desejos | `src/pages/store/Vitrine.jsx` | 10.489.5 |
-| `store.illusionfight.com/envie-seu-jogo` | Submissões protegidas por Turnstile | `src/pages/store/StoreEnvie.jsx` | 10.489.5 |
-| `store.illusionfight.com/carrinho`, `store.illusionfight.com/painel-demo`, `store.illusionfight.com/launcher`, `store.illusionfight.com/:slug/demo` | Carrinho, painel de demonstração, launcher e demo | `src/App.jsx` | 10.489.5 |
-| `store.illusionfight.com/criador` | Vendas diárias e por jogo do estúdio convidado, filtros de período, modo e moeda (10.489.5); aba Creators com a porcentagem por jogo, convite e lista de creators (10.489.5) | `src/pages/store/StoreCriador.jsx` | Parceiro ou admin da LDI Company |
-| `store.illusionfight.com/creator` | Área de creator da loja (afiliados): perfil, link próprio por jogo, cópias vendidas, ganho por cópia, aceite de convite do estúdio. `/creators` na loja redireciona pra cá; não é a área Creators do portal | `src/pages/store/StoreCreator.jsx`, `src/pages/store/creators.jsx`, `src/pages/store/afiliados.js` | 10.489.5 |
-| `store.illusionfight.com/como-voce-recebe` | Guia de pagamentos | `src/pages/store/StoreComoRecebe.jsx` | 10.489.5 |
+| `store.illusionfight.com/login`, `store.illusionfight.com/cadastro` | Cliente, desenvolvedor ou creator | `src/pages/store/StoreAcesso.jsx` | 10.489.6 |
+| `store.illusionfight.com/`, `store.illusionfight.com/buscar`, `store.illusionfight.com/:slug` | Vitrine LDI e parceiros. A loja existe só no subdomínio: illusionfight.com/ldi-store/* e /store/* redirecionam pra cá preservando caminho, idioma e busca | `src/pages/store/LdiStore.jsx`, `src/pages/store/StoreJogo.jsx`, `src/App.jsx` | 10.489.6 |
+| `store.illusionfight.com/conta`, `store.illusionfight.com/desejos` | Biblioteca com download privado e lista de desejos | `src/pages/store/Vitrine.jsx` | 10.489.6 |
+| `store.illusionfight.com/envie-seu-jogo` | Submissões protegidas por Turnstile | `src/pages/store/StoreEnvie.jsx` | 10.489.6 |
+| `store.illusionfight.com/carrinho`, `store.illusionfight.com/painel-demo`, `store.illusionfight.com/launcher`, `store.illusionfight.com/:slug/demo` | Carrinho, painel de demonstração, launcher e demo | `src/App.jsx` | 10.489.6 |
+| `store.illusionfight.com/criador` | Vendas diárias e por jogo do estúdio convidado, filtros de período, modo e moeda (10.489.6); aba Creators com a porcentagem por jogo, convite e lista de creators (10.489.6) | `src/pages/store/StoreCriador.jsx` | Parceiro ou admin da LDI Company |
+| `store.illusionfight.com/creator` | Creator da loja (afiliados): perfil, link próprio por jogo, cópias vendidas, ganho por cópia, aceite de convite do estúdio. `/creators` na loja redireciona pra cá; não é a área Creators do portal | `src/pages/store/StoreCreator.jsx`, `src/pages/store/creators.jsx`, `src/pages/store/afiliados.js` | 10.489.6 |
+| `store.illusionfight.com/como-voce-recebe` | Guia de pagamentos | `src/pages/store/StoreComoRecebe.jsx` | 10.489.6 |
 | `store.illusionfight.com/central` | Central da loja (sem link em lugar nenhum): submissões, todas as lojas, jogos, pedidos e eventos. Quem não é admin vê a página 404 | `src/pages/store/StoreCentral.jsx` | Só admin |
 | `/games/toptrumps` | Super Trunfo oficial (Confronto 6.7.16: foco espacial, inspeção do deck, retomada de partida, abertura clássica, cassino, torres com modificadores de replay, copas com ranking local, blefe, cofre, reações na mesa, toast de conquistas e controle de reset por slot) | `src/pages/games/TopTrumps/confronto/Confronto.jsx` | Público |
 | `/games/toptrumps/v2` | Redirect legado para `/games/toptrumps` | `Navigate` em `src/App.jsx` | Redirect |
@@ -444,7 +444,7 @@ Fonte única: `src/config/version.js`. Versão atual de cada módulo.
 
 | Constante | Módulo | Versão |
 |---|---|---:|
-| `SITE_VERSION` | Site global | **10.489.5** |
+| `SITE_VERSION` | Site global | **10.489.6** |
 | `PP_VERSION` | Pesadelo Particular | 2.3.2 |
 | `LDI_VERSION` | Lendas do LDI | **3.67.3** |
 | `JACK_PREVIEW_VERSION` | Jack Dream Beer (campanha Marelia 1951) | 0.14.17 |
