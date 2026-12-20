@@ -2,6 +2,12 @@
  {
   "data": "2026-12-20",
   "area": "Ldi-store",
+  "texto": "manter apenas o rodapé da loja nas suas rotas",
+  "versao": "10.488.22"
+ },
+ {
+  "data": "2026-12-20",
+  "area": "Ldi-store",
   "texto": "centralizar ofertas e destacar o maior desconto ativo",
   "versao": "10.488.21"
  },
@@ -892,11 +898,5 @@
   "area": "Jack Dream Beer",
   "texto": "save não regride ao sair e voltar (fila de gravação única), bando desalinhado no palco",
   "versao": "10.487.73"
- },
- {
-  "data": "2026-12-05",
-  "area": "Jack Dream Beer",
-  "texto": "avisos bloqueados explicados, jogo apagado em conflito de save; bot de caos com jogador novo, multitoque, saída da luta, cura e cervejas",
-  "versao": "10.487.72"
  }
 ]

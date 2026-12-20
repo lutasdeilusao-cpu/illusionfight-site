@@ -22,4 +22,27 @@ export function atualizarSaindo(tabela, id, corpo) {
   return true
 }
 
-export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+// O SDK compara expires_at com o relógio do aparelho. Se ele estiver adiantado,
+// até uma sessão nova pode entrar num ciclo de renovação e atingir o limite da API.
+// Use a duração informada pelo servidor só ao receber uma sessão nova. Nunca
+// recalcule ao ler do storage, pois isso reiniciaria o prazo a cada F5.
+async function fetchComRelogioLocal(input, init) {
+  const url = typeof input === 'string' ? input : input.url || String(input)
+  if (!url.startsWith(`${SUPABASE_URL}/auth/v1/`) ||
+      !/\/(token|signup|verify)(\?|$)/.test(url)) return fetch(input, init)
+
+  const inicio = Math.floor(Date.now() / 1000)
+  const resposta = await fetch(input, init)
+  if (!resposta.ok) return resposta
+  const dados = await resposta.clone().json().catch(() => null)
+  if (!dados?.access_token || !dados.refresh_token || !Number.isFinite(dados.expires_at) ||
+      !Number.isFinite(dados.expires_in) || dados.expires_in <= 0) return resposta
+
+  const expiraLocal = inicio + dados.expires_in
+  if (Math.abs(expiraLocal - dados.expires_at) < 60) return resposta
+  return Response.json({ ...dados, expires_at: expiraLocal }, { status: resposta.status })
+}
+
+export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+  global: { fetch: fetchComRelogioLocal },
+})
