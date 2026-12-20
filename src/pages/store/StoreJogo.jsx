@@ -4,6 +4,7 @@
 // No celular a compra fica numa barra presa embaixo, acima das abas.
 import { useEffect, useMemo, useState } from 'react'
 import { AvaliacoesSteam, ExtrasMachick, GuiaMachick } from './Machick'
+import { VitrineCupons } from './Cupons'
 import { Helmet } from 'react-helmet-async'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
@@ -165,6 +166,7 @@ export default function StoreJogo() {
                 {jogo.exemplo && final > 0 && <span className="ls-compra__nota">{t('store.preco.ilustrativo')}</span>}
                 {jogo.precoNoJogo > 0 && <span className="ls-compra__nota">{t('store.preco.no_jogo', { preco: formatarPreco(jogo.precoNoJogo, locale) })}</span>}
               </div>
+              {vendavel(jogo) && <VitrineCupons jogo={jogo} />}
               {machick && <AvaliacoesSteam jogo={jogo} />}
               <div className="ls-compra__botoes">
                 {machick && <a className="if-btn if-btn--primary" href={jogo.paginaOficial} target="_blank" rel="noopener noreferrer">{t('store.machick.steam')} ↗</a>}

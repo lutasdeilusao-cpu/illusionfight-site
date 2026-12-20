@@ -3,6 +3,7 @@
 // biblioteca. Na prévia (modo demonstração) é a conta de teste, com compra
 // simulada; no site, sem login, o progresso fica neste aparelho.
 import { useMemo, useState } from 'react'
+import { VitrineCupons } from './Cupons'
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
@@ -79,6 +80,7 @@ export default function StoreConta() {
         <li><small>{t('store.descoberta.passaporte_desejos')}</small><b>{desejos.length}</b></li>
       </ul>
 
+      <VitrineCupons />
       <FilaDescoberta jogos={jogos} />
 
       <section className="ls-bloco-jogo">

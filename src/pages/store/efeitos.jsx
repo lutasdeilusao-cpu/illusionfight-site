@@ -6,8 +6,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
 import { Ico } from './componentes'
-import { ROTA_LOJA } from './loja'
-import { hojeDe, missoesDeHoje, nivelDe, useFeitos, useJogador } from './jogador'
+import { ROTA_LOJA, compraSimulada } from './loja'
+import { CUPONS, hojeDe, missoesDeHoje, nivelDe, useFeitos, useJogador } from './jogador'
 
 const poucoMovimento = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
@@ -38,7 +38,9 @@ export function CamadaJogo() {
   const n = useRef(0)
   useFeitos(useCallback((f) => {
     const id = ++n.current
-    setFila(x => [...x.slice(-3), { ...f, avisoId: id }])
+    const cupom = compraSimulada() && CUPONS.find(c =>
+      (f.tipo === 'conquista' && c.conquista === f.id) || (f.tipo === 'missao' && c.missao === f.id))
+    setFila(x => [...x.slice(-3), { ...f, cupom, avisoId: id }])
     setTimeout(() => setFila(x => x.filter(i => i.avisoId !== id)), f.tipo === 'xp' ? 1800 : 4200)
   }, []))
   if (!fila.length) return null
@@ -52,6 +54,7 @@ export function CamadaJogo() {
           <span className="ls-feito__texto">
             <small>{t(`store.jogador.feito.${f.tipo}`)}</small>
             <b>{f.tipo === 'nivel' ? t('store.jogador.nivel_n', { nivel: f.nivel }) : f.tipo === 'missao' ? t(`store.jogador.missoes.${f.id}.nome`) : t(`store.jogador.conquistas.${f.id}.nome`)}</b>
+            {f.cupom && <small>{t('store.cupons.ganhou', { nome: t(`store.cupons.${f.cupom.id}`) })}</small>}
           </span>
           {f.xp ? <span className="ls-feito__xp">+{f.xp} XP</span> : null}
           <span className="ls-feito__brilho" aria-hidden="true" />

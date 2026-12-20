@@ -178,8 +178,11 @@ export function registrarComparacao() {
   if (!ler().cont.comparar) aplicar(s => { s.cont.comparar = 1 })
 }
 
-export function registrarCompra(jogos) {
+export function registrarCompra(jogos, cupom = null) {
   return aplicar((s, feitos) => {
+    if (cupom?.desconto && !cupom.permanente) {
+      s.cuponsUsados = { ...s.cuponsUsados, [cupom.id]: cupom.dia }
+    }
     const novos = jogos.filter(j => !s.biblioteca.some(b => b.slug === j.slug))
     novos.forEach(j => s.biblioteca.push({ slug: j.slug, em: new Date().toISOString(), indie: !j.ldi }))
     if (novos.length) {
@@ -214,4 +217,52 @@ export function useJogador() {
 /** Escuta XP, conquista e nível novos (para os efeitos na tela). */
 export function useFeitos(fn) {
   useEffect(() => { ouvintesFeito.add(fn); return () => { ouvintesFeito.delete(fn) } }, [fn])
+}
+
+// Apenas para a simulação local. Valores em centavos, sempre sobre o
+// subtotal já reduzido por ofertas e pacotes. O relógio só afeta cupons.
+const HORA = 3600000
+export const CUPONS = [
+  { id: 'boas', valor: 300, minimo: 1400 },
+  { id: 'favorito', pct: 10, teto: 800, conquista: 'primeiro_desejo', permanente: true },
+  { id: 'almoco', valor: 600, minimo: 2000, inicio: 11, fim: 15 },
+  { id: 'cinema', pct: 25, teto: 1200, conquista: 'cinefilo', inicio: 18, fim: 23 },
+  { id: 'dupla', valor: 800, minimo: 2500, missao: 'comparar', horas: 24, quantidade: 2 },
+]
+const fuso = new Intl.DateTimeFormat('sv-SE', {
+  timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit',
+  hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+})
+
+export function horaLoja(instante) {
+  const [dia, hora] = fuso.format(instante).split(' ')
+  const [h, m] = hora.split(':').map(Number)
+  return { dia, hora, minutos: h * 60 + m }
+}
+
+export function calcularCupons(jogador, conta, agora, escolha = 'auto') {
+  const { dia, hora, minutos } = horaLoja(agora)
+  const total = conta?.total || 0
+  const cupons = CUPONS.map(c => {
+    const feito = c.missao
+      ? jogador.missoes.find(m => m.id === c.missao)
+      : jogador.conquistas.find(a => a.id === c.conquista)
+    const trava = (c.conquista || c.missao) && !feito
+    const uso = jogador.cuponsUsados?.[c.id]
+    const usado = !c.permanente && (c.inicio ? uso === dia : Boolean(uso))
+    const ate = c.horas && feito ? Date.parse(feito.em) + c.horas * HORA : null
+    const fechado = c.inicio && (minutos < c.inicio * 60 || minutos >= c.fim * 60)
+    const faltam = Math.max(0, (c.minimo || 0) - total)
+    const estado = trava ? 'bloqueado' : usado ? 'usado'
+      : ate && agora >= ate ? 'expirado' : fechado ? 'fechado'
+      : !conta ? 'livre' : (conta.itens.length < (c.quantidade || 1)) ? 'itens'
+      : faltam ? 'minimo' : 'livre'
+    const valor = c.valor || Math.min(c.teto, Math.round(total * c.pct / 100))
+    const desconto = estado === 'livre' ? Math.min(total, valor) : 0
+    return { ...c, estado, desconto, faltam, dia, ate }
+  })
+  const disponiveis = cupons.filter(c => c.estado === 'livre').sort((a, b) => b.desconto - a.desconto)
+  const melhor = disponiveis[0]
+  const ativo = escolha === 'auto' ? melhor : disponiveis.find(c => c.id === escolha)
+  return { cupons, disponiveis, melhor, ativo, hora, agora, total: total - (ativo?.desconto || 0) }
 }

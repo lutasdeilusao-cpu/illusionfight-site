@@ -2,6 +2,7 @@
 // total), sugestão de "leve também" e o botão de pagar. O pagamento entra
 // pelo Creem (docs/agentes/LOJA_LDI.md); até lá o botão só registra a intenção.
 import { useMemo, useState } from 'react'
+import { Carteira, useCupons } from './Cupons'
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
 import { Confete } from './efeitos'
@@ -18,6 +19,9 @@ export default function StoreCarrinho() {
   const [compra, setCompra] = useState(null) // { fase: 'pagando' | 'festa', jogos, feitos, total }
   const [Aviso, avisar] = useAviso()
   const conta = contaDoCarrinho(lista, jogos)
+  const carteira = useCupons(conta)
+  const cupom = carteira?.ativo
+  const total = carteira?.total ?? conta.total
   const temExemplo = conta.itens.some(j => j.exemplo)
   const dinheiro = (c) => formatarPreco(c, locale)
 
@@ -32,14 +36,23 @@ export default function StoreCarrinho() {
   // No site: o Creem entra na próxima etapa. Na prévia (modo demonstração):
   // compra simulada, com comemoração, XP e os jogos indo para a biblioteca.
   const pagar = () => {
-    registrarEvento('checkout', { params: { itens: conta.itens.length, total: conta.total, simulada: compraSimulada() } })
+    if (compra) return
+    if (carteira) {
+      const atual = carteira.calcular(Date.now(), contaDoCarrinho(lista, jogos))
+      if (atual.total !== total || atual.ativo?.id !== cupom?.id) {
+        carteira.revalidar()
+        avisar({ texto: t('store.cupons.revisar') })
+        return
+      }
+    }
+    registrarEvento('checkout', { params: { itens: conta.itens.length, total, simulada: compraSimulada(), cupom: cupom?.id } })
     if (!compraSimulada()) { avisar({ texto: t('store.carrinho.pagar_em_breve') }); return }
-    const itens = conta.itens, total = conta.total
+    const itens = conta.itens
     setCompra({ fase: 'pagando' })
     setTimeout(() => {
-      const feitos = registrarCompra(itens)
+      const feitos = registrarCompra(itens, cupom)
       limpar()
-      setCompra({ fase: 'festa', jogos: itens, feitos, total })
+      setCompra({ fase: 'festa', jogos: itens, feitos, total, cupom })
     }, 1400)
   }
 
@@ -76,13 +89,15 @@ export default function StoreCarrinho() {
 
             <aside className="ls-resumo">
               <h2 className="ls-resumo__titulo">{t('store.carrinho.resumo')}</h2>
+              {carteira && <Carteira carteira={carteira} carrinho />}
               <dl>
                 <div><dt>{t('store.carrinho.preco_cheio')}</dt><dd>{dinheiro(conta.cheio)}</dd></div>
                 {conta.ofertas > 0 && <div className="is-desconto"><dt>{t('store.carrinho.ofertas')}</dt><dd>-{dinheiro(conta.ofertas)}</dd></div>}
                 {conta.descPacotes > 0 && <div className="is-desconto"><dt>{t('store.carrinho.pacotes')}</dt><dd>-{dinheiro(conta.descPacotes)}</dd></div>}
-                <div className="ls-resumo__total"><dt>{t('store.carrinho.total')}</dt><dd>{dinheiro(conta.total)}</dd></div>
+                {cupom && <div className="is-desconto"><dt>{t('store.cupons.linha', { nome: t(`store.cupons.${cupom.id}`) })}</dt><dd>−{dinheiro(cupom.desconto)}</dd></div>}
+                <div className="ls-resumo__total" aria-live="polite"><dt>{t('store.carrinho.total')}</dt><dd>{dinheiro(total)}</dd></div>
               </dl>
-              {conta.cheio - conta.total > 0 && <p className="ls-resumo__economia">{t('store.carrinho.economizou', { valor: dinheiro(conta.cheio - conta.total) })}</p>}
+              {conta.cheio - total > 0 && <p className="ls-resumo__economia">{t('store.carrinho.economizou', { valor: dinheiro(conta.cheio - total) })}</p>}
               <p className="ls-resumo__dev"><Ico nome="coracao" cheio /> {t('store.carrinho.dev')}</p>
               {temExemplo && <p className="ls-resumo__aviso">{t('store.carrinho.aviso_exemplo')}</p>}
               <button type="button" className="if-btn if-btn--primary ls-cta" onClick={pagar}>{t(compraSimulada() ? 'store.escolha.simular' : 'store.carrinho.pagar')}</button>
@@ -132,6 +147,8 @@ function Comemoracao({ compra, onFechar }) {
             <span className="ls-festa__selo">{t('store.carrinho.festa.selo')}</span>
             <h2 className="ls-festa__titulo">{t('store.carrinho.festa.titulo')}</h2>
             <p className="ls-festa__sub">{t('store.carrinho.festa.sub', { n: compra.jogos.length })}</p>
+            <p className="ls-festa__sub">{t('store.cupons.recibo', { valor: formatarPreco(compra.total, locale) })}</p>
+            {compra.cupom && <p className="ls-resumo__economia">{t('store.cupons.aplicado', { nome: t(`store.cupons.${compra.cupom.id}`), valor: formatarPreco(compra.cupom.desconto, locale) })}</p>}
             <ul className="ls-festa__jogos">
               {compra.jogos.map(j => <li key={j.slug}><Capa jogo={j} /><span>{nomeDoJogo(j, locale)}</span></li>)}
             </ul>

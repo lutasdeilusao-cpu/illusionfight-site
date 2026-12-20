@@ -4,6 +4,7 @@
 // Decisões de venda (preço à vista, botão preso, recomendações) com as fontes
 // em docs/agentes/LOJA_LDI.md, "Por que a loja é assim".
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { VitrineCupons } from './Cupons'
 import { Helmet } from 'react-helmet-async'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
@@ -77,6 +78,7 @@ function Vitrine({ jogos, temExemplo }) {
   return (
     <MolduraLoja aba="inicio">
       <BannerPrincipal jogos={jogos} />
+      <VitrineCupons />
       <FiltroRapido jogos={jogos} />
       {salvosEmOferta.length > 0 && (
         <Fileira titulo={t('store.escolha.ofertas')} jogos={salvosEmOferta} origem="ofertas_desejos"

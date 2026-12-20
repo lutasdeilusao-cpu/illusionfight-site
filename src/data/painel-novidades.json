@@ -2,6 +2,12 @@
  {
   "data": "2026-12-20",
   "area": "Ldi-store",
+  "texto": "Machick 2 oficial, comparação, missões e simulações da beta",
+  "versao": "10.488.15"
+ },
+ {
+  "data": "2026-12-20",
+  "area": "Ldi-store",
   "texto": "página completa do Machick 2 com o material oficial",
   "versao": "10.488.14"
  },
@@ -891,12 +897,6 @@
   "data": "2026-12-05",
   "area": "LDI Lendas",
   "texto": "pista aberta fica por cima da seta de porta",
-  "versao": null
- },
- {
-  "data": "2026-12-05",
-  "area": "LDI Lendas",
-  "texto": "esconderijos em todas as investigações (gaveta, armário, cofre, lençol, almofada, caixote, contêiner, rack); pistas ficam dentro",
   "versao": null
  }
 ]

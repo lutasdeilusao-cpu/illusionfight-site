@@ -1,7 +1,7 @@
 # ILLUSIONFIGHT.COM — MAPA DO SITE E DO PROJETO
 
 > Referência do estado atual do projeto para navegação humana e contexto de IA.
-> `SITE_VERSION` **10.488.15**.
+> `SITE_VERSION` **10.488.16**.
 > Última atualização: 19/12/2026.
 > Este documento descreve só o que existe hoje. Histórico de mudanças não pertence aqui.
 > Regras de trabalho, arquivos proibidos e decisões arquiteturais: `AGENTS.md`.
@@ -134,9 +134,9 @@ Componentes montados globalmente por `App.jsx`: `AnalyticsPageView`, `AfinidadeT
 | `/games/consoles/:slug` | Página de cada jogo de console (história, trailer do YouTube, bicos, pets, plataformas). Hoje: `ldi-tama` | `src/pages/games/consoles/JogoConsole.jsx` | Público |
 | `/ldi-store` | LDI Store (BETA pública, compra simulada): vitrine de boutique de jogos indie (banner com gameplay de 15 s, missões de hoje, ofertas com relógio, Feito pela LDI, recomendados, gêneros, convite para estúdios). `/store` e `/store/*` redirecionam pra cá | `src/pages/store/LdiStore.jsx` | Público |
 | `/ldi-store/buscar` | Busca com filtros (gênero, preço, plataforma, modo, PT, demo disponível), ordem e filtros na URL | `src/pages/store/LdiStore.jsx` (`modo="buscar"`) | Público |
-| `/ldi-store/carrinho` | Carrinho: ofertas, compre junto, total, 90% para os estúdios (pagamento Creem ainda não ligado) | `src/pages/store/StoreCarrinho.jsx` | Público |
+| `/ldi-store/carrinho` | Carrinho: ofertas, compre junto, cupons simulados por conquista e horário, total, 90% para os estúdios (pagamento Creem ainda não ligado) | `src/pages/store/StoreCarrinho.jsx` | Público |
 | `/ldi-store/envie-seu-jogo` | Envie seu jogo indie: submissão pública sem login (vídeo e demo obrigatórios, vagas por gênero, retorno na recusa, avaliação para porte opcional) para `store_submissoes` | `src/pages/store/StoreEnvie.jsx` | Público |
-| `/ldi-store/conta` | Conta do comprador: nível e XP, missões sem gastar, conquistas, gêneros favoritos, novidades com demo, biblioteca (progresso no aparelho) | `src/pages/store/StoreConta.jsx` | Público |
+| `/ldi-store/conta` | Conta do comprador: carteira de cupons da beta, nível e XP, missões sem gastar, conquistas, gêneros favoritos, novidades com demo, biblioteca (progresso no aparelho) | `src/pages/store/StoreConta.jsx` | Público |
 | `/ldi-store/painel-demo` | Painel do desenvolvedor em demonstração: vendas simuladas a cada minuto, 90%, saque, SDK, IA de exemplo | `src/pages/store/StorePainelDemo.jsx` | Público |
 | `/ldi-store/launcher` | LDI Store Launcher: página simulada, download "em breve" | `src/pages/store/StoreLauncher.jsx` | Público |
 | `/ldi-store/:slug/demo` | Demo WebGL do jogo no navegador (origem separada, iframe com sandbox) | `src/pages/store/StoreDemo.jsx` | Público |
@@ -448,7 +448,7 @@ Fonte única: `src/config/version.js`. Versão atual de cada módulo.
 
 | Constante | Módulo | Versão |
 |---|---|---:|
-| `SITE_VERSION` | Site global | **10.488.15** |
+| `SITE_VERSION` | Site global | **10.488.16** |
 | `PP_VERSION` | Pesadelo Particular | 2.3.2 |
 | `LDI_VERSION` | Lendas do LDI | **3.67.3** |
 | `JACK_PREVIEW_VERSION` | Jack Dream Beer (campanha Marelia 1951) | 0.14.17 |
