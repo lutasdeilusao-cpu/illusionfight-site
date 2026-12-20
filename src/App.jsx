@@ -1,6 +1,6 @@
 import { NA_LOJA, BASE_LOJA, ORIGEM_PORTAL, enderecoLoja } from './lib/storeHost'
 import { Suspense, useState, useEffect, useRef, useCallback } from 'react'
-import { Navigate, Routes, Route, useLocation, useMatch, useParams } from 'react-router-dom'
+import { Navigate, Routes, Route, useLocation, useParams } from 'react-router-dom'
 import lazyWithReload from './lib/lazyWithReload'
 import { ROTA_PAINEL } from './lib/painelColeta'
 import { useReader } from './context/ReaderContext'
@@ -204,7 +204,6 @@ function ModoTela({ leitura }) {
 
 export default function App() {
   const { readerMode } = useReader()
-  const naLoja = useMatch('/ldi-store/*') !== null || NA_LOJA
   const [searchOpen, setSearchOpen] = useState(false)
   const fecharBusca = useCallback(() => setSearchOpen(false), [])
   const [deferredUiReady, setDeferredUiReady] = useState(false)
@@ -256,11 +255,10 @@ export default function App() {
       <Suspense fallback={<div className="route-loading" aria-hidden="true" />}>
       <div role="main" id="main-content">
       <Routes>
-        {NA_LOJA ? <>
-          <Route path="/ldi-store/*" element={<TrocarDominio loja />} />
-          <Route path="/store/*" element={<TrocarDominio loja />} />
-        </> : <Route path="/store/*" element={<Navigate to="/ldi-store" replace />} />}
-        <>
+        {/* A loja existe só no subdomínio: /ldi-store e /store (portal ou links velhos) vão pra store.illusionfight.com. */}
+        <Route path="/ldi-store/*" element={<TrocarDominio loja />} />
+        <Route path="/store/*" element={<TrocarDominio loja />} />
+        {NA_LOJA && <>
         <Route path={BASE_LOJA + "/login"} element={<StoreAcesso />} />
         <Route path={BASE_LOJA + "/cadastro"} element={<StoreAcesso cadastro />} />
         <Route path={BASE_LOJA || '/'} element={<LdiStore />} />
@@ -276,7 +274,7 @@ export default function App() {
         <Route path={BASE_LOJA + "/painel-demo"} element={<StorePainelDemo />} />
         <Route path={BASE_LOJA + "/:slug/demo"} element={<StoreDemo />} />
         <Route path={BASE_LOJA + "/:slug"} element={<StoreJogo />} />
-        </>
+        </>}
         {NA_LOJA ? <>
           <Route path="/creators" element={<Creators />} />
           <Route path="/creators/destaques" element={<CreatorsDestaques />} />
@@ -382,7 +380,7 @@ export default function App() {
         </>}
       </Routes>
       </div>
-      <Footer hidden={readerMode || naLoja} />
+      <Footer hidden={readerMode || NA_LOJA} />
       <TrialBanner hidden={readerMode || NA_LOJA} />
       </Suspense>
       {/* lendo um capítulo: nada por cima do texto (aviso, rádio, conquista, cookies) */}

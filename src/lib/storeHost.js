@@ -1,10 +1,11 @@
-// A loja tem sua própria origem. O portal continua responsável pelas outras áreas.
+// A loja vive só em store.illusionfight.com (a rota /ldi-store do portal foi
+// desligada em 10.488.36 e só redireciona pra cá). O portal cuida do resto.
 export const ORIGEM_LOJA = 'https://store.illusionfight.com'
 export const ORIGEM_PORTAL = 'https://illusionfight.com'
 const host = typeof window === 'undefined' ? '' : window.location.hostname
 export const NA_LOJA = host === 'store.illusionfight.com' || host === 'ldi-store.pages.dev' || host === 'store.localhost'
 export const NO_PORTAL = ['illusionfight.com', 'www.illusionfight.com'].includes(host)
-export const BASE_LOJA = NA_LOJA ? '' : '/ldi-store'
+export const BASE_LOJA = ''
 export function enderecoLoja(url) {
   const destino = new URL(ORIGEM_LOJA)
   destino.pathname = url.pathname.replace(/^(\/(?:pt|es))?\/(?:ldi-store|store)(?=\/|$)/, '$1') || '/'
@@ -17,12 +18,11 @@ export function enderecoLoja(url) {
 export const RECUPERANDO_SENHA = typeof window !== 'undefined' && /type=recovery/.test(window.location.hash)
 
 export function acessoLoja(pathname, pagina = 'login') {
-  const caminho = (NA_LOJA ? '/ldi-store' + pathname : pathname).replace(/\/$/, '')
-  if (!/^\/ldi-store(\/|$)/.test(caminho)) return '/' + pagina
+  if (!NA_LOJA) return '/' + pagina
   const sufixo = {
-    '/ldi-store/criador': '?area=dev',
-    '/ldi-store/carrinho': '?voltar=carrinho',
-    '/ldi-store/desejos': '?voltar=desejos',
-  }[caminho] || ''
-  return BASE_LOJA + '/' + pagina + sufixo
+    '/criador': '?area=dev',
+    '/carrinho': '?voltar=carrinho',
+    '/desejos': '?voltar=desejos',
+  }[pathname.replace(/(.)\/$/, '$1')] || ''
+  return '/' + pagina + sufixo
 }

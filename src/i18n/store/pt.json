@@ -457,7 +457,7 @@
         "titulo_editar": "Editando {nome}",
         "nome": "Nome do jogo",
         "slug": "Endereço na loja",
-        "slug_ajuda": "illusionfight.com/ldi-store/{slug}",
+        "slug_ajuda": "store.illusionfight.com/{slug}",
         "youtube": "Link do trailer no YouTube",
         "youtube_ajuda": "Cole o link do vídeo do jeito que quiser. A loja toca o trailer aqui mesmo.",
         "youtube_ok": "Trailer encontrado",

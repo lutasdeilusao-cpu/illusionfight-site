@@ -50,7 +50,6 @@ export default function Navbar({ hidden, onSearchOpen }) {
   const { t, locale, changeLocale } = useLanguage()
   const { user, perfil, logout, adminReal, comoUsuario } = useAuth()
   const { pathname } = useLocation()
-  const naLojaOriginal = /^\/ldi-store(\/|$)/.test(pathname)
   const login = acessoLoja(pathname)
   const cadastro = acessoLoja(pathname, 'cadastro')
   // Botão Creators: creator e admin veem sempre; o público só quando já há
@@ -157,7 +156,7 @@ export default function Navbar({ hidden, onSearchOpen }) {
           {adminReal && <VerComo comoUsuario={comoUsuario} t={t} classe="navbar__vercomo" />}
 
           {user ? (
-            <Link to={naLojaOriginal ? login : '/perfil'} className={`navbar-perfil navbar-perfil--${planoDe(perfil)}`} aria-label={t('site.perfil.meu_perfil')}>
+            <Link to={'/perfil'} className={`navbar-perfil navbar-perfil--${planoDe(perfil)}`} aria-label={t('site.perfil.meu_perfil')}>
               <span className="navbar-perfil__avatar">{inicialDe(perfil)}</span>
               <span className="navbar-perfil__texto">
                 <span className="navbar-perfil__nome">{primeiroNome(perfil)}</span>
@@ -180,7 +179,7 @@ export default function Navbar({ hidden, onSearchOpen }) {
       <aside className={`drawer${menuOpen ? ' is-open' : ''}`} aria-hidden={!menuOpen} inert={!menuOpen}>
         <button type="button" className="drawer__close" aria-label={t('nav.aria.fechar_menu')} onClick={() => setMenuOpen(false)}>&times;</button>
         {user && (
-          <Link to={naLojaOriginal ? login : '/perfil'} className={`drawer-perfil navbar-perfil--${planoDe(perfil)}`} onClick={() => setMenuOpen(false)}>
+          <Link to={'/perfil'} className={`drawer-perfil navbar-perfil--${planoDe(perfil)}`} onClick={() => setMenuOpen(false)}>
             <span className="navbar-perfil__avatar drawer-perfil__avatar">{inicialDe(perfil)}</span>
             <span className="navbar-perfil__texto">
               <span className="navbar-perfil__nome drawer-perfil__nome">{perfil?.nome?.trim() || primeiroNome(perfil)}</span>

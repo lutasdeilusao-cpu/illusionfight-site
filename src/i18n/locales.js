@@ -10,7 +10,7 @@ import { NA_LOJA } from '../lib/storeHost'
    • games     → strings de dentro dos jogos (inclui pp e toptrumps).
    • lendas    → Lendas do LDI (/games/ldi), JSON só dele: lendas/<lang>.json.
    • consoles  → jogos de console (/games/consoles e a página de cada jogo).
-   • store     → LDI Store (/ldi-store e tudo dentro dela).
+   • store     → LDI Store (store.illusionfight.com; /ldi-store só redireciona).
    • creators  → área Creator (/creators).
    • prototype → laboratório.
 

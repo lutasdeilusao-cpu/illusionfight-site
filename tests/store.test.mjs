@@ -32,14 +32,12 @@ test('links antigos da loja preservam idioma, busca, compra e fragmento',async()
  assert.equal(new URL(enderecoLoja(new URL('https://illusionfight.com/ldi-store//outro.example'))).hostname,'store.illusionfight.com')
 })
 
-test('login da loja original separa os destinos sem mudar o login do portal', async () => {
-  const { acessoLoja } = await import('../src/lib/storeHost.js')
-  assert.equal(acessoLoja('/ldi-store/'), '/ldi-store/login')
-  assert.equal(acessoLoja('/ldi-store/criador'), '/ldi-store/login?area=dev')
-  assert.equal(acessoLoja('/ldi-store/carrinho/', 'cadastro'), '/ldi-store/cadastro?voltar=carrinho')
-  assert.equal(acessoLoja('/ldi-store/desejos'), '/ldi-store/login?voltar=desejos')
+test('no portal o login é sempre o do portal (a loja só existe no subdomínio)', async () => {
+  const { acessoLoja, BASE_LOJA } = await import('../src/lib/storeHost.js')
+  assert.equal(BASE_LOJA, '')
   assert.equal(acessoLoja('/games'), '/login')
-  assert.equal(acessoLoja('/ldi-store-fake'), '/login')
+  assert.equal(acessoLoja('/ldi-store/criador'), '/login')
+  assert.equal(acessoLoja('/', 'cadastro'), '/cadastro')
 })
 
 test('acesso no subdomínio preserva área e retorno sem o prefixo do portal', async () => {

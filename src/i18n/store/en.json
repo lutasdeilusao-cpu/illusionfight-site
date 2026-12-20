@@ -460,7 +460,7 @@
         "titulo_editar": "Editing {nome}",
         "nome": "Game name",
         "slug": "Store address",
-        "slug_ajuda": "illusionfight.com/ldi-store/{slug}",
+        "slug_ajuda": "store.illusionfight.com/{slug}",
         "youtube": "YouTube trailer link",
         "youtube_ajuda": "Paste the video link any way you like. The store plays the trailer right here.",
         "youtube_ok": "Trailer found",

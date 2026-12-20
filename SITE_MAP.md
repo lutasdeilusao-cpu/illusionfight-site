@@ -132,8 +132,8 @@ Componentes montados globalmente por `App.jsx`: `AnalyticsPageView`, `AfinidadeT
 | `/games/web` | Vitrine dos jogos web grátis, os 3 da Temporada 1 (Gangues, Lendas, Super Trunfo); admin vê a lista dos fora do catálogo | `src/pages/games/GamesWeb.jsx` | Público |
 | `/games/consoles` | Vitrine dos jogos de console (linha 2027: Switch, PS5, Xbox, Steam, Android, iOS), lida de `consoles/catalogo.js` | `src/pages/games/consoles/Consoles.jsx` | Público |
 | `/games/consoles/:slug` | Página de cada jogo de console (história, trailer do YouTube, bicos, pets, plataformas). Hoje: `ldi-tama` | `src/pages/games/consoles/JogoConsole.jsx` | Público |
-| `store.illusionfight.com/login`, `illusionfight.com/ldi-store/login`, `/ldi-store/cadastro` | Cliente, desenvolvedor ou creator | `src/pages/store/StoreAcesso.jsx` | 10.488.35 |
-| `store.illusionfight.com/`, `store.illusionfight.com/buscar`, `store.illusionfight.com/:slug` | Vitrine LDI e parceiros. A rota illusionfight.com/ldi-store mantém a mesma loja no portal | `src/pages/store/LdiStore.jsx`, `src/pages/store/StoreJogo.jsx` | 10.488.35 |
+| `store.illusionfight.com/login`, `store.illusionfight.com/cadastro` | Cliente, desenvolvedor ou creator | `src/pages/store/StoreAcesso.jsx` | 10.488.36 |
+| `store.illusionfight.com/`, `store.illusionfight.com/buscar`, `store.illusionfight.com/:slug` | Vitrine LDI e parceiros. A loja existe só no subdomínio: illusionfight.com/ldi-store/* e /store/* redirecionam pra cá preservando caminho, idioma e busca | `src/pages/store/LdiStore.jsx`, `src/pages/store/StoreJogo.jsx`, `src/App.jsx` | 10.488.36 |
 | `store.illusionfight.com/conta`, `store.illusionfight.com/desejos` | Biblioteca com download privado e lista de desejos | `src/pages/store/Vitrine.jsx` | 10.488.29 |
 | `store.illusionfight.com/envie-seu-jogo` | Submissões protegidas por Turnstile | `src/pages/store/StoreEnvie.jsx` | 10.488.29 |
 | `store.illusionfight.com/carrinho`, `store.illusionfight.com/painel-demo`, `store.illusionfight.com/launcher`, `store.illusionfight.com/:slug/demo` | Redirecionamento à vitrine | `src/App.jsx` | 10.488.29 |
@@ -314,7 +314,7 @@ Carregamento **por idioma e por área**: o visitante baixa só o núcleo do idio
 | `src/i18n/games/<lang>.json` | Strings de dentro dos jogos (inclui `pp` e `games.toptrumps`), `tatics`, `multiplayer_lobby` | Ao entrar em `/games/<jogo>` |
 | `src/i18n/prototype/<lang>.json` | Laboratório | Ao entrar em `/lab` |
 | `src/i18n/consoles/<lang>.json` | Jogos de console (vitrine e página de cada jogo, `consoles.*`) | Ao entrar em `/games/consoles` |
-| `src/i18n/store/<lang>.json` | LDI Store (vitrine, jogo, desejos, painéis, `store.*`) | Ao entrar em `/ldi-store` |
+| `src/i18n/store/<lang>.json` | LDI Store (vitrine, jogo, desejos, painéis, `store.*`) | Ao entrar em store.illusionfight.com |
 | `src/i18n/gangues-<lang>.json` | LDI Gangues (grande) | `useGanguesI18n()`, ao abrir o jogo |
 
 `src/i18n/locales.js` expõe `carregarCore(locale)`, `carregarArea(area, locale)`, `areaDaRota(pathname)` e `LOCALE_LABELS`. O `LanguageProvider` segura a renderização até o núcleo chegar — é o que evita a página piscar com as chaves cruas; a vinheta de abertura cobre essa espera. Ao trocar de idioma o dicionário antigo continua valendo até o novo chegar, então não há tela em branco.
