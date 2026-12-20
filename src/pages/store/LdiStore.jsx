@@ -10,7 +10,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
 import { useAuth } from '../../context/AuthContext'
 import { BANNERS, GENEROS, MODOS, PLATAFORMAS } from './catalogo'
-import { BotaoDesejo, CardJogo, Capa, Fileira, Garantias, Ico, MolduraLoja, Preco, Relogio, Selos } from './componentes'
+import { BotaoDesejo, CardJogo, Capa, Fileira, Garantias, Ico, MolduraLoja, Preco, Relogio } from './componentes'
 import {
   DURACAO_CLIPE, FAIXAS_PRECO, FILTROS_VAZIOS, ORDENS, ROTA_LOJA, clipeDoJogo, descontoAtivo, embedDoClipe, filtrar, filtrosAtivos, logoDoJogo,
   nomeDoJogo, precoFinal, registrarEvento, textoDoJogo, useCarrinho, useCatalogo, useDesejos, vendavel,
@@ -97,16 +97,8 @@ function Vitrine({ jogos, temExemplo }) {
       />
 
       <MissoesHoje compacto />
-      <section className="ls-fileira ls-fileira--ldi">
-        <header className="ls-fileira__topo">
-          <div>
-            <span className="ls-rotulo">{t('store.vitrine.ldi_rotulo')}</span>
-            <h2 className="ls-titulo">{t('store.vitrine.ldi')}</h2>
-            <p className="ls-sub">{t('store.vitrine.ldi_sub')}</p>
-          </div>
-        </header>
-        <ul className="ls-ldi">{ldi.map(j => <li key={j.slug}><CardLargo jogo={j} /></li>)}</ul>
-      </section>
+      <Fileira classe="ls-fileira--ldi" rotulo={t('store.vitrine.ldi_rotulo')}
+        titulo={t('store.vitrine.ldi')} sub={t('store.vitrine.ldi_sub')} jogos={ldi} origem="fileira_ldi" />
 
       <Fileira rotulo={t('store.vitrine.recomendados_rotulo')} titulo={t('store.vitrine.recomendados')}
         sub={desejos.length || carrinho.length || jogador.favoritos?.length || jogosJogados(jogador).length ? t('store.vitrine.recomendados_sub_gosto') : t('store.vitrine.recomendados_sub')}
@@ -275,27 +267,6 @@ function BannerPrincipal({ jogos }) {
         </div>
       )}
     </section>
-  )
-}
-
-function CardLargo({ jogo }) {
-  const { t, locale } = useLanguage()
-  const tx = textoDoJogo(jogo, locale)
-  return (
-    <Link to={`${ROTA_LOJA}/${jogo.slug}`} className="ls-largo">
-      <span className="ls-largo__midia"><Capa jogo={jogo} /></span>
-      <span className="ls-largo__info">
-        <Selos jogo={jogo} />
-        <span className="ls-largo__nome">{nomeDoJogo(jogo, locale)}</span>
-        <span className="ls-card__tagline">{tx.tagline}</span>
-        <span className="ls-card__generos">{(jogo.plataformas || []).slice(0, 4).map(p => t(`store.plataformas.${p}`)).join(' · ')}</span>
-        <span className="ls-card__compra">
-          <Preco jogo={jogo} />
-          {jogo.demo && <span className="ls-largo__demo"><Ico nome="controle" /> {t('store.jogo.demo_cta')}</span>}
-        </span>
-      </span>
-      <BotaoDesejo jogo={jogo} origem="fileira_ldi" />
-    </Link>
   )
 }
 

@@ -281,6 +281,9 @@ export function CardJogo({ jogo, origem, prioridade = false }) {
   const { t, locale } = useLanguage()
   const tx = textoDoJogo(jogo, locale)
   const d = descontoAtivo(jogo)
+  const etiquetas = origem === 'fileira_ldi'
+    ? jogo.plataformas.slice(0, 4).map(p => t(`store.plataformas.${p}`))
+    : (jogo.generos || []).slice(0, 3).map(g => t(`store.generos.${g}`))
   return (
     <Link to={`${ROTA_LOJA}/${jogo.slug}`} className={`ls-card${jogo.exemplo ? ' ls-card--exemplo' : ''}${d ? ' ls-card--oferta' : ''}`}>
       <span className="ls-card__midia">
@@ -292,10 +295,12 @@ export function CardJogo({ jogo, origem, prioridade = false }) {
       <span className="ls-card__info">
         <span className="ls-card__nome">{nomeDoJogo(jogo, locale)}</span>
         <span className="ls-card__tagline">{tx.tagline}</span>
-        <span className="ls-card__generos">{(jogo.generos || []).slice(0, 3).map(g => t(`store.generos.${g}`)).join(' · ')}</span>
+        <span className="ls-card__generos">{etiquetas.join(' · ')}</span>
         <span className="ls-card__compra">
           <Preco jogo={jogo} />
-          <BotaoCarrinho jogo={jogo} origem={origem} compacto />
+          {vendavel(jogo)
+            ? <BotaoCarrinho jogo={jogo} origem={origem} compacto />
+            : <span className="ls-mini-carrinho ls-card__acao" title={t('store.banner.cta_ver')} aria-hidden="true"><Ico nome="controle" /></span>}
         </span>
       </span>
     </Link>
