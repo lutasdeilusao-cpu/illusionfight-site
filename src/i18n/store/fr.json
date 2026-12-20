@@ -1,6 +1,7 @@
 {
   "store": {
     "acesso": {
+      "escolher": "Choisissez votre espace",
       "area": "Type de compte",
       "cliente": "Client",
       "dev": "Développeur",

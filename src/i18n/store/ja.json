@@ -1,6 +1,7 @@
 {
   "store": {
     "acesso": {
+      "escolher": "利用するエリアを選択",
       "area": "アカウントの種類",
       "cliente": "お客様",
       "dev": "開発者",

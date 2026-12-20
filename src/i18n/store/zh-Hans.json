@@ -1,6 +1,7 @@
 {
   "store": {
     "acesso": {
+      "escolher": "选择你的专区",
       "area": "账户类型",
       "cliente": "客户",
       "dev": "开发商",

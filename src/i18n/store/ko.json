@@ -1,6 +1,7 @@
 {
   "store": {
     "acesso": {
+      "escolher": "이용할 공간 선택",
       "area": "계정 유형",
       "cliente": "고객",
       "dev": "개발자",

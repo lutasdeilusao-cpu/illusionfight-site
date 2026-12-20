@@ -1,7 +1,7 @@
 # ILLUSIONFIGHT.COM — MAPA DO SITE E DO PROJETO
 
 > Referência do estado atual do projeto para navegação humana e contexto de IA.
-> `SITE_VERSION` **10.489.0**.
+> `SITE_VERSION` **10.489.1**.
 > Última atualização: 19/12/2026.
 > Este documento descreve só o que existe hoje. Histórico de mudanças não pertence aqui.
 > Regras de trabalho, arquivos proibidos e decisões arquiteturais: `AGENTS.md`.
@@ -132,7 +132,7 @@ Componentes montados globalmente por `App.jsx`: `AnalyticsPageView`, `AfinidadeT
 | `/games/web` | Vitrine dos jogos web grátis, os 3 da Temporada 1 (Gangues, Lendas, Super Trunfo); admin vê a lista dos fora do catálogo | `src/pages/games/GamesWeb.jsx` | Público |
 | `/games/consoles` | Vitrine dos jogos de console (linha 2027: Switch, PS5, Xbox, Steam, Android, iOS), lida de `consoles/catalogo.js` | `src/pages/games/consoles/Consoles.jsx` | Público |
 | `/games/consoles/:slug` | Página de cada jogo de console (história, trailer do YouTube, bicos, pets, plataformas). Hoje: `ldi-tama` | `src/pages/games/consoles/JogoConsole.jsx` | Público |
-| `store.illusionfight.com/login`, `store.illusionfight.com/cadastro` | Cliente, desenvolvedor ou creator | `src/pages/store/StoreAcesso.jsx` | 10.489.0 |
+| `store.illusionfight.com/login`, `store.illusionfight.com/cadastro` | Cliente, desenvolvedor ou creator | `src/pages/store/StoreAcesso.jsx` | 10.489.1 |
 | `store.illusionfight.com/`, `store.illusionfight.com/buscar`, `store.illusionfight.com/:slug` | Vitrine LDI e parceiros. A loja existe só no subdomínio: illusionfight.com/ldi-store/* e /store/* redirecionam pra cá preservando caminho, idioma e busca | `src/pages/store/LdiStore.jsx`, `src/pages/store/StoreJogo.jsx`, `src/App.jsx` | 10.489.0 |
 | `store.illusionfight.com/conta`, `store.illusionfight.com/desejos` | Biblioteca com download privado e lista de desejos | `src/pages/store/Vitrine.jsx` | 10.489.0 |
 | `store.illusionfight.com/envie-seu-jogo` | Submissões protegidas por Turnstile | `src/pages/store/StoreEnvie.jsx` | 10.489.0 |
@@ -443,7 +443,7 @@ Fonte única: `src/config/version.js`. Versão atual de cada módulo.
 
 | Constante | Módulo | Versão |
 |---|---|---:|
-| `SITE_VERSION` | Site global | **10.489.0** |
+| `SITE_VERSION` | Site global | **10.489.1** |
 | `PP_VERSION` | Pesadelo Particular | 2.3.2 |
 | `LDI_VERSION` | Lendas do LDI | **3.67.3** |
 | `JACK_PREVIEW_VERSION` | Jack Dream Beer (campanha Marelia 1951) | 0.14.17 |

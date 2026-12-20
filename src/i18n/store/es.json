@@ -1,6 +1,7 @@
 {
   "store": {
     "acesso": {
+      "escolher": "Elige tu área",
       "area": "Acceder como",
       "cliente": "Cliente",
       "dev": "Desarrollador",

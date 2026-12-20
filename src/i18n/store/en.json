@@ -1,6 +1,7 @@
 {
   "store": {
     "acesso": {
+      "escolher": "Choose your space",
       "area": "Sign in as",
       "cliente": "Customer",
       "dev": "Developer",

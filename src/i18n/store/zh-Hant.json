@@ -1,6 +1,7 @@
 {
   "store": {
     "acesso": {
+      "escolher": "選擇你的專區",
       "area": "帳號類型",
       "cliente": "客戶",
       "dev": "開發商",
