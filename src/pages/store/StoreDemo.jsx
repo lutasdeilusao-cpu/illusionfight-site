@@ -10,7 +10,7 @@ import { Helmet } from 'react-helmet-async'
 import { Link, useParams } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
 import { BotaoCarrinho, Capa, Ico, MolduraLoja, Preco } from './componentes'
-import { ROTA_LOJA, emModoDemo, jogoPorSlug, nomeDoJogo, registrarEvento, urlDaDemo, useCatalogo } from './loja'
+import { ROTA_LOJA, compraSimulada, jogoPorSlug, nomeDoJogo, registrarEvento, urlDaDemo, useCatalogo } from './loja'
 import { somarTempoDemo, useJogador } from './jogador'
 import './LdiStore.css'
 
@@ -20,7 +20,7 @@ export default function StoreDemo() {
   const jogo = jogoPorSlug(useCatalogo(), slug)
   const url = jogo ? urlDaDemo(jogo) : null
   const externa = url && !url.startsWith('/')
-  const simulada = !externa && emModoDemo()
+  const simulada = !externa && compraSimulada()
   const rodando = Boolean(jogo && (externa || simulada))
   const s = useJogador()
   const seg = (jogo && s.demoSeg?.[jogo.slug]) || 0

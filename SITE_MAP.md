@@ -1,7 +1,7 @@
 # ILLUSIONFIGHT.COM — MAPA DO SITE E DO PROJETO
 
 > Referência do estado atual do projeto para navegação humana e contexto de IA.
-> `SITE_VERSION` **10.488.12**.
+> `SITE_VERSION` **10.488.13**.
 > Última atualização: 19/12/2026.
 > Este documento descreve só o que existe hoje. Histórico de mudanças não pertence aqui.
 > Regras de trabalho, arquivos proibidos e decisões arquiteturais: `AGENTS.md`.
@@ -132,7 +132,7 @@ Componentes montados globalmente por `App.jsx`: `AnalyticsPageView`, `AfinidadeT
 | `/games/web` | Vitrine dos jogos web grátis, os 3 da Temporada 1 (Gangues, Lendas, Super Trunfo); admin vê a lista dos fora do catálogo | `src/pages/games/GamesWeb.jsx` | Público |
 | `/games/consoles` | Vitrine dos jogos de console (linha 2027: Switch, PS5, Xbox, Steam, Android, iOS), lida de `consoles/catalogo.js` | `src/pages/games/consoles/Consoles.jsx` | Público |
 | `/games/consoles/:slug` | Página de cada jogo de console (história, trailer do YouTube, bicos, pets, plataformas). Hoje: `ldi-tama` | `src/pages/games/consoles/JogoConsole.jsx` | Público |
-| `/ldi-store` | LDI Store: vitrine de boutique de jogos indie (banner principal, ofertas com relógio, Feito pela LDI, recomendados, gêneros, convite para estúdios). `/store` e `/store/*` redirecionam pra cá | `src/pages/store/LdiStore.jsx` | Público |
+| `/ldi-store` | LDI Store (BETA pública, compra simulada): vitrine de boutique de jogos indie (banner com gameplay de 15 s, missões de hoje, ofertas com relógio, Feito pela LDI, recomendados, gêneros, convite para estúdios). `/store` e `/store/*` redirecionam pra cá | `src/pages/store/LdiStore.jsx` | Público |
 | `/ldi-store/buscar` | Busca com filtros (gênero, preço, plataforma, modo, PT), ordem e filtros na URL | `src/pages/store/LdiStore.jsx` (`modo="buscar"`) | Público |
 | `/ldi-store/carrinho` | Carrinho: ofertas, compre junto, total, 90% para os estúdios (pagamento Creem ainda não ligado) | `src/pages/store/StoreCarrinho.jsx` | Público |
 | `/ldi-store/envie-seu-jogo` | Envie seu jogo indie: submissão pública sem login (vídeo e demo obrigatórios, vagas por gênero, retorno na recusa, avaliação para porte opcional) para `store_submissoes` | `src/pages/store/StoreEnvie.jsx` | Público |
@@ -447,7 +447,7 @@ Fonte única: `src/config/version.js`. Versão atual de cada módulo.
 
 | Constante | Módulo | Versão |
 |---|---|---:|
-| `SITE_VERSION` | Site global | **10.488.12** |
+| `SITE_VERSION` | Site global | **10.488.13** |
 | `PP_VERSION` | Pesadelo Particular | 2.3.2 |
 | `LDI_VERSION` | Lendas do LDI | **3.67.3** |
 | `JACK_PREVIEW_VERSION` | Jack Dream Beer (campanha Marelia 1951) | 0.14.17 |

@@ -8,7 +8,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
 import { BotaoCarrinho, BotaoDesejo, Capa, CardJogo, Ico, MolduraLoja, ParteDoDev, PlayerMidia, Preco, Relogio, Selos, useAviso } from './componentes'
 import {
-  ROTA_LOJA, emModoDemo, capaDoJogo, descontoAtivo, formatarPreco, idDoYoutube, jogoPorSlug, nomeDoJogo, pacoteDe, precoDoPacote,
+  ROTA_LOJA, compraSimulada, capaDoJogo, descontoAtivo, formatarPreco, idDoYoutube, jogoPorSlug, nomeDoJogo, pacoteDe, precoDoPacote,
   precoFinal, registrarEvento, textoDoJogo, urlDaDemo, useCarrinho, useCatalogo, vendavel,
 } from './loja'
 import './LdiStore.css'
@@ -50,6 +50,9 @@ export default function StoreJogo() {
 
   const nome = nomeDoJogo(jogo, locale)
   const tx = textoDoJogo(jogo, locale)
+  // Artes do jogo para os banners da página: galeria, depois capa.
+  const artes = [...(jogo.galeria || []), jogo.capa].filter(Boolean)
+  const arte = (i) => (artes.length ? artes[i % artes.length] : null)
   const final = precoFinal(jogo)
   const d = descontoAtivo(jogo)
   const url = `https://illusionfight.com${ROTA_LOJA}/${jogo.slug}`
@@ -80,7 +83,7 @@ export default function StoreJogo() {
 
   // A demo da LDI abre no próprio portal; a do parceiro, na página da demo (domínio isolado).
   // Demo é obrigatória para entrar na boutique (20/12). Na prévia, jogo sem build abre a demo simulada.
-  const destinoDemo = demo ? (demo.startsWith('/') ? demo : `${ROTA_LOJA}/${jogo.slug}/demo`) : (emModoDemo() ? `${ROTA_LOJA}/${jogo.slug}/demo` : null)
+  const destinoDemo = demo ? (demo.startsWith('/') ? demo : `${ROTA_LOJA}/${jogo.slug}/demo`) : (compraSimulada() ? `${ROTA_LOJA}/${jogo.slug}/demo` : null)
   const botaoDemo = (classe = '') => (destinoDemo
     ? <Link to={destinoDemo} className={`if-btn ls-btn-demo ${classe}`} onClick={jogarDemo}><Ico nome="controle" /><span>{t('store.jogo.demo_cta')}</span></Link>
     : null)
@@ -116,6 +119,8 @@ export default function StoreJogo() {
       </Helmet>
 
       <article className="ls-pagina">
+        {/* Fundo de cinema: a arte do jogo, desfocada, atrás do topo da página. */}
+        {arte(0) && <div className="ls-jogo-fundo" aria-hidden="true"><img src={arte(0)} alt="" /></div>}
         <nav className="ls-trilha" aria-label={t('store.jogo.voltar')}>
           <Link to={ROTA_LOJA}><Ico nome="seta" /> {t('store.jogo.voltar')}</Link>
           {jogo.generos?.[0] && <><span aria-hidden="true">/</span><Link to={`${ROTA_LOJA}/buscar?genero=${jogo.generos[0]}`}>{t(`store.generos.${jogo.generos[0]}`)}</Link></>}
@@ -203,25 +208,69 @@ export default function StoreJogo() {
           </section>
         )}
 
-        <div className="ls-pagina__texto">
-          <section className="ls-bloco">
-            <h2 className="ls-titulo">{t('store.jogo.sobre')}</h2>
-            {(tx.sobre || []).map((p, i) => <p key={i}>{p}</p>)}
-            {tx.recursos?.length > 0 && (
-              <>
-                <h3 className="ls-bloco__sub">{t('store.jogo.recursos')}</h3>
-                <ul className="ls-recursos">{tx.recursos.map(r => <li key={r}>{r}</li>)}</ul>
-              </>
-            )}
-          </section>
-          <section className="ls-bloco ls-bloco--detalhes">
-            <h2 className="ls-titulo">{t('store.jogo.detalhes')}</h2>
-            <dl className="ls-detalhes">
-              {detalhes.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
-            </dl>
-          </section>
-        </div>
+        {/* Navegação da página: pula direto para cada parte. */}
+        <nav className="ls-jogo-secoes" aria-label={nome}>
+          <a href="#sobre">{t('store.jogo.sobre')}</a>
+          {tx.recursos?.length > 0 && <a href="#destaques">{t('store.jogo.recursos')}</a>}
+          <a href="#detalhes">{t('store.jogo.detalhes')}</a>
+          {(doEstudio.length > 0 || parecidos.length > 0) && <a href="#mais">{t('store.jogo.mais')}</a>}
+        </nav>
 
+        {/* Sobre: texto ao lado de uma arte grande do jogo. */}
+        <section id="sobre" className="ls-jogo-sobre">
+          <div className="ls-jogo-sobre__texto">
+            <span className="ls-rotulo">{t('store.jogo.sobre_rotulo')}</span>
+            <h2 className="ls-titulo">{t('store.jogo.sobre')}</h2>
+            {(tx.sobre || []).map((p, i) => <p key={i} className={i === 0 ? 'ls-jogo-sobre__abre' : ''}>{p}</p>)}
+            {tx.curadoria && (
+              <blockquote className="ls-jogo-curadoria"><b>{t('store.jogo.curadoria')}</b>{tx.curadoria}</blockquote>
+            )}
+          </div>
+          {arte(1) && <figure className="ls-jogo-sobre__arte"><img src={arte(1)} alt="" loading="lazy" decoding="async" /></figure>}
+        </section>
+
+        {/* Destaques: cada recurso vira um cartão com arte. */}
+        {tx.recursos?.length > 0 && (
+          <section id="destaques" className="ls-jogo-destaques">
+            <header><span className="ls-rotulo">{t('store.jogo.recursos_rotulo')}</span><h2 className="ls-titulo">{t('store.jogo.recursos')}</h2></header>
+            <ul>
+              {tx.recursos.map((r, i) => (
+                <li key={r} className="ls-jogo-destaque">
+                  {arte(i + 2) && <img src={arte(i + 2)} alt="" loading="lazy" decoding="async" />}
+                  <span className="ls-jogo-destaque__n">{String(i + 1).padStart(2, '0')}</span>
+                  <b>{r}</b>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {/* Faixa de arte: respiro visual com a frase do jogo e a demo à mão. */}
+        <section className="ls-jogo-faixa">
+          {arte(0) && <img src={arte(0)} alt="" loading="lazy" decoding="async" />}
+          <div className="ls-jogo-faixa__texto">
+            <p>{tx.tagline}</p>
+            <div className="ls-jogo-faixa__botoes">
+              {destinoDemo && botaoDemo()}
+              {!destinoDemo && principal}
+            </div>
+          </div>
+        </section>
+
+        <section id="detalhes" className="ls-jogo-detalhes">
+          <header><span className="ls-rotulo">{t('store.jogo.detalhes_rotulo')}</span><h2 className="ls-titulo">{t('store.jogo.detalhes')}</h2></header>
+          <dl className="ls-jogo-detalhes__grade">
+            {detalhes.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+          </dl>
+          <ul className="ls-garantias ls-jogo-detalhes__garantias">
+            <li><Ico nome="baixar" /><span><b>{t('store.garantias.sem_drm')}</b>{t('store.garantias.sem_drm_sub')}</span></li>
+            <li><Ico nome="relogio" /><span><b>{t('store.garantias.reembolso')}</b>{t('store.garantias.reembolso_sub')}</span></li>
+            <li><Ico nome="controle" /><span><b>{t('store.garantias.demo')}</b>{t('store.garantias.demo_sub')}</span></li>
+            <li><Ico nome="coracao" cheio /><span><b>{t('store.garantias.dev90')}</b>{t('store.garantias.dev90_sub')}</span></li>
+          </ul>
+        </section>
+
+        <div id="mais" />
         {doEstudio.length > 0 && (
           <section className="ls-fileira">
             <header className="ls-fileira__topo"><div><span className="ls-rotulo">{jogo.estudio}</span><h2 className="ls-titulo">{t('store.jogo.do_estudio')}</h2></div></header>

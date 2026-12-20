@@ -20,7 +20,7 @@
       "limpar": "Borrar búsqueda",
       "rotulo": "Buscar en la tienda"
     },
-    "aviso_exemplo": "Vitrina en revisión: los juegos marcados como ejemplo son indies reales, mostrados solo para probar el diseño. No están a la venta aquí.",
+    "aviso_exemplo": "Beta: los juegos marcados como ejemplo son ficticios, solo para mostrar la tienda. Fotos de Unsplash y videos de Pixabay.",
     "selo": {
       "exemplo": "Ejemplo",
       "ldi": "Hecho por LDI",
@@ -74,7 +74,12 @@
       "dev_rotulo": "Para estudios",
       "dev_titulo": "Tu juego merece esta vitrina",
       "dev_texto": "Curaduría de verdad, el 90% de cada venta para ti, publicar es gratis. Aunque no entre ahora, recibes una respuesta completa.",
-      "dev_painel": "Ver el panel del dev por dentro"
+      "dev_painel": "Ver el panel del dev por dentro",
+      "som_on": "Sonido activado",
+      "som_off": "Activar sonido",
+      "pausar": "Pausar",
+      "continuar": "Continuar",
+      "gameplay_previa": "En el sitio, aquí corre el gameplay de 15 s de cada juego."
     },
     "filtros": {
       "titulo": "Filtros",
@@ -163,8 +168,8 @@
       "desejo_tem": "En tu lista",
       "compartilhar": "Compartir",
       "copiado": "Enlace copiado",
-      "exemplo_titulo": "Ejemplo de vitrina",
-      "exemplo_texto": "{nome} es un juego de {estudio}, mostrado aquí solo para probar la tienda. No está a la venta en LDI Store. El tráiler es el oficial, reproducido directo desde YouTube.",
+      "exemplo_titulo": "Juego ficticio de ejemplo",
+      "exemplo_texto": "{nome} fue inventado para mostrar cómo se ve una página en LDI Store. Fotos de Unsplash y video de Pixabay, de uso libre.",
       "exemplo_botao": "Ejemplo, no está a la venta",
       "sobre": "Sobre el juego",
       "recursos": "Destacados",
@@ -191,7 +196,12 @@
       "reembolso": "Reembolso en hasta 14 días, con menos de 2 h de juego",
       "do_estudio": "Más de este estudio",
       "parecidos_rotulo": "Quien vio este también vio",
-      "no_youtube": "Abrir en YouTube"
+      "no_youtube": "Abrir en YouTube",
+      "mais": "Más juegos",
+      "sobre_rotulo": "La historia",
+      "curadoria": "Por qué está en la boutique",
+      "recursos_rotulo": "Qué trae",
+      "detalhes_rotulo": "Ficha técnica"
     },
     "desejos": {
       "titulo": "Lista de deseos",
@@ -417,7 +427,8 @@
       "gratis_casa": "De la casa · gratis para jugar",
       "brasil": "Indie brasileño",
       "cta_comprar": "Comprar ahora",
-      "cta_ver": "Ver el juego"
+      "cta_ver": "Ver el juego",
+      "gameplay": "Gameplay · 15 s"
     },
     "garantias": {
       "sem_drm": "Sin DRM",
@@ -455,7 +466,7 @@
       "economizou": "Ahorras {valor} en esta compra.",
       "pagar": "Ir al pago",
       "pagar_em_breve": "El pago con Creem llega en la próxima etapa. No se cobró nada.",
-      "aviso_exemplo": "Vitrina de revisión: los juegos marcados como ejemplo no están a la venta. No se cobrará nada.",
+      "aviso_exemplo": "Beta: los juegos de ejemplo son ficticios y la compra es simulada. No se cobrará nada.",
       "leve_rotulo": "Llévate también",
       "leve": "Combina con tu carrito",
       "dev": "De esta compra, el 90% va para los estudios.",
@@ -550,7 +561,9 @@
         "plataformas": "Plataformas",
         "estagio": "En qué etapa está",
         "mensagem": "¿Algo más que debamos saber? (opcional)",
-        "build_erro": "Pega un enlace que empiece con https://"
+        "build_erro": "Pega un enlace que empiece con https://",
+        "clipe": "Video de 15 segundos para la vitrina",
+        "clipe_ajuda": "Obligatorio: es el que corre en el banner de la entrada de la tienda. Arma los momentos que mejor venden tu juego."
       },
       "estagios": {
         "ideia": "Idea",
@@ -628,6 +641,17 @@
           "genero": "O que el género está lleno, y cuándo se abre lugar.",
           "de_novo": "Puedes enviarlo de nuevo cuando quieras."
         }
+      },
+      "clipe": {
+        "titulo": "Reglas del video de 15 segundos",
+        "regras": {
+          "duracao": "Exactamente 15 segundos.",
+          "gameplay": "Gameplay de verdad desde el primer segundo (sin logo del estudio al inicio).",
+          "mudo": "Tiene que funcionar sin sonido: corre en silencio en la vitrina.",
+          "formato": "MP4, 16:9, en 1080p.",
+          "texto": "Poco texto en pantalla, y grande para leer en el celular.",
+          "direitos": "Solo música e imágenes que tengas derecho a usar."
+        }
       }
     },
     "parte": {
@@ -695,6 +719,26 @@
         "favoritos": {
           "nome": "A tu manera",
           "como": "Marca 3 géneros favoritos en tu cuenta."
+        },
+        "d_visitas": {
+          "nome": "Vuelta por la vitrina",
+          "como": "Visita 3 juegos hoy."
+        },
+        "d_trailer": {
+          "nome": "Tráiler del día",
+          "como": "Mira 1 tráiler hoy."
+        },
+        "d_desejo": {
+          "nome": "Un nuevo deseo",
+          "como": "Guarda 1 juego en la lista hoy."
+        },
+        "d_demo": {
+          "nome": "Partidita",
+          "como": "Juega 2 minutos de demo hoy."
+        },
+        "d_genero": {
+          "nome": "Género del día",
+          "como": "Explora 1 género hoy."
         }
       },
       "conquistas": {
@@ -746,6 +790,12 @@
           "nome": "Viajero",
           "como": "Visitaste 5 juegos."
         }
+      },
+      "hoje": {
+        "rotulo": "Todos los días",
+        "titulo": "Misiones de hoy",
+        "renova": "Se renuevan en {h} h",
+        "ver": "Ver todas las misiones"
       }
     },
     "conta": {
@@ -753,7 +803,7 @@
       "rotulo": "Tu recorrido en la boutique",
       "teste_nome": "Jugador de prueba",
       "visitante": "Visitante",
-      "teste_aviso": "Cuenta de prueba de la vista previa: compras simuladas, no se cobra nada.",
+      "teste_aviso": "Beta: compras simuladas, no se cobra nada. Tu progreso queda en este dispositivo.",
       "zerar": "Reiniciar la cuenta de prueba",
       "falta": "Faltan {xp} XP para el nivel {nivel}",
       "jogos": "Juegos",
@@ -792,13 +842,14 @@
       "dev_titulo": "Mira el panel del desarrollador",
       "dev_texto": "Una demostración con ventas llegando en vivo, tu parte del 90% y el retiro.",
       "dev_cta": "Abrir el panel de demostración",
-      "dev_criador": "Panel del socio invitado (demo)"
+      "dev_criador": "Panel del socio invitado (demo)",
+      "central": "Central de LDI (admin, demo)"
     },
     "painel_demo": {
       "titulo": "Panel del desarrollador",
       "rotulo": "Demostración",
       "simulacao": "Simulación: estudio, juegos, ventas y valores de ejemplo. Nada aquí es real.",
-      "sub": "Así sigues tu juego en LDI Store: ventas llegando en vivo, tu parte del 90%, el retiro y lo que hacen los jugadores en la demo.",
+      "sub": "Así sigues tus juegos en LDI Store, sean 2 o 30: ventas llegando en vivo, tu parte del 90%, el retiro y lo que hacen los jugadores en la demo. La simulación empieza de cero.",
       "caminho": {
         "enviar": "Envía tu juego",
         "curadoria": "La curaduría responde",
@@ -809,9 +860,9 @@
       "proxima": "Próxima venta simulada en {s}s",
       "vender_agora": "Simular venta ahora",
       "kpi": {
-        "vendas_hoje": "Ventas hoy",
-        "bruto_hoje": "Facturado hoy",
-        "parte_hoje": "Tu parte hoy",
+        "vendas_hoje": "Ventas en la sesión",
+        "bruto_hoje": "Facturado",
+        "parte_hoje": "Tu parte",
         "parte_det": "90% después de tasas e impuestos (estimación)",
         "visitas": "Visitas a la página",
         "hoje": "hoy",
@@ -819,20 +870,26 @@
         "conversao": "Conversión",
         "demos": "Demos jugadas",
         "tempo": "Tiempo medio de juego",
-        "tempo_det": "en la demo, por el SDK"
+        "tempo_det": "en la demo, por el SDK",
+        "ticket": "Ticket medio"
       },
       "ao_vivo": "Ventas en vivo",
       "saque": {
         "titulo": "Tu dinero",
         "disponivel": "Disponible para retirar",
         "a_liberar": "Por liberar",
-        "liberado": "Retiro liberado",
+        "liberado": "Retiro liberado: puedes retirar todo",
         "faltam": "Faltan {valor} para liberar el retiro",
-        "regra": "Cada venta queda disponible 15 días después. El retiro se abre desde US$ 50.",
-        "sacar": "Retirar",
+        "tudo": "Retiras todo",
+        "taxa_gateway": "Tasa de la pasarela de pago (1%)",
+        "recebe": "Llega a tu cuenta",
+        "regra_15": "Cada venta queda disponible 15 días después.",
+        "regra_50": "El retiro se abre desde US$ 50, y ahí retiras todo.",
+        "regra_taxa": "Al retirar, la pasarela de pago cobra 1% para liberar el dinero. Esa tasa es de ella, no de LDI.",
+        "sacar_tudo": "Retirar todo",
         "avancar": "Avanzar 15 días (simulación)",
         "dias": "Simulación: +{d} días",
-        "feito": "Retiro simulado de {valor} en camino a tu cuenta."
+        "feito": "Retiro simulado de {valor} en camino a tu cuenta ({taxa} quedaron con la pasarela)."
       },
       "grafico": "Visitas y clics en comprar, 30 días",
       "sdk": {
@@ -856,18 +913,78 @@
         "titulo": "Todas tus tiendas en un lugar",
         "sub": "Fase futura: trae las ventas de otras tiendas para verlo todo junto.",
         "steam": "Steam",
-        "steam_como": "Clave de API cifrada, solo tú la usas",
+        "steam_como": "API de Steam o CSV, cifrado",
         "nintendo": "Nintendo eShop",
-        "nintendo_como": "Importar CSV",
+        "nintendo_como": "CSV, cifrado",
         "epic": "Epic Games Store",
-        "epic_como": "Importar CSV",
+        "epic_como": "CSV, cifrado",
         "csv": "Otras tiendas",
-        "csv_como": "Importar CSV",
+        "csv_como": "CSV, cifrado",
         "em_breve": "Próximamente"
       },
       "fim_rotulo": "Tu turno",
       "fim_titulo": "Imagina esto con tu juego",
-      "fim_texto": "Publicar es gratis, el 90% de cada venta es tuyo y la curaduría siempre responde, con una respuesta completa."
+      "fim_texto": "Publicar es gratis, el 90% de cada venta es tuyo, tus datos de afuera son solo tuyos y la curaduría siempre responde, con una respuesta completa.",
+      "pausado": "Simulación en pausa",
+      "pausar": "Pausar la simulación",
+      "retomar": "Reanudar",
+      "ver": "Mostrar",
+      "todos": "Los {n} juegos",
+      "esperando": "Esperando la primera venta…",
+      "jogos": {
+        "titulo": "Tus juegos ({n})",
+        "buscar": "Buscar juego",
+        "nome": "Juego",
+        "receita": "Tu parte",
+        "vendas": "Ventas",
+        "visitas": "Visitas",
+        "conversao": "Conversión",
+        "desejos": "Deseos",
+        "focar": "Ver solo este",
+        "todos": "Ver todos"
+      },
+      "mentor": {
+        "selo": "Mentor IA de LDI · ejemplo",
+        "titulo": "Resuelve dudas con el Mentor IA",
+        "sub": "Exclusivo para estudios de la plataforma. Orienta desarrollo y port a consolas con la experiencia de LDI. No escribe tu código.",
+        "nome": "Mentor IA",
+        "regras": "Simulación con respuestas de ejemplo. El Mentor solo orienta: no entrega código y no habla de nada bajo acuerdo de confidencialidad de los fabricantes.",
+        "q": {
+          "gamepad": "¿Mi juego tiene que poder jugarse todo con el control?",
+          "switch_mouse": "¿Puedo usar mouse en Switch?",
+          "destroy": "¿Es malo destruir y recrear la pantalla del menú cada vez?",
+          "textos": "¿Cómo preparo los textos para traducir?",
+          "certificacao": "¿Qué suele reprobar en la certificación de consola?"
+        },
+        "r": {
+          "gamepad": "Sí. En consola, todo tiene que funcionar solo con el control: menús, opciones, tienda dentro del juego. Asegúrate de que siempre haya un elemento seleccionado en pantalla y de que el botón de volver funcione en todas partes.",
+          "switch_mouse": "No cuentes con mouse. Diseña para el control y, en modo portátil, el táctil como extra. Si tu juego nació con mouse, piensa temprano cómo apuntar y navegar con el stick.",
+          "destroy": "La mayoría de las veces, sí. Crear y destruir pantallas todo el tiempo causa tirones y basura de memoria, y eso pesa más en consola y celular. Lo común es armar la pantalla una vez y solo mostrarla u ocultarla.",
+          "textos": "Saca todo el texto del código a tablas de idioma desde el principio. Deja espacio: alemán y portugués suelen ser bastante más largos que el inglés. Y evita texto dentro de imágenes.",
+          "certificacao": "Errores comunes: el juego falla al suspender y volver, mensajes de guardado fuera del estándar de la plataforma, no manejar la desconexión del control y textos cortados en algún idioma. Pruébalo antes de enviar."
+        }
+      },
+      "cofre": {
+        "selo": "Cifrado de extremo a extremo",
+        "titulo": "Tus ventas de otras tiendas son solo tuyas",
+        "sub": "Trae tus ventas de Steam, Nintendo y otras para verlo todo junto. Los datos se cifran en tu dispositivo, con una clave que solo tú guardas, como hace Mega. LDI no puede leerlos.",
+        "passos": {
+          "importa": "Tú importas",
+          "importa_sub": "Con la clave de API de Steam o un CSV.",
+          "cifra": "Tu navegador cifra",
+          "cifra_sub": "Antes de salir de tu dispositivo.",
+          "chave": "Tú guardas la clave",
+          "chave_sub": "Descargas el archivo de la clave y lo guardas.",
+          "ldi": "LDI solo ve datos cifrados",
+          "ldi_sub": "Nunca sabe cuánto vendiste fuera de aquí."
+        },
+        "excecao": "LDI solo ve las ventas hechas en la propia LDI Store. La excepción es un juego publicado con LDI como publisher (port), y solo ese juego, como dice el contrato.",
+        "perdeu": "Si pierdes la clave, ni LDI puede abrir esos datos. Solo vuelve a importarlos."
+      }
+    },
+    "beta": {
+      "selo": "Beta · en construcción",
+      "texto": "Las compras y los paneles son simulación: no se cobra nada."
     }
   }
 }

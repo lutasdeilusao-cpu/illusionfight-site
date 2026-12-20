@@ -92,6 +92,20 @@ export const nomeDoJogo = (jogo, locale) => jogo.nomes?.[locale] || jogo.nome
 export const logoDoJogo = (jogo, locale) => (jogo.logo ? jogo.logo[locale] || jogo.logo.pt : null)
 export const capaDoJogo = (jogo) => jogo.capa || (jogo.youtube ? capaDoYoutube(idDoYoutube(jogo.youtube)) : null)
 
+// ── Clipe de 15 s da vitrine ────────────────────────────────────
+// Todo jogo da boutique manda um vídeo de 15 segundos feito para tocar mudo no
+// banner da entrada (regras na página "Envie seu jogo"). O do parceiro é um
+// arquivo no R2 (`clipe.src`); enquanto não existe, toca 15 s do trailer do
+// YouTube a partir de `clipe.inicio`.
+export const DURACAO_CLIPE = 15
+export function clipeDoJogo(jogo) {
+  if (jogo.clipe?.src) return { tipo: 'video', src: jogo.clipe.src }
+  const id = idDoYoutube(jogo.clipe?.youtube || jogo.youtube)
+  return id ? { tipo: 'youtube', id, inicio: jogo.clipe?.inicio ?? 20 } : null
+}
+export const embedDoClipe = (id, inicio, comSom = false) =>
+  `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=${comSom ? 0 : 1}&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&start=${inicio}&end=${inicio + DURACAO_CLIPE}`
+
 // ── Modo demonstração (só no dev) ───────────────────────────────
 // Os painéis de criador e da central abrem com dados de mentira em
 // `?demo` só no `npm run dev`, para revisar a tela sem conta nem banco.
@@ -99,6 +113,14 @@ export function emModoDemo() {
   if (!import.meta.env.DEV || typeof window === 'undefined') return false
   return new URLSearchParams(window.location.search).has('demo')
 }
+
+// ── Beta pública (20/12/2026) ───────────────────────────────────
+// O Isaias liberou /ldi-store no ar como "Beta, em construção". Enquanto não
+// há pagamento (Creem) nem banco aplicado (migration 072), a compra é simulada
+// e avisada, e a demo de jogo sem build mostra a demo simulada. Desligar ao
+// abrir a loja de verdade.
+export const LOJA_BETA = true
+export const compraSimulada = () => LOJA_BETA || emModoDemo()
 
 // ── Eventos (visitas e cliques) ─────────────────────────────────
 function idVisitante() {

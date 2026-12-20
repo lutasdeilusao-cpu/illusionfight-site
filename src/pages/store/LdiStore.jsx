@@ -11,9 +11,10 @@ import { useAuth } from '../../context/AuthContext'
 import { BANNERS, GENEROS, MODOS, PLATAFORMAS } from './catalogo'
 import { BotaoDesejo, CardJogo, Capa, Fileira, Garantias, Ico, MolduraLoja, Preco, Relogio, Selos } from './componentes'
 import {
-  FAIXAS_PRECO, FILTROS_VAZIOS, ORDENS, ROTA_LOJA, descontoAtivo, filtrar, filtrosAtivos, logoDoJogo,
+  DURACAO_CLIPE, FAIXAS_PRECO, FILTROS_VAZIOS, ORDENS, ROTA_LOJA, clipeDoJogo, descontoAtivo, embedDoClipe, filtrar, filtrosAtivos, logoDoJogo,
   nomeDoJogo, precoFinal, registrarEvento, textoDoJogo, useCarrinho, useCatalogo, useDesejos, vendavel,
 } from './loja'
+import { MissoesHoje } from './efeitos'
 import { jogosJogados, useJogador } from './jogador'
 import './LdiStore.css'
 
@@ -83,6 +84,7 @@ function Vitrine({ jogos, temExemplo }) {
         <p className="ls-manifesto__texto">{t('store.vitrine.manifesto')}</p>
       </section>
       <Garantias />
+      <MissoesHoje compacto />
 
       <Fileira
         classe="ls-fileira--ofertas"
@@ -166,73 +168,102 @@ function FiltroRapido({ jogos, atual, onEscolher }) {
   )
 }
 
-// Banner principal: o espaço de divulgação do topo (dados em BANNERS).
-// Arte grande, nome, frase, preço com desconto e o botão de compra na cara.
-// Desliza com o dedo (scroll-snap); no desktop tem a fila de miniaturas.
+// Banner principal: a entrada da loja toca GAMEPLAY. Cada jogo manda um clipe
+// de 15 s feito para isso (regras em "Envie seu jogo"); o banner passa um por
+// um, em ordem aleatória a cada visita. Se a pessoa marcou gêneros favoritos na
+// conta, só entram jogos desses gêneros (quando houver). Algoritmo de verdade,
+// por preferência e histórico, fica para quando houver contas suficientes.
+// Só o slide da vez carrega vídeo (a página continua leve). Toca mudo; o botão
+// de som religa o clipe com áudio. Na prévia do claude.ai o YouTube não carrega
+// (window.__LDI_PREVIA): mostra a arte em movimento no lugar do vídeo.
 function BannerPrincipal({ jogos }) {
   const { t, locale } = useLanguage()
-  const slides = BANNERS.map(b => ({ ...b, jogo: jogos.find(j => j.slug === b.jogo) })).filter(b => b.jogo)
-  const trilho = useRef(null)
+  const jogador = useJogador()
+  const [semente] = useState(() => Math.random())
+  const slides = useMemo(() => {
+    const comVitrine = jogos.filter(j => clipeDoJogo(j) || j.galeria?.length)
+    const favs = jogador.favoritos || []
+    const doGosto = favs.length ? comVitrine.filter(j => (j.generos || []).some(g => favs.includes(g))) : []
+    const base = doGosto.length ? doGosto : comVitrine
+    // embaralha de forma estável nesta visita
+    const fixos = comVitrine.filter(j => j.fixoNoBanner)
+    const resto = base.filter(j => !j.fixoNoBanner).map((j, i) => ({ j, k: Math.sin((i + 1) * 9301 * (semente + 0.1)) })).sort((a, b) => a.k - b.k).map(x => x.j)
+    return [...fixos, ...resto].slice(0, 8)
+  }, [jogos, jogador.favoritos, semente])
   const [atual, setAtual] = useState(0)
-  const [parado, setParado] = useState(false)
+  const [som, setSom] = useState(false)
+  const [pausado, setPausado] = useState(false)
+  const toque = useRef(null)
+  const semEmbed = typeof window !== 'undefined' && window.__LDI_PREVIA
+  const n = slides.length
+  const ir = (i) => { setAtual((i + n) % n); setSom(false) }
 
-  const ir = (i) => {
-    const el = trilho.current
-    if (!el || !slides.length) return
-    const n = (i + slides.length) % slides.length
-    el.scrollTo({ left: n * el.clientWidth, behavior: 'smooth' })
-  }
   useEffect(() => {
-    if (parado || slides.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const id = setTimeout(() => ir(atual + 1), 6500)
+    if (pausado || n < 2) return undefined
+    const id = setTimeout(() => ir(atual + 1), DURACAO_CLIPE * 1000)
     return () => clearTimeout(id)
-  })
+  }, [atual, pausado, n])
 
-  if (!slides.length) return null
+  if (!n) return null
+  const j = slides[Math.min(atual, n - 1)]
+  const clipe = clipeDoJogo(j)
+  const tx = textoDoJogo(j, locale)
+  const logo = logoDoJogo(j, locale)
+  const marcado = BANNERS.find(b => b.jogo === j.slug)
+  const selo = marcado ? marcado.selo : descontoAtivo(j) > 0 ? 'oferta' : 'gameplay'
+
   return (
-    <section className="ls-banner" aria-roledescription="carousel" aria-label={t('store.vitrine.destaque')}
-      onPointerEnter={() => setParado(true)} onPointerLeave={() => setParado(false)} onTouchStart={() => setParado(true)} onFocusCapture={() => setParado(true)}>
-      <ul className="ls-banner__trilho" ref={trilho}
-        onScroll={(e) => setAtual(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}>
-        {slides.map(({ jogo: j, selo }, i) => {
-          const tx = textoDoJogo(j, locale)
-          const logo = logoDoJogo(j, locale)
-          return (
-            <li key={j.slug} className="ls-banner__slide" aria-roledescription="slide" aria-hidden={i !== atual}>
-              <Link to={`${ROTA_LOJA}/${j.slug}`} className="ls-banner__link" tabIndex={i === atual ? 0 : -1}>
-                <span className="ls-banner__arte"><Capa jogo={{ ...j, logo: null }} prioridade={i === 0} /></span>
-                <span className="ls-banner__info">
-                  <span className="ls-banner__selo">{t(`store.banner.${selo}`)}</span>
-                  {logo && !j.capaTemLogo
-                    ? <img className="ls-banner__logo" src={logo} alt={nomeDoJogo(j, locale)} />
-                    : <span className="ls-banner__nome">{nomeDoJogo(j, locale)}</span>}
-                  <span className="ls-banner__tagline">{tx.tagline}</span>
-                  <span className="ls-banner__compra">
-                    <Preco jogo={j} grande />
-                    {j.promoAte && descontoAtivo(j) > 0 && <Relogio ate={j.promoAte} compacto />}
-                  </span>
-                  <span className="ls-banner__botoes">
-                    <span className="if-btn if-btn--primary ls-banner__cta">{vendavel(j) ? t('store.banner.cta_comprar') : precoFinal(j) === 0 ? t('store.jogo.jogar') : t('store.banner.cta_ver')}</span>
-                    <BotaoDesejo jogo={j} origem="banner" />
-                  </span>
-                </span>
-              </Link>
-            </li>
-          )
-        })}
-      </ul>
-      {slides.length > 1 && (
-        <div className="ls-banner__fila">
-          <button type="button" className="ls-banner__seta" onClick={() => ir(atual - 1)} aria-label={t('store.vitrine.anterior')}><Ico nome="seta" /></button>
-          {slides.map(({ jogo: j }, i) => (
-            <button key={j.slug} type="button" className={`ls-banner__mini${i === atual ? ' is-on' : ''}`} onClick={() => ir(i)}
-              aria-label={t('store.vitrine.slide', { nome: nomeDoJogo(j, locale) })} aria-current={i === atual}>
-              <Capa jogo={{ ...j, logo: null }} />
-              <span className="ls-banner__mini-nome">{nomeDoJogo(j, locale)}</span>
-              {i === atual && !parado && <span className="ls-banner__progresso" />}
+    <section className="ls-banner ls-banner--video" aria-roledescription="carousel" aria-label={t('store.vitrine.destaque')}
+      onTouchStart={(e) => { toque.current = e.touches[0].clientX }}
+      onTouchEnd={(e) => { const dx = e.changedTouches[0].clientX - (toque.current ?? 0); if (Math.abs(dx) > 50) ir(atual + (dx < 0 ? 1 : -1)) }}>
+      <div className="ls-banner__palco" key={j.slug}>
+        <span className="ls-banner__poster"><Capa jogo={{ ...j, logo: null }} prioridade /></span>
+        {clipe && !semEmbed && !pausado && (
+          clipe.tipo === 'video'
+            ? <video className="ls-banner__video" src={clipe.src} autoPlay muted={!som} playsInline loop={false} />
+            : <iframe key={som ? 'som' : 'mudo'} className="ls-banner__video" src={embedDoClipe(clipe.id, clipe.inicio, som)} title={`${nomeDoJogo(j, locale)} · gameplay`} allow="autoplay; encrypted-media" tabIndex={-1} />
+        )}
+        <span className="ls-banner__veu" aria-hidden="true" />
+      </div>
+
+      <Link to={`${ROTA_LOJA}/${j.slug}`} className="ls-banner__info" onClick={() => registrarEvento('vitrine', { jogo: j.slug, origem: 'banner_video' })}>
+        <span className="ls-banner__selo">{t(`store.banner.${selo}`)}</span>
+        {logo && !j.capaTemLogo
+          ? <img className="ls-banner__logo" src={logo} alt={nomeDoJogo(j, locale)} />
+          : <span className="ls-banner__nome">{nomeDoJogo(j, locale)}</span>}
+        <span className="ls-banner__tagline">{tx.tagline}</span>
+        <span className="ls-banner__compra">
+          <Preco jogo={j} grande />
+          {j.promoAte && descontoAtivo(j) > 0 && <Relogio ate={j.promoAte} compacto />}
+        </span>
+        <span className="ls-banner__botoes">
+          <span className="if-btn if-btn--primary ls-banner__cta">{vendavel(j) ? t('store.banner.cta_comprar') : precoFinal(j) === 0 ? t('store.jogo.jogar') : t('store.banner.cta_ver')}</span>
+          <BotaoDesejo jogo={j} origem="banner" />
+        </span>
+      </Link>
+
+      <div className="ls-banner__controles">
+        {clipe && !semEmbed && (
+          <button type="button" className="ls-banner__som" onClick={() => setSom(x => !x)} aria-pressed={som}>
+            <Ico nome={som ? 'som' : 'mudo'} />{som ? t('store.vitrine.som_on') : t('store.vitrine.som_off')}
+          </button>
+        )}
+        <button type="button" className="ls-banner__som" onClick={() => setPausado(x => !x)} aria-pressed={pausado}>
+          <Ico nome={pausado ? 'play' : 'pausa'} cheio={pausado} />{pausado ? t('store.vitrine.continuar') : t('store.vitrine.pausar')}
+        </button>
+        {semEmbed && <span className="ls-banner__aviso">{t('store.vitrine.gameplay_previa')}</span>}
+      </div>
+
+      {n > 1 && (
+        <div className="ls-banner__fila" role="tablist">
+          {slides.map((s2, i) => (
+            <button key={s2.slug} type="button" role="tab" className={`ls-banner__mini${i === atual ? ' is-on' : ''}`} onClick={() => ir(i)}
+              aria-label={t('store.vitrine.slide', { nome: nomeDoJogo(s2, locale) })} aria-selected={i === atual}>
+              <Capa jogo={{ ...s2, logo: null }} />
+              <span className="ls-banner__mini-nome">{nomeDoJogo(s2, locale)}</span>
+              {i === atual && <span key={`${atual}-${pausado}`} className={`ls-banner__progresso${pausado ? ' is-parado' : ''}`} />}
             </button>
           ))}
-          <button type="button" className="ls-banner__seta" onClick={() => ir(atual + 1)} aria-label={t('store.vitrine.proximo')}><Ico nome="setaDir" /></button>
         </div>
       )}
     </section>

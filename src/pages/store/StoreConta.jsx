@@ -9,7 +9,8 @@ import { useLanguage } from '../../context/LanguageContext'
 import { useAuth } from '../../context/AuthContext'
 import { GENEROS } from './catalogo'
 import { Capa, Ico, MolduraLoja, Selos } from './componentes'
-import { ROTA_LOJA, emModoDemo, nomeDoJogo, textoDoJogo, useCatalogo, useDesejos } from './loja'
+import { MissoesHoje } from './efeitos'
+import { LOJA_BETA, ROTA_LOJA, emModoDemo, nomeDoJogo, textoDoJogo, useCatalogo, useDesejos } from './loja'
 import { CONQUISTAS, MISSOES, XP_POR_COMPRA, alternarFavorito, jogosJogados, nivelDe, useJogador, zerarJogador } from './jogador'
 import './LdiStore.css'
 
@@ -40,7 +41,7 @@ export default function StoreConta() {
     <MolduraLoja semBusca classe="ls--conta">
       <Helmet><title>{`${t('store.conta.titulo')} · ${t('store.marca')}`}</title><meta name="robots" content="noindex" /></Helmet>
 
-      {demo && (
+      {(demo || LOJA_BETA) && (
         <p className="ls-aviso ls-conta__aviso">
           {t('store.conta.teste_aviso')}{' '}
           <button type="button" className="ls-link" onClick={zerarJogador}>{t('store.conta.zerar')}</button>
@@ -67,6 +68,8 @@ export default function StoreConta() {
           <p className="ls-perfil__entrar">{t('store.conta.sem_login')} <Link to="/login" className="ls-link">{t('store.conta.entrar')}</Link></p>
         )}
       </section>
+
+      <MissoesHoje />
 
       <section className="ls-bloco-jogo">
         <header className="ls-fileira__topo">
@@ -202,6 +205,7 @@ export default function StoreConta() {
         <div className="ls-convite-dev__cta">
           <Link to={`${ROTA_LOJA}/painel-demo`} className="if-btn if-btn--primary">{t('store.conta.dev_cta')}</Link>
           {demo && <Link to={`${ROTA_LOJA}/criador`} className="ls-link">{t('store.conta.dev_criador')}</Link>}
+          {demo && <Link to={`${ROTA_LOJA}/central`} className="ls-link">{t('store.conta.central')}</Link>}
         </div>
       </section>
     </MolduraLoja>

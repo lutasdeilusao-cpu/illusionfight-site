@@ -53,7 +53,25 @@ export const MISSOES = [
   { id: 'favoritos', ico: 'mais', xp: 20, meta: 3, progresso: (s) => (s.favoritos || []).length },
 ]
 
-const VAZIO = () => ({ xp: 0, cont: {}, vistos: {}, generos: [], conquistas: [], missoes: [], biblioteca: [], demoSeg: {}, favoritos: [] })
+// Missões de HOJE: 3 por dia, sorteadas pela data (todo mundo vê as mesmas),
+// renovam à meia-noite. Também nunca pedem dinheiro.
+export const MISSOES_DIARIAS = [
+  { id: 'd_visitas', ico: 'casa', xp: 15, meta: 3, progresso: (h) => h.cont.visita || 0 },
+  { id: 'd_trailer', ico: 'play', xp: 10, meta: 1, progresso: (h) => h.cont.trailer || 0 },
+  { id: 'd_desejo', ico: 'coracao', xp: 10, meta: 1, progresso: (h) => h.cont.desejo_add || 0 },
+  { id: 'd_demo', ico: 'controle', xp: 20, meta: 2, progresso: (h) => Math.floor((h.demoSeg || 0) / 60) },
+  { id: 'd_genero', ico: 'lupa', xp: 10, meta: 1, progresso: (h) => h.cont.filtro || 0 },
+]
+const hojeStr = () => new Date().toLocaleDateString('sv-SE') // AAAA-MM-DD no fuso do aparelho
+export function missoesDeHoje() {
+  const d = Math.floor(new Date(`${hojeStr()}T00:00:00`).getTime() / 86400000)
+  const n = MISSOES_DIARIAS.length
+  return [0, 1, 2].map(k => MISSOES_DIARIAS[(d + k * 2) % n])
+}
+const HOJE_VAZIO = () => ({ dia: hojeStr(), cont: {}, vistos: {}, demoSeg: 0, feitas: [] })
+export const hojeDe = (s) => (s.hoje?.dia === hojeStr() ? s.hoje : HOJE_VAZIO())
+
+const VAZIO = () => ({ xp: 0, cont: {}, vistos: {}, generos: [], conquistas: [], missoes: [], biblioteca: [], demoSeg: {}, favoritos: [], hoje: null })
 let estado = null
 const ouvintesEstado = new Set()
 const ouvintesFeito = new Set()
@@ -83,6 +101,15 @@ export function nivelDe(xp) {
 
 // Confere conquistas novas depois de cada mudança e soma o XP delas.
 function conferirConquistas(s, feitos) {
+  const h = s.hoje
+  if (h) {
+    for (const m of missoesDeHoje()) {
+      if (h.feitas.includes(m.id) || m.progresso(h) < m.meta) continue
+      h.feitas = [...h.feitas, m.id]
+      s.xp += m.xp
+      feitos.push({ tipo: 'missao', id: m.id, xp: m.xp, ico: m.ico })
+    }
+  }
   for (const m of MISSOES) {
     if (s.missoes.some(x => x.id === m.id) || m.progresso(s) < m.meta) continue
     s.missoes = [...s.missoes, { id: m.id, em: new Date().toISOString() }]
@@ -100,6 +127,7 @@ function conferirConquistas(s, feitos) {
 function aplicar(mudar) {
   const antes = ler()
   const s = { ...antes, cont: { ...antes.cont }, vistos: { ...antes.vistos }, generos: [...antes.generos], biblioteca: [...antes.biblioteca], missoes: [...(antes.missoes || [])], demoSeg: { ...(antes.demoSeg || {}) }, favoritos: [...(antes.favoritos || [])] }
+  { const h = hojeDe(antes); s.hoje = { ...h, cont: { ...h.cont }, vistos: { ...h.vistos }, feitas: [...h.feitas] } }
   const feitos = []
   mudar(s, feitos)
   conferirConquistas(s, feitos)
@@ -119,6 +147,13 @@ export function ganharXp(evento, { jogo = null, params = {} } = {}) {
       : String(params?.genero || '').split(',').map(g => g.trim()).filter(Boolean)
   if (!chaves.length) return
   aplicar((s, feitos) => {
+    // Hoje: conta uma vez por jogo ou gênero no dia, para as missões diárias.
+    for (const chave of chaves) {
+      const k = `${evento}:${chave || ''}`
+      if (s.hoje.vistos[k]) continue
+      s.hoje.vistos[k] = 1
+      s.hoje.cont[evento] = (s.hoje.cont[evento] || 0) + 1
+    }
     let ganho = 0
     for (const chave of chaves) {
       if (chave) {
@@ -151,7 +186,7 @@ export function registrarCompra(jogos) {
 /** Tempo jogado numa demo no navegador (contado pela página da demo). */
 export function somarTempoDemo(slug, segundos) {
   if (!slug || !(segundos > 0)) return
-  aplicar((s) => { s.demoSeg[slug] = (s.demoSeg[slug] || 0) + segundos })
+  aplicar((s) => { s.demoSeg[slug] = (s.demoSeg[slug] || 0) + segundos; s.hoje.demoSeg += segundos })
 }
 
 /** Gêneros favoritos que a pessoa marca na conta: base das novidades para ela. */

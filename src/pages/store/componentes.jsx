@@ -7,7 +7,7 @@ import { useLanguage } from '../../context/LanguageContext'
 import { CamadaJogo, SeloNivel, useEstouro } from './efeitos'
 import { useAuth } from '../../context/AuthContext'
 import {
-  ROTA_LOJA, capaDoJogo, descontoAtivo, economia, embedDoYoutube, formatarPreco, idDoYoutube, logoDoJogo,
+  LOJA_BETA, ROTA_LOJA, capaDoJogo, descontoAtivo, economia, embedDoYoutube, formatarPreco, idDoYoutube, logoDoJogo,
   nomeDoJogo, precoFinal, registrarEvento, tempoAte, textoDoJogo, useCarrinho, useDesejos, definirUsuarioDaLoja, vendavel,
 } from './loja'
 
@@ -29,6 +29,10 @@ export const ICONES = {
   escudo: 'M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z',
   check: 'M5 12.5l4.2 4.2L19 7',
   mais: 'M12 5v14M5 12h14',
+  som: 'M4 9v6h4l5 4V5L8 9H4zm12.5 3a3.5 3.5 0 0 0-2-3.2v6.4a3.5 3.5 0 0 0 2-3.2zM14.5 4.3v2a6 6 0 0 1 0 11.4v2a8 8 0 0 0 0-15.4z',
+  mudo: 'M4 9v6h4l5 4V5L8 9H4zm12 .5 5 5m0-5-5 5',
+  pausa: 'M8 5v14M16 5v14',
+  chave: 'M14 10a4 4 0 1 1-1.2-2.8L21 15v3h-3v-2h-2v-2h-2zM8 10h.01',
   controle: 'M7 9v4M5 11h4m6-1h.01M18 12h.01M6.5 6h11A4.5 4.5 0 0 1 22 10.5v1.2a4.3 4.3 0 0 1-7.6 2.8L13.5 13h-3l-.9 1.5A4.3 4.3 0 0 1 2 11.7v-1.2A4.5 4.5 0 0 1 6.5 6z',
 }
 export const Ico = ({ nome, cheio = false }) => (
@@ -58,6 +62,9 @@ export function MolduraLoja({ children, aba, busca, onBusca, semBusca = false, c
 
   return (
     <div className={`ls ${classe}`}>
+      {LOJA_BETA && (
+        <p className="ls-beta" role="note"><b>{t('store.beta.selo')}</b><span>{t('store.beta.texto')}</span></p>
+      )}
       <header className="ls-barra">
         <div className="ls-barra__dentro">
           <Link to={ROTA_LOJA} className="ls-marca" aria-label={t('store.marca')}>
@@ -238,6 +245,7 @@ export function Selos({ jogo }) {
     <span className="ls-selos">
       {jogo.exemplo && <span className="ls-selo ls-selo--exemplo">{t('store.selo.exemplo')}</span>}
       {jogo.origem === 'ldi' && <span className="ls-selo ls-selo--ldi">{t('store.selo.ldi')}</span>}
+      {jogo.origem === 'parceiro' && <span className="ls-selo ls-selo--parceiro">{t('store.selo.parceiro')}</span>}
       {jogo.demo && <span className="ls-selo ls-selo--demo">{t('store.selo.demo')}</span>}
       {jogo.situacao === 'em_breve' && <span className="ls-selo">{t('store.selo.em_breve')}</span>}
     </span>
@@ -332,6 +340,7 @@ export function PlayerMidia({ jogo }) {
   const yt = idDoYoutube(jogo.youtube)
   const itens = [
     ...(yt ? [{ tipo: 'video', id: yt, thumb: capaDoJogo({ youtube: yt }) }] : []),
+    ...(jogo.videos || []).map(src => ({ tipo: 'arquivo', src, thumb: jogo.capa })),
     ...(jogo.galeria || []).map(src => ({ tipo: 'imagem', src, thumb: src })),
   ]
   const [atual, setAtual] = useState(0)
@@ -363,6 +372,7 @@ export function PlayerMidia({ jogo }) {
           </button>
         )}
         {item.tipo === 'imagem' && <img className="ls-player__img" src={item.src} alt={t('store.jogo.midia', { n: atual + 1 })} decoding="async" />}
+        {item.tipo === 'arquivo' && <video key={item.src} className="ls-player__img" src={item.src} poster={jogo.capa} autoPlay muted loop playsInline controls onPlay={() => registrarEvento('trailer', { jogo: jogo.slug })} />}
       </div>
       {itens.length > 1 && (
         <div className="ls-player__trilho">
@@ -370,7 +380,7 @@ export function PlayerMidia({ jogo }) {
             <button key={`${it.tipo}-${i}`} type="button" className={`ls-player__thumb${i === atual ? ' is-on' : ''}`} onClick={() => escolher(i)}
               aria-label={it.tipo === 'video' ? t('store.jogo.trailer') : t('store.jogo.midia', { n: i + 1 })} aria-current={i === atual}>
               <ImagemComReserva src={it.thumb} />
-              {it.tipo === 'video' && <span className="ls-player__thumb-play"><Ico nome="play" cheio /></span>}
+              {(it.tipo === 'video' || it.tipo === 'arquivo') && <span className="ls-player__thumb-play"><Ico nome="play" cheio /></span>}
             </button>
           ))}
         </div>
@@ -382,7 +392,7 @@ export function PlayerMidia({ jogo }) {
           <Ico nome="play" cheio />{t('store.jogo.no_youtube')}
         </a>
       )}
-      {!yt && <p className="ls-player__nota">{t('store.jogo.sem_trailer')}</p>}
+      {!yt && !jogo.videos?.length && <p className="ls-player__nota">{t('store.jogo.sem_trailer')}</p>}
     </div>
   )
 }

@@ -7,7 +7,7 @@ import { Link } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
 import { Ico } from './componentes'
 import { ROTA_LOJA } from './loja'
-import { nivelDe, useFeitos, useJogador } from './jogador'
+import { hojeDe, missoesDeHoje, nivelDe, useFeitos, useJogador } from './jogador'
 
 const poucoMovimento = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
@@ -107,4 +107,42 @@ export function Confete({ ativo }) {
     return () => cancelAnimationFrame(raf)
   }, [ativo])
   return <canvas ref={ref} className="ls-confete" aria-hidden="true" />
+}
+
+// ── Missões de hoje (vitrine e conta) ──
+export function MissoesHoje({ compacto = false }) {
+  const { t } = useLanguage()
+  const s = useJogador()
+  const h = hojeDe(s)
+  const lista = missoesDeHoje()
+  const feitas = lista.filter(m => h.feitas.includes(m.id)).length
+  const fim = new Date(); fim.setHours(24, 0, 0, 0)
+  const horas = Math.max(1, Math.ceil((fim - Date.now()) / 3600000))
+  return (
+    <section className={`ls-hoje${compacto ? ' ls-hoje--compacto' : ''}`} aria-label={t('store.jogador.hoje.titulo')}>
+      <header className="ls-hoje__topo">
+        <span className="ls-rotulo">{t('store.jogador.hoje.rotulo')}</span>
+        <b className="ls-hoje__titulo">{t('store.jogador.hoje.titulo')} <small>{feitas}/{lista.length}</small></b>
+        <small className="ls-hoje__renova">{t('store.jogador.hoje.renova', { h: horas })}</small>
+      </header>
+      <ul className="ls-hoje__lista">
+        {lista.map(m => {
+          const ok = h.feitas.includes(m.id)
+          const atual = Math.min(m.meta, m.progresso(h))
+          return (
+            <li key={m.id} className={ok ? 'is-feita' : ''}>
+              <span className="ls-hoje__ico"><Ico nome={ok ? 'check' : m.ico} /></span>
+              <span className="ls-hoje__texto">
+                <b>{t(`store.jogador.missoes.${m.id}.nome`)}</b>
+                {!compacto && <small>{t(`store.jogador.missoes.${m.id}.como`)}</small>}
+                <span className="ls-missao__barra"><i style={{ '--p': `${(atual / m.meta) * 100}%` }} /></span>
+              </span>
+              <span className="ls-hoje__xp">{ok ? <Ico nome="check" /> : `+${m.xp}`}</span>
+            </li>
+          )
+        })}
+      </ul>
+      {compacto && <Link to={`${ROTA_LOJA}/conta`} className="ls-link">{t('store.jogador.hoje.ver')}</Link>}
+    </section>
+  )
 }

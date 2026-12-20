@@ -8,7 +8,7 @@ import { Confete } from './efeitos'
 import { registrarCompra } from './jogador'
 import { useLanguage } from '../../context/LanguageContext'
 import { Capa, CardJogo, Ico, MolduraLoja, Preco, Selos, useAviso } from './componentes'
-import { ROTA_LOJA, contaDoCarrinho, emModoDemo, formatarPreco, nomeDoJogo, registrarEvento, textoDoJogo, useCarrinho, useCatalogo, vendavel } from './loja'
+import { ROTA_LOJA, compraSimulada, contaDoCarrinho, formatarPreco, nomeDoJogo, registrarEvento, textoDoJogo, useCarrinho, useCatalogo, vendavel } from './loja'
 import './LdiStore.css'
 
 export default function StoreCarrinho() {
@@ -33,7 +33,7 @@ export default function StoreCarrinho() {
   // compra simulada, com comemoração, XP e os jogos indo para a biblioteca.
   const pagar = () => {
     registrarEvento('checkout', { params: { itens: lista.length, total: conta.total } })
-    if (!emModoDemo()) { avisar({ texto: t('store.carrinho.pagar_em_breve') }); return }
+    if (!compraSimulada()) { avisar({ texto: t('store.carrinho.pagar_em_breve') }); return }
     const itens = conta.itens, total = conta.total
     setCompra({ fase: 'pagando' })
     setTimeout(() => {

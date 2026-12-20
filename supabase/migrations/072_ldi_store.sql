@@ -158,6 +158,7 @@ create table if not exists public.store_submissoes (
   email         text not null,
   jogo          text not null,
   video         text not null,
+  clipe         text not null,  -- vídeo de 15 s que toca no banner da entrada (obrigatório, 20/12)
   build         text not null,  -- link da demo jogável: obrigatória para entrar na boutique (20/12)
   site          text,
   generos       text[] not null default '{}',
@@ -176,6 +177,7 @@ create table if not exists public.store_submissoes (
     char_length(estudio) between 1 and 80 and char_length(contato_nome) between 1 and 80 and char_length(jogo) between 1 and 80
     and char_length(email) between 5 and 120 and email ~ '^[^@\s]+@[^@\s]+\.[^@\s]+$'
     and char_length(video) between 10 and 400 and video ~ '^https://'
+    and char_length(clipe) between 10 and 400 and clipe ~ '^https://'
     and char_length(build) between 10 and 400 and build ~ '^https://'
     and (site is null or (char_length(site) <= 400 and site ~ '^https://'))
     and (mensagem is null or char_length(mensagem) <= 2000)

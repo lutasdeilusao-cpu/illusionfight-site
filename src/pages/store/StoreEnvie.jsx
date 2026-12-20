@@ -25,7 +25,7 @@ const urlOk = (u) => /^https:\/\/\S+\.\S+/.test(u.trim())
 // Vagas que sobram por gênero: conta os jogos de verdade do catálogo (os de exemplo não contam).
 const ocupadas = (g) => CATALOGO_LOCAL.filter(j => !j.exemplo && (j.generos || []).includes(g)).length
 const PROMESSAS = [['escudo', 'sigilo'], ['check', 'decisao'], ['fechar', 'retirar'], ['controle', 'parte']]
-const VAZIO = { estudio: '', contato_nome: '', email: '', jogo: '', video: '', build: '', site: '', generos: [], plataformas: [], estagio: 'demo', mensagem: '', porte: false, porte_plataformas: [], aceite: false, sobrenome: '' }
+const VAZIO = { estudio: '', contato_nome: '', email: '', jogo: '', video: '', clipe: '', build: '', site: '', generos: [], plataformas: [], estagio: 'demo', mensagem: '', porte: false, porte_plataformas: [], aceite: false, sobrenome: '' }
 
 export default function StoreEnvie() {
   const { t } = useLanguage()
@@ -39,11 +39,11 @@ export default function StoreEnvie() {
   const enviar = async (e) => {
     e.preventDefault()
     if (f.sobrenome) return // campo-isca: robô preenche, gente não vê
-    if (!videoOk || !urlOk(f.build) || !f.aceite) return
+    if (!videoOk || !urlOk(f.clipe) || !urlOk(f.build) || !f.aceite) return
     setEstado({ fase: 'enviando' })
     const linha = {
       estudio: f.estudio.trim(), contato_nome: f.contato_nome.trim(), email: f.email.trim(), jogo: f.jogo.trim(),
-      video: f.video.trim(), build: f.build.trim(), site: f.site.trim() || null,
+      video: f.video.trim(), clipe: f.clipe.trim(), build: f.build.trim(), site: f.site.trim() || null,
       generos: f.generos, plataformas: f.plataformas, estagio: f.estagio, mensagem: f.mensagem.trim().slice(0, 2000) || null,
       quer_porte: f.porte, porte_plataformas: f.porte ? f.porte_plataformas : [],
       aceite_termos_versao: TERMOS_REVISADOS ? 'v1' : 'rascunho',
@@ -159,6 +159,16 @@ export default function StoreEnvie() {
               <input required inputMode="url" placeholder="https://youtu.be/…" value={f.video} onChange={muda('video')} />
             </Campo>
             {yt && <div className="lp-trailer"><img src={`https://i.ytimg.com/vi/${yt}/hqdefault.jpg`} alt="" /></div>}
+            {/* Clipe de 15 s: é ele que toca no banner da entrada da loja. */}
+            <Campo rotulo={t('store.envie.campos.clipe')} ajuda={f.clipe && !urlOk(f.clipe) ? t('store.envie.campos.build_erro') : t('store.envie.campos.clipe_ajuda')} erro={Boolean(f.clipe) && !urlOk(f.clipe)} destaque>
+              <input required inputMode="url" placeholder="https://… (.mp4, Google Drive, Dropbox)" value={f.clipe} onChange={muda('clipe')} />
+            </Campo>
+            <details className="ls-envie__termos ls-envie__regras" open>
+              <summary>{t('store.envie.clipe.titulo')}</summary>
+              <ul className="ls-compra__garantias">
+                {['duracao', 'gameplay', 'mudo', 'formato', 'texto', 'direitos'].map(k => <li key={k}><Ico nome="check" /><span>{t(`store.envie.clipe.regras.${k}`)}</span></li>)}
+              </ul>
+            </details>
             <Campo rotulo={t('store.envie.campos.build')} ajuda={f.build && !urlOk(f.build) ? t('store.envie.campos.build_erro') : t('store.envie.campos.build_ajuda')} erro={Boolean(f.build) && !urlOk(f.build)} destaque>
               <input required inputMode="url" placeholder="https://… (itch.io, Google Drive, Dropbox)" value={f.build} onChange={muda('build')} />
             </Campo>
@@ -196,7 +206,7 @@ export default function StoreEnvie() {
 
             {estado.erro && <p className="lp-nota lp-nota--alerta" role="alert">{t('store.envie.erro', { erro: estado.erro })}</p>}
             <div className="lp-form__acoes">
-              <button type="submit" className="if-btn if-btn--primary" disabled={estado.fase === 'enviando' || !videoOk || !urlOk(f.build) || !f.aceite}>
+              <button type="submit" className="if-btn if-btn--primary" disabled={estado.fase === 'enviando' || !videoOk || !urlOk(f.clipe) || !urlOk(f.build) || !f.aceite}>
                 {estado.fase === 'enviando' ? t('store.envie.enviando') : t('store.envie.enviar')}
               </button>
             </div>
