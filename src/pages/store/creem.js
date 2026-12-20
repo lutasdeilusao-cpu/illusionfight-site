@@ -1,6 +1,3 @@
-// Creem de verdade (modo de teste por enquanto): checkout pela RPC
-// store_criar_checkout, posse gravada pela RPC creem_webhook (migration 074), vendas ao vivo no painel.
-// Plano em docs/agentes/LOJA_LDI.md. Jogo sem produto no Creem segue simulado.
 import { useEffect, useState } from 'react'
 import { supabase } from '../../lib/supabase'
 
@@ -23,14 +20,9 @@ export function useCheckoutReal() {
   return slugs
 }
 
-/** Cria o checkout no Creem (RPC store_criar_checkout, migration 074) e devolve a URL (ou { erro }). */
-export async function abrirCheckoutCreem(slug) {
-  const { data, error } = await supabase.rpc('store_criar_checkout', { p_slug: slug })
-  if (error || !data) {
-    console.warn('[LDI Store] store_criar_checkout', error?.message)
-    return { erro: error?.message || 'erro' }
-  }
-  return { url: data }
+export async function abrirCheckoutCreem(slug, oferta) {
+  const {data,error} = await supabase.functions.invoke('store',{body:{action:'checkout',slug,...oferta}})
+  return error ? {erro:error.message} : data
 }
 
 /** Jogos da conta (store_posse). Com `esperar`, consulta de novo até o jogo chegar. */
@@ -40,7 +32,7 @@ export function usePosse(userId, esperar = null) {
     if (!userId) { setPosse([]); return }
     let ativo = true, timer = null, tentativas = 0
     const carregar = async () => {
-      const { data, error } = await supabase.from('store_posse').select('jogo_slug, status, criado_em').eq('user_id', userId)
+      const { data, error } = await supabase.from('store_posse').select('jogo_slug, status, criado_em,user_id').eq('user_id', userId)
       if (!ativo) return
       if (error) console.warn('[LDI Store] posse', error.message)
       const lista = data || []
@@ -50,7 +42,7 @@ export function usePosse(userId, esperar = null) {
     carregar()
     return () => { ativo = false; clearTimeout(timer) }
   }, [userId, esperar])
-  return posse
+  return posse.filter(p => p.user_id === userId)
 }
 
 /** Pedidos do parceiro, atualizados ao vivo pelo Realtime (o RLS filtra). */

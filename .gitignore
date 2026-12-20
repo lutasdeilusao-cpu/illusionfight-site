@@ -4,7 +4,11 @@ test-results/
 .DS_Store
 *.log
 
-# Environment variables — apenas arquivos .local (sobrescrita local)
+# Configuração local
+.env
+.env.*
+!.env.example
+dist-store-test/
 .env.local
 .env.*.local
 

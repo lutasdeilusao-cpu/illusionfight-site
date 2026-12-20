@@ -2,19 +2,19 @@
 // Não tem cadastro de conta: o estúdio manda o mínimo (vídeo e demo jogável,
 // os dois obrigatórios: decisão do Isaias em 20/12, toda vitrine tem "Jogue a
 // demo agora") e a curadoria responde, com retorno completo mesmo na recusa. Conta de parceiro só nasce depois, criada
-// pela LDI na central. Grava em store_submissoes (insert anônimo, leitura só admin).
+// pela LDI na central. Grava em store_submissoes (via Edge Function, leitura só admin).
 //
 // TEXTOS DE CONFIDENCIALIDADE E DIREITOS: RASCUNHO. Precisam da revisão de um
 // advogado antes de publicar. Enquanto TERMOS_REVISADOS for false, a página
 // mostra o aviso de rascunho em cima desses textos.
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
 import { supabase } from '../../lib/supabase'
 import { CATALOGO_LOCAL, GENEROS, PLATAFORMAS, VAGAS_POR_GENERO } from './catalogo'
 import { Ico, MolduraLoja } from './componentes'
-import { ROTA_LOJA, emModoDemo, idDoYoutube, registrarEvento } from './loja'
+import { ROTA_LOJA, idDoYoutube, registrarEvento } from './loja'
 import './LdiStore.css'
 
 export const TERMOS_REVISADOS = false
@@ -31,6 +31,23 @@ export default function StoreEnvie() {
   const { t } = useLanguage()
   const [f, setF] = useState(VAZIO)
   const [estado, setEstado] = useState({ fase: 'form' })
+  const captcha = useRef(null)
+  const chave = import.meta.env.VITE_TURNSTILE_SITE_KEY
+  const [token, setToken] = useState('')
+  useEffect(() => {
+    if (!chave || !captcha.current) return
+    let id
+    const script = document.createElement('script')
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
+    const render = () => {
+      if (captcha.current) id = window.turnstile.render(captcha.current, {
+        sitekey: chave, callback: setToken, 'expired-callback': () => setToken(''), size: 'flexible'
+      })
+    }
+    if (window.turnstile) render()
+    else { script.onload = render; document.head.append(script) }
+    return () => { script.onload = null; script.remove(); if (id != null) window.turnstile?.remove(id) }
+  }, [chave])
   const yt = idDoYoutube(f.video)
   const videoOk = Boolean(yt) || /^https:\/\/\S+\.\S+/.test(f.video.trim())
   const muda = (k) => (e) => setF(x => ({ ...x, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value }))
@@ -48,9 +65,13 @@ export default function StoreEnvie() {
       quer_porte: f.porte, porte_plataformas: f.porte ? f.porte_plataformas : [],
       aceite_termos_versao: TERMOS_REVISADOS ? 'v1' : 'rascunho',
     }
-    if (!emModoDemo() && !import.meta.env.DEV) {
-      const { error } = await supabase.from('store_submissoes').insert(linha)
-      if (error) { setEstado({ fase: 'form', erro: error.message }); return }
+    if (!token) { setEstado({fase:'form'}); return }
+    const { error } = await supabase.functions.invoke('store', {body:{action:'submit',row:linha,token}})
+    if (error) {
+      setToken('')
+      window.turnstile?.reset(captcha.current)
+      setEstado({fase:'form',erro:t('store.segura.erro')})
+      return
     }
     registrarEvento('submissao', { params: { estagio: f.estagio, porte: f.porte } })
     setEstado({ fase: 'ok' })
@@ -69,7 +90,6 @@ export default function StoreEnvie() {
         <p className="ls-envie__sub">{t('store.envie.sub')}</p>
         <div className="ls-envie__heroi-botoes">
           <a href="#enviar" className="if-btn if-btn--primary">{t('store.envie.cta')}</a>
-          <Link to={`${ROTA_LOJA}/painel-demo`} className="if-btn if-btn--ghost">{t('store.envie.ver_painel')}</Link>
         </div>
         <p className="ls-envie__parceiro">{t('store.envie.ja_parceiro')} <Link to={`${ROTA_LOJA}/criador`} className="ls-link">{t('store.envie.entrar')}</Link></p>
       </section>
@@ -117,7 +137,6 @@ export default function StoreEnvie() {
           <ul className="ls-compra__garantias">
             {['faltou', 'genero', 'de_novo'].map(k => <li key={k}><Ico nome="check" /><span>{t(`store.envie.retorno.itens.${k}`)}</span></li>)}
           </ul>
-          <Link to={`${ROTA_LOJA}/painel-demo`} className="if-btn if-btn--ghost">{t('store.envie.ver_painel')}</Link>
         </div>
       </section>
 
@@ -142,7 +161,8 @@ export default function StoreEnvie() {
             <button type="button" className="if-btn if-btn--ghost" onClick={() => { setF(VAZIO); setEstado({ fase: 'form' }) }}>{t('store.envie.outro')}</button>
           </div>
         ) : (
-          <form className="lp-form ls-envie__form" onSubmit={enviar}>
+          !chave ? <p className="ls-aviso">{t('store.segura.pausa')} <Link to="/contato">{t('store.segura.ajuda')}</Link></p> :
+          <form className="lp-form ls-envie__form"  onSubmit={enviar}>
             <h2 className="ls-titulo">{t('store.envie.form_titulo')}</h2>
             <p className="ls-sub">{t('store.envie.form_sub')}</p>
 
@@ -204,9 +224,11 @@ export default function StoreEnvie() {
               <span>{t('store.envie.aceite')}</span>
             </label>
 
+            <div ref={captcha} />
+            <p>{t('store.segura.privacidade')}</p>
             {estado.erro && <p className="lp-nota lp-nota--alerta" role="alert">{t('store.envie.erro', { erro: estado.erro })}</p>}
             <div className="lp-form__acoes">
-              <button type="submit" className="if-btn if-btn--primary" disabled={estado.fase === 'enviando' || !videoOk || !urlOk(f.clipe) || !urlOk(f.build) || !f.aceite}>
+              <button type="submit" className="if-btn if-btn--primary" disabled={!token || estado.fase === 'enviando' || !videoOk || !urlOk(f.clipe) || !urlOk(f.build) || !f.aceite}>
                 {estado.fase === 'enviando' ? t('store.envie.enviando') : t('store.envie.enviar')}
               </button>
             </div>

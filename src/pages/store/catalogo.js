@@ -1,3 +1,5 @@
+import machickCapa from "../../assets/images/store/machick-2.webp"
+import tamaVitrine from "../../assets/images/store/tama.webp"
 // Catálogo da LDI Store (/ldi-store). Plano e regras: docs/agentes/LOJA_LDI.md.
 //
 // • Os jogos da LDI (Tama e Lendas) moram aqui, com a arte do próprio repositório.
@@ -55,7 +57,7 @@ export const JOGOS_LDI = [
     clipe: { youtube: 'V9zH2WJ6Tfo', inicio: 8 },
     // Logo oficial recortada da capa (fundo transparente) por cima do cenário limpo:
     // fica centralizada em card, banner e página (pedido do Isaias, 20/12).
-    capa: tamaCenario,
+    capa: tamaVitrine,
     capaAlta: tamaCapa,
     logo: { pt: tamaLogo },
     galeria: [tamaHero, tamaPets, tamaCapa, tamaCenario],
@@ -189,7 +191,7 @@ export const JOGOS_PARCEIROS = [
     destaque: true,
     fixoNoBanner: true,
     autorizado: true,
-    capa: `${STEAM_MACHICK}/db9fb740f0c8fe4eb7e5e6932d4782615131eca6/capsule_616x353.jpg`,
+    capa: machickCapa,
     capaTemLogo: true,
     galeria: [
       `${STEAM_MACHICK}/de75d85cf78264b345e82c196a5075fb48983213/page_bg_raw.jpg`,

@@ -1,5 +1,21 @@
 {
   "store": {
+    "segura": {
+      "indisponivel": "Download and checkout in preparation",
+      "teste": "International USD test environment. No real charges or Pix. Taxes calculated at checkout.",
+      "login": "Sign in",
+      "espera": "Waiting for confirmation. Contact support if the game does not appear.",
+      "vazia": "No games here yet.",
+      "build": "Delivery test · Offline Tama puzzle (ZIP). Extract and open index.html.",
+      "comprar": "Test checkout",
+      "baixar": "Download test",
+      "jogar": "Play",
+      "erro": "Unavailable. Refresh the page or contact support.",
+      "ajuda": "Support, refunds and data deletion",
+      "privacidade": "We use your account to deliver games and studio contacts to evaluate submissions. Rejected submissions are deleted after 180 days.",
+      "pausa": "Submissions are temporarily paused.",
+      "email": "Decision saved. Email delivery unconfirmed."
+    },
     "cupons": {
       "titulo": "My coupons",
       "abertos": "Available now · {n}",

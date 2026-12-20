@@ -4,6 +4,8 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "test:store": "node --env-file=.env.local --test tests/store.test.mjs",
+    "lint:store": "npx --yes deno lint supabase/functions/store/index.ts",
     "dev": "vite",
     "build": "node scripts/gerar-novidades.cjs && vite build && node scripts/prerender-routes.js && node scripts/gerar-presskit.cjs && node scripts/tirar-webtoon-dist.cjs",
     "preview": "vite preview",
@@ -19,7 +21,6 @@
     "framer-motion": "^12.40.0",
     "hls.js": "1.7.5",
     "pixi.js": "^7.4.3",
-    "playwright": "^1.61.1",
     "qrcode": "^1.5.4",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
@@ -30,6 +31,7 @@
     "zustand": "^5.0.14"
   },
   "devDependencies": {
+    "playwright": "^1.61.1",
     "@playwright/test": "^1.61.1",
     "@tauri-apps/cli": "^2.11.4",
     "@types/react": "^19.1.2",

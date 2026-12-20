@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { supabase } from '../../lib/supabase'
 import { CATALOGO_LOCAL, PACOTES } from './catalogo'
-import { ganharXp } from './jogador'
 
 export const ROTA_LOJA = '/ldi-store'
 
@@ -140,46 +139,14 @@ export function emModoDemo() {
   return new URLSearchParams(window.location.search).has('demo')
 }
 
-// ── Beta pública (20/12/2026) ───────────────────────────────────
-// O Isaias liberou /ldi-store no ar como "Beta, em construção". Enquanto não
-// há pagamento (Creem) nem banco aplicado (migration 072), a compra é simulada
-// e avisada, e a demo de jogo sem build mostra a demo simulada. Desligar ao
-// abrir a loja de verdade.
-export const LOJA_BETA = true
-export const compraSimulada = () => LOJA_BETA || emModoDemo()
+// As simulações antigas ficam restritas ao ambiente local com ?demo.
+export const LOJA_BETA = false
+export const compraSimulada = emModoDemo
 
-// ── Eventos (visitas e cliques) ─────────────────────────────────
-function idVisitante() {
-  try {
-    let id = localStorage.getItem('ldi-store-visitante')
-    if (!id) { id = crypto.randomUUID(); localStorage.setItem('ldi-store-visitante', id) }
-    return id
-  } catch { return crypto.randomUUID() }
-}
-function dispositivo() {
-  const w = window.innerWidth
-  return w < 700 ? 'celular' : w < 1100 ? 'tablet' : 'desktop'
-}
-let userIdAtual = null
-export function definirUsuarioDaLoja(id) { userIdAtual = id || null }
-
-/** Grava visita ou clique. Nunca trava a tela: erro vira só um aviso no console. */
-export function registrarEvento(evento, { jogo = null, origem = null, params = {}, idioma = null } = {}) {
-  ganharXp(evento, { jogo, params })
-  const linha = {
-    visitante: idVisitante(),
-    user_id: userIdAtual,
-    jogo_slug: jogo,
-    evento,
-    origem: origem ? String(origem).slice(0, 60) : null,
-    idioma,
-    dispositivo: dispositivo(),
-    params,
-  }
-  if (import.meta.env.DEV) { console.log('[LDI Store] evento', linha); return }
-  supabase.from('store_eventos').insert(linha).then(({ error }) => {
-    if (error) console.warn('[LDI Store] evento não gravado', error.message)
-  })
+// Telemetria desativada. Sem identificador persistente nem escrita pública.
+export function definirUsuarioDaLoja() {}
+export function registrarEvento(evento) {
+  if (import.meta.env.DEV) console.log('[LDI Store] evento', evento)
 }
 
 // ── Lista de desejos ────────────────────────────────────────────
@@ -292,6 +259,7 @@ function deLinha(linha) {
     ...d,
     slug: linha.slug,
     origem: 'parceiro',
+    oferta: linha.creem_product_id && linha.moeda === "USD" && linha.preco_centavos > 0 ? {price: linha.preco_centavos, currency: linha.moeda} : null,
     preco: linha.preco_centavos,
     desconto: linha.desconto_pct,
     moeda: linha.moeda,
@@ -302,9 +270,9 @@ function deLinha(linha) {
 export function useCatalogo() {
   const [remotos, setRemotos] = useState(remotoCache || [])
   useEffect(() => {
-    if (remotoCache || import.meta.env.DEV) return
+    if (remotoCache) return
     let ativo = true
-    supabase.from('store_jogos').select('slug, preco_centavos, desconto_pct, moeda, destaque, dados')
+    supabase.from('store_jogos').select('slug, preco_centavos, desconto_pct, moeda, destaque, dados, creem_product_id')
       .eq('status', 'publicado').order('publicado_em', { ascending: false }).limit(200)
       .then(({ data, error }) => {
         if (error) { console.warn('[LDI Store] catálogo do banco', error.message); return }
@@ -315,9 +283,11 @@ export function useCatalogo() {
   }, [])
   return useMemo(() => {
     const locais = new Set(CATALOGO_LOCAL.map(j => j.slug))
-    const jogos = [...CATALOGO_LOCAL, ...remotos.filter(j => !locais.has(j.slug))]
-    // Identificadores exclusivos da simulação. Nunca enviados ao Creem.
-    return jogos.map(j => ({ ...j, produtoDemo: 'demo_prod_' + j.slug }))
+    const porSlug = new Map(remotos.map(j => [j.slug, j.oferta]))
+    return [
+      ...CATALOGO_LOCAL.filter(j => !j.exemplo).map(j => ({ ...j, oferta: porSlug.get(j.slug) })),
+      ...remotos.filter(j => !locais.has(j.slug)),
+    ]
   }, [remotos])
 }
 export const jogoPorSlug = (jogos, slug) => jogos.find(j => j.slug === slug) || null

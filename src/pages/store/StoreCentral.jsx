@@ -82,10 +82,14 @@ function Central({ demo = false }) {
   }
 
   const atualizarSubmissao = async (sub, status, retorno) => {
-    const mudanca = retorno == null ? { status } : { status, retorno }
+    const mudanca = { status, retorno: retorno ?? null }
     if (!demo) {
       const { error } = await supabase.from('store_submissoes').update(mudanca).eq('id', sub.id)
       if (error) { setErro(error.message); return }
+    }
+    if (!demo && ['aceita','recusada'].includes(status)) {
+      const {error} = await supabase.functions.invoke('store',{body:{action:'review',id:sub.id}})
+      if (error) setErro(t('store.segura.email'))
     }
     setD(x => ({ ...x, submissoes: x.submissoes.map(y => (y.id === sub.id ? { ...y, ...mudanca } : y)) }))
     setRecusando(null)

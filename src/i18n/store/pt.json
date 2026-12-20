@@ -1,5 +1,21 @@
 {
   "store": {
+    "segura": {
+      "indisponivel": "Download e checkout em preparação",
+      "teste": "Ambiente de teste internacional em USD. Sem cobrança real ou Pix. Impostos calculados no checkout.",
+      "login": "Entrar na conta",
+      "espera": "Aguardando confirmação. Se o jogo não aparecer, fale com o suporte.",
+      "vazia": "Nenhum jogo aqui ainda.",
+      "build": "Teste de entrega · Quebra-cabeça offline do Tama (ZIP). Extraia e abra index.html.",
+      "comprar": "Testar checkout",
+      "baixar": "Baixar teste",
+      "jogar": "Jogar",
+      "erro": "Operação indisponível. Atualize a página ou fale com o suporte.",
+      "ajuda": "Suporte, reembolso e exclusão de dados",
+      "privacidade": "Usamos a conta para entregar seus jogos e o contato do estúdio para avaliar propostas. Propostas recusadas são apagadas após 180 dias.",
+      "pausa": "Envio de propostas temporariamente pausado.",
+      "email": "Decisão salva. O e-mail não foi confirmado."
+    },
     "cupons": {
       "titulo": "Meus cupons",
       "abertos": "Disponíveis agora · {n}",

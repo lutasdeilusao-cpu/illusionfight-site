@@ -1,7 +1,7 @@
 # ILLUSIONFIGHT.COM — MAPA DO SITE E DO PROJETO
 
 > Referência do estado atual do projeto para navegação humana e contexto de IA.
-> `SITE_VERSION` **10.488.27**.
+> `SITE_VERSION` **10.488.28**.
 > Última atualização: 19/12/2026.
 > Este documento descreve só o que existe hoje. Histórico de mudanças não pertence aqui.
 > Regras de trabalho, arquivos proibidos e decisões arquiteturais: `AGENTS.md`.
@@ -132,17 +132,10 @@ Componentes montados globalmente por `App.jsx`: `AnalyticsPageView`, `AfinidadeT
 | `/games/web` | Vitrine dos jogos web grátis, os 3 da Temporada 1 (Gangues, Lendas, Super Trunfo); admin vê a lista dos fora do catálogo | `src/pages/games/GamesWeb.jsx` | Público |
 | `/games/consoles` | Vitrine dos jogos de console (linha 2027: Switch, PS5, Xbox, Steam, Android, iOS), lida de `consoles/catalogo.js` | `src/pages/games/consoles/Consoles.jsx` | Público |
 | `/games/consoles/:slug` | Página de cada jogo de console (história, trailer do YouTube, bicos, pets, plataformas). Hoje: `ldi-tama` | `src/pages/games/consoles/JogoConsole.jsx` | Público |
-| `/ldi-store` | LDI Store (BETA pública, compra simulada): vitrine de boutique de jogos indie (banner com gameplay de 15 s, missões de hoje, ofertas com relógio, Feito pela LDI, recomendados, gêneros, convite para estúdios). `/store` e `/store/*` redirecionam pra cá | `src/pages/store/LdiStore.jsx` | Público |
-| `/ldi-store/buscar` | Busca com filtros (gênero, preço, plataforma, modo, PT, demo disponível), ordem e filtros na URL | `src/pages/store/LdiStore.jsx` (`modo="buscar"`) | Público |
-| `/ldi-store/carrinho` | Carrinho: ofertas, compre junto, cupons simulados por conquista e horário, total, 90% para os estúdios (pagamento Creem ainda não ligado) | `src/pages/store/StoreCarrinho.jsx` | Público |
-| `/ldi-store/envie-seu-jogo` | Envie seu jogo indie: submissão pública sem login (vídeo e demo obrigatórios, vagas por gênero, retorno na recusa, avaliação para porte opcional) para `store_submissoes` | `src/pages/store/StoreEnvie.jsx` | Público |
-| `/ldi-store/conta` | Conta do comprador: carteira de cupons da beta, nível e XP, missões sem gastar, conquistas, gêneros favoritos, novidades com demo, biblioteca (progresso no aparelho) | `src/pages/store/StoreConta.jsx` | Público |
-| `/ldi-store/painel-demo` | Painel do desenvolvedor em demonstração: vendas simuladas a cada minuto, 90%, saque, SDK, IA de exemplo | `src/pages/store/StorePainelDemo.jsx` | Público |
-| `/ldi-store/launcher` | LDI Store Launcher: página simulada, download "em breve" | `src/pages/store/StoreLauncher.jsx` | Público |
-| `/ldi-store/:slug/demo` | Demo WebGL do jogo no navegador (origem separada, iframe com sandbox) | `src/pages/store/StoreDemo.jsx` | Público |
-| `/ldi-store/machick-2` | Machick 2 · página com trailers, guia de jogabilidade, capturas e links da Steam | `src/pages/store/Machick.jsx` | Público |
-| `/ldi-store/:slug` | Página de venda do jogo: preço grande, trailers (YouTube, vídeo ou HLS oficial), galeria em tela cheia, ficha com idiomas, controle e requisitos, compra, carrinho, demo, compre junto, mais do estúdio, parecidos, 90% para quem fez | `src/pages/store/StoreJogo.jsx` | Público |
-| `/ldi-store/desejos` | Lista de desejos com comparação de dois jogos e missão de XP (no aparelho; com conta, em `store_desejos`) | `src/pages/store/StoreDesejos.jsx` | Público |
+| `/ldi-store`, `/ldi-store/buscar`, `/ldi-store/:slug` | Vitrine LDI e parceiros, busca, mídia e checkout de teste em USD | `src/pages/store/Vitrine.jsx` | 10.488.28 |
+| `/ldi-store/conta`, `/ldi-store/desejos` | Biblioteca com download privado e lista de desejos | `src/pages/store/Vitrine.jsx` | 10.488.28 |
+| `/ldi-store/envie-seu-jogo` | Submissões protegidas por Turnstile | `src/pages/store/StoreEnvie.jsx` | 10.488.28 |
+| `/ldi-store/carrinho`, `/ldi-store/painel-demo`, `/ldi-store/launcher`, `/ldi-store/:slug/demo` | Redirecionamento à vitrine | `src/App.jsx` | 10.488.28 |
 | `/ldi-store/criador` | Painel do criador: só estúdio convidado (linha ativa em `store_parceiros`) | `src/pages/store/StoreCriador.jsx` | Parceiro |
 | `/ldi-store/central` | Central da loja (sem link em lugar nenhum): submissões, todas as lojas, jogos, pedidos e eventos. Quem não é admin vê a página 404 | `src/pages/store/StoreCentral.jsx` | Só admin |
 | `/games/toptrumps` | Super Trunfo oficial (Confronto 6.7.16: foco espacial, inspeção do deck, retomada de partida, abertura clássica, cassino, torres com modificadores de replay, copas com ranking local, blefe, cofre, reações na mesa, toast de conquistas e controle de reset por slot) | `src/pages/games/TopTrumps/confronto/Confronto.jsx` | Público |
@@ -448,7 +441,7 @@ Fonte única: `src/config/version.js`. Versão atual de cada módulo.
 
 | Constante | Módulo | Versão |
 |---|---|---:|
-| `SITE_VERSION` | Site global | **10.488.27** |
+| `SITE_VERSION` | Site global | **10.488.28** |
 | `PP_VERSION` | Pesadelo Particular | 2.3.2 |
 | `LDI_VERSION` | Lendas do LDI | **3.67.3** |
 | `JACK_PREVIEW_VERSION` | Jack Dream Beer (campanha Marelia 1951) | 0.14.17 |

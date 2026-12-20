@@ -1,5 +1,21 @@
 {
   "store": {
+    "segura": {
+      "indisponivel": "Descarga y pago en preparación",
+      "teste": "Entorno de prueba internacional en USD. Sin cobros reales ni Pix. Impuestos calculados al pagar.",
+      "login": "Iniciar sesión",
+      "espera": "Esperando confirmación. Si el juego no aparece, contacta con soporte.",
+      "vazia": "Todavía no hay juegos aquí.",
+      "build": "Prueba de entrega · Rompecabezas de Tama sin conexión (ZIP). Extrae y abre index.html.",
+      "comprar": "Probar pago",
+      "baixar": "Descargar prueba",
+      "jogar": "Jugar",
+      "erro": "Operación no disponible. Actualiza la página o contacta con soporte.",
+      "ajuda": "Soporte, reembolsos y eliminación de datos",
+      "privacidade": "Usamos tu cuenta para entregar juegos y los datos del estudio para evaluar propuestas. Las rechazadas se eliminan tras 180 días.",
+      "pausa": "Envío de propuestas en pausa.",
+      "email": "Decisión guardada. Correo sin confirmar."
+    },
     "cupons": {
       "titulo": "Mis cupones",
       "abertos": "Disponibles ahora · {n}",
