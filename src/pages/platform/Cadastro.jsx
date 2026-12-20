@@ -31,7 +31,7 @@ const comTimeout = (promise, ms, rotulo) => Promise.race([
   new Promise((_, reject) => setTimeout(() => reject(new Error(`timeout:${rotulo}`)), ms)),
 ])
 
-export default function Cadastro() {
+export default function Cadastro({ destino, outraPagina, seletor }) {
   const { t, locale } = useLanguage()
   const navigate = useNavigate()
   const [form, setForm] = useState({ nome: '', email: '', senha: '' })
@@ -129,7 +129,7 @@ export default function Cadastro() {
       // Confirmação de email está OFF → a sessão vem junto. Segue direto.
       if (data?.session?.user) {
         trackEvent('signup_complete')
-        navigate(destinoPosLogin())
+        navigate(destino || destinoPosLogin(), { replace: !!destino })
         return
       }
 
@@ -144,7 +144,7 @@ export default function Cadastro() {
 
       if (loginData?.session?.user) {
         trackEvent('signup_complete', { via: 'auto_login' })
-        navigate(destinoPosLogin())
+        navigate(destino || destinoPosLogin(), { replace: !!destino })
         return
       }
 
@@ -163,7 +163,7 @@ export default function Cadastro() {
         const { data: { session } } = await supabase.auth.getSession()
         if (session?.user) {
           trackEvent('signup_complete', { via: 'timeout_recovery' })
-          navigate(destinoPosLogin())
+          navigate(destino || destinoPosLogin(), { replace: !!destino })
           return
         }
       } catch { /* segue pro erro */ }
@@ -182,7 +182,7 @@ export default function Cadastro() {
           <h1 className="auth-titulo">{t('site.cadastro.confirme_titulo')}</h1>
           <p className="auth-sub">{t('site.cadastro.confirme_mensagem')}</p>
           <p className="auth-link-text">
-            <Link to="/login" className="auth-link">{t('site.cadastro.entrar_link')}</Link>
+            <Link to={outraPagina || '/login'} className="auth-link">{t('site.cadastro.entrar_link')}</Link>
           </p>
         </div>
       </section>
@@ -194,13 +194,13 @@ export default function Cadastro() {
       <Helmet><title>{`${t('site.cadastro.titulo')} — Illusion Fight`}</title></Helmet>
       <div className="auth-card">
         <h1 className="auth-titulo">{t('site.cadastro.titulo')}</h1>
-        {contexto
+        {seletor || (contexto
           ? <p className="auth-sub auth-sub--contexto"><strong>{t('site.cadastro.ctx_titulo')}</strong> · {contexto.texto}</p>
-          : <p className="auth-sub">{t('site.cadastro.subtitulo')}</p>}
+          : <p className="auth-sub">{t('site.cadastro.subtitulo')}</p>)}
         {/* Por que criar conta (10/12/2026, pedido do Isaias): os 4 motivos fortes
             antes do formulário, o resto logo depois. Só o que existe de verdade:
             cascata de liberação (season-one-schedule.js) e saves dos jogos. */}
-        {beneficios.top.length > 0 && (
+        {!seletor && beneficios.top.length > 0 && (
           <ul className="auth-beneficios">
             {beneficios.top.map(b => (
               <li key={b.titulo} className="auth-beneficio">
@@ -227,14 +227,14 @@ export default function Cadastro() {
           {beneficios.selo && <p className="auth-selo">{beneficios.selo}</p>}
           <p className="auth-privacidade-aviso">{t('site.cadastro.privacidade_aviso')}</p>
         </form>
-        {beneficios.mais.length > 0 && (
+        {!seletor && beneficios.mais.length > 0 && (
           <div className="auth-mais">
             <p className="auth-mais__titulo">{beneficios.mais_titulo}</p>
             <ul>{beneficios.mais.map(item => <li key={item}>{item}</li>)}</ul>
           </div>
         )}
         <p className="auth-link-text">
-          {t('site.cadastro.ja_tem_conta')} <Link to="/login" className="auth-link">{t('site.cadastro.entrar_link')}</Link>
+          {t('site.cadastro.ja_tem_conta')} <Link to={outraPagina || '/login'} className="auth-link">{t('site.cadastro.entrar_link')}</Link>
         </p>
       </div>
     </section>

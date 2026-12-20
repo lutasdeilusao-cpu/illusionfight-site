@@ -1,5 +1,17 @@
 {
   "store": {
+    "acesso": {
+      "area": "Acceder como",
+      "cliente": "Cliente",
+      "dev": "Desarrollador",
+      "creator": "Creator",
+      "cliente_sub": "Tu biblioteca y tu cuenta de la tienda.",
+      "dev_sub": "Tus juegos y ventas en el panel del estudio.",
+      "creator_sub": "Tu área de creator en el portal LDI.",
+      "carrinho_sub": "Vuelve al carrito para finalizar la compra.",
+      "desejos_sub": "Vuelve a tu lista de deseos.",
+      "continuar": "Continuar"
+    },
     "vp": {
       "todos": "Todos los juegos",
       "dias": "{n} días",

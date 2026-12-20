@@ -1,9 +1,9 @@
-import { NA_LOJA } from '../../lib/storeHost'
+import { NA_LOJA, acessoLoja } from '../../lib/storeHost'
 // Peças visuais da LDI Store: moldura (barra de cima, abas do celular e rodapé),
 // card de jogo com preço à vista, preço com economia, relógio de oferta,
 // coração da lista de desejos, botão do carrinho e o player de mídia.
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
 import { CamadaJogo, SeloNivel, useEstouro } from './efeitos'
 import { useAuth } from '../../context/AuthContext'
@@ -50,6 +50,8 @@ export function MolduraLoja({ children, aba, busca, onBusca, semBusca = false, c
   const { user } = useAuth()
   const { lista: desejos } = useDesejos(user?.id)
   const { lista: carrinho } = useCarrinho()
+  const { pathname } = useLocation()
+  const acesso = t(user ? 'store.acesso.area' : 'site.login.entrar')
   const navigate = useNavigate()
   useEffect(() => { definirUsuarioDaLoja(user?.id) }, [user?.id])
 
@@ -103,6 +105,11 @@ export function MolduraLoja({ children, aba, busca, onBusca, semBusca = false, c
               <Ico nome="carrinho" />
               {carrinho.length > 0 && <b className="ls-contador ls-contador--cta">{carrinho.length}</b>}
             </NavLink>
+            {!NA_LOJA && (
+              <NavLink className="ls-icone-link ls-icone-link--conta" to={acessoLoja(pathname)} title={acesso} aria-label={acesso}>
+                <Ico nome="pessoa" />
+              </NavLink>
+            )}
             <SeloNivel />
           </div>
         </div>

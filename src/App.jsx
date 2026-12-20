@@ -49,6 +49,7 @@ const Consoles = lazyWithReload(() => import('./pages/games/consoles/Consoles'))
 const JogoConsole = lazyWithReload(() => import('./pages/games/consoles/JogoConsole'))
 const LdiStore = lazyWithReload(() => import('./pages/store/LdiStore'))
 const StoreDesejos = lazyWithReload(() => import('./pages/store/StoreDesejos'))
+const StoreAcesso = lazyWithReload(() => import('./pages/store/StoreAcesso'))
 const StoreConta = lazyWithReload(() => import('./pages/store/StoreConta'))
 const StoreCarrinho = lazyWithReload(() => import('./pages/store/StoreCarrinho'))
 const StoreLauncher = lazyWithReload(() => import('./pages/store/StoreLauncher'))
@@ -163,7 +164,7 @@ function AnalyticsPageView() {
   // vídeo): depois de entrar, volta pra lá — ver destinoPosLogin.
   useEffect(() => {
     const atual = location.pathname
-    if (NA_LOJA || /^\/ldi-store(\/|$)/.test(atual)) {
+    if (NA_LOJA) {
       if (!/^\/(login|cadastro|perfil)(\/|$)/.test(atual)) guardarVoltaPosLogin(atual + location.search)
       return
     }
@@ -260,6 +261,10 @@ export default function App() {
           <Route path="/store/*" element={<TrocarDominio loja />} />
         </> : <Route path="/store/*" element={<Navigate to="/ldi-store" replace />} />}
         <>
+        {!NA_LOJA && <>
+          <Route path="/ldi-store/login" element={<StoreAcesso />} />
+          <Route path="/ldi-store/cadastro" element={<StoreAcesso cadastro />} />
+        </>}
         <Route path={BASE_LOJA || '/'} element={<LdiStore />} />
         <Route path={BASE_LOJA + "/buscar"} element={<LdiStore modo="buscar" />} />
         <Route path={BASE_LOJA + "/desejos"} element={<StoreDesejos />} />

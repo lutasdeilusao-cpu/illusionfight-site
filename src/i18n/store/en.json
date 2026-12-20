@@ -1,5 +1,17 @@
 {
   "store": {
+    "acesso": {
+      "area": "Sign in as",
+      "cliente": "Customer",
+      "dev": "Developer",
+      "creator": "Creator",
+      "cliente_sub": "Your library and store account.",
+      "dev_sub": "Your games and sales in the studio dashboard.",
+      "creator_sub": "Your creator area on the LDI portal.",
+      "carrinho_sub": "Return to your cart to check out.",
+      "desejos_sub": "Return to your wishlist.",
+      "continuar": "Continue"
+    },
     "vp": {
       "todos": "All games",
       "dias": "{n} days",

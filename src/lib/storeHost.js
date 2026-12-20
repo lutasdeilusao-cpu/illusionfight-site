@@ -12,3 +12,15 @@ export function enderecoLoja(url) {
   destino.hash = url.hash
   return destino.href
 }
+
+// Apenas a rota original oferece a seleção de área nesta versão.
+export function acessoLoja(pathname, pagina = 'login') {
+  const caminho = pathname.replace(/\/$/, '')
+  if (!/^\/ldi-store(\/|$)/.test(caminho)) return '/' + pagina
+  const sufixo = {
+    '/ldi-store/criador': '?area=dev',
+    '/ldi-store/carrinho': '?voltar=carrinho',
+    '/ldi-store/desejos': '?voltar=desejos',
+  }[caminho] || ''
+  return '/ldi-store/' + pagina + sufixo
+}

@@ -30,7 +30,7 @@ export default function StoreDesejos() {
         </header>
 
         <p className={`ls-desejos__conta${user ? ' is-on' : ''}`}>
-          {user ? t('store.desejos.com_conta') : <>{t('store.desejos.sem_conta')} <Link to="/login">{t('store.desejos.entrar')}</Link></>}
+          {user ? t('store.desejos.com_conta') : <>{t('store.desejos.sem_conta')} <Link to={ROTA_LOJA ? '/ldi-store/login?voltar=desejos' : '/login'}>{t('store.desejos.entrar')}</Link></>}
         </p>
 
         {itens.length > 0 && <Comparador key={JSON.stringify(lista)} itens={itens} />}

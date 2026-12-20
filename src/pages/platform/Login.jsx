@@ -15,7 +15,7 @@ import { destinoPosLogin } from '../../lib/creatorConvite'
 // O link volta pra /login de propósito: é a URL que já está liberada no Auth.
 const URL_VOLTA = (NA_LOJA ? ORIGEM_LOJA : ORIGEM_PORTAL) + '/login'
 
-export default function Login() {
+export default function Login({ destino, outraPagina, seletor }) {
   const { t } = useLanguage()
   const navigate = useNavigate()
   const [modo, setModo] = useState(() => (typeof location !== 'undefined' && /type=recovery/.test(location.hash) ? 'nova_senha' : 'entrar'))
@@ -57,7 +57,7 @@ export default function Login() {
         return
       }
       trackEvent('login', { method: 'email' })
-      navigate(destinoPosLogin())
+      navigate(destino || destinoPosLogin(), { replace: !!destino })
     } catch {
       // Timeout / erro de rede: o login pode ter dado certo mesmo assim — a
       // sessão é gravada ANTES da promise resolver. Confere antes de acusar erro.
@@ -65,7 +65,7 @@ export default function Login() {
         const { data: { session } } = await supabase.auth.getSession()
         if (session?.user) {
           trackEvent('login', { method: 'email' })
-          navigate(destinoPosLogin())
+          navigate(destino || destinoPosLogin(), { replace: !!destino })
           return
         }
       } catch { /* segue pro erro */ }
@@ -114,7 +114,7 @@ export default function Login() {
         {modo === 'entrar' && (
           <>
             <h1 className="auth-titulo">{t('site.login.titulo')}</h1>
-            <p className="auth-sub">{t('site.login.subtitulo')}</p>
+            {seletor || <p className="auth-sub">{t('site.login.subtitulo')}</p>}
             {erro && (
               <p className="auth-erro">
                 {erro}
@@ -133,7 +133,7 @@ export default function Login() {
               </button>
             </form>
             <p className="auth-link-text">
-              {t('site.login.sem_conta')} <Link to="/cadastro" className="auth-link">{t('site.login.cadastrar_link')}</Link>
+              {t('site.login.sem_conta')} <Link to={outraPagina || '/cadastro'} className="auth-link">{t('site.login.cadastrar_link')}</Link>
             </p>
           </>
         )}

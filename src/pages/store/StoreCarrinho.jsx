@@ -149,7 +149,7 @@ export default function StoreCarrinho() {
                 <p className="ls-resumo__aviso">{t('store.segura.teste')}</p>
                 <p className="ls-resumo__aviso">{t('store.segura.build')}</p>
               </>}
-              {!user && conta.itens.some(j => j.oferta) ? <Link className="if-btn if-btn--primary ls-cta" to="/login">{t('store.segura.login')}</Link> :
+              {!user && conta.itens.some(j => j.oferta) ? <Link className="if-btn if-btn--primary ls-cta" to={ROTA_LOJA ? '/ldi-store/login?voltar=carrinho' : '/login'}>{t('store.segura.login')}</Link> :
               <button type="button" className="if-btn if-btn--primary ls-cta" onClick={pagar} disabled={indoAoCreem || misto}>{t(indoAoCreem ? 'store.creem.real.indo' : conta.itens.some(j => comCreem.has(j.slug)) ? 'store.creem.real.pagar' : compraSimulada() ? 'store.creem.continuar' : 'store.carrinho.pagar')}</button>}
               {!regional && <ul className="ls-compra__garantias">
                 <li><Ico nome="relogio" />{t('store.jogo.reembolso')}</li>
