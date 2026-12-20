@@ -318,7 +318,12 @@
     "idiomas": {
       "pt": "Portugués",
       "en": "Inglés",
-      "es": "Español"
+      "es": "Español",
+      "fr": "Francés",
+      "ja": "Japonés",
+      "ko": "Coreano",
+      "zh-Hans": "Chino simplificado",
+      "zh-Hant": "Chino tradicional"
     },
     "preco": {
       "moeda": "Moneda del precio",
@@ -1327,6 +1332,203 @@
       "passaporte_tempo": "Tiempo en demos",
       "passaporte_generos": "Géneros explorados",
       "passaporte_desejos": "En lista de deseos"
+    },
+    "catalogo": {
+      "ldi-tama": {
+        "tagline": "Tú trabajas en changas. Tu mascota vive como reina.",
+        "sobre": [
+          "Eclosiona un huevo, adopta a uno de los diez traviesos del Santuario y enfrenta la vida adulta por él. Repartos en pleno tráfico, bandejas en el restaurante, limpieza, obra, autolavado, caja del súper y hasta bailar disfrazado de mascota.",
+          "Cada moneda sudada se vuelve un mimo: casa decorada, buena comida y vacaciones en París. Cada mascota tiene personalidad, frases propias y toda una vida por delante, del huevo a la vejez, hasta empezar una nueva generación."
+        ],
+        "curadoria": "Una mascota virtual con corazón brasileño: cada changa es un minijuego de verdad y cada moneda tiene historia.",
+        "recursos": [
+          "30 minijuegos con tres dificultades",
+          "10 lugares para explorar",
+          "5 habitaciones para decorar",
+          "121 logros",
+          "26 canciones originales en Radio Nina"
+        ]
+      },
+      "ldi-lendas": {
+        "tagline": "Una novela gráfica interactiva donde cada elección se vuelve viñeta.",
+        "sobre": [
+          "Despiertas en una ciudad de neón y descubres que tienes una Vena: tu forma propia de leer el mundo. Cable Suelto hackea sistemas, Lona aguanta golpes, Olfato investiga, Labia convence y Estática escucha lo que nadie oye.",
+          "Cada Vena es casi un juego entero, con escenas, rivales, juegos y finales propios. La historia pasa páginas como una revista, las investigaciones son point and click y las peleas son duelos de ritmo."
+        ],
+        "curadoria": "Cómic, investigación y peleas de ritmo en un mismo libro: cinco juegos que se vuelven uno.",
+        "recursos": [
+          "5 Venas, cada una con sus finales",
+          "Duelos de ritmo contra más de 30 rivales",
+          "Investigaciones point and click",
+          "Empieza gratis; juego completo dentro del juego"
+        ]
+      },
+      "machick-2": {
+        "tagline": "Gallinas magas, sapos furiosos y una varita que armas a tu manera.",
+        "sobre": [
+          "La secuela del caótico Machick, hecha por el estudio brasileño DeadPixel. Un roguelike de supervivencia donde armas tu propia varita y tu propia build para ser la gallina más caótica del campo de batalla.",
+          "Junta combinaciones para barrer hordas de sapos hambrientos, evoluciona cada habilidad hasta su versión más destructiva y fusiona hechizos en mezclas que nadie esperaba.",
+          "Abre los cofres repartidos por el mapa y encuentra accesorios extraños de universos paralelos: cada uno cambia tu forma de jugar y suma bonos a la partida.",
+          "Reúne los fragmentos de las reliquias sagradas del panteón de las gallinas y libera su poder en el momento justo.",
+          "Al final, enfrenta jefes y monstruos gigantes y derriba los pilares que sostienen la realidad corrompida de los sapos. Ninguna partida es igual a otra."
+        ],
+        "recursos": [
+          "Arma tu varita: más de mil millones de combinaciones",
+          "24 habilidades con 3 evoluciones cada una y 12 fusiones",
+          "Accesorios de universos paralelos que cambian la partida",
+          "Reliquias del panteón de las gallinas con poderes únicos",
+          "20 pollitos jugables y 12 skins",
+          "11 fases, más de 60 enemigos y jefes gigantes"
+        ],
+        "curadoria": "Uno de los indies brasileños más queridos de los últimos años: caos a la medida, builds adictivas y mucho humor."
+      },
+      "exemplo-mare-baixa": {
+        "tagline": "Un bote, un lago sin fin y una carta que nunca llegó.",
+        "sobre": [
+          "Remas por un lago cubierto de niebla tras un padre que desapareció pescando. Cada isla guarda un recuerdo, y cada recuerdo cambia el camino de vuelta."
+        ],
+        "recursos": [
+          "Mapa abierto en bote a remo",
+          "Banda sonora grabada en vivo",
+          "Unas 4 horas de historia"
+        ]
+      },
+      "exemplo-vira-lata-neon": {
+        "tagline": "Salta de techo en techo en una ciudad que nunca apaga la luz.",
+        "sobre": [
+          "Un perro callejero con un jetpack casero corre por la metrópolis de neón para salvar el barrio de un desalojo. Movimiento rápido, combos en el aire y ni un segundo quieto."
+        ],
+        "recursos": [
+          "40 niveles de plataforma veloz",
+          "Modo contrarreloj",
+          "Control y teclado"
+        ]
+      },
+      "exemplo-punho-de-aco": {
+        "tagline": "Del ring de barrio al cinturón. Cada golpe pesa.",
+        "sobre": [
+          "Boxeo con lectura de movimiento: esquiva, contragolpea y da vuelta la pelea en el último round. Carrera de 12 luchadores y partidas en línea."
+        ],
+        "recursos": [
+          "12 luchadores con estilo propio",
+          "Carrera y en línea",
+          "Netcode con rollback"
+        ]
+      },
+      "exemplo-floresta-de-vidro": {
+        "tagline": "Gira la luz del sol y todo el bosque cambia de forma.",
+        "sobre": [
+          "Un rompecabezas tranquilo de luz y sombra: cada rayo de sol que desvías hace crecer un puente, abrir una flor o aparecer un camino."
+        ],
+        "recursos": [
+          "60 acertijos hechos a mano",
+          "Sin prisa y sin game over",
+          "Se juega con una mano"
+        ]
+      },
+      "exemplo-castelo-na-nevoa": {
+        "tagline": "Defiende el castillo una noche más. La niebla siempre vuelve.",
+        "sobre": [
+          "Estrategia por turnos con cartas: arma la defensa de día, sobrevive a la niebla de noche y vuelve a empezar más fuerte tras cada derrota."
+        ],
+        "recursos": [
+          "Más de 200 cartas",
+          "Cooperativo para dos",
+          "Cada partida es distinta"
+        ]
+      },
+      "exemplo-corredor-zero": {
+        "tagline": "Un pasillo, mil salidas. Dispara primero, pregunta en el próximo loop.",
+        "sobre": [
+          "Disparos en primera persona en un complejo que se rehace en cada muerte. Armas que se combinan, enemigos que aprenden y un jefe que cambia de fase."
+        ],
+        "recursos": [
+          "Armas que se fusionan",
+          "Niveles generados en cada partida",
+          "Banda sonora synthwave"
+        ]
+      },
+      "exemplo-lanterna": {
+        "tagline": "Enciende la ciudad al ritmo de la música, una linterna por golpe.",
+        "sobre": [
+          "Un juego de ritmo para la noche del festival: cada nota acertada enciende una linterna y la calle se llena de color. Tiene modo relajado para quien solo quiere disfrutar."
+        ],
+        "recursos": [
+          "30 canciones originales",
+          "Modo relajado sin errores",
+          "Táctil, control o teclado"
+        ]
+      },
+      "exemplo-trilha-verde": {
+        "tagline": "Cuida un parque olvidado hasta que vuelva a florecer.",
+        "sobre": [
+          "Un simulador tranquilo de jardinería: limpia senderos, planta especies nativas y recibe visitantes que cuentan historias del lugar. Gratis para jugar."
+        ],
+        "recursos": [
+          "Estaciones del año reales",
+          "Más de 80 plantas nativas",
+          "Gratis, sin anuncios"
+        ]
+      }
+    },
+    "seo": {
+      "home": [
+        "LDI Store · Juegos indie",
+        "Descubre juegos de LDI y estudios asociados. Pago internacional de prueba sin cargos reales.",
+        "LDI Store",
+        "Explora los juegos, guarda tus favoritos y accede a la biblioteca de tu cuenta."
+      ],
+      "machick": [
+        "Machick 2 · DeadPixel | LDI Store",
+        "Crea tu varita, combina hechizos y enfréntate a hordas de ranas. Mira los tráileres, las capturas y los requisitos para PC.",
+        "Machick 2",
+        "Descubre el roguelike de supervivencia de DeadPixel para Windows."
+      ]
+    },
+    "nativos": {
+      "en": "English",
+      "pt": "Português (Brasil)",
+      "es": "Español",
+      "fr": "Français",
+      "ja": "日本語",
+      "ko": "한국어",
+      "zh-Hans": "简体中文",
+      "zh-Hant": "繁體中文"
+    },
+    "campos": {
+      "video": "https://youtu.be/…",
+      "clipe": "https://… (.mp4, Google Drive, Dropbox)",
+      "build": "https://… (itch.io, Google Drive, Dropbox)",
+      "sobrenome": "Apellido",
+      "xp": "XP",
+      "demo": "Demo",
+      "topo": "Volver arriba",
+      "divisao": "Reparto de ingresos",
+      "preco": "24,90",
+      "loja": "sto_…",
+      "link": "https://",
+      "arroba": "@",
+      "marca": "LDI",
+      "store": "STORE"
+    },
+    "email": {
+      "teste": "Compra de prueba",
+      "aceita": "Aceptamos tu juego",
+      "recusada": "Tu juego no fue seleccionado"
+    },
+    "trailers": [
+      "Mejor que nunca",
+      "Tráiler de lanzamiento",
+      "Tráiler de lanzamiento (Brasil)",
+      "Tráiler de jugabilidad"
+    ],
+    "amostras": {
+      "rio-de-vapor": "Un barco de vapor, un río sin fin y cartas por entregar.",
+      "cidade-de-papel": "Dobla, recorta y monta una ciudad de papel.",
+      "ponte-quebrada": "Repara los puentes antes de que llegue el tren.",
+      "sobre": "Ejemplo del panel.",
+      "mensagem": "Juego de pesca en Recife. La demo dura 40 minutos.",
+      "retorno": "La demo se bloquea al cambiar de nivel. Muestra qué hace especial a tu juego en el primer minuto. Nos encantaría volver a probarlo."
     }
   }
 }

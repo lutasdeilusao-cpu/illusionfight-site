@@ -3,6 +3,8 @@
 .ls-rodape__dentro { display: grid; gap: 16px; max-width: 1280px; margin: 0 auto; padding: 26px var(--ls-gap) 30px; box-sizing: border-box; }
 .ls-rodape__marca p { margin: 8px 0 0; max-width: 480px; font-size: .84rem; line-height: 1.55; color: var(--ls-texto-3); }
 .ls-rodape__links { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+.ls-rodape__links .ls-link { text-transform: none; letter-spacing: normal; font-family: system-ui, sans-serif; }
+.ls-rodape__links .ls-link[aria-pressed="true"] { text-decoration: underline; text-underline-offset: .25em; }
 .ls-rodape__links a { font: 700 .76rem var(--font-display); letter-spacing: .1em; text-transform: uppercase; color: var(--ls-texto-2); text-decoration: none; }
 .ls-rodape__links a:hover { color: var(--ls-ciano); }
 

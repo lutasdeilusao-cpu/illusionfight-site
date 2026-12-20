@@ -20,8 +20,8 @@ export function useCheckoutReal() {
   return slugs
 }
 
-export async function abrirCheckoutCreem(slug, oferta) {
-  const {data,error} = await supabase.functions.invoke('store',{body:{action:'checkout',slug,...oferta}})
+export async function abrirCheckoutCreem(slug, oferta, locale) {
+  const {data,error} = await supabase.functions.invoke('store',{body:{action:'checkout',locale,slug,...oferta}})
   return error ? {erro:error.message} : data
 }
 

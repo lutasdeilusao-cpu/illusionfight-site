@@ -1,7 +1,8 @@
 import fs from 'fs'
 import path from 'path'
 import { validateRelease } from '../src/lib/releaseAccess.js'
-import { IDIOMAS, HTML_LANG, OG_LOCALE, FIXAS, HOME, UI, preencher } from './seo-textos.js'
+import { IDIOMAS_LOJA } from '../src/i18n/idiomasLoja.js'
+import { NOMES_LOJA, IDIOMAS, HTML_LANG, OG_LOCALE, FIXAS, HOME, UI, preencher } from './seo-textos.js'
 import { BETA_CONTOS_PUBLICO, FECHAMENTO_PRE_LANCAMENTO } from '../src/config/trial.js'
 // Páginas do WEB SHARD moram no R2 (o mesmo endereço de WEBSHARD_CDN em src/lib/webshard/catalogo.js).
 const WEBSHARD_CDN = 'https://webshardillusionfight.lutasdeilusao.workers.dev'
@@ -40,7 +41,7 @@ const releaseItems = [
 releaseItems.forEach(([label, item]) => validateRelease(item, label))
 
 /** Prefixo do idioma no caminho ('en' fica na raiz). */
-const px = (L, p) => (L === 'en' ? p : `/${L}${p === '' ? '/' : p}`)
+const px = (L, p) => (L === 'en' ? p : `/${L.toLowerCase()}${p === '' ? '/' : p}`)
 // campos dos dados: pt usa `titulo`/`*_pt`, os outros `titulo_<L>`; cai pro inglês e depois pro pt
 const titulo = (o, L) => (L === 'pt' ? o.titulo || o.titulo_pt : o[`titulo_${L}`]) || o.titulo_en || o.titulo || o.titulo_pt
 const campo = (o, base, L) => o[`${base}_${L}`] || o[`${base}_en`] || o[`${base}_pt`] || ''
@@ -306,6 +307,7 @@ const replace = (html, pattern, value) => html.replace(pattern, value)
 
 function schemaFor(route, url) {
   const common = { name: route.heading, description: route.description, url, inLanguage: HTML_LANG[route.lang] }
+  if (ehLoja(route.base)) return { '@type': route.base === '/ldi-store' ? 'CollectionPage' : 'VideoGame', ...common }
   const autor = { '@type': 'Person', name: 'Isaias Leal', url: urlDe(route.lang, '/autor') }
   const livro = route.book || { name: UI[route.lang].livro, path: '/historias/lutas-de-ilusao/' }
   if (route.schemaType === 'character') return { '@type': 'ProfilePage', ...common, mainEntity: { '@type': 'Person', name: route.heading, description: route.description } }
@@ -327,6 +329,7 @@ function schemaFor(route, url) {
 
 function breadcrumbFor(route, url) {
   const items = [{ '@type': 'ListItem', position: 1, name: 'Illusion Fight', item: urlDe(route.lang, '') }]
+  if (ehLoja(route.base)) items[0] = { ...items[0], name: 'LDI Store', item: urlDe(route.lang, '/ldi-store') }
   if (route.parent) items.push({ '@type': 'ListItem', position: 2, name: route.parent.name, item: `${SITE_URL}${px(route.lang, route.parent.path)}` })
   if (route.base) items.push({ '@type': 'ListItem', position: items.length + 1, name: route.heading, item: url })
   return { '@type': 'BreadcrumbList', itemListElement: items }
@@ -335,6 +338,11 @@ function breadcrumbFor(route, url) {
 const SITE_NAV = ['/historias/', '/webtoon/', '/games/', '/personagens/', '/universos/', '/watch/']
 
 function staticContent(route, heroImage = '') {
+  if (ehLoja(route.base)) {
+    const links = IDIOMAS_LOJA.filter(id => id !== route.lang).map(id =>
+      `<a href="${urlDe(id, route.base)}" hreflang="${HTML_LANG[id]}">${NOMES_LOJA[id]}</a>`)
+    return `<main data-seo-static><h1>${escapeHtml(route.heading)}</h1><p>${escapeHtml(route.content)}</p><nav>${links.join(' · ')}</nav></main>`
+  }
   const L = route.lang
   const U = UI[L]
   const parentLink = route.parent ? `<a href="${px(L, route.parent.path)}">${escapeHtml(route.parent.name)}</a> · ` : ''
@@ -376,13 +384,13 @@ function pageHtml(baseHtml, route) {
   html = replace(html, /<meta name="description" content="[^"]*">/i, `<meta name="description" content="${description}">`)
   if (route.indexable === false) html = replace(html, /<meta name="robots" content="[^"]*">/i, '<meta name="robots" content="noindex, follow">')
   // canonical = esta versão; hreflang = as 3 versões + x-default (inglês)
-  const alternates = [...IDIOMAS.map(l => `<link rel="alternate" hreflang="${HTML_LANG[l]}" href="${urlDe(l, route.base)}">`), `<link rel="alternate" hreflang="x-default" href="${urlDe('en', route.base)}">`].join('\n    ')
+  const alternates = [...(ehLoja(route.base) ? IDIOMAS_LOJA : IDIOMAS).map(l => `<link rel="alternate" hreflang="${HTML_LANG[l]}" href="${urlDe(l, route.base)}">`), `<link rel="alternate" hreflang="x-default" href="${urlDe('en', route.base)}">`].join('\n    ')
   html = replace(html, /<link rel="canonical" href="[^"]*">/i, `<link rel="canonical" href="${url}">\n    ${alternates}`)
   html = replace(html, /<meta property="og:url" content="[^"]*">/i, `<meta property="og:url" content="${url}">`)
   html = replace(html, /<meta property="og:title" content="[^"]*">/i, `<meta property="og:title" content="${title}">`)
   html = replace(html, /<meta property="og:description" content="[^"]*">/i, `<meta property="og:description" content="${description}">`)
   html = html.replace(/<meta property="og:locale" content="[^"]*">\s*(<meta property="og:locale:alternate" content="[^"]*">\s*)*/i,
-    `<meta property="og:locale" content="${OG_LOCALE[L]}">\n    ${IDIOMAS.filter(l => l !== L).map(l => `<meta property="og:locale:alternate" content="${OG_LOCALE[l]}">`).join('\n    ')}\n    `)
+    `<meta property="og:locale" content="${OG_LOCALE[L]}">\n    ${(ehLoja(route.base) ? IDIOMAS_LOJA : IDIOMAS).filter(l => l !== L).map(l => `<meta property="og:locale:alternate" content="${OG_LOCALE[l]}">`).join('\n    ')}\n    `)
   html = replace(html, /<meta name="twitter:url" content="[^"]*">/i, `<meta name="twitter:url" content="${url}">`)
   html = replace(html, /<meta name="twitter:title" content="[^"]*">/i, `<meta name="twitter:title" content="${title}">`)
   html = replace(html, /<meta name="twitter:description" content="[^"]*">/i, `<meta name="twitter:description" content="${description}">`)
@@ -409,7 +417,7 @@ function redirectHtml(target) {
 
 function sitemapXml(rotas) {
   const entries = rotas.filter(r => r.indexable !== false).map(route => {
-    const alts = [...IDIOMAS.map(l => `    <xhtml:link rel="alternate" hreflang="${HTML_LANG[l]}" href="${urlDe(l, route.base)}"/>`), `    <xhtml:link rel="alternate" hreflang="x-default" href="${urlDe('en', route.base)}"/>`].join('\n')
+    const alts = [...(ehLoja(route.base) ? IDIOMAS_LOJA : IDIOMAS).map(l => `    <xhtml:link rel="alternate" hreflang="${HTML_LANG[l]}" href="${urlDe(l, route.base)}"/>`), `    <xhtml:link rel="alternate" hreflang="x-default" href="${urlDe('en', route.base)}"/>`].join('\n')
     return `  <url>\n    <loc>${urlDe(route.lang, route.base)}</loc>\n${alts}\n    <lastmod>${route.lastmod || BUILD_DATE}</lastmod>\n    <changefreq>${route.changefreq || 'weekly'}</changefreq>\n    <priority>${route.priority || '1.0'}</priority>\n  </url>`
   })
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join('\n')}\n</urlset>\n`
@@ -442,6 +450,14 @@ for (const L of IDIOMAS) {
   }
   for (const red of REDIRECTS) writeRoute(px(L, red.path), redirectHtml(px(L, red.target)))
   todas.push(...rotas)
+}
+for (const L of IDIOMAS_LOJA.filter(id => !IDIOMAS.includes(id))) {
+  for (const modelo of todas.filter(r => ehLoja(r.base) && r.lang === 'en')) {
+    const [title, description, heading, content] = FIXAS[modelo.base][L]
+    const route = { ...modelo, lang: L, title, description, heading, content }
+    writeRoute(px(L, route.base), pageHtml(indexHtml, route))
+    todas.push(route)
+  }
 }
 const sitemap = sitemapXml(todas.filter(r => !ehLoja(r.base)))
 fs.writeFileSync(path.join(DIST_DIR, 'ldi-store', 'sitemap.xml'), sitemapXml(todas.filter(r => ehLoja(r.base))))

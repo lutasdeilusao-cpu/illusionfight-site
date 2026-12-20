@@ -32,7 +32,7 @@
   min-height: 100vh;
   padding-bottom: 0;
   color: var(--ls-texto);
-  font-family: var(--font-body);
+  font-family: var(--font-body), system-ui, "Hiragino Sans", "Yu Gothic", "Malgun Gothic", "PingFang SC", "PingFang TC", "Microsoft YaHei", "Microsoft JhengHei", "Noto Sans CJK JP", sans-serif;
   background:
     radial-gradient(1100px 520px at 12% -8%, rgb(24 218 251 / .10), transparent 60%),
     radial-gradient(900px 600px at 100% 10%, rgb(70 90 255 / .10), transparent 60%),

@@ -28,7 +28,7 @@ const PROMESSAS = [['escudo', 'sigilo'], ['check', 'decisao'], ['fechar', 'retir
 const VAZIO = { estudio: '', contato_nome: '', email: '', jogo: '', video: '', clipe: '', build: '', site: '', generos: [], plataformas: [], estagio: 'demo', mensagem: '', porte: false, porte_plataformas: [], aceite: false, sobrenome: '' }
 
 export default function StoreEnvie() {
-  const { t } = useLanguage()
+  const { t, locale } = useLanguage()
   const [f, setF] = useState(VAZIO)
   const [estado, setEstado] = useState({ fase: 'form' })
   const captcha = useRef(null)
@@ -41,13 +41,13 @@ export default function StoreEnvie() {
     script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
     const render = () => {
       if (captcha.current) id = window.turnstile.render(captcha.current, {
-        sitekey: chave, callback: setToken, 'expired-callback': () => setToken(''), size: 'flexible'
+        sitekey: chave, language: ({ 'zh-Hans': 'zh-cn', 'zh-Hant': 'zh-tw', pt: 'pt-br' })[locale] || locale, callback: setToken, 'expired-callback': () => setToken(''), size: 'flexible'
       })
     }
     if (window.turnstile) render()
     else { script.onload = render; document.head.append(script) }
     return () => { script.onload = null; script.remove(); if (id != null) window.turnstile?.remove(id) }
-  }, [chave])
+  }, [chave, locale])
   const yt = idDoYoutube(f.video)
   const videoOk = Boolean(yt) || /^https:\/\/\S+\.\S+/.test(f.video.trim())
   const muda = (k) => (e) => setF(x => ({ ...x, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value }))
@@ -66,7 +66,7 @@ export default function StoreEnvie() {
       aceite_termos_versao: TERMOS_REVISADOS ? 'v1' : 'rascunho',
     }
     if (!token) { setEstado({fase:'form'}); return }
-    const { error } = await supabase.functions.invoke('store', {body:{action:'submit',row:linha,token}})
+    const { error } = await supabase.functions.invoke('store', {body:{action:'submit',locale,row:linha,token}})
     if (error) {
       setToken('')
       window.turnstile?.reset(captcha.current)
@@ -177,12 +177,12 @@ export default function StoreEnvie() {
             </div>
 
             <Campo rotulo={t('store.envie.campos.video')} ajuda={f.video ? (videoOk ? t('store.envie.campos.video_ok') : t('store.envie.campos.video_erro')) : t('store.envie.campos.video_ajuda')} erro={f.video && !videoOk} destaque>
-              <input required inputMode="url" placeholder="https://youtu.be/…" value={f.video} onChange={muda('video')} />
+              <input required inputMode="url" placeholder={t('store.campos.video')} value={f.video} onChange={muda('video')} />
             </Campo>
             {yt && <div className="lp-trailer"><img src={`https://i.ytimg.com/vi/${yt}/hqdefault.jpg`} alt="" /></div>}
             {/* Clipe de 15 s: é ele que toca no banner da entrada da loja. */}
             <Campo rotulo={t('store.envie.campos.clipe')} ajuda={f.clipe && !urlOk(f.clipe) ? t('store.envie.campos.build_erro') : t('store.envie.campos.clipe_ajuda')} erro={Boolean(f.clipe) && !urlOk(f.clipe)} destaque>
-              <input required inputMode="url" placeholder="https://… (.mp4, Google Drive, Dropbox)" value={f.clipe} onChange={muda('clipe')} />
+              <input required inputMode="url" placeholder={t('store.campos.clipe')} value={f.clipe} onChange={muda('clipe')} />
             </Campo>
             <details className="ls-envie__termos ls-envie__regras" open>
               <summary>{t('store.envie.clipe.titulo')}</summary>
@@ -191,7 +191,7 @@ export default function StoreEnvie() {
               </ul>
             </details>
             <Campo rotulo={t('store.envie.campos.build')} ajuda={f.build && !urlOk(f.build) ? t('store.envie.campos.build_erro') : t('store.envie.campos.build_ajuda')} erro={Boolean(f.build) && !urlOk(f.build)} destaque>
-              <input required inputMode="url" placeholder="https://… (itch.io, Google Drive, Dropbox)" value={f.build} onChange={muda('build')} />
+              <input required inputMode="url" placeholder={t('store.campos.build')} value={f.build} onChange={muda('build')} />
             </Campo>
             <Campo rotulo={t('store.envie.campos.site')}><input inputMode="url" value={f.site} onChange={muda('site')} /></Campo>
 
@@ -213,7 +213,7 @@ export default function StoreEnvie() {
             <Campo rotulo={t('store.envie.campos.mensagem')}><textarea rows={4} maxLength={2000} value={f.mensagem} onChange={muda('mensagem')} /></Campo>
 
             {/* Campo-isca contra robô: escondido de quem usa a tela. */}
-            <label className="ls-isca" aria-hidden="true">Sobrenome<input tabIndex={-1} autoComplete="off" value={f.sobrenome} onChange={muda('sobrenome')} /></label>
+            <label className="ls-isca" aria-hidden="true">{t('store.campos.sobrenome')}<input tabIndex={-1} autoComplete="off" value={f.sobrenome} onChange={muda('sobrenome')} /></label>
 
             <details className="ls-envie__termos">
               <summary>{t('store.envie.termos_titulo')}</summary>

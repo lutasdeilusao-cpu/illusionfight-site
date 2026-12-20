@@ -13,7 +13,7 @@ import { CATALOGO_LOCAL } from './catalogo'
 import { MolduraLoja } from './componentes'
 import { Abas, GraficoDias, Kpi, TabelaPorJogo, dinheiro, pct } from './painel'
 import { Campo } from './StoreCriador'
-import { DEMO_EVENTOS, DEMO_JOGOS_TODOS, DEMO_PARCEIROS, DEMO_PEDIDOS, DEMO_SUBMISSOES, demoResumo } from './demo'
+import { jogosDemo, DEMO_EVENTOS, DEMO_JOGOS_TODOS, DEMO_PARCEIROS, DEMO_PEDIDOS, DEMO_SUBMISSOES, demoResumo } from './demo'
 import { ROTA_LOJA, emModoDemo } from './loja'
 import NotFound from '../site/NotFound/NotFound'
 import './LdiStore.css'
@@ -39,7 +39,9 @@ function Central({ demo = false }) {
 
   const carregar = useCallback(async () => {
     if (demo) {
-      setD({ resumo: demoResumo(false), parceiros: DEMO_PARCEIROS, jogos: DEMO_JOGOS_TODOS, pedidos: DEMO_PEDIDOS, eventos: DEMO_EVENTOS, submissoes: DEMO_SUBMISSOES })
+      setD({ resumo: demoResumo(false), parceiros: DEMO_PARCEIROS, jogos: jogosDemo(DEMO_JOGOS_TODOS, t), pedidos: DEMO_PEDIDOS, eventos: DEMO_EVENTOS, submissoes: DEMO_SUBMISSOES.map(s => ({
+        ...s, mensagem: s.mensagem && t('store.amostras.mensagem'), retorno: s.retorno && t('store.amostras.retorno'),
+      })) })
       return
     }
     const [r, p, j, pe, ev, sb] = await Promise.all([
@@ -51,9 +53,9 @@ function Central({ demo = false }) {
       supabase.from('store_submissoes').select('*').order('criado_em', { ascending: false }).limit(200),
     ])
     const falha = [r, p, j, pe, ev, sb].find(x => x.error)
-    if (falha) setErro(falha.error.message)
+    if (falha) setErro(t('store.segura.erro'))
     setD({ resumo: r.data || { por_jogo: [], por_dia: [], vendas: {} }, parceiros: p.data || [], jogos: j.data || [], pedidos: pe.data || [], eventos: ev.data || [], submissoes: sb.data || [] })
-  }, [demo, dias])
+  }, [demo, dias, t])
   useEffect(() => { carregar() }, [carregar])
 
   const nomeDe = useMemo(() => {
@@ -69,14 +71,14 @@ function Central({ demo = false }) {
   const atualizarJogo = async (jogo, mudanca) => {
     if (!demo) {
       const { error } = await supabase.from('store_jogos').update(mudanca).eq('id', jogo.id)
-      if (error) { setErro(error.message); return }
+      if (error) { setErro(t('store.segura.erro')); return }
     }
     setD(x => ({ ...x, jogos: x.jogos.map(j => (j.id === jogo.id ? { ...j, ...mudanca } : j)) }))
   }
   const atualizarParceiro = async (p, mudanca) => {
     if (!demo) {
       const { error } = await supabase.from('store_parceiros').update(mudanca).eq('user_id', p.user_id)
-      if (error) { setErro(error.message); return }
+      if (error) { setErro(t('store.segura.erro')); return }
     }
     setD(x => ({ ...x, parceiros: x.parceiros.map(y => (y.user_id === p.user_id ? { ...y, ...mudanca } : y)) }))
   }
@@ -85,7 +87,7 @@ function Central({ demo = false }) {
     const mudanca = { status, retorno: retorno ?? null }
     if (!demo) {
       const { error } = await supabase.from('store_submissoes').update(mudanca).eq('id', sub.id)
-      if (error) { setErro(error.message); return }
+      if (error) { setErro(t('store.segura.erro')); return }
     }
     if (!demo && ['aceita','recusada'].includes(status)) {
       const {error} = await supabase.functions.invoke('store',{body:{action:'review',id:sub.id}})
@@ -284,7 +286,7 @@ function Central({ demo = false }) {
                   <tbody>
                     {d.pedidos.map(p => (
                       <tr key={p.id}>
-                        <td>{new Date(p.criado_em).toLocaleString(locale === 'en' ? 'en-US' : locale === 'es' ? 'es-ES' : 'pt-BR', { dateStyle: 'short', timeStyle: 'short' })}</td>
+                        <td>{new Date(p.criado_em).toLocaleString(locale, { dateStyle: 'short', timeStyle: 'short' })}</td>
                         <th scope="row">{nomeDe(p.jogo_slug)}</th>
                         <td>{dinheiro(p.bruto_centavos, locale)}</td>
                         <td>{dinheiro(p.ldi_centavos, locale)}</td>
@@ -304,7 +306,7 @@ function Central({ demo = false }) {
             <ul className="lp-ao-vivo">
               {d.eventos.map(e => (
                 <li key={e.id}>
-                  <time>{new Date(e.criado_em).toLocaleTimeString(locale === 'en' ? 'en-US' : 'pt-BR', { hour: '2-digit', minute: '2-digit' })}</time>
+                  <time>{new Date(e.criado_em).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' })}</time>
                   <b>{e.evento}</b>
                   <span>{e.jogo_slug ? nomeDe(e.jogo_slug) : '—'}</span>
                   <span className="lp-ao-vivo__meta">{[e.dispositivo, e.origem].filter(Boolean).join(' · ')}</span>
@@ -329,7 +331,7 @@ function Convite({ demo, inicial, onConvidado }) {
     setMsg('')
     if (!demo) {
       const { error } = await supabase.rpc('store_convidar_parceiro', { p_email: f.email, p_estudio: f.estudio, p_slug: f.slug, p_comissao: Number(f.comissao) || 10 })
-      if (error) { setMsg(t('store.central.convite.erro', { erro: error.message })); return }
+      if (error) { setMsg(t('store.central.convite.erro', { erro: t('store.segura.erro') })); return }
       onConvidado()
     }
     setMsg(t('store.central.convite.ok'))

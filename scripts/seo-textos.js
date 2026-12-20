@@ -1,3 +1,9 @@
+import { readFileSync } from 'node:fs'
+import { IDIOMAS_LOJA, langHtml } from '../src/i18n/idiomasLoja.js'
+
+const dadosLoja = IDIOMAS_LOJA.map(id => [id, JSON.parse(readFileSync(new URL(`../src/i18n/store/${id}.json`, import.meta.url))).store])
+const seoLoja = chave => Object.fromEntries(dadosLoja.map(([id, dados]) => [id, dados.seo[chave]]))
+export const NOMES_LOJA = dadosLoja[0][1].nativos
 // Textos de SEO das páginas fixas, nos 3 idiomas (Isaias, 01/10/2026:
 // "fazer a sugestão 1 e a 3"). Cada idioma tem a sua versão no Google:
 // inglês na raiz, português em /pt/..., espanhol em /es/... (hreflang no
@@ -10,23 +16,19 @@
 // meta: [prioridade, frequência, indexável].
 
 export const IDIOMAS = ['en', 'pt', 'es']
-export const HTML_LANG = { en: 'en', pt: 'pt-BR', es: 'es' }
-export const OG_LOCALE = { en: 'en_US', pt: 'pt_BR', es: 'es_LA' }
+export const HTML_LANG = Object.fromEntries(IDIOMAS_LOJA.map(id => [id, langHtml(id)]))
+export const OG_LOCALE = { en: 'en_US', pt: 'pt_BR', es: 'es_LA', fr: 'fr_FR', ja: 'ja_JP', ko: 'ko_KR', 'zh-Hans': 'zh_CN', 'zh-Hant': 'zh_TW' }
 export const MARCA = { en: 'Illusion Fight', pt: 'Lutas de Ilusão', es: 'Luchas de Ilusión' }
 
 export const FIXAS = {
   '/ldi-store': {
     meta: ['0.8', 'weekly'],
-    pt: ['LDI Store · Jogos indie', 'Conheça os jogos da LDI e dos estúdios parceiros. Checkout em teste internacional, sem cobrança real.', 'LDI Store', 'Explore os jogos, salve seus favoritos e acesse a biblioteca da sua conta.'],
-    en: ['LDI Store · Indie games', 'Discover games by LDI and partner studios. International test checkout with no real charges.', 'LDI Store', 'Browse games, save your favorites and access your account library.'],
-    es: ['LDI Store · Juegos indie', 'Descubre juegos de LDI y estudios asociados. Pago internacional de prueba sin cargos reales.', 'LDI Store', 'Explora los juegos, guarda tus favoritos y accede a la biblioteca de tu cuenta.'],
+    ...seoLoja('home'),
   },
   '/ldi-store/machick-2': {
     meta: ['0.8', 'weekly'],
     og: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3449040/db9fb740f0c8fe4eb7e5e6932d4782615131eca6/capsule_616x353.jpg',
-    pt: ['Machick 2 · DeadPixel | LDI Store', 'Monte sua varinha, combine magias e enfrente hordas de sapos. Confira os trailers, a galeria e os requisitos para PC.', 'Machick 2', 'Conheça o roguelike de sobrevivência da DeadPixel para Windows.'],
-    en: ['Machick 2 · DeadPixel | LDI Store', 'Craft a wand, combine spells and fight hordes of frogs. Watch the trailers and check screenshots and PC requirements.', 'Machick 2', 'Explore the survival roguelike by DeadPixel for Windows.'],
-    es: ['Machick 2 · DeadPixel | LDI Store', 'Crea tu varita, combina hechizos y enfréntate a hordas de ranas. Mira los tráileres, las capturas y los requisitos para PC.', 'Machick 2', 'Descubre el roguelike de supervivencia de DeadPixel para Windows.'],
+    ...seoLoja('machick'),
   },
   '/login': {
     meta: ['0.0', 'yearly', false],

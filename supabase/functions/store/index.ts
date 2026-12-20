@@ -1,6 +1,32 @@
-// deno-lint-ignore-file no-import-prefix -- publicação direta em um arquivo via Management API
+// deno-lint-ignore-file no-import-prefix -- npm no Deno
 import { AwsClient } from "npm:aws4fetch@1.0.20";
 import { createClient } from "npm:@supabase/supabase-js@2.89.0";
+
+import en from "../../../src/i18n/store/en.json" with { type: "json" };
+import pt from "../../../src/i18n/store/pt.json" with { type: "json" };
+import es from "../../../src/i18n/store/es.json" with { type: "json" };
+import fr from "../../../src/i18n/store/fr.json" with { type: "json" };
+import ja from "../../../src/i18n/store/ja.json" with { type: "json" };
+import ko from "../../../src/i18n/store/ko.json" with { type: "json" };
+import zhHans from "../../../src/i18n/store/zh-Hans.json" with { type: "json" };
+import zhHant from "../../../src/i18n/store/zh-Hant.json" with { type: "json" };
+
+const mensagens = {
+  "en": en.store.email,
+  "pt": pt.store.email,
+  "es": es.store.email,
+  "fr": fr.store.email,
+  "ja": ja.store.email,
+  "ko": ko.store.email,
+  "zh-Hans": zhHans.store.email,
+  "zh-Hant": zhHant.store.email
+};
+function idioma(valor: unknown): keyof typeof mensagens {
+  return typeof valor === "string" && Object.hasOwn(mensagens, valor)
+    ? valor as keyof typeof mensagens : "en";
+}
+const conta = (id: string) =>
+  "https://store.illusionfight.com" + (id === "en" ? "" : "/" + id.toLowerCase()) + "/conta";
 
 const env = (name: string) => Deno.env.get(name) || "";
 const cors = {
@@ -116,10 +142,11 @@ export async function handle(req: Request) {
             order.user_id,
           );
           if (!user?.email) throw Error("email");
+          const id = idioma(ev.object.metadata?.locale ?? user.user_metadata?.store_locale);
           await mail(
             user.email,
-            "LDI Store · Teste / Test / Prueba",
-            order.jogo_slug + "\nhttps://store.illusionfight.com/conta",
+            "LDI Store · " + mensagens[id].teste,
+            order.jogo_slug + "\n" + conta(id),
             "order-" + ev.object.order.id,
           );
         }
@@ -188,7 +215,7 @@ export async function handle(req: Request) {
         !["clipe", "build"].every((k) => /^https:\/\/\S+$/.test(row[k])) ||
         !/^\S+@\S+\.\S+$/.test(row.email)
       ) return reply({}, 400);
-      const { error } = await db.from("store_submissoes").insert(row);
+      const { error } = await db.from("store_submissoes").insert({ ...row, idioma: idioma(b.locale) });
       if (error) return reply({}, 422);
       return reply({ ok: true });
     }
@@ -208,16 +235,18 @@ export async function handle(req: Request) {
       const { data: admin } = await client.rpc("eh_admin");
       if (admin !== true) return reply({}, 403);
       const { data: s } = await db.from("store_submissoes").select(
-        "email,retorno,status",
+        "email,retorno,status,idioma",
       ).eq("id", b.id).maybeSingle();
       if (
         !s || !["aceita", "recusada"].includes(s.status) ||
         !env("RESEND_API_KEY")
       ) return reply({}, 409);
+      const textos = mensagens[idioma(s.idioma)];
+      const assunto = s.status === "aceita" ? textos.aceita : textos.recusada;
       await mail(
         s.email,
-        "LDI Store · " + s.status,
-        s.retorno || s.status,
+        "LDI Store · " + assunto,
+        s.retorno || assunto,
         "review-" + b.id + "-" + s.status,
       );
       return reply({ ok: true });
@@ -277,8 +306,8 @@ export async function handle(req: Request) {
         ? "https://illusionfight.com/ldi-store/conta"
         : req.headers.get("origin") === "https://www.illusionfight.com"
         ? "https://www.illusionfight.com/ldi-store/conta"
-        : "https://store.illusionfight.com/conta") + "?compra=" + b.slug,
-      metadata: { user_id: user.id, slug: b.slug },
+        : conta(idioma(b.locale))) + "?compra=" + b.slug,
+      metadata: { user_id: user.id, slug: b.slug, locale: idioma(b.locale) },
     });
     const url = new URL(session.checkout_url);
     if (url.protocol !== "https:" || !/(^|\.)creem\.io$/.test(url.hostname)) {

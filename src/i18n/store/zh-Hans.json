@@ -1,0 +1,2687 @@
+{
+  "store": {
+    "acesso": {
+      "area": "账户类型",
+      "cliente": "客户",
+      "dev": "开发商",
+      "creator": "创作者",
+      "cliente_sub": "管理您的账户和游戏库。",
+      "dev_sub": "您在工作室仪表板中的游戏和销售情况。",
+      "creator_sub": "LDI 门户上的创作者区域。",
+      "carrinho_sub": "返回您的购物车结账。",
+      "desejos_sub": "返回您的愿望清单。",
+      "continuar": "继续"
+    },
+    "vp": {
+      "todos": "所有游戏",
+      "dias": "{n}天",
+      "periodo": "期间",
+      "vendas": "有偿销售",
+      "dia": "每日销售额",
+      "bruto": "总收入",
+      "media": "平均订单数",
+      "jogos": "按比赛表现",
+      "trafego": "工作室参观和互动 · 过去 30 天",
+      "vazio": "此期间无订单。",
+      "ambiente": "环境",
+      "teste": "测试",
+      "real": "直播",
+      "moeda": "货币",
+      "erro": "无法加载订单。",
+      "tentar": "再试一次",
+      "mais": "显示更多订单",
+      "aviso": "测试金额无法提取。",
+      "hoje": "今天"
+    },
+    "segura": {
+      "indisponivel": "下载并结账准备中",
+      "teste": "国际美元测试环境。没有实际费用或 Pix。结帐时计算的税费。",
+      "login": "登录",
+      "espera": "等待确认。如果游戏未出现，请联系支持人员。",
+      "vazia": "这里还没有游戏。",
+      "build": "交付测试·离线多摩拼图（ZIP）。解压并打开index.html。",
+      "comprar": "测试结账",
+      "baixar": "下载测试",
+      "jogar": "玩",
+      "erro": "不可用。刷新页面或联系支持人员。",
+      "ajuda": "支持、退款和数据删除",
+      "privacidade": "我们使用您的帐户来交付游戏并使用工作室联系人来评估提交的内容。被拒绝的提交将在 180 天后删除。",
+      "pausa": "提交暂时停止。",
+      "email": "决定已保存。电子邮件发送未确认。"
+    },
+    "cupons": {
+      "titulo": "我的优惠券",
+      "abertos": "现已上市·{n}",
+      "chamada": "完成任务并节省高达 10%",
+      "abrir": "查看优惠券",
+      "trocar": "改变",
+      "beta": "LDI 商店 · 模拟",
+      "fechar": "关闭钱包",
+      "regra": "在优惠和捆绑之后，每个订单一张优惠券，仅适用于开发者启用了客户优惠券的游戏。折扣按比例分配：90% 开发者、10% 商店。任务和成就从不要求金钱：每项都添加 0.5% 优惠券（每天最多 1%），可使用从 5% 到 10%。",
+      "brasilia": "巴西利亚时间",
+      "simulada": "模拟时间",
+      "relogio": "尝试其他时间",
+      "escopo": "仅影响此选项卡中的优惠券。时间为巴西利亚时间。 +24 小时显示明天这个时间。",
+      "real": "实时",
+      "desconto": "关闭",
+      "teto": "至{valor}",
+      "boas": "欢迎",
+      "boas_regra": "花费{minimo}以上。一次性使用，无有效期。",
+      "favorito": "独立之心",
+      "favorito_regra": "永久的。每笔订单均有效，无最低限额。",
+      "favorito_meta": "将您的第一款游戏保存到您的愿望清单中。",
+      "almoco": "午休时间",
+      "almoco_regra": "{inicio}:00–{fim}:00，每天一次。最小{minimo}。",
+      "cinema": "电影之夜",
+      "cinema_regra": "{inicio}:00–{fim}:00，每天一次。没有最低限度。",
+      "cinema_meta": "观看 3 款不同游戏的预告片 · {n}/3",
+      "dupla": "黄金二人组",
+      "dupla_regra": "2 场或更多场比赛总计 {minimo} 或更多。比较后24小时内使用一次。",
+      "dupla_meta": "比较您愿望清单上的两款游戏。",
+      "livre": "可用",
+      "bloqueado": "锁定",
+      "fechado": "活动时间外",
+      "expirado": "已过期",
+      "usado": "已使用",
+      "itens": "至少选择两款游戏",
+      "minimo": "{valor} 达不到最小值",
+      "restante": "到期时间为 {h} 小时 {m} 分钟",
+      "selecionado": "应用",
+      "retirar": "删除优惠券",
+      "usar": "保存{valor}",
+      "voltar": "查看订单·{valor}",
+      "explorar": "浏览游戏",
+      "missao": "开始任务",
+      "auto": "最佳折扣",
+      "nenhum": "无优惠券",
+      "melhor": "使用最佳折扣·{valor}",
+      "aplicado": "{nome} · −{valor}",
+      "sem": "没有应用优惠券",
+      "indisponivel": "此订单无法使用优惠券",
+      "linha": "优惠券·{nome}",
+      "revisar": "您的折扣已更改。查看新的总数。",
+      "ganhou": "{nome}",
+      "recibo": "模拟总计·{valor}",
+      "explorador": "探险家",
+      "explorador_regra": "探索 3 种类型的成就。一次性使用，有效期30天。",
+      "explorador_meta": "探索 3 种不同的类型。",
+      "demo5": "演示已播放",
+      "demo5_regra": "玩 5 分钟演示版的成就。一次性使用，有效期30天。",
+      "demo5_meta": "播放 5 分钟演示。",
+      "missoes": "任务完成",
+      "missoes_regra": "完成3个任务的成就。一次性使用，有效期30天。",
+      "missoes_meta": "完成 3 个商店任务。",
+      "sem_jogo_autorizado": "此订单中没有游戏接受优惠券",
+      "autorizado": "此游戏接受客户优惠券",
+      "acumulo": "房屋优惠券",
+      "acumulo_regra": "每个任务和成就都会增加 0.5%（每天最多 1%）。从 5% 到 10%，仅在开发者启用的游戏上使用。每个订单一张优惠券；使用它可以重置平衡。",
+      "acumulo_progresso": "您已保存 {pct}。走{faltam}%才可以使用。",
+      "acumulando": "存钱——明天回来添加更多",
+      "avancou": "优惠券增加：现在节省了 {pct}%",
+      "trava_dia": "优惠券：每日上限，明天再来"
+    },
+    "creem": {
+      "continuar": "继续 Creem·演示",
+      "titulo": "查看您的订单",
+      "teste": "本地模拟。您不会被收取费用。",
+      "cartao": "测试卡",
+      "confirmar": "模拟{valor}支付",
+      "cancelar": "返回购物车",
+      "recibos": "测试收据",
+      "real": {
+        "pagar": "使用Creem支付·测试模式",
+        "indo": "打开Creem…",
+        "login": "登录购买：游戏已保存到您的帐户。",
+        "um_por_vez": "该游戏有真正的结账功能：一次购买一款游戏。",
+        "ja_tem": "该游戏已在您的库中。",
+        "erro": "目前无法打开结帐。稍后再试。",
+        "confirmando": "付款已收到。与 Creem 确认...",
+        "chegou": "完成！该游戏在您的库中。",
+        "selo": "和Creem一起买的"
+      }
+    },
+    "machick": {
+      "repetir": "重试预告片",
+      "positivas": "{n}% 正面评价",
+      "resumo": "Steam · 截至 2026 年 12 月 20 日共 {n} 条评测",
+      "gameplay": "看看怎么玩",
+      "varinhas": "魔杖",
+      "magias": "法术",
+      "acessorios": "配件",
+      "reliquias": "文物",
+      "chefes": "老板们",
+      "recursos": "Steam特点",
+      "conquistas": "{n}成就",
+      "funcoes": "集换式卡牌、Steam 云、排行榜和家庭共享。完整的控制器支持。",
+      "idiomas": "30 种语言的界面和字幕",
+      "extras": "Machick 2 附加组件",
+      "journey": "跟随 Wuchick 穿越四张受中国神话启发的地图。",
+      "trilha": "聆听冒险和战斗的官方配乐。",
+      "todas": "查看所有成就",
+      "separado": "这些额外内容不包含在基础游戏中。",
+      "linguas": "英语、葡萄牙语（巴西）、法语、德语、简体中文、繁体中文、意大利语、西班牙语（西班牙）、阿拉伯语、保加利亚语、捷克语、丹麦语、荷兰语、芬兰语、希腊语、匈牙利语、印度尼西亚语、日语、韩语、挪威语、波兰语、葡萄牙语（葡萄牙语）、罗马尼亚语、俄语、西班牙语（拉丁美洲）、瑞典语、泰语、土耳其语、乌克兰语、越南语"
+    },
+    "escolha": {
+      "ofertas": "您愿望清单上的优惠",
+      "testar": "选择之前先尝试一下",
+      "demo": "可试玩",
+      "simular": "免费模拟购买",
+      "feita": "完成",
+      "missao": "{xp} XP",
+      "salvar": "再保存一场游戏进行比较",
+      "jogo": "游戏{n}",
+      "fechar": "隐藏比较",
+      "comparar": "并排比较"
+    },
+    "marca": "LDI Store",
+    "meta_title": "LDI Store · 独立游戏",
+    "meta_desc": "在 LDI Store 探索 LDI Tama、LDI Lendas 以及独立工作室制作的游戏。",
+    "nav": {
+      "inicio": "首页",
+      "buscar": "搜索",
+      "desejos": "愿望清单",
+      "conta": "账户",
+      "criadores": "创作者专区",
+      "voltar_portal": "门户网站",
+      "ofertas": "特惠",
+      "launcher": "启动器",
+      "envie": "提交游戏",
+      "carrinho": "购物车"
+    },
+    "busca": {
+      "placeholder": "搜索游戏、工作室、类型",
+      "limpar": "清除搜索",
+      "rotulo": "搜索商店"
+    },
+    "aviso_exemplo": "Beta：标记为示例的游戏是虚构的，只是为了向商店展示。来自 Unsplash 的照片和来自 Pixabay 的视频。",
+    "selo": {
+      "exemplo": "示例",
+      "ldi": "由 LDI 制作",
+      "parceiro": "合伙人",
+      "gratis": "免费",
+      "em_breve": "即将推出",
+      "acesso_antecipado": "抢先体验",
+      "novo": "新",
+      "demo": "免费演示"
+    },
+    "vitrine": {
+      "destaque": "展出中",
+      "ldi": "由 LDI 制作",
+      "ldi_sub": "游戏诞生于此。",
+      "indies": "收藏品",
+      "indies_sub": "小工作室，一一挑选。",
+      "promocao": "特价",
+      "gratis": "免费玩",
+      "explorar": "浏览全部",
+      "ver_tudo": "查看全部",
+      "resultados": "{n} 款游戏",
+      "resultado_um": "1 场比赛",
+      "nada": "没有游戏符合这些过滤器。",
+      "nada_acao": "清除过滤器",
+      "anterior": "上一页",
+      "proximo": "下一页",
+      "slide": "前往{nome}",
+      "manifesto_titulo": "这里没有大片。只有值得你玩的游戏。",
+      "manifesto": "探索 LDI 和合作伙伴工作室的游戏。按类型浏览、观看游戏剪辑并将您最喜爱的内容保存到您的愿望清单中。",
+      "criador_titulo": "您的游戏值得展示吗？",
+      "criador_texto": "LDI Store 向一些受邀工作室开放。您自己的页面、YouTube 预告片、实时销售仪表板和直接付款给您。",
+      "criador_cta": "查看创建者仪表板",
+      "ldi_rotulo": "房子",
+      "indies_rotulo": "策划",
+      "promocao_rotulo": "在有限的时间内",
+      "manifesto_rotulo": "关于精品店",
+      "ofertas_rotulo": "限时",
+      "ofertas": "本周优惠",
+      "ofertas_ate": "最高立减",
+      "ofertas_off": "优惠",
+      "ofertas_todas": "查看所有优惠",
+      "ofertas_prazo": "最近一场特惠将在{tempo}后结束",
+      "recomendados_rotulo": "为你",
+      "recomendados": "推荐",
+      "recomendados_sub": "由我们的策展人挑选来帮助您入门。",
+      "recomendados_sub_gosto": "根据您的兴趣。",
+      "novidades_rotulo": "刚到",
+      "novidades": "新发布",
+      "por_genero": "按类型浏览",
+      "ate30_rotulo": "轻松节省钱包",
+      "ate30": "R$ 30以下",
+      "so_quero": "筛选",
+      "tudo": "全部",
+      "dev_rotulo": "对于工作室",
+      "dev_titulo": "你的游戏值得这个架子",
+      "dev_texto": "免费上架。每笔销售扣除税款和支付手续费后，您可获得净收入的 90%。即使游戏暂未入选，我们也会提供详细反馈。",
+      "dev_painel": "查看里面的开发仪表板",
+      "som_on": "声音打开",
+      "som_off": "打开声音",
+      "pausar": "暂停",
+      "continuar": "简历",
+      "gameplay_previa": "在该网站上，每个游戏的 15 秒游戏玩法都在这里进行。"
+    },
+    "filtros": {
+      "titulo": "过滤器",
+      "abrir": "过滤器",
+      "fechar": "关闭过滤器",
+      "limpar": "清除",
+      "aplicar": "显示{n}游戏",
+      "ordem": "排序依据",
+      "genero": "流派",
+      "preco": "价格",
+      "plataforma": "平台",
+      "modo": "模式",
+      "idioma": "语言",
+      "ptbr": "葡萄牙语",
+      "faixas": {
+        "gratis": "免费",
+        "ate20": "最多 R$ 20",
+        "ate30": "最多 R$ 30",
+        "ate40": "至 R$ 40",
+        "promocao": "发售中"
+      },
+      "ordens": {
+        "relevancia": "相关性",
+        "lancamento": "最新",
+        "menor_preco": "最低价格",
+        "maior_preco": "最高价格",
+        "nome": "名称",
+        "desconto": "最大折扣"
+      }
+    },
+    "generos": {
+      "aventura": "冒险",
+      "acao": "动作",
+      "narrativo": "剧情",
+      "puzzle": "解谜",
+      "estrategia": "策略",
+      "aconchegante": "休闲",
+      "plataforma": "平台跳跃",
+      "simulacao": "模拟",
+      "roguelite": "轻度肉鸽",
+      "exploracao": "探索",
+      "ritmo": "节奏",
+      "luta": "格斗",
+      "tiro": "射击"
+    },
+    "plataformas": {
+      "web": "浏览器",
+      "windows": "Windows",
+      "mac": "macOS",
+      "linux": "Linux",
+      "android": "Android",
+      "ios": "iOS系统",
+      "switch": "开关"
+    },
+    "modos": {
+      "solo": "单人游戏",
+      "coop": "合作社",
+      "online": "在线"
+    },
+    "idiomas": {
+      "pt": "葡萄牙语",
+      "en": "英语",
+      "es": "西班牙语",
+      "fr": "法语",
+      "ja": "日语",
+      "ko": "韩语",
+      "zh-Hans": "简体中文",
+      "zh-Hant": "繁体中文"
+    },
+    "preco": {
+      "moeda": "价格货币",
+      "lancamento": "发布时",
+      "gratis": "免费",
+      "sem_preco": "价格即将推出",
+      "de": "是",
+      "por": "现在",
+      "no_jogo": "游戏内{preco}的完整游戏",
+      "ilustrativo": "说明性价格",
+      "economize": "立省 {valor}"
+    },
+    "jogo": {
+      "voltar": "商店",
+      "nao_encontrado": "该游戏不在商店中。",
+      "por": "开发商：{estudio}",
+      "trailer": "预告片",
+      "tocar": "观看预告片",
+      "midia": "图像 {n}",
+      "sem_trailer": "预告片即将推出",
+      "comprar": "购买",
+      "comprar_em_breve": "LDI Store购买即将开放",
+      "jogar_gratis": "在浏览器中免费玩",
+      "jogar": "立即播放",
+      "desejo_add": "愿望清单",
+      "desejo_tem": "在您的愿望清单上",
+      "compartilhar": "分享",
+      "copiado": "链接已复制",
+      "exemplo_titulo": "虚构的示例游戏",
+      "exemplo_texto": "{nome} 是为了展示 LDI Store 上的页面而设计的。来自 Unsplash 的照片和来自 Pixabay 的视频，免费使用。",
+      "exemplo_botao": "示例，非卖品",
+      "sobre": "关于游戏",
+      "recursos": "亮点",
+      "detalhes": "详情",
+      "lancamento": "发布",
+      "estudio": "工作室",
+      "generos": "流派",
+      "plataformas": "平台",
+      "modos": "模式",
+      "idiomas": "语言",
+      "classificacao": "年龄分级",
+      "classificacao_l": "所有年龄段",
+      "classificacao_n": "{n}+",
+      "sem_drm": "无 DRM：游戏是您的，无需商店即可运行。",
+      "parecidos": "您可能还喜欢",
+      "situacao": {
+        "disponivel": "可用",
+        "em_breve": "即将推出",
+        "acesso_antecipado": "抢先体验"
+      },
+      "comprar_agora": "立即购买",
+      "demo_cta": "立即播放演示",
+      "baixar_launcher": "使用启动器下载",
+      "reembolso": "游玩时间不满 2 小时，14 天内退款",
+      "do_estudio": "该工作室的更多作品",
+      "parecidos_rotulo": "看过此内容的人还看过",
+      "no_youtube": "在YouTube上打开",
+      "mais": "更多游戏",
+      "sobre_rotulo": "故事",
+      "curadoria": "为什么它在精品店",
+      "recursos_rotulo": "里面有什么",
+      "detalhes_rotulo": "规格",
+      "publicadoras": "出版商",
+      "em_breve_aqui": "即将来到LDI Store",
+      "lancado_pc": "已在 PC 上发布",
+      "idiomas_mais": "和 {n} 更多语言",
+      "controle": "控制器",
+      "controle_total": "完整的控制器支持（DualShock 和 DualSense）",
+      "galeria": "画廊",
+      "galeria_rotulo": "{n} 截图",
+      "anterior": "上一页",
+      "proxima": "下一页",
+      "fechar": "关闭",
+      "requisitos": "最低要求",
+      "req_so": "操作系统",
+      "req_cpu": "处理器",
+      "req_ram": "内存",
+      "req_video": "图形",
+      "req_espaco": "存储",
+      "credito_parceiro": "官方艺术图、预告片和文字由 {estudio} 制作，经工作室许可使用。",
+      "trailer_oficial": "在官方页面观看"
+    },
+    "desejos": {
+      "titulo": "愿望清单",
+      "sub": "你想玩的游戏。点击任何游戏上的心形即可将其保存在此处。",
+      "vazio": "您的愿望清单是空的。",
+      "vazio_cta": "浏览商店",
+      "um_item": "您的清单上有 1 款游戏",
+      "total": "{n} 游戏在您的列表中",
+      "remover": "从列表中删除",
+      "em_promocao": "现在折扣{n}",
+      "sem_conta": "您的列表保留在此设备上。登录即可将其带到任何地方。",
+      "entrar": "登录",
+      "com_conta": "您的列表已保存到您的帐户中。"
+    },
+    "criador": {
+      "meta_title": "工作室仪表盘·LDI Store",
+      "titulo": "工作室仪表板",
+      "sub": "您的 LDI Store 页面、您的游戏和现场销售。",
+      "so_convidados": "该仪表板仅适用于 LDI 邀请的工作室。",
+      "entrar": "使用您的 LDI 帐户登录",
+      "sem_convite": "该账户还不是LDI Store合作伙伴。与 LDI 交谈以获得邀请。",
+      "suspenso": "您的合作伙伴帐户已暂停。与 LDI 交谈。",
+      "carregando": "正在加载仪表板...",
+      "demo": "演示模式：伪造数据来查看屏幕。",
+      "abas": {
+        "resumo": "概述",
+        "jogos": "工作室游戏",
+        "editor": "编辑页面",
+        "repasse": "支出"
+      },
+      "resumo": {
+        "periodo": "过去 30 天",
+        "vendas": "销售",
+        "bruto": "已售出",
+        "sua_parte": "你的分享",
+        "visitas": "访问量",
+        "conversao": "转换",
+        "desejos": "在愿望清单上",
+        "trailer": "看了预告片",
+        "por_jogo": "按游戏",
+        "por_dia": "每日访问次数",
+        "regra": "您保留最终净值的 {pct}%（扣除税费和所有付款费用）。在 Creem 上，您请求提款，并于 1 日和 15 日支付，金额为 50 美元（7-12 天风险持有）。"
+      },
+      "jogos": {
+        "novo": "新游戏",
+        "editar": "编辑",
+        "ver": "到店查看",
+        "vazio": "还没有游戏。从您的第一个游戏页面开始。"
+      },
+      "status": {
+        "rascunho": "吃水",
+        "em_revisao": "审核中",
+        "publicado": "已发表",
+        "pausado": "已暂停",
+        "recusado": "需要改变"
+      },
+      "editor": {
+        "titulo_novo": "新游戏页面",
+        "titulo_editar": "编辑{nome}",
+        "nome": "游戏名称",
+        "slug": "店铺地址",
+        "slug_ajuda": "store.illusionfight.com/{slug}",
+        "youtube": "YouTube 拖车连杆",
+        "youtube_ajuda": "以您喜欢的方式粘贴视频链接。商店就在这里播放预告片。",
+        "youtube_ok": "发现拖车",
+        "youtube_erro": "此链接中未找到视频。",
+        "tagline": "短线",
+        "tagline_ajuda": "显示在商店卡上。最多 90 个字符。",
+        "sobre": "关于游戏",
+        "sobre_ajuda": "每行一个段落。",
+        "recursos": "亮点",
+        "recursos_ajuda": "每行一个，最多 6 个。",
+        "capa": "封面链接 (16:9)",
+        "capa_ajuda": "没有封面，商店使用预告片缩略图。",
+        "galeria": "图片链接",
+        "galeria_ajuda": "每行一个，最多 8 个。",
+        "generos": "流派",
+        "plataformas": "平台",
+        "idiomas": "语言",
+        "preco": "价格（R$）",
+        "preco_ajuda": "0 免费。",
+        "classificacao": "年龄分级",
+        "idioma_texto": "文本语言",
+        "previa": "卡片预览",
+        "salvar": "保存草稿",
+        "enviar": "发送以供审核",
+        "salvo": "草稿已保存。",
+        "enviado": "发送。当页面获得批准时，LDI 会通知您。",
+        "erro": "无法保存：{erro}",
+        "nota": "复习笔记",
+        "travado": "该游戏已发布。要更改它，请与 LDI 交谈。",
+        "demo": "可通过浏览器播放的演示（WebGL、.zip）",
+        "demo_ajuda": "可选。访问者无需下载任何内容即可玩演示。它存储在LDI的R2上。",
+        "demo_escolhida": "选择{nome}。下一步将上传到 R2。",
+        "cupons": "接受该游戏的客户优惠券",
+        "cupons_ajuda": "我想为我的游戏启用优惠券 - 这有助于销售。优惠券折扣按比例分割：您涵盖 90% 和商店 10%，因此 90/10 净分割仍适用于已折扣金额。如果关闭，则优惠券不适用于该游戏。"
+      },
+      "repasse": {
+        "titulo": "您如何获得报酬",
+        "texto": "国际销售通过 Creem（记录商户）进行：它向玩家收费，收取和汇出每个国家的税费（增值税/商品及服务税/销售税），并将最终净额（税费和所有 Creem 费用后）分成 {pct}% 给您的 Creem 商店，其余的给 LDI。退款和退款的分配方式相同。在巴西的购买（Pix 和国内卡）将通过 Stripe Connect 进行处理，网络上的分配也相同。查看“您如何获得报酬”下的每个数字。",
+        "store_id": "您的 Creem 商店 ID",
+        "store_id_ajuda": "Creem、设置、商店 ID。",
+        "salvar": "保存",
+        "salvo": "已保存商店 ID。",
+        "calendario": "提款金额为 50 美元起，每月 1 日和 15 日支付，经过 7 至 12 天的审核后。"
+      },
+      "ainda_nao": "还不是合作伙伴？提交您的游戏",
+      "ao_vivo": {
+        "titulo": "现场销售",
+        "quando": "当",
+        "jogo": "游戏",
+        "bruto": "付费",
+        "taxa": "费用",
+        "sua_parte": "你的分享",
+        "status": "状态",
+        "teste": "测试",
+        "vazio": "还没有销售。当有人购买时，它会立即显示在这里。",
+        "st_pago": "付费",
+        "st_reembolsado": "已退款",
+        "st_estornado": "已退款"
+      }
+    },
+    "central": {
+      "meta_title": "控制室·LDI Store",
+      "titulo": "LDI Store控制室",
+      "sub": "每个商店、每个游戏、销售额和流量。",
+      "sem_acesso": "找不到页面。",
+      "demo": "演示模式：伪造数据来查看屏幕。",
+      "abas": {
+        "resumo": "概述",
+        "jogos": "游戏",
+        "lojas": "商店",
+        "pedidos": "订单",
+        "eventos": "直播",
+        "submissoes": "意见书"
+      },
+      "periodo": "期间",
+      "dias": "{n}天",
+      "kpi": {
+        "bruto": "已售出",
+        "ldi": "LDI分享",
+        "parceiros": "合作伙伴分享",
+        "pedidos": "订单",
+        "visitas": "访问量",
+        "visitantes": "访客",
+        "cliques": "购买点击次数",
+        "conversao": "转换"
+      },
+      "tabela": {
+        "jogo": "游戏",
+        "loja": "商店",
+        "visitas": "访问量",
+        "trailer": "预告片",
+        "desejos": "愿望清单",
+        "comprar": "购买",
+        "jogar": "玩",
+        "vendas": "销售",
+        "status": "状态",
+        "acoes": "行动",
+        "comissao": "LDI",
+        "creem": "Creem",
+        "jogos": "游戏",
+        "quando": "当",
+        "evento": "活动",
+        "origem": "来源",
+        "disp": "设备",
+        "valor": "金额",
+        "pais": "国家"
+      },
+      "acoes": {
+        "aprovar": "发布",
+        "pausar": "暂停",
+        "recusar": "要求改变",
+        "destacar": "特点",
+        "tirar_destaque": "无特色",
+        "suspender": "暂停",
+        "reativar": "重新激活",
+        "nota": "需要改变什么？"
+      },
+      "convite": {
+        "titulo": "邀请工作室",
+        "texto": "此人需要在该网站上有一个帐户。邀请将该帐户链接到创建者仪表板。",
+        "email": "账户邮箱",
+        "estudio": "工作室名称",
+        "slug": "工作室地址",
+        "comissao": "LDI %",
+        "enviar": "邀请",
+        "ok": "工作室邀请。",
+        "erro": "无法邀请：{erro}"
+      },
+      "sem_dados": "这期间什么也没有。",
+      "origem_ldi": "LDI",
+      "aviso_dados": "销售通过 Creem webhook 到达；访问量和点击量由商店自行记录，无付费服务。",
+      "submissoes": {
+        "titulo": "提交的游戏",
+        "vazio": "在此期间没有提交任何内容。",
+        "video": "视频",
+        "build": "演示",
+        "sem_build": "没有构建",
+        "status": {
+          "nova": "新",
+          "em_analise": "审核中",
+          "aceita": "已接受",
+          "recusada": "拒绝"
+        },
+        "analisar": "评论",
+        "aceitar": "接受",
+        "recusar": "拒绝",
+        "convidar": "邀请进入仪表板",
+        "porte": "想要移植评论：{consoles}",
+        "retorno": "反馈给工作室",
+        "retorno_ajuda": "解释缺少什么或为什么该类型已满（至少 20 个字符）。",
+        "modelos": {
+          "faltou_rotulo": "模板：缺少一些东西",
+          "faltou": "感谢您提交。目前该游戏尚未加入精品店，因为：……一旦问题得到解决，我们很乐意再次看到它。",
+          "genero_rotulo": "模板：类型完整",
+          "genero": "感谢您提交。我们喜欢这款游戏，但我们已经拥有足够多的此类游戏，目前不会开放新的游戏。当我们这样做时，我们会通知您。"
+        },
+        "recusar_enviar": "拒绝并发送反馈",
+        "cancelar": "取消"
+      }
+    },
+    "selo_marca": "独立游戏精品店",
+    "rodape": {
+      "titulo": "LDI Store",
+      "frase": "精选独立游戏，无 DRM 限制。每笔销售的大部分收入都归开发者所有。",
+      "parceiro": "合作伙伴专区",
+      "termos": "条款",
+      "privacidade": "隐私",
+      "painel_demo": "开发仪表板（演示）"
+    },
+    "oferta": {
+      "termina": "优惠还剩{tempo}",
+      "dias": "{d}天{h}小时",
+      "horas": "{h}小时{m}分钟"
+    },
+    "banner": {
+      "em_breve_casa": "LDI原创·即将推出",
+      "oferta": "本周交易",
+      "gratis_casa": "LDI原创·免费玩",
+      "brasil": "巴西独立游戏",
+      "cta_comprar": "立即购买",
+      "cta_ver": "看比赛",
+      "gameplay": "游戏玩法 · 15 秒"
+    },
+    "garantias": {
+      "sem_drm": "无数字版权管理",
+      "sem_drm_sub": "游戏是你的。它永远在没有商店的情况下运行。",
+      "reembolso": "轻松退款",
+      "reembolso_sub": "14天内，玩了不到2小时。",
+      "demo": "在浏览器中演示",
+      "demo_sub": "先尝试一下，无需下载。",
+      "dev90": "90%致创客",
+      "dev90_sub": "在这里购买，工作室几乎保留了所有东西。"
+    },
+    "junto": {
+      "rotulo": "经常一起买",
+      "titulo": "两者兼得，花更少的钱",
+      "extra": "{pct} 一起额外优惠",
+      "levar": "将所有 {n} 添加到购物车",
+      "ja": "两者均已在您的购物车中",
+      "adicionado": "捆绑包已添加到购物车。"
+    },
+    "carrinho": {
+      "titulo": "购物车",
+      "adicionar": "添加到购物车",
+      "no_carrinho": "在购物车中",
+      "ver": "查看购物车",
+      "tirar": "从购物车中删除",
+      "um_item": "您的购物车中有 1 款游戏",
+      "n_itens": "您购物车中的 {n} 游戏",
+      "vazio": "您的购物车是空的。",
+      "vazio_sub": "您选择的游戏会显示在这里。",
+      "ver_ofertas": "查看优惠",
+      "resumo": "总结",
+      "preco_cheio": "全价",
+      "ofertas": "优惠",
+      "pacotes": "捆绑包",
+      "total": "总计",
+      "economizou": "您在此订单上保存 {valor}。",
+      "pagar": "前往结帐处",
+      "cupons_brl": "Beta 优惠券适用于巴西雷亚尔订单。",
+      "misto_brl": "此顺序中的某些游戏仅以巴西雷亚尔定价。所有金额均以巴西雷亚尔显示。",
+      "pagar_em_breve": "下一步是使用 Creem 进行结帐。没有收取任何费用。",
+      "aviso_exemplo": "Beta：示例游戏是虚构的，结帐是模拟的。不会收取任何费用。",
+      "leve_rotulo": "也添加这些",
+      "leve": "与您的购物车完美搭配",
+      "dev": "工作室获得 90% 的净销售额。",
+      "festa": {
+        "titulo": "模拟完成",
+        "selo": "LDI Store·测试版",
+        "sub": "您的演示库已更新。没有付款，也没有颁发许可证。",
+        "pagando": "准备你的模拟...",
+        "simulada": "模拟预览购买。没有收取任何费用。",
+        "dev": "工作室获得 90% 的净销售额。",
+        "biblioteca": "查看我的游戏库",
+        "continuar": "继续浏览"
+      }
+    },
+    "launcher": {
+      "rotulo": "LDI Store Launcher",
+      "titulo": "所有游戏都集中在一处",
+      "sub": "下载、更新并播放您的整个 LDI Store 库。无 DRM：启动器有帮助，但没有它就可以打开游戏。",
+      "nota": "发射器仍在建造中。商店游戏也可以直接从浏览器下载。",
+      "menu": {
+        "biblioteca": "游戏库",
+        "loja": "商店",
+        "downloads": "下载",
+        "amigos": "朋友"
+      },
+      "recursos": {
+        "biblioteca": "游戏库",
+        "biblioteca_sub": "您购买的所有内容都可以下载。",
+        "atualiza": "自行更新",
+        "atualiza_sub": "新补丁即将到来，您无需寻找它们。",
+        "offline": "离线播放",
+        "offline_sub": "没有互联网，没问题。",
+        "sem_drm": "无数字版权管理",
+        "sem_drm_sub": "无论有或没有启动器，游戏都是您的。"
+      }
+    },
+    "demo": {
+      "missao": "任务：玩5分钟",
+      "missao_ok": "任务完成",
+      "tempo": "{min} 或 {meta} 最小值",
+      "simulada": "模拟演示（预览）",
+      "simulada_sub": "在该网站上，工作室的 WebGL 演示在这里运行。在此屏幕上停留的时间计入任务。",
+      "mais_um_minuto": "模拟+1分钟",
+      "titulo": "游戏演示",
+      "sem_demo": "该游戏没有浏览器演示。"
+    },
+    "envie": {
+      "rotulo": "对于独立工作室",
+      "titulo": "提交您的独立游戏",
+      "sub": "LDI Store是一个专门针对独立游戏的店面。发送您的游戏视频和演示，我们的策展人会仔细播放并始终回复并提供完整的反馈。无需注册，没有繁文缛节。",
+      "cta": "提交我的游戏",
+      "ja_parceiro": "已经是合作伙伴？",
+      "entrar": "打开仪表板",
+      "passos_titulo": "它是如何运作的",
+      "passos": {
+        "envio": "您提交",
+        "envio_sub": "视频和可播放的演示。这是策展人需要的两件事。",
+        "curadoria": "策展人边玩边看",
+        "curadoria_sub": "每一次提交都是被人看到的，而不是算法看到的。",
+        "conversa": "我们说话",
+        "conversa_sub": "我们通过电子邮件回复下一步，是或否。",
+        "loja": "你的游戏上架了",
+        "loja_sub": "一旦获得批准，您就可以访问创建者仪表板并构建您的页面。"
+      },
+      "promessas_titulo": "你的游戏还是你的",
+      "promessas": {
+        "sigilo": "完全保密",
+        "sigilo_sub": "您发送的任何内容都不会被披露或共享。构建和视频仅由策展人保留。",
+        "decisao": "你的电话",
+        "decisao_sub": "价格、日期和展示内容：这一切都由您决定。",
+        "retirar": "随时离开",
+        "retirar_sub": "改变主意了吗？您的游戏离开商店，不会受到处罚。",
+        "parte": "90%是你的了",
+        "parte_sub": "LDI 保留每笔销售的 10%（扣除费用和税费后）。"
+      },
+      "rascunho_juridico": "草案：该文本仍将由律师审核。",
+      "form_titulo": "告诉我们您的游戏",
+      "form_sub": "只是必需品。需要视频和演示。",
+      "campos": {
+        "jogo": "游戏名称",
+        "estudio": "工作室或你的名字",
+        "contato_nome": "你的名字",
+        "email": "我们回复的电子邮件",
+        "video": "链接到您的游戏视频",
+        "video_ajuda": "YouTube、Vimeo 或任何公共链接。这最重要。",
+        "video_ok": "找到视频",
+        "video_erro": "该链接看起来不像公共视频。",
+        "build": "可玩的演示链接",
+        "build_ajuda": "要求：每个页面都有“立即播放演示”。它可以是受密码保护的 itch.io 页面或共享文件夹。",
+        "site": "游戏网站或页面（可选）",
+        "generos": "流派",
+        "plataformas": "平台",
+        "estagio": "现阶段",
+        "mensagem": "还有什么我们应该知道的吗？ （可选）",
+        "build_erro": "粘贴以 https:// 开头的链接",
+        "clipe": "店面 15 秒视频",
+        "clipe_ajuda": "要求：在商店入口处的横幅中播放。将游戏最畅销的时刻剪辑在一起。"
+      },
+      "estagios": {
+        "ideia": "理念",
+        "producao": "生产中",
+        "demo": "有演示",
+        "pronto": "准备启动",
+        "lancado": "已经发布了"
+      },
+      "termos_titulo": "保密和权利（提交前阅读）",
+      "termos": [
+        "LDI 使用您发送的材料仅用于评估 LDI Store 的游戏。未经您的书面许可，视频、构建、文本和图像不会发布、共享或展示给策展团队之外的任何人。",
+        "游戏及其附带的所有内容仍然属于您。提交不会给您带来任何义务：您可以随时撤回并要求我们删除您发送的所有内容。",
+        "如果游戏获得批准，销售条款（价格、税后最终净值的 90% 和所有付款费用（国际销售为 Creem；在巴西/Pix 购买为 Stripe Connect），以及“如何获得付款”页面上描述的付款时间、最低限额和提款费用，退款以及随时从商店删除）将包含在一份单独的合同中，您在发布任何内容之前阅读并签署该合同。",
+        "如果您要求进行移植审核并且选择了游戏，则以 LDI 作为发行商移植到游戏机（Nintendo Switch 1 和 2、Xbox、PlayStation）有自己的合同，并由双方商定利润分配。在这种情况下，LDI 只负责移植，而不负责游戏的营销。",
+        "您的联系方式仅供策展人与您讨论此提交内容之用。"
+      ],
+      "aceite": "我已阅读并同意上述保密和权利。",
+      "enviar": "发送给策展人",
+      "enviando": "正在发送...",
+      "erro": "无法发送：{erro}",
+      "ok_titulo": "我们得到了你的游戏",
+      "ok_texto": "感谢您对LDI的信任。策展人将在{email}回复。",
+      "outro": "提交另一个游戏",
+      "faq_titulo": "常见问题",
+      "faq": {
+        "quanto": "提交费用是多少？",
+        "quanto_r": "没有什么。提交和审核都是免费的。",
+        "exclusivo": "我必须只在这里卖吗？",
+        "exclusivo_r": "不会。您的游戏可以保留在 Steam、itch.io 以及您想要的任何其他地方。",
+        "build": "需要演示吗？",
+        "build_r": "是的。每个精品页面的浏览器中都有“立即播放演示”，先发布演示已经是Steam的标配。我们的策展人在回复之前会播放您的演示。",
+        "prazo": "你什么时候回复？",
+        "prazo_r": "策展人通过电子邮件回复每一份提交的内容，无论是或否。",
+        "retirar": "如果我想稍后删除游戏怎么办？",
+        "retirar_r": "只要告诉我们，游戏就会从商店下架。购买它的人会保留它，因为它没有 DRM。",
+        "porte": "控制台移植如何工作？",
+        "porte_r": "如果您勾选了移植审核并选择了游戏，LDI 会将其移植到 Nintendo Switch 1 和 2、Xbox 或 PlayStation 并作为发行商发布。利润分配是在合同中与您商定的。 LDI只处理端口；营销与您同在。",
+        "recusa": "如果我的游戏无法进入怎么办？",
+        "recusa_r": "您会得到完整的反馈：游戏现在缺少什么，或者如果是这种情况，我们已经有足够的该类型的游戏。您可以随时再次提交。"
+      },
+      "porte": {
+        "rotulo": "控制台移植",
+        "titulo": "您的游戏也可以登陆游戏机",
+        "texto": "除了 LDI Store 之外，LDI 还可以将游戏移植到 Nintendo Switch 1 和 2、Xbox 和 PlayStation。可以选择精品游戏进行移植，由LDI作为发行商。如果您希望接受此审核，请勾选表格中的复选框。",
+        "itens": {
+          "consoles": "Nintendo Switch 1 和 2、Xbox 和 PlayStation。",
+          "lucro": "移植包括利润分成，这是在任何工作开始之前与您在合同中商定的。",
+          "so_porte": "LDI 仅处理端口。游戏营销由您掌控。",
+          "opcional": "它是可选的：游戏可以通过或不通过端口加入精品店。"
+        },
+        "caixa": "我想要 LDI 作为发布商进行移植审核",
+        "caixa_sub": "可选。移植包括利润分割，待商定。 LDI只负责移植，不负责营销。",
+        "quais": "哪些控制台？",
+        "consoles": {
+          "switch": "Nintendo Switch",
+          "switch2": "Nintendo Switch 2",
+          "xbox": "Xbox",
+          "playstation": "游戏机"
+        }
+      },
+      "ver_painel": "查看里面的开发仪表板",
+      "vagas": {
+        "rotulo": "真实策展",
+        "titulo": "每种类型的名额很少",
+        "texto": "精品精选：每种类型最多 {n} 游戏。这样买家总能找到每种款式中最好的。看看哪里还有空间。",
+        "livres": "{n}现货",
+        "cheio": "暂时满了"
+      },
+      "retorno": {
+        "rotulo": "总有答案",
+        "titulo": "即使是“不”也会为你指明道路",
+        "texto": "如果游戏现在没有进入，策展人会解释原因。",
+        "itens": {
+          "faltou": "现在游戏缺少什么就加入精品吧。",
+          "genero": "或者该类型已经满了，并且当有空位时。",
+          "de_novo": "您可以随时再次提交。"
+        }
+      },
+      "clipe": {
+        "titulo": "15秒视频规则",
+        "regras": {
+          "duracao": "正好15秒。",
+          "gameplay": "从第一秒开始就真正的游戏玩法（没有工作室徽标介绍）。",
+          "mudo": "它必须在没有声音的情况下工作：它在店面播放时静音。",
+          "formato": "MP4，16:9，1080p。",
+          "texto": "屏幕上的文字很少，但足够大，可以在手机上阅读。",
+          "direitos": "只有您有权使用的音乐和图像。"
+        }
+      }
+    },
+    "parte": {
+      "titulo": "在这里购买，您对{estudio}的帮助更大",
+      "rotulo": "网传90%到工作室，10%到LDI",
+      "dev": "90%工作室",
+      "ldi": "10% LDI",
+      "nota": "税金和付款费用后。在 Steam 和 Nintendo eShop 上，商店的标准份额是 30%。",
+      "comparar": "游戏制作者保留了多少",
+      "fica": "{pct}% 到工作室",
+      "lojas": {
+        "ldi": "LDI Store",
+        "steam": "Steam",
+        "nintendo": "任天堂网上商店"
+      },
+      "taxa": {
+        "gratis": "免费发布",
+        "us100": "出版费用 100 美元",
+        "contrato": "按合同"
+      }
+    },
+    "jogador": {
+      "selo": "{nivel}、{xp} XP 级别。开设我的账户",
+      "nivel_n": "{nivel}级",
+      "titulos": {
+        "novato": "新秀",
+        "curioso": "好奇",
+        "explorador": "探险家",
+        "cacador": "独立猎人",
+        "colecionador": "收藏家",
+        "curador": "策展人",
+        "mecenas": "独立赞助人",
+        "lenda": "精品传奇"
+      },
+      "feito": {
+        "missao": "任务完成",
+        "conquista": "成就已解锁",
+        "nivel": "升级"
+      },
+      "missoes": {
+        "comparar": {
+          "nome": "馆长之眼",
+          "como": "比较您愿望清单上的两款游戏。"
+        },
+        "lista": {
+          "nome": "建立你的清单",
+          "como": "将 3 款游戏添加到您的愿望清单中。"
+        },
+        "demo5": {
+          "nome": "五分钟演示",
+          "como": "播放 5 分钟的浏览器演示。"
+        },
+        "trailers": {
+          "nome": "电影之夜",
+          "como": "观看 3 部预告片。"
+        },
+        "generos": {
+          "nome": "流派追踪",
+          "como": "探索 3 种不同的类型。"
+        },
+        "visitas": {
+          "nome": "精品漫步",
+          "como": "访问 5 个游戏页面。"
+        },
+        "compartilhe": {
+          "nome": "传播这个词",
+          "como": "与某人分享游戏。"
+        },
+        "favoritos": {
+          "nome": "你的方式",
+          "como": "在您的帐户中选择 3 个最喜欢的类型。"
+        },
+        "d_visitas": {
+          "nome": "回到货架",
+          "como": "今天参观 3 场比赛。"
+        },
+        "d_trailer": {
+          "nome": "当天的预告片",
+          "como": "今天观看 1 部预告片。"
+        },
+        "d_desejo": {
+          "nome": "新的愿望",
+          "como": "立即将 1 款游戏添加到您的列表中。"
+        },
+        "d_demo": {
+          "nome": "快速会议",
+          "como": "今天玩 2 分钟演示。"
+        },
+        "d_genero": {
+          "nome": "当天的流派",
+          "como": "今天探索 1 种类型。"
+        }
+      },
+      "conquistas": {
+        "primeiro_desejo": {
+          "nome": "第一个愿望",
+          "como": "保存了您的第一场比赛。"
+        },
+        "cinefilo": {
+          "nome": "影迷",
+          "como": "看了3部预告片。"
+        },
+        "explorador": {
+          "nome": "探险家",
+          "como": "探索了 3 种类型。"
+        },
+        "demo": {
+          "nome": "动手实践",
+          "como": "开了一个演示。"
+        },
+        "demo_5min": {
+          "nome": "上钩了",
+          "como": "玩了 5 分钟的演示。"
+        },
+        "missoes3": {
+          "nome": "任务猎人",
+          "como": "完成3个任务。"
+        },
+        "curador": {
+          "nome": "策展人",
+          "como": "保存了 5 场比赛。"
+        },
+        "primeira_compra": {
+          "nome": "第一件",
+          "como": "买了你的第一款游戏。"
+        },
+        "apoiador": {
+          "nome": "独立支持者",
+          "como": "从独立工作室购买。"
+        },
+        "colecionador": {
+          "nome": "收藏家",
+          "como": "库中有 3 个游戏。"
+        },
+        "divulgador": {
+          "nome": "大使",
+          "como": "分享了一个游戏。"
+        },
+        "viajante": {
+          "nome": "旅行者",
+          "como": "参观了5场比赛。"
+        }
+      },
+      "hoje": {
+        "rotulo": "每天",
+        "titulo": "今天的任务",
+        "renova": "{h} h 内复位",
+        "ver": "查看所有任务"
+      }
+    },
+    "conta": {
+      "titulo": "我的帐户",
+      "rotulo": "您的精品之旅",
+      "teste_nome": "测试玩家",
+      "visitante": "访客",
+      "teste_aviso": "Beta：模拟购买，不收取任何费用。您的进度保留在此设备上。",
+      "zerar": "重置测试帐户",
+      "falta": "{xp} XP 至 {nivel} 等级",
+      "jogos": "游戏",
+      "conquistas": "成就",
+      "conquistas_rotulo": "收藏",
+      "sem_login": "您的进度保留在此设备上。登录即可将其带到任何地方。",
+      "entrar": "登录",
+      "missoes_rotulo": "使命",
+      "missoes": "商店里要做的事情",
+      "missoes_sub": "没有任务要求你花钱。尽情享受精品吧。",
+      "feita": "完成",
+      "para_voce_rotulo": "为您带来新体验",
+      "para_voce": "随心所欲，随心所欲",
+      "favoritos_sub": "选择您最喜欢的类型，当新游戏上市时我们会通知您，并提供试玩版。",
+      "saiu": "{genero}的新功能",
+      "testar_demo": "尝试演示",
+      "ver_jogo": "看比赛",
+      "sem_novidades": "选择上面的类型以查看新内容。",
+      "biblioteca_rotulo": "你的游戏",
+      "biblioteca": "游戏库",
+      "biblioteca_simulada": "模拟预览购买。",
+      "biblioteca_vazia": "您购买的游戏会显示在这里，不受 DRM 限制，可以随时下载。",
+      "comprado_em": "在{data}上买的",
+      "baixar_em_breve": "下载（即将推出）",
+      "como_ganhar": "如何赚取 XP",
+      "ganhos": {
+        "desejo_add": "将游戏保存到您的列表",
+        "trailer": "观看预告片",
+        "jogar": "打开演示",
+        "filtro": "探索新的流派",
+        "compartilhar": "分享一个游戏",
+        "compra": "购买游戏"
+      },
+      "sem_gastar": "任务和几乎所有成就都不需要花一分钱。",
+      "dev_rotulo": "制作独立游戏？",
+      "dev_titulo": "查看开发者仪表板",
+      "dev_texto": "一个演示，其中包含实时销售、您的 90% 网络份额和支出。",
+      "dev_cta": "打开演示仪表板",
+      "dev_criador": "受邀合作伙伴仪表板（演示）",
+      "central": "LDI 中央（管理、演示）"
+    },
+    "painel_demo": {
+      "titulo": "开发者仪表板",
+      "rotulo": "演示",
+      "simulacao": "模拟：示例工作室、游戏、销售额和金额。这里没有什么是真实的。",
+      "sub": "这就是您在 LDI Store 上关注游戏的方式，无论是 2 个还是 30 个：实时销售、您的 90% 网络份额、支出以及玩家在演示中的行为。模拟从零开始。",
+      "caminho": {
+        "enviar": "提交您的游戏",
+        "curadoria": "策展人回复",
+        "pagina": "您的页面上线了",
+        "venda": "首次销售"
+      },
+      "cta": "提交我的游戏",
+      "proxima": "{s}s 的下一次模拟销售",
+      "vender_agora": "立即模拟销售",
+      "kpi": {
+        "vendas_hoje": "本期销售",
+        "bruto_hoje": "格罗斯",
+        "parte_hoje": "你的分享",
+        "parte_det": "90% 净值，税费后（估计）",
+        "visitas": "页面访问量",
+        "hoje": "今天",
+        "desejos": "在愿望清单上",
+        "conversao": "转换",
+        "demos": "进行了演示",
+        "tempo": "平均游戏时间",
+        "tempo_det": "在演示中，通过 SDK",
+        "ticket": "平均订单数"
+      },
+      "ao_vivo": "现场销售",
+      "saque": {
+        "titulo": "你的钱",
+        "disponivel": "可提现",
+        "a_liberar": "待定",
+        "liberado": "提款解锁：可以提现一切",
+        "faltam": "{valor}解锁提款",
+        "tudo": "你撤回一切",
+        "taxa_gateway": "支付网关费用（1%）",
+        "recebe": "到达您的帐户",
+        "regra_15": "每笔销售将于 15 天后开始销售。",
+        "regra_50": "根据要求，提款金额从 50 美元起开放，然后您可以提取所有资金。",
+        "regra_taxa": "银行提款时，Creem 收取 7 美元或 1% 金额（以较高者为准）；通过 USDC、2%。这笔费用是他们的，不是 LDI 的。",
+        "sacar_tudo": "撤回一切",
+        "avancar": "跳过 15 天（模拟）",
+        "dias": "模拟：+{d}天",
+        "feito": "{valor} 模拟提现到您的账户（{taxa} 前往网关）。"
+      },
+      "grafico": "访问次数和购买点击次数，30 天",
+      "sdk": {
+        "titulo": "演示中发生了什么（SDK）",
+        "sub": "玩家在 {jogo} 中能走多远。",
+        "fases": {
+          "f1": "1级",
+          "f2": "2级",
+          "f3": "3级",
+          "chefe": "老板",
+          "fim": "演示结束"
+        }
+      },
+      "ia": {
+        "selo": "LDI AI·示例",
+        "titulo": "本周见解",
+        "texto": "38% 的玩家停在 1 级，大约 3 分钟标记处，就在桥后面。桥前的检查站可以让更多的人继续前行，直到遇到boss。",
+        "nota": "未来的可选阶段：人工智能在 LDI 计算机上运行，​​仅读取摘要，您可以选择退出。"
+      },
+      "lojas": {
+        "titulo": "您的所有商店都集中在一处",
+        "sub": "未来阶段：引入其他商店的销售额，以便一起查看所有内容。",
+        "steam": "Steam",
+        "steam_como": "Steam API 或 CSV，加密",
+        "nintendo": "任天堂网上商店",
+        "nintendo_como": "CSV，加密",
+        "epic": "史诗游戏商店",
+        "epic_como": "CSV，加密",
+        "csv": "其他店铺",
+        "csv_como": "CSV，加密",
+        "em_breve": "即将推出"
+      },
+      "fim_rotulo": "轮到你了",
+      "fim_titulo": "想象一下你的游戏",
+      "fim_texto": "出版是免费的，90%的每一次销售网络都是你的，你的外部数据是你自己的，策展人总是回复，并提供完整的反馈。",
+      "pausado": "模拟暂停",
+      "pausar": "暂停模拟",
+      "retomar": "简历",
+      "ver": "显示",
+      "todos": "所有 {n} 游戏",
+      "esperando": "等待第一批销售...",
+      "jogos": {
+        "titulo": "你的游戏 ({n})",
+        "buscar": "搜索游戏",
+        "nome": "游戏",
+        "receita": "你的分享",
+        "vendas": "销售",
+        "visitas": "访问量",
+        "conversao": "转换",
+        "desejos": "愿望清单",
+        "focar": "只显示这个",
+        "todos": "显示全部"
+      },
+      "mentor": {
+        "selo": "LDI AI导师·实例",
+        "titulo": "询问 AI 导师",
+        "sub": "平台上的工作室独家拥有。利用 LDI 的经验指导开发和控制台移植。它不写你的代码。",
+        "nome": "人工智能导师",
+        "regras": "通过示例答案进行模拟。导师仅提供指导：它不分发代码，也不根据平台持有者的保密协议共享任何内容。",
+        "q": {
+          "gamepad": "我的游戏需要在控制器上完全可玩吗？",
+          "switch_mouse": "Switch 上可以使用鼠标吗？",
+          "destroy": "每次都破坏并重建菜单屏幕是不是很糟糕？",
+          "textos": "如何准备翻译文本？",
+          "certificacao": "控制台认证通常失败的原因是什么？"
+        },
+        "r": {
+          "gamepad": "是的。在主机上，一切都必须仅与控制器配合使用：菜单、选项、游戏内商店。确保屏幕上的某些内容始终处于选中状态，并且后退按钮在任何地方都有效。",
+          "switch_mouse": "不要指望鼠标。控制器设计，手持模式下的触摸作为奖励。如果您的游戏是靠鼠标诞生的，请尽早考虑用棍子瞄准和导航。",
+          "destroy": "大多数时候，是的。一直创建和销毁屏幕会导致故障和内存垃圾，这在主机和移动设备上会造成更大的伤害。通常的路径是构建一次屏幕并仅显示或隐藏它。",
+          "textos": "从一开始就将代码中的所有文本移至语言表中。留出空间：德语和葡萄牙语通常比英语长得多。并避免将文本烘焙到图像中。",
+          "certificacao": "常见问题：游戏在暂停和恢复时中断、保存不符合平台标准的消息、不处理控制器断开连接以及某些语言的文本被切断。在提交之前测试这些。"
+        }
+      },
+      "cofre": {
+        "selo": "端到端加密",
+        "titulo": "其他商店的销售额只属于您自己",
+        "sub": "带上您的 Steam、Nintendo 和其他销售，一起查看所有内容。数据在您的设备上使用只有您保留的密钥进行加密，就像 Mega 那样。 LDI无法读取。",
+        "passos": {
+          "importa": "你导入",
+          "importa_sub": "使用您的 Steam API 密钥或 CSV。",
+          "cifra": "您的浏览器会加密",
+          "cifra_sub": "在它离开您的设备之前。",
+          "chave": "钥匙你保管着",
+          "chave_sub": "下载密钥文件并自行保存。",
+          "ldi": "LDI 只能看到密文",
+          "ldi_sub": "它永远不知道你在其他地方卖了多少钱。"
+        },
+        "excecao": "LDI 只看到 LDI Store 本身的销售。例外情况是由 LDI 作为发行商（移植）发行的游戏，并且仅限该游戏，如合同所述。",
+        "perdeu": "如果你丢失了密钥，即使是 LDI 也无法打开该数据。只需再次导入即可。"
+      },
+      "cupons": {
+        "titulo": "客户优惠券",
+        "texto": "您可以在每个游戏中选择是否接受玩家通过任务和成就获得的优惠券。折扣按比例分配：您 90%，商店 10% — 90/10 分配适用于已打折的金额。",
+        "ligado": "此游戏启用优惠券",
+        "desligado": "此游戏有优惠券"
+      }
+    },
+    "beta": {
+      "selo": "测试版·建设中",
+      "texto": "购买和仪表板都是模拟的：不收取任何费用。"
+    },
+    "decisao": {
+      "rotulo": "快速决定",
+      "titulo": "您需要在 10 秒内做出决定的一切",
+      "duracao": "预计长度",
+      "duracao_padrao": "开放式",
+      "controle": "控制器和键盘",
+      "controle_ok": "全力支持",
+      "posse": "所有权和离线",
+      "posse_ok": "无DRM·离线播放",
+      "teste": "购买之前",
+      "teste_demo": "免费浏览器演示",
+      "teste_reembolso": "14天/2小时退款窗口",
+      "check_btn": "检查浏览器",
+      "check_sub": "检查 WebGL 2 并显示估计内存（如果可用）。数据保留在此设备上。",
+      "check_ok": "WebGL 2 已上市。尝试演示以检查性能。",
+      "check_aviso": "WebGL 2 不可用。检查游戏要求。",
+      "check_det": "本地检测到：{det}（浏览器估计）"
+    },
+    "financeiro": {
+      "rotulo": "逐分透明",
+      "titulo": "此次购买的每一分钱都花在了哪里（估计）",
+      "sub": "模拟费用和工作室收入。金额因付款方式和地区而异。",
+      "canais": {
+        "br_pix": "巴西·Pix",
+        "br_cartao": "巴西·卡",
+        "us_creem": "全球 · 美元 (Creem)",
+        "eu_creem": "欧洲·欧元 (Creem)"
+      },
+      "linhas": {
+        "pago": "由买家支付",
+        "imposto_mor": "MoR 征收的欧盟增值税（~21%，估计）",
+        "imposto_fora": "当地销售税（如果适用，由 MoR 在结账时添加）",
+        "taxa_pix": "Pix 处理费（~1.2%，估计）",
+        "taxa_cartao_br": "国内卡费用（~3.99% + R$ 0.39，预估）",
+        "taxa_creem": "Creem MoR费用（3.9% + {fixo}）",
+        "taxa_split": "Creem 自动分割费用（2% 为总费用）",
+        "liquido": "可用于分割的净额（分割净额）",
+        "dev90": "直达{estudio}账户（净网90%）",
+        "ldi10": "LDI Store佣金（网10%）",
+        "comparativo_steam": "Steam基准（70%）：~{valor}按月付费"
+      },
+      "nota": "透明度的估计数字。国际（Creem，记录商户）：3.9% + 每次销售 0.40 美元，分割 +2% 和附属 +2%（如适用）； 7-12 天的风险持有；工作室要求提现，于1日、15日从50美元起释放，提现费用为7美元或1%（以较高者为准）由工作室支付；每次发生 25 美元的退款费用。巴西（Stripe Connect，正在集成）：Pix 1.19% 和国内卡 3.99% + R$ 每个 Stripe 的定价为 0.39，另加 Connect 费用（具体取决于帐户模型）。 90/10 的分配总是在扣除税费和所有这些费用后的最终净额中。",
+      "sim": {
+        "rotulo": "经过沙盒验证的实时模拟器",
+        "titulo": "立即测试现场销售或按比例 90/10 退款",
+        "sub": "使用在我们的 Creem 沙盒测试中验证的精确数学（4.99 美元 → 0.70 美元费用 → 4.29 美元净价 → 3.86 美元直接用于开发，0.43 美元用于 LDI）加上 Stripe Connect 对巴西的估计。",
+        "prova": "经过验证的 Creem 沙盒测试：产品 4.99 美元 → 净价 4.29 美元 → 合作伙伴余额立即为 3.86 美元 + 0.43 美元至 LDI Store。",
+        "escolher_preco": "测试价格",
+        "escolher_canal": "支付渠道",
+        "disparar_venda": "触发模拟销售",
+        "disparar_reembolso": "模拟 90/10 退款",
+        "reembolso_msg": "按比例退款（分割退款）：来自开发余额的 −{dev} 和来自 LDI 的 −{ldi}。处理费（{taxa}）不可退还。",
+        "saque_taxa_creem": "Creem 提现费用（7 美元/分钟或 1%，由开发者支付）",
+        "regra_creem_7": "在资金解锁提款之前，安全保留 7-12 天（第 1 日和第 15 日）。",
+        "regra_creem_taxa": "Creem支付费用：7美元或1%（以较大者为准），在开发者提现时扣除。"
+      },
+      "onboarding": {
+        "passo1": "1. 创建您的 Creem 商店",
+        "passo1_sub": "打开您的Creem账户并在那里完成身份验证。",
+        "passo2": "2. 粘贴您的商店 ID (sto_...)",
+        "passo2_sub": "在 Creem 设置中，复制您的商店 ID 并将其保存在下面以激活自动 90% 拆分。",
+        "passo3": "3. 即时到账，1日、15日提现",
+        "passo3_sub": "每笔销售都会预先分配到您的 Creem 余额中。解锁 50 美元后，可通过 Creem 中的提款按钮提款。",
+        "abrir_creem": "创建或开设Creem账户",
+        "sacar_creem": "在Creem仪表板中提款"
+      }
+    },
+    "como_recebe": {
+      "botao": "您如何获得报酬",
+      "rotulo": "对于开发商",
+      "titulo": "如何在 LDI Store 收款",
+      "sub": "没有细则：每笔销售由谁处理、成本是多少、资金何时发放以及如何计算分成。该商店处于测试阶段；此页面描述了支付提供商的当前条款，并在条款发生变化时进行更新。",
+      "divisao_titulo": "分割：网络的90%给你，10%给LDI",
+      "divisao": "出版是免费的：没有报名费。每次销售时，税费和所有付款费用都会首先出现。剩下的是最终的网络 - 分割发生在该网络上：90% 到您的工作室，10% 到 LDI。不是标价的90%。我们 Creem 沙盒测试的真实示例：销售 4.99 美元 → 费用 0.70 美元 → 净价 4.29 美元 → 工作室 3.86 美元，LDI 0.43 美元。",
+      "creem_titulo": "国际销售：Creem（记录商户）",
+      "creem": [
+        "Creem 是玩家的合法卖家（记录商户）。它负责付款、开具收据并计算、收取和汇出每个国家/地区的税费（增值税/商品及服务税/销售税）。您无需在国外进行税务登记。",
+        "要获得付款，您需要在 Creem 上创建商店，完成身份验证，然后在创建者仪表板中输入您的商店 ID。分割是自动的：每笔销售土地都已分割到您的 Creem 余额中。",
+        "Creem 每次销售费用：3.9% + 0.40 美元。自动拆分会添加 2%，并且当通过联属链接进行销售时，联属平台会添加另一个 2%。所有这些费用都是在 90/10 分割之前支付的。",
+        "时间安排：每次销售在发布前都会进行 7-12 天的风险审查。您在 Creem 仪表板中请求提款，释放 50 美元（或 50 欧元）起，每月支付两次，即 1 日和 15 日。",
+        "提款费用：银行转账费用为7美元或提款金额的1%（以较高者为准）； USDC 提现费用为 2%。该费用是 Creem 的费用，来自您的提款。",
+        "退款和退款由 Creem 处理，并按照与销售相同的比例进行分配。每次退款需支付 25 美元的 Creem 费用。 Creem 可能会根据其自己的条款持有余额以调查欺诈或争议。"
+      ],
+      "stripe_titulo": "在巴西购买：Stripe Connect（Pix 和国内卡）",
+      "stripe": [
+        "在巴西购买的商品将通过 Stripe Connect 进行处理，并在您的工作室和 LDI 之间自动分配。该铁路仍在集成中：在其上线之前，国际结帐在 Creem 上运行，并且可能不提供 Pix。",
+        "按 Stripe 目前的巴西定价：每笔付费 Pix 的 Pix 费用为 1.19%，国内卡每次成功交易的费用为 3.99% + R$ 0.39（国际卡额外收取 2%）。根据帐户模型（每个活跃帐户和每次付款），Connect 可能有自己的费用，并且争议（退款）在 Stripe 的定价中也有自己的费用。",
+        "分配是相同的：扣除适用税费和所有 Stripe 费用后，最终网络上的 90% 归您，10% 归 LDI。",
+        "巴西的付款时间遵循 Stripe 针对巴西账户的规则（自动付款，结算时间取决于付款方式；首次付款可能需要更长的时间）。我们将在这里确认整合上线的确切时间——铁路不会兑现任何承诺。"
+      ],
+      "sem_promessa_titulo": "LDI Store不承诺什么",
+      "sem_promessa": "LDI Store 是专为独立开发者打造的精心策划的店面：您可以通过每次销售赚取更多收入，保持完全控制并查看每次购买的数学结果。它不承诺可见性或发现率，也不与 Steam 或 Epic 竞争观众。流量来自您和任何推广您游戏的人 - 包括附属链接，创建者通过其链接赚取一定比例的销售额，并在仪表板中进行透明跟踪。",
+      "aceite_titulo": "开发商接受条款",
+      "aceite": [
+        "通过在 LDI Store 上发布，您接受将 90% 分配给您的工作室，将 10% 分配给 LDI，根据每笔销售的最终净额（税后和所有付款费用后）计算（Creem 用于国际销售；Stripe Connect 用于在巴西购买）。",
+        "您负责您的 Creem 账户（以及，一旦巴西铁路上线，您的 Stripe 连接账户）、他们要求的身份验证以及在他们的仪表板中请求您的提款，并遵守本页所述的最低费用、保留费用和提款费用。",
+        "退款和退款按照与销售相同的比例进行分配，并且支付提供商在这些情况下收取的费用（例如，Creem 上的每次退款为 25 美元）将根据处理者的规则扣除。",
+        "支付提供商的费用和时间可能会发生变化。当他们这样做时，此页面会更新，并且 90/10 分割将继续应用于生成的网络。",
+        "游戏及其所有权利仍然属于您。您可以随时从商店中删除您的游戏，而不会受到任何处罚；已完成的销售遵循上述规则直至最终提款。",
+        "这些条款总结了测试版商店的财务状况，并且不会取代您在任何游戏上线之前阅读并签署的发行合同。"
+      ],
+      "voltar_envie": "提交我的游戏",
+      "voltar_criador": "创作者仪表板"
+    },
+    "descoberta": {
+      "rotulo": "游戏化雷达 · 免费赚取 XP",
+      "titulo": "精品店发现队列",
+      "sub": "浏览精心策划的游戏，打开其页面，尝试浏览器演示或愿望清单：每次新的互动都会让您获得下一个排名的 XP。",
+      "proximo": "队列中的下一个 ({atual}/{total})",
+      "passaporte_jogados": "进行了演示",
+      "passaporte_tempo": "演示时间",
+      "passaporte_generos": "探索的流派",
+      "passaporte_desejos": "已列入愿望清单"
+    },
+    "catalogo": {
+      "ldi-tama": {
+        "tagline": "你打零工。您的宠物过着皇室般的生活。",
+        "sobre": [
+          "孵化一颗蛋，收养庇护所的十个麻烦制造者之一，并代表他们面对成年生活。交通运输、餐厅托盘、清洁、施工、洗车、结账，甚至穿着吉祥物套装跳舞。",
+          "每一枚来之不易的硬币都可以成为一种享受：装饰精美的房屋、美味的食物和在巴黎的假期。每只宠物都有自己的个性、自己的线条和未来的一生，从卵到老年，直到新一代的开始。"
+        ],
+        "curadoria": "拥有一颗巴西心的虚拟宠物：每项零工都是一个真正的小游戏，每一枚硬币都有一个故事。",
+        "recursos": [
+          "30 个小游戏，三个难度",
+          "10 个值得探索的地方",
+          "5 个房间待装饰",
+          "121 项成就",
+          "尼娜电台 (Radio Nina) 的 26 首原创歌曲"
+        ]
+      },
+      "ldi-lendas": {
+        "tagline": "这是一部互动图画小说，其中的每一个选择都成为一个面板。",
+        "sobre": [
+          "你在一座霓虹灯城市中醒来，发现自己有一条静脉：你自己解读世界的方式。 Loose Wire 会攻击系统，Canvas 会受到攻击，Nose 会进行调查，Hustle 会与人们交谈，而 Static 会听到其他人无法听到的声音。",
+          "每个矿脉几乎都是一个完整的游戏，有自己的场景、对手、游戏和结局。故事像漫画一样翻页，调查是点击式的，战斗是节奏决斗的。"
+        ],
+        "curadoria": "漫画、调查和节奏战斗集于一本书：五款游戏合二为一。",
+        "recursos": [
+          "5条静脉，每条都有自己的结局",
+          "与 30 多个对手进行节奏对决",
+          "点击式调查",
+          "免费开始；游戏内的完整游戏"
+        ]
+      },
+      "machick-2": {
+        "tagline": "魔法鸡迎战愤怒的青蛙，打造属于你的专属魔杖！",
+        "sobre": [
+          "《混乱的马奇克》的续集，由巴西工作室 DeadPixel 制作。一个 Roguelike 幸存者，你可以制作自己的魔杖和自己的建筑，成为战场上最混乱的小鸡。",
+          "堆叠组合来扫除成群的饥饿青蛙，将每项技能发展成最具破坏性的形式，并将法术融合成没人预见到的混合体。",
+          "打开散布在地图上的宝箱，寻找来自平行宇宙的奇异装备：每件装备都会改变你的游戏方式，并为奔跑增添奖励。",
+          "收集鸡万神殿神圣遗物的碎片，并在适当的时刻释放它们的力量。",
+          "然后面对巨大的首领和怪物，推倒支撑青蛙腐败现实的支柱。没有两次运行是相同的。"
+        ],
+        "recursos": [
+          "打造你的魔杖：超过 10 亿种组合",
+          "24 种技能，每种技能有 3 种进化和 12 种融合",
+          "来自平行宇宙的装备改变了跑步方式",
+          "具有独特力量的鸡万神殿的遗物",
+          "20 只可玩的小鸡和 12 种皮肤",
+          "11 个阶段、60 多个敌人和巨型 Boss"
+        ],
+        "curadoria": "近年来最受欢迎的巴西独立游戏之一：恰到好处的混乱、令人上瘾的构建和充足的幽默。"
+      },
+      "exemplo-mare-baixa": {
+        "tagline": "一艘船、一望无际的湖泊和一封从未到达的信。",
+        "sobre": [
+          "你划船穿过一个雾蒙蒙的湖面，追寻一位在钓鱼之旅中失踪的父亲。每个岛屿都保留着一段记忆，而每段记忆都会改变回归的方向。"
+        ],
+        "recursos": [
+          "乘划艇打开地图",
+          "现场录制的配乐",
+          "故事约4小时"
+        ]
+      },
+      "exemplo-vira-lata-neon": {
+        "tagline": "在这座永不熄灯的城市中从一个屋顶跳到另一个屋顶。",
+        "sobre": [
+          "一只背着自制喷气背包的流浪狗在这座霓虹灯大都市中奔跑，以拯救街区免遭驱逐。快速移动，空中连击，一刻不停。"
+        ],
+        "recursos": [
+          "40个高速平台关卡",
+          "时间攻击模式",
+          "控制器和键盘"
+        ]
+      },
+      "exemplo-punho-de-aco": {
+        "tagline": "从邻里戒指到冠军腰带。每一拳都有重量。",
+        "sobre": [
+          "拳击的基础是阅读对手：在最后一轮中滑倒、反击并扭转战局。与 12 名战士一起进行单人职业生涯并进行在线比赛。"
+        ],
+        "recursos": [
+          "12位各具风格的拳手",
+          "职业和在线",
+          "回滚网络代码"
+        ]
+      },
+      "exemplo-floresta-de-vidro": {
+        "tagline": "转动阳光，整个森林都变了形状。",
+        "sobre": [
+          "一款平静的光与影益智游戏：你重定向的每一束阳光都会长出一座桥、绽放一朵花或揭示一条道路。"
+        ],
+        "recursos": [
+          "60 个手工拼图",
+          "不着急，游戏也不会结束",
+          "可以单手玩"
+        ]
+      },
+      "exemplo-castelo-na-nevoa": {
+        "tagline": "再保卫城堡一晚。雾总是会回来。",
+        "sobre": [
+          "回合制卡牌策略：白天建立防御，夜间在迷雾中生存，每次失败后重新开始变得更强。"
+        ],
+        "recursos": [
+          "超过200张卡片",
+          "两人合作",
+          "每次跑步都是不同的"
+        ]
+      },
+      "exemplo-corredor-zero": {
+        "tagline": "一条走廊，一千个出口。先射击，再询问下一个循环。",
+        "sobre": [
+          "在一个每次死亡后都会自我重建的建筑群中进行第一人称射击。可以组合的武器、可以学习的敌人以及可以改变阶段的 Boss。"
+        ],
+        "recursos": [
+          "融合的武器",
+          "每次运行生成的级别",
+          "合成波原声带"
+        ]
+      },
+      "exemplo-lanterna": {
+        "tagline": "随着节奏点亮城市，每个音符一盏灯。",
+        "sobre": [
+          "节日之夜的节奏游戏：每一个正确的音符都会点亮一盏灯笼，街道就会充满色彩。对于那些只想感受氛围的人来说，有一种轻松的模式。"
+        ],
+        "recursos": [
+          "30首原创歌曲",
+          "轻松模式，不会失败",
+          "触摸、控制器或键盘"
+        ]
+      },
+      "exemplo-trilha-verde": {
+        "tagline": "照料一座被遗忘的公园，直到它再次绽放。",
+        "sobre": [
+          "宁静的园艺模拟游戏：畅通无阻的小径，种植本地树苗，欢迎讲述这个地方故事的游客。免费玩。"
+        ],
+        "recursos": [
+          "真实的季节",
+          "80多种本土植物",
+          "免费，无广告"
+        ]
+      }
+    },
+    "seo": {
+      "home": [
+        "LDI Store · 独立游戏",
+        "探索 LDI 和合作工作室的游戏。支付功能正在测试中，不会实际扣款。",
+        "LDI Store",
+        "浏览游戏，添加愿望清单，查看您的游戏库。"
+      ],
+      "machick": [
+        "Machick 2 · DeadPixel | LDI Store",
+        "制作魔杖、组合咒语并对抗成群的青蛙。观看预告片并检查屏幕截图和 PC 要求。",
+        "Machick 2",
+        "探索 DeadPixel 为 Windows 打造的 Roguelike 生存游戏。"
+      ]
+    },
+    "nativos": {
+      "en": "English",
+      "pt": "Português (Brasil)",
+      "es": "Español",
+      "fr": "Français",
+      "ja": "日本語",
+      "ko": "한국어",
+      "zh-Hans": "简体中文",
+      "zh-Hant": "繁體中文"
+    },
+    "campos": {
+      "video": "https://youtu.be/…",
+      "clipe": "https://… (.mp4, Google Drive, Dropbox)",
+      "build": "https://… (itch.io, Google Drive, Dropbox)",
+      "sobrenome": "姓氏",
+      "xp": "XP",
+      "demo": "试玩版",
+      "topo": "返回顶部",
+      "divisao": "收入分成",
+      "preco": "24.90",
+      "loja": "sto_…",
+      "link": "https://",
+      "arroba": "@",
+      "marca": "LDI",
+      "store": "STORE"
+    },
+    "email": {
+      "teste": "测试购买",
+      "aceita": "您的游戏已通过审核",
+      "recusada": "您的游戏本次未入选"
+    },
+    "trailers": [
+      "全面升级",
+      "发售预告片",
+      "发售预告片（巴西版）",
+      "实机演示"
+    ],
+    "amostras": {
+      "rio-de-vapor": "驾驶蒸汽船，沿着无尽的河流送信。",
+      "cidade-de-papel": "折纸、剪纸，打造一座纸城。",
+      "ponte-quebrada": "在火车抵达前修好桥梁。",
+      "sobre": "面板示例。",
+      "mensagem": "以累西腓为背景的钓鱼游戏，试玩时长40分钟。",
+      "retorno": "切换关卡时试玩版会卡住。建议在第一分钟展示游戏特色，期待再次体验。"
+    }
+  },
+  "creators": {
+    "meta": {
+      "titulo": "创作者 — Illusion Fight",
+      "desc": "涵盖 Illusion Fight 宇宙的内容创作者专属区域。"
+    },
+    "neoguide": {
+      "nome": "NeoGuide",
+      "alt": "NeoGuide，引导每个进入 Illusion Fight 宇宙的人的智能"
+    },
+    "porta": {
+      "eyebrow": "创作者",
+      "titulo": "欢迎来到创作者专区！",
+      "sub": "抢先探索 Illusion Fight 的世界，获取适合您创作的素材。",
+      "fala": "你好。我是NeoGuide。这扇门只为内容创作者打开。在里面，我首先提供书籍、网络漫画、游戏和艺术。出示您的邀请函并进来。",
+      "fala_convite": "嗨。我是NeoGuide。你的邀请比你先到了。立即登录或创建帐户：大门已为您敞开。",
+      "convite_sem_conta": "还没有帐户？",
+      "criar_conta": "使用邀请创建帐户",
+      "fala_sem_convite": "我认出了你，但你的名字还没有出现在创作者名单上。给我们留言，我会开门。",
+      "itens": {
+        "livros": "Illusion Fight的12章，The Shadow World的3章以及未发布的Sea of Ashes",
+        "webtoon": "我们在发布前完成的每个 WEB SHARD 章节",
+        "games": "LDI Gangues、Lendas do LDI 和在线 Top Trumps，已解锁",
+        "artes": "可下载并在您的内容中使用的官方艺术作品",
+        "neoguide": "我，在你身边，提供内容创意、情况说明书和答案"
+      },
+      "form_titulo": "创作者入口",
+      "email": "电子邮件",
+      "senha": "密码",
+      "entrar": "输入区域",
+      "entrando": "打开门……",
+      "erro_credenciais": "电子邮件或密码不匹配。检查并重试。",
+      "erro_generico": "我现在无法打开它。稍后再试一次。",
+      "sem_conta": "还没有邀请吗？写信给",
+      "sem_convite_titulo": "邀请待定",
+      "sem_convite": "您已以 {email} 身份登录，但此帐户还不是创作者帐户。请求邀请，我会立即解锁。",
+      "expirado_titulo": "访问结束",
+      "expirado": "你的创造者时期已经结束了。如果您想继续，请与我们联系，我们将更新它。",
+      "pedir_convite": "请求邀请",
+      "trocar_conta": "使用另一个帐户登录"
+    },
+    "termos": {
+      "fala": "欢迎，{nome}。在我提供任何服务之前，请快速达成协议。我保证，它很短，而且几乎全部都是自由。",
+      "eyebrow": "创作者计划条款",
+      "aceitar": "成交，上菜",
+      "regras": {
+        "liberdade": {
+          "titulo": "充分的自由",
+          "texto": "谈论、展示、批评、直播、回顾和破坏你得到的一切。没有剧本，没有批准，没有最低观看次数，没有截止日期。"
+        },
+        "trechos": {
+          "titulo": "摘录都不错",
+          "texto": "任何平台都允许使用屏幕截图、游戏玩法剪辑、引述以及几页书籍或网络漫画（每篇帖子最多 3 页）。"
+        },
+        "completo": {
+          "titulo": "没有完整的转发",
+          "texto": "请勿在任何地方重新发布完整的章节、完整的网络漫画剧集或原始文件。要展示整个作品，请将您的观众发送至illusionfight.com。"
+        },
+        "artes": {
+          "titulo": "艺术是为了你的内容",
+          "texto": "在有关 Illusion Fight 的视频、缩略图、帖子和流中使用它。请勿将其出售或当作您自己的。"
+        },
+        "pessoal": {
+          "titulo": "您的访问权归您所有",
+          "texto": "创建者帐户是个人的，不能共享。"
+        },
+        "prazo": {
+          "titulo": "持续约定期限",
+          "texto": "违反规则 3 将终止您的访问权限。"
+        }
+      }
+    },
+    "interesses": {
+      "fala": "这样我可以更好地为您服务：您最喜欢什么？你想要多少就选多少。",
+      "continuar": "就是这样，给我看看",
+      "itens": {
+        "livros": {
+          "icone": "📖",
+          "nome": "书籍"
+        },
+        "quadrinhos": {
+          "icone": "🗂️",
+          "nome": "网络漫画和漫画"
+        },
+        "games": {
+          "icone": "🎮",
+          "nome": "游戏"
+        },
+        "musica": {
+          "icone": "🎧",
+          "nome": "音乐"
+        },
+        "lore": {
+          "icone": "🌌",
+          "nome": "传说和人物"
+        }
+      }
+    },
+    "salao": {
+      "eyebrow": "预留桌位",
+      "titulo": "{nome}的桌子",
+      "sem_prazo": "无结束日期",
+      "dias": "{n} 访问天数",
+      "fala": "很高兴见到你，{nome}。今天你想谈谈《Illusion Fight》宇宙中的哪些内容？",
+      "pra_voce": "为你",
+      "voltar": "回到桌面"
+    },
+    "falas": {
+      "livros": "很棒的选择。共有三个宇宙：Illusion Fight 主线、The Shadow World 和 Sea of Ashes，外界尚未见过。全部在您的帐户上解锁。",
+      "webtoon": "WEB SHARD 是我们的网络漫画。我们在发布之前完成的所有工作都先于公众向您开放。",
+      "games": "三个完整的浏览器游戏，免费，加上 Next Fest 的 Steam 演示。随心所欲地玩，您的保存生命在您帐户的云端。",
+      "universo": "对于传说爱好者：每个宇宙的地图、角色简介、尼娜电台配乐以及所有这些的作者。",
+      "artes": "这是官方艺术作品。下载您需要的内容。 VIP包不断增加。",
+      "ficha": "准备复印的情况说明书。适用于视频描述、文章或脚本。",
+      "duvidas": "有什么事就问我吧。如果这里没有答案，请写信给我们，我会立即转达。",
+      "temas": "告诉我你制作了什么样的内容，我会向你展示一个角度以及在哪里可以找到材料。选择一项："
+    },
+    "selos": {
+      "exclusivo": "创作者专属",
+      "inedito": "未发布",
+      "aberto": "打开",
+      "completo": "完成",
+      "online": "在线模式",
+      "steam": "Steam 下一场音乐节"
+    },
+    "cardapio": {
+      "servido": "为您服务",
+      "servir": "打开",
+      "abrir_steam": "在Steam上打开",
+      "pautas": "内容创意",
+      "pautas_nota": "有效的角度。使用、混合或跳过它们。"
+    },
+    "livros": {
+      "titulo": "书籍",
+      "chamada": "三个宇宙，公众尚未读过的章节",
+      "pratos": {
+        "lutas": {
+          "nome": "Illusion Fight",
+          "desc": "主线。金、杰克和尼娜身处一个模拟世界，战斗发生在模拟器中，痛苦是真实的。已解锁12章。"
+        },
+        "sombras": {
+          "nome": "The Shadow World",
+          "desc": "减号生来就带有标记，阴影也随之而来。与缺陷用两种声音讲述。 3章。"
+        },
+        "cinzas": {
+          "nome": "Sea of Ashes",
+          "desc": "十七岁，一身白裙，一个新郎带着三个死去的妻子。未发布的宇宙，仍在修订中。"
+        },
+        "contos": {
+          "nome": "幻象故事",
+          "desc": "短篇小说讲述了人物的过去。向所有人开放。"
+        }
+      },
+      "pautas": {
+        "1": {
+          "titulo": "三个宇宙，一位作者",
+          "texto": "通过阅读每个游戏的第一章来比较《Illusion Fight》（动作）、《The Shadow World》（恐怖）和《Sea of Ashes》（黑暗奇幻）的基调。"
+        },
+        "2": {
+          "titulo": "第一章 连读",
+          "texto": "实时阅读《Illusion Fight》第一章的摘录并做出反应。每个帖子最多 3 页。"
+        },
+        "3": {
+          "titulo": "婚礼变成契约",
+          "texto": "在《Sea of Ashes》中，新娘当着314人的面拆开了自己婚姻的十二条文章。为剪辑制作的场景。"
+        },
+        "4": {
+          "titulo": "性格理论",
+          "texto": "将故事与主线结合起来，构建有关杰克、尼娜和艾伦过去的理论。"
+        }
+      }
+    },
+    "webtoon": {
+      "titulo": "网络漫画",
+      "chamada": "WEB SHARD出现在公众面前",
+      "pratos": {
+        "webshard": {
+          "nome": "WEB SHARD",
+          "desc": "Illusion Fight 网络漫画，垂直滚动，英语、葡萄牙语和西班牙语。"
+        }
+      },
+      "pautas": {
+        "1": {
+          "titulo": "第一印象",
+          "texto": "现场阅读第一集并在屏幕上显示几页。"
+        },
+        "2": {
+          "titulo": "从书籍到网络漫画",
+          "texto": "将书中的场景与 WEB SHARD 中绘制的相同场景进行比较。"
+        },
+        "3": {
+          "titulo": "一部网络漫画，三种语言",
+          "texto": "从第一天起就以英语、葡萄牙语和西班牙语出版的格斗宇宙。"
+        }
+      }
+    },
+    "games": {
+      "titulo": "游戏",
+      "chamada": "三款完整游戏和 Steam 演示",
+      "pratos": {
+        "gangues": {
+          "nome": "LDI Gangues",
+          "desc": "建立一个帮派并占领马雷利亚的社区，在每个地区进行人群斗殴、搏击俱乐部和老板。"
+        },
+        "lendas": {
+          "nome": "Lendas do LDI",
+          "desc": "一款故事游戏。你选择你的静脉，你的战斗方式会改变故事的讲述方式。"
+        },
+        "trunfo": {
+          "nome": "LDI Top Trumps",
+          "desc": "收集战士，击败人工智能并与其他人在线对战。"
+        },
+        "steam": {
+          "nome": "Steam演示",
+          "desc": "Illusion Fight — 第 1 季演示。我们将于 10 月 19 日至 26 日参加 Steam Next Fest。"
+        }
+      },
+      "pautas": {
+        "1": {
+          "titulo": "从零到邻家老大",
+          "texto": "记录从第一场战斗到 Pista Boss 的 LDI Gangues 跑动。"
+        },
+        "2": {
+          "titulo": "每一条静脉，都有一个不同的故事",
+          "texto": "用两个不同的 Veins 玩 Lendas do LDI，并展示旁白如何变化。"
+        },
+        "3": {
+          "titulo": "挑战你的观众",
+          "texto": "打开在线 Top Trumps 并与观看的人对战。"
+        },
+        "4": {
+          "titulo": "下一场音乐节",
+          "texto": "将演示添加到 10 月 19 日至 26 日的 Steam Next Fest 报道中。"
+        }
+      }
+    },
+    "universo": {
+      "titulo": "宇宙与音乐",
+      "chamada": "故事背景、人物、尼娜电台和作者",
+      "pratos": {
+        "universos": {
+          "nome": "宇宙",
+          "desc": "每个宇宙的世界、规则和地图。"
+        },
+        "personagens": {
+          "nome": "人物",
+          "desc": "Illusion Fight 演员的个人资料。"
+        },
+        "radio": {
+          "nome": "尼娜电台",
+          "desc": "网站上播放宇宙的原始配乐。"
+        },
+        "autor": {
+          "nome": "作者",
+          "desc": "Isaias Leal：在游戏行业工作了近 10 年，他从 17 岁起就开始构建自己的宇宙。"
+        }
+      },
+      "pautas": {
+        "1": {
+          "titulo": "一个人创造的宇宙",
+          "texto": "书籍、网络漫画、游戏和配乐，全部由一位作者连接和创建。"
+        },
+        "2": {
+          "titulo": "背景音乐",
+          "texto": "使用 Radio Nina 作为阅读或游戏直播的配乐。"
+        },
+        "3": {
+          "titulo": "谁是谁",
+          "texto": "使用角色简介和官方艺术介绍演员阵容。"
+        }
+      }
+    },
+    "servicos": {
+      "temas": "我能谈什么？",
+      "artes": "艺术和新闻资料袋",
+      "ficha": "现成的情况说明书",
+      "duvidas": "向 NeoGuide 提问"
+    },
+    "artes": {
+      "eyebrow": "官方艺术",
+      "nota": "已清除您有关 Illusion Fight 的内容。点击即可下载。",
+      "baixar": "下载",
+      "itens": {
+        "banner-livro": "金·Illusion Fight",
+        "banner-webtoon": "三重奏·WEB SHARD",
+        "banner-games": "街机 · 游戏",
+        "banner-musica": "乐队·尼娜电台",
+        "capa-sombras": "盖·The Shadow World",
+        "capa-cinzas": "盖·Sea of Ashes",
+        "capa-contos": "封面·幻象故事",
+        "capa-webshard": "盖·WEB SHARD",
+        "ficha-kim": "人物表·金",
+        "ficha-jack": "角色表·杰克",
+        "ficha-nina": "人物表·妮娜",
+        "ficha-ryan": "人物表·瑞安"
+      }
+    },
+    "ficha": {
+      "eyebrow": "情况说明书",
+      "copiar_tudo": "复印整张纸",
+      "descricao_titulo": "简短说明",
+      "descricao": "Illusion Fight 是由 Isaias Leal 创建的自由动作世界：书籍、网络漫画、游戏和原创配乐，所有内容均在illusionfight.com 上连接，提供英语、葡萄牙语和西班牙语版本。该演示在 Steam 上进行，宇宙是 10 月 19 日至 26 日 Steam Next Fest 的一部分。第一季将于 2027 年推出。",
+      "itens": {
+        "nome": {
+          "rotulo": "名称",
+          "valor": "Illusion Fight (Lutas de Ilusão)"
+        },
+        "criador": {
+          "rotulo": "创作者",
+          "valor": "伊萨亚斯·莱尔"
+        },
+        "formato": {
+          "rotulo": "格式",
+          "valor": "书籍、网络漫画 (WEB SHARD)、游戏和原创配乐"
+        },
+        "jogos": {
+          "rotulo": "游戏",
+          "valor": "LDI Gangues、Lendas do LDI、LDI Top Trumps（在线）和迷你游戏"
+        },
+        "idiomas": {
+          "rotulo": "语言",
+          "valor": "英语、葡萄牙语和西班牙语"
+        },
+        "preco": {
+          "rotulo": "价格",
+          "valor": "免费，可选择订阅"
+        },
+        "nextfest": {
+          "rotulo": "Steam 下一场音乐节",
+          "valor": "2026 年 10 月 19 日至 26 日"
+        },
+        "lancamento": {
+          "rotulo": "发射",
+          "valor": "第一季 2027 年，日期待定"
+        },
+        "site": {
+          "rotulo": "网站",
+          "valor": "幻觉之战.com"
+        },
+        "steam": {
+          "rotulo": "Steam",
+          "valor": "store.steampowered.com/app/1876210"
+        }
+      }
+    },
+    "duvidas": {
+      "eyebrow": "询问NeoGuide",
+      "itens": {
+        "o_que_e": {
+          "p": "Illusion Fight是什么？",
+          "r": "由伊萨亚斯·莱尔 (Isaias Leal) 创建的动作宇宙。它最初是一本书，后来发展成为网络漫画、游戏和配乐，所有这些都在网站上连接起来。存在三个宇宙：Illusion Fight、The Shadow World 和 Sea of Ashes。"
+        },
+        "ano_todo": {
+          "p": "可用区域有多长？",
+          "r": "全年。第一季的全部内容都为您解锁，并且该区域不断获得新的章节、艺术和内容创意。你想什么时候回来就什么时候回来。"
+        },
+        "hiato": {
+          "p": "版本之间会有中断吗？",
+          "r": "是的。每三个月发布后有一个休息月。该月带来了同一作者的额外故事《The Shadow World》和《Sea of Ashes》。所以内容上永远不会有差距。"
+        },
+        "gratis": {
+          "p": "它对我的观众免费吗？",
+          "r": "是的。游戏和大部分故事都是免费的。有一个可选的订阅可以提前解锁章节。您可以免费获得早期访问权。"
+        },
+        "posso_falar": {
+          "p": "我可以说它的坏话吗？",
+          "r": "是的。批评是内容。没有人事先批准任何事情，也没有剧本。"
+        },
+        "republicar": {
+          "p": "我不能做什么？",
+          "r": "重新发布完整内容：整章、整集网络漫画或原始文件。摘录、屏幕截图以及每篇文章最多 3 页都可以。"
+        },
+        "prazo": {
+          "p": "我可以访问多久？",
+          "r": "时间显示在表格顶部。这取决于您的渠道规模，从 1 到 6 个月不等。可以续订。"
+        },
+        "idiomas": {
+          "p": "它有哪些语言版本？",
+          "r": "英语、葡萄牙语和西班牙语。在站点菜单中切换语言，所有内容都会随之变化。"
+        },
+        "lancamento": {
+          "p": "什么时候推出？",
+          "r": "第一季将于 2027 年推出；日期仍有待确认。"
+        },
+        "steam": {
+          "p": "Steam 上有什么？",
+          "r": "第 1 季页面（应用程序 1876210）和免费演示（应用程序 5188520）。将其添加到您的愿望清单对项目有很大帮助。"
+        },
+        "contato": {
+          "p": "我如何联系作者？",
+          "r": "写信至 lutasdeilusao@gmail.com。采访、问题、对特定艺术的要求：尽管问。"
+        }
+      }
+    },
+    "copiar": {
+      "copiar": "复制",
+      "copiado": "已复制"
+    },
+    "temas": {
+      "acesse": "打开这个",
+      "ano_todo": "该区域全年保持活跃，为您解锁第一季的全部内容，并且不断更新。如果现在不是录制的时间，请稍后再回来：会有新的东西在等待。",
+      "itens": {
+        "autor": {
+          "nome": "创作者的故事",
+          "fala": "Isaias Leal 在游戏行业工作了近 10 年，曾开发过《FNAF：Into the Pit》和《战神：斯巴达之子》，并发行了 50 多款游戏。他离开公司，独自构建了一个他从 17 岁起就开始书写的宇宙。非常适合幕后、职业和独立开发频道，以及任何喜欢关于人们为一个项目赌上一切的故事的人。"
+        },
+        "personagens": {
+          "nome": "人物的生活",
+          "fala": "每个主角都有各自的过去：尼娜，3 岁被收养；杰克从小就靠靠自行车送货维持生计。适合在阅读之前进行分析、理论和“谁是谁”视频。"
+        },
+        "contos": {
+          "nome": "一个故事开始",
+          "fala": "如果你想要一个独立的故事，那就选择一个故事。冠军艾伦展示了马雷利亚的有组织犯罪。 《战斗奏鸣曲》简短而直接。锁链解释了金的力量。现在全部都开放了。"
+        },
+        "principal": {
+          "nome": "主要故事",
+          "fala": "主线是《Illusion Fight》：金、杰克和尼娜在一个模拟器中发生战斗的世界里，痛苦是真实的。您将获得 12 个图书章节，并且每个网络漫画章节都会在发布前完成。非常适合阅读和第一印象。"
+        },
+        "temporada": {
+          "nome": "第一季及时间表",
+          "fala": "第 1 季于 2027 年开始，章节按顺序发布。每三个月发布一次后，就会有一个月的中断，即休息月。该月带来了来自同一作者的额外内容：The Shadow World 和 Sea of Ashes。这就是为什么他们住在主线旁边：总是有新的故事，而且你全年都有东西要报道。"
+        },
+        "games": {
+          "nome": "游戏",
+          "fala": "三个完整的免费浏览器游戏：LDI Gangues（整个城市的帮派斗殴）、Lendas do LDI（你的静脉改变故事）和带有在线模式的 Top Trumps。适合游戏玩法、观众挑战和 Steam Next Fest 报道。"
+        },
+        "musica": {
+          "nome": "音乐",
+          "fala": "网站内的尼娜电台播放着宇宙的原创配乐。还有一个关于金和杰克乐队的完整故事。适用于音乐频道、配乐反应并伴随背景音乐进行流式传输。"
+        },
+        "universo": {
+          "nome": "整个宇宙",
+          "fala": "同一作者的三个宇宙：Illusion Fight（动作）、The Shadow World（恐怖）和 Sea of Ashes（黑暗奇幻）。适合传说、比较和世界构建视频。"
+        }
+      },
+      "links": {
+        "autor": "创作者的故事",
+        "personagens": "人物简介",
+        "conto_nina": "我是尼娜——尼娜的过去",
+        "conto_jack": "因为杰克如此选择——杰克的过去",
+        "conto_alan": "艾伦，冠军——马雷利亚的有组织犯罪",
+        "conto_ryan": "战斗奏鸣曲",
+        "conto_correntes": "锁链",
+        "contos": "所有的幻想故事",
+        "livro": "Illusion Fight——主线",
+        "webtoon": "WEB SHARD — 网络漫画",
+        "calendario": "发布日历",
+        "sombras": "The Shadow World",
+        "cinzas": "Sea of Ashes",
+        "gangues": "LDI Gangues",
+        "lendas": "Lendas do LDI",
+        "trunfo": "在线Top Trumps",
+        "radio": "尼娜广播电台 — 原声带",
+        "conto_banda": "金和杰克的乐队",
+        "universos": "宇宙及其规则",
+        "historias_autor": "作者的故事——现实生活的章节"
+      }
+    },
+    "destaques": {
+      "meta_titulo": "创作者 — Illusion Fight",
+      "meta_desc": "创作者关于 Lutas de Ilusão 的视频、帖子和评论：小说、网络漫画、音乐和游戏。",
+      "eyebrow": "创作者",
+      "titulo": "由创作者制作",
+      "sub": "制作有关 Lutas de Ilusão 的内容的创作者会显示在此处，并附有姓名、昵称以及他们所制作内容的链接。",
+      "form_titulo": "提交您的内容",
+      "form_sub": "制作了有关该项目的视频、帖子或直播？发送链接。我会观看它，一旦获得批准，它就会在这里展示。",
+      "link": "内容链接",
+      "nome": "你的名字",
+      "arroba": "你的手柄",
+      "rede": "平台",
+      "outra": "其他",
+      "enviar": "发送链接",
+      "enviando": "正在发送...",
+      "enviado": "明白了！我一看到它，它就出现在这里。",
+      "erro_link_invalido": "链接无效。请复制以 https:// 开头的完整地址。",
+      "erro_repetido": "该链接已经发送。",
+      "erro_muitos_pendentes": "您已经有很多链接在等待。一旦我看到它们，你就可以发送更多。",
+      "erro_sem_nome": "添加您的名字。",
+      "erro_sem_permissao": "只有创作者才能提交内容。",
+      "erro_generico": "现在无法发送。再试一次。",
+      "meus": "您的意见",
+      "status_pendente": "审核中",
+      "status_aprovado": "已批准",
+      "status_recusado": "未获批准",
+      "vitrine": "精选",
+      "vazio": "第一个创作者内容很快就会出现在这里。",
+      "selo": "精选",
+      "ver": "手表"
+    },
+    "boasvindas": {
+      "eyebrow": "欢迎",
+      "titulo": "这个空间是你的",
+      "texto": "欢迎！该区域专供内容创作者使用。它始终在不断改进，因此您的反馈意义重大：哪些有效、哪些缺失、您希望在此处看到哪些。",
+      "aviso": "公众还无法访问此列表中的任何内容。你做。您可以随意阅读、玩耍和创建内容。",
+      "itens": {
+        "webshard": {
+          "titulo": "WEB SHARD：第 2、3 和 4 章",
+          "texto": "Lutas de Ilusão 网络漫画。公众只读第一章。"
+        },
+        "herois": {
+          "titulo": "城市英雄",
+          "texto": "宇宙喜剧系列，尚未向公众发行。"
+        },
+        "livro": {
+          "titulo": "小说：至第六章",
+          "texto": "Lutas de Ilusão 的主要故事情节。公众只读第一章。"
+        },
+        "contos": {
+          "titulo": "幻象故事：全部",
+          "texto": "全7篇短篇小说。 11 月 1 日不对公众开放；对你来说，他们保持开放。"
+        },
+        "games": {
+          "titulo": "比赛进行中",
+          "texto": "除了 3 款首发游戏外，每款游戏都仍在开发中。"
+        }
+      },
+      "feedback": "如果你已经有话想说，那就说吧。如果您制作有关该项目的内容，请发送链接：它会出现在门户上。",
+      "mandar_feedback": "发送反馈",
+      "enviar_conteudo": "提交我的内容"
+    },
+    "presskit": {
+      "eyebrow": "新闻资料袋",
+      "titulo": "下载完整的新闻资料袋",
+      "texto": "一个文件，其中包含每件作品和短篇故事的徽标、横幅、封面、角色表、每款游戏和 WEB SHARD 的现成艺术作品（16:9、4:5 和 9:16，3 种语言）、LDI Gangues 战士、Top Trumps 卡片、WEB SHARD 页面和现成文本：宇宙、作品、游戏、角色和作者的摘要、情况说明书和使用规则，有英语、葡萄牙语和西班牙语版本。",
+      "baixar": "下载新闻资料袋（.zip，30 MB）",
+      "drive": "Google Drive 上的完整高分辨率套件"
+    }
+  },
+  "site": {
+    "nome_curto": "Illusion Fight",
+    "login": {
+      "titulo": "登录",
+      "subtitulo": "访问您的 SDR 账户",
+      "email": "电子邮件",
+      "senha": "密码",
+      "entrar": "登录",
+      "entrando": "正在登录...",
+      "sem_conta": "没有帐户？",
+      "cadastrar_link": "注册",
+      "erro": "登录错误",
+      "credenciais_invalidas": "电子邮件或密码错误。",
+      "erro_generico": "现在无法登录。稍后再试一次。",
+      "esqueci": "忘记密码",
+      "esqueci_erro": "忘记密码？获取创建新链接的链接。",
+      "recuperar_titulo": "新密码",
+      "recuperar_sub": "输入您的帐户电子邮件。我们将向您发送一个用于创建新密码的链接。",
+      "enviar_link": "发送链接",
+      "enviando": "正在发送...",
+      "link_enviado": "完成！如果该电子邮件帐户存在，则链接即将发送。也检查一下你的垃圾邮件。",
+      "voltar_entrar": "返回登录",
+      "nova_senha_titulo": "创建您的密码",
+      "nova_senha_sub": "为您的帐户选择一个新密码。",
+      "nova_senha": "新密码",
+      "salvar_senha": "保存并登录",
+      "senha_curta": "您的密码至少需要 6 个字符。"
+    },
+    "cadastro": {
+      "titulo": "免费帐户",
+      "beneficios": {
+        "top": [
+          {
+            "icone": "📖",
+            "titulo": "提前15天更新新章节",
+            "texto": "故事和 WEB SHARD 在公众面前传达给您。"
+          },
+          {
+            "icone": "🌑",
+            "titulo": "The Shadow World",
+            "texto": "没有帐户的人永远看不到的故事。"
+          },
+          {
+            "icone": "🎮",
+            "titulo": "每场游戏都会保存您的进度",
+            "texto": "LDI Gangues、LDI Legends 和 Top Trumps，在任何设备上。"
+          },
+          {
+            "icone": "🃏",
+            "titulo": "您个人资料中的卡片收藏",
+            "texto": "套牌、收藏和在线 Top Trumps 比赛。"
+          }
+        ],
+        "mais_titulo": "您的帐户还会保留",
+        "mais": [
+          "新歌提前1个月公开",
+          "您个人资料上的成就和统计数据",
+          "您的 Nina 广播电台播放列表",
+          "每个故事中你停在的地方",
+          "新章节发布时的电子邮件"
+        ],
+        "selo": "永久免费·无广告·无数据出售"
+      },
+      "subtitulo": "在任何设备上保存您的进度、卡片和成就。",
+      "nome": "我们应该称呼您什么（可选）",
+      "ctx_gangue": "您的帮派 {nome} 来了：在任何设备上都具有相同的级别、相同的现金。",
+      "ctx_gangue_sem_nome": "在任何设备上，您的煤矸石进度都会随之而来。",
+      "ctx_leitura": "我们会保存您的位置，并在新章节发布时通知您。",
+      "ctx_titulo": "免费，20 秒",
+      "email": "电子邮件",
+      "telefone": "电话",
+      "senha": "密码",
+      "confirmar_senha": "确认密码",
+      "cadastrar": "注册",
+      "cadastrando": "正在注册...",
+      "ja_tem_conta": "已经有帐户？",
+      "entrar_link": "登录",
+      "email_invalido": "电子邮件无效",
+      "telefone_invalido": "电话号码必须至少有 10 位数字",
+      "senha_curta": "密码必须至少有 6 个字符",
+      "senhas_diferem": "密码不匹配",
+      "pais": "国家",
+      "pais_selecione": "选择您所在的国家/地区",
+      "pais_obrigatorio": "请选择您所在的国家/地区",
+      "sucesso": "检查您的电子邮件以确认您的注册。",
+      "erro_perfil": "帐户已创建，但保存个人资料时出错。请再试一次。",
+      "confirme_titulo": "检查您的电子邮件",
+      "confirme_mensagem": "我们向您的电子邮件地址发送了确认链接。打开您的收件箱并单击链接以激活您的帐户。",
+      "privacidade_aviso": "您的帐户仅用于保存您的游戏进度和历史记录。我们不会使用您的数据来训练人工智能，我们不会将数据出售给第三方，并且该网站没有广告或任何类型的基于数据的货币化。",
+      "nome_obrigatorio": "输入你的名字",
+      "email_ja_existe": "该电子邮件已经有一个帐户。尝试登录。",
+      "erro_generico": "目前无法创建帐户。稍后再试一次。"
+    },
+    "leaderboard": {
+      "titulo": "全球排名",
+      "subtitulo": "LDI 宇宙中最好的 Top Trumps 玩家",
+      "abas": {
+        "toptrumps": "Top Trumps",
+        "quiz": "测验",
+        "geral": "一般",
+        "cuidadores": "看护者"
+      },
+      "badges_label": "徽章",
+      "vitorias": "获胜",
+      "derrotas": "损失",
+      "cartas": "卡片",
+      "pontos": "分",
+      "sem_rank": "您还没有排名。",
+      "sem_cuidadores": "还没有管理员注册。领养玉子！",
+      "sem_cuidador_voce": "您还没有排名。领养并照顾玉子！",
+      "carregando": "正在加载..."
+    },
+    "perfil": {
+      "abas": [
+        "成就",
+        "竞技场",
+        "收藏",
+        "账户",
+        "奖励",
+        "玉越"
+      ],
+      "sair": "退出",
+      "admin_label": "管理员",
+      "admin_reset_btn": "[重置成就]",
+      "admin_reset_confirm_titulo": "⚠️重置成就",
+      "admin_reset_confirm_desc": "这将删除您所有已解锁的成就和解锁记录。此操作是不可逆转的。",
+      "admin_reset_confirmar": "是的，重置",
+      "admin_reset_cancelar": "取消",
+      "admin_reset_resetando": "正在重置...",
+      "meu_perfil": "我的个人资料",
+      "abas_conquistas": "成就",
+      "abas_gangues": "煤矸石",
+      "abas_colecao": "顶级王牌",
+      "abas_conta": "账户",
+      "abas_tamagoshi": "玉越",
+      "tier_ranqueado": "排名",
+      "tier_elite": "祖传",
+      "conta_titulo": "账户信息",
+      "conta_nome": "名称",
+      "conta_email": "电子邮件",
+      "conta_tier": "等级",
+      "conta_pais": "国家",
+      "billing_titulo": "订阅",
+      "billing_no_subscription": "这里的一切都是免费的。订阅即将开放。",
+      "billing_expired": "您的订阅已过期。",
+      "billing_ver_planos": "了解更多",
+      "billing_plan": "计划",
+      "billing_next_charge": "下次充电",
+      "billing_access_until": "访问直到",
+      "billing_dias_restantes": "{n} 剩余天数",
+      "billing_cancelar_btn": "取消订阅",
+      "billing_cancelando": "正在取消...",
+      "billing_renovar_btn": "续订",
+      "billing_renovando": "正在重定向...",
+      "billing_confirm_cancel": "确认取消？您的访问权限将持续到付费期结束。",
+      "billing_cancel_success": "预定取消。访问权限一直保持到该期间结束。",
+      "billing_error": "错误",
+      "billing_status_active": "活跃",
+      "billing_status_canceled": "已取消（访问期结束前）",
+      "billing_status_past_due": "待付款",
+      "billing_status_expired": "已过期",
+      "billing_status_none": "没有订阅",
+      "share_titulo": "每月成就",
+      "share_desc": "本月在 X、YouTube、TikTok 或任何网络上共享 LDI？粘贴审核链接即可获得成就🔥",
+      "share_aprovado": "✓ 本月批准股份。下个月回来吧！",
+      "share_pendente": "⏳ 链接已发送 — 正在审核中。",
+      "share_rejeitado": "✗ 链接被拒绝。",
+      "share_ja_enviou": "您本月已经发送了链接。",
+      "share_placeholder": "https://x.com/yourprofile/status/...",
+      "share_enviar": "提交审核",
+      "progresso_titulo": "你的进步",
+      "progresso_100_parabens": "恭喜！您已完成所有进度！",
+      "progresso_resgatando": "声称...",
+      "progresso_resgatar": "领取奖励（500 DIX）",
+      "progresso_ja_resgatou": "奖励已领取！ +500 迪克斯",
+      "tama_carregando": "正在加载...",
+      "tama_meu_tamagoshi": "🥚 我的玉子",
+      "tama_sem_tamagoshi": "你还没有玉子。",
+      "tama_ir_pegar": "🥚 去拿你的玉子",
+      "tama_limite_trocas": "贸易限额：",
+      "tama_free_troca": "每 3 个月 1 次",
+      "tama_elite_troca": "每月2次（间隔15天）",
+      "tama_propor_troca": "[ 提议贸易 ]",
+      "tama_gerando": "正在生成...",
+      "tama_input_key": "粘贴 8 个字符的密钥...",
+      "tama_confirmar_troca": "[ 确认交易 ]",
+      "tama_confirmando": "正在确认...",
+      "tama_sua_key": "您的密钥（24 小时内有效）：",
+      "tama_clique_copiar": "点击复制",
+      "tama_badges_titulo": "🏅 获得徽章",
+      "tama_fama_titulo": "🏛️名人堂",
+      "tama_sem_nome": "没有名字",
+      "tama_jogar": "🎮 玩玉子",
+      "troca_erro_vivo": "只能交易活玉子",
+      "troca_key_gerada": "密钥已生成！与其他玩家分享",
+      "troca_cole_key": "先粘贴密钥",
+      "troca_confirmada": "交易确认！ {emoji} {nome} 到达：{fala}",
+      "troca_nova_criatura": "新生物",
+      "troca_key_copiada": "密钥已复制！",
+      "fama_badges": "{n} 徽章",
+      "slot_1": "插槽1",
+      "slot_2": "插槽2",
+      "troca_notif_ver": "查看玉子",
+      "gangues_titulo": "🥊 LDI 帮派",
+      "gangues_inimigos": "解锁的敌人",
+      "gangues_sem_fichas": "还没有角色表——创建你的战斗机！",
+      "gangues_ir_para": "前往 LDI 帮派 →",
+      "gangues_atributos": "属性",
+      "colecao_season_1": "第一季",
+      "colecao_season_2": "第二季",
+      "colecao_coming_soon": "即将推出",
+      "colecao_obtidas": "获得",
+      "colecao_faltando": "失踪",
+      "colecao_obs": "灰色的卡片正在等待被发现。玩 Top Trumps 单人游戏来解锁它们！",
+      "conquistas_secreto": "秘密成就",
+      "conquistas_desbloqueado": "✓ 解锁",
+      "conquistas_bloqueado": "🔒 已锁定",
+      "gangues_bairros": "积木",
+      "gangues_trofeus": "奖杯",
+      "gangues_cartas": "卡片",
+      "gangues_nivel": "顶级"
+    }
+  },
+  "institucional": {
+    "indice": "在此页面上",
+    "voltar": "回到家",
+    "email_rotulo": "电子邮件",
+    "termos": {
+      "metaTitulo": "使用条款 | Illusion Fight",
+      "metaDescricao": "Terms of use for illusionfight.com: free content, optional account, community rules and rights over the Illusion Fight works.",
+      "titulo": "使用条款",
+      "vigencia": "2026 年 12 月 11 日生效",
+      "intro": "These terms apply to anyone using illusionfight.com (Illusion Fight / Lutas de Ilusão).使用该网站即表示您同意它们。如果您不同意，请不要使用它。",
+      "secoes": [
+        {
+          "id": "贝塔",
+          "titulo": "该网站处于测试阶段",
+          "p": [
+            "该网站正处于公开测试阶段，直到 2027 年正式推出。情况可能会发生变化、暂时离线或显示错误。如果您发现问题，请通过联系页面上的电子邮件告诉我们。"
+          ]
+        },
+        {
+          "id": "免费",
+          "titulo": "免费内容",
+          "p": [
+            "现场漫画、故事、游戏和音乐都是免费的。阅读、玩耍或聆听我们不收取任何费用。未来可能会推出可选订阅；如果这样做，它将有自己的规则，并提前宣布。"
+          ]
+        },
+        {
+          "id": "孔塔",
+          "titulo": "账户",
+          "p": [
+            "该帐户是可选的且免费的。您对您使用的电子邮件和密码以及使用您的帐户进行的操作负责。我们可能会暂停用于欺诈、滥用或破坏网站或其他人的帐户。"
+          ]
+        },
+        {
+          "id": "孔杜塔",
+          "titulo": "社区规则",
+          "li": [
+            "请勿尝试破解、删除或利用网站和游戏中的缺陷。",
+            "请勿使用机器人来夸大选票、排名或统计数据。",
+            "尊重网站上任何互动空间中的其他人。"
+          ]
+        },
+        {
+          "id": "迪雷托斯",
+          "titulo": "作品的权利",
+          "p": [
+            "Illusion Fight, its characters, stories, comics, games, music and art belong to the author, Isaias Leal.您可以分享注明来源的链接和简短摘录。未经许可，不得复制、出售或转载作品。",
+            "部分艺术作品是在作者的指导下借助人工智能工具制作的。"
+          ]
+        },
+        {
+          "id": "分类法",
+          "titulo": "年龄指导",
+          "p": [
+            "有些作品带有打斗、暴力或粗俗语言的年龄提示。请尊重每件作品的通知。"
+          ]
+        },
+        {
+          "id": "穆丹卡斯",
+          "titulo": "这些条款的变更",
+          "p": [
+            "如果这些条款发生变化，新版本将在此页面上发布并更新生效日期。"
+          ]
+        },
+        {
+          "id": "康塔托",
+          "titulo": "联系方式",
+          "p": [
+            "有关这些条款的问题：lutasdeilusao@gmail.com。"
+          ]
+        }
+      ]
+    },
+    "privacidade": {
+      "metaTitulo": "隐私政策 | Illusion Fight",
+      "metaDescricao": "illusionfight.com 如何处理您的数据：可选帐户、无广告、无数据销售、仅在您同意的情况下使用 Google Analytics。",
+      "titulo": "隐私政策",
+      "vigencia": "2026 年 12 月 11 日生效",
+      "intro": "本页解释了illusionfight.com 使用哪些数据以及原因。 LDI Tama 应用程序在 /tama/privacidade 上有自己的政策。",
+      "secoes": [
+        {
+          "id": "简历",
+          "titulo": "总结",
+          "li": [
+            "该网站不显示广告，也不出售任何数据。",
+            "该帐户是可选的：您无需帐户即可阅读、播放和收听。",
+            "如果您创建帐户，我们会存储您的电子邮件和游戏进度。",
+            "仅当您接受 cookie 时，Google Analytics 才会开启。",
+            "您可以随时要求我们删除您的帐户和数据。"
+          ]
+        },
+        {
+          "id": "达多斯",
+          "titulo": "我们使用什么数据",
+          "p": [
+            "没有帐户：某些游戏的进度和您的偏好（语言、声音）保存在您自己的浏览器中。",
+            "拥有帐户：您的电子邮件、密码（由登录服务安全存储）以及您的游戏进度和成就，以便您可以在任何设备上继续。",
+            "您在页面上留下的反应和投票会被记录下来，以显示人们的想法。"
+          ]
+        },
+        {
+          "id": "饼干",
+          "titulo": "Cookie 和统计数据",
+          "p": [
+            "我们使用 Google Analytics 来了解哪些页面和游戏最常使用。它仅在您接受 cookie 通知后运行。如果您拒绝，该网站将继续正常运行。"
+          ]
+        },
+        {
+          "id": "特尔塞罗斯",
+          "titulo": "我们使用的服务",
+          "p": [
+            "帐户和数据库托管在 Supabase 上。该网站托管在 GitHub Pages 上，大量文件（图像和音频）由 Cloudflare 提供。这些服务处理数据只是为了使网站正常运行。"
+          ]
+        },
+        {
+          "id": "排除",
+          "titulo": "如何删除您的数据",
+          "p": [
+            "要删除您的帐户及其关联数据，请使用帐户电子邮件发送至 lutasdeilusao@gmail.com。我们会在 30 天内回复并删除。当您在浏览器中清除网站数据时，仅保存在浏览器中的数据将被删除。"
+          ]
+        },
+        {
+          "id": "克里安卡斯",
+          "titulo": "儿童和青少年",
+          "p": [
+            "除了帐户电子邮件之外，该网站不要求任何数据，这是可选的。家长或监护人可以通过以下电子邮件请求删除帐户。"
+          ]
+        },
+        {
+          "id": "穆丹卡斯",
+          "titulo": "本政策的变更",
+          "p": [
+            "如果网站开始以不同方式处理数据，我们会在更改之前更新此页面及其生效日期。"
+          ]
+        },
+        {
+          "id": "康塔托",
+          "titulo": "联系方式",
+          "p": [
+            "任何隐私问题：lutasdeilusao@gmail.com。"
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "metaTitulo": "常见问题 | Illusion Fight",
+      "metaDescricao": "Quick answers about Illusion Fight: is it free, do I need an account, when is the launch, where to play and in which languages.",
+      "titulo": "常见问题",
+      "vigencia": "更新于 2026 年 12 月 11 日",
+      "intro": "The most common questions about the site and the Illusion Fight universe.",
+      "secoes": [
+        {
+          "id": "免费",
+          "titulo": "免费吗？",
+          "p": [
+            "是的，100%。现场漫画、故事、游戏和音乐都是免费的，没有广告，没有卡片。"
+          ]
+        },
+        {
+          "id": "孔塔",
+          "titulo": "我需要一个帐户吗？",
+          "p": [
+            "不需要。该帐户是免费且可选的；它会保存您的进度，以便您可以在任何设备上继续。"
+          ]
+        },
+        {
+          "id": "兰卡门托",
+          "titulo": "什么时候正式上线？",
+          "p": [
+            "2027 年。在此之前，该网站将处于公开测试阶段：您现在就可以阅读和玩游戏，并且内容会不断增长。"
+          ]
+        },
+        {
+          "id": "乔加尔",
+          "titulo": "我在哪里玩？",
+          "p": [
+            "在您的浏览器中访问illusionfight.com/games，无需下载任何内容。它适用于电脑和手机。"
+          ]
+        },
+        {
+          "id": "习语",
+          "titulo": "哪些语言？",
+          "p": [
+            "葡萄牙语、英语和西班牙语。在页面顶部切换语言。"
+          ]
+        },
+        {
+          "id": "暗杀",
+          "titulo": "会有订阅吗？",
+          "p": [
+            "对于任何想要支持该项目的人来说，可选订阅仍然存在。目前它还没有发售，也不收取任何费用。"
+          ]
+        },
+        {
+          "id": "奎姆",
+          "titulo": "Illusion Fight是谁制造的？",
+          "p": [
+            "Isaias Leal，创造这个宇宙已有 23 年了。完整的故事位于作者页面。"
+          ]
+        },
+        {
+          "id": "阿朱达尔",
+          "titulo": "我能提供什么帮助吗？",
+          "p": [
+            "通过阅读、玩耍、与朋友分享以及订阅免费时事通讯。发现错误？通过联系页面上的电子邮件告诉我们。"
+          ]
+        }
+      ]
+    },
+    "contato": {
+      "metaTitulo": "联系我们 | Illusion Fight",
+      "metaDescricao": "Talk to Illusion Fight: questions, site bugs, partnerships, press and requests about your data.",
+      "titulo": "联系方式",
+      "vigencia": "",
+      "intro": "想和我们谈谈吗？电子邮件是最快的方式。",
+      "secoes": [
+        {
+          "id": "电子邮件",
+          "titulo": "电子邮件",
+          "p": [
+            "写信至 lutasdeilusao@gmail.com。它适用于解决网站或游​​戏中的问题、错误、合作伙伴关系、媒体和有关您的数据的请求。"
+          ]
+        },
+        {
+          "id": "错误",
+          "titulo": "发现错误？",
+          "p": [
+            "告诉我们发生了什么、在哪个页面、在哪个设备上。屏幕截图有很大帮助。"
+          ]
+        },
+        {
+          "id": "雷德斯",
+          "titulo": "社交媒体",
+          "p": [
+            "官方社交帐户的链接位于每个页面的页脚中。"
+          ]
+        }
+      ]
+    }
+  },
+  "cookie": {
+    "text": "本网站使用技术和第三方 cookie（YouTube、TikTok、X）来正常运行。继续浏览即表示您同意这一点。",
+    "accept": "知道了"
+  },
+  "runtime": {
+    "steam_demo_purchases_unavailable": "此 Steam 演示中不支持购买。",
+    "steam_demo_online_notice": "该演示需要互联网连接。",
+    "shell_voltar_games": "返回游戏",
+    "shell_fechar": "戒烟",
+    "shell_fechar_confirmar": "退出 Illusion Fight 演示吗？",
+    "shell_fechar_manual": "无法自动退出。使用 Alt+F4 或窗口的 X。"
+  },
+  "nav": {
+    "compartilhar": "分享此页面",
+    "link_copiado": "链接已复制！",
+    "links": {
+      "watch": "手表",
+      "webtoon": "漫画",
+      "historias": "故事",
+      "musicas": "音乐",
+      "games": "游戏",
+      "loja": "商店",
+      "mundo": "宇宙",
+      "autor": "作者",
+      "creators": "创作者",
+      "calendario": "日历",
+      "assinar": "100%免费",
+      "agradecimentos": "谢谢你"
+    },
+    "cta": "免费帐户",
+    "aria": {
+      "menu": "打开菜单",
+      "search": "搜索",
+      "language": "选择网站语言",
+      "fechar_menu": "关闭菜单"
+    },
+    "languages": {
+      "pt": "葡萄牙语",
+      "es": "西班牙语",
+      "en": "英语"
+    },
+    "perfil": {
+      "plano": {
+        "free": "免费账户",
+        "elite": "精英"
+      }
+    },
+    "ver_como": {
+      "titulo": "查看为",
+      "admin": "管理员",
+      "usuario": "用户"
+    }
+  },
+  "footer": {
+    "columns": [
+      {
+        "title": "导航",
+        "links": [
+          {
+            "label": "漫画",
+            "to": "/网络漫画/"
+          },
+          {
+            "label": "故事",
+            "to": "/历史/"
+          },
+          {
+            "label": "音乐",
+            "to": "/音乐/"
+          },
+          {
+            "label": "宇宙",
+            "to": "/宇宙/"
+          }
+        ]
+      },
+      {
+        "title": "宇宙",
+        "links": [
+          {
+            "label": "人物",
+            "to": "/人物角色/"
+          },
+          {
+            "label": "游戏",
+            "to": "/游戏/"
+          },
+          {
+            "label": "手表",
+            "to": "/观看/"
+          },
+          {
+            "label": "排行榜",
+            "to": "/排行榜/"
+          },
+          {
+            "label": "日历",
+            "to": "/日历/"
+          }
+        ]
+      },
+      {
+        "title": "关于",
+        "links": [
+          {
+            "label": "100%免费",
+            "to": "/阿西纳尔/"
+          },
+          {
+            "label": "关于作者",
+            "to": "/作者/"
+          },
+          {
+            "label": "时事通讯",
+            "href": "时事通讯"
+          },
+          {
+            "label": "联系方式",
+            "to": "/联系/"
+          },
+          {
+            "label": "常见问题解答",
+            "to": "/常见问题解答/"
+          },
+          {
+            "label": "使用条款",
+            "to": "/特莫斯/"
+          },
+          {
+            "label": "隐私",
+            "to": "/隐私/"
+          },
+          {
+            "label": "项目如何存在",
+            "to": "/库斯托斯/"
+          }
+        ]
+      }
+    ],
+    "copyright": "© 2026 Illusion Fight · By: Isaias Leal · Art generated with AI assistance"
+  },
+  "pages": {
+    "helmet": {
+      "home": "Illusion Fight — 100% 的痛苦是真实的",
+      "musicas": "音乐 — Illusion Fight",
+      "livro": "书 — Illusion Fight",
+      "webtoon": "WEB SHARD — Illusion Fight",
+      "mundo": "世界 — Illusion Fight",
+      "autor": "作者 — Illusion Fight",
+      "personagens": "角色 — Illusion Fight",
+      "assinar": "100% 免费 — Illusion Fight",
+      "personagem_nao_encontrado": "未找到角色 — Illusion Fight",
+      "capitulo_nao_encontrado": "未找到章节 — Illusion Fight"
+    },
+    "notFound": {
+      "titulo": "找不到页面 — Illusion Fight",
+      "mensagem": "该页面不存在。",
+      "escolha": "你想去哪里？",
+      "ir_home": "主页",
+      "ir_quadrinhos": "漫画",
+      "ir_games": "游戏",
+      "ir_historias": "故事"
+    }
+  }
+}

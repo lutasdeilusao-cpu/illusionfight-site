@@ -53,7 +53,7 @@ export default function Login({ destino, outraPagina, seletor }) {
           setErro(t('site.login.credenciais_invalidas'))
           setErrouSenha(true)
         } else {
-          setErro(error.message || t('site.login.erro_generico'))
+          setErro((!NA_LOJA && error.message) || t('site.login.erro_generico'))
         }
         return
       }
@@ -110,7 +110,7 @@ export default function Login({ destino, outraPagina, seletor }) {
 
   return (
     <section className="auth-page">
-      <Helmet><title>{`${t('site.login.titulo')} — Illusion Fight`}</title></Helmet>
+      <Helmet><title>{`${t('site.login.titulo')} — ${NA_LOJA ? t('store.marca') : 'Illusion Fight'}`}</title></Helmet>
       <div className="auth-card">
         {modo === 'entrar' && (
           <>

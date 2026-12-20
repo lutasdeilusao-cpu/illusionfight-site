@@ -87,7 +87,7 @@ export default function StoreConta() {
           </div>
         </div>
         <dl className="ls-perfil__numeros">
-          <div><dt>XP</dt><dd>{s.xp}</dd></div>
+          <div><dt>{t('store.campos.xp')}</dt><dd>{s.xp}</dd></div>
           <div><dt>{t('store.conta.jogos')}</dt><dd>{biblioteca.length}</dd></div>
           <div><dt>{t('store.conta.conquistas')}</dt><dd>{s.conquistas.length}/{CONQUISTAS.length}</dd></div>
         </dl>
@@ -214,7 +214,7 @@ export default function StoreConta() {
                   <span className="ls-desejo-item__info">
                     <Selos jogo={jogo} />
                     <span className="ls-card__nome">{nomeDoJogo(jogo, locale)}</span>
-                    <span className="ls-card__generos">{t('store.conta.comprado_em', { data: new Date(em).toLocaleDateString(locale === 'en' ? 'en-US' : locale === 'es' ? 'es-ES' : 'pt-BR') })}</span>
+                    <span className="ls-card__generos">{t('store.conta.comprado_em', { data: new Date(em).toLocaleDateString(locale) })}</span>
                     {real && <span className="ls-card__generos">{t('store.creem.real.selo')}</span>}
                   </span>
                 </Link>

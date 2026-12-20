@@ -90,7 +90,7 @@ export default function Cadastro({ destino, outraPagina, seletor }) {
     // pessoa já estava usando (padrão inglês, ou o que ela trocou no
     // menu antes de decidir criar conta) — é o que passa a persistir daqui
     // pra frente, em vez do idioma resetar a cada nova visita sem login.
-    const dadosPerfil = { nome: form.nome.trim() || email.split('@')[0].slice(0, 30), locale, origem: runtimePlatform.isSteamDemo ? 'steam' : 'web' }
+    const dadosPerfil = { nome: form.nome.trim() || email.split('@')[0].slice(0, 30), locale: ['pt', 'es', 'en'].includes(locale) ? locale : 'en', ...(NA_LOJA && { store_locale: locale }), origem: runtimePlatform.isSteamDemo ? 'steam' : 'web' }
     guardarPendente(dadosPerfil)
 
     try {
@@ -112,7 +112,7 @@ export default function Cadastro({ destino, outraPagina, seletor }) {
           return
         }
         trackEvent('signup_error', { error_code: error.code || 'signup_failed' })
-        setErro(error.message || t('site.cadastro.erro_generico'))
+        setErro((!NA_LOJA && error.message) || t('site.cadastro.erro_generico'))
         return
       }
 
@@ -178,7 +178,7 @@ export default function Cadastro({ destino, outraPagina, seletor }) {
   if (precisaConfirmar) {
     return (
       <section className="auth-page">
-        <Helmet><title>{`${t('site.cadastro.confirme_titulo')} — Illusion Fight`}</title></Helmet>
+        <Helmet><title>{`${t('site.cadastro.confirme_titulo')} — ${NA_LOJA ? t('store.marca') : 'Illusion Fight'}`}</title></Helmet>
         <div className="auth-card">
           <h1 className="auth-titulo">{t('site.cadastro.confirme_titulo')}</h1>
           <p className="auth-sub">{t('site.cadastro.confirme_mensagem')}</p>
@@ -192,7 +192,7 @@ export default function Cadastro({ destino, outraPagina, seletor }) {
 
   return (
     <section className="auth-page">
-      <Helmet><title>{`${t('site.cadastro.titulo')} — Illusion Fight`}</title></Helmet>
+      <Helmet><title>{`${t('site.cadastro.titulo')} — ${NA_LOJA ? t('store.marca') : 'Illusion Fight'}`}</title></Helmet>
       <div className="auth-card">
         <h1 className="auth-titulo">{t('site.cadastro.titulo')}</h1>
         {seletor || (contexto

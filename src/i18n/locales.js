@@ -1,3 +1,4 @@
+import { IDIOMAS_LOJA } from './idiomasLoja'
 import { NA_LOJA } from '../lib/storeHost'
 /* ══════════════════════════════════════════════════════════════
    i18n — carregamento por idioma e por área
@@ -62,10 +63,31 @@ const AREAS = {
   },
 }
 
-export const LOCALES_DISPONIVEIS = Object.keys(CORE)
+export const LOCALES_DISPONIVEIS = NA_LOJA ? IDIOMAS_LOJA : Object.keys(CORE)
+
+async function pacoteLoja(id) {
+  const loja = await import(`./store/${id}.json`)
+  if (!CORE[id]) return loja.default
+  const [core, creators] = await Promise.all([CORE[id](), AREAS.creators[id]()])
+  return { ...core.default, ...creators.default, ...loja.default }
+}
+
+function completar(base, local) {
+  const dados = { ...base, ...local }
+  for (const k of Object.keys(base)) {
+    if (local[k] && base[k] && typeof base[k] === 'object' && !Array.isArray(base[k])) {
+      dados[k] = completar(base[k], local[k])
+    }
+  }
+  return dados
+}
 
 /** Núcleo do idioma. Resolve para 'pt' se pedirem um idioma que não existe. */
 export async function carregarCore(locale) {
+  if (NA_LOJA) {
+    const [base, local] = await Promise.all([pacoteLoja('en'), pacoteLoja(locale)])
+    return locale === 'en' ? base : completar(base, local)
+  }
   const load = CORE[locale] || CORE.pt
   return (await load()).default
 }
@@ -97,8 +119,8 @@ export async function carregarArea(area, locale) {
  *  O catálogo /games usa site.games.*, que mora no núcleo; só as
  *  telas de dentro (/games/algum-jogo) precisam do pedaço pesado. */
 export function areaDaRota(pathname) {
+  if (NA_LOJA) return null
   if (pathname.startsWith('/creators')) return 'creators'
-  if (NA_LOJA) return 'store'
   if (/^\/games\/toptrumps(\/(confronto|v2))?\/?$/.test(pathname)) return 'confronto'
   if (pathname.startsWith('/games/ldi-arena')) return 'prototype'
   if (/^\/games\/ldi(\/|$)/.test(pathname)) return 'lendas'
@@ -115,6 +137,7 @@ export function areaDaRota(pathname) {
 }
 
 export const LOCALE_LABELS = {
+  ...(NA_LOJA && { fr: 'FR', ja: 'JA', ko: 'KO', 'zh-Hans': '简', 'zh-Hant': '繁' }),
   pt: 'PT',
   es: 'ES',
   en: 'EN',

@@ -16,7 +16,7 @@ export function CheckoutCreemDemo({ pedido, confirmar, cancelar }) {
   }, [])
   return (
     <dialog className="ls-creem" ref={ref} aria-labelledby="creem-titulo" onCancel={cancelar}>
-      <header><b>LDI Store</b><span>Creem · Demo</span></header>
+      <header><b>{t('store.marca')}</b><span>Creem · {t('store.campos.demo')}</span></header>
       <h2 id="creem-titulo">{t('store.creem.titulo')}</h2>
       <ul>
         {pedido.itens.map(j => (

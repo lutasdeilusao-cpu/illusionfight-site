@@ -28,7 +28,7 @@ export function Kpi({ rotulo, valor, detalhe, tom = '' }) {
 export function GraficoDias({ dados, titulo }) {
   const { locale } = useLanguage()
   const max = Math.max(1, ...dados.map(d => d.visitas))
-  const fmt = new Intl.DateTimeFormat(locale === 'en' ? 'en-US' : locale === 'es' ? 'es-ES' : 'pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'UTC' })
+  const fmt = new Intl.DateTimeFormat(locale, { day: '2-digit', month: '2-digit', timeZone: 'UTC' })
   return (
     <figure className="lp-grafico">
       <figcaption className="lp-grafico__titulo">{titulo}</figcaption>

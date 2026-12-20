@@ -1,6 +1,7 @@
 // Peças comuns da LDI Store: YouTube, preço, textos por idioma, lista de desejos,
 // eventos (visitas e cliques) e o catálogo (local + jogos publicados no Supabase).
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
+import { useLanguage } from '../../context/LanguageContext'
 import { supabase } from '../../lib/supabase'
 import { CATALOGO_LOCAL, PACOTES } from './catalogo'
 import { ganharXp } from './jogador'
@@ -34,7 +35,7 @@ export const embedDoYoutube = (id, autoplay = true) =>
   `https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1&playsinline=1${autoplay ? '&autoplay=1' : ''}`
 
 // ── Preço ───────────────────────────────────────────────────────
-export const MOEDA_LOCAL = { pt: 'BRL', en: 'USD', es: 'EUR' }
+export const MOEDA_LOCAL = { pt: 'BRL', en: 'USD', es: 'EUR', fr: 'EUR', ja: 'USD', ko: 'USD', 'zh-Hans': 'USD', 'zh-Hant': 'USD' }
 // A escolha acompanha o pedido durante a sessão, inclusive após recarregar.
 const chaveMoeda = locale => 'ldi-store-moeda-' + locale
 export function moedaDaLoja(locale) {
@@ -42,7 +43,7 @@ export function moedaDaLoja(locale) {
     const salva = sessionStorage.getItem(chaveMoeda(locale))
     if (Object.values(MOEDA_LOCAL).includes(salva)) return salva
   } catch { /* sessão privada */ }
-  return MOEDA_LOCAL[locale] || 'BRL'
+  return MOEDA_LOCAL[locale] || 'USD'
 }
 export function salvarMoeda(locale, moeda) {
   try { sessionStorage.setItem(chaveMoeda(locale), moeda) } catch { /* sessão privada */ }
@@ -59,7 +60,7 @@ export function precoExibido(jogo, locale, moeda = moedaDaLoja(locale), agora = 
 
 const LOCALE_NUM = { pt: 'pt-BR', en: 'en-US', es: 'es-ES' }
 export function formatarPreco(centavos, locale = 'pt', moeda = 'BRL') {
-  return new Intl.NumberFormat(LOCALE_NUM[locale] || 'pt-BR', { style: 'currency', currency: moeda }).format((centavos || 0) / 100)
+  return new Intl.NumberFormat(LOCALE_NUM[locale] || locale, { style: 'currency', currency: moeda }).format((centavos || 0) / (['JPY', 'KRW'].includes(moeda) ? 1 : 100))
 }
 /** Desconto que vale agora (some sozinho quando a oferta passa de `promoAte`). */
 export function descontoAtivo(jogo, agora = Date.now()) {
@@ -113,9 +114,9 @@ export function urlDaDemo(jogo) {
   return null
 }
 
-export const textoDoJogo = (jogo, locale) => jogo.textos?.[locale] || jogo.textos?.pt || jogo.textos?.en || {}
+export const textoDoJogo = (jogo, locale) => jogo.textos?.[locale] || jogo.textos?.en || jogo.textos?.pt || {}
 export const nomeDoJogo = (jogo, locale) => jogo.nomes?.[locale] || jogo.nome
-export const logoDoJogo = (jogo, locale) => (jogo.logo ? jogo.logo[locale] || jogo.logo.pt : null)
+export const logoDoJogo = (jogo, locale) => (jogo.logo ? jogo.logo[locale] || jogo.logo.en || jogo.logo.pt : null)
 export const capaDoJogo = (jogo) => jogo.capa || (jogo.youtube ? capaDoYoutube(idDoYoutube(jogo.youtube)) : null)
 
 // ── Clipe de 15 s da vitrine ────────────────────────────────────
@@ -278,6 +279,8 @@ function deLinha(linha) {
   }
 }
 export function useCatalogo() {
+  const { t, locale } = useLanguage()
+  const textos = t('store.catalogo')
   const [remotos, setRemotos] = useState(remotoCache || [])
   useEffect(() => {
     if (remotoCache) return
@@ -295,14 +298,14 @@ export function useCatalogo() {
     const locais = new Set(CATALOGO_LOCAL.map(j => j.slug))
     const porSlug = new Map(remotos.map(j => [j.slug, j.oferta]))
     return [
-      ...CATALOGO_LOCAL.map(j => ({ ...j, oferta: porSlug.get(j.slug) })),
+      ...CATALOGO_LOCAL.map(j => ({ ...j, textos: { [locale]: textos[j.slug] }, oferta: porSlug.get(j.slug) })),
       ...remotos.filter(j => !locais.has(j.slug)),
     ].map(j => j.oferta ? {
       ...j, preco: j.oferta.price, moeda: j.oferta.currency, situacao: 'disponivel',
       precosRegionais: null, ofertasRegionais: null, simularLancamento: false,
       desconto: 0, promoAte: null, aceitaCupons: false,
     } : j)
-  }, [remotos])
+  }, [remotos, textos, locale])
 }
 export const jogoPorSlug = (jogos, slug) => jogos.find(j => j.slug === slug) || null
 

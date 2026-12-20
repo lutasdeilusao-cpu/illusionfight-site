@@ -68,7 +68,7 @@ export default function StoreCarrinho() {
       registrarEvento('checkout', { jogo: reais[0].slug, params: { itens: 1, simulada: false } })
       processando.current = true
       setIndoAoCreem(true)
-      abrirCheckoutCreem(reais[0].slug, reais[0].oferta).then(({ url, erro }) => {
+      abrirCheckoutCreem(reais[0].slug, reais[0].oferta, locale).then(({ url, erro }) => {
         if (url) { window.location.assign(url); return }
         processando.current = false
         setIndoAoCreem(false)

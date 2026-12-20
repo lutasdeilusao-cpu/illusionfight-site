@@ -29,11 +29,11 @@ export default function LdiStore({ modo = 'vitrine' }) {
   return (
     <>
       <Helmet>
-        <title>{t('store.meta_title')}</title>
+        <title>{modo === 'buscar' ? `${t('store.busca.rotulo')} · ${t('store.marca')}` : t('store.meta_title')}</title>
         <meta name="description" content={t('store.meta_desc')} />
         <meta property="og:title" content={t('store.meta_title')} />
         <meta property="og:description" content={t('store.meta_desc')} />
-        <meta property="og:url" content={`${window.location.origin}${ROTA_LOJA}`} />
+        <meta property="og:url" content={window.location.origin + window.location.pathname} />
         {temExemplo && <meta name="robots" content="noindex" />}
       </Helmet>
       {modo === 'buscar' ? <Busca jogos={jogos} temExemplo={temExemplo} /> : <Vitrine jogos={jogos} temExemplo={temExemplo} />}

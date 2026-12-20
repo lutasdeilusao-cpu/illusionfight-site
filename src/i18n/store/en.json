@@ -318,7 +318,12 @@
     "idiomas": {
       "pt": "Portuguese",
       "en": "English",
-      "es": "Spanish"
+      "es": "Spanish",
+      "fr": "French",
+      "ja": "Japanese",
+      "ko": "Korean",
+      "zh-Hans": "Simplified Chinese",
+      "zh-Hant": "Traditional Chinese"
     },
     "preco": {
       "moeda": "Price currency",
@@ -1327,6 +1332,203 @@
       "passaporte_tempo": "Time in demos",
       "passaporte_generos": "Genres explored",
       "passaporte_desejos": "Wishlisted"
+    },
+    "catalogo": {
+      "ldi-tama": {
+        "tagline": "You work odd jobs. Your pet lives like royalty.",
+        "sobre": [
+          "Hatch an egg, adopt one of the Sanctuary's ten troublemakers and face adult life on their behalf. Deliveries through traffic, trays at the restaurant, cleaning, construction, car wash, checkout and even dancing in a mascot suit.",
+          "Every hard-earned coin becomes a treat: a decorated home, good food and a holiday in Paris. Every pet has a personality, its own lines and a whole life ahead, from egg to old age, until a new generation begins."
+        ],
+        "curadoria": "A virtual pet with a Brazilian heart: every odd job is a real minigame and every coin has a story.",
+        "recursos": [
+          "30 minigames with three difficulties",
+          "10 places to explore",
+          "5 rooms to decorate",
+          "121 achievements",
+          "26 original songs on Radio Nina"
+        ]
+      },
+      "ldi-lendas": {
+        "tagline": "An interactive graphic novel where every choice becomes a panel.",
+        "sobre": [
+          "You wake up in a neon city and find out you have a Vein: your own way of reading the world. Loose Wire hacks systems, Canvas takes the hits, Nose investigates, Hustle talks people around and Static hears what nobody else can.",
+          "Each Vein is almost a whole game, with its own scenes, rivals, games and endings. The story turns pages like a comic, investigations are point and click and fights are rhythm duels."
+        ],
+        "curadoria": "Comic, investigation and rhythm fights in one book: five games that become one.",
+        "recursos": [
+          "5 Veins, each with its own endings",
+          "Rhythm duels against 30+ rivals",
+          "Point and click investigations",
+          "Free to start; full game inside the game"
+        ]
+      },
+      "machick-2": {
+        "tagline": "Wizard chickens, furious frogs and a wand you build your own way.",
+        "sobre": [
+          "The sequel to the chaotic Machick, made by Brazilian studio DeadPixel. A roguelike survivor where you craft your own wand and your own build to become the most chaotic chicken on the battlefield.",
+          "Stack combinations to sweep away hordes of hungry frogs, evolve every skill into its most destructive form and fuse spells into mixes nobody saw coming.",
+          "Open the chests scattered across the map to find bizarre gear from parallel universes: each piece changes how you play and adds bonuses to the run.",
+          "Gather the fragments of the sacred relics of the chicken pantheon and unleash their power at the right moment.",
+          "Then face giant bosses and monsters and bring down the pillars holding up the frogs' corrupted reality. No two runs are alike."
+        ],
+        "recursos": [
+          "Build your wand: over 1 billion combinations",
+          "24 skills with 3 evolutions each and 12 fusions",
+          "Gear from parallel universes that changes the run",
+          "Relics of the chicken pantheon with unique powers",
+          "20 playable chicks and 12 skins",
+          "11 stages, 60+ enemies and giant bosses"
+        ],
+        "curadoria": "One of the most beloved Brazilian indies of recent years: just the right chaos, addictive builds and plenty of humor."
+      },
+      "exemplo-mare-baixa": {
+        "tagline": "A boat, an endless lake and a letter that never arrived.",
+        "sobre": [
+          "You row across a misty lake after a father who vanished on a fishing trip. Every island keeps a memory, and every memory changes the way back."
+        ],
+        "recursos": [
+          "Open map by rowboat",
+          "Live-recorded soundtrack",
+          "About 4 hours of story"
+        ]
+      },
+      "exemplo-vira-lata-neon": {
+        "tagline": "Leap from rooftop to rooftop in a city that never turns off the lights.",
+        "sobre": [
+          "A street dog with a homemade jetpack races through the neon metropolis to save the block from eviction. Fast movement, air combos and not a second standing still."
+        ],
+        "recursos": [
+          "40 high-speed platform levels",
+          "Time attack mode",
+          "Controller and keyboard"
+        ]
+      },
+      "exemplo-punho-de-aco": {
+        "tagline": "From the neighborhood ring to the title belt. Every punch has weight.",
+        "sobre": [
+          "Boxing built on reading your opponent: slip, counter and turn the fight in the last round. Solo career with 12 fighters and online matches."
+        ],
+        "recursos": [
+          "12 fighters with their own styles",
+          "Career and online",
+          "Rollback netcode"
+        ]
+      },
+      "exemplo-floresta-de-vidro": {
+        "tagline": "Turn the sunlight and the whole forest changes shape.",
+        "sobre": [
+          "A calm puzzle game of light and shadow: every sunbeam you redirect grows a bridge, opens a flower or reveals a path."
+        ],
+        "recursos": [
+          "60 handcrafted puzzles",
+          "No rush and no game over",
+          "Playable one-handed"
+        ]
+      },
+      "exemplo-castelo-na-nevoa": {
+        "tagline": "Defend the castle for one more night. The fog always comes back.",
+        "sobre": [
+          "Turn-based card strategy: build your defense by day, survive the fog by night and start again stronger after every defeat."
+        ],
+        "recursos": [
+          "Over 200 cards",
+          "Two-player co-op",
+          "Every run is different"
+        ]
+      },
+      "exemplo-corredor-zero": {
+        "tagline": "One corridor, a thousand exits. Shoot first, ask next loop.",
+        "sobre": [
+          "First-person shooting in a complex that rebuilds itself every death. Weapons that combine, enemies that learn and a boss that changes phases."
+        ],
+        "recursos": [
+          "Weapons that fuse",
+          "Levels generated every run",
+          "Synthwave soundtrack"
+        ]
+      },
+      "exemplo-lanterna": {
+        "tagline": "Light up the city to the beat, one lantern per note.",
+        "sobre": [
+          "A rhythm game for festival night: every right note lights a lantern and the street comes alive with color. There is a relaxed mode for anyone who just wants to vibe."
+        ],
+        "recursos": [
+          "30 original songs",
+          "Relaxed mode with no fail",
+          "Touch, controller or keyboard"
+        ]
+      },
+      "exemplo-trilha-verde": {
+        "tagline": "Tend a forgotten park until it blooms again.",
+        "sobre": [
+          "A peaceful gardening sim: clear trails, plant native seedlings and welcome visitors who tell stories about the place. Free to play."
+        ],
+        "recursos": [
+          "Real seasons",
+          "Over 80 native plants",
+          "Free, no ads"
+        ]
+      }
+    },
+    "seo": {
+      "home": [
+        "LDI Store · Indie games",
+        "Discover games by LDI and partner studios. International test checkout with no real charges.",
+        "LDI Store",
+        "Browse games, save your favorites and access your account library."
+      ],
+      "machick": [
+        "Machick 2 · DeadPixel | LDI Store",
+        "Craft a wand, combine spells and fight hordes of frogs. Watch the trailers and check screenshots and PC requirements.",
+        "Machick 2",
+        "Explore the survival roguelike by DeadPixel for Windows."
+      ]
+    },
+    "nativos": {
+      "en": "English",
+      "pt": "Português (Brasil)",
+      "es": "Español",
+      "fr": "Français",
+      "ja": "日本語",
+      "ko": "한국어",
+      "zh-Hans": "简体中文",
+      "zh-Hant": "繁體中文"
+    },
+    "campos": {
+      "video": "https://youtu.be/…",
+      "clipe": "https://… (.mp4, Google Drive, Dropbox)",
+      "build": "https://… (itch.io, Google Drive, Dropbox)",
+      "sobrenome": "Last name",
+      "xp": "XP",
+      "demo": "Demo",
+      "topo": "Back to top",
+      "divisao": "Revenue split",
+      "preco": "24.90",
+      "loja": "sto_…",
+      "link": "https://",
+      "arroba": "@",
+      "marca": "LDI",
+      "store": "STORE"
+    },
+    "email": {
+      "teste": "Test purchase",
+      "aceita": "Your game was accepted",
+      "recusada": "Your game was not selected"
+    },
+    "trailers": [
+      "Better than ever",
+      "Launch trailer",
+      "Launch trailer (Brazil)",
+      "Gameplay trailer"
+    ],
+    "amostras": {
+      "rio-de-vapor": "A steamboat, an endless river and letters to deliver.",
+      "cidade-de-papel": "Fold, cut and build an entire paper city.",
+      "ponte-quebrada": "Fix the bridges before the train arrives.",
+      "sobre": "Dashboard example.",
+      "mensagem": "A fishing game set in Recife. The demo lasts 40 minutes.",
+      "retorno": "The demo freezes between levels. Show what makes your game special in the first minute. We’d love to try it again."
     }
   }
 }

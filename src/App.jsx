@@ -149,7 +149,7 @@ function LegacyLivroRedirect({ to }) {
 function TrocarDominio({ loja = false }) {
   const rota = useLocation()
   useEffect(() => {
-    window.location.replace(loja ? enderecoLoja(window.location) : ORIGEM_PORTAL + window.location.pathname + rota.search + rota.hash)
+    window.location.replace(loja ? enderecoLoja(window.location) : ORIGEM_PORTAL + window.location.pathname.replace(/^\/(?:fr|ja|ko|zh-hans|zh-hant)(?=\/|$)/, '') + rota.search + rota.hash)
   }, [loja, rota])
   return null
 }

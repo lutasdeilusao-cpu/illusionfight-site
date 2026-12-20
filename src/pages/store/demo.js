@@ -20,7 +20,7 @@ export const DEMO_JOGOS_PARCEIRO = [
     dados: {
       nome: 'Rio de Vapor', estudio: 'Estúdio Pixel Pequeno', pais: 'BR', youtube: '', generos: ['aventura', 'puzzle'],
       plataformas: ['windows', 'linux'], modos: ['solo'], idiomas: ['pt', 'en'], classificacao: '10', situacao: 'disponivel', lancamento: '2027',
-      textos: { pt: { tagline: 'Um barco a vapor, um rio sem fim e cartas para entregar.', sobre: ['Exemplo do painel.'], recursos: [] } },
+      textos: {},
     },
   },
   {
@@ -29,7 +29,7 @@ export const DEMO_JOGOS_PARCEIRO = [
     dados: {
       nome: 'Cidade de Papel', estudio: 'Estúdio Pixel Pequeno', pais: 'BR', youtube: '', generos: ['estrategia', 'aconchegante'],
       plataformas: ['windows', 'mac'], modos: ['solo'], idiomas: ['pt'], classificacao: 'L', situacao: 'em_breve', lancamento: '2027',
-      textos: { pt: { tagline: 'Dobre, recorte e monte uma cidade inteira de papel.', sobre: ['Exemplo do painel.'], recursos: [] } },
+      textos: {},
     },
   },
 ]
@@ -66,7 +66,7 @@ export const DEMO_JOGOS_TODOS = [
   {
     id: 'demo-3', slug: 'ponte-quebrada', parceiro_id: 'demo-parceiro-2', status: 'publicado', destaque: true, preco_centavos: 2990, desconto_pct: 20, moeda: 'BRL',
     nota_curadoria: null, atualizado_em: new Date().toISOString(),
-    dados: { nome: 'Ponte Quebrada', estudio: 'Caju Games', generos: ['puzzle'], textos: { pt: { tagline: 'Conserte pontes antes do trem chegar.' } } },
+    dados: { nome: 'Ponte Quebrada', estudio: 'Caju Games', generos: ['puzzle'], textos: {} },
   },
 ]
 
@@ -92,8 +92,15 @@ export const DEMO_EVENTOS = Array.from({ length: 12 }, (_, i) => ({
 }))
 
 export const DEMO_SUBMISSOES = [
-  { id: 'demo-s1', criado_em: new Date(Date.now() - 3600000).toISOString(), estudio: 'Mangue Bit Games', contato_nome: 'Ana', email: 'ana@exemplo.com', jogo: 'Maré Baixa', video: 'https://youtu.be/exemplo', build: 'https://exemplo.itch.io/mare-baixa', generos: ['aventura', 'narrativo'], plataformas: ['windows'], estagio: 'demo', quer_porte: true, porte_plataformas: ['switch', 'switch2'], mensagem: 'Jogo de pescador no Recife. A demo tem 40 minutos.', status: 'nova' },
+  { id: 'demo-s1', criado_em: new Date(Date.now() - 3600000).toISOString(), estudio: 'Mangue Bit Games', contato_nome: 'Ana', email: 'ana@exemplo.com', jogo: 'Maré Baixa', video: 'https://youtu.be/exemplo', build: 'https://exemplo.itch.io/mare-baixa', generos: ['aventura', 'narrativo'], plataformas: ['windows'], estagio: 'demo', quer_porte: true, porte_plataformas: ['switch', 'switch2'], mensagem: true, status: 'nova' },
   { id: 'demo-s2', criado_em: new Date(Date.now() - 86400000).toISOString(), estudio: 'Dois Pixels', contato_nome: 'Rui', email: 'rui@exemplo.com', jogo: 'Feira Noturna', video: 'https://youtu.be/exemplo2', build: 'https://exemplo.itch.io/feira-noturna', generos: ['simulacao', 'aconchegante'], plataformas: ['windows', 'switch'], estagio: 'producao', mensagem: null, status: 'em_analise' },
   { id: 'demo-s3', criado_em: new Date(Date.now() - 3 * 86400000).toISOString(), estudio: 'Caju Games', contato_nome: 'Lia', email: 'oi@exemplo.com', jogo: 'Ponte Quebrada', video: 'https://youtu.be/exemplo3', build: 'https://exemplo.com/build', generos: ['puzzle'], plataformas: ['windows', 'mac'], estagio: 'lancado', mensagem: null, status: 'aceita' },
-  { id: 'demo-s4', criado_em: new Date(Date.now() - 5 * 86400000).toISOString(), estudio: 'Pixel Sertão', contato_nome: 'Davi', email: 'davi@exemplo.com', jogo: 'Cangaço Run', video: 'https://youtu.be/exemplo4', build: 'https://exemplo.itch.io/cangaco', generos: ['plataforma', 'acao'], plataformas: ['windows'], estagio: 'producao', mensagem: null, status: 'recusada', retorno: 'A demo ainda trava na troca de fase e o primeiro minuto não mostra o diferencial do jogo. Ajustando isso, adoraríamos ver de novo.' },
+  { id: 'demo-s4', criado_em: new Date(Date.now() - 5 * 86400000).toISOString(), estudio: 'Pixel Sertão', contato_nome: 'Davi', email: 'davi@exemplo.com', jogo: 'Cangaço Run', video: 'https://youtu.be/exemplo4', build: 'https://exemplo.itch.io/cangaco', generos: ['plataforma', 'acao'], plataformas: ['windows'], estagio: 'producao', mensagem: null, status: 'recusada', retorno: true },
 ]
+
+export function jogosDemo(jogos, t) {
+  return jogos.map(j => {
+    const exemplo = { tagline: t('store.amostras.' + j.slug), sobre: [t('store.amostras.sobre')], recursos: [] }
+    return { ...j, dados: { ...j.dados, textos: { en: exemplo, pt: exemplo } } }
+  })
+}

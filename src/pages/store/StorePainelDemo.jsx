@@ -147,7 +147,7 @@ export default function StorePainelDemo() {
   const bruto = recorte.reduce((a, v) => a + v.bruto, 0)
   const parte = recorte.reduce((a, v) => a + v.parte, 0)
   const progressoSaque = Math.min(100, Math.round((disponivel / SAQUE_MIN) * 100))
-  const hora = (q) => new Date(q).toLocaleTimeString(locale === 'en' ? 'en-US' : locale === 'es' ? 'es-ES' : 'pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+  const hora = (q) => new Date(q).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit', second: '2-digit' })
   const nomeJogo = (id) => JOGOS.find(j => j.id === id)?.nome
   const pct = (x) => `${(x * 100).toFixed(1).replace('.', ',')}%`
 
@@ -203,7 +203,7 @@ export default function StorePainelDemo() {
         <div className="ls-sim__prova">
           <Ico nome="check" />
           <b>{t('store.financeiro.sim.prova')}</b>
-          <code>prod_1JXnAxM4KsUwAdaPNaUerH · split 90/10</code>
+          <code>prod_1JXnAxM4KsUwAdaPNaUerH · {t('store.campos.divisao')} 90/10</code>
         </div>
         <div className="ls-sim__controles">
           <div>

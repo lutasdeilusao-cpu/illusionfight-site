@@ -1,3 +1,4 @@
+import { IDIOMAS_LOJA, prefixo as prefixoLoja } from '../src/i18n/idiomasLoja.js'
 // Rodar depois do prerender. Cloudflare Pages usa index.html como fallback da SPA.
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -21,16 +22,19 @@ writeFileSync(loja + '/manifest.webmanifest', JSON.stringify({
 writeFileSync(loja + '/robots.txt', 'User-agent: *\nAllow: /\nSitemap: ' + origem + '/sitemap.xml\n')
 writeFileSync(loja + '/_headers', '/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n')
 writeFileSync(loja + '/_redirects', 'https://ldi-store.pages.dev/* ' + origem + '/:splat 301\n')
-for (const prefixo of ['', '/pt', '/es']) {
+for (const prefixo of IDIOMAS_LOJA.map(prefixoLoja)) {
   const fonte = dist + prefixo + '/ldi-store'
   const destino = loja + prefixo
   cpSync(fonte, destino, { recursive: true })
   for (const rota of ['', '/machick-2']) {
     const arquivo = destino + rota + '/index.html'
     const html = readFileSync(arquivo, 'utf8')
+      .replace(/<div id="ldi-rotate-lock"[\s\S]*?<\/script>/, '')
+      .replace(/<meta property="og:site_name"[^>]*>/, '<meta property="og:site_name" content="LDI Store">')
       .replaceAll(/href="(\/(?:pt|es))?\/ldi-store\//g, 'href="$1/')
     writeFileSync(arquivo, html)
   }
+  if (prefixo && !['/pt', '/es'].includes(prefixo)) rmSync(fonte, { recursive: true })
 }
 
 // Só no portal, após copiar a SPA. Evita passar pelo 404 do GitHub Pages

@@ -25,6 +25,7 @@
     }
   },
   "nav": {
+    "topo": "Voltar ao topo",
     "compartilhar": "Compartilhar esta página",
     "link_copiado": "Link copiado!",
     "links": {

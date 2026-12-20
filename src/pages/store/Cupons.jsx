@@ -58,7 +58,7 @@ export function Carteira({ carteira, carrinho = false, compacta = false }) {
   const { ativo, melhor, escolha, escolher, disponiveis, cupons, hora, desvio, simular, agora, jogador } = carteira
   const dinheiro = n => formatarPreco(n, locale)
   const txt = (k, dados) => t('store.cupons.' + k, dados)
-  const valor = c => (c.pct || 0).toLocaleString(locale === 'en' ? 'en-US' : 'pt-BR') + '%'
+  const valor = c => (c.pct || 0).toLocaleString(locale) + '%'
   const fechar = () => ref.current?.close()
   const aplicar = id => { escolher(id); fechar() }
   const abertos = carrinho ? disponiveis : cupons.filter(c => c.estado === 'livre')
@@ -124,7 +124,7 @@ export function Carteira({ carteira, carrinho = false, compacta = false }) {
                   <div className="lc-dados">
                     <h3>{txt(c.id)}</h3>
                     <p>{txt(c.id + '_regra')}</p>
-                    <p className="lc-avanco">{txt('acumulo_progresso', { pct: valor(c), faltam: Math.max(0, 5 - (c.pct || 0)).toLocaleString(locale === 'en' ? 'en-US' : 'pt-BR') })}</p>
+                    <p className="lc-avanco">{txt('acumulo_progresso', { pct: valor(c), faltam: Math.max(0, 5 - (c.pct || 0)).toLocaleString(locale) })}</p>
                     <b>{aplicado ? txt('selecionado') : txt(c.estado, { valor: dinheiro(c.faltam) })}</b>
                     {carrinho && livre && (
                       <button type="button" className="lc-usar" onClick={() => aplicar(aplicado ? 'nenhum' : c.id)}>

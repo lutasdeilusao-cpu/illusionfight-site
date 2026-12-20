@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { useAuth } from '../../context/AuthContext'
+import { NA_LOJA } from '../../lib/storeHost'
 import { useLanguage } from '../../context/LanguageContext'
 import { supabase } from '../../lib/supabase'
 import { trackEvent } from '../../lib/analytics'
@@ -46,7 +47,7 @@ function FormEnvio({ t, onEnviado }) {
       <span className="if-eyebrow">{t('creators.destaques.form_titulo')}</span>
       <p className="crd-form__sub">{t('creators.destaques.form_sub')}</p>
       <label className="if-label" htmlFor="crd-link">{t('creators.destaques.link')}</label>
-      <input id="crd-link" className="if-field" type="url" inputMode="url" required placeholder="https://" value={form.link} onChange={campo('link')} />
+      <input id="crd-link" className="if-field" type="url" inputMode="url" required placeholder={NA_LOJA ? t('store.campos.link') : 'https://'} value={form.link} onChange={campo('link')} />
       <div className="crd-form__linha">
         <span>
           <label className="if-label" htmlFor="crd-nome">{t('creators.destaques.nome')}</label>
@@ -54,7 +55,7 @@ function FormEnvio({ t, onEnviado }) {
         </span>
         <span>
           <label className="if-label" htmlFor="crd-arroba">{t('creators.destaques.arroba')}</label>
-          <input id="crd-arroba" className="if-field" maxLength={60} placeholder="@" value={form.arroba} onChange={campo('arroba')} />
+          <input id="crd-arroba" className="if-field" maxLength={60} placeholder={NA_LOJA ? t('store.campos.arroba') : '@'} value={form.arroba} onChange={campo('arroba')} />
         </span>
       </div>
       <label className="if-label" htmlFor="crd-rede">{t('creators.destaques.rede')}</label>

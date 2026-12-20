@@ -71,7 +71,7 @@ export default function StoreJogo() {
   const precos = jogo.precosRegionais
   const final = precoFinal(jogo)
   const d = descontoAtivo(jogo)
-  const url = `${window.location.origin}${ROTA_LOJA}/${jogo.slug}`
+  const url = window.location.origin + window.location.pathname
   const yt = idDoYoutube(jogo.youtube)
   const imagemOg = yt ? `https://i.ytimg.com/vi/${yt}/maxresdefault.jpg` : capaDoJogo(jogo)
   const machick = jogo.slug === 'machick-2'
@@ -360,7 +360,7 @@ export default function StoreJogo() {
 function dataLegivel(valor, locale) {
   if (!valor || !/^\d{4}-\d{2}-\d{2}$/.test(valor)) return valor
   const [a, m, d] = valor.split('-').map(Number)
-  const loc = locale === 'en' ? 'en-US' : locale === 'es' ? 'es-ES' : 'pt-BR'
+  const loc = locale
   return new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(Date.UTC(a, m - 1, d))
 }
 

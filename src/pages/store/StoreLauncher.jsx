@@ -34,7 +34,7 @@ export default function StoreLauncher() {
           <p className="ls-compra__nota">{t('store.launcher.nota')}</p>
         </div>
         <div className="ls-launcher__janela" aria-hidden="true">
-          <div className="ls-launcher__barra"><span /><span /><span /><b>LDI STORE</b></div>
+          <div className="ls-launcher__barra"><span /><span /><span /><b>{t('store.marca').toUpperCase()}</b></div>
           <div className="ls-launcher__corpo">
             <div className="ls-launcher__lado">{['biblioteca', 'loja', 'downloads', 'amigos'].map(k => <span key={k} className={k === 'biblioteca' ? 'is-on' : ''}>{t(`store.launcher.menu.${k}`)}</span>)}</div>
             <div className="ls-launcher__jogos">{Array.from({ length: 6 }, (_, i) => <span key={i} className="ls-launcher__jogo" />)}</div>

@@ -6,7 +6,9 @@ import { supabase } from '../lib/supabase'
 import { IDIOMA_DA_URL, irParaIdioma, idiomaDaSessao, guardarIdiomaDaSessao } from '../lib/idiomaUrl'
 import { carregarCore, carregarArea, areaDaRota } from '../i18n/locales'
 
-const IDIOMAS_SUPORTADOS = ['pt', 'en', 'es']
+import { NA_LOJA } from '../lib/storeHost'
+import { IDIOMAS_LOJA, idiomaChines, langHtml } from '../i18n/idiomasLoja'
+const IDIOMAS_SUPORTADOS = NA_LOJA ? IDIOMAS_LOJA : ['pt', 'en', 'es']
 
 /** Idioma do aparelho (Isaias, 01/10/2026): português → pt, espanhol → es,
  *  qualquer outro (ou nenhum) → inglês. Vale a 1ª língua da lista do
@@ -16,6 +18,7 @@ export function idiomaDoNavegador() {
     const lista = navigator.languages?.length ? navigator.languages : [navigator.language]
     for (const l of lista) {
       const base = String(l || '').slice(0, 2).toLowerCase()
+      if (NA_LOJA && base === 'zh') return idiomaChines(l)
       if (IDIOMAS_SUPORTADOS.includes(base)) return base
     }
   } catch { /* sem navigator */ }
@@ -88,7 +91,7 @@ export function LanguageProvider({ children }) {
   // pronúncia pelo atributo) e um dos poucos sinais de idioma que o Google
   // ainda lê sem depender de hreflang/URL por idioma.
   useEffect(() => {
-    document.documentElement.lang = locale === 'en' ? 'en' : locale === 'es' ? 'es' : 'pt-BR'
+    document.documentElement.lang = langHtml(locale)
   }, [locale])
 
   // Mantém `ldi-locale` no localStorage como espelho do idioma ATIVO agora
@@ -106,14 +109,17 @@ export function LanguageProvider({ children }) {
   // localmente) não ser desfeita se `perfil` for recarregado por outro
   // motivo depois.
   useEffect(() => {
-    const salvo = perfil?.locale
+    let salvo = NA_LOJA ? user?.user_metadata?.store_locale : perfil?.locale
+    if (NA_LOJA && user?.id) {
+      try { salvo = localStorage.getItem('ldi-store-locale:' + user.id) || salvo } catch { /* storage bloqueado */ }
+    }
     if (!salvo || !IDIOMAS_SUPORTADOS.includes(salvo)) return
     // endereço /pt ou /es diz o idioma desta visita: a conta não troca por cima
-    if (IDIOMA_DA_URL) return
+    if (IDIOMA_DA_URL || (NA_LOJA && idiomaDaSessao())) return
     if (perfilLocaleAplicadoRef.current === salvo) return
     perfilLocaleAplicadoRef.current = salvo
     setLocale(salvo)
-  }, [perfil?.locale])
+  }, [perfil?.locale, user?.id, user?.user_metadata?.store_locale])
 
   // A rota diz qual área precisa existir. Carrega uma vez por idioma.
   useEffect(() => {
@@ -164,7 +170,9 @@ export function LanguageProvider({ children }) {
     // Sem conta: a troca vale só pra esta sessão (nunca persiste) — é o
     // pedido central, primeiro contato sempre em inglês. Com conta: grava
     // no perfil, é isso que faz o idioma voltar sozinho no próximo login.
-    if (user?.id) {
+    if (user?.id && NA_LOJA) {
+      try { localStorage.setItem('ldi-store-locale:' + user.id, next) } catch { /* storage bloqueado */ }
+    } else if (user?.id) {
       perfilLocaleAplicadoRef.current = next
       supabase.from('profiles').update({ locale: next }).eq('id', user.id)
         .then(({ error }) => {

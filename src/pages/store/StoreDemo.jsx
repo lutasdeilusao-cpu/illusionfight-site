@@ -37,7 +37,7 @@ export default function StoreDemo() {
   const min = Math.floor(seg / 60), meta = 5
   return (
     <MolduraLoja semBusca classe="ls--demo">
-      <Helmet><title>{jogo ? `${nomeDoJogo(jogo, locale)} · Demo` : t('store.marca')}</title><meta name="robots" content="noindex" /></Helmet>
+      <Helmet><title>{jogo ? `${nomeDoJogo(jogo, locale)} · ${t('store.campos.demo')}` : t('store.marca')}</title><meta name="robots" content="noindex" /></Helmet>
       {jogo && (
         <div className="ls-demo__barra">
           <Link to={`${ROTA_LOJA}/${jogo.slug}`} className="ls-link"><Ico nome="seta" /> {nomeDoJogo(jogo, locale)}</Link>

@@ -11,12 +11,12 @@ import { GENEROS, PLATAFORMAS } from './catalogo'
 import { CardJogo, MolduraLoja } from './componentes'
 import { Abas, TabelaPorJogo } from './painel'
 import VendasParceiro, { Miniatura } from './VendasParceiro'
-import { DEMO_JOGOS_PARCEIRO, DEMO_PARCEIRO, demoResumo } from './demo'
+import { jogosDemo, DEMO_JOGOS_PARCEIRO, DEMO_PARCEIRO, demoResumo } from './demo'
 import { ROTA_LOJA, embedDoYoutube, emModoDemo, formatarPreco, idDoYoutube } from './loja'
 import './LdiStore.css'
 import './SimuladorFinanceiro.css'
 
-const IDIOMAS = ['pt', 'en', 'es']
+import { IDIOMAS_LOJA as IDIOMAS } from '../../i18n/idiomasLoja'
 const CLASSIFICACOES = ['L', '10', '12', '14', '16']
 const slugDe = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60)
 
@@ -27,7 +27,7 @@ export default function StoreCriador() {
   const [estado, setEstado] = useState({ fase: 'carregando' })
 
   useEffect(() => {
-    if (demo) { setEstado({ fase: 'ok', parceiro: DEMO_PARCEIRO, jogos: DEMO_JOGOS_PARCEIRO, resumo: demoResumo(true) }); return }
+    if (demo) { setEstado({ fase: 'ok', parceiro: DEMO_PARCEIRO, jogos: jogosDemo(DEMO_JOGOS_PARCEIRO, t), resumo: demoResumo(true) }); return }
     if (carregando) return
     if (!user) { setEstado({ fase: 'sem_login' }); return }
     let ativo = true
@@ -145,15 +145,15 @@ function PainelParceiro({ parceiro, jogos, resumo, demo, userId, onJogos, onParc
 }
 
 function Editor({ jogo, parceiro, demo, userId, onSalvo }) {
-  const { t } = useLanguage()
+  const { t, locale } = useLanguage()
   const d = jogo?.dados || {}
   const [f, setF] = useState(() => ({
     nome: d.nome || '', slug: jogo?.slug || '', youtube: d.youtube || '', capa: d.capa || '',
-    galeria: (d.galeria || []).join('\n'), generos: d.generos || [], plataformas: d.plataformas || [], idiomas: d.idiomas || ['pt'],
+    galeria: (d.galeria || []).join('\n'), generos: d.generos || [], plataformas: d.plataformas || [], idiomas: d.idiomas || [locale],
     preco: jogo ? String((jogo.preco_centavos || 0) / 100).replace('.', ',') : '', classificacao: d.classificacao || 'L', aceitaCupons: d.aceitaCupons === true,
     textos: IDIOMAS.reduce((o, l) => ({ ...o, [l]: { tagline: d.textos?.[l]?.tagline || '', sobre: (d.textos?.[l]?.sobre || []).join('\n'), recursos: (d.textos?.[l]?.recursos || []).join('\n') } }), {}),
   }))
-  const [idioma, setIdioma] = useState('pt')
+  const [idioma, setIdioma] = useState(locale)
   // Build de demo WebGL: vai pro R2 (pasta do jogo, domínio isolado) por uma edge function
   // na próxima etapa. Aqui só o campo, para o fluxo do painel ficar completo.
   const [demoArquivo, setDemoArquivo] = useState('')
@@ -182,7 +182,7 @@ function Editor({ jogo, parceiro, demo, userId, onSalvo }) {
     if (demo) { onSalvo({ id: jogo?.id || `demo-${Date.now()}`, ...linha, atualizado_em: new Date().toISOString() }); setMsg(status === 'em_revisao' ? t('store.criador.editor.enviado') : t('store.criador.editor.salvo')); return }
     const q = jogo ? supabase.from('store_jogos').update(linha).eq('id', jogo.id) : supabase.from('store_jogos').insert(linha)
     const { data, error } = await q.select().maybeSingle()
-    if (error) { setMsg(t('store.criador.editor.erro', { erro: error.message })); return }
+    if (error) { setMsg(t('store.criador.editor.erro', { erro: t('store.segura.erro') })); return }
     onSalvo(data)
     setMsg(status === 'em_revisao' ? t('store.criador.editor.enviado') : t('store.criador.editor.salvo'))
   }
@@ -203,7 +203,7 @@ function Editor({ jogo, parceiro, demo, userId, onSalvo }) {
           <input value={f.slug} maxLength={60} disabled={Boolean(jogo)} onChange={(e) => muda('slug', slugDe(e.target.value))} />
         </Campo>
         <Campo rotulo={t('store.criador.editor.youtube')} ajuda={f.youtube ? (yt ? t('store.criador.editor.youtube_ok') : t('store.criador.editor.youtube_erro')) : t('store.criador.editor.youtube_ajuda')} erro={f.youtube && !yt}>
-          <input value={f.youtube} inputMode="url" placeholder="https://youtu.be/…" onChange={(e) => muda('youtube', e.target.value)} />
+          <input value={f.youtube} inputMode="url" placeholder={t('store.campos.video')} onChange={(e) => muda('youtube', e.target.value)} />
         </Campo>
         {yt && (
           <div className="lp-trailer">
@@ -213,7 +213,7 @@ function Editor({ jogo, parceiro, demo, userId, onSalvo }) {
 
         <div className="lp-idioma" role="radiogroup" aria-label={t('store.criador.editor.idioma_texto')}>
           <span>{t('store.criador.editor.idioma_texto')}</span>
-          {IDIOMAS.map(l => <button key={l} type="button" role="radio" aria-checked={idioma === l} className={`ls-chip${idioma === l ? ' is-on' : ''}`} onClick={() => setIdioma(l)}>{l.toUpperCase()}</button>)}
+          {IDIOMAS.map(l => <button key={l} type="button" role="radio" aria-checked={idioma === l} className={`ls-chip${idioma === l ? ' is-on' : ''}`} onClick={() => setIdioma(l)}>{t(`store.nativos.${l}`)}</button>)}
         </div>
         <Campo rotulo={t('store.criador.editor.tagline')} ajuda={`${t('store.criador.editor.tagline_ajuda')} ${tx.tagline.length}/90`}>
           <input value={tx.tagline} maxLength={90} onChange={(e) => mudaTexto('tagline', e.target.value)} />
@@ -238,11 +238,11 @@ function Editor({ jogo, parceiro, demo, userId, onSalvo }) {
 
         <Escolhas rotulo={t('store.criador.editor.generos')} itens={GENEROS} marcados={f.generos} nome={(g) => t(`store.generos.${g}`)} onAlternar={(g) => alterna('generos', g)} />
         <Escolhas rotulo={t('store.criador.editor.plataformas')} itens={PLATAFORMAS} marcados={f.plataformas} nome={(p) => t(`store.plataformas.${p}`)} onAlternar={(p) => alterna('plataformas', p)} />
-        <Escolhas rotulo={t('store.criador.editor.idiomas')} itens={IDIOMAS} marcados={f.idiomas} nome={(l) => t(`store.idiomas.${l}`)} onAlternar={(l) => alterna('idiomas', l)} />
+        <Escolhas rotulo={t('store.criador.editor.idiomas')} itens={IDIOMAS} marcados={f.idiomas} nome={(l) => t(`store.nativos.${l}`)} onAlternar={(l) => alterna('idiomas', l)} />
 
         <div className="lp-linha">
           <Campo rotulo={t('store.criador.editor.preco')} ajuda={t('store.criador.editor.preco_ajuda')}>
-            <input value={f.preco} inputMode="decimal" placeholder="24,90" onChange={(e) => muda('preco', e.target.value.replace(/[^0-9,.]/g, ''))} />
+            <input value={f.preco} inputMode="decimal" placeholder={t('store.campos.preco')} onChange={(e) => muda('preco', e.target.value.replace(/[^0-9,.]/g, ''))} />
           </Campo>
           <Campo rotulo={t('store.criador.editor.classificacao')}>
             <select value={f.classificacao} onChange={(e) => muda('classificacao', e.target.value)}>
@@ -261,7 +261,7 @@ function Editor({ jogo, parceiro, demo, userId, onSalvo }) {
         {msg && <p className="lp-msg" role="status">{msg}</p>}
         <div className="lp-form__acoes">
           <button type="submit" className="if-btn if-btn--ghost" disabled={!f.nome}>{t('store.criador.editor.salvar')}</button>
-          <button type="button" className="if-btn if-btn--primary" disabled={!f.nome || !dados.textos.pt?.tagline} onClick={() => salvar('em_revisao')}>{t('store.criador.editor.enviar')}</button>
+          <button type="button" className="if-btn if-btn--primary" disabled={!f.nome || !Object.values(dados.textos).some(tx => tx.tagline)} onClick={() => salvar('em_revisao')}>{t('store.criador.editor.enviar')}</button>
         </div>
       </form>
 
@@ -282,7 +282,7 @@ function Repasse({ parceiro, demo, onParceiro }) {
     e.preventDefault()
     if (!demo) {
       const { error } = await supabase.from('store_parceiros').update({ creem_store_id: id.trim() || null }).eq('user_id', parceiro.user_id)
-      if (error) { setMsg(t('store.criador.editor.erro', { erro: error.message })); return }
+      if (error) { setMsg(t('store.criador.editor.erro', { erro: t('store.segura.erro') })); return }
     }
     onParceiro({ ...parceiro, creem_store_id: id.trim() })
     setMsg(t('store.criador.repasse.salvo'))
@@ -312,7 +312,7 @@ function Repasse({ parceiro, demo, onParceiro }) {
       </div>
       <form className="lp-form" onSubmit={salvar}>
         <Campo rotulo={t('store.criador.repasse.store_id')} ajuda={t('store.criador.repasse.store_id_ajuda')}>
-          <input value={id} onChange={(e) => setId(e.target.value)} placeholder="sto_…" autoComplete="off" />
+          <input value={id} onChange={(e) => setId(e.target.value)} placeholder={t('store.campos.loja')} autoComplete="off" />
         </Campo>
         {msg && <p className="lp-msg" role="status">{msg}</p>}
         <div className="lp-form__acoes"><button type="submit" className="if-btn if-btn--primary">{t('store.criador.repasse.salvar')}</button></div>

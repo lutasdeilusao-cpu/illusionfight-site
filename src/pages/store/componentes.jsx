@@ -71,9 +71,9 @@ export function MolduraLoja({ children, aba, busca, onBusca, semBusca = false, c
       )}
       <header className="ls-barra">
         <div className="ls-barra__dentro">
-          <a href={ORIGEM_PORTAL + (locale === 'en' ? '/' : '/' + locale + '/')} className="ls-marca" aria-label={t('store.marca')}>
-            <span className="ls-marca__ldi">LDI</span>
-            <span className="ls-marca__store">STORE</span>
+          <a href={ORIGEM_PORTAL + (['pt', 'es'].includes(locale) ? '/' + locale + '/' : '/')} className="ls-marca" aria-label={t('store.marca')}>
+            <span className="ls-marca__ldi">{t('store.campos.marca')}</span>
+            <span className="ls-marca__store">{t('store.campos.store')}</span>
           </a>
           <nav className="ls-barra__secoes" aria-label={t('store.marca')}>
             <NavLink end to={ROTA_LOJA || '/'} className="ls-barra__link">{t('store.nav.inicio')}</NavLink>
@@ -379,7 +379,7 @@ export function PlayerMidia({ jogo }) {
   const yt = idDoYoutube(jogo.youtube)
   const itens = [
     ...(yt ? [{ tipo: 'video', id: yt, thumb: capaDoJogo({ youtube: yt }) }] : []),
-    ...(jogo.trailers || []).map(tr => ({ tipo: 'hls', src: tr.hls, thumb: tr.capa, nome: tr.nome })),
+    ...(jogo.trailers || []).map(tr => ({ tipo: 'hls', src: tr.hls, thumb: tr.capa, nome: tr.titulo ? t(tr.titulo) : tr.nome })),
     ...(jogo.videos || []).map(src => ({ tipo: 'arquivo', src, thumb: jogo.slug === 'machick-2' ? src.replace('.webm', '.poster.avif') : jogo.capa })),
     ...(jogo.galeria || []).map(src => ({ tipo: 'imagem', src, thumb: miniDaArte(src) })),
   ]
