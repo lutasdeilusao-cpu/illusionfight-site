@@ -1,5 +1,209 @@
 [
  {
+  "data": "2026-12-22",
+  "area": null,
+  "texto": "Comparação privada lê as páginas de .local/ em vez do commit fixo do gh-pages",
+  "versao": "10.490.2"
+ },
+ {
+  "data": "2026-12-22",
+  "area": null,
+  "texto": "Tira do repositório público os docs internos e as páginas do WEB SHARD (servidas pelo R2)",
+  "versao": "10.490.1"
+ },
+ {
+  "data": "2026-12-21",
+  "area": null,
+  "texto": "Exige commit e push das alterações da tarefa antes de concluir",
+  "versao": null
+ },
+ {
+  "data": "2026-12-20",
+  "area": null,
+  "texto": "Refaz Central, painel do estúdio e área do creator da LDI Store com extrato centavo a centavo",
+  "versao": "10.490.0"
+ },
+ {
+  "data": "2026-12-20",
+  "area": null,
+  "texto": "Separa visitas e interações por dia na Central da LDI Store",
+  "versao": "10.489.9"
+ },
+ {
+  "data": "2026-12-20",
+  "area": null,
+  "texto": "LDI Store fechada com página pública \"em breve\"",
+  "versao": "10.489.8"
+ },
+ {
+  "data": "2026-12-20",
+  "area": "LDI Store",
+  "texto": "teste do beta, correções de navegação e plano de segurança",
+  "versao": "10.489.7"
+ },
+ {
+  "data": "2026-12-20",
+  "area": null,
+  "texto": "Preserva Creators do portal e direciona acesso do afiliado na loja",
+  "versao": "10.489.6"
+ },
+ {
+  "data": "2026-12-20",
+  "area": null,
+  "texto": "Revisa traduções e mensagens da LDI Store em oito idiomas",
+  "versao": "10.489.5"
+ },
+ {
+  "data": "2026-12-20",
+  "area": null,
+  "texto": "Área de creator da LDI Store com links de afiliado e prévia de link caprichada",
+  "versao": "10.489.4"
+ },
+ {
+  "data": "2026-12-20",
+  "area": null,
+  "texto": "Abre o estúdio LDI Company para administradores sem parceiro próprio",
+  "versao": "10.489.3"
+ },
+ {
+  "data": "2026-12-20",
+  "area": null,
+  "texto": "Refaz login e seleção de áreas com cartões ilustrados da LDI Store",
+  "versao": "10.489.1"
+ },
+ {
+  "data": "2026-12-20",
+  "area": null,
+  "texto": "Localiza a LDI Store em oito idiomas e separa SEO e preferências do portal",
+  "versao": "10.489.0"
+ },
+ {
+  "data": "2026-12-20",
+  "area": null,
+  "texto": "Evita 404 nos links antigos da loja e corrige singular dos desejos",
+  "versao": "10.488.38"
+ },
+ {
+  "data": "2026-12-20",
+  "area": null,
+  "texto": "Corrige navegação, troca de idioma e registro de push na LDI Store",
+  "versao": "10.488.37"
+ },
+ {
+  "data": "2026-12-20",
+  "area": null,
+  "texto": "Registra deploy validado do SiteLDI",
+  "versao": "10.488.36"
+ },
+ {
+  "data": "2026-12-20",
+  "area": null,
+  "texto": "Desliga a rota /ldi-store do portal: a loja fica só em store.illusionfight.com",
+  "versao": "10.488.36"
+ },
+ {
+  "data": "2026-12-20",
+  "area": null,
+  "texto": "Sincroniza acesso da loja e área de creators nas duas origens",
+  "versao": "10.488.35"
+ },
+ {
+  "data": "2026-12-20",
+  "area": null,
+  "texto": "Login da loja original para cliente, desenvolvedor e creator",
+  "versao": "10.488.34"
+ },
+ {
+  "data": "2026-12-20",
+  "area": null,
+  "texto": "Usa a loja original completa no portal e no subdomínio sem redirecionar",
+  "versao": "10.488.33"
+ },
+ {
+  "data": "2026-12-20",
+  "area": null,
+  "texto": "Cupom acumulável 0,5% por missão/conquista (uso 5-10%, trava diária) + liga eventos ao XP",
+  "versao": null
+ },
+ {
+  "data": "2026-12-20",
+  "area": null,
+  "texto": "Restaura a vitrine original e separa a navegação da loja do portal",
+  "versao": "10.488.32"
+ },
+ {
+  "data": "2026-12-20",
+  "area": null,
+  "texto": "Migra a LDI Store para store.illusionfight.com com rotas e login próprios",
+  "versao": "10.488.31"
+ },
+ {
+  "data": "2026-12-20",
+  "area": "Loja",
+  "texto": "cupons conectados — dev autoriza por jogo, desconto dividido 90/10, missões e conquistas geram cupom",
+  "versao": null
+ },
+ {
+  "data": "2026-12-20",
+  "area": null,
+  "texto": "Painel de estúdio com capas e vendas diárias por jogo",
+  "versao": "10.488.30"
+ },
+ {
+  "data": "2026-12-20",
+  "area": null,
+  "texto": "Registra ativação do R2 privado da loja e pendência da conta exclusiva (operação v10.488.29)",
+  "versao": null
+ },
+ {
+  "data": "2026-12-20",
+  "area": null,
+  "texto": "Textos da LDI Store transparentes para o dev: 90% do líquido, verdades do Creem e do Stripe Connect/Pix e página Como você recebe",
+  "versao": null
+ },
+ {
+  "data": "2026-12-20",
+  "area": null,
+  "texto": "Alinha descrições da loja e requisitos dos jogos",
+  "versao": "10.488.29"
+ },
+ {
+  "data": "2026-12-20",
+  "area": null,
+  "texto": "Protege checkout Creem, posse e entrega privada da LDI Store",
+  "versao": "10.488.28"
+ },
+ {
+  "data": "2026-12-20",
+  "area": null,
+  "texto": "Libera todas as faixas da Rádio Nina para visitantes e contas gratuitas",
+  "versao": "10.488.27"
+ },
+ {
+  "data": "2026-12-20",
+  "area": "Ldi-store",
+  "texto": "moeda das vendas do Creem no painel e carrinho limpo após compra real",
+  "versao": "10.488.26"
+ },
+ {
+  "data": "2026-12-20",
+  "area": "Ldi-store",
+  "texto": "checkout e webhook do Creem dentro do banco (RPC + Vault), sem edge function",
+  "versao": "10.488.25"
+ },
+ {
+  "data": "2026-12-20",
+  "area": "Ldi-store",
+  "texto": "checkout real do Creem (modo teste), posse na biblioteca e vendas ao vivo no painel",
+  "versao": "10.488.24"
+ },
+ {
+  "data": "2026-12-20",
+  "area": "Auth",
+  "texto": "evitar ciclo de refresh ao entrar com relogio dessincronizado",
+  "versao": "10.488.23"
+ },
+ {
   "data": "2026-12-20",
   "area": "Ldi-store",
   "texto": "manter apenas o rodapé da loja nas suas rotas",
@@ -694,209 +898,5 @@
   "area": "app_events",
   "texto": "estatísticas de uso do app Tama (tabela com RLS + wrapper nativo)",
   "versao": null
- },
- {
-  "data": "2026-12-08",
-  "area": null,
-  "texto": "Política de Privacidade pública do LDI Tama em /tama/privacidade (PT/EN/ES)",
-  "versao": "10.487.102"
- },
- {
-  "data": "2026-12-07",
-  "area": "ESTADO",
-  "texto": "Tama APK com bot de QA e pendências",
-  "versao": null
- },
- {
-  "data": "2026-12-07",
-  "area": null,
-  "texto": "sitemap e painel de novidades regenerados pelo build do deploy",
-  "versao": "10.487.100"
- },
- {
-  "data": "2026-12-07",
-  "area": "docs/agentes",
-  "texto": "alinhamento do APK do Tama com o Gemini Neon (estado, pendências da Play Console, mobile/ fora do git de propósito)",
-  "versao": null
- },
- {
-  "data": "2026-12-07",
-  "area": "Memória unificada das IAs",
-  "texto": "AGENTS.md vira índice curto + docs/agentes/ por assunto, hierarquia Opus/Neon/Codex/braçal, subagentes gemini-neon/codex/qwen-local",
-  "versao": null
- },
- {
-  "data": "2026-12-07",
-  "area": "LDI Tama 4.4.1",
-  "texto": "visual cozy integrado nos 5 minigames + arte picnic fatiada + PT/EN/ES",
-  "versao": "10.487.100"
- },
- {
-  "data": "2026-12-07",
-  "area": "LDI Tama 4.4.0",
-  "texto": "camada platform 2 eixos, i18n PT/EN/ES dedicado, Mercado, 5 Minigames, Bonificacoes e Notificacoes",
-  "versao": "10.487.99"
- },
- {
-  "data": "2026-12-07",
-  "area": "LDI Tama 4.3.1",
-  "texto": "Yawaru 4x4 animado regerado com fundo 100% transparente RGBA (10/10 validados)",
-  "versao": "10.487.98"
- },
- {
-  "data": "2026-12-07",
-  "area": "LDI Tama 4.3.0",
-  "texto": "10 sprite sheets animados 4x4 RGBA transparentes (16 frames/pet: Idle, Comendo, Brincando, Banho) com animação frame-a-frame",
-  "versao": "10.487.97"
- },
- {
-  "data": "2026-12-07",
-  "area": "LDI Tama 4.2.0",
-  "texto": "atividades interativas reais (arrastar comida até a boca, esfregar esponja no banho e rebater bolinha 5x) com Mouse/Touch/Teclado/Gamepad",
-  "versao": "10.487.96"
- },
- {
-  "data": "2026-12-07",
-  "area": "LDI Tama 4.1.2",
-  "texto": "fix full-screen Desktop (fim do esmagamento do palco) e encaixe de 3 pets no Mobile validados via QA Caos",
-  "versao": "10.487.95"
- },
- {
-  "data": "2026-12-07",
-  "area": "Jack Dream Beer 0.14.11",
-  "texto": "encaixe pixel-perfect da HUD Art-Déco 1951 (retrato, HP, XP e clip-path validados em print real)",
-  "versao": "10.487.94"
- },
- {
-  "data": "2026-12-07",
-  "area": "LDI Tama 4.1.1",
-  "texto": "QA Chaos Bot (Mouse/Touch/Teclado/Gamepad), fix fechar Opções com Esc/Gamepad B e multi-seleção fluida",
-  "versao": "10.487.93"
- },
- {
-  "data": "2026-12-07",
-  "area": "LDI Tama 4.1.0",
-  "texto": "Tela Inicial de jogo (Continuar/Novo Jogo/Opções/Sair), arte título ChatGPT Pro e visual HUD Cozy Game",
-  "versao": "10.487.92"
- },
- {
-  "data": "2026-12-07",
-  "area": "LDI Tama 4.0.0 (2.0)",
-  "texto": "10 pets com 6 reações, 3 cenários Dia/Tarde/Noite, até 3 pets simultâneos, HUD QA/Modo Acelerado e Mouse/Touch/Teclado/Gamepad",
-  "versao": "10.487.91"
- },
- {
-  "data": "2026-12-07",
-  "area": null,
-  "texto": "Jack Dream Beer 0.14.10 (VFX RGBA transparente sem fundo preto + arte HUD 1951 no mobile)",
-  "versao": "10.487.90"
- },
- {
-  "data": "2026-12-07",
-  "area": null,
-  "texto": "Jack Dream Beer 0.14.9 (HUD Art-Déco 1951, retratos reativos 6x Jack/Kim/Nina, 6 VFX 8-bit)",
-  "versao": "10.487.89"
- },
- {
-  "data": "2026-12-07",
-  "area": null,
-  "texto": "LDI Lendas 3.57.6 (30 spritesheets KO + 1.faro.5a-1) + Jack 0.14.8 (balões HQ, reações cômicas, desktop)",
-  "versao": "10.487.88"
- },
- {
-  "data": "2026-12-07",
-  "area": null,
-  "texto": "LDI Lendas 3.57.5 (100% das 5 Veias ilustradas: Estática + Cão) + Jack 0.14.7 (XP inicial, palco Beat 'em Up, comédia)",
-  "versao": "10.487.87"
- },
- {
-  "data": "2026-12-07",
-  "area": null,
-  "texto": "LDI Lendas 3.57.4 (123 painéis Faro/Lona/Cao, investigação Faro, intro KOF/KO) + SEO/IndexNow/anti-robô",
-  "versao": "10.487.86"
- },
- {
-  "data": "2026-12-06",
-  "area": null,
-  "texto": "Jack 0.14.6 (tela preta e caminhada) + LDI Lendas 3.57.3 (45 painéis Fio Solto, Fim e Bolso)",
-  "versao": "10.487.85"
- },
- {
-  "data": "2026-12-06",
-  "area": null,
-  "texto": "Reintegra sete painéis do Faro com a ficha da Delegada",
-  "versao": "10.487.84"
- },
- {
-  "data": "2026-12-06",
-  "area": null,
-  "texto": "Trava a câmera nas bordas e conserva os ferimentos do bando",
-  "versao": "10.487.83"
- },
- {
-  "data": "2026-12-06",
-  "area": null,
-  "texto": "Mostra o dano só no quadro de impacto",
-  "versao": "10.487.82"
- },
- {
-  "data": "2026-12-06",
-  "area": null,
-  "texto": "Desacelera travessias e espera a chegada antes do ataque",
-  "versao": "10.487.81"
- },
- {
-  "data": "2026-12-06",
-  "area": "Jack Dream Beer",
-  "texto": "encena aproximação e travessia entre setores",
-  "versao": "10.487.80"
- },
- {
-  "data": "2026-12-06",
-  "area": "Jack Dream Beer",
-  "texto": "recupera save após recarga e revisa achados do bot",
-  "versao": "10.487.79"
- },
- {
-  "data": "2026-12-06",
-  "area": "Jack 0.14.0",
-  "texto": "automático mostra a batalha real, layout desktop, save no F5 com keepalive",
-  "versao": null
- },
- {
-  "data": "2026-12-06",
-  "area": "LDI Lendas",
-  "texto": "registro das teclas que não acertaram no cartão do fim (admin); robôs de luta com desvio humano, tela de PC, CPU lenta e jogo só pelo olho",
-  "versao": null
- },
- {
-  "data": "2026-12-05",
-  "area": "Site",
-  "texto": "remove páginas de redirecionamento que apontavam para si mesmas (F5 em laço no Jack, Tatics, MiniGames, Pesadelo)",
-  "versao": "10.487.77"
- },
- {
-  "data": "2026-12-05",
-  "area": "Jack Dream Beer",
-  "texto": "retrato do aviso de ausência ocupa a moldura inteira",
-  "versao": "10.487.76"
- },
- {
-  "data": "2026-12-05",
-  "area": "Jack Dream Beer",
-  "texto": "arte dos 6 tipos de cerveja e dos 3 prédios",
-  "versao": "10.487.75"
- },
- {
-  "data": "2026-12-05",
-  "area": "Jack Dream Beer",
-  "texto": "mundo para na luta, Jack anda até o inimigo chegar, sem deslizar",
-  "versao": "10.487.74"
- },
- {
-  "data": "2026-12-05",
-  "area": "Jack Dream Beer",
-  "texto": "save não regride ao sair e voltar (fila de gravação única), bando desalinhado no palco",
-  "versao": "10.487.73"
  }
 ]
