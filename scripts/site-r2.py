@@ -13,6 +13,7 @@ Roda na preparação do deploy, depois do build. Endereço público: WEBSHARD_CD
 Uso: python scripts/site-r2.py
 """
 import hashlib
+import re
 import os
 import shutil
 import sys
@@ -24,7 +25,11 @@ _wr2 = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_wr2)
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(RAIZ, 'dist')
-TIPOS = {'.png': 'image/png', '.zip': 'application/zip', '.mp3': 'audio/mpeg', '.webp': 'image/webp', '.ogg': 'audio/ogg'}
+TIPOS = {'.png': 'image/png', '.zip': 'application/zip', '.mp3': 'audio/mpeg', '.webp': 'image/webp', '.ogg': 'audio/ogg',
+         '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.avif': 'image/avif', '.wav': 'audio/wav', '.m4a': 'audio/mp4'}
+# Mídia com hash do build (vite.config.js aponta essas URLs pro R2): imutável, cache de 1 ano.
+IMUTAVEL = 'public, max-age=31536000, immutable'
+COM_HASH = re.compile(r'-[A-Za-z0-9_-]{8}\.[a-z0-9]+$')
 
 # (pasta local, prefixo no R2, apagar do dist depois?)
 ORIGENS = [
@@ -32,6 +37,8 @@ ORIGENS = [
     (os.path.join(DIST, 'preview-privado', 'paginas'), 'site/preview-privado/paginas', True),
     (os.path.join(RAIZ, 'src', 'pages', 'games', 'LDI', 'batalha', 'musica'), 'site/musica/ldi', False),
     (os.path.join(RAIZ, 'src', 'pages', 'games', 'Tamagoshi', 'audio'), 'site/audio/tama', False),
+    # 'arquivos': sobe e apaga só as mídias, a pasta fica (o JS e o CSS continuam no Pages)
+    (os.path.join(DIST, 'assets'), 'site/assets', 'arquivos'),
 ]
 
 
@@ -54,17 +61,28 @@ def main():
         if not os.path.isdir(pasta):
             continue
         for raiz, _, nomes in os.walk(pasta):
+            # dist/assets: só os arquivos com hash do próprio build, na raiz da pasta. As
+            # subpastas (images/, arena/) vêm do public/ e são pedidas pelo caminho do site.
+            if apagar == 'arquivos' and raiz != pasta:
+                continue
             for nome in nomes:
+                if apagar == 'arquivos' and not COM_HASH.search(nome):
+                    continue
                 p = os.path.join(raiz, nome)
                 ext = os.path.splitext(nome)[1].lower()
                 if ext not in TIPOS:
                     continue
                 chave = prefixo + '/' + os.path.relpath(p, pasta).replace(os.sep, '/')
                 if no_r2.get(chave) != md5(p):
-                    s3.upload_file(p, bucket, chave, ExtraArgs={'ContentType': TIPOS[ext]})
+                    extra = {'ContentType': TIPOS[ext]}
+                    if apagar == 'arquivos':
+                        extra['CacheControl'] = IMUTAVEL
+                    s3.upload_file(p, bucket, chave, ExtraArgs=extra)
                     subiu += 1
                 tirou += os.path.getsize(p) if apagar else 0
-        if apagar:
+                if apagar == 'arquivos' and ext != '.zip':
+                    os.remove(p)
+        if apagar is True:
             shutil.rmtree(pasta)
     print(f'[site-r2] {subiu} arquivo(s) enviado(s) ao R2; {tirou / 1048576:.0f} MB fora do pacote')
 

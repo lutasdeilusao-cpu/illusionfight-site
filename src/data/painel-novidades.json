@@ -2,6 +2,12 @@
  {
   "data": "2026-12-22",
   "area": null,
+  "texto": "Build para de publicar os docs internos do WEB SHARD",
+  "versao": "10.490.3"
+ },
+ {
+  "data": "2026-12-22",
+  "area": null,
   "texto": "Comparação privada lê as páginas de .local/ em vez do commit fixo do gh-pages",
   "versao": "10.490.2"
  },
@@ -10,12 +16,6 @@
   "area": null,
   "texto": "Tira do repositório público os docs internos e as páginas do WEB SHARD (servidas pelo R2)",
   "versao": "10.490.1"
- },
- {
-  "data": "2026-12-21",
-  "area": null,
-  "texto": "Exige commit e push das alterações da tarefa antes de concluir",
-  "versao": null
  },
  {
   "data": "2026-12-20",
@@ -92,12 +92,6 @@
  {
   "data": "2026-12-20",
   "area": null,
-  "texto": "Registra deploy validado do SiteLDI",
-  "versao": "10.488.36"
- },
- {
-  "data": "2026-12-20",
-  "area": null,
   "texto": "Desliga a rota /ldi-store do portal: a loja fica só em store.illusionfight.com",
   "versao": "10.488.36"
  },
@@ -148,12 +142,6 @@
   "area": null,
   "texto": "Painel de estúdio com capas e vendas diárias por jogo",
   "versao": "10.488.30"
- },
- {
-  "data": "2026-12-20",
-  "area": null,
-  "texto": "Registra ativação do R2 privado da loja e pendência da conta exclusiva (operação v10.488.29)",
-  "versao": null
  },
  {
   "data": "2026-12-20",
@@ -444,12 +432,6 @@
   "versao": "10.487.177"
  },
  {
-  "data": "2026-12-10",
-  "area": "ESTADO",
-  "texto": "QA ponta a ponta do Lendas em andamento",
-  "versao": null
- },
- {
   "data": "2026-12-11",
   "area": "Site",
   "texto": "páginas institucionais sem <main> aninhado (v10.487.176)",
@@ -459,12 +441,6 @@
   "data": "2026-12-11",
   "area": "Site",
   "texto": "correções do relatório de QA da Fernanda (v10.487.175)",
-  "versao": null
- },
- {
-  "data": "2026-12-10",
-  "area": "ESTADO",
-  "texto": "versões no ar 10.487.174 / Lendas 3.67.2",
   "versao": null
  },
  {
@@ -529,12 +505,6 @@
  },
  {
   "data": "2026-12-10",
-  "area": "Doc deploy",
-  "texto": "travas separadas da atualização forçada",
-  "versao": "10.487.162"
- },
- {
-  "data": "2026-12-10",
   "area": "Lendas 3.67.0",
   "texto": "jogável só com teclado e só com controle; robô walkthrough com entradas e telas",
   "versao": "10.487.163"
@@ -550,12 +520,6 @@
   "area": null,
   "texto": "Cadastro com contexto (gangue vai junto / guarda onde parou), nome opcional, mede 1º toque; convite do Gangues aos 90s",
   "versao": "10.487.161"
- },
- {
-  "data": "2026-12-10",
-  "area": "Doc Gangues",
-  "texto": "save do convidado (exceção aprovada)",
-  "versao": "10.487.160"
  },
  {
   "data": "2026-12-10",
@@ -715,12 +679,6 @@
  },
  {
   "data": "2026-12-08",
-  "area": "Super Trunfo",
-  "texto": "doc de produção acordado (Opus + Neon + Codex)",
-  "versao": null
- },
- {
-  "data": "2026-12-08",
   "area": "LDI Lendas 3.64.1",
   "texto": "vozes no menu admin do duelo (todos os rivais), /luta leva o admin pra lá",
   "versao": "10.487.129"
@@ -847,12 +805,6 @@
  },
  {
   "data": "2026-12-08",
-  "area": "ESTADO",
-  "texto": "v10.487.108 no ar",
-  "versao": null
- },
- {
-  "data": "2026-12-08",
   "area": "i18n",
   "texto": "cobre a tela até a tradução da área chegar (chaves cruas no Lendas)",
   "versao": "10.487.108"
@@ -898,5 +850,53 @@
   "area": "app_events",
   "texto": "estatísticas de uso do app Tama (tabela com RLS + wrapper nativo)",
   "versao": null
+ },
+ {
+  "data": "2026-12-08",
+  "area": null,
+  "texto": "Política de Privacidade pública do LDI Tama em /tama/privacidade (PT/EN/ES)",
+  "versao": "10.487.102"
+ },
+ {
+  "data": "2026-12-07",
+  "area": null,
+  "texto": "sitemap e painel de novidades regenerados pelo build do deploy",
+  "versao": "10.487.100"
+ },
+ {
+  "data": "2026-12-07",
+  "area": "Memória unificada das IAs",
+  "texto": "AGENTS.md vira índice curto + docs/agentes/ por assunto, hierarquia Opus/Neon/Codex/braçal, subagentes gemini-neon/codex/qwen-local",
+  "versao": null
+ },
+ {
+  "data": "2026-12-07",
+  "area": "LDI Tama 4.4.1",
+  "texto": "visual cozy integrado nos 5 minigames + arte picnic fatiada + PT/EN/ES",
+  "versao": "10.487.100"
+ },
+ {
+  "data": "2026-12-07",
+  "area": "LDI Tama 4.4.0",
+  "texto": "camada platform 2 eixos, i18n PT/EN/ES dedicado, Mercado, 5 Minigames, Bonificacoes e Notificacoes",
+  "versao": "10.487.99"
+ },
+ {
+  "data": "2026-12-07",
+  "area": "LDI Tama 4.3.1",
+  "texto": "Yawaru 4x4 animado regerado com fundo 100% transparente RGBA (10/10 validados)",
+  "versao": "10.487.98"
+ },
+ {
+  "data": "2026-12-07",
+  "area": "LDI Tama 4.3.0",
+  "texto": "10 sprite sheets animados 4x4 RGBA transparentes (16 frames/pet: Idle, Comendo, Brincando, Banho) com animação frame-a-frame",
+  "versao": "10.487.97"
+ },
+ {
+  "data": "2026-12-07",
+  "area": "LDI Tama 4.2.0",
+  "texto": "atividades interativas reais (arrastar comida até a boca, esfregar esponja no banho e rebater bolinha 5x) com Mouse/Touch/Teclado/Gamepad",
+  "versao": "10.487.96"
  }
 ]
