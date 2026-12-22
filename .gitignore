@@ -91,3 +91,6 @@ dist-store/
 /public/webtoon/**/*.png
 /public/webtoon/**/*.jpg
 /public/webtoon/**/*.jpeg
+
+# Arquivos só desta máquina (ex.: páginas da comparação privada)
+/.local/

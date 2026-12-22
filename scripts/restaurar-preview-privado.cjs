@@ -25,29 +25,20 @@
 // Quando a comparação acabar (Isaias: "depois vamos destruir ela"), apagar:
 // este script, a menção a ele no passo 3 do AGENTS.md, e
 // src/pages/preview/WebtoonCompare.jsx (+ .css).
-const { execSync } = require('child_process')
 const fs = require('fs')
 const path = require('path')
 
-const COMMIT = 'e78392b158334b9b38de3dce630a00d48c24daa7' // gh-pages: paginas/{novo 01-32, antigo 01-37}.png (recortadas da imagem unificada, set/2026)
 const TOTAL_PAGINAS = { novo: 32, antigo: 37 }
 const ROOT = path.join(__dirname, '..')
 const DEST_BASE = path.join(ROOT, 'dist', 'preview-privado', 'paginas')
 
-function run(cmd) {
-  return execSync(cmd, { cwd: ROOT, stdio: ['ignore', 'pipe', 'inherit'] })
-}
 
-try {
-  run('git rev-parse --verify --quiet ' + COMMIT) // já temos o commit localmente?
-} catch {
-  try {
-    console.log('[preview-privado] buscando histórico do gh-pages...')
-    run('git fetch origin gh-pages --quiet')
-  } catch (e) {
-    console.warn('[preview-privado] AVISO: não deu pra buscar gh-pages (sem rede/permissão?) — pulando restauração das páginas da comparação privada.')
-    process.exit(0)
-  }
+// Desde a limpeza do histórico (22/12/2026) o commit fixo do gh-pages não existe mais:
+// as páginas ficam só na máquina, em .local/preview-privado/paginas (fora do git).
+const ORIGEM = path.join(ROOT, '.local', 'preview-privado', 'paginas')
+if (!fs.existsSync(ORIGEM)) {
+  console.warn('[preview-privado] AVISO: ' + ORIGEM + ' não existe nesta máquina — pulando restauração das páginas da comparação privada.')
+  process.exit(0)
 }
 
 let restauradas = 0
@@ -59,7 +50,7 @@ for (const [versao, total] of Object.entries(TOTAL_PAGINAS)) {
     const nome = `${String(n).padStart(2, '0')}.png`
     const destino = path.join(destDir, nome)
     try {
-      const buf = execSync(`git show ${COMMIT}:preview-privado/paginas/${versao}/${nome}`, { cwd: ROOT, maxBuffer: 1024 * 1024 * 20 })
+      const buf = fs.readFileSync(path.join(ORIGEM, versao, nome))
       fs.writeFileSync(destino, buf)
       restauradas++
     } catch (e) {
