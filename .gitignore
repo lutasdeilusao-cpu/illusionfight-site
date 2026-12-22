@@ -73,3 +73,21 @@ gameplay-lendas/
 src/pages/games/Tamagoshi/audio/
 
 dist-store/
+
+# Interno: instruções das IAs e documentação (só local, nunca no repositório público)
+/AGENTS.md
+/CLAUDE.md
+/GEMINI.md
+/docs/
+/.claude/
+/.opencode/
+/.github/agents/
+/Jogos_Rafael/
+/PASSAGEM_*.md
+/RELATORIO-*.md
+
+# Páginas do WEB SHARD: servidas pelo R2 (scripts/webshard-r2.py); a fonte fica só local
+/public/webtoon/**/*.webp
+/public/webtoon/**/*.png
+/public/webtoon/**/*.jpg
+/public/webtoon/**/*.jpeg
