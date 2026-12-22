@@ -1,0 +1,2 @@
+import"./logo-en-Ih6NKcHG.js";var e=`/assets/op-efeitos-BkvElR_0.webp`,t=`/assets/op-mudo-DiwZB2_O.webp`,n=e=>({en:`/assets/logo-en-BbCjSgcX.webp`,es:`/assets/logo-es-ClugUTf9.webp`})[String(e||``).slice(0,2)]||`/assets/logo-pt-Deyh6yC2.webp`;export{t as n,e as r,n as t};
+//# sourceMappingURL=logo-CwQImJKf.js.map

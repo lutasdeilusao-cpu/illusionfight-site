@@ -1,0 +1,40 @@
+# Redirects — GitHub Pages (respeitado pelo Googlebot e alguns crawlers)
+# Formato: <origem> <destino> <código>
+
+# Trailing slash redirects
+/musicas    /musicas/    301
+/webtoon    /webtoon/    301
+/autor      /autor/      301
+/games      /games/      301
+/universos  /universos/  301
+/loja       /loja/       301
+/personagens /personagens/ 301
+/quiz       /quiz/       301
+/leaderboard /leaderboard/ 301
+
+# Mundo → Universos (migração v10.205.0)
+/mundo              /universos/                  301
+/mundo/             /universos/                  301
+
+# Webtoon: Ep. 00 antigo saiu, a introdução oficial é o Cap. 01 (v10.283.0)
+/webtoon/00         /webtoon/01/                 301
+/webtoon/00/        /webtoon/01/                 301
+
+# Livro → Histórias (migração v10.199.0)
+/livro              /historias/                  301
+/livro/             /historias/                  301
+/livro/contos       /historias/contos/           301
+/livro/contos/      /historias/contos/           301
+/historias          /historias/                  301
+
+# Game subpage trailing slash redirects
+/games/ldi /games/ldi/ 301
+/games/ldi-tatics /games/ldi-tatics/ 301
+/games/jackcandy /games/jackcandy/ 301
+/games/pesadelo /games/pesadelo/ 301
+/games/minigames /games/minigames/ 301
+/games/toptrumps /games/toptrumps/ 301
+/games/toptrumps/confronto /games/toptrumps/ 301
+/games/toptrumps/confronto/ /games/toptrumps/ 301
+/games/toptrumps/v2 /games/toptrumps/ 301
+/games/toptrumps/v2/ /games/toptrumps/ 301
